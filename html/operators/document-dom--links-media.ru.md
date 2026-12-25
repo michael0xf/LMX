@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26492) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26491) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 <a id="purpose-links-media"></a>
 ## Ссылки, изображения и встроенные объекты
@@ -27,13 +27,13 @@ HTML-ссылки и встроенные объекты имеют специа
 | `coords`, `shape` | Размеры, отступы и оформление элемента; coords/shape задают область изображения со ссылкой. |
 | `tab_index`, `access_key`, `alt`, `disabled`, `no_href` | Доступность и текстовое описание, запрет перехода/изменения размера либо возвращаемый документ/коллекция вложенного содержимого. |
 
-- [`document.dom\dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35675)
+- [`document.dom\dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35674)
 
   Размытие этого элемента управления
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35675):**
+  **Форма вызова [`dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35674):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_blur(input_ele)
@@ -53,7 +53,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_anchor_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-221)
 
-  Источник: [html_anchor_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-215) · [html_anchor_element.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-91) · [LMX adapter: document.lm2:35668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35668)
+  Источник: [html_anchor_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-215) · [html_anchor_element.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-91) · [LMX adapter: document.lm2:35667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_899d4ab586609ca0).
 
@@ -61,13 +61,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35682)
+- [`document.dom\dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35681)
 
   Сосредоточьте этот элемент управления
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35682):**
+  **Форма вызова [`dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35681):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_focus(input_ele)
@@ -75,7 +75,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_anchor_element.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-241)
 
-  Источник: [html_anchor_element.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-235) · [html_anchor_element.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-92) · [LMX adapter: document.lm2:35668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35668)
+  Источник: [html_anchor_element.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-235) · [html_anchor_element.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-92) · [LMX adapter: document.lm2:35667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_747f18fe5a8e37c3).
 
@@ -83,9 +83,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27050)
+- [`document.dom\dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27049)
 
-  **Форма вызова [`dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27050):**
+  **Форма вызова [`dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27049):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
@@ -93,7 +93,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-188) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-19) · [LMX adapter: document.lm2:27043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27043)
+  Источник: [html_anchor_element.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-19) · [LMX adapter: document.lm2:27042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4c45c5ffdbfbd5c3).
 
@@ -101,9 +101,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27061)
+- [`document.dom\dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27060)
 
-  **Форма вызова [`dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27061):**
+  **Форма вызова [`dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27060):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
@@ -111,7 +111,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-189) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-25) · [LMX adapter: document.lm2:27054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27054)
+  Источник: [html_anchor_element.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-25) · [LMX adapter: document.lm2:27053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27053)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f4f1462c341834bd).
 
@@ -119,9 +119,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27072)
+- [`document.dom\dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27071)
 
-  **Форма вызова [`dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27072):**
+  **Форма вызова [`dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27071):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
@@ -129,7 +129,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-190) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-31) · [LMX adapter: document.lm2:27065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27065)
+  Источник: [html_anchor_element.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-31) · [LMX adapter: document.lm2:27064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27064)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_355d77c67ba554e9).
 
@@ -137,9 +137,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27083)
+- [`document.dom\dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27082)
 
-  **Форма вызова [`dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27083):**
+  **Форма вызова [`dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27082):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
@@ -147,7 +147,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-191) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-37) · [LMX adapter: document.lm2:27076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27076)
+  Источник: [html_anchor_element.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-37) · [LMX adapter: document.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c5459aca86bea2ad).
 
@@ -155,9 +155,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27094)
+- [`document.dom\dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27093)
 
-  **Форма вызова [`dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27094):**
+  **Форма вызова [`dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27093):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
@@ -165,7 +165,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-192) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-43) · [LMX adapter: document.lm2:27087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27087)
+  Источник: [html_anchor_element.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-43) · [LMX adapter: document.lm2:27086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27086)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e8fb38519187c830).
 
@@ -173,9 +173,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27105)
+- [`document.dom\dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27104)
 
-  **Форма вызова [`dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27105):**
+  **Форма вызова [`dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27104):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
@@ -183,7 +183,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-193) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-49) · [LMX adapter: document.lm2:27098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27098)
+  Источник: [html_anchor_element.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-49) · [LMX adapter: document.lm2:27097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f9d651d32e5c2ff3).
 
@@ -191,9 +191,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27116)
+- [`document.dom\dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27115)
 
-  **Форма вызова [`dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27116):**
+  **Форма вызова [`dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27115):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
@@ -201,7 +201,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-194) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-55) · [LMX adapter: document.lm2:27109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27109)
+  Источник: [html_anchor_element.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-55) · [LMX adapter: document.lm2:27108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b1a2c6b1c8d41201).
 
@@ -209,9 +209,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27127)
+- [`document.dom\dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27126)
 
-  **Форма вызова [`dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27127):**
+  **Форма вызова [`dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27126):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
@@ -219,7 +219,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-195) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-61) · [LMX adapter: document.lm2:27120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27120)
+  Источник: [html_anchor_element.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-61) · [LMX adapter: document.lm2:27119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa9f4a74b0488dd0).
 
@@ -227,9 +227,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27138)
+- [`document.dom\dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27137)
 
-  **Форма вызова [`dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27138):**
+  **Форма вызова [`dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27137):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
@@ -237,7 +237,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-196) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-67) · [LMX adapter: document.lm2:27131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27131)
+  Источник: [html_anchor_element.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-67) · [LMX adapter: document.lm2:27130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4b89147f3a5392be).
 
@@ -245,9 +245,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27038)
+- [`document.dom\dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27037)
 
-  **Форма вызова [`dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27038):**
+  **Форма вызова [`dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27037):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
@@ -255,7 +255,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_anchor_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-200)
 
-  Источник: [html_anchor_element.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-85) · [LMX adapter: document.lm2:27031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27031)
+  Источник: [html_anchor_element.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-85) · [LMX adapter: document.lm2:27030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0eb7a4ce7d8640eb).
 
@@ -263,9 +263,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27149)
+- [`document.dom\dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27148)
 
-  **Форма вызова [`dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27149):**
+  **Форма вызова [`dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27148):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
@@ -273,7 +273,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-197) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-73) · [LMX adapter: document.lm2:27142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27142)
+  Источник: [html_anchor_element.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-73) · [LMX adapter: document.lm2:27141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cd0115015592ee57).
 
@@ -281,9 +281,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27160)
+- [`document.dom\dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27159)
 
-  **Форма вызова [`dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27160):**
+  **Форма вызова [`dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27159):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
@@ -291,7 +291,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-198) · [тело макроса: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
 
-  Источник: [html_anchor_element.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-79) · [LMX adapter: document.lm2:27153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27153)
+  Источник: [html_anchor_element.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-79) · [LMX adapter: document.lm2:27152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b2bc7b3ae7efa669).
 
@@ -299,9 +299,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26916)
+- [`document.dom\dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26915)
 
-  **Форма вызова [`dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26916):**
+  **Форма вызова [`dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26915):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
@@ -309,7 +309,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-188) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-22) · [LMX adapter: document.lm2:26909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26909)
+  Источник: [html_anchor_element.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-22) · [LMX adapter: document.lm2:26908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_277659759e5e58ca).
 
@@ -317,9 +317,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26927)
+- [`document.dom\dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26926)
 
-  **Форма вызова [`dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26927):**
+  **Форма вызова [`dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26926):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
@@ -327,7 +327,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-189) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-28) · [LMX adapter: document.lm2:26920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26920)
+  Источник: [html_anchor_element.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-28) · [LMX adapter: document.lm2:26919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26919)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_12a9a37f24897d22).
 
@@ -335,9 +335,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26938)
+- [`document.dom\dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26937)
 
-  **Форма вызова [`dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26938):**
+  **Форма вызова [`dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26937):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
@@ -345,7 +345,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-190) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-34) · [LMX adapter: document.lm2:26931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26931)
+  Источник: [html_anchor_element.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-34) · [LMX adapter: document.lm2:26930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_459926aefd8fd8f8).
 
@@ -353,9 +353,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26949)
+- [`document.dom\dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26948)
 
-  **Форма вызова [`dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26949):**
+  **Форма вызова [`dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26948):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
@@ -363,7 +363,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-191) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-40) · [LMX adapter: document.lm2:26942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26942)
+  Источник: [html_anchor_element.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-40) · [LMX adapter: document.lm2:26941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a541bb40c3b0806a).
 
@@ -371,9 +371,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26960)
+- [`document.dom\dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26959)
 
-  **Форма вызова [`dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26960):**
+  **Форма вызова [`dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26959):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
@@ -381,7 +381,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-192) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-46) · [LMX adapter: document.lm2:26953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26953)
+  Источник: [html_anchor_element.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-46) · [LMX adapter: document.lm2:26952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1686f7517785dcae).
 
@@ -389,9 +389,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26971)
+- [`document.dom\dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26970)
 
-  **Форма вызова [`dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26971):**
+  **Форма вызова [`dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26970):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
@@ -399,7 +399,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-193) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-52) · [LMX adapter: document.lm2:26964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26964)
+  Источник: [html_anchor_element.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-52) · [LMX adapter: document.lm2:26963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26963)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_28b9cc11300b2b2f).
 
@@ -407,9 +407,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26982)
+- [`document.dom\dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26981)
 
-  **Форма вызова [`dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26982):**
+  **Форма вызова [`dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26981):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
@@ -417,7 +417,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-194) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-58) · [LMX adapter: document.lm2:26975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26975)
+  Источник: [html_anchor_element.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-58) · [LMX adapter: document.lm2:26974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26974)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cb1031319d69cb53).
 
@@ -425,9 +425,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26993)
+- [`document.dom\dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26992)
 
-  **Форма вызова [`dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26993):**
+  **Форма вызова [`dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26992):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
@@ -435,7 +435,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-195) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-64) · [LMX adapter: document.lm2:26986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26986)
+  Источник: [html_anchor_element.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-64) · [LMX adapter: document.lm2:26985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_345bf7461453cf5d).
 
@@ -443,9 +443,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27004)
+- [`document.dom\dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27003)
 
-  **Форма вызова [`dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27004):**
+  **Форма вызова [`dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27003):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
@@ -453,7 +453,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-196) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-70) · [LMX adapter: document.lm2:26997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26997)
+  Источник: [html_anchor_element.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-70) · [LMX adapter: document.lm2:26996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1957f6786cf5ce22).
 
@@ -461,9 +461,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27172)
+- [`document.dom\dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27171)
 
-  **Форма вызова [`dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27172):**
+  **Форма вызова [`dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27171):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
@@ -471,7 +471,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_anchor_element.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-207)
 
-  Источник: [html_anchor_element.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-88) · [LMX adapter: document.lm2:27165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27165)
+  Источник: [html_anchor_element.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-88) · [LMX adapter: document.lm2:27164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4ec0da3f1e2196a2).
 
@@ -479,9 +479,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27015)
+- [`document.dom\dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27014)
 
-  **Форма вызова [`dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27015):**
+  **Форма вызова [`dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27014):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
@@ -489,7 +489,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-197) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-76) · [LMX adapter: document.lm2:27008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27008)
+  Источник: [html_anchor_element.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-76) · [LMX adapter: document.lm2:27007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9c2440feae9c2cfa).
 
@@ -497,9 +497,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27026)
+- [`document.dom\dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27025)
 
-  **Форма вызова [`dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27026):**
+  **Форма вызова [`dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27025):**
 
   ```lm2
   document.dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
@@ -507,7 +507,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_anchor_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-198) · [тело макроса: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
 
-  Источник: [html_anchor_element.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-82) · [LMX adapter: document.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27019)
+  Источник: [html_anchor_element.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=ru#line-82) · [LMX adapter: document.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fec46ff5595e952e).
 
@@ -515,9 +515,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27539)
+- [`document.dom\dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27538)
 
-  **Форма вызова [`dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27539):**
+  **Форма вызова [`dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27538):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
@@ -525,7 +525,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-243) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:27532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27532)
+  Источник: [html_area_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:27531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_525c3b81f1460a7a).
 
@@ -533,9 +533,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27550)
+- [`document.dom\dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27549)
 
-  **Форма вызова [`dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27550):**
+  **Форма вызова [`dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27549):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
@@ -543,7 +543,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-244) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:27543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27543)
+  Источник: [html_area_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:27542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e254de453bfd0fc4).
 
@@ -551,9 +551,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27561)
+- [`document.dom\dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27560)
 
-  **Форма вызова [`dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27561):**
+  **Форма вызова [`dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27560):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
@@ -561,7 +561,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-245) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:27554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27554)
+  Источник: [html_area_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:27553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c3c2bd8055644647).
 
@@ -569,9 +569,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27572)
+- [`document.dom\dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27571)
 
-  **Форма вызова [`dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27572):**
+  **Форма вызова [`dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27571):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_href(input_area input_href)
@@ -579,7 +579,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-246) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:27565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27565)
+  Источник: [html_area_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:27564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e90d15f423aed1a3).
 
@@ -587,13 +587,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27527)
+- [`document.dom\dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27526)
 
   Получите свойство no_href.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27527):**
+  **Форма вызова [`dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27526):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
@@ -601,7 +601,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_area_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-94)
 
-  Источник: [html_area_element.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-87) · [html_area_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:27518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27518)
+  Источник: [html_area_element.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-87) · [html_area_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:27517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_68a6dc2cd760a53b).
 
@@ -609,9 +609,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27583)
+- [`document.dom\dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27582)
 
-  **Форма вызова [`dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27583):**
+  **Форма вызова [`dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27582):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
@@ -619,7 +619,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-247) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:27576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27576)
+  Источник: [html_area_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:27575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f7fabd8da10472cc).
 
@@ -627,13 +627,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27513)
+- [`document.dom\dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27512)
 
   Установите свойство tab_index.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27513):**
+  **Форма вызова [`dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27512):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
@@ -641,7 +641,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_area_element.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-122)
 
-  Источник: [html_area_element.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-115) · [html_area_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:27504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27504)
+  Источник: [html_area_element.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-115) · [html_area_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:27503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_769a1e7e35b3fcea).
 
@@ -649,9 +649,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27594)
+- [`document.dom\dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27593)
 
-  **Форма вызова [`dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27594):**
+  **Форма вызова [`dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27593):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_get_target(input_area input_target)
@@ -659,7 +659,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-248) · [тело макроса: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
 
-  Источник: [html_area_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:27587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27587)
+  Источник: [html_area_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:27586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_145165345fde7088).
 
@@ -667,9 +667,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27444)
+- [`document.dom\dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27443)
 
-  **Форма вызова [`dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27444):**
+  **Форма вызова [`dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27443):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
@@ -677,7 +677,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-243) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:27437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27437)
+  Источник: [html_area_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:27436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4d8f79ee46a59a07).
 
@@ -685,9 +685,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27455)
+- [`document.dom\dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27454)
 
-  **Форма вызова [`dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27455):**
+  **Форма вызова [`dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27454):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
@@ -695,7 +695,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-244) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:27448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27448)
+  Источник: [html_area_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:27447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_65cc76a2bd0be029).
 
@@ -703,9 +703,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27466)
+- [`document.dom\dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27465)
 
-  **Форма вызова [`dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27466):**
+  **Форма вызова [`dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27465):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
@@ -713,7 +713,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-245) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:27459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27459)
+  Источник: [html_area_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:27458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_10e8b9baecd7fbe0).
 
@@ -721,9 +721,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27477)
+- [`document.dom\dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27476)
 
-  **Форма вызова [`dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27477):**
+  **Форма вызова [`dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27476):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_href(input_area input_href)
@@ -731,7 +731,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-246) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:27470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27470)
+  Источник: [html_area_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:27469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27469)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8e7b31164993952b).
 
@@ -739,13 +739,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27432)
+- [`document.dom\dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27431)
 
   Установите свойство no_href.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27432):**
+  **Форма вызова [`dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27431):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
@@ -753,7 +753,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_area_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-108)
 
-  Источник: [html_area_element.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-101) · [html_area_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:27423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27423)
+  Источник: [html_area_element.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-101) · [html_area_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:27422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_757fb3bdfb587d7f).
 
@@ -761,9 +761,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27488)
+- [`document.dom\dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27487)
 
-  **Форма вызова [`dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27488):**
+  **Форма вызова [`dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27487):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
@@ -771,7 +771,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-247) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:27481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27481)
+  Источник: [html_area_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:27480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d6f4603bf387b11d).
 
@@ -779,13 +779,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27608)
+- [`document.dom\dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27607)
 
   Установите свойство tab_index.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27608):**
+  **Форма вызова [`dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27607):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
@@ -793,7 +793,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_area_element.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-136)
 
-  Источник: [html_area_element.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-129) · [html_area_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:27599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27599)
+  Источник: [html_area_element.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-129) · [html_area_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:27598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9623214bc527cb72).
 
@@ -801,9 +801,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27499)
+- [`document.dom\dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27498)
 
-  **Форма вызова [`dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27499):**
+  **Форма вызова [`dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27498):**
 
   ```lm2
   document.dom\libdom\dom_html_area_element_set_target(input_area input_target)
@@ -811,7 +811,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_area_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-248) · [тело макроса: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
 
-  Источник: [html_area_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:27492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27492)
+  Источник: [html_area_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_19e3504ee22a92d6).
 
@@ -819,9 +819,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30213)
+- [`document.dom\dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30212)
 
-  **Форма вызова [`dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30213):**
+  **Форма вызова [`dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30212):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
@@ -829,7 +829,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-214) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:30206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30206)
+  Источник: [html_link_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:30205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ceb51e58f3a0c9b8).
 
@@ -837,13 +837,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30201)
+- [`document.dom\dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30200)
 
   Получить инвалидное имущество
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30201):**
+  **Форма вызова [`dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30200):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
@@ -851,7 +851,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_link_element.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-95)
 
-  Источник: [html_link_element.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-88) · [html_link_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:30192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30192)
+  Источник: [html_link_element.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-88) · [html_link_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:30191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7da1ed8c9cd5c8e6).
 
@@ -859,9 +859,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30224)
+- [`document.dom\dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30223)
 
-  **Форма вызова [`dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30224):**
+  **Форма вызова [`dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30223):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_href(input_ele input_href)
@@ -869,7 +869,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-215) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:30217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30217)
+  Источник: [html_link_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:30216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2a5d5be5f32e7f01).
 
@@ -877,9 +877,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30235)
+- [`document.dom\dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30234)
 
-  **Форма вызова [`dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30235):**
+  **Форма вызова [`dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30234):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
@@ -887,7 +887,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-216) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:30228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30228)
+  Источник: [html_link_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:30227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_52919d4f14701941).
 
@@ -895,9 +895,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30246)
+- [`document.dom\dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30245)
 
-  **Форма вызова [`dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30246):**
+  **Форма вызова [`dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30245):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_media(input_ele input_media)
@@ -905,7 +905,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-217) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-41) · [LMX adapter: document.lm2:30239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30239)
+  Источник: [html_link_element.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-41) · [LMX adapter: document.lm2:30238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_aefe105bb496c3de).
 
@@ -913,9 +913,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30257)
+- [`document.dom\dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30256)
 
-  **Форма вызова [`dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30257):**
+  **Форма вызова [`dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30256):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
@@ -923,7 +923,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-218) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-47) · [LMX adapter: document.lm2:30250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30250)
+  Источник: [html_link_element.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-47) · [LMX adapter: document.lm2:30249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5f480c82c7595279).
 
@@ -931,9 +931,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30268)
+- [`document.dom\dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30267)
 
-  **Форма вызова [`dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30268):**
+  **Форма вызова [`dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30267):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
@@ -941,7 +941,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-219) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-53) · [LMX adapter: document.lm2:30261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30261)
+  Источник: [html_link_element.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-53) · [LMX adapter: document.lm2:30260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_75dbc5adb35feaef).
 
@@ -949,9 +949,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30279)
+- [`document.dom\dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30278)
 
-  **Форма вызова [`dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30279):**
+  **Форма вызова [`dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30278):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_target(input_ele input_target)
@@ -959,7 +959,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-220) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-59) · [LMX adapter: document.lm2:30272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30272)
+  Источник: [html_link_element.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-59) · [LMX adapter: document.lm2:30271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c7125f17f4940eab).
 
@@ -967,9 +967,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30290)
+- [`document.dom\dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30289)
 
-  **Форма вызова [`dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30290):**
+  **Форма вызова [`dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30289):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_get_type(input_ele input_type)
@@ -977,7 +977,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-221) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-65) · [LMX adapter: document.lm2:30283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30283)
+  Источник: [html_link_element.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-65) · [LMX adapter: document.lm2:30282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4a1ce7a8f921027d).
 
@@ -985,9 +985,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30110)
+- [`document.dom\dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30109)
 
-  **Форма вызова [`dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30110):**
+  **Форма вызова [`dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30109):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
@@ -995,7 +995,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-214) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:30103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30103)
+  Источник: [html_link_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:30102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_abf16f58a7222a2f).
 
@@ -1003,13 +1003,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30098)
+- [`document.dom\dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30097)
 
   Установить отключенное свойство
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30098):**
+  **Форма вызова [`dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30097):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
@@ -1017,7 +1017,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_link_element.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-109)
 
-  Источник: [html_link_element.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-102) · [html_link_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:30089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30089)
+  Источник: [html_link_element.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-102) · [html_link_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:30088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_38a255db1e79acb2).
 
@@ -1025,9 +1025,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30121)
+- [`document.dom\dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30120)
 
-  **Форма вызова [`dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30121):**
+  **Форма вызова [`dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30120):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_href(input_ele input_href)
@@ -1035,7 +1035,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-215) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:30114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30114)
+  Источник: [html_link_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:30113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_38a94e49a11de336).
 
@@ -1043,9 +1043,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30132)
+- [`document.dom\dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30131)
 
-  **Форма вызова [`dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30132):**
+  **Форма вызова [`dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30131):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
@@ -1053,7 +1053,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-216) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:30125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30125)
+  Источник: [html_link_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:30124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_96ad213cb6e9453a).
 
@@ -1061,9 +1061,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30143)
+- [`document.dom\dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30142)
 
-  **Форма вызова [`dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30143):**
+  **Форма вызова [`dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30142):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_media(input_ele input_media)
@@ -1071,7 +1071,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-217) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-44) · [LMX adapter: document.lm2:30136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30136)
+  Источник: [html_link_element.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-44) · [LMX adapter: document.lm2:30135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f1cd2519116c12fe).
 
@@ -1079,9 +1079,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30154)
+- [`document.dom\dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30153)
 
-  **Форма вызова [`dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30154):**
+  **Форма вызова [`dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30153):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
@@ -1089,7 +1089,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-218) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-50) · [LMX adapter: document.lm2:30147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30147)
+  Источник: [html_link_element.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-50) · [LMX adapter: document.lm2:30146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9eb0e54bab615c21).
 
@@ -1097,9 +1097,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30165)
+- [`document.dom\dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30164)
 
-  **Форма вызова [`dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30165):**
+  **Форма вызова [`dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30164):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
@@ -1107,7 +1107,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-219) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-56) · [LMX adapter: document.lm2:30158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30158)
+  Источник: [html_link_element.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-56) · [LMX adapter: document.lm2:30157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a32e0766f7960cad).
 
@@ -1115,9 +1115,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30176)
+- [`document.dom\dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30175)
 
-  **Форма вызова [`dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30176):**
+  **Форма вызова [`dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30175):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_target(input_ele input_target)
@@ -1125,7 +1125,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-220) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-62) · [LMX adapter: document.lm2:30169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30169)
+  Источник: [html_link_element.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-62) · [LMX adapter: document.lm2:30168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_23b282b9bf008455).
 
@@ -1133,9 +1133,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30187)
+- [`document.dom\dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30186)
 
-  **Форма вызова [`dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30187):**
+  **Форма вызова [`dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30186):**
 
   ```lm2
   document.dom\libdom\dom_html_link_element_set_type(input_ele input_type)
@@ -1143,7 +1143,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_link_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-221) · [тело макроса: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
 
-  Источник: [html_link_element.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-68) · [LMX adapter: document.lm2:30180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30180)
+  Источник: [html_link_element.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=ru#line-68) · [LMX adapter: document.lm2:30179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_244a6647ebe9ec62).
 
@@ -1161,9 +1161,9 @@ HTML-ссылки и встроенные объекты имеют специа
 | `width`, `height`, `hspace`, `vspace`, `align`, `border` | Размеры, отступы и оформление элемента; coords/shape задают область изображения со ссылкой. |
 | `alt`, `long_desc`, `areas` | Доступность и текстовое описание, запрет перехода/изменения размера либо возвращаемый документ/коллекция вложенного содержимого. |
 
-- [`document.dom\dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29407)
+- [`document.dom\dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29406)
 
-  **Форма вызова [`dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29407):**
+  **Форма вызова [`dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29406):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_align(input_image input_align)
@@ -1171,7 +1171,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-189) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:29400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29400)
+  Источник: [html_image_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:29399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4e59ab68e8ad3d79).
 
@@ -1179,9 +1179,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29418)
+- [`document.dom\dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29417)
 
-  **Форма вызова [`dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29418):**
+  **Форма вызова [`dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29417):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
@@ -1189,7 +1189,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-190) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:29411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29411)
+  Источник: [html_image_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:29410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_270ae065e89b3a5f).
 
@@ -1197,9 +1197,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29429)
+- [`document.dom\dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29428)
 
-  **Форма вызова [`dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29429):**
+  **Форма вызова [`dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29428):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_border(input_image input_border)
@@ -1207,7 +1207,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-191) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:29422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29422)
+  Источник: [html_image_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:29421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d67268888aa1406d).
 
@@ -1215,9 +1215,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29348)
+- [`document.dom\dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29347)
 
-  **Форма вызова [`dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29348):**
+  **Форма вызова [`dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29347):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_height(input_image input_height)
@@ -1225,7 +1225,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-196)
 
-  Источник: [html_image_element.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-62) · [LMX adapter: document.lm2:29341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29341)
+  Источник: [html_image_element.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-62) · [LMX adapter: document.lm2:29340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c5dbd08a5802f8f0).
 
@@ -1233,9 +1233,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29359)
+- [`document.dom\dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29358)
 
-  **Форма вызова [`dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29359):**
+  **Форма вызова [`dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29358):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
@@ -1243,7 +1243,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-210)
 
-  Источник: [html_image_element.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-68) · [LMX adapter: document.lm2:29352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29352)
+  Источник: [html_image_element.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-68) · [LMX adapter: document.lm2:29351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_70628f97947afbf0).
 
@@ -1251,13 +1251,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29395)
+- [`document.dom\dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29394)
 
   Получите свойство is_map.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29395):**
+  **Форма вызова [`dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29394):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
@@ -1265,7 +1265,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-259)
 
-  Источник: [html_image_element.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-252) · [html_image_element.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-86) · [LMX adapter: document.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29386)
+  Источник: [html_image_element.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-252) · [html_image_element.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-86) · [LMX adapter: document.lm2:29385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6bfc9964ffe6aa22).
 
@@ -1273,9 +1273,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29440)
+- [`document.dom\dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29439)
 
-  **Форма вызова [`dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29440):**
+  **Форма вызова [`dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29439):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
@@ -1283,7 +1283,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-192) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-44) · [LMX adapter: document.lm2:29433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29433)
+  Источник: [html_image_element.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-44) · [LMX adapter: document.lm2:29432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6a9bfbc1f91a6289).
 
@@ -1291,9 +1291,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29451)
+- [`document.dom\dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29450)
 
-  **Форма вызова [`dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29451):**
+  **Форма вызова [`dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29450):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_name(input_image input_name)
@@ -1301,7 +1301,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-188) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:29444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29444)
+  Источник: [html_image_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:29443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1bcc6c8a1584e411).
 
@@ -1309,9 +1309,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29462)
+- [`document.dom\dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29461)
 
-  **Форма вызова [`dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29462):**
+  **Форма вызова [`dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29461):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_src(input_image input_src)
@@ -1319,7 +1319,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-193) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-50) · [LMX adapter: document.lm2:29455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29455)
+  Источник: [html_image_element.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-50) · [LMX adapter: document.lm2:29454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29454)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7fbd190f9ffd8440).
 
@@ -1327,9 +1327,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29473)
+- [`document.dom\dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29472)
 
-  **Форма вызова [`dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29473):**
+  **Форма вызова [`dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29472):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
@@ -1337,7 +1337,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-194) · [тело макроса: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
 
-  Источник: [html_image_element.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-56) · [LMX adapter: document.lm2:29466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29466)
+  Источник: [html_image_element.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-56) · [LMX adapter: document.lm2:29465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2356923ddb028de1).
 
@@ -1345,9 +1345,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29370)
+- [`document.dom\dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29369)
 
-  **Форма вызова [`dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29370):**
+  **Форма вызова [`dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29369):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
@@ -1355,7 +1355,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-224)
 
-  Источник: [html_image_element.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-74) · [LMX adapter: document.lm2:29363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29363)
+  Источник: [html_image_element.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-74) · [LMX adapter: document.lm2:29362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_657f2fa93ffc765c).
 
@@ -1363,9 +1363,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29381)
+- [`document.dom\dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29380)
 
-  **Форма вызова [`dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29381):**
+  **Форма вызова [`dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29380):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_get_width(input_image input_width)
@@ -1385,7 +1385,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-238)
 
-  Источник: [html_image_element.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-80) · [LMX adapter: document.lm2:29374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29374)
+  Источник: [html_image_element.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-80) · [LMX adapter: document.lm2:29373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3b29c50e550657ae).
 
@@ -1393,9 +1393,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29270)
+- [`document.dom\dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29269)
 
-  **Форма вызова [`dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29270):**
+  **Форма вызова [`dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29269):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_align(input_image input_align)
@@ -1403,7 +1403,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-189) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:29263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29263)
+  Источник: [html_image_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:29262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e829e32044e877d7).
 
@@ -1411,9 +1411,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29281)
+- [`document.dom\dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29280)
 
-  **Форма вызова [`dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29281):**
+  **Форма вызова [`dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29280):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
@@ -1421,7 +1421,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-190) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:29274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29274)
+  Источник: [html_image_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:29273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_873a69dfdc8a3147).
 
@@ -1429,9 +1429,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29292)
+- [`document.dom\dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29291)
 
-  **Форма вызова [`dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29292):**
+  **Форма вызова [`dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29291):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_border(input_image input_border)
@@ -1439,7 +1439,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-191) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-41) · [LMX adapter: document.lm2:29285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29285)
+  Источник: [html_image_element.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-41) · [LMX adapter: document.lm2:29284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4c35775acd8e41df).
 
@@ -1447,9 +1447,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29211)
+- [`document.dom\dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29210)
 
-  **Форма вызова [`dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29211):**
+  **Форма вызова [`dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29210):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_height(input_image input_height)
@@ -1457,7 +1457,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-203)
 
-  Источник: [html_image_element.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-65) · [LMX adapter: document.lm2:29204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29204)
+  Источник: [html_image_element.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-65) · [LMX adapter: document.lm2:29203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6271f66bb712f65f).
 
@@ -1465,9 +1465,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29222)
+- [`document.dom\dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29221)
 
-  **Форма вызова [`dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29222):**
+  **Форма вызова [`dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29221):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
@@ -1475,7 +1475,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-217)
 
-  Источник: [html_image_element.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-71) · [LMX adapter: document.lm2:29215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29215)
+  Источник: [html_image_element.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-71) · [LMX adapter: document.lm2:29214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29214)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5f17c7e3146e84d0).
 
@@ -1483,13 +1483,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29258)
+- [`document.dom\dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29257)
 
   Установите свойство is_map.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29258):**
+  **Форма вызова [`dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29257):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
@@ -1497,7 +1497,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-273)
 
-  Источник: [html_image_element.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-266) · [html_image_element.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-89) · [LMX adapter: document.lm2:29249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29249)
+  Источник: [html_image_element.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-266) · [html_image_element.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-89) · [LMX adapter: document.lm2:29248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_49c47008ed6c8ad9).
 
@@ -1505,9 +1505,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29303)
+- [`document.dom\dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29302)
 
-  **Форма вызова [`dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29303):**
+  **Форма вызова [`dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29302):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
@@ -1515,7 +1515,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-192) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-47) · [LMX adapter: document.lm2:29296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29296)
+  Источник: [html_image_element.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-47) · [LMX adapter: document.lm2:29295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_44fe7d51fb490555).
 
@@ -1523,9 +1523,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29314)
+- [`document.dom\dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29313)
 
-  **Форма вызова [`dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29314):**
+  **Форма вызова [`dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29313):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_name(input_image input_name)
@@ -1533,7 +1533,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-188) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:29307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29307)
+  Источник: [html_image_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:29306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_52d897eb37042889).
 
@@ -1541,9 +1541,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29325)
+- [`document.dom\dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29324)
 
-  **Форма вызова [`dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29325):**
+  **Форма вызова [`dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29324):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_src(input_image input_src)
@@ -1551,7 +1551,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-193) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-53) · [LMX adapter: document.lm2:29318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29318)
+  Источник: [html_image_element.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-53) · [LMX adapter: document.lm2:29317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0c360c6e7ccb9466).
 
@@ -1559,9 +1559,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29336)
+- [`document.dom\dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29335)
 
-  **Форма вызова [`dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29336):**
+  **Форма вызова [`dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29335):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
@@ -1569,7 +1569,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_image_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-194) · [тело макроса: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
 
-  Источник: [html_image_element.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-59) · [LMX adapter: document.lm2:29329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29329)
+  Источник: [html_image_element.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-59) · [LMX adapter: document.lm2:29328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ba920c62b60384cb).
 
@@ -1577,9 +1577,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29233)
+- [`document.dom\dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29232)
 
-  **Форма вызова [`dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29233):**
+  **Форма вызова [`dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29232):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
@@ -1587,7 +1587,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-231)
 
-  Источник: [html_image_element.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-77) · [LMX adapter: document.lm2:29226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29226)
+  Источник: [html_image_element.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-77) · [LMX adapter: document.lm2:29225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b9fac7d69d80931e).
 
@@ -1595,9 +1595,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29244)
+- [`document.dom\dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29243)
 
-  **Форма вызова [`dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29244):**
+  **Форма вызова [`dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29243):**
 
   ```lm2
   document.dom\libdom\dom_html_image_element_set_width(input_image input_width)
@@ -1605,7 +1605,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_image_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-245)
 
-  Источник: [html_image_element.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-83) · [LMX adapter: document.lm2:29237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29237)
+  Источник: [html_image_element.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=ru#line-83) · [LMX adapter: document.lm2:29236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bf01553d280e449b).
 
@@ -1613,13 +1613,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30316)
+- [`document.dom\dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30315)
 
   Получить собственность на территории
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30316):**
+  **Форма вызова [`dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30315):**
 
   ```lm2
   document.dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
@@ -1627,7 +1627,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_map_element.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-213)
 
-  Источник: [html_map_element.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-205) · [html_map_element.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-25) · [LMX adapter: document.lm2:30307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30307)
+  Источник: [html_map_element.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-205) · [html_map_element.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-25) · [LMX adapter: document.lm2:30306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d0798b1968b3f98f).
 
@@ -1635,9 +1635,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30328)
+- [`document.dom\dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30327)
 
-  **Форма вызова [`dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30328):**
+  **Форма вызова [`dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30327):**
 
   ```lm2
   document.dom\libdom\dom_html_map_element_get_name(input_ele input_name)
@@ -1645,7 +1645,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_map_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-190) · [тело макроса: html_map_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-153)
 
-  Источник: [html_map_element.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-19) · [LMX adapter: document.lm2:30321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30321)
+  Источник: [html_map_element.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-19) · [LMX adapter: document.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6af88a98190ca9c8).
 
@@ -1653,9 +1653,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30302)
+- [`document.dom\dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30301)
 
-  **Форма вызова [`dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30302):**
+  **Форма вызова [`dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30301):**
 
   ```lm2
   document.dom\libdom\dom_html_map_element_set_name(input_ele input_name)
@@ -1663,7 +1663,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_map_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-190) · [тело макроса: html_map_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-170)
 
-  Источник: [html_map_element.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-22) · [LMX adapter: document.lm2:30295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30295)
+  Источник: [html_map_element.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=ru#line-22) · [LMX adapter: document.lm2:30294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cea96c66c5894016).
 
@@ -1681,9 +1681,9 @@ HTML-ссылки и встроенные объекты имеют специа
 | `margin_width`, `margin_height`, `frame_border`, `scrolling`, `width`, `height`, `align` | Размеры, отступы и оформление элемента; coords/shape задают область изображения со ссылкой. |
 | `long_desc`, `no_resize`, `content_document` | Доступность и текстовое описание, запрет перехода/изменения размера либо возвращаемый документ/коллекция вложенного содержимого. |
 
-- [`document.dom\dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28715)
+- [`document.dom\dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28714)
 
-  **Форма вызова [`dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28715):**
+  **Форма вызова [`dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28714):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
@@ -1691,7 +1691,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_frame_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-223)
 
-  Источник: [html_frame_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:28707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28707) · [document.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:28707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28707)
+  Источник: [html_frame_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:28706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28706) · [document.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:28706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95730103e6e00902).
 
@@ -1699,9 +1699,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28738)
+- [`document.dom\dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28737)
 
-  **Форма вызова [`dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28738):**
+  **Форма вызова [`dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28737):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
@@ -1709,7 +1709,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-218) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:28731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28731)
+  Источник: [html_frame_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9531d9e1230ee56f).
 
@@ -1717,9 +1717,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28727)
+- [`document.dom\dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28726)
 
-  **Форма вызова [`dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28727):**
+  **Форма вызова [`dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28726):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
@@ -1727,7 +1727,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-215) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:28720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28720)
+  Источник: [html_frame_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:28719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28719)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1450ffecbc2dadf2).
 
@@ -1735,9 +1735,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28749)
+- [`document.dom\dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28748)
 
-  **Форма вызова [`dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28749):**
+  **Форма вызова [`dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28748):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
@@ -1745,7 +1745,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-220) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:28742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28742)
+  Источник: [html_frame_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:28741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f4b79445e6feb6b7).
 
@@ -1753,9 +1753,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28760)
+- [`document.dom\dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28759)
 
-  **Форма вызова [`dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28760):**
+  **Форма вызова [`dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28759):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
@@ -1763,7 +1763,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-219) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:28753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28753)
+  Источник: [html_frame_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:28752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9b2558f25b1e4077).
 
@@ -1771,9 +1771,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28771)
+- [`document.dom\dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28770)
 
-  **Форма вызова [`dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28771):**
+  **Форма вызова [`dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28770):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_name(input_element input_name)
@@ -1781,7 +1781,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-216) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:28764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28764)
+  Источник: [html_frame_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:28763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cab28fb174e148d6).
 
@@ -1789,13 +1789,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28702)
+- [`document.dom\dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28701)
 
   Получите свойство no_resize.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28702):**
+  **Форма вызова [`dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28701):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
@@ -1803,7 +1803,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_frame_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-94)
 
-  Источник: [html_frame_element.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-87) · [html_frame_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:28693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28693)
+  Источник: [html_frame_element.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-87) · [html_frame_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:28692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_24cebd5d3228323e).
 
@@ -1811,9 +1811,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28782)
+- [`document.dom\dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28781)
 
-  **Форма вызова [`dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28782):**
+  **Форма вызова [`dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28781):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
@@ -1821,7 +1821,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-221) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:28775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28775)
+  Источник: [html_frame_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:28774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f78c74dc371f36d4).
 
@@ -1829,9 +1829,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28793)
+- [`document.dom\dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28792)
 
-  **Форма вызова [`dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28793):**
+  **Форма вызова [`dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28792):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_get_src(input_element input_src)
@@ -1839,7 +1839,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-217) · [тело макроса: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
 
-  Источник: [html_frame_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:28786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28786)
+  Источник: [html_frame_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:28785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7672d615ad4cd300).
 
@@ -1847,9 +1847,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28633)
+- [`document.dom\dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28632)
 
-  **Форма вызова [`dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28633):**
+  **Форма вызова [`dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28632):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
@@ -1857,7 +1857,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-218) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:28626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28626)
+  Источник: [html_frame_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:28625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_72886db98b1e9540).
 
@@ -1865,9 +1865,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28622)
+- [`document.dom\dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28621)
 
-  **Форма вызова [`dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28622):**
+  **Форма вызова [`dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28621):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
@@ -1875,7 +1875,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-215) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:28615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28615)
+  Источник: [html_frame_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:28614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a5050c28d6db130b).
 
@@ -1883,9 +1883,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28644)
+- [`document.dom\dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28643)
 
-  **Форма вызова [`dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28644):**
+  **Форма вызова [`dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28643):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
@@ -1893,7 +1893,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-220) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:28637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28637)
+  Источник: [html_frame_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:28636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5deb98598541e078).
 
@@ -1901,9 +1901,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28655)
+- [`document.dom\dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28654)
 
-  **Форма вызова [`dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28655):**
+  **Форма вызова [`dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28654):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
@@ -1911,7 +1911,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-219) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:28648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28648)
+  Источник: [html_frame_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:28647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b4d6d1af58a17167).
 
@@ -1919,9 +1919,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28666)
+- [`document.dom\dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28665)
 
-  **Форма вызова [`dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28666):**
+  **Форма вызова [`dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28665):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_name(input_element input_name)
@@ -1929,7 +1929,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-216) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:28659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28659)
+  Источник: [html_frame_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:28658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b0de56843edd022b).
 
@@ -1937,13 +1937,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28610)
+- [`document.dom\dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28609)
 
   Установите свойство no_resize.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28610):**
+  **Форма вызова [`dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28609):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
@@ -1963,7 +1963,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_frame_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-108)
 
-  Источник: [html_frame_element.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-101) · [html_frame_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:28601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28601)
+  Источник: [html_frame_element.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-101) · [html_frame_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:28600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7125bfbb82eca3ff).
 
@@ -1971,9 +1971,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28677)
+- [`document.dom\dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28676)
 
-  **Форма вызова [`dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28677):**
+  **Форма вызова [`dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28676):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
@@ -1981,7 +1981,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-221) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:28670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28670)
+  Источник: [html_frame_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:28669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9392a28ee25c092a).
 
@@ -1989,9 +1989,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28688)
+- [`document.dom\dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28687)
 
-  **Форма вызова [`dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28688):**
+  **Форма вызова [`dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28687):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_element_set_src(input_element input_src)
@@ -1999,7 +1999,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frame_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-217) · [тело макроса: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
 
-  Источник: [html_frame_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28681)
+  Источник: [html_frame_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:28680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b1c353ac0edb6c9c).
 
@@ -2007,9 +2007,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28831)
+- [`document.dom\dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28830)
 
-  **Форма вызова [`dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28831):**
+  **Форма вызова [`dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28830):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
@@ -2017,7 +2017,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frameset_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-188) · [тело макроса: html_frameset_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-150)
 
-  Источник: [html_frameset_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:28823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28823)
+  Источник: [html_frameset_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:28822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_60dbdcf2520fa3b3).
 
@@ -2025,9 +2025,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28843)
+- [`document.dom\dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28842)
 
-  **Форма вызова [`dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28843):**
+  **Форма вызова [`dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28842):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
@@ -2035,7 +2035,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frameset_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-187) · [тело макроса: html_frameset_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-150)
 
-  Источник: [html_frameset_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:28835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28835)
+  Источник: [html_frameset_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:28834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_11dbe57f0d2cd84b).
 
@@ -2043,9 +2043,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28806)
+- [`document.dom\dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28805)
 
-  **Форма вызова [`dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28806):**
+  **Форма вызова [`dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28805):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
@@ -2053,7 +2053,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frameset_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-188) · [тело макроса: html_frameset_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-167)
 
-  Источник: [html_frameset_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:28798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28798)
+  Источник: [html_frameset_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:28797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50adab5fbbfd110c).
 
@@ -2061,9 +2061,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28818)
+- [`document.dom\dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28817)
 
-  **Форма вызова [`dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28818):**
+  **Форма вызова [`dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28817):**
 
   ```lm2
   document.dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
@@ -2071,7 +2071,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_frameset_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-187) · [тело макроса: html_frameset_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-167)
 
-  Источник: [html_frameset_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:28810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28810)
+  Источник: [html_frameset_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:28809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9545585bb9ffce9a).
 
@@ -2079,9 +2079,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29111)
+- [`document.dom\dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29110)
 
-  **Форма вызова [`dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29111):**
+  **Форма вызова [`dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29110):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
@@ -2089,7 +2089,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-188) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:29104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29104)
+  Источник: [html_iframe_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:29103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50cee3c4d4c2950b).
 
@@ -2097,13 +2097,13 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29088)
+- [`document.dom\dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29087)
 
   Получите свойство content_document.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29088):**
+  **Форма вызова [`dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29087):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
@@ -2111,7 +2111,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_iframe_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-206)
 
-  Источник: [html_iframe_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-199) · [html_iframe_element.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-78) · [LMX adapter: document.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29079)
+  Источник: [html_iframe_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-199) · [html_iframe_element.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-78) · [LMX adapter: document.lm2:29078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29078)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e9d2dc7bfb2ea65d).
 
@@ -2119,9 +2119,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29122)
+- [`document.dom\dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29121)
 
-  **Форма вызова [`dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29122):**
+  **Форма вызова [`dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29121):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
@@ -2129,7 +2129,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-194) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:29115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29115)
+  Источник: [html_iframe_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:29114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_93d4605cb708bae3).
 
@@ -2137,9 +2137,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29133)
+- [`document.dom\dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29132)
 
-  **Форма вызова [`dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29133):**
+  **Форма вызова [`dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29132):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
@@ -2147,7 +2147,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-196) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29126)
+  Источник: [html_iframe_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1447aa2fc6f5762b).
 
@@ -2155,9 +2155,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29100)
+- [`document.dom\dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29099)
 
-  **Форма вызова [`dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29100):**
+  **Форма вызова [`dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29099):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
@@ -2165,7 +2165,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-187) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29093)
+  Источник: [html_iframe_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:29092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_810188a857e656bb).
 
@@ -2173,9 +2173,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29144)
+- [`document.dom\dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29143)
 
-  **Форма вызова [`dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29144):**
+  **Форма вызова [`dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29143):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
@@ -2183,7 +2183,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-192) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:29137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29137)
+  Источник: [html_iframe_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:29136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bd33570d632c5bb7).
 
@@ -2191,9 +2191,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29155)
+- [`document.dom\dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29154)
 
-  **Форма вызова [`dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29155):**
+  **Форма вызова [`dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29154):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
@@ -2201,7 +2201,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-191) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:29148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29148)
+  Источник: [html_iframe_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:29147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e4ad5a8355bccb5f).
 
@@ -2209,9 +2209,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29166)
+- [`document.dom\dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29165)
 
-  **Форма вызова [`dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29166):**
+  **Форма вызова [`dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29165):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
@@ -2219,7 +2219,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-189) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:29159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29159)
+  Источник: [html_iframe_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:29158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bb5a418e38a6c4dc).
 
@@ -2227,9 +2227,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29177)
+- [`document.dom\dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29176)
 
-  **Форма вызова [`dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29177):**
+  **Форма вызова [`dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29176):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
@@ -2237,7 +2237,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-193) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:29170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29170)
+  Источник: [html_iframe_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:29169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_88e8cb1cd59e35c6).
 
@@ -2245,9 +2245,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29188)
+- [`document.dom\dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29187)
 
-  **Форма вызова [`dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29188):**
+  **Форма вызова [`dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29187):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
@@ -2255,7 +2255,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-190) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:29181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29181)
+  Источник: [html_iframe_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:29180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_048b0649a5b819b4).
 
@@ -2263,9 +2263,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29199)
+- [`document.dom\dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29198)
 
-  **Форма вызова [`dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29199):**
+  **Форма вызова [`dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29198):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
@@ -2273,7 +2273,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-195) · [тело макроса: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
 
-  Источник: [html_iframe_element.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-72) · [LMX adapter: document.lm2:29192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29192)
+  Источник: [html_iframe_element.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-72) · [LMX adapter: document.lm2:29191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c05700b3c33bb5db).
 
@@ -2281,9 +2281,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28986)
+- [`document.dom\dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28985)
 
-  **Форма вызова [`dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28986):**
+  **Форма вызова [`dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28985):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
@@ -2291,7 +2291,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-188) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:28979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28979)
+  Источник: [html_iframe_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:28978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a6359f6226d10801).
 
@@ -2299,9 +2299,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28997)
+- [`document.dom\dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28996)
 
-  **Форма вызова [`dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28997):**
+  **Форма вызова [`dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28996):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
@@ -2309,7 +2309,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-194) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:28990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28990)
+  Источник: [html_iframe_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:28989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a1feda9872e30cb5).
 
@@ -2317,9 +2317,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29008)
+- [`document.dom\dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29007)
 
-  **Форма вызова [`dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29008):**
+  **Форма вызова [`dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29007):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
@@ -2327,7 +2327,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-196) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:29001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29001)
+  Источник: [html_iframe_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:29000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_28f2d2b90243a398).
 
@@ -2335,9 +2335,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28975)
+- [`document.dom\dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28974)
 
-  **Форма вызова [`dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28975):**
+  **Форма вызова [`dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28974):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
@@ -2345,7 +2345,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-187) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:28968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28968)
+  Источник: [html_iframe_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:28967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fe3c955b486c20e4).
 
@@ -2353,9 +2353,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29019)
+- [`document.dom\dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29018)
 
-  **Форма вызова [`dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29019):**
+  **Форма вызова [`dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29018):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
@@ -2363,7 +2363,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-192) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:29012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29012)
+  Источник: [html_iframe_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:29011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a5b74775b0491fe4).
 
@@ -2371,9 +2371,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29030)
+- [`document.dom\dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29029)
 
-  **Форма вызова [`dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29030):**
+  **Форма вызова [`dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29029):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
@@ -2381,7 +2381,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-191) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:29023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29023)
+  Источник: [html_iframe_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:29022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29022)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_64a5e0daeb352054).
 
@@ -2389,9 +2389,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29041)
+- [`document.dom\dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29040)
 
-  **Форма вызова [`dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29041):**
+  **Форма вызова [`dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29040):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
@@ -2399,7 +2399,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-189) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:29034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29034)
+  Источник: [html_iframe_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:29033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_87781663236e25e8).
 
@@ -2407,9 +2407,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29052)
+- [`document.dom\dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29051)
 
-  **Форма вызова [`dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29052):**
+  **Форма вызова [`dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29051):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
@@ -2417,7 +2417,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-193) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:29045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29045)
+  Источник: [html_iframe_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:29044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a3c3201529f8a0d5).
 
@@ -2425,9 +2425,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29063)
+- [`document.dom\dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29062)
 
-  **Форма вызова [`dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29063):**
+  **Форма вызова [`dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29062):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
@@ -2435,7 +2435,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-190) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29056)
+  Источник: [html_iframe_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_70ef1e8a7c10e6b0).
 
@@ -2443,9 +2443,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29074)
+- [`document.dom\dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29073)
 
-  **Форма вызова [`dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29074):**
+  **Форма вызова [`dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29073):**
 
   ```lm2
   document.dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
@@ -2453,7 +2453,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_iframe_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-195) · [тело макроса: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
 
-  Источник: [html_iframe_element.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:29067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29067)
+  Источник: [html_iframe_element.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:29066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-29066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_027d2b6b63600135).
 
@@ -2471,9 +2471,9 @@ HTML-ссылки и встроенные объекты имеют специа
 | `width`, `height`, `hspace`, `vspace`, `align`, `border` | Размеры, отступы и оформление элемента; coords/shape задают область изображения со ссылкой. |
 | `col`, `alt`, `tab_index`, `content_document` | Доступность и текстовое описание, запрет перехода/изменения размера либо возвращаемый документ/коллекция вложенного содержимого. |
 
-- [`document.dom\dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27307)
+- [`document.dom\dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27306)
 
-  **Форма вызова [`dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27307):**
+  **Форма вызова [`dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27306):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
@@ -2481,7 +2481,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-188) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:27300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27300)
+  Источник: [html_applet_element.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-18) · [LMX adapter: document.lm2:27299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e95fbe12f3290871).
 
@@ -2489,9 +2489,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27318)
+- [`document.dom\dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27317)
 
-  **Форма вызова [`dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27318):**
+  **Форма вызова [`dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27317):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
@@ -2499,7 +2499,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-189) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27311)
+  Источник: [html_applet_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:27310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e4277c81cb894bd6).
 
@@ -2507,9 +2507,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27329)
+- [`document.dom\dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27328)
 
-  **Форма вызова [`dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27329):**
+  **Форма вызова [`dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27328):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
@@ -2517,7 +2517,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-190) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:27322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27322)
+  Источник: [html_applet_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:27321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bc25afaabdd380c9).
 
@@ -2525,9 +2525,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27351)
+- [`document.dom\dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27350)
 
-  **Форма вызова [`dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27351):**
+  **Форма вызова [`dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27350):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
@@ -2535,7 +2535,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-191) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:27344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27344)
+  Источник: [html_applet_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:27343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_26ec02615962639b).
 
@@ -2543,9 +2543,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27340)
+- [`document.dom\dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27339)
 
-  **Форма вызова [`dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27340):**
+  **Форма вызова [`dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27339):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
@@ -2553,7 +2553,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-192) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:27333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27333)
+  Источник: [html_applet_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:27332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7a583943cfc63ab5).
 
@@ -2561,9 +2561,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27362)
+- [`document.dom\dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27361)
 
-  **Форма вызова [`dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27362):**
+  **Форма вызова [`dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27361):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
@@ -2571,7 +2571,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-193) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:27355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27355)
+  Источник: [html_applet_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:27354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_48f040743750322d).
 
@@ -2579,9 +2579,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27284)
+- [`document.dom\dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27283)
 
-  **Форма вызова [`dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27284):**
+  **Форма вызова [`dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27283):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
@@ -2589,7 +2589,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_applet_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-198)
 
-  Источник: [html_applet_element.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-73) · [LMX adapter: document.lm2:27277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27277)
+  Источник: [html_applet_element.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-73) · [LMX adapter: document.lm2:27276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_585c9fdc5a49fa5b).
 
@@ -2597,9 +2597,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27373)
+- [`document.dom\dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27372)
 
-  **Форма вызова [`dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27373):**
+  **Форма вызова [`dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27372):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
@@ -2607,7 +2607,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-194) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:27366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27366)
+  Источник: [html_applet_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:27365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8614e609e670469f).
 
@@ -2615,9 +2615,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27384)
+- [`document.dom\dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27383)
 
-  **Форма вызова [`dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27384):**
+  **Форма вызова [`dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27383):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
@@ -2625,7 +2625,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-195) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:27377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27377)
+  Источник: [html_applet_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:27376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b0bb63b174e980f5).
 
@@ -2633,9 +2633,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27295)
+- [`document.dom\dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27294)
 
-  **Форма вызова [`dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27295):**
+  **Форма вызова [`dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27294):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
@@ -2643,7 +2643,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_applet_element.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-212)
 
-  Источник: [html_applet_element.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-79) · [LMX adapter: document.lm2:27288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27288)
+  Источник: [html_applet_element.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-79) · [LMX adapter: document.lm2:27287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_67cb26c0d6c2de64).
 
@@ -2651,9 +2651,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27395)
+- [`document.dom\dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27394)
 
-  **Форма вызова [`dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27395):**
+  **Форма вызова [`dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27394):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
@@ -2673,7 +2673,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-196) · [тело макроса: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
 
-  Источник: [html_applet_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:27388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27388)
+  Источник: [html_applet_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:27387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e1ad37c830d5739a).
 
@@ -2681,9 +2681,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27184)
+- [`document.dom\dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27183)
 
-  **Форма вызова [`dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27184):**
+  **Форма вызова [`dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27183):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
@@ -2691,7 +2691,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-188) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:27177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27177)
+  Источник: [html_applet_element.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-21) · [LMX adapter: document.lm2:27176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f8e447bcad59c5c8).
 
@@ -2699,9 +2699,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27195)
+- [`document.dom\dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27194)
 
-  **Форма вызова [`dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27195):**
+  **Форма вызова [`dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27194):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
@@ -2709,7 +2709,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-189) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:27188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27188)
+  Источник: [html_applet_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:27187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e83b2d16d33e357a).
 
@@ -2717,9 +2717,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27206)
+- [`document.dom\dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27205)
 
-  **Форма вызова [`dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27206):**
+  **Форма вызова [`dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27205):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
@@ -2727,7 +2727,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-190) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:27199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27199)
+  Источник: [html_applet_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:27198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_201b8602c517d595).
 
@@ -2735,9 +2735,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27228)
+- [`document.dom\dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27227)
 
-  **Форма вызова [`dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27228):**
+  **Форма вызова [`dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27227):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
@@ -2745,7 +2745,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-191) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:27221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27221)
+  Источник: [html_applet_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:27220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1c87a0c604cf82a3).
 
@@ -2753,9 +2753,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27217)
+- [`document.dom\dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27216)
 
-  **Форма вызова [`dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27217):**
+  **Форма вызова [`dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27216):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
@@ -2763,7 +2763,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-192) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:27210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27210)
+  Источник: [html_applet_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:27209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a14110a672df7ca7).
 
@@ -2771,9 +2771,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27239)
+- [`document.dom\dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27238)
 
-  **Форма вызова [`dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27239):**
+  **Форма вызова [`dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27238):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
@@ -2781,7 +2781,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-193) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:27232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27232)
+  Источник: [html_applet_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:27231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0b1bbf46a58e38d2).
 
@@ -2789,9 +2789,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27407)
+- [`document.dom\dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27406)
 
-  **Форма вызова [`dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27407):**
+  **Форма вызова [`dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27406):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
@@ -2799,7 +2799,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_applet_element.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-205)
 
-  Источник: [html_applet_element.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-76) · [LMX adapter: document.lm2:27400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27400)
+  Источник: [html_applet_element.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-76) · [LMX adapter: document.lm2:27399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e549f659607dadfc).
 
@@ -2807,9 +2807,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27250)
+- [`document.dom\dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27249)
 
-  **Форма вызова [`dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27250):**
+  **Форма вызова [`dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27249):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
@@ -2817,7 +2817,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-194) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27243)
+  Источник: [html_applet_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c302ac4cb9e1a77b).
 
@@ -2825,9 +2825,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27261)
+- [`document.dom\dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27260)
 
-  **Форма вызова [`dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27261):**
+  **Форма вызова [`dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27260):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
@@ -2835,7 +2835,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-195) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:27254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27254)
+  Источник: [html_applet_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:27253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2d448f128c2005fc).
 
@@ -2843,9 +2843,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27418)
+- [`document.dom\dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27417)
 
-  **Форма вызова [`dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27418):**
+  **Форма вызова [`dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27417):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
@@ -2853,7 +2853,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_applet_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-219)
 
-  Источник: [html_applet_element.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-82) · [LMX adapter: document.lm2:27411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27411)
+  Источник: [html_applet_element.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-82) · [LMX adapter: document.lm2:27410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f7b45e36b30f1d71).
 
@@ -2861,9 +2861,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27272)
+- [`document.dom\dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27271)
 
-  **Форма вызова [`dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27272):**
+  **Форма вызова [`dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27271):**
 
   ```lm2
   document.dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
@@ -2871,7 +2871,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_applet_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-196) · [тело макроса: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
 
-  Источник: [html_applet_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:27265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27265)
+  Источник: [html_applet_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:27264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-27264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_033e9387b1a93a81).
 
@@ -2879,17 +2879,17 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28326)
+- [`document.dom\dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28325)
 
-  **Форма вызова [`dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28326):**
+  **Форма вызова [`dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28325):**
 
   ```lm2
   document.dom\libdom\dom_html_document_get_anchors(input_doc input_col)
   ```
 
-  **Реализация в заголовке:** [html_document.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  **Реализация в заголовке:** [html_document.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
-  Источник: [html_document.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  Источник: [html_document.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3d78ec3df0e4ddb0).
 
@@ -2897,17 +2897,17 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28332)
+- [`document.dom\dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28331)
 
-  **Форма вызова [`dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28332):**
+  **Форма вызова [`dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28331):**
 
   ```lm2
   document.dom\libdom\dom_html_document_get_applets(input_doc input_col)
   ```
 
-  **Реализация в заголовке:** [html_document.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  **Реализация в заголовке:** [html_document.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
-  Источник: [html_document.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  Источник: [html_document.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b86a4433545359bb).
 
@@ -2915,17 +2915,17 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28344)
+- [`document.dom\dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28343)
 
-  **Форма вызова [`dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28344):**
+  **Форма вызова [`dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28343):**
 
   ```lm2
   document.dom\libdom\dom_html_document_get_images(input_doc input_col)
   ```
 
-  **Реализация в заголовке:** [html_document.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  **Реализация в заголовке:** [html_document.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
-  Источник: [html_document.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+  Источник: [html_document.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4d54578bfff6911d).
 
@@ -2933,9 +2933,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30731)
+- [`document.dom\dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30730)
 
-  **Форма вызова [`dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30731):**
+  **Форма вызова [`dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30730):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_align(input_object input_align)
@@ -2943,7 +2943,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-191) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:30724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30724)
+  Источник: [html_object_element.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-30) · [LMX adapter: document.lm2:30723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a2842094c11291b9).
 
@@ -2951,9 +2951,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30742)
+- [`document.dom\dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30741)
 
-  **Форма вызова [`dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30742):**
+  **Форма вызова [`dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30741):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
@@ -2961,7 +2961,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-192) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:30735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30735)
+  Источник: [html_object_element.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-36) · [LMX adapter: document.lm2:30734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_13be4bffc367081e).
 
@@ -2969,9 +2969,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30753)
+- [`document.dom\dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30752)
 
-  **Форма вызова [`dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30753):**
+  **Форма вызова [`dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30752):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_border(input_object input_border)
@@ -2979,7 +2979,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-193) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:30746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30746)
+  Источник: [html_object_element.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-42) · [LMX adapter: document.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_398c693a057404de).
 
@@ -2987,9 +2987,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30775)
+- [`document.dom\dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30774)
 
-  **Форма вызова [`dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30775):**
+  **Форма вызова [`dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30774):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_code(input_object input_code)
@@ -2997,7 +2997,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-190) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:30768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30768)
+  Источник: [html_object_element.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-24) · [LMX adapter: document.lm2:30767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_55ede9614fdf5094).
 
@@ -3005,9 +3005,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30764)
+- [`document.dom\dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30763)
 
-  **Форма вызова [`dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30764):**
+  **Форма вызова [`dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30763):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
@@ -3015,7 +3015,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-194) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:30757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30757)
+  Источник: [html_object_element.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-48) · [LMX adapter: document.lm2:30756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_16950719823a6fa2).
 
@@ -3023,9 +3023,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30786)
+- [`document.dom\dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30785)
 
-  **Форма вызова [`dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30786):**
+  **Форма вызова [`dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30785):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
@@ -3033,7 +3033,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-195) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:30779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30779)
+  Источник: [html_object_element.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-54) · [LMX adapter: document.lm2:30778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30778)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_17f4bd675617e476).
 
@@ -3041,9 +3041,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30707)
+- [`document.dom\dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30706)
 
-  **Форма вызова [`dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30707):**
+  **Форма вызова [`dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30706):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
@@ -3051,7 +3051,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-286)
 
-  Источник: [html_object_element.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-126) · [LMX adapter: document.lm2:30699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30699) · [document.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:30699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30699)
+  Источник: [html_object_element.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-126) · [LMX adapter: document.lm2:30698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30698) · [document.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:30698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30698)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2be378bc177468d9).
 
@@ -3059,9 +3059,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30797)
+- [`document.dom\dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30796)
 
-  **Форма вызова [`dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30797):**
+  **Форма вызова [`dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30796):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_data(input_object input_data)
@@ -3069,7 +3069,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-196) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:30790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30790)
+  Источник: [html_object_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:30789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0407533a87107d31).
 
@@ -3077,9 +3077,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30694)
+- [`document.dom\dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30693)
 
-  **Форма вызова [`dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30694):**
+  **Форма вызова [`dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30693):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
@@ -3087,7 +3087,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-246)
 
-  Источник: [html_object_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:30687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30687)
+  Источник: [html_object_element.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:30686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c5c8ddff79c1b447).
 
@@ -3095,9 +3095,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30808)
+- [`document.dom\dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30807)
 
-  **Форма вызова [`dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30808):**
+  **Форма вызова [`dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30807):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_height(input_object input_height)
@@ -3105,7 +3105,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-197) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-72) · [LMX adapter: document.lm2:30801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30801)
+  Источник: [html_object_element.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-72) · [LMX adapter: document.lm2:30800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3a60761464e4e066).
 
@@ -3113,9 +3113,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30660)
+- [`document.dom\dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30659)
 
-  **Форма вызова [`dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30660):**
+  **Форма вызова [`dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30659):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
@@ -3123,7 +3123,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-204)
 
-  Источник: [html_object_element.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-108) · [LMX adapter: document.lm2:30653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30653)
+  Источник: [html_object_element.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-108) · [LMX adapter: document.lm2:30652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cfe511fbca34bd21).
 
@@ -3131,9 +3131,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30819)
+- [`document.dom\dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30818)
 
-  **Форма вызова [`dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30819):**
+  **Форма вызова [`dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30818):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_name(input_object input_name)
@@ -3141,7 +3141,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-198) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-78) · [LMX adapter: document.lm2:30812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30812)
+  Источник: [html_object_element.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-78) · [LMX adapter: document.lm2:30811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30811)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f512721edaa8532e).
 
@@ -3149,9 +3149,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30830)
+- [`document.dom\dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30829)
 
-  **Форма вызова [`dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30830):**
+  **Форма вызова [`dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30829):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
@@ -3159,7 +3159,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-199) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-84) · [LMX adapter: document.lm2:30823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30823)
+  Источник: [html_object_element.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-84) · [LMX adapter: document.lm2:30822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5c2c26b4e5336b81).
 
@@ -3167,9 +3167,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30671)
+- [`document.dom\dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30670)
 
-  **Форма вызова [`dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30671):**
+  **Форма вызова [`dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30670):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
@@ -3177,7 +3177,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-232)
 
-  Источник: [html_object_element.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-114) · [LMX adapter: document.lm2:30664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30664)
+  Источник: [html_object_element.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-114) · [LMX adapter: document.lm2:30663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d49732ad2012a1c5).
 
@@ -3185,9 +3185,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30841)
+- [`document.dom\dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30840)
 
-  **Форма вызова [`dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30841):**
+  **Форма вызова [`dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30840):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_type(input_object input_type)
@@ -3195,7 +3195,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-200) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-90) · [LMX adapter: document.lm2:30834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30834)
+  Источник: [html_object_element.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-90) · [LMX adapter: document.lm2:30833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_259e17b97aa8432f).
 
@@ -3203,9 +3203,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30852)
+- [`document.dom\dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30851)
 
-  **Форма вызова [`dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30852):**
+  **Форма вызова [`dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30851):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
@@ -3213,7 +3213,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-201) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-96) · [LMX adapter: document.lm2:30845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30845)
+  Источник: [html_object_element.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-96) · [LMX adapter: document.lm2:30844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30844)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fd53723288836a62).
 
@@ -3221,9 +3221,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30682)
+- [`document.dom\dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30681)
 
-  **Форма вызова [`dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30682):**
+  **Форма вызова [`dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30681):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
@@ -3231,7 +3231,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-218)
 
-  Источник: [html_object_element.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-120) · [LMX adapter: document.lm2:30675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30675)
+  Источник: [html_object_element.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-120) · [LMX adapter: document.lm2:30674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_545d02f402d0fe8f).
 
@@ -3239,9 +3239,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30863)
+- [`document.dom\dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30862)
 
-  **Форма вызова [`dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30863):**
+  **Форма вызова [`dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30862):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_get_width(input_object input_width)
@@ -3249,7 +3249,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-202) · [тело макроса: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
 
-  Источник: [html_object_element.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-102) · [LMX adapter: document.lm2:30856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30856)
+  Источник: [html_object_element.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-102) · [LMX adapter: document.lm2:30855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30855)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_320991ecd1590978).
 
@@ -3257,9 +3257,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30516)
+- [`document.dom\dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30515)
 
-  **Форма вызова [`dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30516):**
+  **Форма вызова [`dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30515):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_align(input_object input_align)
@@ -3267,7 +3267,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-191) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:30509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30509)
+  Источник: [html_object_element.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-33) · [LMX adapter: document.lm2:30508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_da5db566effda1d8).
 
@@ -3275,9 +3275,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30527)
+- [`document.dom\dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30526)
 
-  **Форма вызова [`dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30527):**
+  **Форма вызова [`dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30526):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
@@ -3285,7 +3285,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-192) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:30520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30520)
+  Источник: [html_object_element.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-39) · [LMX adapter: document.lm2:30519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f4fb71d98ea3ce46).
 
@@ -3293,9 +3293,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30538)
+- [`document.dom\dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30537)
 
-  **Форма вызова [`dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30538):**
+  **Форма вызова [`dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30537):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_border(input_object input_border)
@@ -3303,7 +3303,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-193) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:30531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30531)
+  Источник: [html_object_element.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-45) · [LMX adapter: document.lm2:30530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_92469c796b6ff96d).
 
@@ -3311,9 +3311,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30560)
+- [`document.dom\dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30559)
 
-  **Форма вызова [`dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30560):**
+  **Форма вызова [`dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30559):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_code(input_object input_code)
@@ -3321,7 +3321,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-190) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:30553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30553)
+  Источник: [html_object_element.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-27) · [LMX adapter: document.lm2:30552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a7215c826d99e40b).
 
@@ -3329,9 +3329,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30549)
+- [`document.dom\dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30548)
 
-  **Форма вызова [`dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30549):**
+  **Форма вызова [`dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30548):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
@@ -3339,7 +3339,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-194) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:30542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30542)
+  Источник: [html_object_element.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-51) · [LMX adapter: document.lm2:30541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30541)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_47f2b12cf3e0f2c4).
 
@@ -3347,9 +3347,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30571)
+- [`document.dom\dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30570)
 
-  **Форма вызова [`dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30571):**
+  **Форма вызова [`dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30570):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
@@ -3357,7 +3357,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-195) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:30564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30564)
+  Источник: [html_object_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:30563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8254ee7065b1c4ce).
 
@@ -3365,9 +3365,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30582)
+- [`document.dom\dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30581)
 
-  **Форма вызова [`dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30582):**
+  **Форма вызова [`dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30581):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_data(input_object input_data)
@@ -3375,7 +3375,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-196) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:30575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30575)
+  Источник: [html_object_element.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-63) · [LMX adapter: document.lm2:30574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e40494dda87b8690).
 
@@ -3383,9 +3383,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30504)
+- [`document.dom\dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30503)
 
-  **Форма вызова [`dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30504):**
+  **Форма вызова [`dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30503):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
@@ -3393,7 +3393,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-253)
 
-  Источник: [html_object_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:30497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30497)
+  Источник: [html_object_element.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-69) · [LMX adapter: document.lm2:30496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_977989ab3a244f45).
 
@@ -3401,9 +3401,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30593)
+- [`document.dom\dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30592)
 
-  **Форма вызова [`dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30593):**
+  **Форма вызова [`dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30592):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_height(input_object input_height)
@@ -3411,7 +3411,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-197) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:30586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30586)
+  Источник: [html_object_element.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:30585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d66c1efe398f7950).
 
@@ -3419,9 +3419,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30875)
+- [`document.dom\dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30874)
 
-  **Форма вызова [`dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30875):**
+  **Форма вызова [`dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30874):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
@@ -3429,7 +3429,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-211)
 
-  Источник: [html_object_element.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-111) · [LMX adapter: document.lm2:30868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30868)
+  Источник: [html_object_element.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-111) · [LMX adapter: document.lm2:30867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6d43ed3cfdb9b044).
 
@@ -3437,9 +3437,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30604)
+- [`document.dom\dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30603)
 
-  **Форма вызова [`dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30604):**
+  **Форма вызова [`dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30603):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_name(input_object input_name)
@@ -3447,7 +3447,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-198) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-81) · [LMX adapter: document.lm2:30597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30597)
+  Источник: [html_object_element.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-81) · [LMX adapter: document.lm2:30596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ff4b325b906e02b8).
 
@@ -3455,9 +3455,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30615)
+- [`document.dom\dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30614)
 
-  **Форма вызова [`dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30615):**
+  **Форма вызова [`dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30614):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
@@ -3465,7 +3465,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-199) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-87) · [LMX adapter: document.lm2:30608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30608)
+  Источник: [html_object_element.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-87) · [LMX adapter: document.lm2:30607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0f72ad3ccabdab38).
 
@@ -3473,9 +3473,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30886)
+- [`document.dom\dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30885)
 
-  **Форма вызова [`dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30886):**
+  **Форма вызова [`dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30885):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
@@ -3483,7 +3483,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-239)
 
-  Источник: [html_object_element.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-117) · [LMX adapter: document.lm2:30879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30879)
+  Источник: [html_object_element.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-117) · [LMX adapter: document.lm2:30878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_46c8aed4972cfabc).
 
@@ -3491,9 +3491,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30626)
+- [`document.dom\dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30625)
 
-  **Форма вызова [`dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30626):**
+  **Форма вызова [`dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30625):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_type(input_object input_type)
@@ -3501,7 +3501,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-200) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-93) · [LMX adapter: document.lm2:30619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30619)
+  Источник: [html_object_element.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-93) · [LMX adapter: document.lm2:30618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_130cc9f7adec57be).
 
@@ -3509,9 +3509,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30637)
+- [`document.dom\dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30636)
 
-  **Форма вызова [`dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30637):**
+  **Форма вызова [`dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30636):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
@@ -3519,7 +3519,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-201) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-99) · [LMX adapter: document.lm2:30630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30630)
+  Источник: [html_object_element.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-99) · [LMX adapter: document.lm2:30629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6cdd4867e13fad46).
 
@@ -3527,9 +3527,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30897)
+- [`document.dom\dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30896)
 
-  **Форма вызова [`dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30897):**
+  **Форма вызова [`dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30896):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
@@ -3537,7 +3537,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация C:** [html_object_element.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-225)
 
-  Источник: [html_object_element.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-123) · [LMX adapter: document.lm2:30890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30890)
+  Источник: [html_object_element.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-123) · [LMX adapter: document.lm2:30889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30889)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e894325f432c4106).
 
@@ -3545,9 +3545,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30648)
+- [`document.dom\dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30647)
 
-  **Форма вызова [`dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30648):**
+  **Форма вызова [`dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30647):**
 
   ```lm2
   document.dom\libdom\dom_html_object_element_set_width(input_object input_width)
@@ -3555,7 +3555,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_object_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-202) · [тело макроса: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
 
-  Источник: [html_object_element.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-105) · [LMX adapter: document.lm2:30641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30641)
+  Источник: [html_object_element.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=ru#line-105) · [LMX adapter: document.lm2:30640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-30640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_083c827596cc8a08).
 
@@ -3563,9 +3563,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31362)
+- [`document.dom\dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31361)
 
-  **Форма вызова [`dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31362):**
+  **Форма вызова [`dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31361):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_get_name(input_element input_name)
@@ -3573,7 +3573,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-186) · [тело макроса: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
 
-  Источник: [html_param_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:31355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31355)
+  Источник: [html_param_element.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-17) · [LMX adapter: document.lm2:31354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_686bb1682e00f2a2).
 
@@ -3581,9 +3581,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31373)
+- [`document.dom\dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31372)
 
-  **Форма вызова [`dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31373):**
+  **Форма вызова [`dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31372):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_get_type(input_element input_type)
@@ -3591,7 +3591,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-187) · [тело макроса: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
 
-  Источник: [html_param_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:31366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31366)
+  Источник: [html_param_element.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-23) · [LMX adapter: document.lm2:31365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c5e9f4f3c793d490).
 
@@ -3599,9 +3599,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31340)
+- [`document.dom\dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31339)
 
-  **Форма вызова [`dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31340):**
+  **Форма вызова [`dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31339):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_get_value(input_ele input_value)
@@ -3609,7 +3609,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-188) · [тело макроса: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
 
-  Источник: [html_param_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:31333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31333)
+  Источник: [html_param_element.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-29) · [LMX adapter: document.lm2:31332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ff15db6b376d8f6f).
 
@@ -3617,9 +3617,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31351)
+- [`document.dom\dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31350)
 
-  **Форма вызова [`dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31351):**
+  **Форма вызова [`dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31350):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
@@ -3627,7 +3627,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-189) · [тело макроса: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
 
-  Источник: [html_param_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:31344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31344)
+  Источник: [html_param_element.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-35) · [LMX adapter: document.lm2:31343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e7bd58ba8e5fd4af).
 
@@ -3635,9 +3635,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31328)
+- [`document.dom\dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31327)
 
-  **Форма вызова [`dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31328):**
+  **Форма вызова [`dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31327):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_set_name(input_element input_name)
@@ -3645,7 +3645,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-186) · [тело макроса: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
 
-  Источник: [html_param_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:31321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31321)
+  Источник: [html_param_element.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-20) · [LMX adapter: document.lm2:31320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1fa0071ee2ee6958).
 
@@ -3653,9 +3653,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31295)
+- [`document.dom\dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31294)
 
-  **Форма вызова [`dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31295):**
+  **Форма вызова [`dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31294):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_set_type(input_ele input_type)
@@ -3663,7 +3663,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-187) · [тело макроса: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
 
-  Источник: [html_param_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:31288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31288)
+  Источник: [html_param_element.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-26) · [LMX adapter: document.lm2:31287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e4a15f00f5a709c0).
 
@@ -3671,9 +3671,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31306)
+- [`document.dom\dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31305)
 
-  **Форма вызова [`dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31306):**
+  **Форма вызова [`dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31305):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_set_value(input_ele input_value)
@@ -3681,7 +3681,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-188) · [тело макроса: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
 
-  Источник: [html_param_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:31299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31299)
+  Источник: [html_param_element.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-32) · [LMX adapter: document.lm2:31298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2d0c4450e4a2e349).
 
@@ -3689,9 +3689,9 @@ HTML-ссылки и встроенные объекты имеют специа
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31317)
+- [`document.dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31316)
 
-  **Форма вызова [`dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31317):**
+  **Форма вызова [`dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31316):**
 
   ```lm2
   document.dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
@@ -3699,7 +3699,7 @@ HTML-ссылки и встроенные объекты имеют специа
 
   **Реализация через макрос:** [html_param_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-189) · [тело макроса: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
 
-  Источник: [html_param_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:31310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31310)
+  Источник: [html_param_element.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=ru#line-38) · [LMX adapter: document.lm2:31309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_248a8758a30142cf).
 

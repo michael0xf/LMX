@@ -55,15 +55,15 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_add_fixed`](../document.lm2#L24365):**
+**Форма вызова [`css_add_fixed`](../document.lm2#L24364):**
 
 ```lm2
 document.css\libcss\css_add_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+**Реализация в заголовке:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
-Источник: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+Источник: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -85,7 +85,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_content`](../document.lm2#L25497):**
+**Форма вызова [`css_computed_align_content`](../document.lm2#L25496):**
 
 ```lm2
 document.css\libcss\css_computed_align_content(input_style)
@@ -93,7 +93,7 @@ document.css\libcss\css_computed_align_content(input_style)
 
 **Реализация C:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1200)
 
-Источник: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-496) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-496) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -115,7 +115,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_items`](../document.lm2#L25502):**
+**Форма вызова [`css_computed_align_items`](../document.lm2#L25501):**
 
 ```lm2
 document.css\libcss\css_computed_align_items(input_style)
@@ -123,7 +123,7 @@ document.css\libcss\css_computed_align_items(input_style)
 
 **Реализация C:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1205)
 
-Источник: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-499) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-499) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -145,7 +145,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_self`](../document.lm2#L25507):**
+**Форма вызова [`css_computed_align_self`](../document.lm2#L25506):**
 
 ```lm2
 document.css\libcss\css_computed_align_self(input_style)
@@ -153,7 +153,7 @@ document.css\libcss\css_computed_align_self(input_style)
 
 **Реализация C:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1210)
 
-Источник: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-502) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-502) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -175,7 +175,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_attachment`](../document.lm2#L25512):**
+**Форма вызова [`css_computed_background_attachment`](../document.lm2#L25511):**
 
 ```lm2
 document.css\libcss\css_computed_background_attachment(input_style)
@@ -183,7 +183,7 @@ document.css\libcss\css_computed_background_attachment(input_style)
 
 **Реализация C:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-724)
 
-Источник: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-262) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-262) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -206,7 +206,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_color`](../document.lm2#L24546):**
+**Форма вызова [`css_computed_background_color`](../document.lm2#L24545):**
 
 ```lm2
 document.css\libcss\css_computed_background_color(input_style input_color)
@@ -214,7 +214,7 @@ document.css\libcss\css_computed_background_color(input_style input_color)
 
 **Реализация C:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-688)
 
-Источник: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-238) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-238) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -237,7 +237,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_image`](../document.lm2#L25057):**
+**Форма вызова [`css_computed_background_image`](../document.lm2#L25056):**
 
 ```lm2
 document.css\libcss\css_computed_background_image(input_style input_url)
@@ -245,7 +245,7 @@ document.css\libcss\css_computed_background_image(input_style input_url)
 
 **Реализация C:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-448)
 
-Источник: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-179) · [LMX adapter: document.lm2:25050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25050)
+Источник: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-179) · [LMX adapter: document.lm2:25049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25049)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -271,7 +271,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_position`](../document.lm2#L24945):**
+**Форма вызова [`css_computed_background_position`](../document.lm2#L24944):**
 
 ```lm2
 document.css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -279,7 +279,7 @@ document.css\libcss\css_computed_background_position(input_style input_hlength i
 
 **Реализация C:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-965)
 
-Источник: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-380) · [LMX adapter: document.lm2:24930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24930)
+Источник: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-380) · [LMX adapter: document.lm2:24929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24929)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -301,7 +301,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_repeat`](../document.lm2#L25517):**
+**Форма вызова [`css_computed_background_repeat`](../document.lm2#L25516):**
 
 ```lm2
 document.css\libcss\css_computed_background_repeat(input_style)
@@ -309,7 +309,7 @@ document.css\libcss\css_computed_background_repeat(input_style)
 
 **Реализация C:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-882)
 
-Источник: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-327) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-327) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L24552):**
+**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L24551):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -340,7 +340,7 @@ document.css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 **Реализация C:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-659)
 
-Источник: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-219) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-219) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -362,7 +362,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L25522):**
+**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L25521):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_style(input_style)
@@ -370,7 +370,7 @@ document.css\libcss\css_computed_border_bottom_style(input_style)
 
 **Реализация C:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1123)
 
-Источник: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-449) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-449) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -394,7 +394,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L24666):**
+**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L24665):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -402,7 +402,7 @@ document.css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 **Реализация C:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-436)
 
-Источник: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-171) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-171) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -424,7 +424,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_collapse`](../document.lm2#L25527):**
+**Форма вызова [`css_computed_border_collapse`](../document.lm2#L25526):**
 
 ```lm2
 document.css\libcss\css_computed_border_collapse(input_style)
@@ -432,7 +432,7 @@ document.css\libcss\css_computed_border_collapse(input_style)
 
 **Реализация C:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-729)
 
-Источник: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-265) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-265) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -455,7 +455,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_color`](../document.lm2#L24558):**
+**Форма вызова [`css_computed_border_left_color`](../document.lm2#L24557):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_color(input_style input_color)
@@ -463,7 +463,7 @@ document.css\libcss\css_computed_border_left_color(input_style input_color)
 
 **Реализация C:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-665)
 
-Источник: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-223) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-223) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -485,7 +485,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_style`](../document.lm2#L25532):**
+**Форма вызова [`css_computed_border_left_style`](../document.lm2#L25531):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_style(input_style)
@@ -493,7 +493,7 @@ document.css\libcss\css_computed_border_left_style(input_style)
 
 **Реализация C:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1128)
 
-Источник: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-452) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-452) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -517,7 +517,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_width`](../document.lm2#L24674):**
+**Форма вызова [`css_computed_border_left_width`](../document.lm2#L24673):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -525,7 +525,7 @@ document.css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 **Реализация C:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-442)
 
-Источник: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-175) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-175) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -548,7 +548,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_color`](../document.lm2#L24564):**
+**Форма вызова [`css_computed_border_right_color`](../document.lm2#L24563):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_color(input_style input_color)
@@ -556,7 +556,7 @@ document.css\libcss\css_computed_border_right_color(input_style input_color)
 
 **Реализация C:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-653)
 
-Источник: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-215) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-215) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -578,7 +578,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_style`](../document.lm2#L25537):**
+**Форма вызова [`css_computed_border_right_style`](../document.lm2#L25536):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_style(input_style)
@@ -586,7 +586,7 @@ document.css\libcss\css_computed_border_right_style(input_style)
 
 **Реализация C:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1118)
 
-Источник: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-446) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-446) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -610,7 +610,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_width`](../document.lm2#L24682):**
+**Форма вызова [`css_computed_border_right_width`](../document.lm2#L24681):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -618,7 +618,7 @@ document.css\libcss\css_computed_border_right_width(input_style input_length inp
 
 **Реализация C:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-430)
 
-Источник: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-167) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-167) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -644,7 +644,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_spacing`](../document.lm2#L24956):**
+**Форма вызова [`css_computed_border_spacing`](../document.lm2#L24955):**
 
 ```lm2
 document.css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -652,7 +652,7 @@ document.css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 **Реализация C:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-364)
 
-Источник: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-126) · [LMX adapter: document.lm2:24930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24930)
+Источник: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-126) · [LMX adapter: document.lm2:24929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24929)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -675,7 +675,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_color`](../document.lm2#L24570):**
+**Форма вызова [`css_computed_border_top_color`](../document.lm2#L24569):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_color(input_style input_color)
@@ -683,7 +683,7 @@ document.css\libcss\css_computed_border_top_color(input_style input_color)
 
 **Реализация C:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-647)
 
-Источник: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-211) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-211) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -705,7 +705,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_style`](../document.lm2#L25542):**
+**Форма вызова [`css_computed_border_top_style`](../document.lm2#L25541):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_style(input_style)
@@ -713,7 +713,7 @@ document.css\libcss\css_computed_border_top_style(input_style)
 
 **Реализация C:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1113)
 
-Источник: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-443) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-443) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -737,7 +737,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_width`](../document.lm2#L24690):**
+**Форма вызова [`css_computed_border_top_width`](../document.lm2#L24689):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -745,7 +745,7 @@ document.css\libcss\css_computed_border_top_width(input_style input_length input
 
 **Реализация C:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-424)
 
-Источник: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-163) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-163) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -769,7 +769,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_bottom`](../document.lm2#L24697):**
+**Форма вызова [`css_computed_bottom`](../document.lm2#L24696):**
 
 ```lm2
 document.css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -777,7 +777,7 @@ document.css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-560)
 
-Источник: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-203) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-203) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -799,7 +799,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_box_sizing`](../document.lm2#L25547):**
+**Форма вызова [`css_computed_box_sizing`](../document.lm2#L25546):**
 
 ```lm2
 document.css\libcss\css_computed_box_sizing(input_style)
@@ -807,7 +807,7 @@ document.css\libcss\css_computed_box_sizing(input_style)
 
 **Реализация C:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-671)
 
-Источник: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-227) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-227) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -829,7 +829,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_after`](../document.lm2#L25552):**
+**Форма вызова [`css_computed_break_after`](../document.lm2#L25551):**
 
 ```lm2
 document.css\libcss\css_computed_break_after(input_style)
@@ -837,7 +837,7 @@ document.css\libcss\css_computed_break_after(input_style)
 
 **Реализация C:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-972)
 
-Источник: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-385) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-385) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -859,7 +859,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_before`](../document.lm2#L25557):**
+**Форма вызова [`css_computed_break_before`](../document.lm2#L25556):**
 
 ```lm2
 document.css\libcss\css_computed_break_before(input_style)
@@ -867,7 +867,7 @@ document.css\libcss\css_computed_break_before(input_style)
 
 **Реализация C:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-977)
 
-Источник: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-388) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-388) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -889,7 +889,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_inside`](../document.lm2#L25562):**
+**Форма вызова [`css_computed_break_inside`](../document.lm2#L25561):**
 
 ```lm2
 document.css\libcss\css_computed_break_inside(input_style)
@@ -897,7 +897,7 @@ document.css\libcss\css_computed_break_inside(input_style)
 
 **Реализация C:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-982)
 
-Источник: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-391) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-391) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -919,7 +919,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_caption_side`](../document.lm2#L25567):**
+**Форма вызова [`css_computed_caption_side`](../document.lm2#L25566):**
 
 ```lm2
 document.css\libcss\css_computed_caption_side(input_style)
@@ -927,7 +927,7 @@ document.css\libcss\css_computed_caption_side(input_style)
 
 **Реализация C:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-734)
 
-Источник: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-268) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-268) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -949,7 +949,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clear`](../document.lm2#L25572):**
+**Форма вызова [`css_computed_clear`](../document.lm2#L25571):**
 
 ```lm2
 document.css\libcss\css_computed_clear(input_style)
@@ -957,7 +957,7 @@ document.css\libcss\css_computed_clear(input_style)
 
 **Реализация C:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-887)
 
-Источник: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-330) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-330) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -980,7 +980,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clip`](../document.lm2#L24600):**
+**Форма вызова [`css_computed_clip`](../document.lm2#L24599):**
 
 ```lm2
 document.css\libcss\css_computed_clip(input_style input_rect)
@@ -988,7 +988,7 @@ document.css\libcss\css_computed_clip(input_style input_rect)
 
 **Реализация C:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-400)
 
-Источник: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-147) · [LMX adapter: document.lm2:24593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24593)
+Источник: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-147) · [LMX adapter: document.lm2:24592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24592)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1011,7 +1011,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_color`](../document.lm2#L24576):**
+**Форма вызова [`css_computed_color`](../document.lm2#L24575):**
 
 ```lm2
 document.css\libcss\css_computed_color(input_style input_color)
@@ -1019,7 +1019,7 @@ document.css\libcss\css_computed_color(input_style input_color)
 
 **Реализация C:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-454)
 
-Источник: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-183) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-183) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1042,7 +1042,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_count`](../document.lm2#L24968):**
+**Форма вызова [`css_computed_column_count`](../document.lm2#L24967):**
 
 ```lm2
 document.css\libcss\css_computed_column_count(input_style input_column_count)
@@ -1050,7 +1050,7 @@ document.css\libcss\css_computed_column_count(input_style input_column_count)
 
 **Реализация C:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-987)
 
-Источник: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-394) · [LMX adapter: document.lm2:24961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24961)
+Источник: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-394) · [LMX adapter: document.lm2:24960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24960)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1072,7 +1072,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_fill`](../document.lm2#L25577):**
+**Форма вызова [`css_computed_column_fill`](../document.lm2#L25576):**
 
 ```lm2
 document.css\libcss\css_computed_column_fill(input_style)
@@ -1080,7 +1080,7 @@ document.css\libcss\css_computed_column_fill(input_style)
 
 **Реализация C:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-993)
 
-Источник: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-398) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-398) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1104,7 +1104,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_gap`](../document.lm2#L24705):**
+**Форма вызова [`css_computed_column_gap`](../document.lm2#L24704):**
 
 ```lm2
 document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1112,7 +1112,7 @@ document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-998)
 
-Источник: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-401) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-401) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1135,7 +1135,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L24582):**
+**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L24581):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1143,7 +1143,7 @@ document.css\libcss\css_computed_column_rule_color(input_style input_color)
 
 **Реализация C:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1010)
 
-Источник: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-405) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-405) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1165,7 +1165,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L25582):**
+**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L25581):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_style(input_style)
@@ -1173,7 +1173,7 @@ document.css\libcss\css_computed_column_rule_style(input_style)
 
 **Реализация C:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1022)
 
-Источник: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-409) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-409) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1197,7 +1197,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L24713):**
+**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L24712):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1205,7 +1205,7 @@ document.css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 **Реализация C:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1027)
 
-Источник: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-412) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-412) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1227,7 +1227,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_span`](../document.lm2#L25587):**
+**Форма вызова [`css_computed_column_span`](../document.lm2#L25586):**
 
 ```lm2
 document.css\libcss\css_computed_column_span(input_style)
@@ -1235,7 +1235,7 @@ document.css\libcss\css_computed_column_span(input_style)
 
 **Реализация C:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1041)
 
-Источник: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-416) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-416) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1259,7 +1259,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_width`](../document.lm2#L24721):**
+**Форма вызова [`css_computed_column_width`](../document.lm2#L24720):**
 
 ```lm2
 document.css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1267,7 +1267,7 @@ document.css\libcss\css_computed_column_width(input_style input_length input_uni
 
 **Реализация C:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1046)
 
-Источник: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-419) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-419) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1290,7 +1290,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_content`](../document.lm2#L25025):**
+**Форма вызова [`css_computed_content`](../document.lm2#L25024):**
 
 ```lm2
 document.css\libcss\css_computed_content(input_style input_content)
@@ -1298,7 +1298,7 @@ document.css\libcss\css_computed_content(input_style input_content)
 
 **Реализация C:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-406)
 
-Источник: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-151) · [LMX adapter: document.lm2:25017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25017)
+Источник: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-151) · [LMX adapter: document.lm2:25016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25016)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1321,7 +1321,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_increment`](../document.lm2#L25038):**
+**Форма вызова [`css_computed_counter_increment`](../document.lm2#L25037):**
 
 ```lm2
 document.css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1329,7 +1329,7 @@ document.css\libcss\css_computed_counter_increment(input_style input_counters)
 
 **Реализация C:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-382)
 
-Источник: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-135) · [LMX adapter: document.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25030)
+Источник: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-135) · [LMX adapter: document.lm2:25029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25029)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1352,7 +1352,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_reset`](../document.lm2#L25045):**
+**Форма вызова [`css_computed_counter_reset`](../document.lm2#L25044):**
 
 ```lm2
 document.css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1360,7 +1360,7 @@ document.css\libcss\css_computed_counter_reset(input_style input_counters)
 
 **Реализация C:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-388)
 
-Источник: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-139) · [LMX adapter: document.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25030)
+Источник: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-139) · [LMX adapter: document.lm2:25029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25029)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1383,7 +1383,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_cursor`](../document.lm2#L25098):**
+**Форма вызова [`css_computed_cursor`](../document.lm2#L25097):**
 
 ```lm2
 document.css\libcss\css_computed_cursor(input_style input_urls)
@@ -1391,7 +1391,7 @@ document.css\libcss\css_computed_cursor(input_style input_urls)
 
 **Реализация C:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-394)
 
-Источник: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-143) · [LMX adapter: document.lm2:25091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25091)
+Источник: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-143) · [LMX adapter: document.lm2:25090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25090)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1413,7 +1413,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_direction`](../document.lm2#L25592):**
+**Форма вызова [`css_computed_direction`](../document.lm2#L25591):**
 
 ```lm2
 document.css\libcss\css_computed_direction(input_style)
@@ -1421,7 +1421,7 @@ document.css\libcss\css_computed_direction(input_style)
 
 **Реализация C:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-739)
 
-Источник: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-271) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-271) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1444,7 +1444,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display`](../document.lm2#L24478):**
+**Форма вызова [`css_computed_display`](../document.lm2#L24477):**
 
 ```lm2
 document.css\libcss\css_computed_display(input_style input_root)
@@ -1452,7 +1452,7 @@ document.css\libcss\css_computed_display(input_style input_root)
 
 **Реализация C:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1052)
 
-Источник: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-427) · [LMX adapter: document.lm2:24471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24471)
+Источник: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-427) · [LMX adapter: document.lm2:24470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24470)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1474,7 +1474,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display_static`](../document.lm2#L25597):**
+**Форма вызова [`css_computed_display_static`](../document.lm2#L25596):**
 
 ```lm2
 document.css\libcss\css_computed_display_static(input_style)
@@ -1482,7 +1482,7 @@ document.css\libcss\css_computed_display_static(input_style)
 
 **Реализация C:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1092)
 
-Источник: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-430) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-430) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1504,7 +1504,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_empty_cells`](../document.lm2#L25602):**
+**Форма вызова [`css_computed_empty_cells`](../document.lm2#L25601):**
 
 ```lm2
 document.css\libcss\css_computed_empty_cells(input_style)
@@ -1512,7 +1512,7 @@ document.css\libcss\css_computed_empty_cells(input_style)
 
 **Реализация C:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-821)
 
-Источник: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-307) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-307) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1535,7 +1535,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L24612):**
+**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L24611):**
 
 ```lm2
 document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1543,7 +1543,7 @@ document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 **Реализация C:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-937)
 
-Источник: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-362) · [LMX adapter: document.lm2:24605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24605)
+Источник: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-362) · [LMX adapter: document.lm2:24604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24604)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1567,7 +1567,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_basis`](../document.lm2#L24729):**
+**Форма вызова [`css_computed_flex_basis`](../document.lm2#L24728):**
 
 ```lm2
 document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1575,7 +1575,7 @@ document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1215)
 
-Источник: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-505) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-505) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1597,7 +1597,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_direction`](../document.lm2#L25607):**
+**Форма вызова [`css_computed_flex_direction`](../document.lm2#L25606):**
 
 ```lm2
 document.css\libcss\css_computed_flex_direction(input_style)
@@ -1605,7 +1605,7 @@ document.css\libcss\css_computed_flex_direction(input_style)
 
 **Реализация C:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1221)
 
-Источник: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-510) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-510) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1628,7 +1628,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_grow`](../document.lm2#L24623):**
+**Форма вызова [`css_computed_flex_grow`](../document.lm2#L24622):**
 
 ```lm2
 document.css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1636,7 +1636,7 @@ document.css\libcss\css_computed_flex_grow(input_style input_number)
 
 **Реализация C:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1226)
 
-Источник: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-513) · [LMX adapter: document.lm2:24616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24616)
+Источник: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-513) · [LMX adapter: document.lm2:24615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24615)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1659,7 +1659,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L24629):**
+**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L24628):**
 
 ```lm2
 document.css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1667,7 +1667,7 @@ document.css\libcss\css_computed_flex_shrink(input_style input_number)
 
 **Реализация C:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1232)
 
-Источник: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-517) · [LMX adapter: document.lm2:24616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24616)
+Источник: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-517) · [LMX adapter: document.lm2:24615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24615)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1689,7 +1689,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L25612):**
+**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L25611):**
 
 ```lm2
 document.css\libcss\css_computed_flex_wrap(input_style)
@@ -1697,7 +1697,7 @@ document.css\libcss\css_computed_flex_wrap(input_style)
 
 **Реализация C:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1238)
 
-Источник: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-521) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-521) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1719,7 +1719,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_float`](../document.lm2#L25617):**
+**Форма вызова [`css_computed_float`](../document.lm2#L25616):**
 
 ```lm2
 document.css\libcss\css_computed_float(input_style)
@@ -1727,7 +1727,7 @@ document.css\libcss\css_computed_float(input_style)
 
 **Реализация C:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-826)
 
-Источник: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-310) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-310) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1750,7 +1750,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_family`](../document.lm2#L25075):**
+**Форма вызова [`css_computed_font_family`](../document.lm2#L25074):**
 
 ```lm2
 document.css\libcss\css_computed_font_family(input_style input_names)
@@ -1758,7 +1758,7 @@ document.css\libcss\css_computed_font_family(input_style input_names)
 
 **Реализация C:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1107)
 
-Источник: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-439) · [LMX adapter: document.lm2:25068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25068)
+Источник: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-439) · [LMX adapter: document.lm2:25067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25067)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1782,7 +1782,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_size`](../document.lm2#L24737):**
+**Форма вызова [`css_computed_font_size`](../document.lm2#L24736):**
 
 ```lm2
 document.css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1790,7 +1790,7 @@ document.css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-418)
 
-Источник: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-159) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-159) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1812,7 +1812,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_style`](../document.lm2#L25622):**
+**Форма вызова [`css_computed_font_style`](../document.lm2#L25621):**
 
 ```lm2
 document.css\libcss\css_computed_font_style(input_style)
@@ -1820,7 +1820,7 @@ document.css\libcss\css_computed_font_style(input_style)
 
 **Реализация C:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-839)
 
-Источник: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-316) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-316) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1842,7 +1842,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_variant`](../document.lm2#L25627):**
+**Форма вызова [`css_computed_font_variant`](../document.lm2#L25626):**
 
 ```lm2
 document.css\libcss\css_computed_font_variant(input_style)
@@ -1850,7 +1850,7 @@ document.css\libcss\css_computed_font_variant(input_style)
 
 **Реализация C:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1097)
 
-Источник: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-433) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-433) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1872,7 +1872,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_weight`](../document.lm2#L25632):**
+**Форма вызова [`css_computed_font_weight`](../document.lm2#L25631):**
 
 ```lm2
 document.css\libcss\css_computed_font_weight(input_style)
@@ -1880,7 +1880,7 @@ document.css\libcss\css_computed_font_weight(input_style)
 
 **Реализация C:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1133)
 
-Источник: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-455) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-455) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1908,7 +1908,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
-**Форма вызова [`css_computed_format_list_style`](../document.lm2#L24466):**
+**Форма вызова [`css_computed_format_list_style`](../document.lm2#L24465):**
 
 ```lm2
 document.css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1923,7 +1923,7 @@ document.css\libcss\css_computed_format_list_style(input_style input_value input
 
 **Реализация C:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1192)
 
-Источник: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-92) · [LMX adapter: document.lm2:24450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24450) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-104) · [LMX adapter: document.lm2:24450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24450)
+Источник: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-92) · [LMX adapter: document.lm2:24449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24449) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-104) · [LMX adapter: document.lm2:24449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24449)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1947,7 +1947,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_height`](../document.lm2#L24744):**
+**Форма вызова [`css_computed_height`](../document.lm2#L24743):**
 
 ```lm2
 document.css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1955,7 +1955,7 @@ document.css\libcss\css_computed_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-676)
 
-Источник: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-230) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-230) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -1977,7 +1977,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_justify_content`](../document.lm2#L25637):**
+**Форма вызова [`css_computed_justify_content`](../document.lm2#L25636):**
 
 ```lm2
 document.css\libcss\css_computed_justify_content(input_style)
@@ -1985,7 +1985,7 @@ document.css\libcss\css_computed_justify_content(input_style)
 
 **Реализация C:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1243)
 
-Источник: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-524) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-524) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2009,7 +2009,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_left`](../document.lm2#L24751):**
+**Форма вызова [`css_computed_left`](../document.lm2#L24750):**
 
 ```lm2
 document.css\libcss\css_computed_left(input_style input_length input_unit)
@@ -2017,7 +2017,7 @@ document.css\libcss\css_computed_left(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-598)
 
-Источник: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-207) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-207) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2043,7 +2043,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L24761):**
+**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L24760):**
 
 ```lm2
 document.css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -2051,7 +2051,7 @@ document.css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 **Реализация C:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-339)
 
-Источник: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-115) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-115) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2075,7 +2075,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_line_height`](../document.lm2#L24769):**
+**Форма вызова [`css_computed_line_height`](../document.lm2#L24768):**
 
 ```lm2
 document.css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -2083,7 +2083,7 @@ document.css\libcss\css_computed_line_height(input_style input_length input_unit
 
 **Реализация C:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-682)
 
-Источник: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-234) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-234) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2106,7 +2106,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_image`](../document.lm2#L25063):**
+**Форма вызова [`css_computed_list_style_image`](../document.lm2#L25062):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_image(input_style input_url)
@@ -2114,7 +2114,7 @@ document.css\libcss\css_computed_list_style_image(input_style input_url)
 
 **Реализация C:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-460)
 
-Источник: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-187) · [LMX adapter: document.lm2:25050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25050)
+Источник: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-187) · [LMX adapter: document.lm2:25049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25049)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2136,7 +2136,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_position`](../document.lm2#L25642):**
+**Форма вызова [`css_computed_list_style_position`](../document.lm2#L25641):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_position(input_style)
@@ -2144,7 +2144,7 @@ document.css\libcss\css_computed_list_style_position(input_style)
 
 **Реализация C:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1163)
 
-Источник: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-473) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-473) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2166,7 +2166,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_type`](../document.lm2#L25647):**
+**Форма вызова [`css_computed_list_style_type`](../document.lm2#L25646):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_type(input_style)
@@ -2174,7 +2174,7 @@ document.css\libcss\css_computed_list_style_type(input_style)
 
 **Реализация C:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1138)
 
-Источник: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-458) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-458) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2198,7 +2198,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L24777):**
+**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L24776):**
 
 ```lm2
 document.css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2206,7 +2206,7 @@ document.css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 **Реализация C:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-712)
 
-Источник: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-254) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-254) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2230,7 +2230,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_left`](../document.lm2#L24785):**
+**Форма вызова [`css_computed_margin_left`](../document.lm2#L24784):**
 
 ```lm2
 document.css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2238,7 +2238,7 @@ document.css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 **Реализация C:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-718)
 
-Источник: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-258) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-258) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2262,7 +2262,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_right`](../document.lm2#L24793):**
+**Форма вызова [`css_computed_margin_right`](../document.lm2#L24792):**
 
 ```lm2
 document.css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2270,7 +2270,7 @@ document.css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 **Реализация C:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-706)
 
-Источник: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-250) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-250) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2294,7 +2294,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_top`](../document.lm2#L24801):**
+**Форма вызова [`css_computed_margin_top`](../document.lm2#L24800):**
 
 ```lm2
 document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2302,7 +2302,7 @@ document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-700)
 
-Источник: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-246) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-246) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2326,7 +2326,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_height`](../document.lm2#L24809):**
+**Форма вызова [`css_computed_max_height`](../document.lm2#L24808):**
 
 ```lm2
 document.css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2334,7 +2334,7 @@ document.css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-744)
 
-Источник: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-274) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-274) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2358,7 +2358,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_width`](../document.lm2#L24817):**
+**Форма вызова [`css_computed_max_width`](../document.lm2#L24816):**
 
 ```lm2
 document.css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2366,7 +2366,7 @@ document.css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-750)
 
-Источник: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-278) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-278) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2390,7 +2390,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_height`](../document.lm2#L24825):**
+**Форма вызова [`css_computed_min_height`](../document.lm2#L24824):**
 
 ```lm2
 document.css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2398,7 +2398,7 @@ document.css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-844)
 
-Источник: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-319) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-319) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2422,7 +2422,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_width`](../document.lm2#L24833):**
+**Форма вызова [`css_computed_min_width`](../document.lm2#L24832):**
 
 ```lm2
 document.css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2430,7 +2430,7 @@ document.css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-863)
 
-Источник: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-323) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-323) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2453,7 +2453,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_opacity`](../document.lm2#L24640):**
+**Форма вызова [`css_computed_opacity`](../document.lm2#L24639):**
 
 ```lm2
 document.css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2461,7 +2461,7 @@ document.css\libcss\css_computed_opacity(input_style input_opacity)
 
 **Реализация C:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-931)
 
-Источник: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-358) · [LMX adapter: document.lm2:24633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24633)
+Источник: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-358) · [LMX adapter: document.lm2:24632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24632)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2484,7 +2484,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_order`](../document.lm2#L24979):**
+**Форма вызова [`css_computed_order`](../document.lm2#L24978):**
 
 ```lm2
 document.css\libcss\css_computed_order(input_style input_order)
@@ -2492,7 +2492,7 @@ document.css\libcss\css_computed_order(input_style input_order)
 
 **Реализация C:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1248)
 
-Источник: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-527) · [LMX adapter: document.lm2:24972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24972)
+Источник: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-527) · [LMX adapter: document.lm2:24971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24971)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2515,7 +2515,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_orphans`](../document.lm2#L24990):**
+**Форма вызова [`css_computed_orphans`](../document.lm2#L24989):**
 
 ```lm2
 document.css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2523,7 +2523,7 @@ document.css\libcss\css_computed_orphans(input_style input_orphans)
 
 **Реализация C:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1188)
 
-Источник: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-488) · [LMX adapter: document.lm2:24983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24983)
+Источник: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-488) · [LMX adapter: document.lm2:24982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24982)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2546,7 +2546,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_color`](../document.lm2#L24588):**
+**Форма вызова [`css_computed_outline_color`](../document.lm2#L24587):**
 
 ```lm2
 document.css\libcss\css_computed_outline_color(input_style input_color)
@@ -2554,7 +2554,7 @@ document.css\libcss\css_computed_outline_color(input_style input_color)
 
 **Реализация C:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-345)
 
-Источник: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-119) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+Источник: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-119) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24538)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2576,7 +2576,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_style`](../document.lm2#L25652):**
+**Форма вызова [`css_computed_outline_style`](../document.lm2#L25651):**
 
 ```lm2
 document.css\libcss\css_computed_outline_style(input_style)
@@ -2584,7 +2584,7 @@ document.css\libcss\css_computed_outline_style(input_style)
 
 **Реализация C:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1143)
 
-Источник: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-461) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-461) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2608,7 +2608,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_width`](../document.lm2#L24841):**
+**Форма вызова [`css_computed_outline_width`](../document.lm2#L24840):**
 
 ```lm2
 document.css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2616,7 +2616,7 @@ document.css\libcss\css_computed_outline_width(input_style input_length input_un
 
 **Реализация C:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-351)
 
-Источник: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-122) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-122) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2638,7 +2638,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_x`](../document.lm2#L25657):**
+**Форма вызова [`css_computed_overflow_x`](../document.lm2#L25656):**
 
 ```lm2
 document.css\libcss\css_computed_overflow_x(input_style)
@@ -2646,7 +2646,7 @@ document.css\libcss\css_computed_overflow_x(input_style)
 
 **Реализация C:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-916)
 
-Источник: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-349) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-349) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2668,7 +2668,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_y`](../document.lm2#L25662):**
+**Форма вызова [`css_computed_overflow_y`](../document.lm2#L25661):**
 
 ```lm2
 document.css\libcss\css_computed_overflow_y(input_style)
@@ -2676,7 +2676,7 @@ document.css\libcss\css_computed_overflow_y(input_style)
 
 **Реализация C:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-921)
 
-Источник: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-352) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-352) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2700,7 +2700,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L24849):**
+**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L24848):**
 
 ```lm2
 document.css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2708,7 +2708,7 @@ document.css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 **Реализация C:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-904)
 
-Источник: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-341) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-341) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2732,7 +2732,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_left`](../document.lm2#L24857):**
+**Форма вызова [`css_computed_padding_left`](../document.lm2#L24856):**
 
 ```lm2
 document.css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2740,7 +2740,7 @@ document.css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 **Реализация C:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-910)
 
-Источник: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-345) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-345) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2764,7 +2764,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_right`](../document.lm2#L24865):**
+**Форма вызова [`css_computed_padding_right`](../document.lm2#L24864):**
 
 ```lm2
 document.css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2772,7 +2772,7 @@ document.css\libcss\css_computed_padding_right(input_style input_length input_un
 
 **Реализация C:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-898)
 
-Источник: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-337) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-337) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2796,7 +2796,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_top`](../document.lm2#L24873):**
+**Форма вызова [`css_computed_padding_top`](../document.lm2#L24872):**
 
 ```lm2
 document.css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2804,7 +2804,7 @@ document.css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 **Реализация C:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-892)
 
-Источник: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-333) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-333) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2826,7 +2826,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_after`](../document.lm2#L25667):**
+**Форма вызова [`css_computed_page_break_after`](../document.lm2#L25666):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_after(input_style)
@@ -2834,7 +2834,7 @@ document.css\libcss\css_computed_page_break_after(input_style)
 
 **Реализация C:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1173)
 
-Источник: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-479) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-479) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2856,7 +2856,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_before`](../document.lm2#L25672):**
+**Форма вызова [`css_computed_page_break_before`](../document.lm2#L25671):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_before(input_style)
@@ -2864,7 +2864,7 @@ document.css\libcss\css_computed_page_break_before(input_style)
 
 **Реализация C:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1178)
 
-Источник: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-482) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-482) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2886,7 +2886,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L25677):**
+**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L25676):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_inside(input_style)
@@ -2894,7 +2894,7 @@ document.css\libcss\css_computed_page_break_inside(input_style)
 
 **Реализация C:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1183)
 
-Источник: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-485) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-485) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2916,7 +2916,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_position`](../document.lm2#L25682):**
+**Форма вызова [`css_computed_position`](../document.lm2#L25681):**
 
 ```lm2
 document.css\libcss\css_computed_position(input_style)
@@ -2924,7 +2924,7 @@ document.css\libcss\css_computed_position(input_style)
 
 **Реализация C:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-926)
 
-Источник: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-355) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-355) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2947,7 +2947,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_quotes`](../document.lm2#L25087):**
+**Форма вызова [`css_computed_quotes`](../document.lm2#L25086):**
 
 ```lm2
 document.css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2955,7 +2955,7 @@ document.css\libcss\css_computed_quotes(input_style input_quotes)
 
 **Реализация C:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-466)
 
-Источник: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-191) · [LMX adapter: document.lm2:25079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25079)
+Источник: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-191) · [LMX adapter: document.lm2:25078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25078)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -2979,7 +2979,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_right`](../document.lm2#L24880):**
+**Форма вызова [`css_computed_right`](../document.lm2#L24879):**
 
 ```lm2
 document.css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2987,7 +2987,7 @@ document.css\libcss\css_computed_right(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-511)
 
-Источник: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-199) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-199) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3011,7 +3011,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_row_gap`](../document.lm2#L24887):**
+**Форма вызова [`css_computed_row_gap`](../document.lm2#L24886):**
 
 ```lm2
 document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -3019,7 +3019,7 @@ document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1004)
 
-Источник: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-423) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-423) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3042,7 +3042,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L24651):**
+**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L24650):**
 
 ```lm2
 document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -3050,7 +3050,7 @@ document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 **Реализация C:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-943)
 
-Источник: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-366) · [LMX adapter: document.lm2:24644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24644)
+Источник: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-366) · [LMX adapter: document.lm2:24643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24643)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3077,7 +3077,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_computed_style_compose`](../document.lm2#L24445):**
+**Форма вызова [`css_computed_style_compose`](../document.lm2#L24444):**
 
 ```lm2
 document.css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -3092,7 +3092,7 @@ pre: `parent` — полностью составленный стиль (поэ
 
 **Реализация C:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-296)
 
-Источник: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-82) · [LMX adapter: document.lm2:24432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24432) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283)
+Источник: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-82) · [LMX adapter: document.lm2:24431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24431) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3116,7 +3116,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_computed_style_destroy`](../document.lm2#L25778):**
+**Форма вызова [`css_computed_style_destroy`](../document.lm2#L25777):**
 
 ```lm2
 document.css\libcss\css_computed_style_destroy(input_style)
@@ -3124,7 +3124,7 @@ document.css\libcss\css_computed_style_destroy(input_style)
 
 **Реализация C:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-107)
 
-Источник: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-80) · [LMX adapter: document.lm2:25771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25771)
+Источник: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-80) · [LMX adapter: document.lm2:25770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25770)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3146,7 +3146,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_table_layout`](../document.lm2#L25687):**
+**Форма вызова [`css_computed_table_layout`](../document.lm2#L25686):**
 
 ```lm2
 document.css\libcss\css_computed_table_layout(input_style)
@@ -3154,7 +3154,7 @@ document.css\libcss\css_computed_table_layout(input_style)
 
 **Реализация C:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1148)
 
-Источник: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-464) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-464) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3176,7 +3176,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_align`](../document.lm2#L25692):**
+**Форма вызова [`css_computed_text_align`](../document.lm2#L25691):**
 
 ```lm2
 document.css\libcss\css_computed_text_align(input_style)
@@ -3184,7 +3184,7 @@ document.css\libcss\css_computed_text_align(input_style)
 
 **Реализация C:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1168)
 
-Источник: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-476) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-476) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3206,7 +3206,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_decoration`](../document.lm2#L25697):**
+**Форма вызова [`css_computed_text_decoration`](../document.lm2#L25696):**
 
 ```lm2
 document.css\libcss\css_computed_text_decoration(input_style)
@@ -3214,7 +3214,7 @@ document.css\libcss\css_computed_text_decoration(input_style)
 
 **Реализация C:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1102)
 
-Источник: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-436) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-436) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3238,7 +3238,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_indent`](../document.lm2#L24895):**
+**Форма вызова [`css_computed_text_indent`](../document.lm2#L24894):**
 
 ```lm2
 document.css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3246,7 +3246,7 @@ document.css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 **Реализация C:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-954)
 
-Источник: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-373) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-373) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3268,7 +3268,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_transform`](../document.lm2#L25702):**
+**Форма вызова [`css_computed_text_transform`](../document.lm2#L25701):**
 
 ```lm2
 document.css\libcss\css_computed_text_transform(input_style)
@@ -3276,7 +3276,7 @@ document.css\libcss\css_computed_text_transform(input_style)
 
 **Реализация C:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-949)
 
-Источник: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-370) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-370) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3300,7 +3300,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_top`](../document.lm2#L24902):**
+**Форма вызова [`css_computed_top`](../document.lm2#L24901):**
 
 ```lm2
 document.css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3308,7 +3308,7 @@ document.css\libcss\css_computed_top(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-472)
 
-Источник: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-195) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-195) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3330,7 +3330,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L25707):**
+**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L25706):**
 
 ```lm2
 document.css\libcss\css_computed_unicode_bidi(input_style)
@@ -3338,7 +3338,7 @@ document.css\libcss\css_computed_unicode_bidi(input_style)
 
 **Реализация C:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1153)
 
-Источник: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-467) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-467) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3362,7 +3362,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_vertical_align`](../document.lm2#L24910):**
+**Форма вызова [`css_computed_vertical_align`](../document.lm2#L24909):**
 
 ```lm2
 document.css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3370,7 +3370,7 @@ document.css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 **Реализация C:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-412)
 
-Источник: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-155) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-155) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3392,7 +3392,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_visibility`](../document.lm2#L25712):**
+**Форма вызова [`css_computed_visibility`](../document.lm2#L25711):**
 
 ```lm2
 document.css\libcss\css_computed_visibility(input_style)
@@ -3412,7 +3412,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [computed.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1158)
 
-Источник: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-470) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-470) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3434,7 +3434,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_white_space`](../document.lm2#L25717):**
+**Форма вызова [`css_computed_white_space`](../document.lm2#L25716):**
 
 ```lm2
 document.css\libcss\css_computed_white_space(input_style)
@@ -3442,7 +3442,7 @@ document.css\libcss\css_computed_white_space(input_style)
 
 **Реализация C:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-960)
 
-Источник: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-377) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-377) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3465,7 +3465,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_widows`](../document.lm2#L25001):**
+**Форма вызова [`css_computed_widows`](../document.lm2#L25000):**
 
 ```lm2
 document.css\libcss\css_computed_widows(input_style input_widows)
@@ -3473,7 +3473,7 @@ document.css\libcss\css_computed_widows(input_style input_widows)
 
 **Реализация C:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1194)
 
-Источник: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-492) · [LMX adapter: document.lm2:24994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24994)
+Источник: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-492) · [LMX adapter: document.lm2:24993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24993)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3497,7 +3497,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_width`](../document.lm2#L24917):**
+**Форма вызова [`css_computed_width`](../document.lm2#L24916):**
 
 ```lm2
 document.css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3505,7 +3505,7 @@ document.css\libcss\css_computed_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-807)
 
-Источник: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-304) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-304) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3532,7 +3532,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 **Результат:** CSS_WIDTH_SET или CSS_WIDTH_AUTO.
 
-**Форма вызова [`css_computed_width_px`](../document.lm2#L24534):**
+**Форма вызова [`css_computed_width_px`](../document.lm2#L24533):**
 
 ```lm2
 document.css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3561,7 +3561,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-756)
 
-Источник: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-282) · [LMX adapter: document.lm2:24521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24521) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-298) · [LMX adapter: document.lm2:24521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24521)
+Источник: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-282) · [LMX adapter: document.lm2:24520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24520) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-298) · [LMX adapter: document.lm2:24520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24520)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3585,7 +3585,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_word_spacing`](../document.lm2#L24925):**
+**Форма вызова [`css_computed_word_spacing`](../document.lm2#L24924):**
 
 ```lm2
 document.css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3593,7 +3593,7 @@ document.css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 **Реализация C:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-371)
 
-Источник: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-131) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+Источник: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-131) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24655)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3615,7 +3615,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_writing_mode`](../document.lm2#L25722):**
+**Форма вызова [`css_computed_writing_mode`](../document.lm2#L25721):**
 
 ```lm2
 document.css\libcss\css_computed_writing_mode(input_style)
@@ -3623,7 +3623,7 @@ document.css\libcss\css_computed_writing_mode(input_style)
 
 **Реализация C:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-377)
 
-Источник: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-313) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+Источник: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-313) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25491)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3646,7 +3646,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_z_index`](../document.lm2#L25012):**
+**Форма вызова [`css_computed_z_index`](../document.lm2#L25011):**
 
 ```lm2
 document.css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3654,7 +3654,7 @@ document.css\libcss\css_computed_z_index(input_style input_z_index)
 
 **Реализация C:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-694)
 
-Источник: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-242) · [LMX adapter: document.lm2:25005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25005)
+Источник: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-242) · [LMX adapter: document.lm2:25004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25004)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3677,15 +3677,15 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_divide_fixed`](../document.lm2#L24371):**
+**Форма вызова [`css_divide_fixed`](../document.lm2#L24370):**
 
 ```lm2
 document.css\libcss\css_divide_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+**Реализация в заголовке:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
-Источник: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+Источник: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3709,7 +3709,7 @@ const char * css_error_to_string ( css_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`css_error_to_string`](../document.lm2#L24415):**
+**Форма вызова [`css_error_to_string`](../document.lm2#L24414):**
 
 ```lm2
 document.css\libcss\css_error_to_string(input_error)
@@ -3724,7 +3724,7 @@ document.css\libcss\css_error_to_string(input_error)
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-32) · [LMX adapter: document.lm2:24408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24408) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-33) · [LMX adapter: document.lm2:24408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24408)
+Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-32) · [LMX adapter: document.lm2:24407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24407) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-33) · [LMX adapter: document.lm2:24407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24407)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3746,15 +3746,15 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_float_to_fixed`](../document.lm2#L24393):**
+**Форма вызова [`css_float_to_fixed`](../document.lm2#L24392):**
 
 ```lm2
 document.css\libcss\css_float_to_fixed(input_a)
 ```
 
-**Реализация в заголовке:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [LMX adapter: document.lm2:24388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24388)
+**Реализация в заголовке:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [LMX adapter: document.lm2:24387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24387)
 
-Источник: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [LMX adapter: document.lm2:24388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24388)
+Источник: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [LMX adapter: document.lm2:24387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24387)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3779,7 +3779,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L25126):**
+**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L25125):**
 
 ```lm2
 document.css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3799,7 +3799,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [font_face.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-152)
 
-Источник: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-60) · [LMX adapter: document.lm2:25117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25117)
+Источник: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-60) · [LMX adapter: document.lm2:25116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25116)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3823,7 +3823,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_style_e
 
-**Форма вызова [`css_font_face_font_style`](../document.lm2#L25735):**
+**Форма вызова [`css_font_face_font_style`](../document.lm2#L25734):**
 
 ```lm2
 document.css\libcss\css_font_face_font_style(input_font_face)
@@ -3831,7 +3831,7 @@ document.css\libcss\css_font_face_font_style(input_font_face)
 
 **Реализация C:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-128)
 
-Источник: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-72) · [LMX adapter: document.lm2:25727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25727) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122)
+Источник: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-72) · [LMX adapter: document.lm2:25726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25726) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3855,7 +3855,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_weight_e
 
-**Форма вызова [`css_font_face_font_weight`](../document.lm2#L25743):**
+**Форма вызова [`css_font_face_font_weight`](../document.lm2#L25742):**
 
 ```lm2
 document.css\libcss\css_font_face_font_weight(input_font_face)
@@ -3863,7 +3863,7 @@ document.css\libcss\css_font_face_font_weight(input_font_face)
 
 **Реализация C:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-139)
 
-Источник: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-73) · [LMX adapter: document.lm2:25727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25727) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133)
+Источник: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-73) · [LMX adapter: document.lm2:25726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25726) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3888,7 +3888,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L25112):**
+**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L25111):**
 
 ```lm2
 document.css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3896,7 +3896,7 @@ document.css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 **Реализация C:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-111)
 
-Источник: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-56) · [LMX adapter: document.lm2:25103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25103) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103)
+Источник: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-56) · [LMX adapter: document.lm2:25102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25102) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3922,7 +3922,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_src`](../document.lm2#L25158):**
+**Форма вызова [`css_font_face_get_src`](../document.lm2#L25157):**
 
 ```lm2
 document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3930,7 +3930,7 @@ document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 **Реализация C:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-171)
 
-Источник: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-62) · [LMX adapter: document.lm2:25147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25147) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-177)
+Источник: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-62) · [LMX adapter: document.lm2:25146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25146) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-177)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3954,7 +3954,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Результат:** format, если он указан
 
-**Форма вызова [`css_font_face_src_format`](../document.lm2#L25755):**
+**Форма вызова [`css_font_face_src_format`](../document.lm2#L25754):**
 
 ```lm2
 document.css\libcss\css_font_face_src_format(input_src)
@@ -3962,7 +3962,7 @@ document.css\libcss\css_font_face_src_format(input_src)
 
 **Реализация C:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-223)
 
-Источник: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-70) · [LMX adapter: document.lm2:25748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25748)
+Источник: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-70) · [LMX adapter: document.lm2:25747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25747)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -3987,7 +3987,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25142):**
+**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25141):**
 
 ```lm2
 document.css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -4002,7 +4002,7 @@ document.css\libcss\css_font_face_src_get_location(input_src input_location)
 
 **Реализация C:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-194)
 
-Источник: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-65) · [LMX adapter: document.lm2:25131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25131) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182)
+Источник: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-65) · [LMX adapter: document.lm2:25130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25130) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4026,7 +4026,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Результат:** type местоположения
 
-**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L25766):**
+**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L25765):**
 
 ```lm2
 document.css\libcss\css_font_face_src_location_type(input_src)
@@ -4034,7 +4034,7 @@ document.css\libcss\css_font_face_src_location_type(input_src)
 
 **Реализация C:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-211)
 
-Источник: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-68) · [LMX adapter: document.lm2:25759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25759)
+Источник: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-68) · [LMX adapter: document.lm2:25758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25758)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4056,15 +4056,15 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_int_to_fixed`](../document.lm2#L24403):**
+**Форма вызова [`css_int_to_fixed`](../document.lm2#L24402):**
 
 ```lm2
 document.css\libcss\css_int_to_fixed(input_a)
 ```
 
-**Реализация в заголовке:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [LMX adapter: document.lm2:24398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24398)
+**Реализация в заголовке:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [LMX adapter: document.lm2:24397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24397)
 
-Источник: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [LMX adapter: document.lm2:24398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24398)
+Источник: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [LMX adapter: document.lm2:24397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24397)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4093,7 +4093,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25341):**
+**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25340):**
 
 ```lm2
 document.css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -4117,7 +4117,7 @@ document.css\libcss\css_libcss_node_data_handler(input_handler input_action inpu
 
 **Реализация C:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-184)
 
-Источник: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-171) · [LMX adapter: document.lm2:25327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25327) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-198) · [LMX adapter: document.lm2:25327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25327)
+Источник: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-171) · [LMX adapter: document.lm2:25326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25326) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-198) · [LMX adapter: document.lm2:25326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25326)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4140,15 +4140,15 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_multiply_fixed`](../document.lm2#L24377):**
+**Форма вызова [`css_multiply_fixed`](../document.lm2#L24376):**
 
 ```lm2
 document.css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+**Реализация в заголовке:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
-Источник: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+Источник: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4172,7 +4172,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Результат:** Значение округляется до целого числа.
 
-**Форма вызова [`css_round_fixed`](../document.lm2#L24427):**
+**Форма вызова [`css_round_fixed`](../document.lm2#L24426):**
 
 ```lm2
 document.css\libcss\css_round_fixed(input_value)
@@ -4200,9 +4200,9 @@ ReadCssRoundFixed:
 
 </details>
 
-**Реализация в заголовке:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24420)
+**Реализация в заголовке:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24419)
 
-Источник: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-157) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24420) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24420)
+Источник: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-157) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24419) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24419)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4229,7 +4229,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L25254):**
+**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L25253):**
 
 ```lm2
 document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -4237,7 +4237,7 @@ document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 **Реализация C:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-309)
 
-Источник: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-205) · [LMX adapter: document.lm2:25241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25241)
+Источник: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-205) · [LMX adapter: document.lm2:25240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25240)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4262,7 +4262,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L25306):**
+**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L25305):**
 
 ```lm2
 document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -4270,7 +4270,7 @@ document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 **Реализация C:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-428)
 
-Источник: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-214) · [LMX adapter: document.lm2:25297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25297)
+Источник: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-214) · [LMX adapter: document.lm2:25296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25296)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4294,7 +4294,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_create`](../document.lm2#L25858):**
+**Форма вызова [`css_select_ctx_create`](../document.lm2#L25857):**
 
 ```lm2
 document.css\libcss\css_select_ctx_create(input_result)
@@ -4314,7 +4314,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [select.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-240)
 
-Источник: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-202) · [LMX adapter: document.lm2:25851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25851)
+Источник: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-202) · [LMX adapter: document.lm2:25850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25850)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4338,7 +4338,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L25790):**
+**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L25789):**
 
 ```lm2
 document.css\libcss\css_select_ctx_destroy(input_ctx)
@@ -4346,7 +4346,7 @@ document.css\libcss\css_select_ctx_destroy(input_ctx)
 
 **Реализация C:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-276)
 
-Источник: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-203) · [LMX adapter: document.lm2:25783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25783)
+Источник: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-203) · [LMX adapter: document.lm2:25782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25782)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4372,7 +4372,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L25322):**
+**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L25321):**
 
 ```lm2
 document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -4380,7 +4380,7 @@ document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 **Реализация C:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-446)
 
-Источник: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-215) · [LMX adapter: document.lm2:25311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25311)
+Источник: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-215) · [LMX adapter: document.lm2:25310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25310)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4408,7 +4408,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L25274):**
+**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L25273):**
 
 ```lm2
 document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -4416,7 +4416,7 @@ document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 **Реализация C:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-330)
 
-Источник: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-208) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25259)
+Источник: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-208) · [LMX adapter: document.lm2:25258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25258)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4441,7 +4441,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L25236):**
+**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L25235):**
 
 ```lm2
 document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4449,7 +4449,7 @@ document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 **Реализация C:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-394)
 
-Источник: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-211) · [LMX adapter: document.lm2:25227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25227)
+Источник: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-211) · [LMX adapter: document.lm2:25226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25226)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4476,7 +4476,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_default_style`](../document.lm2#L25292):**
+**Форма вызова [`css_select_default_style`](../document.lm2#L25291):**
 
 ```lm2
 document.css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4484,7 +4484,7 @@ document.css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 **Реализация C:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-507)
 
-Источник: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-218) · [LMX adapter: document.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25279)
+Источник: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-218) · [LMX adapter: document.lm2:25278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25278)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4512,7 +4512,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces`](../document.lm2#L25222):**
+**Форма вызова [`css_select_font_faces`](../document.lm2#L25221):**
 
 ```lm2
 document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4520,7 +4520,7 @@ document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 **Реализация C:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1567)
 
-Источник: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-228) · [LMX adapter: document.lm2:25207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25207)
+Источник: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-228) · [LMX adapter: document.lm2:25206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25206)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4544,7 +4544,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L25802):**
+**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L25801):**
 
 ```lm2
 document.css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4564,7 +4564,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [select.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1676)
 
-Источник: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-233) · [LMX adapter: document.lm2:25795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25795)
+Источник: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-233) · [LMX adapter: document.lm2:25794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25794)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4588,7 +4588,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_results_destroy`](../document.lm2#L25814):**
+**Форма вызова [`css_select_results_destroy`](../document.lm2#L25813):**
 
 ```lm2
 document.css\libcss\css_select_results_destroy(input_results)
@@ -4596,7 +4596,7 @@ document.css\libcss\css_select_results_destroy(input_results)
 
 **Реализация C:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1540)
 
-Источник: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-226) · [LMX adapter: document.lm2:25807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25807)
+Источник: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-226) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25806)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4632,7 +4632,7 @@ css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit
 
 Этот двухэтапный подход к вычислению стиля позволяет клиенту сохранять частично вычисленный стиль и эффективно обновлять полностью вычисленный стиль узла при изменении макета.
 
-**Форма вызова [`css_select_style`](../document.lm2#L25202):**
+**Форма вызова [`css_select_style`](../document.lm2#L25201):**
 
 ```lm2
 document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4640,7 +4640,7 @@ document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 **Реализация C:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1255)
 
-Источник: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-221) · [LMX adapter: document.lm2:25177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25177)
+Источник: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-221) · [LMX adapter: document.lm2:25176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25176)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4666,7 +4666,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L25384):**
+**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L25383):**
 
 ```lm2
 document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4674,7 +4674,7 @@ document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 **Реализация C:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-314)
 
-Источник: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-142) · [LMX adapter: document.lm2:25373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25373)
+Источник: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-142) · [LMX adapter: document.lm2:25372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25372)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4692,31 +4692,31 @@ CssStylesheet:
     return: int
     run:
         text :[]char "h1 { color: red; font-size: 20px; }\0"
-        CssNative.Parameters: options
-        Standard\memset(@options, 0, sizeof(options))
+        netsurf_extra_libcss.Parameters: options
+        standard.memset(@options, 0, sizeof(options))
         sheet :@document.css\libcss\css_stylesheet
         context :@document.css\libcss\css_select_ctx
         size_t: before after
         count :uint32_t
-        options\params_version := CssNative.CSS_STYLESHEET_PARAMS_VERSION_1()
-        options\level := CssNative.CSS_LEVEL_21()
+        options\params_version := netsurf_extra_libcss.CSS_STYLESHEET_PARAMS_VERSION_1()
+        options\level := netsurf_extra_libcss.CSS_LEVEL_21()
         options\charset := "UTF-8"
         options\url := "fixture.css"
-        options\resolve := CssNative.resolveUrlCallback()
-        Standard\assert(document.css\css_stylesheet_create(@options, @sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_size(sheet, @before) = CssNative.CSS_OK())
-        status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
-        Standard\assert(status = CssNative.CSS_OK() || status = CssNative.CSS_NEEDDATA())
-        Standard\assert(document.css\css_stylesheet_data_done(sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_size(sheet, @after) = CssNative.CSS_OK() && after > before)
-        Standard\assert(document.css\css_select_ctx_create(@context) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_append_sheet(context, sheet, CssNative.CSS_ORIGIN_AUTHOR(), 0) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative.CSS_OK() && count = 1)
-        Standard\assert(document.css\css_select_ctx_remove_sheet(context, sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative.CSS_OK() && count = 0)
-        Standard\assert(document.css\css_select_ctx_destroy(context) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_destroy(sheet) = CssNative.CSS_OK())
-        Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
+        options\resolve := netsurf_extra_libcss.resolveUrlCallback()
+        standard.assert(document.css\css_stylesheet_create(@options, @sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_size(sheet, @before) = netsurf_extra_libcss.CSS_OK())
+        status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), standard.strlen(@text[0]))
+        standard.assert(status = netsurf_extra_libcss.CSS_OK() || status = netsurf_extra_libcss.CSS_NEEDDATA())
+        standard.assert(document.css\css_stylesheet_data_done(sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_size(sheet, @after) = netsurf_extra_libcss.CSS_OK() && after > before)
+        standard.assert(document.css\css_select_ctx_create(@context) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_append_sheet(context, sheet, netsurf_extra_libcss.CSS_ORIGIN_AUTHOR(), 0) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_count_sheets(context, @count) = netsurf_extra_libcss.CSS_OK() && count = 1)
+        standard.assert(document.css\css_select_ctx_remove_sheet(context, sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_count_sheets(context, @count) = netsurf_extra_libcss.CSS_OK() && count = 0)
+        standard.assert(document.css\css_select_ctx_destroy(context) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_destroy(sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.puts("CSS rule parsed; cascade sheet count: 1 -> 0")
         return: 0
 ```
 
@@ -4745,7 +4745,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
-**Форма вызова [`css_stylesheet_create`](../document.lm2#L25172):**
+**Форма вызова [`css_stylesheet_create`](../document.lm2#L25171):**
 
 ```lm2
 document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4753,7 +4753,7 @@ document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 **Реализация C:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-128)
 
-Источник: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-138) · [LMX adapter: document.lm2:25163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25163)
+Источник: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-138) · [LMX adapter: document.lm2:25162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25162)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4777,7 +4777,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
-**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L25839):**
+**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L25838):**
 
 ```lm2
 document.css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4785,7 +4785,7 @@ document.css\libcss\css_stylesheet_data_done(input_sheet)
 
 **Реализация C:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-334)
 
-Источник: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-144) · [LMX adapter: document.lm2:25832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25832)
+Источник: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-144) · [LMX adapter: document.lm2:25831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25831)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4809,7 +4809,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L25846):**
+**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L25845):**
 
 ```lm2
 document.css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4817,7 +4817,7 @@ document.css\libcss\css_stylesheet_destroy(input_sheet)
 
 **Реализация C:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-255)
 
-Источник: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-140) · [LMX adapter: document.lm2:25832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25832)
+Источник: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-140) · [LMX adapter: document.lm2:25831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25831)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4842,7 +4842,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L25439):**
+**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L25438):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4850,7 +4850,7 @@ document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 **Реализация C:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-557)
 
-Источник: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-158) · [LMX adapter: document.lm2:25430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25430)
+Источник: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-158) · [LMX adapter: document.lm2:25429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25429)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4875,7 +4875,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L25412):**
+**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L25411):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4883,7 +4883,7 @@ document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 **Реализация C:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-470)
 
-Источник: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-151) · [LMX adapter: document.lm2:25403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25403)
+Источник: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-151) · [LMX adapter: document.lm2:25402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25402)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4908,7 +4908,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L25355):**
+**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L25354):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4916,7 +4916,7 @@ document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 **Реализация C:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-505)
 
-Источник: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-154) · [LMX adapter: document.lm2:25346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25346)
+Источник: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-154) · [LMX adapter: document.lm2:25345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25345)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4941,7 +4941,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L25368):**
+**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L25367):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4949,7 +4949,7 @@ document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 **Реализация C:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-488)
 
-Источник: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-153) · [LMX adapter: document.lm2:25359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25359)
+Источник: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-153) · [LMX adapter: document.lm2:25358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25358)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -4980,7 +4980,7 @@ css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_str
 
 Если клиент не может получить импортированную таблицу стилей, он должен зарегистрировать на ее месте пустую таблицу стилей с родительским элементом.
 
-**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L25473):**
+**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L25472):**
 
 ```lm2
 document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -4988,7 +4988,7 @@ document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 **Реализация C:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-400)
 
-Источник: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-146) · [LMX adapter: document.lm2:25457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25457)
+Источник: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-146) · [LMX adapter: document.lm2:25456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25456)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5013,7 +5013,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L25426):**
+**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L25425):**
 
 ```lm2
 document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -5021,7 +5021,7 @@ document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 **Реализация C:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-522)
 
-Источник: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-155) · [LMX adapter: document.lm2:25417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25417) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515)
+Источник: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-155) · [LMX adapter: document.lm2:25416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25416) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5048,7 +5048,7 @@ css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesh
 
 Право собственности на импортированную таблицу стилей сохраняется за клиентом.
 
-**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L25828):**
+**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L25827):**
 
 ```lm2
 document.css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -5056,7 +5056,7 @@ document.css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 **Реализация C:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-437)
 
-Источник: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-148) · [LMX adapter: document.lm2:25819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25819)
+Источник: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-148) · [LMX adapter: document.lm2:25818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25818)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5081,7 +5081,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L25398):**
+**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L25397):**
 
 ```lm2
 document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -5089,7 +5089,7 @@ document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 **Реализация C:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-574)
 
-Источник: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-159) · [LMX adapter: document.lm2:25389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25389)
+Источник: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-159) · [LMX adapter: document.lm2:25388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25388)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5114,7 +5114,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 **Результат:** CSS_OK об успехе.
 
-**Форма вызова [`css_stylesheet_size`](../document.lm2#L25487):**
+**Форма вызова [`css_stylesheet_size`](../document.lm2#L25486):**
 
 ```lm2
 document.css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -5141,7 +5141,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-596)
 
-Источник: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-161) · [LMX adapter: document.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25478)
+Источник: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-161) · [LMX adapter: document.lm2:25477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25477)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5166,7 +5166,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L25452):**
+**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L25451):**
 
 ```lm2
 document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -5174,7 +5174,7 @@ document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 **Реализация C:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-540)
 
-Источник: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-156) · [LMX adapter: document.lm2:25443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25443)
+Источник: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-156) · [LMX adapter: document.lm2:25442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25442)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5197,15 +5197,15 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_subtract_fixed`](../document.lm2#L24383):**
+**Форма вызова [`css_subtract_fixed`](../document.lm2#L24382):**
 
 ```lm2
 document.css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+**Реализация в заголовке:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
-Источник: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24359)
+Источник: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24358)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5230,15 +5230,15 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_css2device_px`](../document.lm2#L24343):**
+**Форма вызова [`css_unit_css2device_px`](../document.lm2#L24342):**
 
 ```lm2
 document.css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
-**Реализация в заголовке:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24335)
+**Реализация в заголовке:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24334)
 
-Источник: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-78) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24335) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24335)
+Источник: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-78) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24334) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24334)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5263,15 +5263,15 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Результат:** Длина в CSS-пикселях.
 
-**Форма вызова [`css_unit_device2css_px`](../document.lm2#L24355):**
+**Форма вызова [`css_unit_device2css_px`](../document.lm2#L24354):**
 
 ```lm2
 document.css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
-**Реализация в заголовке:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24347)
+**Реализация в заголовке:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24346)
 
-Источник: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-92) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24347) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24347)
+Источник: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-92) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24346) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24346)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5298,7 +5298,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Результат:** Длина в пунктах.
 
-**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24496):**
+**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24495):**
 
 ```lm2
 document.css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -5313,7 +5313,7 @@ document.css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 
 **Реализация C:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-119)
 
-Источник: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-106) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-115) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483)
+Источник: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-106) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-115) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5340,7 +5340,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Результат:** Длина в пикселях CSS.
 
-**Форма вызова [`css_unit_len2css_px`](../document.lm2#L24506):**
+**Форма вызова [`css_unit_len2css_px`](../document.lm2#L24505):**
 
 ```lm2
 document.css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -5355,7 +5355,7 @@ document.css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 
 **Реализация C:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-338)
 
-Источник: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-121) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-130) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483)
+Источник: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-121) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-130) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -5382,7 +5382,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_len2device_px`](../document.lm2#L24516):**
+**Форма вызова [`css_unit_len2device_px`](../document.lm2#L24515):**
 
 ```lm2
 document.css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -5397,6 +5397,6 @@ document.css\libcss\css_unit_len2device_px(input_style input_ctx input_length in
 
 **Реализация C:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-358)
 
-Источник: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-136) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-145) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24483)
+Источник: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-136) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-145) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24482)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)

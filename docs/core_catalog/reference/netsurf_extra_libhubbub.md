@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libhubbub.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document.html](../bindings/document.lm2#L61625).
+Адаптеры: [document.html](../bindings/document.lm2#L61624).
 
 Версия: `0.3.8`.
 Записей: **28**; кандидатов вызова: **8**; scalar prototypes: **0**.

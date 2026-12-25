@@ -55,7 +55,7 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_correct`](../math.lm2#L1658):**
+**Call shape [`kalman_correct`](../math.lm2#L1657):**
 
 ```lm2
 math.filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -63,7 +63,7 @@ math.filter\fixkalman\kalman_correct(input_kf input_kfm)
 
 **C implementation:** [fixkalman.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-680)
 
-Source: [fixkalman.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-675) · [fixkalman.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-263) · [LMX adapter: math.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1649) · [fixkalman.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-268) · [LMX adapter: math.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1649)
+Source: [fixkalman.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-675) · [fixkalman.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-263) · [LMX adapter: math.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1648) · [fixkalman.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-268) · [LMX adapter: math.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1648)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -84,16 +84,16 @@ ScalarMeasurementUpdate:
         observation :math.filter\fixkalman\kalman16_observation_t
         math.filter\kalman_filter_initialize(@filter 1 0)
         math.filter\kalman_observation_initialize(@observation 1 1)
-        filter\x\data[0][0] := 10 * LibFixMathNative.one()
-        filter\P\data[0][0] := 4 * LibFixMathNative.one()
-        observation\z\data[0][0] := 14 * LibFixMathNative.one()
-        observation\H\data[0][0] := LibFixMathNative.one()
-        observation\R\data[0][0] := 4 * LibFixMathNative.one()
+        filter\x\data[0][0] := 10 * numeric_extra_libfixmath.one()
+        filter\P\data[0][0] := 4 * numeric_extra_libfixmath.one()
+        observation\z\data[0][0] := 14 * numeric_extra_libfixmath.one()
+        observation\H\data[0][0] := numeric_extra_libfixmath.one()
+        observation\R\data[0][0] := 4 * numeric_extra_libfixmath.one()
         math.filter\kalman_correct(@filter @observation)
-        Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
-        Standard\puts("Kalman estimate = 12; variance = 2")
+        standard.assert(filter\x\errors = 0 && filter\P\errors = 0)
+        standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+        standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+        standard.puts("Kalman estimate = 12; variance = 2")
         return: 0
 ```
 
@@ -122,15 +122,15 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 
 **Native result:** `HOT NONNULL STATIC_INLINE void`.
 
-**Call shape [`kalman_correct_uc`](../math.lm2#L1700):**
+**Call shape [`kalman_correct_uc`](../math.lm2#L1699):**
 
 ```lm2
 math.filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
-**Implementation in header:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1691)
+**Implementation in header:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1690)
 
-Source: [fixkalman.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-545) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1691) · [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1691)
+Source: [fixkalman.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-545) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1690) · [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1690)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -155,7 +155,7 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1596):**
+**Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1595):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -173,7 +173,7 @@ see: kalman_predict_P_tuned_uc
 
 **C implementation:** [fixkalman.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-552)
 
-Source: [fixkalman.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-546) · [fixkalman.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-432) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588) · [fixkalman.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-441) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588)
+Source: [fixkalman.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-546) · [fixkalman.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-432) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1587) · [fixkalman.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-441) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1587)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -198,7 +198,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 
 **Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Call shape [`kalman_cpredict_uc`](../math.lm2#L1672):**
+**Call shape [`kalman_cpredict_uc`](../math.lm2#L1671):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -212,9 +212,9 @@ see: kalman_predict_P
 
 </details>
 
-**Implementation in header:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1663)
+**Implementation in header:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1662)
 
-Source: [fixkalman.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-485) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1663) · [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1663)
+Source: [fixkalman.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-485) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1662) · [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1662)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -239,7 +239,7 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1603):**
+**Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1602):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -257,7 +257,7 @@ see: kalman_predict_tuned_uc
 
 **C implementation:** [fixkalman.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-459)
 
-Source: [fixkalman.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-454) · [fixkalman.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-411) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588) · [fixkalman.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-420) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588)
+Source: [fixkalman.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-454) · [fixkalman.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-411) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1587) · [fixkalman.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-420) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1587)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -283,7 +283,7 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape [`kalman_filter_initialize`](../math.lm2#L1583):**
+**Call shape [`kalman_filter_initialize`](../math.lm2#L1582):**
 
 ```lm2
 math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -291,7 +291,7 @@ math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_n
 
 **C implementation:** [fixkalman.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-297)
 
-Source: [fixkalman.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-158) · [LMX adapter: math.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1574) · [fixkalman.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-165) · [LMX adapter: math.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1574)
+Source: [fixkalman.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-158) · [LMX adapter: math.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1573) · [fixkalman.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-165) · [LMX adapter: math.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1573)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -316,7 +316,7 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1629):**
+**Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1628):**
 
 ```lm2
 math.filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -337,7 +337,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [fixkalman.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-350)
 
-Source: [fixkalman.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-393) · [LMX adapter: math.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1621) · [fixkalman.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-399) · [LMX adapter: math.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1621)
+Source: [fixkalman.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-393) · [LMX adapter: math.lm2:1620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1620) · [fixkalman.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-399) · [LMX adapter: math.lm2:1620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1620)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -361,15 +361,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Result:** The input covariance matrix.
 
-**Call shape [`kalman_get_input_covariance`](../math.lm2#L1752):**
+**Call shape [`kalman_get_input_covariance`](../math.lm2#L1751):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+**Implementation in header:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
-Source: [fixkalman.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-327) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745) · [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+Source: [fixkalman.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-327) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744) · [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -393,15 +393,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Result:** The input transition matrix B.
 
-**Call shape [`kalman_get_input_transition`](../math.lm2#L1759):**
+**Call shape [`kalman_get_input_transition`](../math.lm2#L1758):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+**Implementation in header:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
-Source: [fixkalman.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-316) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745) · [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+Source: [fixkalman.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-316) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744) · [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -425,7 +425,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Result:** The input vector u.
 
-**Call shape [`kalman_get_input_vector`](../math.lm2#L1766):**
+**Call shape [`kalman_get_input_vector`](../math.lm2#L1765):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -443,9 +443,9 @@ hasAddress :int (address != 0)
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-**Implementation in header:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+**Implementation in header:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
-Source: [fixkalman.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-305) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745) · [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+Source: [fixkalman.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-305) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744) · [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -469,15 +469,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Result:** The process noise matrix R.
 
-**Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1712):**
+**Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1711):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
-**Implementation in header:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+**Implementation in header:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704)
 
-Source: [fixkalman.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-376) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705) · [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+Source: [fixkalman.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-376) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704) · [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -501,15 +501,15 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 
 **Result:** The measurement transformation matrix H.
 
-**Call shape [`kalman_get_observation_transformation`](../math.lm2#L1730):**
+**Call shape [`kalman_get_observation_transformation`](../math.lm2#L1729):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
-**Implementation in header:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1723)
+**Implementation in header:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1722)
 
-Source: [fixkalman.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-365) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1723) · [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1723)
+Source: [fixkalman.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-365) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1722) · [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1722)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -533,15 +533,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Result:** The measurement vector z.
 
-**Call shape [`kalman_get_observation_vector`](../math.lm2#L1719):**
+**Call shape [`kalman_get_observation_vector`](../math.lm2#L1718):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
-**Implementation in header:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+**Implementation in header:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704)
 
-Source: [fixkalman.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-354) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705) · [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+Source: [fixkalman.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-354) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704) · [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1704)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -565,15 +565,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Result:** The state transition matrix A.
 
-**Call shape [`kalman_get_state_transition`](../math.lm2#L1773):**
+**Call shape [`kalman_get_state_transition`](../math.lm2#L1772):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+**Implementation in header:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
-Source: [fixkalman.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-283) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745) · [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+Source: [fixkalman.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-283) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744) · [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -597,15 +597,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Result:** The state transition matrix A.
 
-**Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1813):**
+**Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1812):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+**Implementation in header:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805)
 
-Source: [fixkalman.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-567) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806) · [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+Source: [fixkalman.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-567) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805) · [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -629,15 +629,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Result:** The state vector x.
 
-**Call shape [`kalman_get_state_vector`](../math.lm2#L1780):**
+**Call shape [`kalman_get_state_vector`](../math.lm2#L1779):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+**Implementation in header:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
-Source: [fixkalman.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-272) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745) · [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+Source: [fixkalman.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-272) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744) · [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1744)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -661,15 +661,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Result:** The state vector x.
 
-**Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1820):**
+**Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1819):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+**Implementation in header:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805)
 
-Source: [fixkalman.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-556) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806) · [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+Source: [fixkalman.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-556) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805) · [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1805)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -693,15 +693,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Result:** The system covariance matrix.
 
-**Call shape [`kalman_get_system_covariance`](../math.lm2#L1791):**
+**Call shape [`kalman_get_system_covariance`](../math.lm2#L1790):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1784)
+**Implementation in header:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1783)
 
-Source: [fixkalman.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-294) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1784) · [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1784)
+Source: [fixkalman.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-294) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1783) · [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1783)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -725,15 +725,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Result:** The system covariance matrix.
 
-**Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1831):**
+**Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1830):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+**Implementation in header:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823)
 
-Source: [fixkalman.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-578) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824) · [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+Source: [fixkalman.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-578) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823) · [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -757,15 +757,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Result:** The process noise vector.
 
-**Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1838):**
+**Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1837):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
-**Implementation in header:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+**Implementation in header:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823)
 
-Source: [fixkalman.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-589) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824) · [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+Source: [fixkalman.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-589) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823) · [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1823)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -791,7 +791,7 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 
 **Native result:** `COLD LEAF NONNULL void`.
 
-**Call shape [`kalman_observation_initialize`](../math.lm2#L1555):**
+**Call shape [`kalman_observation_initialize`](../math.lm2#L1554):**
 
 ```lm2
 math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -799,7 +799,7 @@ math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states i
 
 **C implementation:** [fixkalman.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-381)
 
-Source: [fixkalman.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-344) · [LMX adapter: math.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1546) · [fixkalman.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-351) · [LMX adapter: math.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1546)
+Source: [fixkalman.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-344) · [LMX adapter: math.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1545) · [fixkalman.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-351) · [LMX adapter: math.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1545)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -823,7 +823,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Call shape [`kalman_predict`](../math.lm2#L1741):**
+**Call shape [`kalman_predict`](../math.lm2#L1740):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict(input_kf)
@@ -837,9 +837,9 @@ see: kalman_predict_P
 
 </details>
 
-**Implementation in header:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1735)
+**Implementation in header:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1734)
 
-Source: [fixkalman.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-201) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1735) · [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1735)
+Source: [fixkalman.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-201) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1734) · [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1734)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -863,7 +863,7 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_P`](../math.lm2#L1518):**
+**Call shape [`kalman_predict_P`](../math.lm2#L1517):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P(input_kf)
@@ -879,7 +879,7 @@ see: kalman_predict_P_tuned
 
 **C implementation:** [fixkalman.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-489)
 
-Source: [fixkalman.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-177) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512) · [fixkalman.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-185) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512)
+Source: [fixkalman.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-177) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1511) · [fixkalman.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-185) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1511)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -904,7 +904,7 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_P_tuned`](../math.lm2#L1569):**
+**Call shape [`kalman_predict_P_tuned`](../math.lm2#L1568):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -920,7 +920,7 @@ see: kalman_predict_P
 
 **C implementation:** [fixkalman.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-580)
 
-Source: [fixkalman.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-575) · [fixkalman.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-189) · [LMX adapter: math.lm2:1560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1560) · [fixkalman.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-197) · [LMX adapter: math.lm2:1560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1560)
+Source: [fixkalman.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-575) · [fixkalman.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-189) · [LMX adapter: math.lm2:1559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1559) · [fixkalman.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-197) · [LMX adapter: math.lm2:1559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1559)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -945,7 +945,7 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1616):**
+**Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1615):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -961,7 +961,7 @@ see: kalman_predict_P_uc
 
 **C implementation:** [fixkalman.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-637)
 
-Source: [fixkalman.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-632) · [fixkalman.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-445) · [LMX adapter: math.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1607) · [fixkalman.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-453) · [LMX adapter: math.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1607)
+Source: [fixkalman.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-632) · [fixkalman.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-445) · [LMX adapter: math.lm2:1606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1606) · [fixkalman.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-453) · [LMX adapter: math.lm2:1606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1606)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -985,7 +985,7 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_P_uc`](../math.lm2#L1535):**
+**Call shape [`kalman_predict_P_uc`](../math.lm2#L1534):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -1001,7 +1001,7 @@ see: kalman_predict_P_tuned_uc
 
 **C implementation:** [fixkalman.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-529)
 
-Source: [fixkalman.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-422) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529) · [fixkalman.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-430) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529)
+Source: [fixkalman.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-422) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1528) · [fixkalman.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-430) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1528)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -1026,7 +1026,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Call shape [`kalman_predict_tuned`](../math.lm2#L1644):**
+**Call shape [`kalman_predict_tuned`](../math.lm2#L1643):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -1040,9 +1040,9 @@ see: kalman_predict_P_tuned
 
 </details>
 
-**Implementation in header:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1634)
+**Implementation in header:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1633)
 
-Source: [fixkalman.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-231) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1634) · [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1634)
+Source: [fixkalman.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-231) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1633) · [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1633)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -1067,7 +1067,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1686):**
+**Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1685):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -1081,9 +1081,9 @@ see: kalman_predict_P_tuned
 
 </details>
 
-**Implementation in header:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1676)
+**Implementation in header:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1675)
 
-Source: [fixkalman.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-515) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1676) · [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1676)
+Source: [fixkalman.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-515) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1675) · [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1675)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -1107,7 +1107,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 
 **Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Call shape [`kalman_predict_uc`](../math.lm2#L1802):**
+**Call shape [`kalman_predict_uc`](../math.lm2#L1801):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_uc(input_kf)
@@ -1121,9 +1121,9 @@ see: kalman_predict_P
 
 </details>
 
-**Implementation in header:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1796)
+**Implementation in header:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1795)
 
-Source: [fixkalman.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-457) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1796) · [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1796)
+Source: [fixkalman.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-457) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1795) · [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1795)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -1147,7 +1147,7 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_x`](../math.lm2#L1524):**
+**Call shape [`kalman_predict_x`](../math.lm2#L1523):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_x(input_kf)
@@ -1176,7 +1176,7 @@ see: kalman_predict_tuned
 
 **C implementation:** [fixkalman.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-406)
 
-Source: [fixkalman.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-167) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512) · [fixkalman.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-175) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512)
+Source: [fixkalman.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-167) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1511) · [fixkalman.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-175) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1511)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
@@ -1200,7 +1200,7 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_predict_x_uc`](../math.lm2#L1541):**
+**Call shape [`kalman_predict_x_uc`](../math.lm2#L1540):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_x_uc(input_kf)
@@ -1216,6 +1216,6 @@ see: kalman_predict_tuned_uc
 
 **C implementation:** [fixkalman.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-439)
 
-Source: [fixkalman.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-401) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529) · [fixkalman.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-409) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529)
+Source: [fixkalman.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-401) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1528) · [fixkalman.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-409) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1528)
 
 [Explore: How noisy measurements combine into a better state estimate](../../../../html/read.html?doc=html/reading/sensor-fusion.en.md&lang=en)

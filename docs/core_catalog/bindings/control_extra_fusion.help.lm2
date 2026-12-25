@@ -69,10 +69,10 @@ C99Help_control_extra_fusion:
             sha256 :[]char "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
         local001:
             file :[]char "sensor.lm2"
-            line :int 459
+            line :int 458
             role :[]char "Source of this example and its expected behavior; not the LMX test entry."
             note :[]char "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            sha256 :[]char "ea7aa3a1810a09371e87d1689c890eeb035ca9bc198558a4ac6f127c522544fc"
+            sha256 :[]char "56a0146c5ca90d312f38556b645f866311f64f778b16810272c1924620f62ddb"
         upstream000:
             url :[]char "https://github.com/xioTechnologies/Fusion"
             review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

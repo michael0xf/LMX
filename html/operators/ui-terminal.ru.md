@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L11974) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
-| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L10940) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
+| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L11973) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
+| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L10939) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
 
 ## Содержание
 
@@ -46,11 +46,11 @@
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Обработчики дополнения и подсветки для одного readline_ex с соответствующими данными. |
 | `s`, `pos`, `is_token_char`, `tokens` | Входная строка и позиция токена в байтах. Is_token_char определяет допустимые символы, tokens — список проверяемых строк с завершающим NULL. |
 
-- [`ui.terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342)
+- [`ui.terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11341)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342):**
+  **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11341):**
 
   ```lm2
   ui.terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -66,7 +66,7 @@
 
   **Реализация C:** [completions.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-274)
 
-  Источник: [isocline.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-175) · [LMX adapter: ui.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11332) · [isocline.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-180) · [LMX adapter: ui.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11332)
+  Источник: [isocline.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-175) · [LMX adapter: ui.lm2:11331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11331) · [isocline.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-180) · [LMX adapter: ui.lm2:11331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_21b85d747195a51c).
 
@@ -74,11 +74,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
+- [`ui.terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11380)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381):**
+  **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11380):**
 
   ```lm2
   ui.terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -94,7 +94,7 @@
 
   **Реализация C:** [completions.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-278)
 
-  Источник: [isocline.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-182) · [LMX adapter: ui.lm2:11368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11368) · [isocline.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-189) · [LMX adapter: ui.lm2:11368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11368)
+  Источник: [isocline.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-182) · [LMX adapter: ui.lm2:11367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11367) · [isocline.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-189) · [LMX adapter: ui.lm2:11367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_786036d83e0e4089).
 
@@ -102,11 +102,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
+- [`ui.terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11402)
 
   Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403):**
+  **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11402):**
 
   ```lm2
   ui.terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -122,7 +122,7 @@
 
   **Реализация C:** [completions.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-282)
 
-  Источник: [isocline.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-427) · [LMX adapter: ui.lm2:11386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11386) · [isocline.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-436) · [LMX adapter: ui.lm2:11386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11386)
+  Источник: [isocline.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-427) · [LMX adapter: ui.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11385) · [isocline.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-436) · [LMX adapter: ui.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9e8bb2abb1549007).
 
@@ -130,11 +130,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
+- [`ui.terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11420)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
 
-  **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421):**
+  **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11420):**
 
   ```lm2
   ui.terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -153,7 +153,7 @@
 
   **Реализация C:** [completions.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-265)
 
-  Источник: [completions.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-261) · [isocline.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-191) · [LMX adapter: ui.lm2:11408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11408)
+  Источник: [completions.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-261) · [isocline.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-191) · [LMX adapter: ui.lm2:11407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_74fe044a4c08fee3).
 
@@ -161,11 +161,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
+- [`ui.terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11362)
 
   Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
 
-  **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363):**
+  **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11362):**
 
   ```lm2
   ui.terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -184,7 +184,7 @@
 
   **Реализация C:** [completers.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-673)
 
-  Источник: [isocline.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-199) · [LMX adapter: ui.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11347) · [isocline.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-213) · [LMX adapter: ui.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11347)
+  Источник: [isocline.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-199) · [LMX adapter: ui.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11346) · [isocline.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-213) · [LMX adapter: ui.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5905a580de9b7c96).
 
@@ -192,11 +192,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
+- [`ui.terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11465)
 
   Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
 
-  **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
+  **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11465):**
 
   ```lm2
   ui.terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -215,7 +215,7 @@
 
   **Реализация C:** [completers.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-126)
 
-  Источник: [isocline.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-234) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11451) · [isocline.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-251) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11451)
+  Источник: [isocline.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-234) · [LMX adapter: ui.lm2:11450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11450) · [isocline.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-251) · [LMX adapter: ui.lm2:11450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5c5092158630d737).
 
@@ -223,11 +223,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
+- [`ui.terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11445)
 
   Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
-  **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446):**
+  **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11445):**
 
   ```lm2
   ui.terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -240,7 +240,7 @@
 
   </details>
 
-  Источник: [isocline.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-255) · [LMX adapter: ui.lm2:11426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11426) · [isocline.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-262) · [LMX adapter: ui.lm2:11426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11426)
+  Источник: [isocline.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-255) · [LMX adapter: ui.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11425) · [isocline.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-262) · [LMX adapter: ui.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_348e806bef8cd59e).
 
@@ -248,11 +248,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
+- [`ui.terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11479)
 
   Заполните _word_ (т. е. _token_).
 
-  **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480):**
+  **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11479):**
 
   ```lm2
   ui.terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -269,7 +269,7 @@
 
   **Реализация C:** [completers.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-40)
 
-  Источник: [isocline.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-222) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11451) · [isocline.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-231) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11451)
+  Источник: [isocline.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-222) · [LMX adapter: ui.lm2:11450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11450) · [isocline.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-231) · [LMX adapter: ui.lm2:11450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_1d78493910db1d65).
 
@@ -277,11 +277,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
+- [`ui.terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11755)
 
   Получите argument завершения, переданный в `ic_set_completer`.
 
-  **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756):**
+  **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11755):**
 
   ```lm2
   ui.terminal\isocline\ic_completion_arg(input_cenv)
@@ -289,7 +289,7 @@
 
   **Реализация C:** [completions.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-157)
 
-  Источник: [isocline.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-417) · [LMX adapter: ui.lm2:11749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11749) · [isocline.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-418) · [LMX adapter: ui.lm2:11749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11749)
+  Источник: [isocline.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-417) · [LMX adapter: ui.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11748) · [isocline.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-418) · [LMX adapter: ui.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_629408f068cd8c4f).
 
@@ -309,11 +309,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
+- [`ui.terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10963)
 
   Добавить запись в историю
 
-  **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964):**
+  **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10963):**
 
   ```lm2
   ui.terminal\isocline\ic_history_add(input_entry)
@@ -321,7 +321,7 @@
 
   **Реализация C:** [isocline.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-215)
 
-  Источник: [isocline.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-140) · [LMX adapter: ui.lm2:10959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10959) · [isocline.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-141) · [LMX adapter: ui.lm2:10959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10959)
+  Источник: [isocline.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-140) · [LMX adapter: ui.lm2:10958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10958) · [isocline.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-141) · [LMX adapter: ui.lm2:10958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_500d39e44a73e125).
 
@@ -329,11 +329,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
+- [`ui.terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11677)
 
   Очистите историю.
 
-  **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678):**
+  **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11677):**
 
   ```lm2
   ui.terminal\isocline\ic_history_clear()
@@ -341,7 +341,7 @@
 
   **Реализация C:** [isocline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-220)
 
-  Источник: [isocline.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-137) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-138) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-137) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-138) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_abff5f08250e384c).
 
@@ -349,11 +349,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
+- [`ui.terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11684)
 
   Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
-  **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685):**
+  **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11684):**
 
   ```lm2
   ui.terminal\isocline\ic_history_remove_last()
@@ -361,7 +361,7 @@
 
   **Реализация C:** [isocline.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-210)
 
-  Источник: [isocline.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-133) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-135) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-133) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-135) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_7421b425a9a54bdf).
 
@@ -369,11 +369,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
+- [`ui.terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11248)
 
   Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
 
-  **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249):**
+  **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11248):**
 
   ```lm2
   ui.terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -391,7 +391,7 @@
 
   **Реализация C:** [stringbuf.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1045)
 
-  Источник: [stringbuf.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1041) · [isocline.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-502) · [LMX adapter: ui.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11235)
+  Источник: [stringbuf.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1041) · [isocline.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-502) · [LMX adapter: ui.lm2:11234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_6ec3857fc0d04bd9).
 
@@ -399,7 +399,7 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
+- [`ui.terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10997)
 
   Прочитайте вводимые пользователем данные, используя широкие возможности редактирования.
 
@@ -409,7 +409,7 @@
   Если стандартный ввод (`stdin`) не имеет возможности редактирования (например, тупой терминал (например, `TERM`=`dumb`), , работающий в отладочной программе, канале или перенаправленном файле и т. д.), ввод считывается непосредственно из input stream до следующей строки без возможности редактирования.
   См. также `ic_set_prompt_marker`(), `ic_style_def`().
 
-  **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
+  **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10997):**
 
   ```lm2
   ui.terminal\isocline\ic_readline(input_prompt_text)
@@ -436,7 +436,7 @@
 
   **Реализация C:** [isocline.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-58)
 
-  Источник: [isocline.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-51) · [LMX adapter: ui.lm2:10986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10986) · [isocline.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-64) · [LMX adapter: ui.lm2:10986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10986)
+  Источник: [isocline.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-51) · [LMX adapter: ui.lm2:10985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10985) · [isocline.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-64) · [LMX adapter: ui.lm2:10985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_209ce23533dedb8d).
 
@@ -444,11 +444,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
+- [`ui.terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11268)
 
   ------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
-  **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
+  **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11268):**
 
   ```lm2
   ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -456,7 +456,7 @@
 
   **Реализация C:** [isocline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-459)
 
-  Источник: [isocline.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-455) · [isocline.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-309) · [LMX adapter: ui.lm2:11254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11254)
+  Источник: [isocline.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-455) · [isocline.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-309) · [LMX adapter: ui.lm2:11253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3452f8f3be11817e).
 
@@ -474,11 +474,11 @@
 | `fname`, `max_entries` | Файл истории и предел записей; fname = NULL отключает сохранение на диск, max_entries = -1 выбирает стандартный предел. |
 | `delay_ms` | Задержка перед показом подсказки в миллисекундах. |
 
-- [`ui.terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586)
+- [`ui.terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11585)
 
   Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586):**
+  **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11585):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -500,7 +500,7 @@
 
   **Реализация C:** [isocline.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-200)
 
-  Источник: [isocline.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-346) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-348) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-346) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-348) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a2e86ada4ec39d1c).
 
@@ -508,11 +508,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
+- [`ui.terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11082)
 
   Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
-  **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083):**
+  **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11082):**
 
   ```lm2
   ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -520,7 +520,7 @@
 
   **Реализация C:** [isocline.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-253)
 
-  Источник: [isocline.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-374) · [LMX adapter: ui.lm2:11077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11077) · [isocline.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-375) · [LMX adapter: ui.lm2:11077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11077)
+  Источник: [isocline.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-374) · [LMX adapter: ui.lm2:11076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11076) · [isocline.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-375) · [LMX adapter: ui.lm2:11076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_92c9323cfd89adde).
 
@@ -528,9 +528,9 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
+- [`ui.terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11105)
 
-  **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106):**
+  **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11105):**
 
   ```lm2
   ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -538,7 +538,7 @@
 
   **Реализация C:** [isocline.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-205)
 
-  Источник: [isocline.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-131) · [LMX adapter: ui.lm2:11100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11100)
+  Источник: [isocline.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-131) · [LMX adapter: ui.lm2:11099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_614d49baf463b821).
 
@@ -561,11 +561,11 @@
 | `screen`, `default_fg`, `default_bg`, `state` | Экран/состояние VTerm и входные цвета текста и фона по умолчанию. |
 | `index`, `col` | Индекс палитры и новое значение VTermColor для этой записи. |
 
-- [`ui.terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560)
+- [`ui.terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11559)
 
   Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560):**
+  **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11559):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_color(input_enable)
@@ -587,7 +587,7 @@
 
   **Реализация C:** [isocline.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-195)
 
-  Источник: [isocline.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-342) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-344) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-342) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-344) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_24d07236d0cdd56d).
 
@@ -595,11 +595,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
+- [`ui.terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12436)
 
   Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
-  **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437):**
+  **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12436):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -607,7 +607,7 @@
 
   **Реализация C:** [screen.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1172)
 
-  Источник: [vterm.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-608) · [LMX adapter: ui.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12429) · [vterm.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-612) · [LMX adapter: ui.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12429)
+  Источник: [vterm.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-608) · [LMX adapter: ui.lm2:12428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12428) · [vterm.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-612) · [LMX adapter: ui.lm2:12428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_2cffd7d8c381b9e0).
 
@@ -615,9 +615,9 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
+- [`ui.terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12538)
 
-  **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539):**
+  **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12538):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -625,7 +625,7 @@
 
   **Реализация C:** [pen.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-242)
 
-  Источник: [vterm.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-469) · [LMX adapter: ui.lm2:12532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12532)
+  Источник: [vterm.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-469) · [LMX adapter: ui.lm2:12531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_6d26dc0bcdfb03b0).
 
@@ -633,9 +633,9 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
+- [`ui.terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12526)
 
-  **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527):**
+  **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12526):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -643,7 +643,7 @@
 
   **Реализация C:** [pen.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-257)
 
-  Источник: [vterm.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-470) · [LMX adapter: ui.lm2:12519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12519)
+  Источник: [vterm.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-470) · [LMX adapter: ui.lm2:12518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_487c619a32b5f535).
 
@@ -657,11 +657,11 @@
 
 Без аргументов. Закрывает область стиля, открытую ic_style_open, и восстанавливает предшествующий стиль.
 
-- [`ui.terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691)
+- [`ui.terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11690)
 
   Покончить с глобальным стилем.
 
-  **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691):**
+  **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11690):**
 
   ```lm2
   ui.terminal\isocline\ic_style_close()
@@ -682,7 +682,7 @@
 
   **Реализация C:** [isocline.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-143)
 
-  Источник: [isocline.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-116) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-117) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-116) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-117) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_38e0ba10921e93bd).
 
@@ -701,11 +701,11 @@
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb записывает VTermColor в col из индекса idx либо входных RGB-компонентов 0…255. |
 | `screen`, `state` | Convert_color_to_rgb использует палитру этого screen/state и заменяет переданный col его RGB-значением. |
 
-- [`ui.terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063)
+- [`ui.terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11062)
 
   Определите или переопределите стиль.
 
-  **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063):**
+  **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11062):**
 
   ```lm2
   ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -713,7 +713,7 @@
 
   **Реализация C:** [isocline.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-133)
 
-  Источник: [isocline.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-106) · [LMX adapter: ui.lm2:11056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11056) · [isocline.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-111) · [LMX adapter: ui.lm2:11056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11056)
+  Источник: [isocline.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-106) · [LMX adapter: ui.lm2:11055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11055) · [isocline.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-111) · [LMX adapter: ui.lm2:11055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5f3f2441b053e3a5).
 
@@ -721,11 +721,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
+- [`ui.terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10972)
 
   Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
-  **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973):**
+  **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10972):**
 
   ```lm2
   ui.terminal\isocline\ic_style_open(input_fmt)
@@ -746,7 +746,7 @@
 
   **Реализация C:** [isocline.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-138)
 
-  Источник: [isocline.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-113) · [LMX adapter: ui.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10968) · [isocline.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-114) · [LMX adapter: ui.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10968)
+  Источник: [isocline.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-113) · [LMX adapter: ui.lm2:10967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10967) · [isocline.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-114) · [LMX adapter: ui.lm2:10967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_b111cd99f579832a).
 
@@ -754,11 +754,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
+- [`ui.terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11300)
 
   Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301):**
+  **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11300):**
 
   ```lm2
   ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -766,7 +766,7 @@
 
   **Реализация C:** [isocline.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-440)
 
-  Источник: [isocline.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-560) · [LMX adapter: ui.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11293) · [isocline.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-562) · [LMX adapter: ui.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11293)
+  Источник: [isocline.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-560) · [LMX adapter: ui.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11292) · [isocline.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-562) · [LMX adapter: ui.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3006fe08e240fc02).
 
@@ -774,11 +774,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
+- [`ui.terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11313)
 
   Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314):**
+  **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11313):**
 
   ```lm2
   ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -786,7 +786,7 @@
 
   **Реализация C:** [isocline.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-447)
 
-  Источник: [isocline.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-564) · [LMX adapter: ui.lm2:11306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11306) · [isocline.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-566) · [LMX adapter: ui.lm2:11306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11306)
+  Источник: [isocline.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-564) · [LMX adapter: ui.lm2:11305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11305) · [isocline.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-566) · [LMX adapter: ui.lm2:11305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e466eb5c034acf7b).
 
@@ -794,11 +794,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
+- [`ui.terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11071)
 
   Установите атрибуты текста из стиля.
 
-  **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072):**
+  **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11071):**
 
   ```lm2
   ui.terminal\isocline\ic_term_style(input_style)
@@ -806,7 +806,7 @@
 
   **Реализация C:** [isocline.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-408)
 
-  Источник: [isocline.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-545) · [LMX adapter: ui.lm2:11067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11067) · [isocline.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-546) · [LMX adapter: ui.lm2:11067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11067)
+  Источник: [isocline.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-545) · [LMX adapter: ui.lm2:11066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11066) · [isocline.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-546) · [LMX adapter: ui.lm2:11066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9f547aee30db0611).
 
@@ -814,19 +814,19 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
+- [`ui.terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12352)
 
   Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
-  **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353):**
+  **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12352):**
 
   ```lm2
   ui.terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
 
-  **Реализация в заголовке:** [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346)
+  **Реализация в заголовке:** [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345)
 
-  Источник: [vterm.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-195) · [LMX adapter: ui.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346) · [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346)
+  Источник: [vterm.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-195) · [LMX adapter: ui.lm2:12345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345) · [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_be609c042b02976e).
 
@@ -834,19 +834,19 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
+- [`ui.terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12366)
 
   Создает новый instance VTermColor, представляющий заданные значения RGB.
 
-  **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367):**
+  **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12366):**
 
   ```lm2
   ui.terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
-  **Реализация в заголовке:** [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358)
+  **Реализация в заголовке:** [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357)
 
-  Источник: [vterm.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-183) · [LMX adapter: ui.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358) · [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358)
+  Источник: [vterm.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-183) · [LMX adapter: ui.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357) · [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_83ea1f683507bbe2).
 
@@ -854,11 +854,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
+- [`ui.terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12769)
 
   То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
-  **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770):**
+  **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12769):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -866,7 +866,7 @@
 
   **Реализация C:** [screen.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1155)
 
-  Источник: [vterm.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-602) · [LMX adapter: ui.lm2:12763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12763) · [vterm.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-606) · [LMX adapter: ui.lm2:12763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12763)
+  Источник: [vterm.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-602) · [LMX adapter: ui.lm2:12762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12762) · [vterm.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-606) · [LMX adapter: ui.lm2:12762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_045d2378cdbcc563).
 
@@ -874,11 +874,11 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
+- [`ui.terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12873)
 
   Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
-  **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874):**
+  **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12873):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -886,7 +886,7 @@
 
   **Реализация C:** [pen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-263)
 
-  Источник: [vterm.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-478) · [LMX adapter: ui.lm2:12866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12866) · [vterm.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-488) · [LMX adapter: ui.lm2:12866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12866)
+  Источник: [vterm.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-478) · [LMX adapter: ui.lm2:12865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12865) · [vterm.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-488) · [LMX adapter: ui.lm2:12865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_8c9ee29f273bbf0e).
 
@@ -906,11 +906,11 @@
 
 Ic_term_get_color_bits без аргументов возвращает поддерживаемую терминалом глубину цвета.
 
-- [`ui.terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660)
+- [`ui.terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11659)
 
   Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
 
-  **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660):**
+  **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11659):**
 
   ```lm2
   ui.terminal\isocline\ic_term_get_color_bits()
@@ -929,7 +929,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [isocline.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-414)
 
-  Источник: [isocline.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-571) · [LMX adapter: ui.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11653) · [isocline.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-580) · [LMX adapter: ui.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11653)
+  Источник: [isocline.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-571) · [LMX adapter: ui.lm2:11652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11652) · [isocline.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-580) · [LMX adapter: ui.lm2:11652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_fbf6ed1ab4f53088).
 
@@ -937,11 +937,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
+- [`ui.terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13050)
 
   Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
-  **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051):**
+  **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13050):**
 
   ```lm2
   ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -962,7 +962,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [pen.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-211)
 
-  Источник: [vterm.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-205) · [LMX adapter: ui.lm2:13044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13044) · [vterm.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-208) · [LMX adapter: ui.lm2:13044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13044)
+  Источник: [vterm.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-205) · [LMX adapter: ui.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13043) · [vterm.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-208) · [LMX adapter: ui.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_227a9c57f3389ea0).
 
@@ -970,9 +970,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
+- [`ui.terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12232)
 
-  **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233):**
+  **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12232):**
 
   ```lm2
   ui.terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -980,7 +980,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [vterm.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-266)
 
-  Источник: [vterm.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-618) · [LMX adapter: ui.lm2:12228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12228)
+  Источник: [vterm.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-618) · [LMX adapter: ui.lm2:12227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f01f95274566fd96).
 
@@ -988,9 +988,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
+- [`ui.terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12785)
 
-  **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786):**
+  **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12785):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -998,7 +998,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [screen.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1127)
 
-  Источник: [vterm.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-596) · [LMX adapter: ui.lm2:12775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12775)
+  Источник: [vterm.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-596) · [LMX adapter: ui.lm2:12774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_683b0a4f8e541da8).
 
@@ -1006,9 +1006,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
+- [`ui.terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12886)
 
-  **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887):**
+  **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12886):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -1016,7 +1016,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-231)
 
-  Источник: [vterm.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-467) · [LMX adapter: ui.lm2:12879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12879)
+  Источник: [vterm.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-467) · [LMX adapter: ui.lm2:12878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_3e04f86b8912a23e).
 
@@ -1024,9 +1024,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
+- [`ui.terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12860)
 
-  **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861):**
+  **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12860):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -1034,7 +1034,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [pen.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-237)
 
-  Источник: [vterm.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-468) · [LMX adapter: ui.lm2:12852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12852)
+  Источник: [vterm.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-468) · [LMX adapter: ui.lm2:12851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_bf437423a05bbe50).
 
@@ -1042,9 +1042,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
+- [`ui.terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12833)
 
-  **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834):**
+  **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12833):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -1052,7 +1052,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [pen.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-551)
 
-  Источник: [vterm.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-472) · [LMX adapter: ui.lm2:12824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12824)
+  Источник: [vterm.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-472) · [LMX adapter: ui.lm2:12823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fa8c8c1620e2089c).
 
@@ -1076,11 +1076,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 | `vt` | Терминал, у которого запрашивается режим UTF-8. |
 | `screen`, `chars`, `len`, `rect`, `str` | Из прямоугольника screen извлекаются кодовые точки в chars либо UTF-8 в str. Len — ёмкость в элементах uint32_t для chars и в байтах для str; результат сообщает требуемую длину. Завершающий NUL не добавляется. |
 
-- [`ui.terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118)
+- [`ui.terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11117)
 
   Удобство: class символов для цифр (`[0-9]`).
 
-  **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118):**
+  **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11117):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -1088,7 +1088,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-977)
 
-  Источник: [stringbuf.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-976) · [isocline.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-479) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-976) · [isocline.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-479) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_431c8368cb0a34c1).
 
@@ -1096,11 +1096,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
+- [`ui.terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11124)
 
   Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
-  **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125):**
+  **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11124):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -1115,7 +1115,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1005)
 
-  Источник: [stringbuf.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1004) · [isocline.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-488) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1004) · [isocline.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-488) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_4f68658d91d0157b).
 
@@ -1123,11 +1123,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
+- [`ui.terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11131)
 
   Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
-  **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132):**
+  **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11131):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -1135,7 +1135,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-984)
 
-  Источник: [stringbuf.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-983) · [isocline.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-482) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-983) · [isocline.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-482) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_383867abf4cdf41d).
 
@@ -1143,11 +1143,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
+- [`ui.terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11138)
 
   Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
-  **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139):**
+  **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11138):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -1155,7 +1155,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-998)
 
-  Источник: [stringbuf.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-997) · [isocline.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-485) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-997) · [isocline.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-485) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_10c607ac1a8c31d5).
 
@@ -1163,11 +1163,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
+- [`ui.terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11145)
 
   Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
-  **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146):**
+  **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11145):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -1175,7 +1175,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-991)
 
-  Источник: [stringbuf.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-990) · [isocline.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-476) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-990) · [isocline.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-476) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_b92b4ce8654985ba).
 
@@ -1183,11 +1183,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
+- [`ui.terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11152)
 
   Удобство: class символов для неразделителей.
 
-  **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153):**
+  **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11152):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -1195,7 +1195,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-971)
 
-  Источник: [stringbuf.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-970) · [isocline.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-473) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-970) · [isocline.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-473) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e821a131fb52d595).
 
@@ -1203,11 +1203,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
+- [`ui.terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11159)
 
   Удобство: class символов для непробельных `[^ \t\r\n]`.
 
-  **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160):**
+  **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11159):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -1215,7 +1215,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-959)
 
-  Источник: [stringbuf.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-958) · [isocline.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-465) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-958) · [isocline.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-465) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_179df7be17a1b099).
 
@@ -1223,11 +1223,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
+- [`ui.terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11167)
 
   Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
 
-  **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168):**
+  **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11167):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -1242,7 +1242,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-964)
 
-  Источник: [stringbuf.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-963) · [isocline.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-468) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-963) · [isocline.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-468) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d86adefe37be8572).
 
@@ -1250,11 +1250,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
+- [`ui.terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11174)
 
   Удобство: class символов для пробелов `[ \t\r\n]`.
 
-  **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175):**
+  **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11174):**
 
   ```lm2
   ui.terminal\isocline\ic_char_is_white(input_s input_len)
@@ -1276,7 +1276,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-952)
 
-  Источник: [stringbuf.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-951) · [isocline.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-462) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11110)
+  Источник: [stringbuf.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-951) · [isocline.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-462) · [LMX adapter: ui.lm2:11109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d8ef1e0e6a226db6).
 
@@ -1284,11 +1284,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
+- [`ui.terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11210)
 
   Удобство: если это начало token, верните длину. В противном случае верните 0.
 
-  **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211):**
+  **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11210):**
 
   ```lm2
   ui.terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -1303,7 +1303,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [stringbuf.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1012)
 
-  Источник: [stringbuf.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1011) · [isocline.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-492) · [LMX adapter: ui.lm2:11201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11201)
+  Источник: [stringbuf.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1011) · [isocline.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-492) · [LMX adapter: ui.lm2:11200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_bfb5c7eccd0dffdb).
 
@@ -1311,9 +1311,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
+- [`ui.terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13017)
 
-  **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018):**
+  **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13017):**
 
   ```lm2
   ui.terminal\libvterm\vterm_get_utf8(input_vt)
@@ -1321,7 +1321,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [vterm.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-128)
 
-  Источник: [vterm.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-350) · [LMX adapter: ui.lm2:13013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13013)
+  Источник: [vterm.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-350) · [LMX adapter: ui.lm2:13012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_a997d3a3397f5c92).
 
@@ -1329,11 +1329,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
+- [`ui.terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12818)
 
   Ни одна из этих function NUL-завершает buffer
 
-  **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819):**
+  **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12818):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1341,7 +1341,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [screen.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-960)
 
-  Источник: [vterm.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-575) · [LMX adapter: ui.lm2:12807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12807) · [vterm.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-576) · [LMX adapter: ui.lm2:12807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12807)
+  Источник: [vterm.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-575) · [LMX adapter: ui.lm2:12806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12806) · [vterm.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-576) · [LMX adapter: ui.lm2:12806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_7fa46852b5b4ab83).
 
@@ -1349,9 +1349,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
+- [`ui.terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12801)
 
-  **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802):**
+  **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12801):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1359,7 +1359,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   **Реализация C:** [screen.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-965)
 
-  Источник: [vterm.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-577) · [LMX adapter: ui.lm2:12791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12791)
+  Источник: [vterm.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-577) · [LMX adapter: ui.lm2:12790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_b3d6ef158424b050).
 
@@ -1399,11 +1399,11 @@ IsDigit:
 | `is_token_char`, `token` | Match_token проверяет совпадение с token, учитывая границы, заданные is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar отправляет терминалу введённую кодовую точку c с маской модификаторов mod. |
 
-- [`ui.terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230)
+- [`ui.terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11229)
 
   Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
 
-  **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230):**
+  **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11229):**
 
   ```lm2
   ui.terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1420,7 +1420,7 @@ IsDigit:
 
   **Реализация C:** [stringbuf.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1030)
 
-  Источник: [stringbuf.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1027) · [isocline.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-495) · [LMX adapter: ui.lm2:11216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11216)
+  Источник: [stringbuf.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1027) · [isocline.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-495) · [LMX adapter: ui.lm2:11215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d6fdec3a5dc59fb4).
 
@@ -1428,11 +1428,11 @@ IsDigit:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
+- [`ui.terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11187)
 
   Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
-  **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188):**
+  **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11187):**
 
   ```lm2
   ui.terminal\isocline\ic_next_char(input_s input_pos)
@@ -1440,7 +1440,7 @@ IsDigit:
 
   **Реализация C:** [stringbuf.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-926)
 
-  Источник: [isocline.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-451) · [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11179) · [isocline.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-453) · [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11179)
+  Источник: [isocline.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-451) · [LMX adapter: ui.lm2:11178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11178) · [isocline.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-453) · [LMX adapter: ui.lm2:11178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9281e5076b28b044).
 
@@ -1461,15 +1461,15 @@ IsDigit:
       return: int
       run:
           text :[]char "Aé猫"
-          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
-          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
-          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
-          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
-          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
-          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
-          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
-          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
-          Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+          standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          standard.puts("UTF-8 boundaries = 0, 1, 3, 6")
           return: 0
   ```
 
@@ -1477,11 +1477,11 @@ IsDigit:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=ru&ref=main#line-1)
 
-- [`ui.terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196)
+- [`ui.terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11195)
 
   ------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
-  **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196):**
+  **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11195):**
 
   ```lm2
   ui.terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1501,7 +1501,7 @@ IsDigit:
 
   **Реализация C:** [stringbuf.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-918)
 
-  Источник: [stringbuf.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-914) · [isocline.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-449) · [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11179)
+  Источник: [stringbuf.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-914) · [isocline.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-449) · [LMX adapter: ui.lm2:11178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_7bf81d9788fd6f6e).
 
@@ -1509,9 +1509,9 @@ IsDigit:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
+- [`ui.terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12730)
 
-  **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731):**
+  **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12730):**
 
   ```lm2
   ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -1519,7 +1519,7 @@ IsDigit:
 
   **Реализация C:** [keyboard.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-7)
 
-  Источник: [vterm.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-368) · [LMX adapter: ui.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12723)
+  Источник: [vterm.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-368) · [LMX adapter: ui.lm2:12722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_8ba2589fb922ce4e).
 
@@ -1533,7 +1533,7 @@ IsDigit:
 
 Vt выбирает терминал; is_utf8 включает или выключает UTF-8 при разборе входящего текста.
 
-- [`ui.terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622)
+- [`ui.terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12621)
 
   **Фрагмент исходного примера:**
 
@@ -1555,7 +1555,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622):**
+  **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12621):**
 
   ```lm2
   ui.terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1576,7 +1576,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [vterm.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-133)
 
-  Источник: [vterm.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-351) · [LMX adapter: ui.lm2:12616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12616) · [vterm-dump.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-229)
+  Источник: [vterm.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-351) · [LMX adapter: ui.lm2:12615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12615) · [vterm-dump.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_ca8bfde612dab884).
 
@@ -1600,9 +1600,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 | `dest`, `src`, `copycell`, `user` | Входные прямоугольники назначения и источника; copycell переносит отдельные ячейки, получая user. |
 | `screen` | Flush_damage передаёт накопленные изменения экрана зарегистрированному обработчику. |
 
-- [`ui.terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034)
+- [`ui.terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11033)
 
-  **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034):**
+  **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11033):**
 
   ```lm2
   ui.terminal\isocline\ic_print(input_s)
@@ -1610,7 +1610,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-123)
 
-  Источник: [isocline.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-92) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030)
+  Источник: [isocline.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-92) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9da3a00da448844b).
 
@@ -1641,11 +1641,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
+- [`ui.terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11039)
 
   Печать с разметкой bbcode, заканчивающейся новой строкой.
 
-  **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040):**
+  **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11039):**
 
   ```lm2
   ui.terminal\isocline\ic_println(input_s)
@@ -1673,7 +1673,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-128)
 
-  Источник: [isocline.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-94) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030) · [isocline.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-96) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030)
+  Источник: [isocline.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-94) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029) · [isocline.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-96) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8622c71372dcb45a).
 
@@ -1681,11 +1681,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
+- [`ui.terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11702)
 
   Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
-  **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703):**
+  **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11702):**
 
   ```lm2
   ui.terminal\isocline\ic_term_flush()
@@ -1693,7 +1693,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-371)
 
-  Источник: [isocline.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-527) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-529) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-527) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-529) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a173d8b3151bc214).
 
@@ -1701,11 +1701,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
+- [`ui.terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11280)
 
   Запишите форматированную string в консоль.
 
-  **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281):**
+  **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11280):**
 
   ```lm2
   ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -1713,7 +1713,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-396)
 
-  Источник: [isocline.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-542) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11274) · [isocline.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-543) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11274)
+  Источник: [isocline.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-542) · [LMX adapter: ui.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11273) · [isocline.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-543) · [LMX adapter: ui.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_642ef950c2bf7970).
 
@@ -1721,11 +1721,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
+- [`ui.terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11045)
 
   Запишите string в консоль (и обработайте escape-последовательности CSI).
 
-  **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046):**
+  **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11045):**
 
   ```lm2
   ui.terminal\isocline\ic_term_write(input_s)
@@ -1733,7 +1733,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-377)
 
-  Источник: [isocline.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-531) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030) · [isocline.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-532) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030)
+  Источник: [isocline.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-531) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029) · [isocline.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-532) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_4b36eaa0e0460bc7).
 
@@ -1757,11 +1757,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
+- [`ui.terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11051)
 
   Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
-  **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052):**
+  **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11051):**
 
   ```lm2
   ui.terminal\isocline\ic_term_writeln(input_s)
@@ -1769,7 +1769,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-383)
 
-  Источник: [isocline.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-534) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030) · [isocline.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-536) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11030)
+  Источник: [isocline.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-534) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029) · [isocline.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-536) · [LMX adapter: ui.lm2:11029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_1e4f6762a2e26e9d).
 
@@ -1777,11 +1777,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
+- [`ui.terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11287)
 
   Печать в формате с разметкой bbcode.
 
-  **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288):**
+  **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11287):**
 
   ```lm2
   ui.terminal\isocline\ic_vprintf(input_fmt input_args)
@@ -1796,7 +1796,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [isocline.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-118)
 
-  Источник: [isocline.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-102) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11274) · [isocline.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-104) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11274)
+  Источник: [isocline.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-102) · [LMX adapter: ui.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11273) · [isocline.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-104) · [LMX adapter: ui.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_204c76298c197590).
 
@@ -1804,9 +1804,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
+- [`ui.terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12304)
 
-  **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305):**
+  **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12304):**
 
   ```lm2
   ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -1814,7 +1814,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [vterm.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-374)
 
-  Источник: [vterm.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-628) · [LMX adapter: ui.lm2:12295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12295)
+  Источник: [vterm.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-628) · [LMX adapter: ui.lm2:12294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_019a709477c59251).
 
@@ -1822,7 +1822,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
+- [`ui.terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12610)
 
   **Фрагмент исходного примера:**
 
@@ -1844,7 +1844,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611):**
+  **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12610):**
 
   ```lm2
   ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -1852,7 +1852,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [parser.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-111)
 
-  Источник: [vterm.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-353) · [LMX adapter: ui.lm2:12602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12602) · [vterm-dump.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-236)
+  Источник: [vterm.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-353) · [LMX adapter: ui.lm2:12601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12601) · [vterm-dump.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1c04d5e5b12cc7e6).
 
@@ -1860,11 +1860,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
+- [`ui.terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12703)
 
   Это тоже
 
-  **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704):**
+  **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12703):**
 
   ```lm2
   ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -1872,7 +1872,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [vterm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-251)
 
-  Источник: [vterm.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-365) · [LMX adapter: ui.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12694) · [vterm.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-366) · [LMX adapter: ui.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12694)
+  Источник: [vterm.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-365) · [LMX adapter: ui.lm2:12693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12693) · [vterm.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-366) · [LMX adapter: ui.lm2:12693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_2f4df65fd6cac47e).
 
@@ -1880,9 +1880,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
+- [`ui.terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12979)
 
-  **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980):**
+  **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12979):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1890,7 +1890,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Реализация C:** [screen.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1074)
 
-  Источник: [vterm.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-570) · [LMX adapter: ui.lm2:12976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12976)
+  Источник: [vterm.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-570) · [LMX adapter: ui.lm2:12975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fd754292cb5c7dd3).
 
@@ -1930,9 +1930,9 @@ WriteCaption:
 | `vt` | Терминал для запроса занятого места, свободного места или общей ёмкости выходного буфера в байтах. |
 | `screen`, `pos`, `cell` | Get_cell читает ячейку screen в позиции pos и записывает её описание в cell. |
 
-- [`ui.terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027)
+- [`ui.terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13026)
 
-  **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027):**
+  **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13026):**
 
   ```lm2
   ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -1940,7 +1940,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-241)
 
-  Источник: [vterm.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-362) · [LMX adapter: ui.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+  Источник: [vterm.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-362) · [LMX adapter: ui.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_bc77f92f848ea8a1).
 
@@ -1948,9 +1948,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
+- [`ui.terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13031)
 
-  **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032):**
+  **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13031):**
 
   ```lm2
   ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -1958,7 +1958,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-246)
 
-  Источник: [vterm.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-363) · [LMX adapter: ui.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+  Источник: [vterm.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-363) · [LMX adapter: ui.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1e940cdd92a9508d).
 
@@ -1966,11 +1966,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
+- [`ui.terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13038)
 
   Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
-  **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039):**
+  **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13038):**
 
   ```lm2
   ui.terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -1990,7 +1990,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-236)
 
-  Источник: [vterm.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-359) · [LMX adapter: ui.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022) · [vterm.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-361) · [LMX adapter: ui.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+  Источник: [vterm.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-359) · [LMX adapter: ui.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021) · [vterm.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-361) · [LMX adapter: ui.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_4189fea112c1b213).
 
@@ -1998,11 +1998,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
+- [`ui.terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12757)
 
   Копирование внутреннего представления ячейки экрана во внешнее
 
-  **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758):**
+  **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12757):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -2010,7 +2010,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-971)
 
-  Источник: [screen.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-970) · [vterm.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-598) · [LMX adapter: ui.lm2:12748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12748)
+  Источник: [screen.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-970) · [vterm.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-598) · [LMX adapter: ui.lm2:12747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_785d273718067876).
 
@@ -2027,9 +2027,9 @@ WriteCaption:
 | `vt` | Терминал, выходные байты которого получает обработчик. |
 | `func`, `user` | Callback получает выходной буфер, его длину и user вместо накопления этих байтов для output_read. |
 
-- [`ui.terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689)
+- [`ui.terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12688)
 
-  **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689):**
+  **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12688):**
 
   ```lm2
   ui.terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -2050,7 +2050,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-138)
 
-  Источник: [vterm.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-357) · [LMX adapter: ui.lm2:12681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12681)
+  Источник: [vterm.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-357) · [LMX adapter: ui.lm2:12680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fcb66b4b84a3f48b).
 
@@ -2070,9 +2070,9 @@ WriteCaption:
 | `button`, `pressed` | Номер кнопки мыши и её новое состояние: true — нажата, false — отпущена. |
 | `row`, `col` | Входная позиция мыши в строках и столбцах терминальных ячеек. |
 
-- [`ui.terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952)
+- [`ui.terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12951)
 
-  **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952):**
+  **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12951):**
 
   ```lm2
   ui.terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -2093,7 +2093,7 @@ WriteCaption:
 
   **Реализация C:** [keyboard.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-222)
 
-  Источник: [vterm.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-372) · [LMX adapter: ui.lm2:12943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943)
+  Источник: [vterm.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-372) · [LMX adapter: ui.lm2:12942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_90536870260477b1).
 
@@ -2101,9 +2101,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
+- [`ui.terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12596)
 
-  **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597):**
+  **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12596):**
 
   ```lm2
   ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -2111,7 +2111,7 @@ WriteCaption:
 
   **Реализация C:** [keyboard.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-128)
 
-  Источник: [vterm.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-369) · [LMX adapter: ui.lm2:12589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12589)
+  Источник: [vterm.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-369) · [LMX adapter: ui.lm2:12588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f505fd0f1bb22226).
 
@@ -2119,9 +2119,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
+- [`ui.terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12956)
 
-  **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957):**
+  **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12956):**
 
   ```lm2
   ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -2129,7 +2129,7 @@ WriteCaption:
 
   **Реализация C:** [keyboard.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-216)
 
-  Источник: [vterm.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-371) · [LMX adapter: ui.lm2:12943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943)
+  Источник: [vterm.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-371) · [LMX adapter: ui.lm2:12942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_7aa2b2b1cb10b997).
 
@@ -2137,9 +2137,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
+- [`ui.terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12662)
 
-  **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663):**
+  **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12662):**
 
   ```lm2
   ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -2147,7 +2147,7 @@ WriteCaption:
 
   **Реализация C:** [mouse.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-73)
 
-  Источник: [vterm.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-375) · [LMX adapter: ui.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12653)
+  Источник: [vterm.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-375) · [LMX adapter: ui.lm2:12652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_efd529beb786bf8f).
 
@@ -2155,9 +2155,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
+- [`ui.terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12647)
 
-  **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648):**
+  **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12647):**
 
   ```lm2
   ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -2165,7 +2165,7 @@ WriteCaption:
 
   **Реализация C:** [mouse.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-54)
 
-  Источник: [vterm.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-374) · [LMX adapter: ui.lm2:12639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12639)
+  Источник: [vterm.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-374) · [LMX adapter: ui.lm2:12638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_3e384bf9a2a1a9ce).
 
@@ -2184,19 +2184,19 @@ WriteCaption:
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect перемещает содержимое rect на заданное число строк/столбцов. Moverect переносит сохранённую область, eraserect очищает освободившуюся; оба получают user. |
 | `state`, `cursorpos` | Get_cursorpos записывает текущую позицию курсора state в cursorpos. |
 
-- [`ui.terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380)
+- [`ui.terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12379)
 
   переместить прямоугольник
 
-  **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380):**
+  **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12379):**
 
   ```lm2
   ui.terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
-  **Реализация в заголовке:** [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372)
+  **Реализация в заголовке:** [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371)
 
-  Источник: [vterm.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-57) · [LMX adapter: ui.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372) · [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372)
+  Источник: [vterm.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-57) · [LMX adapter: ui.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371) · [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_458aa5ed4a42d0b0).
 
@@ -2204,9 +2204,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
+- [`ui.terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12324)
 
-  **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325):**
+  **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12324):**
 
   ```lm2
   ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -2214,7 +2214,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-305)
 
-  Источник: [vterm.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-621) · [LMX adapter: ui.lm2:12310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12310)
+  Источник: [vterm.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-621) · [LMX adapter: ui.lm2:12309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fccd963344d5302c).
 
@@ -2222,9 +2222,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
+- [`ui.terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12898)
 
-  **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899):**
+  **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12898):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -2245,7 +2245,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2139)
 
-  Источник: [vterm.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-466) · [LMX adapter: ui.lm2:12892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12892)
+  Источник: [vterm.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-466) · [LMX adapter: ui.lm2:12891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_34ca528ffcc31c4e).
 
@@ -2273,11 +2273,11 @@ WriteCaption:
 | `a`, `b`, `r`, `p` | Входные позиции для сравнения либо прямоугольник r и позиция p для проверки принадлежности. |
 | `state`, `mask`, `frag` | State получает уведомление о фокусе или отправляет выделение. Mask выбирает вид выделения, frag содержит байты и признаки первого/последнего фрагмента. |
 
-- [`ui.terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670)
+- [`ui.terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11669)
 
   ------------------------------------------------------------ Интерфейс -------------------------------------------------------------
 
-  **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670):**
+  **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11669):**
 
   ```lm2
   ui.terminal\isocline\ic_async_stop()
@@ -2285,7 +2285,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-153)
 
-  Источник: [isocline.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-149) · [isocline.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-595) · [LMX adapter: ui.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11663)
+  Источник: [isocline.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-149) · [isocline.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-595) · [LMX adapter: ui.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_f93fe91368a8df4e).
 
@@ -2293,11 +2293,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
+- [`ui.terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11510)
 
   Установите стиль символов, начиная с позиции `pos`.
 
-  **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511):**
+  **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11510):**
 
   ```lm2
   ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -2305,7 +2305,7 @@ WriteCaption:
 
   **Реализация C:** [highlight.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=ru#line-106)
 
-  Источник: [isocline.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-283) · [LMX adapter: ui.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11501) · [isocline.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-284) · [LMX adapter: ui.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11501)
+  Источник: [isocline.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-283) · [LMX adapter: ui.lm2:11500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11500) · [isocline.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-284) · [LMX adapter: ui.lm2:11500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9741ce80f92e34e8).
 
@@ -2313,11 +2313,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
+- [`ui.terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11495)
 
   Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
-  **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496):**
+  **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11495):**
 
   ```lm2
   ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -2325,7 +2325,7 @@ WriteCaption:
 
   **Реализация C:** [highlight.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=ru#line-111)
 
-  Источник: [isocline.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-290) · [LMX adapter: ui.lm2:11485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11485) · [isocline.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-294) · [LMX adapter: ui.lm2:11485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11485)
+  Источник: [isocline.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-290) · [LMX adapter: ui.lm2:11484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11484) · [isocline.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-294) · [LMX adapter: ui.lm2:11484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d7f50b7bf1ecd77c).
 
@@ -2333,11 +2333,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
+- [`ui.terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11018)
 
   Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
-  **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019):**
+  **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11018):**
 
   ```lm2
   ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -2345,7 +2345,7 @@ WriteCaption:
 
   **Реализация C:** [common.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-103)
 
-  Источник: [isocline.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-458) · [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11012) · [isocline.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-459) · [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11012)
+  Источник: [isocline.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-458) · [LMX adapter: ui.lm2:11011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11011) · [isocline.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-459) · [LMX adapter: ui.lm2:11011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_641e05dcd89c8be1).
 
@@ -2353,11 +2353,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
+- [`ui.terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11025)
 
   Удобство: string `s` начинается с заданного `prefix`?
 
-  **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026):**
+  **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11025):**
 
   ```lm2
   ui.terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -2373,7 +2373,7 @@ WriteCaption:
 
   **Реализация C:** [common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-80)
 
-  Источник: [common.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-76) · [isocline.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-455) · [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11012)
+  Источник: [common.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-76) · [isocline.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-455) · [LMX adapter: ui.lm2:11011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_687d1351069a49c0).
 
@@ -2381,11 +2381,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
+- [`ui.terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11744)
 
   Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
-  **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745):**
+  **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11744):**
 
   ```lm2
   ui.terminal\isocline\ic_stop_completing(input_cenv)
@@ -2407,7 +2407,7 @@ WriteCaption:
 
   **Реализация C:** [completions.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-165)
 
-  Источник: [isocline.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-423) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11731) · [isocline.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-424) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11731)
+  Источник: [isocline.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-423) · [LMX adapter: ui.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11730) · [isocline.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-424) · [LMX adapter: ui.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5c9430ea973b3a65).
 
@@ -2415,11 +2415,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
+- [`ui.terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11007)
 
   Дублируйте string, используя текущий memory allocator.
 
-  **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008):**
+  **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11007):**
 
   ```lm2
   ui.terminal\isocline\ic_strdup(input_s)
@@ -2427,7 +2427,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-344)
 
-  Источник: [isocline.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-618) · [LMX adapter: ui.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11002) · [isocline.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-619) · [LMX adapter: ui.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11002)
+  Источник: [isocline.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-618) · [LMX adapter: ui.lm2:11001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11001) · [isocline.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-619) · [LMX adapter: ui.lm2:11001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_cbe84f70431e3246).
 
@@ -2435,11 +2435,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
+- [`ui.terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11615)
 
   Установите атрибут текста полужирным шрифтом.
 
-  **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616):**
+  **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11615):**
 
   ```lm2
   ui.terminal\isocline\ic_term_bold(input_enable)
@@ -2447,7 +2447,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-420)
 
-  Источник: [isocline.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-548) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611) · [isocline.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-549) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611)
+  Источник: [isocline.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-548) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610) · [isocline.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-549) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_28cc46224cff211a).
 
@@ -2455,11 +2455,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
+- [`ui.terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11696)
 
   Вызовите это, когда закончите с function терминала.
 
-  **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697):**
+  **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11696):**
 
   ```lm2
   ui.terminal\isocline\ic_term_done()
@@ -2467,7 +2467,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-365)
 
-  Источник: [isocline.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-524) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-525) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-524) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-525) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e446d263db9c2f4d).
 
@@ -2475,11 +2475,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
+- [`ui.terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11621)
 
   Установите для атрибута текста курсив.
 
-  **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622):**
+  **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11621):**
 
   ```lm2
   ui.terminal\isocline\ic_term_italic(input_enable)
@@ -2487,7 +2487,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-430)
 
-  Источник: [isocline.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-554) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611) · [isocline.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-555) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611)
+  Источник: [isocline.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-554) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610) · [isocline.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-555) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_29f3f8112c79c04e).
 
@@ -2495,11 +2495,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
+- [`ui.terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11627)
 
   Установите текстовый атрибут для обратного видео.
 
-  **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628):**
+  **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11627):**
 
   ```lm2
   ui.terminal\isocline\ic_term_reverse(input_enable)
@@ -2507,7 +2507,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-435)
 
-  Источник: [isocline.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-557) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611) · [isocline.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-558) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611)
+  Источник: [isocline.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-557) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610) · [isocline.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-558) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e1e6569a5de43718).
 
@@ -2515,11 +2515,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
+- [`ui.terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11633)
 
   Установите для атрибута текста значение подчеркивания.
 
-  **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634):**
+  **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11633):**
 
   ```lm2
   ui.terminal\isocline\ic_term_underline(input_enable)
@@ -2527,7 +2527,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-425)
 
-  Источник: [isocline.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-551) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611) · [isocline.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-552) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11611)
+  Источник: [isocline.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-551) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610) · [isocline.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-552) · [LMX adapter: ui.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_726446a333202550).
 
@@ -2535,11 +2535,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
+- [`ui.terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13062)
 
   Удобный макрос для значений по умолчанию из field компоновщика.
 
-  **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063):**
+  **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13062):**
 
   ```lm2
   ui.terminal\libvterm\vterm_build(input_builder)
@@ -2547,7 +2547,7 @@ WriteCaption:
 
   **Реализация C:** [vterm.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-51)
 
-  Источник: [vterm.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-48) · [vterm.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-338) · [LMX adapter: ui.lm2:13056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13056)
+  Источник: [vterm.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-48) · [vterm.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-338) · [LMX adapter: ui.lm2:13055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f1bdb717b32b3dfe).
 
@@ -2555,9 +2555,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
+- [`ui.terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12929)
 
-  **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930):**
+  **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12929):**
 
   ```lm2
   ui.terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -2565,7 +2565,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1021)
 
-  Источник: [vterm.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-546) · [LMX adapter: ui.lm2:12925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12925)
+  Источник: [vterm.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-546) · [LMX adapter: ui.lm2:12924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1a9f4034070d4c76).
 
@@ -2573,9 +2573,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
+- [`ui.terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12938)
 
-  **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939):**
+  **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12938):**
 
   ```lm2
   ui.terminal\libvterm\vterm_obtain_state(input_vt)
@@ -2583,7 +2583,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2059)
 
-  Источник: [vterm.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-457) · [LMX adapter: ui.lm2:12934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12934)
+  Источник: [vterm.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-457) · [LMX adapter: ui.lm2:12933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_d1da4cd62d5f5846).
 
@@ -2591,19 +2591,19 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
+- [`ui.terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12244)
 
   упорядочить точки по порядку потока на экране
 
-  **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245):**
+  **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12244):**
 
   ```lm2
   ui.terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
-  **Реализация в заголовке:** [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238)
+  **Реализация в заголовке:** [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237)
 
-  Источник: [vterm.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-37) · [LMX adapter: ui.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238) · [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238)
+  Источник: [vterm.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-37) · [LMX adapter: ui.lm2:12237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237) · [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_e5cf20a7d347d0f6).
 
@@ -2611,19 +2611,19 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
+- [`ui.terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12289)
 
   true, если прямоугольник содержит точку
 
-  **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
+  **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12289):**
 
   ```lm2
   ui.terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
-  **Реализация в заголовке:** [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282)
+  **Реализация в заголовке:** [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281)
 
-  Источник: [vterm.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-50) · [LMX adapter: ui.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282) · [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282)
+  Источник: [vterm.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-50) · [LMX adapter: ui.lm2:12281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281) · [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_eaa1e66a9ccf2476).
 
@@ -2631,9 +2631,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
+- [`ui.terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13002)
 
-  **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003):**
+  **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13002):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_focus_in(input_state)
@@ -2641,7 +2641,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2239)
 
-  Источник: [vterm.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-474) · [LMX adapter: ui.lm2:12999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12999)
+  Источник: [vterm.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-474) · [LMX adapter: ui.lm2:12998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_faf312a9966e23c4).
 
@@ -2649,9 +2649,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
+- [`ui.terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13007)
 
-  **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008):**
+  **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13007):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_focus_out(input_state)
@@ -2659,7 +2659,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2245)
 
-  Источник: [vterm.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-475) · [LMX adapter: ui.lm2:12999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12999)
+  Источник: [vterm.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-475) · [LMX adapter: ui.lm2:12998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_a14240399b2d9956).
 
@@ -2667,9 +2667,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
+- [`ui.terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12492)
 
-  **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493):**
+  **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12492):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2677,7 +2677,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2268)
 
-  Источник: [vterm.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-493) · [LMX adapter: ui.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12485)
+  Источник: [vterm.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-493) · [LMX adapter: ui.lm2:12484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_28bf56124e7472eb).
 
@@ -2701,11 +2701,11 @@ WriteCaption:
 | `buffer`, `buflen` | Рабочий буфер передачи выделения и его ёмкость в байтах. |
 | `prop`, `val` | Set_termprop получает ID свойства и входное значение соответствующего типа. |
 
-- [`ui.terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535)
+- [`ui.terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11534)
 
   Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535):**
+  **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11534):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -2713,7 +2713,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-225)
 
-  Источник: [isocline.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-350) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-353) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-350) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-353) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8b28f10be45f8b3b).
 
@@ -2721,11 +2721,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
+- [`ui.terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11541)
 
   Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542):**
+  **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11541):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_beep(input_enable)
@@ -2733,7 +2733,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-190)
 
-  Источник: [isocline.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-337) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-340) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-337) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-340) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_80c8c2b51174a179).
 
@@ -2741,11 +2741,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
+- [`ui.terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11547)
 
   Включить автоматическую вставку скобок (включено по умолчанию).
 
-  **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548):**
+  **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11547):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -2753,7 +2753,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-300)
 
-  Источник: [isocline.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-395) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-396) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-395) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-396) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e8b4777b3c3a90ca).
 
@@ -2761,11 +2761,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
+- [`ui.terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11553)
 
   Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
-  **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554):**
+  **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11553):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -2773,7 +2773,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-281)
 
-  Источник: [isocline.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-388) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-389) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-388) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-389) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_15dd6f79bd8d6688).
 
@@ -2781,11 +2781,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
+- [`ui.terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11565)
 
   Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
-  **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566):**
+  **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11565):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -2793,7 +2793,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-232)
 
-  Источник: [isocline.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-355) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-357) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-355) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-357) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_622cbac067f022e1).
 
@@ -2801,11 +2801,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
+- [`ui.terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11572)
 
   Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573):**
+  **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11572):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_highlight(input_enable)
@@ -2813,7 +2813,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-267)
 
-  Источник: [isocline.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-377) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-380) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-377) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-380) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2a95c471382a3a05).
 
@@ -2821,13 +2821,13 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
+- [`ui.terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11579)
 
   Отключить или включить подсказку (по умолчанию включено). Показывает встроенную подсказку, когда существует одно возможное завершение.
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580):**
+  **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11579):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_hint(input_enable)
@@ -2849,7 +2849,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-246)
 
-  Источник: [isocline.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-369) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-372) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-369) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-372) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2322d43fc14d4e73).
 
@@ -2857,13 +2857,13 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
+- [`ui.terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11593)
 
   Отключить или включить отображение коротких справочных сообщений для поиска по истории и т. д. (полная справка всегда отображается при нажатии F1, независимо от этой настройки)
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594):**
+  **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11593):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_inline_help(input_enable)
@@ -2871,7 +2871,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-274)
 
-  Источник: [isocline.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-364) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-367) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-364) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-367) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_dfc58e9acc2bffe6).
 
@@ -2879,11 +2879,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
+- [`ui.terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11599)
 
   Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600):**
+  **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11599):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_multiline(input_enable)
@@ -2891,7 +2891,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-183)
 
-  Источник: [isocline.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-333) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-335) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-333) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-335) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_422d348f9b1d291d).
 
@@ -2899,11 +2899,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
+- [`ui.terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11606)
 
   Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607):**
+  **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11606):**
 
   ```lm2
   ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -2911,7 +2911,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-239)
 
-  Источник: [isocline.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-359) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528) · [isocline.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-362) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11528)
+  Источник: [isocline.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-359) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527) · [isocline.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-362) · [LMX adapter: ui.lm2:11527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_98333dcc06c73619).
 
@@ -2919,11 +2919,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
+- [`ui.terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11326)
 
   Установите обработчик завершения по умолчанию.
 
-  **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327):**
+  **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11326):**
 
   ```lm2
   ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -2931,7 +2931,7 @@ WriteCaption:
 
   **Реализация C:** [completions.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-291)
 
-  Источник: [isocline.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-167) · [LMX adapter: ui.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11319) · [isocline.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-172) · [LMX adapter: ui.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11319)
+  Источник: [isocline.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-167) · [LMX adapter: ui.lm2:11318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11318) · [isocline.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-172) · [LMX adapter: ui.lm2:11318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3393fa33dc42a126).
 
@@ -2939,11 +2939,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
+- [`ui.terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11522)
 
   Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
-  **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523):**
+  **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11522):**
 
   ```lm2
   ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -2951,7 +2951,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-327)
 
-  Источник: [isocline.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-279) · [LMX adapter: ui.lm2:11516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11516) · [isocline.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-281) · [LMX adapter: ui.lm2:11516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11516)
+  Источник: [isocline.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-279) · [LMX adapter: ui.lm2:11515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11515) · [isocline.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-281) · [LMX adapter: ui.lm2:11515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8d62eb5031ab95ec).
 
@@ -2959,11 +2959,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
+- [`ui.terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10948)
 
   Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
-  **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949):**
+  **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10948):**
 
   ```lm2
   ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -2971,7 +2971,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-307)
 
-  Источник: [isocline.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-398) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10944) · [isocline.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-400) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10944)
+  Источник: [isocline.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-398) · [LMX adapter: ui.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10943) · [isocline.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-400) · [LMX adapter: ui.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a50a297a2d4013fe).
 
@@ -2979,11 +2979,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
+- [`ui.terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10954)
 
   Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
-  **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955):**
+  **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10954):**
 
   ```lm2
   ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -2991,7 +2991,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-288)
 
-  Источник: [isocline.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-391) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10944) · [isocline.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-393) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10944)
+  Источник: [isocline.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-391) · [LMX adapter: ui.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10943) · [isocline.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-393) · [LMX adapter: ui.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_80a212c5dc28c113).
 
@@ -2999,9 +2999,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
+- [`ui.terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10981)
 
-  **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982):**
+  **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10981):**
 
   ```lm2
   ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -3009,7 +3009,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-178)
 
-  Источник: [isocline.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-325) · [LMX adapter: ui.lm2:10977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10977)
+  Источник: [isocline.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-325) · [LMX adapter: ui.lm2:10976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-10976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d8d999215646486a).
 
@@ -3017,11 +3017,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
+- [`ui.terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11094)
 
   Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
-  **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095):**
+  **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11094):**
 
   ```lm2
   ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -3029,7 +3029,7 @@ WriteCaption:
 
   **Реализация C:** [isocline.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-260)
 
-  Источник: [isocline.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-383) · [LMX adapter: ui.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11087) · [isocline.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-386) · [LMX adapter: ui.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11087)
+  Источник: [isocline.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-383) · [LMX adapter: ui.lm2:11086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11086) · [isocline.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-386) · [LMX adapter: ui.lm2:11086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11086)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_6c5fcf7acf42bfcd).
 
@@ -3037,7 +3037,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
+- [`ui.terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12717)
 
   **Фрагмент исходного примера:**
 
@@ -3059,7 +3059,7 @@ WriteCaption:
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718):**
+  **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12717):**
 
   ```lm2
   ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -3067,7 +3067,7 @@ WriteCaption:
 
   **Реализация C:** [parser.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-388)
 
-  Источник: [vterm.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-415) · [LMX adapter: ui.lm2:12709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12709) · [vterm-dump.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-230)
+  Источник: [vterm.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-415) · [LMX adapter: ui.lm2:12708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12708) · [vterm-dump.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_73924eec648e5832).
 
@@ -3075,7 +3075,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
+- [`ui.terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12675)
 
   Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
 
@@ -3099,7 +3099,7 @@ WriteCaption:
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676):**
+  **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12675):**
 
   ```lm2
   ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -3107,7 +3107,7 @@ WriteCaption:
 
   **Реализация C:** [parser.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-399)
 
-  Источник: [vterm.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-418) · [LMX adapter: ui.lm2:12668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12668) · [vterm.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-421) · [LMX adapter: ui.lm2:12668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12668)
+  Источник: [vterm.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-418) · [LMX adapter: ui.lm2:12667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12667) · [vterm.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-421) · [LMX adapter: ui.lm2:12667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_4452c67a1ff86acb).
 
@@ -3115,11 +3115,11 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
+- [`ui.terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12402)
 
   Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
-  **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403):**
+  **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12402):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -3127,7 +3127,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1043)
 
-  Источник: [vterm.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-556) · [LMX adapter: ui.lm2:12396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12396) · [vterm.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-559) · [LMX adapter: ui.lm2:12396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12396)
+  Источник: [vterm.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-556) · [LMX adapter: ui.lm2:12395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12395) · [vterm.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-559) · [LMX adapter: ui.lm2:12395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_05c683806eaffc60).
 
@@ -3135,9 +3135,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
+- [`ui.terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12423)
 
-  **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424):**
+  **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12423):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -3145,7 +3145,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1032)
 
-  Источник: [vterm.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-554) · [LMX adapter: ui.lm2:12418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12418)
+  Источник: [vterm.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-554) · [LMX adapter: ui.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_ed1341e7a5f773e4).
 
@@ -3153,9 +3153,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
+- [`ui.terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12450)
 
-  **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451):**
+  **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12450):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -3163,7 +3163,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1053)
 
-  Источник: [vterm.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-548) · [LMX adapter: ui.lm2:12442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12442)
+  Источник: [vterm.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-548) · [LMX adapter: ui.lm2:12441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f0098d09cae5d12a).
 
@@ -3171,9 +3171,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
+- [`ui.terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12390)
 
-  **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391):**
+  **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12390):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -3181,7 +3181,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1091)
 
-  Источник: [vterm.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-571) · [LMX adapter: ui.lm2:12385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12385)
+  Источник: [vterm.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-571) · [LMX adapter: ui.lm2:12384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_aee53d16e0045d42).
 
@@ -3189,9 +3189,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
+- [`ui.terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12464)
 
-  **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465):**
+  **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12464):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -3199,7 +3199,7 @@ WriteCaption:
 
   **Реализация C:** [screen.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1064)
 
-  Источник: [vterm.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-551) · [LMX adapter: ui.lm2:12456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12456)
+  Источник: [vterm.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-551) · [LMX adapter: ui.lm2:12455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_886cfa9f8a24aec6).
 
@@ -3207,9 +3207,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
+- [`ui.terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12503)
 
-  **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504):**
+  **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12503):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -3217,7 +3217,7 @@ WriteCaption:
 
   **Реализация C:** [pen.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-271)
 
-  Источник: [vterm.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-471) · [LMX adapter: ui.lm2:12498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12498)
+  Источник: [vterm.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-471) · [LMX adapter: ui.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_11e3f68f71657fea).
 
@@ -3225,9 +3225,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
+- [`ui.terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12569)
 
-  **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570):**
+  **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12569):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -3235,7 +3235,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2144)
 
-  Источник: [vterm.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-459) · [LMX adapter: ui.lm2:12561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12561)
+  Источник: [vterm.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-459) · [LMX adapter: ui.lm2:12560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_63fc385ca2cbf368).
 
@@ -3243,9 +3243,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
+- [`ui.terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12555)
 
-  **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556):**
+  **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12555):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -3253,7 +3253,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2256)
 
-  Источник: [vterm.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-490) · [LMX adapter: ui.lm2:12544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12544)
+  Источник: [vterm.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-490) · [LMX adapter: ui.lm2:12543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_da1727c93f89e1a5).
 
@@ -3261,9 +3261,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
+- [`ui.terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12479)
 
-  **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480):**
+  **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12479):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -3271,7 +3271,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2181)
 
-  Источник: [vterm.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-473) · [LMX adapter: ui.lm2:12470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12470)
+  Источник: [vterm.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-473) · [LMX adapter: ui.lm2:12469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12469)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_8c3ccc8ff2f4f1e0).
 
@@ -3279,9 +3279,9 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
+- [`ui.terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12583)
 
-  **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584):**
+  **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12583):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
@@ -3289,7 +3289,7 @@ WriteCaption:
 
   **Реализация C:** [state.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2164)
 
-  Источник: [vterm.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-462) · [LMX adapter: ui.lm2:12575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12575)
+  Источник: [vterm.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-462) · [LMX adapter: ui.lm2:12574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_ea995af0b7f35903).
 
@@ -3303,11 +3303,11 @@ WriteCaption:
 
 P — память, выделенная isocline, для ic_free. Vt — терминал VTerm для vterm_free.
 
-- [`ui.terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726)
+- [`ui.terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11725)
 
   Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
-  **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726):**
+  **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11725):**
 
   ```lm2
   ui.terminal\isocline\ic_free(input_p)
@@ -3328,7 +3328,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [isocline.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-334)
 
-  Источник: [isocline.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-612) · [LMX adapter: ui.lm2:11721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11721) · [isocline.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-613) · [LMX adapter: ui.lm2:11721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11721)
+  Источник: [isocline.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-612) · [LMX adapter: ui.lm2:11720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11720) · [isocline.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-613) · [LMX adapter: ui.lm2:11720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_687bed36b02f2175).
 
@@ -3336,7 +3336,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
+- [`ui.terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12946)
 
   **Фрагмент исходного примера:**
 
@@ -3354,7 +3354,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947):**
+  **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12946):**
 
   ```lm2
   ui.terminal\libvterm\vterm_free(input_vt)
@@ -3362,7 +3362,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [vterm.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-84)
 
-  Источник: [vterm.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-345) · [LMX adapter: ui.lm2:12943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943) · [vterm-dump.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-242)
+  Источник: [vterm.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-345) · [LMX adapter: ui.lm2:12942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942) · [vterm-dump.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_07121186a227ba91).
 
@@ -3383,11 +3383,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size записывает число строк/столбцов через rowsp/colsp; set_size принимает новые размеры rows/cols. |
 | `pos`, `row` | Позиция ячейки для is_eol либо индекс строки для get_lineinfo. |
 
-- [`ui.terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644)
+- [`ui.terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11643)
 
   Получите текущий маркер приглашения продолжения.
 
-  **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644):**
+  **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11643):**
 
   ```lm2
   ui.terminal\isocline\ic_get_continuation_prompt_marker()
@@ -3395,7 +3395,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [isocline.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-173)
 
-  Источник: [isocline.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-330) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11638) · [isocline.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-331) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11638)
+  Источник: [isocline.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-330) · [LMX adapter: ui.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11637) · [isocline.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-331) · [LMX adapter: ui.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5f0f01bf97f0d71a).
 
@@ -3403,11 +3403,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
+- [`ui.terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11649)
 
   Получите текущий маркер подсказки.
 
-  **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650):**
+  **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11649):**
 
   ```lm2
   ui.terminal\isocline\ic_get_prompt_marker()
@@ -3415,7 +3415,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [isocline.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-168)
 
-  Источник: [isocline.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-327) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11638) · [isocline.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-328) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11638)
+  Источник: [isocline.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-327) · [LMX adapter: ui.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11637) · [isocline.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-328) · [LMX adapter: ui.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2b0d81eabe873216).
 
@@ -3423,11 +3423,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
+- [`ui.terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11737)
 
   Есть ли у нас уже какие-то доработки?
 
-  **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738):**
+  **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11737):**
 
   ```lm2
   ui.terminal\isocline\ic_has_completions(input_cenv)
@@ -3449,7 +3449,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [completions.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-161)
 
-  Источник: [isocline.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-420) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11731) · [isocline.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-421) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11731)
+  Источник: [isocline.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-420) · [LMX adapter: ui.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11730) · [isocline.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-421) · [LMX adapter: ui.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_997c2493e3e5d4c7).
 
@@ -3457,9 +3457,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
+- [`ui.terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12265)
 
-  **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
+  **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12265):**
 
   ```lm2
   ui.terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -3467,7 +3467,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [vterm.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-415)
 
-  Источник: [vterm.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-323) · [LMX adapter: ui.lm2:12261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12261)
+  Источник: [vterm.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-323) · [LMX adapter: ui.lm2:12260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f67aa59dbb9b9df8).
 
@@ -3475,9 +3475,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
+- [`ui.terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12255)
 
-  **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256):**
+  **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12255):**
 
   ```lm2
   ui.terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -3485,7 +3485,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [vterm.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-287)
 
-  Источник: [vterm.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-619) · [LMX adapter: ui.lm2:12250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12250)
+  Источник: [vterm.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-619) · [LMX adapter: ui.lm2:12249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_30fadd04f31dc713).
 
@@ -3493,9 +3493,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
+- [`ui.terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12910)
 
-  **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911):**
+  **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12910):**
 
   ```lm2
   ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -3503,7 +3503,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [vterm.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-108)
 
-  Источник: [vterm.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-347) · [LMX adapter: ui.lm2:12904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12904)
+  Источник: [vterm.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-347) · [LMX adapter: ui.lm2:12903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_04ecb73768a778a9).
 
@@ -3511,9 +3511,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
+- [`ui.terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12920)
 
-  **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921):**
+  **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12920):**
 
   ```lm2
   ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -3521,7 +3521,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [parser.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-394)
 
-  Источник: [vterm.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-416) · [LMX adapter: ui.lm2:12916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12916)
+  Источник: [vterm.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-416) · [LMX adapter: ui.lm2:12915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_b56507befabaa18b).
 
@@ -3529,9 +3529,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
+- [`ui.terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12966)
 
-  **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967):**
+  **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12966):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -3539,7 +3539,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [screen.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1059)
 
-  Источник: [vterm.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-549) · [LMX adapter: ui.lm2:12962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12962)
+  Источник: [vterm.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-549) · [LMX adapter: ui.lm2:12961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_c0e2b2ac90c6fc92).
 
@@ -3547,9 +3547,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
+- [`ui.terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12971)
 
-  **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972):**
+  **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12971):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -3557,7 +3557,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [screen.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1069)
 
-  Источник: [vterm.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-552) · [LMX adapter: ui.lm2:12962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12962)
+  Источник: [vterm.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-552) · [LMX adapter: ui.lm2:12961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_cd6e95f0fd7d1944).
 
@@ -3565,9 +3565,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
+- [`ui.terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12742)
 
-  **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743):**
+  **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12742):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -3575,7 +3575,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [screen.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1009)
 
-  Источник: [vterm.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-600) · [LMX adapter: ui.lm2:12736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12736)
+  Источник: [vterm.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-600) · [LMX adapter: ui.lm2:12735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1efba1fdf20de5cb).
 
@@ -3583,9 +3583,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
+- [`ui.terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12633)
 
-  **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634):**
+  **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12633):**
 
   ```lm2
   ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -3593,7 +3593,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [vterm.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-116)
 
-  Источник: [vterm.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-348) · [LMX adapter: ui.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12627)
+  Источник: [vterm.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-348) · [LMX adapter: ui.lm2:12626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_b7a6ef968218c237).
 
@@ -3601,9 +3601,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
+- [`ui.terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12989)
 
-  **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990):**
+  **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12989):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -3611,7 +3611,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [state.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2159)
 
-  Источник: [vterm.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-460) · [LMX adapter: ui.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12985)
+  Источник: [vterm.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-460) · [LMX adapter: ui.lm2:12984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12984)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_c137b70e854df2ee).
 
@@ -3619,9 +3619,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
+- [`ui.terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12846)
 
-  **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847):**
+  **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12846):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -3629,7 +3629,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [state.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2251)
 
-  Источник: [vterm.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-476) · [LMX adapter: ui.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12839)
+  Источник: [vterm.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-476) · [LMX adapter: ui.lm2:12838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fb542d4f37658ab1).
 
@@ -3637,9 +3637,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
+- [`ui.terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12994)
 
-  **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995):**
+  **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12994):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -3647,7 +3647,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   **Реализация C:** [state.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2176)
 
-  Источник: [vterm.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-463) · [LMX adapter: ui.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12985)
+  Источник: [vterm.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-463) · [LMX adapter: ui.lm2:12984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12984)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_c4a6ca7ba3adeca6).
 
@@ -3682,11 +3682,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
+- [`ui.terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11766)
 
   Выделить с помощью текущего memory allocator.
 
-  **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767):**
+  **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11766):**
 
   ```lm2
   ui.terminal\isocline\ic_malloc(input_sz)
@@ -3706,7 +3706,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [isocline.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-339)
 
-  Источник: [isocline.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-615) · [LMX adapter: ui.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11761) · [isocline.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-616) · [LMX adapter: ui.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11761)
+  Источник: [isocline.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-615) · [LMX adapter: ui.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11760) · [isocline.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-616) · [LMX adapter: ui.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5e2f6139bac65a1b).
 
@@ -3714,11 +3714,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
+- [`ui.terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11709)
 
   ------------------------------------------------------------ Терминал -------------------------------------------------------------
 
-  **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710):**
+  **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11709):**
 
   ```lm2
   ui.terminal\isocline\ic_term_init()
@@ -3726,7 +3726,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [isocline.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-359)
 
-  Источник: [isocline.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-355) · [isocline.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-522) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-355) · [isocline.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-522) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3957c08faa95c2f2).
 
@@ -3734,11 +3734,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
+- [`ui.terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11715)
 
   Сбросьте атрибуты текста.
 
-  **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716):**
+  **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11715):**
 
   ```lm2
   ui.terminal\isocline\ic_term_reset()
@@ -3746,7 +3746,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [isocline.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-402)
 
-  Источник: [isocline.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-568) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673) · [isocline.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-569) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11673)
+  Источник: [isocline.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-568) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672) · [isocline.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=ru#line-569) · [LMX adapter: ui.lm2:11672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_fd31b148a34a0d13).
 
@@ -3754,7 +3754,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
+- [`ui.terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12276)
 
   Удобный ярлык для случаев по умолчанию
 
@@ -3778,7 +3778,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-  **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277):**
+  **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12276):**
 
   ```lm2
   ui.terminal\libvterm\vterm_new(input_rows input_cols)
@@ -3786,7 +3786,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [vterm.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-30)
 
-  Источник: [vterm.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-340) · [LMX adapter: ui.lm2:12270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12270) · [vterm.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-341) · [LMX adapter: ui.lm2:12270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12270)
+  Источник: [vterm.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-340) · [LMX adapter: ui.lm2:12269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12269) · [vterm.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-341) · [LMX adapter: ui.lm2:12269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_89640449f9e1bbb3).
 
@@ -3807,24 +3807,24 @@ Ic_term_init/reset вызываются без аргументов и подг�
       return: int
       run:
           terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
-          Standard\assert(terminal != 0)
+          standard.assert(terminal != 0)
           screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
           ui.terminal\libvterm\vterm_screen_reset(screen 1)
-          Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+          standard.assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
           area :ui.terminal\libvterm\VTermRect
           area\start_row := 0
           area\end_row := 1
           area\start_col := 0
           area\end_col := 3
           text :[8]char
-          Standard\memset(@text[0] 0 8)
-          Standard\assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
-          Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+          standard.memset(@text[0] 0 8)
+          standard.assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+          standard.assert(standard.memcmp(@text[0] "Xbc" 3) = 0)
           cursor :ui.terminal\libvterm\VTermPos
           ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
-          Standard\assert(cursor\row = 0 && cursor\col = 1)
+          standard.assert(cursor\row = 0 && cursor\col = 1)
           ui.terminal\libvterm\vterm_free(terminal)
-          Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+          standard.puts("terminal text = Xbc; cursor = (0, 1)")
           return: 0
   ```
 
@@ -3832,11 +3832,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru&ref=main#line-1)
 
-- [`ui.terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341)
+- [`ui.terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12340)
 
   Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
-  **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341):**
+  **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12340):**
 
   ```lm2
   ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -3844,7 +3844,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [vterm.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-38)
 
-  Источник: [vterm.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-342) · [LMX adapter: ui.lm2:12330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12330) · [vterm.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-343) · [LMX adapter: ui.lm2:12330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12330)
+  Источник: [vterm.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-342) · [LMX adapter: ui.lm2:12329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12329) · [vterm.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-343) · [LMX adapter: ui.lm2:12329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_492ac9a7dec72247).
 
@@ -3852,9 +3852,9 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
+- [`ui.terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12412)
 
-  **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413):**
+  **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12412):**
 
   ```lm2
   ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -3862,7 +3862,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [screen.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-902)
 
-  Источник: [vterm.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-573) · [LMX adapter: ui.lm2:12407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12407)
+  Источник: [vterm.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-573) · [LMX adapter: ui.lm2:12406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_5ce61d39f0b6a75b).
 
@@ -3870,9 +3870,9 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui.terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
+- [`ui.terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12513)
 
-  **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514):**
+  **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12513):**
 
   ```lm2
   ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -3880,7 +3880,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   **Реализация C:** [state.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2072)
 
-  Источник: [vterm.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-465) · [LMX adapter: ui.lm2:12508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12508)
+  Источник: [vterm.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-465) · [LMX adapter: ui.lm2:12507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_19941ef2b7805c22).
 

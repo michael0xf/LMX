@@ -1,11 +1,10 @@
 # Native additions for numeric_extra:libfixmath.
 include: "../number.lm2"
 
-LibFixMathNative:
-    OneCall:
-        return: number\fixed\libfixmath\fix16_t
-        run:
-            return: c.fix16_one
-    ---
-    OneCallSignature :: OneCall
-    one :@OneCallSignature @(OneCall\run)
+OneCall:
+    return: number.fixed\libfixmath\fix16_t
+    run:
+        return: c.fix16_one
+---
+OneCallSignature :: OneCall
+one :@OneCallSignature @(OneCall\run)

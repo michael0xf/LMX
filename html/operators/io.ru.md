@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L4159) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L4158) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -38,13 +38,13 @@
 | `value` | Выход для одного числа. Суффикс U/S задаёт знак, число — разрядность, BE/LE — порядок байтов входа. |
 | `queue`, `userdata` | Queue получает результат асинхронной операции вместе с userdata; выходной буфер сохраняют до завершения операции. |
 
-- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
+- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4483)
 
   Запустите асинхронное чтение.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484):**
+  **Форма вызова [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4483):**
 
   ```lm2
   io.sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -72,7 +72,7 @@
 
   **Реализация C:** [SDL_asyncio.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-143)
 
-  Источник: [SDL_asyncio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-243) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4468) · [SDL_asyncio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-279) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4468)
+  Источник: [SDL_asyncio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-243) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4467) · [SDL_asyncio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-279) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11cc620499327d45).
 
@@ -80,13 +80,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
+- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4900)
 
   Чтение из источника данных.
 
   **Результат:** количество прочитанных byte или 0 при конце файла или другом сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901):**
+  **Форма вызова [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4900):**
 
   ```lm2
   io.sdl\ReadIO(input_context input_ptr input_size)
@@ -112,7 +112,7 @@
 
   **Реализация C:** [SDL_iostream.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1438)
 
-  Источник: [SDL_iostream.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-576) · [LMX adapter: io.lm2:4889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4889) · [SDL_iostream.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-604) · [LMX adapter: io.lm2:4889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4889)
+  Источник: [SDL_iostream.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-576) · [LMX adapter: io.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4888) · [SDL_iostream.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-604) · [LMX adapter: io.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4888)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dedba7e0bab4929f).
 
@@ -120,13 +120,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
+- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4737)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738):**
+  **Форма вызова [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4737):**
 
   ```lm2
   io.sdl\ReadS16BE(input_src input_value)
@@ -147,7 +147,7 @@
 
   **Реализация C:** [SDL_iostream.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1602)
 
-  Источник: [SDL_iostream.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-906) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4729) · [SDL_iostream.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-927) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4729)
+  Источник: [SDL_iostream.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-906) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4728) · [SDL_iostream.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-927) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4728)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd037440135c9859).
 
@@ -155,13 +155,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
+- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4745)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746):**
+  **Форма вызова [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4745):**
 
   ```lm2
   io.sdl\ReadS16LE(input_src input_value)
@@ -182,7 +182,7 @@
 
   **Реализация C:** [SDL_iostream.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1583)
 
-  Источник: [SDL_iostream.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-860) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4729) · [SDL_iostream.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-881) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4729)
+  Источник: [SDL_iostream.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-860) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4728) · [SDL_iostream.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-881) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4728)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d68c60bf8f91db9c).
 
@@ -190,13 +190,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
+- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4759)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760):**
+  **Форма вызова [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4759):**
 
   ```lm2
   io.sdl\ReadS32BE(input_src input_value)
@@ -217,7 +217,7 @@
 
   **Реализация C:** [SDL_iostream.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1640)
 
-  Источник: [SDL_iostream.h:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-998) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4751) · [SDL_iostream.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1019) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4751)
+  Источник: [SDL_iostream.h:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-998) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4750) · [SDL_iostream.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1019) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c720c815ef896f8).
 
@@ -225,13 +225,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
+- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4767)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768):**
+  **Форма вызова [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4767):**
 
   ```lm2
   io.sdl\ReadS32LE(input_src input_value)
@@ -252,7 +252,7 @@
 
   **Реализация C:** [SDL_iostream.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1621)
 
-  Источник: [SDL_iostream.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-952) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4751) · [SDL_iostream.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-973) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4751)
+  Источник: [SDL_iostream.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-952) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4750) · [SDL_iostream.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-973) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86b992e9f88aa2de).
 
@@ -260,13 +260,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
+- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4781)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782):**
+  **Форма вызова [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4781):**
 
   ```lm2
   io.sdl\ReadS64BE(input_src input_value)
@@ -287,7 +287,7 @@
 
   **Реализация C:** [SDL_iostream.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1678)
 
-  Источник: [SDL_iostream.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1090) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4773) · [SDL_iostream.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1111) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4773)
+  Источник: [SDL_iostream.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1090) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4772) · [SDL_iostream.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1111) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4772)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1f3ddc584bb9621).
 
@@ -295,13 +295,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
+- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4789)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790):**
+  **Форма вызова [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4789):**
 
   ```lm2
   io.sdl\ReadS64LE(input_src input_value)
@@ -322,7 +322,7 @@
 
   **Реализация C:** [SDL_iostream.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1659)
 
-  Источник: [SDL_iostream.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1044) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4773) · [SDL_iostream.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1065) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4773)
+  Источник: [SDL_iostream.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1044) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4772) · [SDL_iostream.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1065) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4772)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_649f94bfa68e4eac).
 
@@ -330,13 +330,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
+- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4803)
 
   Используйте эту function для чтения подписанного byte из SDL_IOStream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804):**
+  **Форма вызова [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4803):**
 
   ```lm2
   io.sdl\ReadS8(input_src input_value)
@@ -369,7 +369,7 @@
 
   **Реализация C:** [SDL_iostream.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1555)
 
-  Источник: [SDL_iostream.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-818) · [LMX adapter: io.lm2:4795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4795) · [SDL_iostream.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-835) · [LMX adapter: io.lm2:4795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4795)
+  Источник: [SDL_iostream.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-818) · [LMX adapter: io.lm2:4794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4794) · [SDL_iostream.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-835) · [LMX adapter: io.lm2:4794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88633d986700ea3c).
 
@@ -377,13 +377,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
+- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4817)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818):**
+  **Форма вызова [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4817):**
 
   ```lm2
   io.sdl\ReadU16BE(input_src input_value)
@@ -404,7 +404,7 @@
 
   **Реализация C:** [SDL_iostream.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1588)
 
-  Источник: [SDL_iostream.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-883) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4809) · [SDL_iostream.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-904) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4809)
+  Источник: [SDL_iostream.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-883) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4808) · [SDL_iostream.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-904) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94624282ec7bc239).
 
@@ -412,13 +412,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
+- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4825)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826):**
+  **Форма вызова [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4825):**
 
   ```lm2
   io.sdl\ReadU16LE(input_src input_value)
@@ -439,7 +439,7 @@
 
   **Реализация C:** [SDL_iostream.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1569)
 
-  Источник: [SDL_iostream.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-837) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4809) · [SDL_iostream.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-858) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4809)
+  Источник: [SDL_iostream.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-837) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4808) · [SDL_iostream.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-858) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4bbed713f68a7d61).
 
@@ -447,13 +447,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
+- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4839)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840):**
+  **Форма вызова [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4839):**
 
   ```lm2
   io.sdl\ReadU32BE(input_src input_value)
@@ -474,7 +474,7 @@
 
   **Реализация C:** [SDL_iostream.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1626)
 
-  Источник: [SDL_iostream.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-975) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4831) · [SDL_iostream.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-996) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4831)
+  Источник: [SDL_iostream.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-975) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4830) · [SDL_iostream.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-996) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c0d467cfcd67a76).
 
@@ -482,13 +482,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
+- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4847)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848):**
+  **Форма вызова [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4847):**
 
   ```lm2
   io.sdl\ReadU32LE(input_src input_value)
@@ -509,7 +509,7 @@
 
   **Реализация C:** [SDL_iostream.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1607)
 
-  Источник: [SDL_iostream.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-929) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4831) · [SDL_iostream.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-950) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4831)
+  Источник: [SDL_iostream.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-929) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4830) · [SDL_iostream.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-950) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37193cbd9f7fc12c).
 
@@ -517,13 +517,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
+- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4861)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862):**
+  **Форма вызова [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4861):**
 
   ```lm2
   io.sdl\ReadU64BE(input_src input_value)
@@ -544,7 +544,7 @@
 
   **Реализация C:** [SDL_iostream.c:1664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1664)
 
-  Источник: [SDL_iostream.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1067) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4853) · [SDL_iostream.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1088) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4853)
+  Источник: [SDL_iostream.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1067) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4852) · [SDL_iostream.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1088) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_43b21d739d06e989).
 
@@ -552,13 +552,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
+- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4869)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870):**
+  **Форма вызова [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4869):**
 
   ```lm2
   io.sdl\ReadU64LE(input_src input_value)
@@ -579,7 +579,7 @@
 
   **Реализация C:** [SDL_iostream.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1645)
 
-  Источник: [SDL_iostream.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1021) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4853) · [SDL_iostream.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1042) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4853)
+  Источник: [SDL_iostream.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1021) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4852) · [SDL_iostream.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1042) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2caa22f9a1394211).
 
@@ -587,13 +587,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
+- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4883)
 
   Используйте эту function для чтения byte из SDL_IOStream.
 
   **Результат:** true в случае успеха или false в случае неудачи или EOF; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884):**
+  **Форма вызова [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4883):**
 
   ```lm2
   io.sdl\ReadU8(input_src input_value)
@@ -614,7 +614,7 @@
 
   **Реализация C:** [SDL_iostream.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1541)
 
-  Источник: [SDL_iostream.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1539) · [SDL_iostream.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-799) · [LMX adapter: io.lm2:4875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4875)
+  Источник: [SDL_iostream.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1539) · [SDL_iostream.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-799) · [LMX adapter: io.lm2:4874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ecd003aa03a96df).
 
@@ -634,13 +634,13 @@
 | `value` | Записываемое число передаётся значением; U/S, разрядность и BE/LE в имени выбирают его двоичное представление. |
 | `queue`, `userdata` | Queue получает результат и userdata. Буфер ptr сохраняют до завершения асинхронной записи. |
 
-- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
+- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5056)
 
   Очистите все буферизованные данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057):**
+  **Форма вызова [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5056):**
 
   ```lm2
   io.sdl\FlushIO(input_context)
@@ -677,7 +677,7 @@
 
   **Реализация C:** [SDL_iostream.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1519)
 
-  Источник: [SDL_iostream.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-683) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5043) · [SDL_iostream.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-701) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5043)
+  Источник: [SDL_iostream.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-683) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5042) · [SDL_iostream.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-701) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ab739bef53a8ca6).
 
@@ -685,13 +685,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
+- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4495)
 
   Запустите асинхронную запись.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496):**
+  **Форма вызова [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4495):**
 
   ```lm2
   io.sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -719,7 +719,7 @@
 
   **Реализация C:** [SDL_asyncio.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-148)
 
-  Источник: [SDL_asyncio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-281) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4468) · [SDL_asyncio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-316) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4468)
+  Источник: [SDL_asyncio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-281) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4467) · [SDL_asyncio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-316) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52b4af241f4bee64).
 
@@ -727,13 +727,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
+- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4689)
 
   Запись в stream данных SDL_IOStream.
 
   **Результат:** количество записанных byte, которое в случае сбоя будет меньше `size`; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690):**
+  **Форма вызова [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4689):**
 
   ```lm2
   io.sdl\WriteIO(input_context input_ptr input_size)
@@ -764,7 +764,7 @@
 
   **Реализация C:** [SDL_iostream.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1461)
 
-  Источник: [SDL_iostream.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-606) · [LMX adapter: io.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4678) · [SDL_iostream.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-640) · [LMX adapter: io.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4678)
+  Источник: [SDL_iostream.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-606) · [LMX adapter: io.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4677) · [SDL_iostream.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-640) · [LMX adapter: io.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4677)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a7a2c024a8dd7a77).
 
@@ -772,13 +772,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
+- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4509)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510):**
+  **Форма вызова [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4509):**
 
   ```lm2
   io.sdl\WriteS16BE(input_dst input_value)
@@ -797,7 +797,7 @@
 
   **Реализация C:** [SDL_iostream.c:1710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1710)
 
-  Источник: [SDL_iostream.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1205) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4501) · [SDL_iostream.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1221) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4501)
+  Источник: [SDL_iostream.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1205) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4500) · [SDL_iostream.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1221) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8518e7b86c48efd8).
 
@@ -805,13 +805,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
+- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4517)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518):**
+  **Форма вызова [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4517):**
 
   ```lm2
   io.sdl\WriteS16LE(input_dst input_value)
@@ -830,7 +830,7 @@
 
   **Реализация C:** [SDL_iostream.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1699)
 
-  Источник: [SDL_iostream.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1168) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4501) · [SDL_iostream.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1185) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4501)
+  Источник: [SDL_iostream.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1168) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4500) · [SDL_iostream.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1185) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87fa3289010eeea2).
 
@@ -838,13 +838,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
+- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4531)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532):**
+  **Форма вызова [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4531):**
 
   ```lm2
   io.sdl\WriteS32BE(input_dst input_value)
@@ -863,7 +863,7 @@
 
   **Реализация C:** [SDL_iostream.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1732)
 
-  Источник: [SDL_iostream.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1279) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4523) · [SDL_iostream.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1295) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4523)
+  Источник: [SDL_iostream.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1279) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4522) · [SDL_iostream.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1295) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_46c12011a1ad195d).
 
@@ -871,13 +871,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
+- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4539)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540):**
+  **Форма вызова [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4539):**
 
   ```lm2
   io.sdl\WriteS32LE(input_dst input_value)
@@ -896,7 +896,7 @@
 
   **Реализация C:** [SDL_iostream.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1721)
 
-  Источник: [SDL_iostream.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1242) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4523) · [SDL_iostream.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1259) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4523)
+  Источник: [SDL_iostream.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1242) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4522) · [SDL_iostream.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1259) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b53546b00ac1af6).
 
@@ -904,13 +904,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
+- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4553)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554):**
+  **Форма вызова [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4553):**
 
   ```lm2
   io.sdl\WriteS64BE(input_dst input_value)
@@ -929,7 +929,7 @@
 
   **Реализация C:** [SDL_iostream.c:1754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1754)
 
-  Источник: [SDL_iostream.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1353) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4545) · [SDL_iostream.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1369) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4545)
+  Источник: [SDL_iostream.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1353) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4544) · [SDL_iostream.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1369) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7afe0cb5cb3b31f8).
 
@@ -937,13 +937,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
+- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4561)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562):**
+  **Форма вызова [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4561):**
 
   ```lm2
   io.sdl\WriteS64LE(input_dst input_value)
@@ -962,7 +962,7 @@
 
   **Реализация C:** [SDL_iostream.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1743)
 
-  Источник: [SDL_iostream.h:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1316) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4545) · [SDL_iostream.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1333) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4545)
+  Источник: [SDL_iostream.h:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1316) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4544) · [SDL_iostream.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1333) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80c80556ccff45f8).
 
@@ -970,13 +970,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
+- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4592)
 
   Используйте эту function для записи подписанного byte в SDL_IOStream.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593):**
+  **Форма вызова [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4592):**
 
   ```lm2
   io.sdl\WriteS8(input_dst input_value)
@@ -993,7 +993,7 @@
 
   **Реализация C:** [SDL_iostream.c:1688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1688)
 
-  Источник: [SDL_iostream.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1135) · [LMX adapter: io.lm2:4584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4584) · [SDL_iostream.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1147) · [LMX adapter: io.lm2:4584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4584)
+  Источник: [SDL_iostream.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1135) · [LMX adapter: io.lm2:4583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4583) · [SDL_iostream.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1147) · [LMX adapter: io.lm2:4583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c919777218a34b19).
 
@@ -1001,13 +1001,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
+- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4606)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607):**
+  **Форма вызова [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4606):**
 
   ```lm2
   io.sdl\WriteU16BE(input_dst input_value)
@@ -1026,7 +1026,7 @@
 
   **Реализация C:** [SDL_iostream.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1704)
 
-  Источник: [SDL_iostream.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1187) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4598) · [SDL_iostream.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1203) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4598)
+  Источник: [SDL_iostream.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1187) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4597) · [SDL_iostream.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1203) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_454dd80b3b660f6c).
 
@@ -1034,13 +1034,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
+- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4614)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615):**
+  **Форма вызова [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4614):**
 
   ```lm2
   io.sdl\WriteU16LE(input_dst input_value)
@@ -1059,7 +1059,7 @@
 
   **Реализация C:** [SDL_iostream.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1693)
 
-  Источник: [SDL_iostream.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1149) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4598) · [SDL_iostream.h:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1166) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4598)
+  Источник: [SDL_iostream.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1149) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4597) · [SDL_iostream.h:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1166) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3099b9412f0c01f5).
 
@@ -1067,13 +1067,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
+- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4628)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629):**
+  **Форма вызова [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4628):**
 
   ```lm2
   io.sdl\WriteU32BE(input_dst input_value)
@@ -1092,7 +1092,7 @@
 
   **Реализация C:** [SDL_iostream.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1726)
 
-  Источник: [SDL_iostream.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1261) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4620) · [SDL_iostream.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1277) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4620)
+  Источник: [SDL_iostream.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1261) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4619) · [SDL_iostream.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1277) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f65ea4d2c6d3d241).
 
@@ -1100,13 +1100,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
+- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4636)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637):**
+  **Форма вызова [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4636):**
 
   ```lm2
   io.sdl\WriteU32LE(input_dst input_value)
@@ -1125,7 +1125,7 @@
 
   **Реализация C:** [SDL_iostream.c:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1715)
 
-  Источник: [SDL_iostream.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1223) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4620) · [SDL_iostream.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1240) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4620)
+  Источник: [SDL_iostream.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1223) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4619) · [SDL_iostream.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1240) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57eb469431f940ad).
 
@@ -1133,13 +1133,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
+- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4650)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651):**
+  **Форма вызова [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4650):**
 
   ```lm2
   io.sdl\WriteU64BE(input_dst input_value)
@@ -1158,7 +1158,7 @@
 
   **Реализация C:** [SDL_iostream.c:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1748)
 
-  Источник: [SDL_iostream.h:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1335) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4642) · [SDL_iostream.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1351) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4642)
+  Источник: [SDL_iostream.h:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1335) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4641) · [SDL_iostream.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1351) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6010b3f05944bf7).
 
@@ -1166,13 +1166,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
+- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4658)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659):**
+  **Форма вызова [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4658):**
 
   ```lm2
   io.sdl\WriteU64LE(input_dst input_value)
@@ -1191,7 +1191,7 @@
 
   **Реализация C:** [SDL_iostream.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1737)
 
-  Источник: [SDL_iostream.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1297) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4642) · [SDL_iostream.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1314) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4642)
+  Источник: [SDL_iostream.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1297) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4641) · [SDL_iostream.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1314) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90d504700062861e).
 
@@ -1199,13 +1199,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
+- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4672)
 
   Используйте эту function для записи byte в SDL_IOStream.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673):**
+  **Форма вызова [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4672):**
 
   ```lm2
   io.sdl\WriteU8(input_dst input_value)
@@ -1222,7 +1222,7 @@
 
   **Реализация C:** [SDL_iostream.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1683)
 
-  Источник: [SDL_iostream.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1121) · [LMX adapter: io.lm2:4664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4664) · [SDL_iostream.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1133) · [LMX adapter: io.lm2:4664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4664)
+  Источник: [SDL_iostream.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1121) · [LMX adapter: io.lm2:4663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4663) · [SDL_iostream.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-1133) · [LMX adapter: io.lm2:4663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76f33f7d79d038c0).
 
@@ -1242,13 +1242,13 @@
 | `offset`, `whence` | SeekIO перемещает позицию на offset байтов относительно начала, текущей позиции или конца, выбранных whence. |
 | `flush`, `queue` | CloseAsyncIO отправляет результат закрытия в queue; flush включает сброс данных на постоянное хранение перед закрытием. |
 
-- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
+- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4462)
 
   Закройте и освободите все выделенные ресурсы для object асинхронного ввода-вывода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463):**
+  **Форма вызова [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4462):**
 
   ```lm2
   io.sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
@@ -1279,7 +1279,7 @@
 
   **Реализация C:** [SDL_asyncio.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-153)
 
-  Источник: [SDL_asyncio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-318) · [LMX adapter: io.lm2:4450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4450) · [SDL_asyncio.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-365) · [LMX adapter: io.lm2:4450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4450)
+  Источник: [SDL_asyncio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-318) · [LMX adapter: io.lm2:4449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4449) · [SDL_asyncio.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-365) · [LMX adapter: io.lm2:4449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3e9ba91043c221).
 
@@ -1287,13 +1287,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
+- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5049)
 
   Закройте и освободите выделенную structure SDL_IOStream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050):**
+  **Форма вызова [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5049):**
 
   ```lm2
   io.sdl\CloseIO(input_context)
@@ -1318,7 +1318,7 @@
 
   **Реализация C:** [SDL_iostream.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1235)
 
-  Источник: [SDL_iostream.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-448) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5043) · [SDL_iostream.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-478) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5043)
+  Источник: [SDL_iostream.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-448) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5042) · [SDL_iostream.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-478) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2891f35ac4ebef56).
 
@@ -1326,13 +1326,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
+- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4980)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_AsyncIO.
 
   **Результат:** размер stream данных в SDL_IOStream в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981):**
+  **Форма вызова [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4980):**
 
   ```lm2
   io.sdl\GetAsyncIOSize(input_asyncio)
@@ -1351,7 +1351,7 @@
 
   **Реализация C:** [SDL_asyncio.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-86)
 
-  Источник: [SDL_asyncio.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-226) · [LMX adapter: io.lm2:4973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4973) · [SDL_asyncio.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-241) · [LMX adapter: io.lm2:4973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4973)
+  Источник: [SDL_asyncio.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-226) · [LMX adapter: io.lm2:4972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4972) · [SDL_asyncio.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-241) · [LMX adapter: io.lm2:4972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4972)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36eb2ae2a864f6af).
 
@@ -1359,13 +1359,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
+- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5031)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_IOStream.
 
   **Результат:** размер stream данных в SDL_IOStream в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032):**
+  **Форма вызова [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5031):**
 
   ```lm2
   io.sdl\GetIOSize(input_context)
@@ -1398,7 +1398,7 @@
 
   **Реализация C:** [SDL_iostream.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1397)
 
-  Источник: [SDL_iostream.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-513) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5024) · [SDL_iostream.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-525) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5024)
+  Источник: [SDL_iostream.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-513) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5023) · [SDL_iostream.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-525) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f9582f3383d9db7d).
 
@@ -1406,13 +1406,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
+- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4946)
 
   Создайте собственный SDL_IOStream.
 
   **Результат:** pointer на выделенную memory в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947):**
+  **Форма вызова [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4946):**
 
   ```lm2
   io.sdl\OpenIO(input_iface input_userdata)
@@ -1439,7 +1439,7 @@
 
   **Реализация C:** [SDL_iostream.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1215)
 
-  Источник: [SDL_iostream.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-419) · [LMX adapter: io.lm2:4936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4936) · [SDL_iostream.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-446) · [LMX adapter: io.lm2:4936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4936)
+  Источник: [SDL_iostream.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-419) · [LMX adapter: io.lm2:4935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4935) · [SDL_iostream.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-446) · [LMX adapter: io.lm2:4935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d90f2b80ca07355).
 
@@ -1447,13 +1447,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
+- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4578)
 
   Поиск в stream данных SDL_IOStream.
 
   **Результат:** окончательное offset в stream данных после поиска или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579):**
+  **Форма вызова [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4578):**
 
   ```lm2
   io.sdl\SeekIO(input_context input_offset input_whence)
@@ -1482,7 +1482,7 @@
 
   **Реализация C:** [SDL_iostream.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1419)
 
-  Источник: [SDL_iostream.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-527) · [LMX adapter: io.lm2:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4567) · [SDL_iostream.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-554) · [LMX adapter: io.lm2:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4567)
+  Источник: [SDL_iostream.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-527) · [LMX adapter: io.lm2:4566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4566) · [SDL_iostream.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-554) · [LMX adapter: io.lm2:4566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fee001105d4a0842).
 
@@ -1490,13 +1490,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
+- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5038)
 
   Определите текущее offset чтения/записи в stream данных SDL_IOStream.
 
   **Результат:** текущее offset в stream или -1, если информацию определить невозможно.
 
-  **Форма вызова [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039):**
+  **Форма вызова [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5038):**
 
   ```lm2
   io.sdl\TellIO(input_context)
@@ -1517,7 +1517,7 @@
 
   **Реализация C:** [SDL_iostream.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1433)
 
-  Источник: [SDL_iostream.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-556) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5024) · [SDL_iostream.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-574) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5024)
+  Источник: [SDL_iostream.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-556) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5023) · [SDL_iostream.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-574) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2ff8a689e6ec3a1).
 
@@ -1543,13 +1543,13 @@
 | `datasize`, `data` | В SaveFile data и datasize задают входные байты и их число. В LoadFile datasize — выходной указатель, получающий длину нового буфера. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | Очередь получает асинхронные операции; outcome принимает результат ожидания, включая userdata. TimeoutMS задаёт миллисекунды; -1 — ожидание без предела. SignalAsyncIOQueue прерывает ожидание. |
 
-- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
+- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4341)
 
   Используйте эту function для создания нового object SDL_AsyncIO для чтения и/или записи в указанный файл.
 
   **Результат:** pointer на созданную structure SDL_AsyncIO или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342):**
+  **Форма вызова [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4341):**
 
   ```lm2
   io.sdl\AsyncIOFromFile(input_file input_mode)
@@ -1584,7 +1584,7 @@
 
   **Реализация C:** [SDL_asyncio.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-46)
 
-  Источник: [SDL_asyncio.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-185) · [LMX adapter: io.lm2:4333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4333) · [SDL_asyncio.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-224) · [LMX adapter: io.lm2:4333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4333)
+  Источник: [SDL_asyncio.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-185) · [LMX adapter: io.lm2:4332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4332) · [SDL_asyncio.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-224) · [LMX adapter: io.lm2:4332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57c4c4a7748c39e1).
 
@@ -1592,13 +1592,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
+- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4414)
 
   Используйте эту function, чтобы подготовить buffer постоянной memory для использования с SDL_IOStream.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415):**
+  **Форма вызова [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4414):**
 
   ```lm2
   io.sdl\IOFromConstMem(input_mem input_size)
@@ -1638,7 +1638,7 @@
 
   **Реализация C:** [SDL_iostream.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1065)
 
-  Источник: [SDL_iostream.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-336) · [LMX adapter: io.lm2:4406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4406) · [SDL_iostream.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-381) · [LMX adapter: io.lm2:4406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4406)
+  Источник: [SDL_iostream.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-336) · [LMX adapter: io.lm2:4405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4405) · [SDL_iostream.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-381) · [LMX adapter: io.lm2:4405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17c9c5cb28f93785).
 
@@ -1646,13 +1646,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
+- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4967)
 
   Используйте эту function для создания SDL_IOStream, поддерживаемого динамически выделяемой memory.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968):**
+  **Форма вызова [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4967):**
 
   ```lm2
   io.sdl\IOFromDynamicMem()
@@ -1680,7 +1680,7 @@
 
   **Реализация C:** [SDL_iostream.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1182)
 
-  Источник: [SDL_iostream.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-383) · [LMX adapter: io.lm2:4961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4961) · [SDL_iostream.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-411) · [LMX adapter: io.lm2:4961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4961)
+  Источник: [SDL_iostream.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-383) · [LMX adapter: io.lm2:4960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4960) · [SDL_iostream.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-411) · [LMX adapter: io.lm2:4960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9318dfcf68c9ca56).
 
@@ -1688,13 +1688,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
+- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4354)
 
   Используйте эту function для создания новой structure SDL_IOStream для чтения и/или записи в указанный файл.
 
   **Результат:** pointer на созданную structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355):**
+  **Форма вызова [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4354):**
 
   ```lm2
   io.sdl\IOFromFile(input_file input_mode)
@@ -1751,7 +1751,7 @@
 
   **Реализация C:** [SDL_iostream.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-873)
 
-  Источник: [SDL_iostream.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-192) · [LMX adapter: io.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4346) · [SDL_iostream.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-278) · [LMX adapter: io.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4346)
+  Источник: [SDL_iostream.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-192) · [LMX adapter: io.lm2:4345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4345) · [SDL_iostream.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-278) · [LMX adapter: io.lm2:4345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32e1add7349b3f3d).
 
@@ -1759,13 +1759,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
+- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4930)
 
   Используйте эту function, чтобы подготовить buffer memory read-write для использования с SDL_IOStream.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931):**
+  **Форма вызова [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4930):**
 
   ```lm2
   io.sdl\IOFromMem(input_mem input_size)
@@ -1805,7 +1805,7 @@
 
   **Реализация C:** [SDL_iostream.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1027)
 
-  Источник: [SDL_iostream.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-285) · [LMX adapter: io.lm2:4922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4922) · [SDL_iostream.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-330) · [LMX adapter: io.lm2:4922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4922)
+  Источник: [SDL_iostream.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-285) · [LMX adapter: io.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4921) · [SDL_iostream.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-330) · [LMX adapter: io.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42dcd98a93f814d5).
 
@@ -1847,13 +1847,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
+- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4723)
 
   Печать в stream данных SDL_IOStream.
 
   **Результат:** количество записанных byte или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724):**
+  **Форма вызова [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4723):**
 
   ```lm2
   io.sdl\IOvprintf(input_context input_fmt input_ap)
@@ -1875,7 +1875,7 @@
 
   **Реализация C:** [SDL_iostream.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1503)
 
-  Источник: [SDL_iostream.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-663) · [LMX adapter: io.lm2:4713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4713) · [SDL_iostream.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-681) · [LMX adapter: io.lm2:4713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4713)
+  Источник: [SDL_iostream.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-663) · [LMX adapter: io.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4712) · [SDL_iostream.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-681) · [LMX adapter: io.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e52326aac0c4136).
 
@@ -1883,13 +1883,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
+- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4400)
 
   Загрузите все данные из пути к файлу.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401):**
+  **Форма вызова [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4400):**
 
   ```lm2
   io.sdl\LoadFile(input_file input_datasize)
@@ -1913,7 +1913,7 @@
 
   **Реализация C:** [SDL_iostream.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1320)
 
-  Источник: [SDL_iostream.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-729) · [LMX adapter: io.lm2:4392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4392) · [SDL_iostream.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-750) · [LMX adapter: io.lm2:4392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4392)
+  Источник: [SDL_iostream.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-729) · [LMX adapter: io.lm2:4391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4391) · [SDL_iostream.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-750) · [LMX adapter: io.lm2:4391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d06c86e278006736).
 
@@ -1921,13 +1921,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
+- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4386)
 
   Загрузите все данные из пути к файлу асинхронно.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387):**
+  **Форма вызова [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4386):**
 
   ```lm2
   io.sdl\LoadFileAsync(input_file input_queue input_userdata)
@@ -1954,7 +1954,7 @@
 
   **Реализация C:** [SDL_asyncio.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-310)
 
-  Источник: [SDL_asyncio.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-510) · [LMX adapter: io.lm2:4376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4376) · [SDL_asyncio.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-542) · [LMX adapter: io.lm2:4376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4376)
+  Источник: [SDL_asyncio.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-510) · [LMX adapter: io.lm2:4375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4375) · [SDL_asyncio.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-542) · [LMX adapter: io.lm2:4375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_427e13d6d7ec9b70).
 
@@ -1962,13 +1962,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
+- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4916)
 
   Загрузите все данные из stream данных SDL.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917):**
+  **Форма вызова [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4916):**
 
   ```lm2
   io.sdl\LoadFile_IO(input_src input_datasize input_closeio)
@@ -1994,7 +1994,7 @@
 
   **Реализация C:** [SDL_iostream.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1249)
 
-  Источник: [SDL_iostream.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1248) · [SDL_iostream.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-703) · [LMX adapter: io.lm2:4906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4906)
+  Источник: [SDL_iostream.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1248) · [SDL_iostream.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-703) · [LMX adapter: io.lm2:4905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4905)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f5f4773057cae72).
 
@@ -2002,13 +2002,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
+- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4370)
 
   Сохраните все данные в путь к файлу.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371):**
+  **Форма вызова [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4370):**
 
   ```lm2
   io.sdl\SaveFile(input_file input_data input_datasize)
@@ -2042,7 +2042,7 @@
 
   **Реализация C:** [SDL_iostream.c:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1375)
 
-  Источник: [SDL_iostream.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-773) · [LMX adapter: io.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4360) · [SDL_iostream.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-790) · [LMX adapter: io.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4360)
+  Источник: [SDL_iostream.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-773) · [LMX adapter: io.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4359) · [SDL_iostream.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-790) · [LMX adapter: io.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4359)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e68a64e18b96cb39).
 
@@ -2050,13 +2050,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
+- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4707)
 
   Сохраните все данные в stream данных SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708):**
+  **Форма вызова [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4707):**
 
   ```lm2
   io.sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
@@ -2076,7 +2076,7 @@
 
   **Реализация C:** [SDL_iostream.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1332)
 
-  Источник: [SDL_iostream.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-752) · [LMX adapter: io.lm2:4695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4695) · [SDL_iostream.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-771) · [LMX adapter: io.lm2:4695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4695)
+  Источник: [SDL_iostream.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-752) · [LMX adapter: io.lm2:4694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4694) · [SDL_iostream.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-771) · [LMX adapter: io.lm2:4694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f3bde34c37628f5b).
 
@@ -2084,11 +2084,11 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
+- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4996)
 
   Разбудите все thread, которые блокируются в SDL_WaitAsyncIOResult().
 
-  **Форма вызова [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997):**
+  **Форма вызова [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4996):**
 
   ```lm2
   io.sdl\SignalAsyncIOQueue(input_queue)
@@ -2111,7 +2111,7 @@
 
   **Реализация C:** [SDL_asyncio.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-277)
 
-  Источник: [SDL_asyncio.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-486) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4986) · [SDL_asyncio.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-508) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4986)
+  Источник: [SDL_asyncio.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-486) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4985) · [SDL_asyncio.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-508) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_340ba8b975637818).
 
@@ -2119,13 +2119,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
+- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4444)
 
   Блокировать до тех пор, пока в queue задач асинхронного ввода-вывода не появится завершенная задача.
 
   **Результат:** true, если задача завершена, в противном случае — false.
 
-  **Форма вызова [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445):**
+  **Форма вызова [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4444):**
 
   ```lm2
   io.sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
@@ -2158,7 +2158,7 @@
 
   **Реализация C:** [SDL_asyncio.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-269)
 
-  Источник: [SDL_asyncio.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-442) · [LMX adapter: io.lm2:4434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4434) · [SDL_asyncio.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-484) · [LMX adapter: io.lm2:4434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4434)
+  Источник: [SDL_asyncio.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-442) · [LMX adapter: io.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4433) · [SDL_asyncio.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-484) · [LMX adapter: io.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdfb6343e805a832).
 
@@ -2172,13 +2172,13 @@
 
 Без аргументов. Создаёт очередь AsyncIO для отправки операций и получения их результатов.
 
-- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
+- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4957)
 
   Создайте queue задач для отслеживания нескольких операций ввода-вывода.
 
   **Результат:** новый object queue задач или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958):**
+  **Форма вызова [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4957):**
 
   ```lm2
   io.sdl\CreateAsyncIOQueue()
@@ -2213,7 +2213,7 @@
 
   **Реализация C:** [SDL_asyncio.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-196)
 
-  Источник: [SDL_asyncio.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-367) · [LMX adapter: io.lm2:4951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4951) · [SDL_asyncio.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-384) · [LMX adapter: io.lm2:4951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4951)
+  Источник: [SDL_asyncio.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-367) · [LMX adapter: io.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4950) · [SDL_asyncio.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-384) · [LMX adapter: io.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dbc4643890281145).
 
@@ -2227,11 +2227,11 @@
 
 Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue освобождает её.
 
-- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
+- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4990)
 
   Уничтожьте ранее созданную queue задач асинхронного ввода-вывода.
 
-  **Форма вызова [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991):**
+  **Форма вызова [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4990):**
 
   ```lm2
   io.sdl\DestroyAsyncIOQueue(input_queue)
@@ -2269,7 +2269,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   **Реализация C:** [SDL_asyncio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-284)
 
-  Источник: [SDL_asyncio.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-386) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4986) · [SDL_asyncio.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-414) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4986)
+  Источник: [SDL_asyncio.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-386) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4985) · [SDL_asyncio.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-414) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48f81222c30eb0b6).
 
@@ -2286,13 +2286,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 | `context` | IOStream, у которого запрашиваются свойства или состояние последней операции. |
 | `queue`, `outcome` | GetAsyncIOResult без ожидания извлекает готовый результат из queue и записывает его в outcome; результат bool сообщает, получен ли он. |
 
-- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
+- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4428)
 
   Запросите queue задач асинхронного ввода-вывода на наличие завершенных задач.
 
   **Результат:** true, если задача завершена, в противном случае — false.
 
-  **Форма вызова [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429):**
+  **Форма вызова [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4428):**
 
   ```lm2
   io.sdl\GetAsyncIOResult(input_queue input_outcome)
@@ -2331,7 +2331,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   **Реализация C:** [SDL_asyncio.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-261)
 
-  Источник: [SDL_asyncio.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-416) · [LMX adapter: io.lm2:4420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4420) · [SDL_asyncio.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-440) · [LMX adapter: io.lm2:4420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4420)
+  Источник: [SDL_asyncio.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-416) · [LMX adapter: io.lm2:4419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4419) · [SDL_asyncio.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=ru#line-440) · [LMX adapter: io.lm2:4419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-4419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_518a57dd33e01ea1).
 
@@ -2339,13 +2339,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
+- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5019)
 
   Получите свойства, связанные с SDL_IOStream.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020):**
+  **Форма вызова [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5019):**
 
   ```lm2
   io.sdl\GetIOProperties(input_context)
@@ -2362,7 +2362,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   **Реализация C:** [SDL_iostream.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1384)
 
-  Источник: [SDL_iostream.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-480) · [LMX adapter: io.lm2:5013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5013) · [SDL_iostream.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-491) · [LMX adapter: io.lm2:5013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5013)
+  Источник: [SDL_iostream.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-480) · [LMX adapter: io.lm2:5012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5012) · [SDL_iostream.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-491) · [LMX adapter: io.lm2:5012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1bc748c494dd7282).
 
@@ -2370,13 +2370,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
+- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5008)
 
   Запросите статус stream SDL_IOStream.
 
   **Результат:** перечисление SDL_IOStatus с текущим состоянием.
 
-  **Форма вызова [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009):**
+  **Форма вызова [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5008):**
 
   ```lm2
   io.sdl\GetIOStatus(input_context)
@@ -2397,7 +2397,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   **Реализация C:** [SDL_iostream.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1206)
 
-  Источник: [SDL_iostream.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-493) · [LMX adapter: io.lm2:5002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5002) · [SDL_iostream.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-511) · [LMX adapter: io.lm2:5002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5002)
+  Источник: [SDL_iostream.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-493) · [LMX adapter: io.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5001) · [SDL_iostream.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=ru#line-511) · [LMX adapter: io.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-5001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da3536255ef7cc1f).
 

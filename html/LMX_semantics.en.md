@@ -2254,6 +2254,8 @@ A nested form retains its position in the source tree. An `if:` inside DATA Stru
 <a id="choose-type-branch"></a>
 #### `case` branches and implementation selection
 
+Here `math` is an ordinary Structure declared in the same text. The path `math\case\double` selects one of its branches. To access the kernel package of the same name, put a dot after `math`, as in `math.cephes\sqrt`.
+
 ```lmx
 math:
     case:

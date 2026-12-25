@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libdmtx | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L31) | Кодирование и декодирование Data Matrix и вспомогательные операции двумерной геометрии. |
+| libdmtx | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L30) | Кодирование и декодирование Data Matrix и вспомогательные операции двумерной геометрии. |
 
 ## Содержание
 
@@ -34,13 +34,13 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `scale`, `sizeIdx`, `symbolFormat`, `bReaderProgramming`, `headerBytes`, `style` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image.barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771)
+- [`image.barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L770)
 
   dmtxdecode.c
 
   **Результат:** Инициализированная структура DmtxDecode
 
-  **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771):**
+  **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L770):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -55,7 +55,7 @@
 
   **Реализация C:** [dmtxdecode.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-28)
 
-  Источник: [dmtxdecode.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-19) · [dmtx.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-570) · [LMX adapter: image.lm2:762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-762)
+  Источник: [dmtxdecode.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-19) · [dmtx.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-570) · [LMX adapter: image.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-761)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a7225e271e8875c8).
 
@@ -63,9 +63,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668)
+- [`image.barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L667)
 
-  **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668):**
+  **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L667):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -73,7 +73,7 @@
 
   **Реализация C:** [dmtxdecode.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-492)
 
-  Источник: [dmtx.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [LMX adapter: image.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-657) · [dmtx.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [LMX adapter: image.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-657)
+  Источник: [dmtx.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [LMX adapter: image.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-656) · [dmtx.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [LMX adapter: image.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-656)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_237c9a7a3cd8cfe4).
 
@@ -81,13 +81,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521)
+- [`image.barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L520)
 
   Установить свойство поведения декодирования
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521):**
+  **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L520):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -95,7 +95,7 @@
 
   **Реализация C:** [dmtxdecode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-96)
 
-  Источник: [dmtxdecode.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-88) · [dmtx.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [LMX adapter: image.lm2:511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511)
+  Источник: [dmtxdecode.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-88) · [dmtx.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [LMX adapter: image.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4f66f7892ad1395e).
 
@@ -103,13 +103,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057)
+- [`image.barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1056)
 
   dmtxencode.c
 
   **Результат:** Инициализированная структура DmtxEncode
 
-  **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057):**
+  **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1056):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeCreate()
@@ -124,7 +124,7 @@
 
   **Реализация C:** [dmtxencode.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-29)
 
-  Источник: [dmtxencode.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-24) · [dmtx.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-558) · [LMX adapter: image.lm2:1050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1050)
+  Источник: [dmtxencode.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-24) · [dmtx.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-558) · [LMX adapter: image.lm2:1049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_45263ec6cfa2e18e).
 
@@ -132,15 +132,15 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729)
+- [`image.barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L728)
 
-  **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729):**
+  **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L728):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
   ```
 
-  Источник: [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718) · [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718)
+  Источник: [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-717) · [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_15a8f4fbedf8fb5c).
 
@@ -163,20 +163,20 @@
       run:
           input :[]char "box-42\0"
           encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
-          Standard\assert(encoder != 0)
-          Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative.DmtxFalse()) = DmtxNative.DmtxPass())
+          standard.assert(encoder != 0)
+          standard.assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), knowledge_extra_libdmtx.DmtxFalse()) = knowledge_extra_libdmtx.DmtxPass())
           decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
-          Standard\assert(decoder != 0)
+          standard.assert(decoder != 0)
           limit :image.barcode\libdmtx\DmtxTime image.barcode\dmtxTimeAdd(image.barcode\dmtxTimeNow(), 2000)
           region :@image.barcode\libdmtx\DmtxRegion image.barcode\dmtxRegionFindNext(decoder, @limit)
-          Standard\assert(region != 0)
-          message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative.DmtxUndefined())
-          Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
-          Standard\assert(image.barcode\dmtxMessageDestroy(@message) = DmtxNative.DmtxPass())
-          Standard\assert(image.barcode\dmtxRegionDestroy(@region) = DmtxNative.DmtxPass())
-          Standard\assert(image.barcode\dmtxDecodeDestroy(@decoder) = DmtxNative.DmtxPass())
-          Standard\assert(image.barcode\dmtxEncodeDestroy(@encoder) = DmtxNative.DmtxPass())
-          Standard\puts("Data Matrix: box-42")
+          standard.assert(region != 0)
+          message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, knowledge_extra_libdmtx.DmtxUndefined())
+          standard.assert(message != 0 && message\outputIdx = 6 && standard.memcmp(message\output, @input[0], 6) = 0)
+          standard.assert(image.barcode\dmtxMessageDestroy(@message) = knowledge_extra_libdmtx.DmtxPass())
+          standard.assert(image.barcode\dmtxRegionDestroy(@region) = knowledge_extra_libdmtx.DmtxPass())
+          standard.assert(image.barcode\dmtxDecodeDestroy(@decoder) = knowledge_extra_libdmtx.DmtxPass())
+          standard.assert(image.barcode\dmtxEncodeDestroy(@encoder) = knowledge_extra_libdmtx.DmtxPass())
+          standard.puts("Data Matrix: box-42")
           return: 0
   ```
 
@@ -184,13 +184,13 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`image.barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713)
+- [`image.barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L712)
 
   Преобразование сообщения в изображение мозаики данных
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713):**
+  **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L712):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -207,7 +207,7 @@
 
   **Реализация C:** [dmtxencode.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-282)
 
-  Источник: [dmtxencode.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-263) · [dmtx.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [LMX adapter: image.lm2:702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-702)
+  Источник: [dmtxencode.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-263) · [dmtx.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [LMX adapter: image.lm2:701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_01b5a759f523a2c6).
 
@@ -215,13 +215,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159)
+- [`image.barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1158)
 
   Деинициализация структуры кодирования
 
   **Результат:** void
 
-  **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159):**
+  **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1158):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -229,7 +229,7 @@
 
   **Реализация C:** [dmtxencode.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-67)
 
-  Источник: [dmtxencode.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-61) · [dmtx.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [LMX adapter: image.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1152)
+  Источник: [dmtxencode.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-61) · [dmtx.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [LMX adapter: image.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4aa440bacc989740).
 
@@ -237,13 +237,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682)
+- [`image.barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L681)
 
   Получить свойство поведения кодирования
 
   **Результат:** ценность
 
-  **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682):**
+  **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L681):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -264,7 +264,7 @@
 
   **Реализация C:** [dmtxencode.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-144)
 
-  Источник: [dmtxencode.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-137) · [dmtx.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [LMX adapter: image.lm2:673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-673)
+  Источник: [dmtxencode.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-137) · [dmtx.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [LMX adapter: image.lm2:672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_95e595b61076b3d5).
 
@@ -272,13 +272,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697)
+- [`image.barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L696)
 
   Установить свойство поведения кодирования
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697):**
+  **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L696):**
 
   ```lm2
   image.barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -286,7 +286,7 @@
 
   **Реализация C:** [dmtxencode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-96)
 
-  Источник: [dmtxencode.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-88) · [dmtx.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [LMX adapter: image.lm2:687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-687)
+  Источник: [dmtxencode.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-88) · [dmtx.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [LMX adapter: image.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_488b76f6bd9ac52d).
 
@@ -294,13 +294,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029)
+- [`image.barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1028)
 
   dmtximage.c
 
   **Результат:** XXX
 
-  **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029):**
+  **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1028):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -315,7 +315,7 @@
 
   **Реализация C:** [dmtximage.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-63)
 
-  Источник: [dmtximage.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-57) · [dmtx.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-596) · [LMX adapter: image.lm2:1018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1018)
+  Источник: [dmtximage.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-57) · [dmtx.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-596) · [LMX adapter: image.lm2:1017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_947bfe090bc035c0).
 
@@ -323,13 +323,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812)
+- [`image.barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L811)
 
   Возвращает offset пикселей для изображения
 
   **Результат:** offset пикселей в byte
 
-  **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812):**
+  **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L811):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -337,7 +337,7 @@
 
   **Реализация C:** [dmtximage.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-255)
 
-  Источник: [dmtximage.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-247) · [dmtx.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [LMX adapter: image.lm2:802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-802)
+  Источник: [dmtximage.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-247) · [dmtx.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [LMX adapter: image.lm2:801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a5d2a99909236144).
 
@@ -345,9 +345,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784)
+- [`image.barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L783)
 
-  **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784):**
+  **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L783):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -355,7 +355,7 @@
 
   **Реализация C:** [dmtximage.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-168)
 
-  Источник: [dmtx.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [LMX adapter: image.lm2:776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776) · [dmtx.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [LMX adapter: image.lm2:776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776)
+  Источник: [dmtx.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [LMX adapter: image.lm2:775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-775) · [dmtx.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [LMX adapter: image.lm2:775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-775)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9bc446ebcad97666).
 
@@ -363,9 +363,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843)
+- [`image.barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L842)
 
-  **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843):**
+  **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L842):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -373,7 +373,7 @@
 
   **Реализация C:** [dmtximage.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-319)
 
-  Источник: [dmtx.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [LMX adapter: image.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-833) · [dmtx.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [LMX adapter: image.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-833)
+  Источник: [dmtx.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [LMX adapter: image.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-832) · [dmtx.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [LMX adapter: image.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f573d7f515c0e254).
 
@@ -381,13 +381,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798)
+- [`image.barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L797)
 
   Установить свойство изображения
 
   **Результат:** ширина изображения
 
-  **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798):**
+  **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L797):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -395,7 +395,7 @@
 
   **Реализация C:** [dmtximage.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-190)
 
-  Источник: [dmtximage.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-184) · [dmtx.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [LMX adapter: image.lm2:788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-788)
+  Источник: [dmtximage.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-184) · [dmtx.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [LMX adapter: image.lm2:787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4ca0dafc5897e3fe).
 
@@ -403,13 +403,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281)
+- [`image.barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L280)
 
   dmtxmessage.c
 
   **Результат:** Адрес выделенной memory
 
-  **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281):**
+  **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L280):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -424,7 +424,7 @@
 
   **Реализация C:** [dmtxmessage.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-24)
 
-  Источник: [dmtxmessage.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-17) · [dmtx.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-592) · [LMX adapter: image.lm2:273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-273)
+  Источник: [dmtxmessage.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-17) · [dmtx.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-592) · [LMX adapter: image.lm2:272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c93e7f2e99869a44).
 
@@ -432,13 +432,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099)
+- [`image.barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1098)
 
   dmtxregion.c
 
   **Результат:** Инициализированная структура DmtxRegion
 
-  **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099):**
+  **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1098):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -453,7 +453,7 @@
 
   **Реализация C:** [dmtxregion.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-26)
 
-  Источник: [dmtxregion.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-20) · [dmtx.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-582) · [LMX adapter: image.lm2:1092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1092)
+  Источник: [dmtxregion.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-20) · [dmtx.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-582) · [LMX adapter: image.lm2:1091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d4855e518f2adc86).
 
@@ -474,13 +474,13 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `sizeIdx`, `fix` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image.barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147)
+- [`image.barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1146)
 
   Деинициализация структуры декодирования
 
   **Результат:** void
 
-  **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147):**
+  **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1146):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -488,7 +488,7 @@
 
   **Реализация C:** [dmtxdecode.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-73)
 
-  Источник: [dmtxdecode.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-67) · [dmtx.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [LMX adapter: image.lm2:1140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1140)
+  Источник: [dmtxdecode.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-67) · [dmtx.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [LMX adapter: image.lm2:1139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d1c1dbd849b3b6ff).
 
@@ -496,13 +496,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549)
+- [`image.barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L548)
 
   Возвращает ххх
 
   **Результат:** Масштабированное offset пикселей
 
-  **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549):**
+  **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L548):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -510,7 +510,7 @@
 
   **Реализация C:** [dmtxdecode.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-205)
 
-  Источник: [dmtxdecode.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-197) · [dmtx.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [LMX adapter: image.lm2:539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-539)
+  Источник: [dmtxdecode.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-197) · [dmtx.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [LMX adapter: image.lm2:538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-538)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_34ad71dea0863802).
 
@@ -518,9 +518,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565)
+- [`image.barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L564)
 
-  **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565):**
+  **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L564):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -528,7 +528,7 @@
 
   **Реализация C:** [dmtxdecode.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-228)
 
-  Источник: [dmtx.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [LMX adapter: image.lm2:554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-554) · [dmtx.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [LMX adapter: image.lm2:554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-554)
+  Источник: [dmtx.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [LMX adapter: image.lm2:553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-553) · [dmtx.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [LMX adapter: image.lm2:553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_68c8e11bf2195c81).
 
@@ -536,13 +536,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506)
+- [`image.barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L505)
 
   Получить свойство поведения декодирования
 
   **Результат:** ценность
 
-  **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506):**
+  **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L505):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -563,7 +563,7 @@
 
   **Реализация C:** [dmtxdecode.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-159)
 
-  Источник: [dmtxdecode.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-152) · [dmtx.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [LMX adapter: image.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-497)
+  Источник: [dmtxdecode.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-152) · [dmtx.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [LMX adapter: image.lm2:496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_13f85e5700306751).
 
@@ -571,13 +571,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611)
+- [`image.barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L610)
 
   Преобразование подходящей области Data Matrix в декодированное сообщение.
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611):**
+  **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L610):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -585,7 +585,7 @@
 
   **Реализация C:** [dmtxdecode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-331)
 
-  Источник: [dmtxdecode.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-323) · [dmtx.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [LMX adapter: image.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
+  Источник: [dmtxdecode.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-323) · [dmtx.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [LMX adapter: image.lm2:598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_eda68b000bd64755).
 
@@ -593,13 +593,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621)
+- [`image.barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L620)
 
   Преобразование подходящей области мозаики данных в декодированное сообщение.
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621):**
+  **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L620):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -607,7 +607,7 @@
 
   **Реализация C:** [dmtxdecode.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-428)
 
-  Источник: [dmtxdecode.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-420) · [dmtx.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [LMX adapter: image.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
+  Источник: [dmtxdecode.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-420) · [dmtx.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [LMX adapter: image.lm2:598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1773d0f0bb1828b5).
 
@@ -615,13 +615,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415)
+- [`image.barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L414)
 
   Удалена часть function dmtxDecodeMatrixRegion для анализа собственного array.
 
   **Результат:** Декодированное сообщение (pointer msg) или NULL в случае сбоя.
 
-  **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415):**
+  **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L414):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -637,7 +637,7 @@
 
   **Реализация C:** [dmtxdecode.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-382)
 
-  Источник: [dmtxdecode.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-371) · [dmtx.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [LMX adapter: image.lm2:403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-403)
+  Источник: [dmtxdecode.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-371) · [dmtx.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [LMX adapter: image.lm2:402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_50075891edf00b90).
 
@@ -645,13 +645,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535)
+- [`image.barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L534)
 
   Сканируйте отдельный пиксель на наличие края штрих-кода
 
   **Результат:** Обнаруженный регион (если есть)
 
-  **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535):**
+  **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L534):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -659,7 +659,7 @@
 
   **Реализация C:** [dmtxregion.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-147)
 
-  Источник: [dmtxregion.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-140) · [dmtx.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [LMX adapter: image.lm2:525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-525)
+  Источник: [dmtxregion.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-140) · [dmtx.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [LMX adapter: image.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a9b465d6566b0973).
 
@@ -679,13 +679,13 @@
 | `sizeIdx`, `attribute`, `blockIdx` | Размер символа, запрашиваемый атрибут и номер блока данных. |
 | `mapping`, `row`, `col`, `rows`, `cols` | Карта модулей символа, координаты модуля и размеры карты. |
 
-- [`image.barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269)
+- [`image.barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L268)
 
   Получить размер данных для определенного размера символа и номера блока
 
   **Результат:** Значение атрибута
 
-  **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269):**
+  **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L268):**
 
   ```lm2
   image.barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -706,7 +706,7 @@
 
   **Реализация C:** [dmtxsymbol.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-148)
 
-  Источник: [dmtxsymbol.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-141) · [dmtx.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [LMX adapter: image.lm2:261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-261)
+  Источник: [dmtxsymbol.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-141) · [dmtx.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [LMX adapter: image.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1ae0e69ff7a5d2c0).
 
@@ -714,13 +714,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245)
+- [`image.barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L244)
 
   Получить свойство на основе размера символа
 
   **Результат:** Значение атрибута
 
-  **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245):**
+  **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L244):**
 
   ```lm2
   image.barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -728,7 +728,7 @@
 
   **Реализация C:** [dmtxsymbol.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-47)
 
-  Источник: [dmtxsymbol.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-40) · [dmtx.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [LMX adapter: image.lm2:237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-237)
+  Источник: [dmtxsymbol.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-40) · [dmtx.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [LMX adapter: image.lm2:236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_331e3a548b20198f).
 
@@ -736,11 +736,11 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874)
+- [`image.barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L873)
 
   dmtxsymbol.c
 
-  **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874):**
+  **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L873):**
 
   ```lm2
   image.barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -755,7 +755,7 @@
 
   **Реализация C:** [dmtxplacemod.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-26)
 
-  Источник: [dmtxplacemod.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-17) · [dmtx.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-641) · [LMX adapter: image.lm2:864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-864)
+  Источник: [dmtxplacemod.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-17) · [dmtx.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-641) · [LMX adapter: image.lm2:863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c04bec1efa55465d).
 
@@ -763,13 +763,13 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257)
+- [`image.barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L256)
 
   Получить index символа из строк и столбцов
 
   **Результат:** Значение sizeIdx
 
-  **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257):**
+  **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L256):**
 
   ```lm2
   image.barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
@@ -777,7 +777,7 @@
 
   **Реализация C:** [dmtxsymbol.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-26)
 
-  Источник: [dmtxsymbol.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-19) · [dmtx.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [LMX adapter: image.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-249)
+  Источник: [dmtxsymbol.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-19) · [dmtx.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [LMX adapter: image.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_b51ca44463021d88).
 
@@ -801,9 +801,9 @@
 | `vOut` | Вектор назначения для арифметического результата. |
 | `s` | Скалярный множитель вектора. |
 
-- [`image.barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988)
+- [`image.barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L987)
 
-  **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988):**
+  **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L987):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -811,7 +811,7 @@
 
   **Реализация C:** [dmtxvector2.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-35)
 
-  Источник: [dmtx.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [LMX adapter: image.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980) · [dmtx.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [LMX adapter: image.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
+  Источник: [dmtx.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [LMX adapter: image.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-979) · [dmtx.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [LMX adapter: image.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_452f2bfc5acdc409).
 
@@ -819,11 +819,11 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955)
+- [`image.barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L954)
 
   dmtxvector2.c
 
-  **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955):**
+  **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L954):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -831,7 +831,7 @@
 
   **Реализация C:** [dmtxvector2.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-22)
 
-  Источник: [dmtx.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-608) · [LMX adapter: image.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [LMX adapter: image.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
+  Источник: [dmtx.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-608) · [LMX adapter: image.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-946) · [dmtx.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [LMX adapter: image.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_91c7ef2a7ef6cfcf).
 
@@ -839,9 +839,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120)
+- [`image.barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1119)
 
-  **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120):**
+  **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1119):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -849,7 +849,7 @@
 
   **Реализация C:** [dmtxvector2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-97)
 
-  Источник: [dmtx.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [LMX adapter: image.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114) · [dmtx.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [LMX adapter: image.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
+  Источник: [dmtx.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [LMX adapter: image.lm2:1113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1113) · [dmtx.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [LMX adapter: image.lm2:1113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c7c79190f6c24956).
 
@@ -857,9 +857,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126)
+- [`image.barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1125)
 
-  **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126):**
+  **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1125):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -867,7 +867,7 @@
 
   **Реализация C:** [dmtxvector2.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-126)
 
-  Источник: [dmtx.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [LMX adapter: image.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114) · [dmtx.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [LMX adapter: image.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
+  Источник: [dmtx.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [LMX adapter: image.lm2:1113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1113) · [dmtx.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [LMX adapter: image.lm2:1113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_0bf5c967c78049b2).
 
@@ -875,9 +875,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135)
+- [`image.barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1134)
 
-  **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135):**
+  **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1134):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -885,7 +885,7 @@
 
   **Реализация C:** [dmtxvector2.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-136)
 
-  Источник: [dmtx.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [LMX adapter: image.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1130) · [dmtx.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [LMX adapter: image.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1130)
+  Источник: [dmtx.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [LMX adapter: image.lm2:1129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1129) · [dmtx.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [LMX adapter: image.lm2:1129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_8ce0865f63ab68ef).
 
@@ -893,9 +893,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109)
+- [`image.barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1108)
 
-  **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109):**
+  **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1108):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -915,7 +915,7 @@
 
   **Реализация C:** [dmtxvector2.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-107)
 
-  Источник: [dmtx.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [LMX adapter: image.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1104) · [dmtx.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [LMX adapter: image.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1104)
+  Источник: [dmtx.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [LMX adapter: image.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1103) · [dmtx.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [LMX adapter: image.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9dba7c51be2d0216).
 
@@ -923,9 +923,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975)
+- [`image.barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L974)
 
-  **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975):**
+  **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L974):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -933,7 +933,7 @@
 
   **Реализация C:** [dmtxvector2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-85)
 
-  Источник: [dmtx.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [LMX adapter: image.lm2:966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-966) · [dmtx.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [LMX adapter: image.lm2:966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-966)
+  Источник: [dmtx.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [LMX adapter: image.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-965) · [dmtx.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [LMX adapter: image.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-965)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_665ebd17ac428e67).
 
@@ -941,9 +941,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900)
+- [`image.barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L899)
 
-  **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900):**
+  **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L899):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -951,7 +951,7 @@
 
   **Реализация C:** [dmtxvector2.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-72)
 
-  Источник: [dmtx.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [LMX adapter: image.lm2:893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-893) · [dmtx.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [LMX adapter: image.lm2:893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-893)
+  Источник: [dmtx.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [LMX adapter: image.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-892) · [dmtx.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [LMX adapter: image.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_11042d47fc00b341).
 
@@ -959,9 +959,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995)
+- [`image.barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L994)
 
-  **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995):**
+  **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L994):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -969,7 +969,7 @@
 
   **Реализация C:** [dmtxvector2.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-60)
 
-  Источник: [dmtx.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [LMX adapter: image.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980) · [dmtx.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [LMX adapter: image.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
+  Источник: [dmtx.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [LMX adapter: image.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-979) · [dmtx.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [LMX adapter: image.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_695b6186a4d543bb).
 
@@ -977,9 +977,9 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961)
+- [`image.barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L960)
 
-  **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961):**
+  **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L960):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -987,7 +987,7 @@
 
   **Реализация C:** [dmtxvector2.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-47)
 
-  Источник: [dmtx.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [LMX adapter: image.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [LMX adapter: image.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
+  Источник: [dmtx.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [LMX adapter: image.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-946) · [dmtx.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [LMX adapter: image.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f50f96545e23eaa0).
 
@@ -1028,13 +1028,13 @@ EdgeLength:
 | `angle` | Угол поворота в радианах. |
 | `tx`, `ty`, `sx`, `sy`, `shx`, `shy`, `b0`, `b1`, `sz` | Перенос, масштаб, сдвиг и коэффициенты перспективного преобразования. |
 
-- [`image.barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182)
+- [`image.barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L181)
 
   dmtxmatrix3.c
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182):**
+  **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L181):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -1049,7 +1049,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-24)
 
-  Источник: [dmtxmatrix3.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-17) · [dmtx.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-624) · [LMX adapter: image.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
+  Источник: [dmtxmatrix3.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-17) · [dmtx.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-624) · [LMX adapter: image.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c03cec2705390606).
 
@@ -1057,7 +1057,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213)
+- [`image.barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L212)
 
   Сгенерируйте матрицу преобразования идентичности
 
@@ -1073,7 +1073,7 @@ EdgeLength:
   |    |     |     / |    |
   +----* +--+ / +----* (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-  **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213):**
+  **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L212):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -1081,7 +1081,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-49)
 
-  Источник: [dmtxmatrix3.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-29) · [dmtx.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [LMX adapter: image.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
+  Источник: [dmtxmatrix3.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-29) · [dmtx.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [LMX adapter: image.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_63649bda649e8012).
 
@@ -1089,13 +1089,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352)
+- [`image.barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L351)
 
   Создать преобразование перекоса боковой линии
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352):**
+  **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L351):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -1103,7 +1103,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-232)
 
-  Источник: [dmtxmatrix3.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-223) · [dmtx.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [LMX adapter: image.lm2:342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
+  Источник: [dmtxmatrix3.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-223) · [dmtx.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [LMX adapter: image.lm2:341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_15ca52e08d9342b7).
 
@@ -1111,13 +1111,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362)
+- [`image.barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L361)
 
   Создать преобразование перекоса боковой линии (обратное)
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362):**
+  **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L361):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -1125,7 +1125,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-251)
 
-  Источник: [dmtxmatrix3.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-242) · [dmtx.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [LMX adapter: image.lm2:342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
+  Источник: [dmtxmatrix3.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-242) · [dmtx.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [LMX adapter: image.lm2:341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f0facdc64d9636b2).
 
@@ -1133,7 +1133,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374)
+- [`image.barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L373)
 
   Создать преобразование перекоса верхней линии
 
@@ -1153,7 +1153,7 @@ EdgeLength:
   |    |         \/ |    |
   +----+ +----+ (0,0)    (sz,0)                (0,0)    (sz,0)
 
-  **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374):**
+  **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L373):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -1161,7 +1161,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-194)
 
-  Источник: [dmtxmatrix3.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-167) · [dmtx.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [LMX adapter: image.lm2:342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
+  Источник: [dmtxmatrix3.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-167) · [dmtx.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [LMX adapter: image.lm2:341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d513c255d4a820c9).
 
@@ -1169,13 +1169,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384)
+- [`image.barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L383)
 
   Создать преобразование перекоса верхней строки (обратное)
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384):**
+  **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L383):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -1183,7 +1183,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-213)
 
-  Источник: [dmtxmatrix3.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-204) · [dmtx.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [LMX adapter: image.lm2:342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
+  Источник: [dmtxmatrix3.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-204) · [dmtx.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [LMX adapter: image.lm2:341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_dfe68026b2ed4295).
 
@@ -1191,13 +1191,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202)
+- [`image.barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L201)
 
   Умножьте две матрицы, чтобы создать третью
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202):**
+  **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L201):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -1205,7 +1205,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-269)
 
-  Источник: [dmtxmatrix3.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-261) · [dmtx.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [LMX adapter: image.lm2:194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-194)
+  Источник: [dmtxmatrix3.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-261) · [dmtx.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [LMX adapter: image.lm2:193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3af9503dcb229e93).
 
@@ -1213,13 +1213,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190)
+- [`image.barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L189)
 
   Умножьте две матрицы на месте
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190):**
+  **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L189):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -1227,7 +1227,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-292)
 
-  Источник: [dmtxmatrix3.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-285) · [dmtx.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [LMX adapter: image.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
+  Источник: [dmtxmatrix3.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-285) · [dmtx.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [LMX adapter: image.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ee11bca1f4f5cc1b).
 
@@ -1235,13 +1235,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220)
+- [`image.barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L219)
 
   Распечатать содержимое матрицы в STDOUT
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220):**
+  **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L219):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -1262,7 +1262,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-349)
 
-  Источник: [dmtxmatrix3.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-343) · [dmtx.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [LMX adapter: image.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
+  Источник: [dmtxmatrix3.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-343) · [dmtx.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [LMX adapter: image.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a127f70923637aac).
 
@@ -1270,7 +1270,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295)
+- [`image.barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L294)
 
   Создать преобразование поворота
 
@@ -1283,7 +1283,7 @@ EdgeLength:
   |    |      '-- |       ` /
   |    |        ___/ ` / a +----* `+ - - - - - - (0,0)     (1,0)                     (0,0)
 
-  **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295):**
+  **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L294):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -1291,7 +1291,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-105)
 
-  Источник: [dmtxmatrix3.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-85) · [dmtx.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [LMX adapter: image.lm2:286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-286)
+  Источник: [dmtxmatrix3.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-85) · [dmtx.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [LMX adapter: image.lm2:285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_75bcf077e25771d9).
 
@@ -1299,7 +1299,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323)
+- [`image.barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L322)
 
   Сгенерируйте матрицу преобразования масштаба
 
@@ -1316,7 +1316,7 @@ EdgeLength:
   |    |      \ / |    |  |
   +----* ` +----+--* (0,0)     (1,0)                (0,0)            (sx,0)
 
-  **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323):**
+  **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L322):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -1324,7 +1324,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-141)
 
-  Источник: [dmtxmatrix3.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-119) · [dmtx.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [LMX adapter: image.lm2:313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313)
+  Источник: [dmtxmatrix3.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-119) · [dmtx.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [LMX adapter: image.lm2:312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_43c2b81dd4cc312e).
 
@@ -1332,7 +1332,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309)
+- [`image.barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L308)
 
   Сгенерируйте матрицу преобразования сдвига
 
@@ -1342,7 +1342,7 @@ EdgeLength:
   м = | шх 0    0 |
   | 0    0    1 |
 
-  **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309):**
+  **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L308):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1350,7 +1350,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-160)
 
-  Источник: [dmtxmatrix3.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-148) · [dmtx.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [LMX adapter: image.lm2:300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300)
+  Источник: [dmtxmatrix3.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-148) · [dmtx.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [LMX adapter: image.lm2:299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_68ed74521f21ea13).
 
@@ -1358,7 +1358,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337)
+- [`image.barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L336)
 
   Сгенерируйте матрицу преобразования перевода
 
@@ -1375,7 +1375,7 @@ EdgeLength:
   |    |      \ / |    |
   +----* ` +----+ (0,0)     (1,0)                (0,0)     (1,0)
 
-  **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337):**
+  **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L336):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1383,7 +1383,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-78)
 
-  Источник: [dmtxmatrix3.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-57) · [dmtx.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [LMX adapter: image.lm2:327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327)
+  Источник: [dmtxmatrix3.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-57) · [dmtx.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [LMX adapter: image.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_36d1c3c63166b090).
 
@@ -1391,13 +1391,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915)
+- [`image.barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L914)
 
   Умножьте вектор и матрицу
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915):**
+  **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L914):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1405,7 +1405,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-308)
 
-  Источник: [dmtxmatrix3.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-300) · [dmtx.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [LMX adapter: image.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-905)
+  Источник: [dmtxmatrix3.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-300) · [dmtx.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [LMX adapter: image.lm2:904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_74bde690f89d3b5b).
 
@@ -1413,13 +1413,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888)
+- [`image.barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L887)
 
   Умножьте вектор и матрицу на месте
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888):**
+  **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L887):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -1427,7 +1427,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmatrix3.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-332)
 
-  Источник: [dmtxmatrix3.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-325) · [dmtx.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [LMX adapter: image.lm2:879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-879)
+  Источник: [dmtxmatrix3.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-325) · [dmtx.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [LMX adapter: image.lm2:878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f8603487c9610a5b).
 
@@ -1445,13 +1445,13 @@ EdgeLength:
 | `t`, `msec` | Исходный момент и добавляемое число миллисекунд. |
 | `timeout` | Предельный момент завершения поиска. |
 
-- [`image.barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398)
+- [`image.barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L397)
 
   Добавьте миллисекунды ко времени t
 
   **Результат:** Скорректированное время
 
-  **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398):**
+  **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L397):**
 
   ```lm2
   image.barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -1459,7 +1459,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxtime.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-109)
 
-  Источник: [dmtxtime.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-102) · [dmtx.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [LMX adapter: image.lm2:389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-389)
+  Источник: [dmtxtime.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-102) · [dmtx.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [LMX adapter: image.lm2:388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_47222952ff8675e3).
 
@@ -1467,13 +1467,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232)
+- [`image.barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L231)
 
   Определить, превышен ли полученный timeout
 
   **Результат:** 1 (правда) | 0 (ложь)
 
-  **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232):**
+  **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L231):**
 
   ```lm2
   image.barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -1494,7 +1494,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxtime.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-138)
 
-  Источник: [dmtxtime.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-132) · [dmtx.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [LMX adapter: image.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-225)
+  Источник: [dmtxtime.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-132) · [dmtx.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [LMX adapter: image.lm2:224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_349fde8f40c73756).
 
@@ -1502,11 +1502,11 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047)
+- [`image.barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1046)
 
   dmtxtime.c
 
-  **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047):**
+  **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1046):**
 
   ```lm2
   image.barcode\libdmtx\dmtxTimeNow()
@@ -1514,7 +1514,7 @@ EdgeLength:
 
   **Реализация C — варианты исходников:** [dmtxtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-30) · [dmtxtime.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-56) · [dmtxtime.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-85)
 
-  Источник: [dmtx.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-553) · [LMX adapter: image.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1041) · [dmtx.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [LMX adapter: image.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1041)
+  Источник: [dmtx.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-553) · [LMX adapter: image.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1040) · [dmtx.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [LMX adapter: image.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1040)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_df5e28a86cfddacc).
 
@@ -1533,13 +1533,13 @@ EdgeLength:
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `margin` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image.barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744)
+- [`image.barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L743)
 
   Проверьте, содержит ли изображение координату, выраженную в числах с плавающей запятой.
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744):**
+  **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L743):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -1547,7 +1547,7 @@ EdgeLength:
 
   **Реализация C:** [dmtximage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-387)
 
-  Источник: [dmtximage.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-379) · [dmtx.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [LMX adapter: image.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-734)
+  Источник: [dmtximage.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-379) · [dmtx.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [LMX adapter: image.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c4f56e7c95ae3a32).
 
@@ -1555,13 +1555,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828)
+- [`image.barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L827)
 
   Проверьте, содержит ли изображение координату, выраженную в integer.
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828):**
+  **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L827):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
@@ -1569,7 +1569,7 @@ EdgeLength:
 
   **Реализация C:** [dmtximage.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-368)
 
-  Источник: [dmtximage.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-359) · [dmtx.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [LMX adapter: image.lm2:817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-817)
+  Источник: [dmtximage.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-359) · [dmtx.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [LMX adapter: image.lm2:816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d4821525b82c4228).
 
@@ -1577,13 +1577,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171)
+- [`image.barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1170)
 
   Бесплатная memory изображений libdmtx
 
   **Результат:** DmtxFail | DmtxPass
 
-  **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171):**
+  **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1170):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -1591,7 +1591,7 @@ EdgeLength:
 
   **Реализация C:** [dmtximage.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-151)
 
-  Источник: [dmtximage.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-145) · [dmtx.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [LMX adapter: image.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1164)
+  Источник: [dmtximage.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-145) · [dmtx.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [LMX adapter: image.lm2:1163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_b4b66f24e900201d).
 
@@ -1599,9 +1599,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859)
+- [`image.barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L858)
 
-  **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859):**
+  **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L858):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1609,7 +1609,7 @@ EdgeLength:
 
   **Реализация C:** [dmtximage.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-274)
 
-  Источник: [dmtx.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [LMX adapter: image.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-848) · [dmtx.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [LMX adapter: image.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-848)
+  Источник: [dmtx.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [LMX adapter: image.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-847) · [dmtx.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [LMX adapter: image.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d9b8083b7747732c).
 
@@ -1617,13 +1617,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758)
+- [`image.barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L757)
 
   Получить ширину изображения
 
   **Результат:** ширина изображения
 
-  **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758):**
+  **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L757):**
 
   ```lm2
   image.barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1644,7 +1644,7 @@ EdgeLength:
 
   **Реализация C:** [dmtximage.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-216)
 
-  Источник: [dmtximage.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-210) · [dmtx.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [LMX adapter: image.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-749)
+  Источник: [dmtximage.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-210) · [dmtx.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [LMX adapter: image.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_dbf5a3fce9eee00e).
 
@@ -1663,11 +1663,11 @@ EdgeLength:
 | `length`, `value` | Число используемых байтов и добавляемый байт. |
 | `passFail`, `prefix` | Место для признака успеха и префикс диагностической печати. |
 
-- [`image.barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492)
+- [`image.barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L491)
 
   dmtxbytelist.c
 
-  **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492):**
+  **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L491):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -1675,7 +1675,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-21)
 
-  Источник: [dmtx.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-647) · [LMX adapter: image.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484) · [dmtx.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [LMX adapter: image.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484)
+  Источник: [dmtx.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-647) · [LMX adapter: image.lm2:483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-483) · [dmtx.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [LMX adapter: image.lm2:483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_b9ab17455496c1f0).
 
@@ -1683,9 +1683,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087)
+- [`image.barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1086)
 
-  **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087):**
+  **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1086):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListClear(input_list)
@@ -1693,7 +1693,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-56)
 
-  Источник: [dmtx.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [LMX adapter: image.lm2:1083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1083) · [dmtx.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [LMX adapter: image.lm2:1083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1083)
+  Источник: [dmtx.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [LMX adapter: image.lm2:1082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1082) · [dmtx.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [LMX adapter: image.lm2:1082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1082)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3e15c70ff2d76e68).
 
@@ -1701,9 +1701,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479)
+- [`image.barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L478)
 
-  **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479):**
+  **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L478):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -1711,7 +1711,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-77)
 
-  Источник: [dmtx.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [LMX adapter: image.lm2:471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-471) · [dmtx.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [LMX adapter: image.lm2:471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-471)
+  Источник: [dmtx.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [LMX adapter: image.lm2:470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-470) · [dmtx.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [LMX adapter: image.lm2:470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1ed4ffd5c707fce5).
 
@@ -1719,9 +1719,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079)
+- [`image.barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1078)
 
-  **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079):**
+  **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1078):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -1744,7 +1744,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-67)
 
-  Источник: [dmtx.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [LMX adapter: image.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1074) · [dmtx.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [LMX adapter: image.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1074)
+  Источник: [dmtx.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [LMX adapter: image.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1073) · [dmtx.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [LMX adapter: image.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1073)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_be0ed761f58da80f).
 
@@ -1752,9 +1752,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443)
+- [`image.barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L442)
 
-  **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443):**
+  **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L442):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -1762,7 +1762,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-37)
 
-  Источник: [dmtx.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [LMX adapter: image.lm2:433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-433) · [dmtx.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [LMX adapter: image.lm2:433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-433)
+  Источник: [dmtx.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [LMX adapter: image.lm2:432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-432) · [dmtx.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [LMX adapter: image.lm2:432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3e7ebe8bdf05fd6e).
 
@@ -1770,9 +1770,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455)
+- [`image.barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L454)
 
-  **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455):**
+  **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L454):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -1780,7 +1780,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-119)
 
-  Источник: [dmtx.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [LMX adapter: image.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-448) · [dmtx.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [LMX adapter: image.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-448)
+  Источник: [dmtx.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [LMX adapter: image.lm2:447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-447) · [dmtx.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [LMX adapter: image.lm2:447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a6566c49f31763b6).
 
@@ -1788,9 +1788,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466)
+- [`image.barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L465)
 
-  **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466):**
+  **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L465):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -1798,7 +1798,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-131)
 
-  Источник: [dmtx.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [LMX adapter: image.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460) · [dmtx.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [LMX adapter: image.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460)
+  Источник: [dmtx.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [LMX adapter: image.lm2:459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-459) · [dmtx.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [LMX adapter: image.lm2:459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ae9ccc1d5c893b30).
 
@@ -1806,9 +1806,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428)
+- [`image.barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L427)
 
-  **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428):**
+  **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L427):**
 
   ```lm2
   image.barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -1816,7 +1816,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxbytelist.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-101)
 
-  Источник: [dmtx.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [LMX adapter: image.lm2:420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-420) · [dmtx.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [LMX adapter: image.lm2:420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-420)
+  Источник: [dmtx.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [LMX adapter: image.lm2:419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-419) · [dmtx.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [LMX adapter: image.lm2:419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_92b20e13cda773b7).
 
@@ -1835,9 +1835,9 @@ EdgeLength:
 | `q`, `point` | Точка, относительно которой измеряется расстояние, или выходная точка на луче. |
 | `t` | Параметр положения вдоль луча. |
 
-- [`image.barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007)
+- [`image.barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1006)
 
-  **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007):**
+  **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1006):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -1845,7 +1845,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxvector2.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-161)
 
-  Источник: [dmtx.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [LMX adapter: image.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000) · [dmtx.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [LMX adapter: image.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
+  Источник: [dmtx.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [LMX adapter: image.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-999) · [dmtx.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [LMX adapter: image.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_61cb6c7fffd4bddf).
 
@@ -1853,9 +1853,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013)
+- [`image.barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1012)
 
-  **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013):**
+  **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1012):**
 
   ```lm2
   image.barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -1876,7 +1876,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxvector2.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-146)
 
-  Источник: [dmtx.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [LMX adapter: image.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000) · [dmtx.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [LMX adapter: image.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
+  Источник: [dmtx.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [LMX adapter: image.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-999) · [dmtx.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [LMX adapter: image.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9bf6be919f125d2d).
 
@@ -1884,9 +1884,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929)
+- [`image.barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L928)
 
-  **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929):**
+  **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L928):**
 
   ```lm2
   image.barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -1894,7 +1894,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxvector2.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-200)
 
-  Источник: [dmtx.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [LMX adapter: image.lm2:920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920) · [dmtx.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [LMX adapter: image.lm2:920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920)
+  Источник: [dmtx.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [LMX adapter: image.lm2:919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-919) · [dmtx.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [LMX adapter: image.lm2:919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-919)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9606d7e6aba6cb83).
 
@@ -1902,9 +1902,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942)
+- [`image.barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L941)
 
-  **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942):**
+  **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L941):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -1912,7 +1912,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxvector2.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-180)
 
-  Источник: [dmtx.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [LMX adapter: image.lm2:934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-934) · [dmtx.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [LMX adapter: image.lm2:934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-934)
+  Источник: [dmtx.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [LMX adapter: image.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-933) · [dmtx.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [LMX adapter: image.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d4a228293a0a310b).
 
@@ -1931,13 +1931,13 @@ EdgeLength:
 | `p00`, `p01`, `p10`, `p11` | Четыре угла области для обновления её геометрии. |
 | `timeout`, `constraint` | Ограничение времени либо детерминированное ограничение объёма поиска. |
 
-- [`image.barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195)
+- [`image.barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1194)
 
   Уничтожить структуру региона
 
   **Результат:** void
 
-  **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195):**
+  **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1194):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -1960,7 +1960,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxregion.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-45)
 
-  Источник: [dmtxregion.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-39) · [dmtx.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [LMX adapter: image.lm2:1188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1188)
+  Источник: [dmtxregion.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-39) · [dmtx.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [LMX adapter: image.lm2:1187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_447baded7695bb22).
 
@@ -1968,13 +1968,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652)
+- [`image.barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L651)
 
   Найти следующий регион штрих-кода
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652):**
+  **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L651):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -1982,7 +1982,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxregion.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-64)
 
-  Источник: [dmtxregion.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-57) · [dmtx.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [LMX adapter: image.lm2:643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-643)
+  Источник: [dmtxregion.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-57) · [dmtx.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [LMX adapter: image.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ef01c140b85f1eb8).
 
@@ -1990,13 +1990,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638)
+- [`image.barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L637)
 
   Найти следующий регион штрих-кода
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638):**
+  **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L637):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -2004,7 +2004,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxregion.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-94)
 
-  Источник: [dmtxregion.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-81) · [dmtx.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [LMX adapter: image.lm2:626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
+  Источник: [dmtxregion.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-81) · [dmtx.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [LMX adapter: image.lm2:625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_259cd10453e5291b).
 
@@ -2012,9 +2012,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594)
+- [`image.barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L593)
 
-  **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594):**
+  **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L593):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -2022,7 +2022,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxregion.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-427)
 
-  Источник: [dmtx.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [LMX adapter: image.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-582) · [dmtx.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [LMX adapter: image.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-582)
+  Источник: [dmtx.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [LMX adapter: image.lm2:581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-581) · [dmtx.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [LMX adapter: image.lm2:581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a703e3047da0d579).
 
@@ -2030,9 +2030,9 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577)
+- [`image.barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L576)
 
-  **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577):**
+  **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L576):**
 
   ```lm2
   image.barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -2040,7 +2040,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxregion.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-530)
 
-  Источник: [dmtx.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [LMX adapter: image.lm2:570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-570) · [dmtx.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [LMX adapter: image.lm2:570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-570)
+  Источник: [dmtx.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [LMX adapter: image.lm2:569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-569) · [dmtx.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [LMX adapter: image.lm2:569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_e00a28cafb3bb6ef).
 
@@ -2057,9 +2057,9 @@ EdgeLength:
 | --- | --- |
 | `msg` | Сообщение Data Matrix для освобождения или проверки признака программирования считывателя. Запрос версии не принимает аргументов. |
 
-- [`image.barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038)
+- [`image.barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1037)
 
-  **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038):**
+  **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1037):**
 
   ```lm2
   image.barcode\libdmtx\dmtxHasReaderProgramming()
@@ -2067,7 +2067,7 @@ EdgeLength:
 
   **Реализация C:** [dmtx.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-95)
 
-  Источник: [dmtx.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [LMX adapter: image.lm2:1033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1033)
+  Источник: [dmtx.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [LMX adapter: image.lm2:1032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_42365e4ea50f203a).
 
@@ -2075,13 +2075,13 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183)
+- [`image.barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1182)
 
   Свободная memory, ранее выделенная для сообщения
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183):**
+  **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1182):**
 
   ```lm2
   image.barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -2089,7 +2089,7 @@ EdgeLength:
 
   **Реализация C:** [dmtxmessage.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-81)
 
-  Источник: [dmtxmessage.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-75) · [dmtx.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [LMX adapter: image.lm2:1176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1176)
+  Источник: [dmtxmessage.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-75) · [dmtx.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [LMX adapter: image.lm2:1175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_927a26ee470651e3).
 
@@ -2097,11 +2097,11 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069)
+- [`image.barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1068)
 
   Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
 
-  **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069):**
+  **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1068):**
 
   ```lm2
   image.barcode\libdmtx\dmtxVersion()
@@ -2121,7 +2121,7 @@ EdgeLength:
 
   **Реализация C:** [dmtx.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-89)
 
-  Источник: [dmtx.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-55) · [dmtx.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [LMX adapter: image.lm2:1060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1060)
+  Источник: [dmtx.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-55) · [dmtx.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [LMX adapter: image.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1059)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_55b1ffb777e83f32).
 

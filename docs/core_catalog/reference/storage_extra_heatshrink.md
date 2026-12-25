@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_heatshrink.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L12).
+Адаптеры: [archive](../bindings/archive.lm2#L11).
 
 Версия: `0.4.1`.
 Записей: **18**; кандидатов вызова: **12**; scalar prototypes: **0**.

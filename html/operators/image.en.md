@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73773) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2236) | PNG processing and DEFLATE decompression. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68688) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70012) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_olive.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70111) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71670) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73772) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2235) | PNG processing and DEFLATE decompression. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68687) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70011) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_olive.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70110) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71669) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -73,14 +73,14 @@ Pixels:
 | `format` | Pixel representation: channel order, component type and bit depth. Match it to the supplied data. |
 | `pixels` | Pixel storage for a surface backed by an existing buffer; keep it alive while the surface uses it. |
 
-- [`image.CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71993)
+- [`image.CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71992)
 
   Allocate a new surface with a specific pixel format.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71993):**
+  **Call shape [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71992):**
 
   ```lm2
   image.sdl\CreateSurface(input_width input_height input_format)
@@ -104,7 +104,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-195)
 
-  Source: [SDL_surface.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-192) · [SDL_surface.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-155) · [LMX adapter: image.lm2:71982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71982)
+  Source: [SDL_surface.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-192) · [SDL_surface.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-155) · [LMX adapter: image.lm2:71981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b834c71246af6d5).
 
@@ -112,14 +112,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72099)
+- [`image.CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72098)
 
   Allocate a new surface with a specific pixel format and existing pixel data.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72099):**
+  **Call shape [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72098):**
 
   ```lm2
   image.sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
@@ -151,7 +151,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-253)
 
-  Source: [SDL_surface.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-249) · [SDL_surface.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-175) · [LMX adapter: image.lm2:72084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72084)
+  Source: [SDL_surface.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-249) · [SDL_surface.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-175) · [LMX adapter: image.lm2:72083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72083)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00e5e79faeab20dc).
 
@@ -159,11 +159,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73132)
+- [`image.DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73131)
 
   Free a surface.
 
-  **Call shape [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73132):**
+  **Call shape [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73131):**
 
   ```lm2
   image.sdl\DestroySurface(input_surface)
@@ -187,7 +187,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:3069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3069)
 
-  Source: [SDL_surface.c:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3066) · [SDL_surface.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-205) · [LMX adapter: image.lm2:73127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73127)
+  Source: [SDL_surface.c:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3066) · [SDL_surface.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-205) · [LMX adapter: image.lm2:73126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7e433af554a6353).
 
@@ -195,14 +195,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73038)
+- [`image.DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73037)
 
   Creates a new surface identical to the existing surface.
 
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73038):**
+  **Call shape [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73037):**
 
   ```lm2
   image.sdl\DuplicateSurface(input_surface)
@@ -239,7 +239,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:2221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2221)
 
-  Source: [SDL_surface.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1050) · [LMX adapter: image.lm2:73031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73031) · [SDL_surface.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1069) · [LMX adapter: image.lm2:73031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73031)
+  Source: [SDL_surface.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1050) · [LMX adapter: image.lm2:73030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73030) · [SDL_surface.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1069) · [LMX adapter: image.lm2:73030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73030)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e071683c79ced76).
 
@@ -261,14 +261,14 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Rotation, flipping, scale and the filtering mode used for resizing. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Border sizes for nine-slice scaling; the central region scales separately. |
 
-- [`image.BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72721)
+- [`image.BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72720)
 
   Performs a fast blit from the source surface to the destination surface with clipping.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72721):**
+  **Call shape [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72720):**
 
   ```lm2
   image.sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
@@ -336,7 +336,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1026)
 
-  Source: [SDL_surface.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1331) · [LMX adapter: image.lm2:72705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72705) · [SDL_surface.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1402) · [LMX adapter: image.lm2:72705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72705)
+  Source: [SDL_surface.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1331) · [LMX adapter: image.lm2:72704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72704) · [SDL_surface.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1402) · [LMX adapter: image.lm2:72704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b7fa07421a45bb6).
 
@@ -344,14 +344,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72700)
+- [`image.BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72699)
 
   Perform a scaled blit using the 9-grid algorithm to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72700):**
+  **Call shape [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72699):**
 
   ```lm2
   image.sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
@@ -377,7 +377,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1587)
 
-  Source: [SDL_surface.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1554) · [LMX adapter: image.lm2:72675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72675) · [SDL_surface.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1588) · [LMX adapter: image.lm2:72675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72675)
+  Source: [SDL_surface.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1554) · [LMX adapter: image.lm2:72674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72674) · [SDL_surface.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1588) · [LMX adapter: image.lm2:72674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba0da467e7d1e5b0).
 
@@ -385,14 +385,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72733)
+- [`image.BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72732)
 
   Perform a tiled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72733):**
+  **Call shape [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72732):**
 
   ```lm2
   image.sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
@@ -415,7 +415,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1362)
 
-  Source: [SDL_surface.h:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1500) · [LMX adapter: image.lm2:72705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72705) · [SDL_surface.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1523) · [LMX adapter: image.lm2:72705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72705)
+  Source: [SDL_surface.h:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1500) · [LMX adapter: image.lm2:72704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72704) · [SDL_surface.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1523) · [LMX adapter: image.lm2:72704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6945a99db09cc76b).
 
@@ -423,14 +423,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72744)
+- [`image.BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72743)
 
   Perform low-level surface blitting only.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72744):**
+  **Call shape [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72743):**
 
   ```lm2
   image.sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
@@ -463,7 +463,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1016)
 
-  Source: [SDL_surface.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1005) · [SDL_surface.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1404) · [LMX adapter: image.lm2:72705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72705)
+  Source: [SDL_surface.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1005) · [SDL_surface.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1404) · [LMX adapter: image.lm2:72704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de48f9552a146265).
 
@@ -471,14 +471,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72339)
+- [`image.ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72338)
 
   Clear a surface with a specific color, with floating point precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72339):**
+  **Call shape [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72338):**
 
   ```lm2
   image.sdl\ClearSurface(input_surface input_r input_g input_b input_a)
@@ -501,7 +501,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2687)
 
-  Source: [SDL_surface.h:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1252) · [LMX adapter: image.lm2:72327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72327) · [SDL_surface.h:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1273) · [LMX adapter: image.lm2:72327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72327)
+  Source: [SDL_surface.h:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1252) · [LMX adapter: image.lm2:72326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72326) · [SDL_surface.h:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1273) · [LMX adapter: image.lm2:72326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_85c9bef8f650e14b).
 
@@ -509,14 +509,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72188)
+- [`image.FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72187)
 
   Flip a surface vertically or horizontally.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72188):**
+  **Call shape [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72187):**
 
   ```lm2
   image.sdl\FlipSurface(input_surface input_flip)
@@ -548,7 +548,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1839)
 
-  Source: [SDL_surface.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1006) · [LMX adapter: image.lm2:72179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72179) · [SDL_surface.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1019) · [LMX adapter: image.lm2:72179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72179)
+  Source: [SDL_surface.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1006) · [LMX adapter: image.lm2:72178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72178) · [SDL_surface.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1019) · [LMX adapter: image.lm2:72178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbdb65bfaabc7fe9).
 
@@ -556,14 +556,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72322)
+- [`image.RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72321)
 
   Return a copy of a surface rotated clockwise a number of degrees.
 
   **Result:** a rotated copy of the surface or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72322):**
+  **Call shape [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72321):**
 
   ```lm2
   image.sdl\RotateSurface(input_surface input_angle)
@@ -595,7 +595,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2181)
 
-  Source: [SDL_surface.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1021) · [LMX adapter: image.lm2:72313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72313) · [SDL_surface.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1048) · [LMX adapter: image.lm2:72313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72313)
+  Source: [SDL_surface.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1021) · [LMX adapter: image.lm2:72312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72312) · [SDL_surface.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1048) · [LMX adapter: image.lm2:72312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff34f7f20e896699).
 
@@ -603,17 +603,17 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2400)
+- [`image.cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2399)
 
-  **Call shape [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2400):**
+  **Call shape [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2399):**
 
   ```lm2
   image.cute_png\cp_flip_image_horizontal(input_img)
   ```
 
-  **Implementation in header:** [cute_png.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1359) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
+  **Implementation in header:** [cute_png.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1359) · [LMX adapter: image.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2395)
 
-  Source: [cute_png.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-173) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
+  Source: [cute_png.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-173) · [LMX adapter: image.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_87b5c4379f0af786).
 
@@ -621,11 +621,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69086)
+- [`image.lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69085)
 
   return value is error code (0 means no error)
 
-  **Call shape [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69086):**
+  **Call shape [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69085):**
 
   ```lm2
   image.lodepng\lodepng_info_copy(input_dest input_source)
@@ -633,7 +633,7 @@ Pixels:
 
   **C implementation in original .cpp:** [lodepng.cpp:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3417)
 
-  Source: [lodepng.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-776) · [LMX adapter: image.lm2:69078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69078) · [lodepng.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-777) · [LMX adapter: image.lm2:69078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69078)
+  Source: [lodepng.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-776) · [LMX adapter: image.lm2:69077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69077) · [lodepng.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-777) · [LMX adapter: image.lm2:69077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_bac932605d2c4710).
 
@@ -641,11 +641,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69099)
+- [`image.lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69098)
 
   return value is error code (0 means no error)
 
-  **Call shape [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69099):**
+  **Call shape [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69098):**
 
   ```lm2
   image.lodepng\lodepng_state_copy(input_dest input_source)
@@ -653,7 +653,7 @@ Pixels:
 
   **C implementation in original .cpp:** [lodepng.cpp:5661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5661)
 
-  Source: [lodepng.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-975) · [LMX adapter: image.lm2:69091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69091) · [lodepng.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-976) · [LMX adapter: image.lm2:69091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69091)
+  Source: [lodepng.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-975) · [LMX adapter: image.lm2:69090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69090) · [lodepng.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-976) · [LMX adapter: image.lm2:69090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_75c730d77e3b3d6b).
 
@@ -661,7 +661,7 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70439)
+- [`image.olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70438)
 
   **Upstream usage excerpt:**
 
@@ -683,7 +683,7 @@ Pixels:
 
   Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-  **Call shape [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70439):**
+  **Call shape [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70438):**
 
   ```lm2
   image.olive\olivec_fill(input_oc input_color)
@@ -699,9 +699,9 @@ Pixels:
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70230)
+- [`image.olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70229)
 
-  **Call shape [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70230):**
+  **Call shape [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70229):**
 
   ```lm2
   image.olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -726,14 +726,14 @@ Pixels:
 | --- | --- |
 | `surface` | Surface locked for direct pixel access. Pass the same surface to UnlockSurface when pixel access is complete. |
 
-- [`image.LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73083)
+- [`image.LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73082)
 
   Set up a surface for directly accessing the pixels.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73083):**
+  **Call shape [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73082):**
 
   ```lm2
   image.sdl\LockSurface(input_surface)
@@ -781,7 +781,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1729)
 
-  Source: [SDL_surface.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1726) · [SDL_surface.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-469) · [LMX adapter: image.lm2:73076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73076)
+  Source: [SDL_surface.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1726) · [SDL_surface.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-469) · [LMX adapter: image.lm2:73075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e1c11198c5ed9fb).
 
@@ -789,11 +789,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73144)
+- [`image.UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73143)
 
   Release a surface after directly accessing the pixels.
 
-  **Call shape [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73144):**
+  **Call shape [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73143):**
 
   ```lm2
   image.sdl\UnlockSurface(input_surface)
@@ -816,7 +816,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1756)
 
-  Source: [SDL_surface.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1753) · [SDL_surface.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-497) · [LMX adapter: image.lm2:73127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73127)
+  Source: [SDL_surface.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1753) · [SDL_surface.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-497) · [LMX adapter: image.lm2:73126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c13ec13e3c50459).
 
@@ -835,14 +835,14 @@ Pixels:
 | `blendMode`, `enabled` | Blending mode and whether the selected surface property is enabled. |
 | `count` | Storage for the number of returned alternative images. |
 
-- [`image.AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73050)
+- [`image.AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73049)
 
   Add an alternate version of a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73050):**
+  **Call shape [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73049):**
 
   ```lm2
   image.sdl\AddSurfaceAlternateImage(input_surface input_image)
@@ -872,7 +872,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-464)
 
-  Source: [SDL_surface.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-378) · [LMX adapter: image.lm2:73042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73042) · [SDL_surface.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-404) · [LMX adapter: image.lm2:73042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73042)
+  Source: [SDL_surface.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-378) · [LMX adapter: image.lm2:73041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73041) · [SDL_surface.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-404) · [LMX adapter: image.lm2:73041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da59074a3c2d01ca).
 
@@ -880,14 +880,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72498)
+- [`image.GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72497)
 
   Get the blend mode used for blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72498):**
+  **Call shape [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72497):**
 
   ```lm2
   image.sdl\GetSurfaceBlendMode(input_surface input_blendMode)
@@ -906,7 +906,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-927)
 
-  Source: [SDL_surface.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-944) · [LMX adapter: image.lm2:72489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72489) · [SDL_surface.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-958) · [LMX adapter: image.lm2:72489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72489)
+  Source: [SDL_surface.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-944) · [LMX adapter: image.lm2:72488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72488) · [SDL_surface.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-958) · [LMX adapter: image.lm2:72488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe5c0bdc520fbe2).
 
@@ -914,7 +914,7 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72806)
+- [`image.GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72805)
 
   Get an array including all versions of a surface.
 
@@ -922,7 +922,7 @@ Pixels:
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72806):**
+  **Call shape [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72805):**
 
   ```lm2
   image.sdl\GetSurfaceImages(input_surface input_count)
@@ -951,7 +951,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-494)
 
-  Source: [SDL_surface.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-422) · [LMX adapter: image.lm2:72796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72796) · [SDL_surface.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-448) · [LMX adapter: image.lm2:72796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72796)
+  Source: [SDL_surface.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-422) · [LMX adapter: image.lm2:72795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72795) · [SDL_surface.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-448) · [LMX adapter: image.lm2:72795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeba1cf708f9c7a9).
 
@@ -959,14 +959,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73072)
+- [`image.GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73071)
 
   Get the properties associated with a surface.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73072):**
+  **Call shape [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73071):**
 
   ```lm2
   image.sdl\GetSurfaceProperties(input_surface)
@@ -1010,7 +1010,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-295)
 
-  Source: [SDL_surface.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-221) · [LMX adapter: image.lm2:73065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73065) · [SDL_surface.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-259) · [LMX adapter: image.lm2:73065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73065)
+  Source: [SDL_surface.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-221) · [LMX adapter: image.lm2:73064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73064) · [SDL_surface.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-259) · [LMX adapter: image.lm2:73064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3ff48f2a9938158).
 
@@ -1018,11 +1018,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73138)
+- [`image.RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73137)
 
   Remove all alternate versions of a surface.
 
-  **Call shape [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73138):**
+  **Call shape [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73137):**
 
   ```lm2
   image.sdl\RemoveSurfaceAlternateImages(input_surface)
@@ -1047,7 +1047,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-592)
 
-  Source: [SDL_surface.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-450) · [LMX adapter: image.lm2:73127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73127) · [SDL_surface.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-467) · [LMX adapter: image.lm2:73127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73127)
+  Source: [SDL_surface.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-450) · [LMX adapter: image.lm2:73126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73126) · [SDL_surface.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-467) · [LMX adapter: image.lm2:73126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65f2c0a89ffc67df).
 
@@ -1055,14 +1055,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72160)
+- [`image.SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72159)
 
   Set the blend mode used for blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72160):**
+  **Call shape [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72159):**
 
   ```lm2
   image.sdl\SetSurfaceBlendMode(input_surface input_blendMode)
@@ -1086,7 +1086,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-879)
 
-  Source: [SDL_surface.h:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-923) · [LMX adapter: image.lm2:72151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72151) · [SDL_surface.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-942) · [LMX adapter: image.lm2:72151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72151)
+  Source: [SDL_surface.h:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-923) · [LMX adapter: image.lm2:72150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72150) · [SDL_surface.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-942) · [LMX adapter: image.lm2:72150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adca27232af044f3).
 
@@ -1094,14 +1094,14 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72454)
+- [`image.SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72453)
 
   Set the RLE acceleration hint for a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72454):**
+  **Call shape [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72453):**
 
   ```lm2
   image.sdl\SetSurfaceRLE(input_surface input_enabled)
@@ -1126,7 +1126,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-608)
 
-  Source: [SDL_surface.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-732) · [LMX adapter: image.lm2:72445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72445) · [SDL_surface.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-752) · [LMX adapter: image.lm2:72445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72445)
+  Source: [SDL_surface.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-732) · [LMX adapter: image.lm2:72444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72444) · [SDL_surface.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-752) · [LMX adapter: image.lm2:72444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c766df9738e9d84).
 
@@ -1134,13 +1134,13 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73090)
+- [`image.SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73089)
 
   Return whether a surface has alternate versions available.
 
   **Result:** true if alternate versions are available or false otherwise.
 
-  **Call shape [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73090):**
+  **Call shape [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73089):**
 
   ```lm2
   image.sdl\SurfaceHasAlternateImages(input_surface)
@@ -1161,7 +1161,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-485)
 
-  Source: [SDL_surface.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-406) · [LMX adapter: image.lm2:73076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73076) · [SDL_surface.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-420) · [LMX adapter: image.lm2:73076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73076)
+  Source: [SDL_surface.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-406) · [LMX adapter: image.lm2:73075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73075) · [SDL_surface.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-420) · [LMX adapter: image.lm2:73075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9aba7463a927f3be).
 
@@ -1169,13 +1169,13 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73104)
+- [`image.SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73103)
 
   Returns whether the surface is RLE enabled.
 
   **Result:** true if the surface is RLE enabled, false otherwise.
 
-  **Call shape [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73104):**
+  **Call shape [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73103):**
 
   ```lm2
   image.sdl\SurfaceHasRLE(input_surface)
@@ -1210,7 +1210,7 @@ Pixels:
 
   **C implementation:** [SDL_surface.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-628)
 
-  Source: [SDL_surface.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-754) · [LMX adapter: image.lm2:73076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73076) · [SDL_surface.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-768) · [LMX adapter: image.lm2:73076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73076)
+  Source: [SDL_surface.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-754) · [LMX adapter: image.lm2:73075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73075) · [SDL_surface.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-768) · [LMX adapter: image.lm2:73075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88c9b1946c8b541d).
 
@@ -1218,11 +1218,11 @@ Pixels:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70044)
+- [`image.njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70043)
 
   njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
 
-  **Call shape [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70044):**
+  **Call shape [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70043):**
 
   ```lm2
   image.nanojpeg\njGetImageSize()
@@ -1252,7 +1252,7 @@ Pixels:
 | `stride` | Olivec row stride measured in pixels. |
 | `sprite` | Source sprite canvas for blending. |
 
-- [`image.olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70495)
+- [`image.olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70494)
 
   **Upstream usage excerpt:**
 
@@ -1274,7 +1274,7 @@ Pixels:
 
   Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-  **Call shape [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70495):**
+  **Call shape [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70494):**
 
   ```lm2
   image.olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -1313,10 +1313,10 @@ Pixels:
                   expected :uint 0xff000000
                   if: y >= 1 && x < 2
                       expected := 0xff0000ff
-                  Standard\assert(pixels[y * 4 + x] = expected)
+                  standard.assert(pixels[y * 4 + x] = expected)
                   x += 1
               y += 1
-          Standard\puts("clipped rectangle: 4 pixels")
+          standard.puts("clipped rectangle: 4 pixels")
           return: 0
   ```
 
@@ -1324,9 +1324,9 @@ Pixels:
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en&ref=main#line-1)
 
-- [`image.olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70220)
+- [`image.olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70219)
 
-  **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70220):**
+  **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70219):**
 
   ```lm2
   image.olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -1355,7 +1355,7 @@ Pixels:
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70188)
+- [`image.olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70187)
 
   **Upstream usage excerpt:**
 
@@ -1377,7 +1377,7 @@ Pixels:
 
   Example license — MIT.
 
-  **Call shape [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70188):**
+  **Call shape [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70187):**
 
   ```lm2
   image.olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -1404,14 +1404,14 @@ Pixels:
 | `srcrect`, `dstrect` | Coordinates and rectangles for the affected region. Source and destination regions use their respective image coordinates. |
 | `scaleMode` | Resize filter used when mapping the source rectangle to the destination. |
 
-- [`image.StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72791)
+- [`image.StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72790)
 
   Perform a stretched pixel copy from one surface to another.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72791):**
+  **Call shape [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72790):**
 
   ```lm2
   image.sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1445,7 +1445,7 @@ Pixels:
 
   **C implementation:** [SDL_stretch.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stretch.c&lang=en#line-28)
 
-  Source: [SDL_surface.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1477) · [LMX adapter: image.lm2:72749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72749) · [SDL_surface.h:1498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1498) · [LMX adapter: image.lm2:72749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72749)
+  Source: [SDL_surface.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1477) · [LMX adapter: image.lm2:72748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72748) · [SDL_surface.h:1498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1498) · [LMX adapter: image.lm2:72748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e151f02904689d3).
 
@@ -1475,14 +1475,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `color` | A color or its components. Separate channels and packed colors use the representation specified by the method signature. |
 | `X1`, `Y1`, `X2`, `Y2` | Line endpoints; rectangle clipping updates these coordinates. |
 
-- [`image.FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72627)
+- [`image.FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72626)
 
   Perform a fast fill of a rectangle with a specific color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72627):**
+  **Call shape [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72626):**
 
   ```lm2
   image.sdl\FillSurfaceRect(input_dst input_rect input_color)
@@ -1513,7 +1513,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **C implementation:** [SDL_fillrect.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-302)
 
-  Source: [SDL_fillrect.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-299) · [SDL_surface.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1275) · [LMX adapter: image.lm2:72615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72615)
+  Source: [SDL_fillrect.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-299) · [SDL_surface.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1275) · [LMX adapter: image.lm2:72614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5529e806cd22aa69).
 
@@ -1521,14 +1521,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72670)
+- [`image.FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72669)
 
   Perform a fast fill of a set of rectangles with a specific color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72670):**
+  **Call shape [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72669):**
 
   ```lm2
   image.sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
@@ -1557,7 +1557,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **C implementation:** [SDL_fillrect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-320)
 
-  Source: [SDL_surface.h:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1303) · [LMX adapter: image.lm2:72657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72657) · [SDL_surface.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1329) · [LMX adapter: image.lm2:72657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72657)
+  Source: [SDL_surface.h:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1303) · [LMX adapter: image.lm2:72656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72656) · [SDL_surface.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1329) · [LMX adapter: image.lm2:72656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7910f2e5528358cf).
 
@@ -1565,13 +1565,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73016)
+- [`image.GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73015)
 
   Calculate the intersection of a rectangle and line segment.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73016):**
+  **Call shape [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73015):**
 
   ```lm2
   image.sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -1592,9 +1592,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-313) · [LMX adapter: image.lm2:73004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73004)
+  **Implementation in header:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-313) · [LMX adapter: image.lm2:73003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73003)
 
-  Source: [SDL_rect.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-285) · [LMX adapter: image.lm2:73004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73004) · [SDL_rect.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-305) · [LMX adapter: image.lm2:73004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73004)
+  Source: [SDL_rect.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-285) · [LMX adapter: image.lm2:73003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73003) · [SDL_rect.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-305) · [LMX adapter: image.lm2:73003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_277bf1ec1ccd3669).
 
@@ -1602,13 +1602,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72894)
+- [`image.GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72893)
 
   Calculate the intersection of a rectangle and line segment with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72894):**
+  **Call shape [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72893):**
 
   ```lm2
   image.sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -1629,7 +1629,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  Source: [SDL_rect.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-499) · [LMX adapter: image.lm2:72882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72882) · [SDL_rect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-520) · [LMX adapter: image.lm2:72882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72882)
+  Source: [SDL_rect.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-499) · [LMX adapter: image.lm2:72881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72881) · [SDL_rect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-520) · [LMX adapter: image.lm2:72881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_384d1eda67b1f478).
 
@@ -1637,14 +1637,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72949)
+- [`image.GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72948)
 
   Calculate a minimal rectangle enclosing a set of points.
 
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72949):**
+  **Call shape [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72948):**
 
   ```lm2
   image.sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
@@ -1662,9 +1662,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-196) · [LMX adapter: image.lm2:72936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72936)
+  **Implementation in header:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-196) · [LMX adapter: image.lm2:72935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72935)
 
-  Source: [SDL_rect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-264) · [LMX adapter: image.lm2:72936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72936) · [SDL_rect.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-283) · [LMX adapter: image.lm2:72936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72936)
+  Source: [SDL_rect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-264) · [LMX adapter: image.lm2:72935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72935) · [SDL_rect.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-283) · [LMX adapter: image.lm2:72935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6360442198ab2ea4).
 
@@ -1672,14 +1672,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72824)
+- [`image.GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72823)
 
   Calculate a minimal rectangle enclosing a set of points with float precision.
 
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72824):**
+  **Call shape [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72823):**
 
   ```lm2
   image.sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
@@ -1697,7 +1697,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  Source: [SDL_rect.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-477) · [LMX adapter: image.lm2:72811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72811) · [SDL_rect.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-497) · [LMX adapter: image.lm2:72811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72811)
+  Source: [SDL_rect.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-477) · [LMX adapter: image.lm2:72810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72810) · [SDL_rect.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-497) · [LMX adapter: image.lm2:72810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b496aa033b88de04).
 
@@ -1705,13 +1705,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72990)
+- [`image.GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72989)
 
   Calculate the intersection of two rectangles.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72990):**
+  **Call shape [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72989):**
 
   ```lm2
   image.sdl\GetRectIntersection(input_A input_B input_result)
@@ -1730,9 +1730,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-85) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980)
+  **Implementation in header:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-85) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979)
 
-  Source: [SDL_rect.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-229) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980) · [SDL_rect.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-246) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980)
+  Source: [SDL_rect.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-229) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979) · [SDL_rect.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-246) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82ef3dccbbe72076).
 
@@ -1761,12 +1761,12 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
           second\y := 3
           second\w := 10
           second\h := 10
-          Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
-          Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+          standard.assert(image.sdl\GetRectIntersection(@first @second @overlap))
+          standard.assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
           second\x := 20
-          Standard\assert(image.sdl\HasRectIntersection(@first @second) = 0)
-          Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
-          Standard\puts("SDL rectangle intersection = (6,3), 4x5")
+          standard.assert(image.sdl\HasRectIntersection(@first @second) = 0)
+          standard.assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
+          standard.puts("SDL rectangle intersection = (6,3), 4x5")
           return: 0
   ```
 
@@ -1774,13 +1774,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=en&ref=main#line-1)
 
-- [`image.GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72868)
+- [`image.GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72867)
 
   Calculate the intersection of two rectangles with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72868):**
+  **Call shape [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72867):**
 
   ```lm2
   image.sdl\GetRectIntersectionFloat(input_A input_B input_result)
@@ -1799,7 +1799,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  Source: [SDL_rect.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-442) · [LMX adapter: image.lm2:72858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72858) · [SDL_rect.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-459) · [LMX adapter: image.lm2:72858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72858)
+  Source: [SDL_rect.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-442) · [LMX adapter: image.lm2:72857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72857) · [SDL_rect.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-459) · [LMX adapter: image.lm2:72857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aa595084225e8f0).
 
@@ -1807,14 +1807,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72999)
+- [`image.GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72998)
 
   Calculate the union of two rectangles.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72999):**
+  **Call shape [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72998):**
 
   ```lm2
   image.sdl\GetRectUnion(input_A input_B input_result)
@@ -1829,9 +1829,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-137) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980)
+  **Implementation in header:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-137) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979)
 
-  Source: [SDL_rect.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-248) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980) · [SDL_rect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-262) · [LMX adapter: image.lm2:72980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72980)
+  Source: [SDL_rect.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-248) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979) · [SDL_rect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-262) · [LMX adapter: image.lm2:72979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8a445521ecacdcc).
 
@@ -1839,14 +1839,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72877)
+- [`image.GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72876)
 
   Calculate the union of two rectangles with float precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72877):**
+  **Call shape [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72876):**
 
   ```lm2
   image.sdl\GetRectUnionFloat(input_A input_B input_result)
@@ -1861,7 +1861,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  Source: [SDL_rect.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-461) · [LMX adapter: image.lm2:72858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72858) · [SDL_rect.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-475) · [LMX adapter: image.lm2:72858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72858)
+  Source: [SDL_rect.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-461) · [LMX adapter: image.lm2:72857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72857) · [SDL_rect.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-475) · [LMX adapter: image.lm2:72857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca570da01f65227f).
 
@@ -1869,14 +1869,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72551)
+- [`image.GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72550)
 
   Get the clipping rectangle for a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72551):**
+  **Call shape [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72550):**
 
   ```lm2
   image.sdl\GetSurfaceClipRect(input_surface input_rect)
@@ -1899,7 +1899,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **C implementation:** [SDL_surface.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-990)
 
-  Source: [SDL_surface.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-984) · [LMX adapter: image.lm2:72542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72542) · [SDL_surface.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1004) · [LMX adapter: image.lm2:72542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72542)
+  Source: [SDL_surface.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-984) · [LMX adapter: image.lm2:72541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72541) · [SDL_surface.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1004) · [LMX adapter: image.lm2:72541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af34d5eb8e98567b).
 
@@ -1907,13 +1907,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73193)
+- [`image.HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73192)
 
   Determine whether two rectangles intersect.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73193):**
+  **Call shape [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73192):**
 
   ```lm2
   image.sdl\HasRectIntersection(input_A input_B)
@@ -1932,9 +1932,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-37) · [LMX adapter: image.lm2:73185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73185)
+  **Implementation in header:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-37) · [LMX adapter: image.lm2:73184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73184)
 
-  Source: [SDL_rect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-212) · [LMX adapter: image.lm2:73185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73185) · [SDL_rect.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-227) · [LMX adapter: image.lm2:73185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73185)
+  Source: [SDL_rect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-212) · [LMX adapter: image.lm2:73184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73184) · [SDL_rect.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-227) · [LMX adapter: image.lm2:73184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c29ab4ea1ee0b0).
 
@@ -1942,13 +1942,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73157)
+- [`image.HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73156)
 
   Determine whether two rectangles intersect with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73157):**
+  **Call shape [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73156):**
 
   ```lm2
   image.sdl\HasRectIntersectionFloat(input_A input_B)
@@ -1967,7 +1967,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  Source: [SDL_rect.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-425) · [LMX adapter: image.lm2:73149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149) · [SDL_rect.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-440) · [LMX adapter: image.lm2:73149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149)
+  Source: [SDL_rect.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-425) · [LMX adapter: image.lm2:73148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73148) · [SDL_rect.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-440) · [LMX adapter: image.lm2:73148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dc8582802856e52).
 
@@ -1975,13 +1975,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72963)
+- [`image.PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72962)
 
   Determine whether a point resides inside a rectangle.
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72963):**
+  **Call shape [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72962):**
 
   ```lm2
   image.sdl\PointInRect(input_p input_r)
@@ -2006,9 +2006,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-158) · [LMX adapter: image.lm2:72954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72954)
+  **Implementation in header:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-158) · [LMX adapter: image.lm2:72953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72953)
 
-  Source: [SDL_rect.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-137) · [LMX adapter: image.lm2:72954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72954) · [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-158) · [LMX adapter: image.lm2:72954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72954)
+  Source: [SDL_rect.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-137) · [LMX adapter: image.lm2:72953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72953) · [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-158) · [LMX adapter: image.lm2:72953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72953)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20e87a0d37832af6).
 
@@ -2016,13 +2016,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72838)
+- [`image.PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72837)
 
   Determine whether a point resides inside a floating point rectangle.
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72838):**
+  **Call shape [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72837):**
 
   ```lm2
   image.sdl\PointInRectFloat(input_p input_r)
@@ -2047,9 +2047,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-331) · [LMX adapter: image.lm2:72829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72829)
+  **Implementation in header:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-331) · [LMX adapter: image.lm2:72828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72828)
 
-  Source: [SDL_rect.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-310) · [LMX adapter: image.lm2:72829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72829) · [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-331) · [LMX adapter: image.lm2:72829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72829)
+  Source: [SDL_rect.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-310) · [LMX adapter: image.lm2:72828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72828) · [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-331) · [LMX adapter: image.lm2:72828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54baadcfa4eb88e).
 
@@ -2057,13 +2057,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73216)
+- [`image.RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73215)
 
   Determine whether a rectangle has no area.
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73216):**
+  **Call shape [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73215):**
 
   ```lm2
   image.sdl\RectEmpty(input_r)
@@ -2100,9 +2100,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-182) · [LMX adapter: image.lm2:73209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73209)
+  **Implementation in header:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-182) · [LMX adapter: image.lm2:73208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73208)
 
-  Source: [SDL_rect.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-164) · [LMX adapter: image.lm2:73209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73209) · [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-182) · [LMX adapter: image.lm2:73209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73209)
+  Source: [SDL_rect.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-164) · [LMX adapter: image.lm2:73208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73208) · [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-182) · [LMX adapter: image.lm2:73208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5158685a8abf0c25).
 
@@ -2110,13 +2110,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73180)
+- [`image.RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73179)
 
   Determine whether a floating point rectangle takes no space.
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73180):**
+  **Call shape [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73179):**
 
   ```lm2
   image.sdl\RectEmptyFloat(input_r)
@@ -2139,9 +2139,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-355) · [LMX adapter: image.lm2:73173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73173)
+  **Implementation in header:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-355) · [LMX adapter: image.lm2:73172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73172)
 
-  Source: [SDL_rect.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-337) · [LMX adapter: image.lm2:73173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73173) · [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-355) · [LMX adapter: image.lm2:73173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73173)
+  Source: [SDL_rect.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-337) · [LMX adapter: image.lm2:73172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73172) · [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-355) · [LMX adapter: image.lm2:73172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e4b182a7cf6a03c).
 
@@ -2149,11 +2149,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72975)
+- [`image.RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72974)
 
   Convert an SDL_Rect to SDL_FRect
 
-  **Call shape [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72975):**
+  **Call shape [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72974):**
 
   ```lm2
   image.sdl\RectToFRect(input_rect input_frect)
@@ -2168,9 +2168,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-129) · [LMX adapter: image.lm2:72968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72968)
+  **Implementation in header:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-129) · [LMX adapter: image.lm2:72967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72967)
 
-  Source: [SDL_rect.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-118) · [LMX adapter: image.lm2:72968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72968) · [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-129) · [LMX adapter: image.lm2:72968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72968)
+  Source: [SDL_rect.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-118) · [LMX adapter: image.lm2:72967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72967) · [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-129) · [LMX adapter: image.lm2:72967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfb0453c131512e).
 
@@ -2178,13 +2178,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73205)
+- [`image.RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73204)
 
   Determine whether two rectangles are equal.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73205):**
+  **Call shape [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73204):**
 
   ```lm2
   image.sdl\RectsEqual(input_a input_b)
@@ -2207,9 +2207,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-206) · [LMX adapter: image.lm2:73197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73197)
+  **Implementation in header:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-206) · [LMX adapter: image.lm2:73196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73196)
 
-  Source: [SDL_rect.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-187) · [LMX adapter: image.lm2:73197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73197) · [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-206) · [LMX adapter: image.lm2:73197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73197)
+  Source: [SDL_rect.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-187) · [LMX adapter: image.lm2:73196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73196) · [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-206) · [LMX adapter: image.lm2:73196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8cb12d90c5337b7).
 
@@ -2217,13 +2217,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72853)
+- [`image.RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72852)
 
   Determine whether two floating point rectangles are equal, within some given epsilon.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72853):**
+  **Call shape [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72852):**
 
   ```lm2
   image.sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
@@ -2250,9 +2250,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-385) · [LMX adapter: image.lm2:72843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72843)
+  **Implementation in header:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-385) · [LMX adapter: image.lm2:72842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72842)
 
-  Source: [SDL_rect.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-360) · [LMX adapter: image.lm2:72843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72843) · [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-385) · [LMX adapter: image.lm2:72843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72843)
+  Source: [SDL_rect.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-360) · [LMX adapter: image.lm2:72842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72842) · [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-385) · [LMX adapter: image.lm2:72842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1495063b837d3d73).
 
@@ -2260,13 +2260,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73169)
+- [`image.RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73168)
 
   Determine whether two floating point rectangles are equal, within a default epsilon.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73169):**
+  **Call shape [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73168):**
 
   ```lm2
   image.sdl\RectsEqualFloat(input_a input_b)
@@ -2294,9 +2294,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   </details>
 
-  **Implementation in header:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-420) · [LMX adapter: image.lm2:73161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73161)
+  **Implementation in header:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-420) · [LMX adapter: image.lm2:73160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73160)
 
-  Source: [SDL_rect.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-395) · [LMX adapter: image.lm2:73161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73161) · [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-420) · [LMX adapter: image.lm2:73161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73161)
+  Source: [SDL_rect.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-395) · [LMX adapter: image.lm2:73160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73160) · [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-420) · [LMX adapter: image.lm2:73160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9ddef1d318fb82d).
 
@@ -2304,14 +2304,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72610)
+- [`image.SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72609)
 
   Set the clipping rectangle for a surface.
 
   **Result:** true if the rectangle intersects the surface, otherwise false and
   blits will be completely clipped.
 
-  **Call shape [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72610):**
+  **Call shape [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72609):**
 
   ```lm2
   image.sdl\SetSurfaceClipRect(input_surface input_rect)
@@ -2337,7 +2337,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **C implementation:** [SDL_surface.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-967)
 
-  Source: [SDL_surface.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-960) · [LMX adapter: image.lm2:72600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72600) · [SDL_surface.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-982) · [LMX adapter: image.lm2:72600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72600)
+  Source: [SDL_surface.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-960) · [LMX adapter: image.lm2:72599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72599) · [SDL_surface.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-982) · [LMX adapter: image.lm2:72599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52532f219bda340f).
 
@@ -2345,11 +2345,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70481)
+- [`image.olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70480)
 
   The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
 
-  **Call shape [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70481):**
+  **Call shape [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70480):**
 
   ```lm2
   image.olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -2381,9 +2381,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70413)
+- [`image.olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70412)
 
-  **Call shape [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70413):**
+  **Call shape [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70412):**
 
   ```lm2
   image.olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -2399,19 +2399,19 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75511)
+- [`image.stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75510)
 
   Mostly for internal use, but this is the maximum supported coordinate value.
 
-  **Call shape [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75511):**
+  **Call shape [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75510):**
 
   ```lm2
   image.stb\stbrp_pack_rects(input_context input_rects input_num_rects)
   ```
 
-  **Implementation in header — source variants:** [stb_rect_pack.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-547) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501) · [stb_truetype.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4043) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501)
+  **Implementation in header — source variants:** [stb_rect_pack.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-547) · [LMX adapter: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75500) · [stb_truetype.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4043) · [LMX adapter: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75500)
 
-  Source: [stb_rect_pack.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-89) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501) · [stb_rect_pack.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-91) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501)
+  Source: [stb_rect_pack.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-89) · [LMX adapter: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75500) · [stb_rect_pack.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-91) · [LMX adapter: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7089a08a9068cff7).
 
@@ -2457,7 +2457,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
                       return: 1
                   j += 1
               i += 1
-          Standard\puts("stb-pack-atlas: ok")
+          standard.puts("stb-pack-atlas: ok")
           return: 0
   ```
 
@@ -2481,7 +2481,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `sprite`, `texture` | Source sprite or texture pixels. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Texture coordinates and vertex depths for a textured triangle. |
 
-- [`image.olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70428)
+- [`image.olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70427)
 
   **Upstream usage excerpt:**
 
@@ -2503,7 +2503,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-  **Call shape [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70428):**
+  **Call shape [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70427):**
 
   ```lm2
   image.olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -2519,9 +2519,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70382)
+- [`image.olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70381)
 
-  **Call shape [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70382):**
+  **Call shape [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70381):**
 
   ```lm2
   image.olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -2537,11 +2537,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70398)
+- [`image.olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70397)
 
   TODO: lines with different thiccness
 
-  **Call shape [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70398):**
+  **Call shape [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70397):**
 
   ```lm2
   image.olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -2564,9 +2564,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70530)
+- [`image.olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70529)
 
-  **Call shape [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70530):**
+  **Call shape [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70529):**
 
   ```lm2
   image.olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -2582,11 +2582,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70204)
+- [`image.olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70203)
 
   TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
 
-  **Call shape [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70204):**
+  **Call shape [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70203):**
 
   ```lm2
   image.olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -2614,9 +2614,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70240)
+- [`image.olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70239)
 
-  **Call shape [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70240):**
+  **Call shape [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70239):**
 
   ```lm2
   image.olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -2632,11 +2632,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70328)
+- [`image.olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70327)
 
   TODO: AA for triangle
 
-  **Call shape [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70328):**
+  **Call shape [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70327):**
 
   ```lm2
   image.olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -2652,7 +2652,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70348)
+- [`image.olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70347)
 
   **Upstream usage excerpt:**
 
@@ -2674,7 +2674,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-  **Call shape [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70348):**
+  **Call shape [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70347):**
 
   ```lm2
   image.olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -2690,9 +2690,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70288)
+- [`image.olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70287)
 
-  **Call shape [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70288):**
+  **Call shape [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70287):**
 
   ```lm2
   image.olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -2708,9 +2708,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70309)
+- [`image.olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70308)
 
-  **Call shape [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70309):**
+  **Call shape [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70308):**
 
   ```lm2
   image.olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -2726,7 +2726,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70260)
+- [`image.olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70259)
 
   **Upstream usage excerpt:**
 
@@ -2748,7 +2748,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-  **Call shape [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70260):**
+  **Call shape [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70259):**
 
   ```lm2
   image.olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
@@ -2774,9 +2774,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `oc`, `x`, `y` | Canvas and tested point for olivec_in_bounds. |
 | `mm`, `bounds` | Voxel mesh builder and the output `bounds[2][3]` bounds array. |
 
-- [`image.olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70173)
+- [`image.olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70172)
 
-  **Call shape [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70173):**
+  **Call shape [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70172):**
 
   ```lm2
   image.olive\olivec_in_bounds(input_oc input_x input_y)
@@ -2792,11 +2792,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image.stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75787)
+- [`image.stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75786)
 
   Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
 
-  **Call shape [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75787):**
+  **Call shape [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75786):**
 
   ```lm2
   image.stb\stbvox_get_bounds(input_mm input_bounds)
@@ -2815,9 +2815,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [stb_voxel_render.h:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3619) · [LMX adapter: image.lm2:75778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75778)
+  **Implementation in header:** [stb_voxel_render.h:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3619) · [LMX adapter: image.lm2:75777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75777)
 
-  Source: [stb_voxel_render.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-481) · [LMX adapter: image.lm2:75778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75778) · [stb_voxel_render.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-484) · [LMX adapter: image.lm2:75778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75778)
+  Source: [stb_voxel_render.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-481) · [LMX adapter: image.lm2:75777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75777) · [stb_voxel_render.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-484) · [LMX adapter: image.lm2:75777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cb83e165e06122e7).
 
@@ -2858,17 +2858,17 @@ Coordinates start at zero. The method confirms this is the last valid position a
 | `width`, `height` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
 | `allow_out_of_mem`, `heuristic` | Whether node exhaustion is allowed and which placement heuristic to use. |
 
-- [`image.stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75496)
+- [`image.stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75495)
 
-  **Call shape [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75496):**
+  **Call shape [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75495):**
 
   ```lm2
   image.stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
   ```
 
-  **Implementation in header — source variants:** [stb_rect_pack.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-262) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485) · [stb_truetype.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4032) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485)
+  **Implementation in header — source variants:** [stb_rect_pack.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-262) · [LMX adapter: image.lm2:75484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75484) · [stb_truetype.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4032) · [LMX adapter: image.lm2:75484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75484)
 
-  Source: [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-131) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485) · [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-131) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485)
+  Source: [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-131) · [LMX adapter: image.lm2:75484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75484) · [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-131) · [LMX adapter: image.lm2:75484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8ef482fd5e940770).
 
@@ -2876,11 +2876,11 @@ Coordinates start at zero. The method confirms this is the last valid position a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image.stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75468)
+- [`image.stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75467)
 
   Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
 
-  **Call shape [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75468):**
+  **Call shape [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75467):**
 
   ```lm2
   image.stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -2907,9 +2907,9 @@ Coordinates start at zero. The method confirms this is the last valid position a
 
   </details>
 
-  **Implementation in header:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-242) · [LMX adapter: image.lm2:75460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75460)
+  **Implementation in header:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-242) · [LMX adapter: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75459)
 
-  Source: [stb_rect_pack.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-132) · [LMX adapter: image.lm2:75460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75460) · [stb_rect_pack.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-152) · [LMX adapter: image.lm2:75460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75460)
+  Source: [stb_rect_pack.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-132) · [LMX adapter: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75459) · [stb_rect_pack.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-152) · [LMX adapter: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cc91fb9034ef88a5).
 
@@ -2917,11 +2917,11 @@ Coordinates start at zero. The method confirms this is the last valid position a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image.stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75480)
+- [`image.stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75479)
 
   Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
 
-  **Call shape [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75480):**
+  **Call shape [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75479):**
 
   ```lm2
   image.stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -2940,9 +2940,9 @@ Coordinates start at zero. The method confirms this is the last valid position a
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [stb_rect_pack.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-230) · [LMX adapter: image.lm2:75472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75472)
+  **Implementation in header:** [stb_rect_pack.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-230) · [LMX adapter: image.lm2:75471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75471)
 
-  Source: [stb_rect_pack.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-153) · [LMX adapter: image.lm2:75472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75472) · [stb_rect_pack.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-158) · [LMX adapter: image.lm2:75472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75472)
+  Source: [stb_rect_pack.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-153) · [LMX adapter: image.lm2:75471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75471) · [stb_rect_pack.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-158) · [LMX adapter: image.lm2:75471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_00aefcbf38860088).
 
@@ -2960,11 +2960,11 @@ Coordinates start at zero. The method confirms this is the last valid position a
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Triangle vertices and the tested point. |
 | `u1`, `u2`, `det` | Output barycentric numerators and determinant. Divide by det to obtain normalized coordinates. |
 
-- [`image.olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70461)
+- [`image.olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70460)
 
   NOTE: we imply u3 = det - u1 - u2
 
-  **Call shape [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70461):**
+  **Call shape [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70460):**
 
   ```lm2
   image.olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -3015,11 +3015,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Input subregion, destination region or transformation scale. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | I/O callbacks and user data, work partitioning and alpha-processing options. A split index refers to the prepared partition. |
 
-- [`image.stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76105)
+- [`image.stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76104)
 
   ===============================================================
 
-  **Call shape [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76105):**
+  **Call shape [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76104):**
 
   ```lm2
   image.stb\stbir_build_samplers(input_resize)
@@ -3050,9 +3050,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   </details>
 
-  **Implementation in header:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10019) · [LMX adapter: image.lm2:76099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76099)
+  **Implementation in header:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10019) · [LMX adapter: image.lm2:76098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76098)
 
-  Source: [stb_image_resize2.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-746) · [LMX adapter: image.lm2:76099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76099) · [stb_image_resize2.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-757) · [LMX adapter: image.lm2:76099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76099)
+  Source: [stb_image_resize2.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-746) · [LMX adapter: image.lm2:76098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76098) · [stb_image_resize2.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-757) · [LMX adapter: image.lm2:76098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3af6b0963c29cc16).
 
@@ -3060,11 +3060,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74659)
+- [`image.stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74658)
 
   =============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
 
-  **Call shape [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74659):**
+  **Call shape [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74658):**
 
   ```lm2
   image.stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -3081,9 +3081,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   </details>
 
-  **Implementation in header:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10003) · [LMX adapter: image.lm2:74649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74649)
+  **Implementation in header:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10003) · [LMX adapter: image.lm2:74648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74648)
 
-  Source: [stb_image_resize2.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-768) · [LMX adapter: image.lm2:74649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74649) · [stb_image_resize2.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-781) · [LMX adapter: image.lm2:74649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74649)
+  Source: [stb_image_resize2.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-768) · [LMX adapter: image.lm2:74648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74648) · [stb_image_resize2.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-781) · [LMX adapter: image.lm2:74648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0153428a8ff2c4e0).
 
@@ -3091,19 +3091,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76119)
+- [`image.stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76118)
 
   You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
 
-  **Call shape [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76119):**
+  **Call shape [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76118):**
 
   ```lm2
   image.stb\stbir_free_samplers(input_resize)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9993) · [LMX adapter: image.lm2:76114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76114)
+  **Implementation in header:** [stb_image_resize2.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9993) · [LMX adapter: image.lm2:76113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76113)
 
-  Source: [stb_image_resize2.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-759) · [LMX adapter: image.lm2:76114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76114) · [stb_image_resize2.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-760) · [LMX adapter: image.lm2:76114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76114)
+  Source: [stb_image_resize2.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-759) · [LMX adapter: image.lm2:76113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76113) · [stb_image_resize2.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-760) · [LMX adapter: image.lm2:76113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aef9a118ed58a70).
 
@@ -3111,11 +3111,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74616)
+- [`image.stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74615)
 
   extended complexity api
 
-  **Call shape [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74616):**
+  **Call shape [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74615):**
 
   ```lm2
   image.stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -3128,9 +3128,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   </details>
 
-  **Implementation in header:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9731) · [LMX adapter: image.lm2:74593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74593)
+  **Implementation in header:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9731) · [LMX adapter: image.lm2:74592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74592)
 
-  Source: [stb_image_resize2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-684) · [LMX adapter: image.lm2:74593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74593) · [stb_image_resize2.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-688) · [LMX adapter: image.lm2:74593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74593)
+  Source: [stb_image_resize2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-684) · [LMX adapter: image.lm2:74592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74592) · [stb_image_resize2.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-688) · [LMX adapter: image.lm2:74592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1fe61da615a9aed5).
 
@@ -3138,17 +3138,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74633)
+- [`image.stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74632)
 
-  **Call shape [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74633):**
+  **Call shape [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74632):**
 
   ```lm2
   image.stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9777) · [LMX adapter: image.lm2:74621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74621)
+  **Implementation in header:** [stb_image_resize2.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9777) · [LMX adapter: image.lm2:74620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74620)
 
-  Source: [stb_image_resize2.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-700) · [LMX adapter: image.lm2:74621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74621)
+  Source: [stb_image_resize2.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-700) · [LMX adapter: image.lm2:74620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74620)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_08200c0bdf2b84ca).
 
@@ -3156,17 +3156,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74776)
+- [`image.stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74775)
 
-  **Call shape [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74776):**
+  **Call shape [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74775):**
 
   ```lm2
   image.stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9750) · [LMX adapter: image.lm2:74769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74769)
+  **Implementation in header:** [stb_image_resize2.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9750) · [LMX adapter: image.lm2:74768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74768)
 
-  Source: [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-697) · [LMX adapter: image.lm2:74769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74769) · [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-697) · [LMX adapter: image.lm2:74769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74769)
+  Source: [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-697) · [LMX adapter: image.lm2:74768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74768) · [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-697) · [LMX adapter: image.lm2:74768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a51dff097f65b289).
 
@@ -3174,17 +3174,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74789)
+- [`image.stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74788)
 
-  **Call shape [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74789):**
+  **Call shape [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74788):**
 
   ```lm2
   image.stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9788) · [LMX adapter: image.lm2:74781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74781)
+  **Implementation in header:** [stb_image_resize2.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9788) · [LMX adapter: image.lm2:74780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74780)
 
-  Source: [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-710) · [LMX adapter: image.lm2:74781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74781) · [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-710) · [LMX adapter: image.lm2:74781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74781)
+  Source: [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-710) · [LMX adapter: image.lm2:74780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74780) · [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-710) · [LMX adapter: image.lm2:74780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a507970306830b55).
 
@@ -3192,19 +3192,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74751)
+- [`image.stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74750)
 
   Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
 
-  **Call shape [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74751):**
+  **Call shape [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74750):**
 
   ```lm2
   image.stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9824) · [LMX adapter: image.lm2:74736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74736)
+  **Implementation in header:** [stb_image_resize2.h:9824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9824) · [LMX adapter: image.lm2:74735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74735)
 
-  Source: [stb_image_resize2.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-734) · [LMX adapter: image.lm2:74736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74736) · [stb_image_resize2.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-735) · [LMX adapter: image.lm2:74736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74736)
+  Source: [stb_image_resize2.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-734) · [LMX adapter: image.lm2:74735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74735) · [stb_image_resize2.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-735) · [LMX adapter: image.lm2:74735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_807d4f994d675e39).
 
@@ -3212,17 +3212,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74731)
+- [`image.stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74730)
 
-  **Call shape [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74731):**
+  **Call shape [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74730):**
 
   ```lm2
   image.stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9804) · [LMX adapter: image.lm2:74714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74714)
+  **Implementation in header:** [stb_image_resize2.h:9804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9804) · [LMX adapter: image.lm2:74713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74713)
 
-  Source: [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-732) · [LMX adapter: image.lm2:74714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74714) · [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-732) · [LMX adapter: image.lm2:74714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74714)
+  Source: [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-732) · [LMX adapter: image.lm2:74713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74713) · [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-732) · [LMX adapter: image.lm2:74713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74713)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dcf819341bbba78a).
 
@@ -3230,17 +3230,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74802)
+- [`image.stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74801)
 
-  **Call shape [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74802):**
+  **Call shape [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74801):**
 
   ```lm2
   image.stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9796) · [LMX adapter: image.lm2:74794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74794)
+  **Implementation in header:** [stb_image_resize2.h:9796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9796) · [LMX adapter: image.lm2:74793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74793)
 
-  Source: [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-712) · [LMX adapter: image.lm2:74794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74794) · [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-712) · [LMX adapter: image.lm2:74794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74794)
+  Source: [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-712) · [LMX adapter: image.lm2:74793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74793) · [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-712) · [LMX adapter: image.lm2:74793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74793)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d5f73500c85f6c54).
 
@@ -3248,17 +3248,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74830)
+- [`image.stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74829)
 
-  **Call shape [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74830):**
+  **Call shape [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74829):**
 
   ```lm2
   image.stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9856) · [LMX adapter: image.lm2:74820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74820)
+  **Implementation in header:** [stb_image_resize2.h:9856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9856) · [LMX adapter: image.lm2:74819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74819)
 
-  Source: [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-738) · [LMX adapter: image.lm2:74820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74820) · [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-738) · [LMX adapter: image.lm2:74820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74820)
+  Source: [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-738) · [LMX adapter: image.lm2:74819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74819) · [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-738) · [LMX adapter: image.lm2:74819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a8fd8a9c6520e220).
 
@@ -3266,17 +3266,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74645)
+- [`image.stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74644)
 
-  **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74645):**
+  **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74644):**
 
   ```lm2
   image.stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9849) · [LMX adapter: image.lm2:74638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74638)
+  **Implementation in header:** [stb_image_resize2.h:9849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9849) · [LMX adapter: image.lm2:74637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74637)
 
-  Source: [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-745) · [LMX adapter: image.lm2:74638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74638) · [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-745) · [LMX adapter: image.lm2:74638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74638)
+  Source: [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-745) · [LMX adapter: image.lm2:74637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74637) · [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-745) · [LMX adapter: image.lm2:74637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_763d5770bb2dd361).
 
@@ -3284,17 +3284,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74689)
+- [`image.stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74688)
 
-  **Call shape [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74689):**
+  **Call shape [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74688):**
 
   ```lm2
   image.stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9876) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
+  **Implementation in header:** [stb_image_resize2.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9876) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678)
 
-  Source: [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-739) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679) · [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-739) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
+  Source: [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-739) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678) · [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-739) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aeb4be2ab780d7c).
 
@@ -3302,17 +3302,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74764)
+- [`image.stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74763)
 
-  **Call shape [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74764):**
+  **Call shape [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74763):**
 
   ```lm2
   image.stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9758) · [LMX adapter: image.lm2:74756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74756)
+  **Implementation in header:** [stb_image_resize2.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9758) · [LMX adapter: image.lm2:74755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74755)
 
-  Source: [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-698) · [LMX adapter: image.lm2:74756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74756) · [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-698) · [LMX adapter: image.lm2:74756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74756)
+  Source: [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-698) · [LMX adapter: image.lm2:74755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74755) · [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-698) · [LMX adapter: image.lm2:74755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9be0ea0f30ac903e).
 
@@ -3320,17 +3320,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74815)
+- [`image.stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74814)
 
-  **Call shape [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74815):**
+  **Call shape [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74814):**
 
   ```lm2
   image.stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9840) · [LMX adapter: image.lm2:74807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74807)
+  **Implementation in header:** [stb_image_resize2.h:9840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9840) · [LMX adapter: image.lm2:74806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74806)
 
-  Source: [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-709) · [LMX adapter: image.lm2:74807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74807) · [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-709) · [LMX adapter: image.lm2:74807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74807)
+  Source: [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-709) · [LMX adapter: image.lm2:74806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74806) · [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-709) · [LMX adapter: image.lm2:74806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f73351b628826de0).
 
@@ -3338,17 +3338,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74698)
+- [`image.stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74697)
 
-  **Call shape [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74698):**
+  **Call shape [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74697):**
 
   ```lm2
   image.stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9891) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
+  **Implementation in header:** [stb_image_resize2.h:9891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9891) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678)
 
-  Source: [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-737) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679) · [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-737) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
+  Source: [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-737) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678) · [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-737) · [LMX adapter: image.lm2:74678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74678)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_99465efdbabc57e8).
 
@@ -3356,17 +3356,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74709)
+- [`image.stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74708)
 
-  **Call shape [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74709):**
+  **Call shape [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74708):**
 
   ```lm2
   image.stb\stbir_set_user_data(input_resize input_user_data)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:9770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9770) · [LMX adapter: image.lm2:74703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74703)
+  **Implementation in header:** [stb_image_resize2.h:9770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9770) · [LMX adapter: image.lm2:74702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74702)
 
-  Source: [stb_image_resize2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-699) · [LMX adapter: image.lm2:74703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74703)
+  Source: [stb_image_resize2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-699) · [LMX adapter: image.lm2:74702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cd86b3d562392281).
 
@@ -3390,14 +3390,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Input subregion, destination region or transformation scale. |
 | `split_count`, `split_num`, `split_start`, `out_info` | I/O callbacks and user data, work partitioning and alpha-processing options. A split index refers to the prepared partition. |
 
-- [`image.BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72766)
+- [`image.BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72765)
 
   Perform a scaled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72766):**
+  **Call shape [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72765):**
 
   ```lm2
   image.sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -3417,7 +3417,7 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   **C implementation:** [SDL_surface.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1128)
 
-  Source: [SDL_surface.h:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1428) · [LMX adapter: image.lm2:72749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72749) · [SDL_surface.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1450) · [LMX adapter: image.lm2:72749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72749)
+  Source: [SDL_surface.h:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1428) · [LMX adapter: image.lm2:72748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72748) · [SDL_surface.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1450) · [LMX adapter: image.lm2:72748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ba7c50ea4da61fb).
 
@@ -3425,14 +3425,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72652)
+- [`image.BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72651)
 
   Perform a scaled and tiled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72652):**
+  **Call shape [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72651):**
 
   ```lm2
   image.sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
@@ -3455,7 +3455,7 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   **C implementation:** [SDL_surface.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1469)
 
-  Source: [SDL_surface.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1525) · [LMX adapter: image.lm2:72632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72632) · [SDL_surface.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1552) · [LMX adapter: image.lm2:72632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72632)
+  Source: [SDL_surface.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1525) · [LMX adapter: image.lm2:72631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72631) · [SDL_surface.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1552) · [LMX adapter: image.lm2:72631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be0742510a002cdc).
 
@@ -3463,14 +3463,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72778)
+- [`image.BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72777)
 
   Perform low-level surface scaled blitting only.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72778):**
+  **Call shape [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72777):**
 
   ```lm2
   image.sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -3496,7 +3496,7 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   **C implementation:** [SDL_surface.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1248)
 
-  Source: [SDL_surface.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1244) · [SDL_surface.h:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1452) · [LMX adapter: image.lm2:72749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72749)
+  Source: [SDL_surface.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1244) · [SDL_surface.h:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1452) · [LMX adapter: image.lm2:72748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56598812b15c060a).
 
@@ -3504,14 +3504,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72356)
+- [`image.ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72355)
 
   Creates a new surface identical to the existing surface, scaled to the desired size.
 
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72356):**
+  **Call shape [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72355):**
 
   ```lm2
   image.sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
@@ -3533,7 +3533,7 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   **C implementation:** [SDL_surface.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2231)
 
-  Source: [SDL_surface.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1071) · [LMX adapter: image.lm2:72344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72344) · [SDL_surface.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1091) · [LMX adapter: image.lm2:72344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72344)
+  Source: [SDL_surface.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1071) · [LMX adapter: image.lm2:72343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72343) · [SDL_surface.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1091) · [LMX adapter: image.lm2:72343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db260b444aefaaa8).
 
@@ -3541,17 +3541,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73908)
+- [`image.stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73907)
 
-  **Call shape [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73908):**
+  **Call shape [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73907):**
 
   ```lm2
   image.stb\stbi_hdr_to_ldr_scale(input_scale)
   ```
 
-  **Implementation in header:** [stb_image.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1645) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
+  **Implementation in header:** [stb_image.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1645) · [LMX adapter: image.lm2:73903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73903)
 
-  Source: [stb_image.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-511) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
+  Source: [stb_image.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-511) · [LMX adapter: image.lm2:73903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0017123b4dd58aa7).
 
@@ -3559,17 +3559,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73913)
+- [`image.stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73912)
 
-  **Call shape [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73913):**
+  **Call shape [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73912):**
 
   ```lm2
   image.stb\stbi_ldr_to_hdr_scale(input_scale)
   ```
 
-  **Implementation in header:** [stb_image.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1639) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
+  **Implementation in header:** [stb_image.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1639) · [LMX adapter: image.lm2:73903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73903)
 
-  Source: [stb_image.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-516) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
+  Source: [stb_image.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-516) · [LMX adapter: image.lm2:73903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_73d10a9ddf44a605).
 
@@ -3577,19 +3577,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74453)
+- [`image.stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74452)
 
   medium api
 
-  **Call shape [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74453):**
+  **Call shape [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74452):**
 
   ```lm2
   image.stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10186) · [LMX adapter: image.lm2:74427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74427)
+  **Implementation in header:** [stb_image_resize2.h:10186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10186) · [LMX adapter: image.lm2:74426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74426)
 
-  Source: [stb_image_resize2.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-601) · [LMX adapter: image.lm2:74427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74427) · [stb_image_resize2.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-602) · [LMX adapter: image.lm2:74427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74427)
+  Source: [stb_image_resize2.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-601) · [LMX adapter: image.lm2:74426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74426) · [stb_image_resize2.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-602) · [LMX adapter: image.lm2:74426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b014bfb1105a2983).
 
@@ -3597,19 +3597,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74566)
+- [`image.stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74565)
 
   use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
 
-  **Call shape [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74566):**
+  **Call shape [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74565):**
 
   ```lm2
   image.stb\stbir_resize_build_profile_info(input_out_info input_resize)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10198) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
+  **Implementation in header:** [stb_image_resize2.h:10198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10198) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558)
 
-  Source: [stb_image_resize2.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-875) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559) · [stb_image_resize2.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-876) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
+  Source: [stb_image_resize2.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-875) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558) · [stb_image_resize2.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-876) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1188ed2139a37eec).
 
@@ -3617,9 +3617,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76110)
+- [`image.stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76109)
 
-  **Call shape [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76110):**
+  **Call shape [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76109):**
 
   ```lm2
   image.stb\stbir_resize_extended(input_resize)
@@ -3636,9 +3636,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [stb_image_resize2.h:10024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10024) · [LMX adapter: image.lm2:76099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76099)
+  **Implementation in header:** [stb_image_resize2.h:10024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10024) · [LMX adapter: image.lm2:76098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76098)
 
-  Source: [stb_image_resize2.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-765) · [LMX adapter: image.lm2:76099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76099)
+  Source: [stb_image_resize2.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-765) · [LMX adapter: image.lm2:76098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e256e4651278c9a2).
 
@@ -3646,19 +3646,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74573)
+- [`image.stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74572)
 
   use after calling stbir_resize_extended
 
-  **Call shape [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74573):**
+  **Call shape [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74572):**
 
   ```lm2
   image.stb\stbir_resize_extended_profile_info(input_out_info input_resize)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10250) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
+  **Implementation in header:** [stb_image_resize2.h:10250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10250) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558)
 
-  Source: [stb_image_resize2.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-878) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559) · [stb_image_resize2.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-879) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
+  Source: [stb_image_resize2.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-878) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558) · [stb_image_resize2.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-879) · [LMX adapter: image.lm2:74558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_815bd6999038b718).
 
@@ -3666,11 +3666,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74674)
+- [`image.stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74673)
 
   This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
 
-  **Call shape [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74674):**
+  **Call shape [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74673):**
 
   ```lm2
   image.stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -3689,9 +3689,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   </details>
 
-  **Implementation in header:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10062) · [LMX adapter: image.lm2:74664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74664)
+  **Implementation in header:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10062) · [LMX adapter: image.lm2:74663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74663)
 
-  Source: [stb_image_resize2.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-783) · [LMX adapter: image.lm2:74664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74664) · [stb_image_resize2.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-794) · [LMX adapter: image.lm2:74664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74664)
+  Source: [stb_image_resize2.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-783) · [LMX adapter: image.lm2:74663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74663) · [stb_image_resize2.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-794) · [LMX adapter: image.lm2:74663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_03897341e6f0702f).
 
@@ -3699,17 +3699,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74384)
+- [`image.stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74383)
 
-  **Call shape [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74384):**
+  **Call shape [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74383):**
 
   ```lm2
   image.stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10176) · [LMX adapter: image.lm2:74365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74365)
+  **Implementation in header:** [stb_image_resize2.h:10176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10176) · [LMX adapter: image.lm2:74364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74364)
 
-  Source: [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-549) · [LMX adapter: image.lm2:74365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74365) · [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-549) · [LMX adapter: image.lm2:74365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74365)
+  Source: [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-549) · [LMX adapter: image.lm2:74364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74364) · [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-549) · [LMX adapter: image.lm2:74364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ff6fed144300de9e).
 
@@ -3717,19 +3717,19 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74588)
+- [`image.stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74587)
 
   use after calling stbir_resize_extended_split
 
-  **Call shape [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74588):**
+  **Call shape [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74587):**
 
   ```lm2
   image.stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10212) · [LMX adapter: image.lm2:74578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74578)
+  **Implementation in header:** [stb_image_resize2.h:10212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10212) · [LMX adapter: image.lm2:74577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74577)
 
-  Source: [stb_image_resize2.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-881) · [LMX adapter: image.lm2:74578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74578) · [stb_image_resize2.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-882) · [LMX adapter: image.lm2:74578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74578)
+  Source: [stb_image_resize2.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-881) · [LMX adapter: image.lm2:74577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74577) · [stb_image_resize2.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-882) · [LMX adapter: image.lm2:74577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8fb79974020cb91d).
 
@@ -3737,17 +3737,17 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74408)
+- [`image.stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74407)
 
-  **Call shape [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74408):**
+  **Call shape [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74407):**
 
   ```lm2
   image.stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
-  **Implementation in header:** [stb_image_resize2.h:10157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10157) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389)
+  **Implementation in header:** [stb_image_resize2.h:10157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10157) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388)
 
-  Source: [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-545) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389) · [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-545) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389)
+  Source: [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-545) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388) · [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-545) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1819c98f201f7a77).
 
@@ -3755,11 +3755,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74422)
+- [`image.stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74421)
 
   =============================================================== Simple-complexity API
 
-  **Call shape [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74422):**
+  **Call shape [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74421):**
 
   ```lm2
   image.stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -3773,9 +3773,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   </details>
 
-  **Implementation in header:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10166) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389)
+  **Implementation in header:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10166) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388)
 
-  Source: [stb_image_resize2.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-535) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389) · [stb_image_resize2.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-541) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389)
+  Source: [stb_image_resize2.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-535) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388) · [stb_image_resize2.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-541) · [LMX adapter: image.lm2:74388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3d54da49d518a8c2).
 

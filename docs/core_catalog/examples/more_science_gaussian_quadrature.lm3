@@ -14,7 +14,7 @@ GaussianQuadrature:
             value := value + w[i] * x[i] * x[i] * x[i] * x[i]
             mass := mass + w[i]
             i := i + 1
-        Standard\assert(math.fabs(mass - 1.0) < 1e-14)
-        Standard\assert(math.fabs(value - 0.2) < 1e-14)
-        Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+        standard.assert(math.fabs(mass - 1.0) < 1e-14)
+        standard.assert(math.fabs(value - 0.2) < 1e-14)
+        standard.puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
         return: 0

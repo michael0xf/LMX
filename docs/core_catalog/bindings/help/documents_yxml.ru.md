@@ -51,7 +51,7 @@ yxml_ret_t yxml_eof ( yxml_t * )
 
 **Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_eof`](../document.lm2#L68199):**
+**Форма вызова [`yxml_eof`](../document.lm2#L68198):**
 
 ```lm2
 document.markup\yxml\yxml_eof(input_arg1)
@@ -59,7 +59,7 @@ document.markup\yxml\yxml_eof(input_arg1)
 
 **Реализация C:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
-Источник: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [LMX adapter: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [LMX adapter: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
+Источник: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [LMX adapter: document.lm2:68188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68188) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [LMX adapter: document.lm2:68188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68188) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -81,7 +81,7 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`yxml_init`](../document.lm2#L68184):**
+**Форма вызова [`yxml_init`](../document.lm2#L68183):**
 
 ```lm2
 document.markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -89,7 +89,7 @@ document.markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
-Источник: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [LMX adapter: document.lm2:68175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68175) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
+Источник: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [LMX adapter: document.lm2:68174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68174) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -112,7 +112,7 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_parse`](../document.lm2#L68170):**
+**Форма вызова [`yxml_parse`](../document.lm2#L68169):**
 
 ```lm2
 document.markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -120,7 +120,7 @@ document.markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 **Реализация C:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
-Источник: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [LMX adapter: document.lm2:68162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68162) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
+Источник: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [LMX adapter: document.lm2:68161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68161) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -141,7 +141,7 @@ YxmlStream:
         const: input :@char @inputBytes[0]
         invalidBytes :[]char "<a></b>\0"
         const: invalid :@char @invalidBytes[0]
-        stack :@char Standard\malloc(512)
+        stack :@char standard.malloc(512)
         parser :document.markup\yxml\yxml_t
         event :document.markup\yxml\yxml_ret_t
         int:
@@ -149,18 +149,18 @@ YxmlStream:
             ends := 0
             rejected := 0
         i :size_t 0
-        Standard\assert(stack != 0)
+        standard.assert(stack != 0)
         document.markup\yxml_init(@parser, stack, 512)
         while: input[i] != 0
             event := document.markup\yxml_parse(@parser, input[i])
-            Standard\assert(event >= 0)
-            if: event = YxmlNative.YXML_ELEMSTART()
+            standard.assert(event >= 0)
+            if: event = yxml.YXML_ELEMSTART()
                 starts := starts + 1
-            if: event = YxmlNative.YXML_ELEMEND()
+            if: event = yxml.YXML_ELEMEND()
                 ends := ends + 1
             i := i + 1
-        Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative.YXML_OK())
-        Standard\assert(starts = 3 && ends = 3)
+        standard.assert(document.markup\yxml_eof(@parser) = yxml.YXML_OK())
+        standard.assert(starts = 3 && ends = 3)
         document.markup\yxml_init(@parser, stack, 512)
         i := 0
         while: invalid[i] != 0
@@ -169,9 +169,9 @@ YxmlStream:
                 rejected := 1
                 break
             i := i + 1
-        Standard\assert(rejected)
-        Standard\free(stack)
-        Standard\puts("elements: 3, malformed XML rejected")
+        standard.assert(rejected)
+        standard.free(stack)
+        standard.puts("elements: 3, malformed XML rejected")
         return: 0
 ```
 
@@ -200,14 +200,14 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`yxml_symlen`](../document.lm2#L68157):**
+**Форма вызова [`yxml_symlen`](../document.lm2#L68156):**
 
 ```lm2
 document.markup\yxml\yxml_symlen(input_x input_s)
 ```
 
-**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
+**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68146)
 
-Источник: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
+Источник: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [LMX adapter: document.lm2:68146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68146) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68146)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)

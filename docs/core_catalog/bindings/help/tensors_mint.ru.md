@@ -63,15 +63,15 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L313):**
+**Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L312):**
 
 ```lm2
 tensor.mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 ```
 
-**Реализация в заголовке:** [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765) · [LMX adapter: tensor.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-298)
+**Реализация в заголовке:** [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765) · [LMX adapter: tensor.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-297)
 
-Источник: [mint.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-216) · [LMX adapter: tensor.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-298) · [mint.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-219) · [LMX adapter: tensor.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-298) · [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765) · [LMX adapter: tensor.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-298)
+Источник: [mint.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-216) · [LMX adapter: tensor.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-297) · [mint.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-219) · [LMX adapter: tensor.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-297) · [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765) · [LMX adapter: tensor.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-297)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -101,15 +101,15 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_add`](../tensor.lm2#L643):**
+**Форма вызова [`mt_add`](../tensor.lm2#L642):**
 
 ```lm2
 tensor.mint\mt_add(input_a input_b)
 ```
 
-**Реализация в заголовке:** [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+**Реализация в заголовке:** [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
-Источник: [mint.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-220) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-221) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+Источник: [mint.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-220) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-221) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -140,15 +140,15 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_affine`](../tensor.lm2#L823):**
+**Форма вызова [`mt_affine`](../tensor.lm2#L822):**
 
 ```lm2
 tensor.mint\mt_affine(input_x input_w input_b)
 ```
 
-**Реализация в заголовке:** [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249) · [LMX adapter: tensor.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-809)
+**Реализация в заголовке:** [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249) · [LMX adapter: tensor.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-808)
 
-Источник: [mint.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-222) · [LMX adapter: tensor.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-809) · [mint.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-225) · [LMX adapter: tensor.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-809) · [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249) · [LMX adapter: tensor.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-809)
+Источник: [mint.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-222) · [LMX adapter: tensor.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-808) · [mint.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-225) · [LMX adapter: tensor.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-808) · [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249) · [LMX adapter: tensor.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-808)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -180,15 +180,15 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L334):**
+**Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L333):**
 
 ```lm2
 tensor.mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 ```
 
-**Реализация в заголовке:** [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269) · [LMX adapter: tensor.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-318)
+**Реализация в заголовке:** [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269) · [LMX adapter: tensor.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-317)
 
-Источник: [mint.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-226) · [LMX adapter: tensor.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-318) · [mint.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-227) · [LMX adapter: tensor.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-318) · [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269) · [LMX adapter: tensor.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-318)
+Источник: [mint.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-226) · [LMX adapter: tensor.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-317) · [mint.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-227) · [LMX adapter: tensor.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-317) · [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269) · [LMX adapter: tensor.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-317)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -219,15 +219,15 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_concat`](../tensor.lm2#L565):**
+**Форма вызова [`mt_concat`](../tensor.lm2#L564):**
 
 ```lm2
 tensor.mint\mt_concat(input_inputs input_num_inputs input_axis)
 ```
 
-**Реализация в заголовке:** [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322) · [LMX adapter: tensor.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-551)
+**Реализация в заголовке:** [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322) · [LMX adapter: tensor.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-550)
 
-Источник: [mint.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-229) · [LMX adapter: tensor.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-551) · [mint.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-230) · [LMX adapter: tensor.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-551) · [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322) · [LMX adapter: tensor.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-551)
+Источник: [mint.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-229) · [LMX adapter: tensor.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-550) · [mint.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-230) · [LMX adapter: tensor.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-550) · [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322) · [LMX adapter: tensor.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-550)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -262,15 +262,15 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_convolve_2d`](../tensor.lm2#L546):**
+**Форма вызова [`mt_convolve_2d`](../tensor.lm2#L545):**
 
 ```lm2
 tensor.mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
 ```
 
-**Реализация в заголовке:** [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520) · [LMX adapter: tensor.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-526)
+**Реализация в заголовке:** [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520) · [LMX adapter: tensor.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-525)
 
-Источник: [mint.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-231) · [LMX adapter: tensor.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-526) · [mint.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-232) · [LMX adapter: tensor.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-526) · [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520) · [LMX adapter: tensor.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-526)
+Источник: [mint.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-231) · [LMX adapter: tensor.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-525) · [mint.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-232) · [LMX adapter: tensor.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-525) · [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520) · [LMX adapter: tensor.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-525)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -300,15 +300,15 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_div`](../tensor.lm2#L655):**
+**Форма вызова [`mt_div`](../tensor.lm2#L654):**
 
 ```lm2
 tensor.mint\mt_div(input_a input_b)
 ```
 
-**Реализация в заголовке:** [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+**Реализация в заголовке:** [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
-Источник: [mint.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-235) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-236) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+Источник: [mint.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-235) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-236) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -337,7 +337,7 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_exp`](../tensor.lm2#L627):**
+**Форма вызова [`mt_exp`](../tensor.lm2#L626):**
 
 ```lm2
 tensor.mint\mt_exp(input_a)
@@ -355,9 +355,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1694) · [LMX adapter: tensor.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-616)
+**Реализация в заголовке:** [mint.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1694) · [LMX adapter: tensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-615)
 
-Источник: [mint.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-237) · [LMX adapter: tensor.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-616) · [mint.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-238) · [LMX adapter: tensor.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-616) · [mint.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1694) · [LMX adapter: tensor.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-616)
+Источник: [mint.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-237) · [LMX adapter: tensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-615) · [mint.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-238) · [LMX adapter: tensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-615) · [mint.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1694) · [LMX adapter: tensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-615)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -386,15 +386,15 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_global_avg_pool_2d`](../tensor.lm2#L805):**
+**Форма вызова [`mt_global_avg_pool_2d`](../tensor.lm2#L804):**
 
 ```lm2
 tensor.mint\mt_global_avg_pool_2d(input_x)
 ```
 
-**Реализация в заголовке:** [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696) · [LMX adapter: tensor.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-794)
+**Реализация в заголовке:** [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696) · [LMX adapter: tensor.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-793)
 
-Источник: [mint.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-239) · [LMX adapter: tensor.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-794) · [mint.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-241) · [LMX adapter: tensor.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-794) · [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696) · [LMX adapter: tensor.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-794)
+Источник: [mint.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-239) · [LMX adapter: tensor.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-793) · [mint.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-241) · [LMX adapter: tensor.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-793) · [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696) · [LMX adapter: tensor.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-793)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -425,7 +425,7 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_image_resize`](../tensor.lm2#L294):**
+**Форма вызова [`mt_image_resize`](../tensor.lm2#L293):**
 
 ```lm2
 tensor.mint\mt_image_resize(input_t input_target_height input_target_width)
@@ -443,9 +443,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-280)
+**Реализация в заголовке:** [mint.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-279)
 
-Источник: [mint.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-242) · [LMX adapter: tensor.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-280) · [mint.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-243) · [LMX adapter: tensor.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-280) · [mint.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-280)
+Источник: [mint.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-242) · [LMX adapter: tensor.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-279) · [mint.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-243) · [LMX adapter: tensor.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-279) · [mint.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-279)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -474,15 +474,15 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_image_standardize`](../tensor.lm2#L421):**
+**Форма вызова [`mt_image_standardize`](../tensor.lm2#L420):**
 
 ```lm2
 tensor.mint\mt_image_standardize(input_t input_mu input_std)
 ```
 
-**Реализация в заголовке:** [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798) · [LMX adapter: tensor.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-408)
+**Реализация в заголовке:** [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798) · [LMX adapter: tensor.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-407)
 
-Источник: [mint.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-245) · [LMX adapter: tensor.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-408) · [mint.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-246) · [LMX adapter: tensor.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-408) · [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798) · [LMX adapter: tensor.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-408)
+Источник: [mint.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-245) · [LMX adapter: tensor.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-407) · [mint.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-246) · [LMX adapter: tensor.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-407) · [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798) · [LMX adapter: tensor.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-407)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -514,15 +514,15 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_instance_normalize`](../tensor.lm2#L521):**
+**Форма вызова [`mt_instance_normalize`](../tensor.lm2#L520):**
 
 ```lm2
 tensor.mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 ```
 
-**Реализация в заголовке:** [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812) · [LMX adapter: tensor.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-506)
+**Реализация в заголовке:** [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812) · [LMX adapter: tensor.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-505)
 
-Источник: [mint.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-247) · [LMX adapter: tensor.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-506) · [mint.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-248) · [LMX adapter: tensor.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-506) · [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812) · [LMX adapter: tensor.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-506)
+Источник: [mint.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-247) · [LMX adapter: tensor.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-505) · [mint.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-248) · [LMX adapter: tensor.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-505) · [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812) · [LMX adapter: tensor.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-505)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -542,15 +542,15 @@ static inline void mt_layer_debug_info ( mt_layer * l )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_layer_debug_info`](../tensor.lm2#L602):**
+**Форма вызова [`mt_layer_debug_info`](../tensor.lm2#L601):**
 
 ```lm2
 tensor.mint\mt_layer_debug_info(input_l)
 ```
 
-**Реализация в заголовке:** [mint.h:4187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4187) · [LMX adapter: tensor.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-597)
+**Реализация в заголовке:** [mint.h:4187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4187) · [LMX adapter: tensor.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-596)
 
-Источник: [mint.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-392) · [LMX adapter: tensor.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-597)
+Источник: [mint.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-392) · [LMX adapter: tensor.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-596)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -572,7 +572,7 @@ static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`mt_layer_kind_to_string`](../tensor.lm2#L575):**
+**Форма вызова [`mt_layer_kind_to_string`](../tensor.lm2#L574):**
 
 ```lm2
 tensor.mint\mt_layer_kind_to_string(input_kind)
@@ -590,9 +590,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:3621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3621) · [LMX adapter: tensor.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-570)
+**Реализация в заголовке:** [mint.h:3621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3621) · [LMX adapter: tensor.lm2:569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-569)
 
-Источник: [mint.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-391) · [LMX adapter: tensor.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-570)
+Источник: [mint.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-391) · [LMX adapter: tensor.lm2:569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-569)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -620,15 +620,15 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_leaky_relu_inplace`](../tensor.lm2#L140):**
+**Форма вызова [`mt_leaky_relu_inplace`](../tensor.lm2#L139):**
 
 ```lm2
 tensor.mint\mt_leaky_relu_inplace(input_t input_alpha)
 ```
 
-**Реализация в заголовке:** [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869) · [LMX adapter: tensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-128)
+**Реализация в заголовке:** [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869) · [LMX adapter: tensor.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-127)
 
-Источник: [mint.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-250) · [LMX adapter: tensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-128) · [mint.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-251) · [LMX adapter: tensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-128) · [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869) · [LMX adapter: tensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-128)
+Источник: [mint.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-250) · [LMX adapter: tensor.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-127) · [mint.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-251) · [LMX adapter: tensor.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-127) · [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869) · [LMX adapter: tensor.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-127)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -661,15 +661,15 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_local_response_norm`](../tensor.lm2#L218):**
+**Форма вызова [`mt_local_response_norm`](../tensor.lm2#L217):**
 
 ```lm2
 tensor.mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
 ```
 
-**Реализация в заголовке:** [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875) · [LMX adapter: tensor.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-201)
+**Реализация в заголовке:** [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875) · [LMX adapter: tensor.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-200)
 
-Источник: [mint.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-252) · [LMX adapter: tensor.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-201) · [mint.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-253) · [LMX adapter: tensor.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-201) · [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875) · [LMX adapter: tensor.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-201)
+Источник: [mint.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-252) · [LMX adapter: tensor.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-200) · [mint.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-253) · [LMX adapter: tensor.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-200) · [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875) · [LMX adapter: tensor.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-200)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -699,7 +699,7 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_matmul`](../tensor.lm2#L667):**
+**Форма вызова [`mt_matmul`](../tensor.lm2#L666):**
 
 ```lm2
 tensor.mint\mt_matmul(input_a input_b)
@@ -717,9 +717,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2171) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+**Реализация в заголовке:** [mint.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2171) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
-Источник: [mint.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-255) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-256) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2171) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+Источник: [mint.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-255) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-256) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2171) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -743,18 +743,18 @@ MintMatrixProduct:
         @tensor.mint\mt_tensor:
             a := tensor.mt_tensor_alloc_values(@shape[0] 2 @av[0])
             b := tensor.mt_tensor_alloc_values(@shape[0] 2 @bv[0])
-        Standard\assert(a != 0 && b != 0)
+        standard.assert(a != 0 && b != 0)
         out :@tensor.mint\mt_tensor tensor.mt_matmul(a b)
-        Standard\assert(out != 0)
-        Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+        standard.assert(out != 0)
+        standard.assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
         i :int 0
         while: i < 4
-            Standard\assert(out\data[i] = expected[i])
+            standard.assert(out\data[i] = expected[i])
             i := i + 1
         tensor.mt_tensor_free(out)
         tensor.mt_tensor_free(b)
         tensor.mt_tensor_free(a)
-        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        standard.puts("matrix product = [[4, 4], [10, 8]]")
         return: 0
 ```
 
@@ -789,7 +789,7 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_max`](../tensor.lm2#L237):**
+**Форма вызова [`mt_max`](../tensor.lm2#L236):**
 
 ```lm2
 tensor.mint\mt_max(input_input input_axis input_keep_dims)
@@ -807,9 +807,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2429) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+**Реализация в заголовке:** [mint.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2429) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
-Источник: [mint.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-260) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-261) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2429) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+Источник: [mint.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-260) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-261) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2429) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -841,15 +841,15 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L355):**
+**Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L354):**
 
 ```lm2
 tensor.mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 ```
 
-**Реализация в заголовке:** [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204) · [LMX adapter: tensor.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-338)
+**Реализация в заголовке:** [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204) · [LMX adapter: tensor.lm2:337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-337)
 
-Источник: [mint.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2195) · [LMX adapter: tensor.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-338) · [mint.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-258) · [LMX adapter: tensor.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-338) · [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204) · [LMX adapter: tensor.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-338)
+Источник: [mint.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2195) · [LMX adapter: tensor.lm2:337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-337) · [mint.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-258) · [LMX adapter: tensor.lm2:337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-337) · [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204) · [LMX adapter: tensor.lm2:337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-337)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -880,15 +880,15 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_mean`](../tensor.lm2#L250):**
+**Форма вызова [`mt_mean`](../tensor.lm2#L249):**
 
 ```lm2
 tensor.mint\mt_mean(input_input input_axis input_keep_dims)
 ```
 
-**Реализация в заголовке:** [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+**Реализация в заголовке:** [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
-Источник: [mint.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-262) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-263) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+Источник: [mint.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-262) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-263) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -919,15 +919,15 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_min`](../tensor.lm2#L263):**
+**Форма вызова [`mt_min`](../tensor.lm2#L262):**
 
 ```lm2
 tensor.mint\mt_min(input_input input_axis input_keep_dims)
 ```
 
-**Реализация в заголовке:** [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+**Реализация в заголовке:** [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
-Источник: [mint.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-264) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-265) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+Источник: [mint.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-264) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-265) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -947,15 +947,15 @@ static inline void mt_model_free ( mt_model * model )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_free`](../tensor.lm2#L611):**
+**Форма вызова [`mt_model_free`](../tensor.lm2#L610):**
 
 ```lm2
 tensor.mint\mt_model_free(input_model)
 ```
 
-**Реализация в заголовке:** [mint.h:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3590) · [LMX adapter: tensor.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-607)
+**Реализация в заголовке:** [mint.h:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3590) · [LMX adapter: tensor.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-606)
 
-Источник: [mint.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-382) · [LMX adapter: tensor.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-607)
+Источник: [mint.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-382) · [LMX adapter: tensor.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-606)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -978,15 +978,15 @@ static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_model_get_output`](../tensor.lm2#L96):**
+**Форма вызова [`mt_model_get_output`](../tensor.lm2#L95):**
 
 ```lm2
 tensor.mint\mt_model_get_output(input_model input_name)
 ```
 
-**Реализация в заголовке:** [mint.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4105) · [LMX adapter: tensor.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-89)
+**Реализация в заголовке:** [mint.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4105) · [LMX adapter: tensor.lm2:88](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-88)
 
-Источник: [mint.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-383) · [LMX adapter: tensor.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-89)
+Источник: [mint.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-383) · [LMX adapter: tensor.lm2:88](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-88)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1008,15 +1008,15 @@ static inline mt_model * mt_model_load ( const char * filename )
 
 **Нативный результат:** `mt_model *`.
 
-**Форма вызова [`mt_model_load`](../tensor.lm2#L14):**
+**Форма вызова [`mt_model_load`](../tensor.lm2#L13):**
 
 ```lm2
 tensor.mint\mt_model_load(input_filename)
 ```
 
-**Реализация в заголовке:** [mint.h:3570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3570) · [LMX adapter: tensor.lm2:9](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-9)
+**Реализация в заголовке:** [mint.h:3570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3570) · [LMX adapter: tensor.lm2:8](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-8)
 
-Источник: [mint.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-381) · [LMX adapter: tensor.lm2:9](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-9)
+Источник: [mint.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-381) · [LMX adapter: tensor.lm2:8](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-8)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1038,15 +1038,15 @@ static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int la
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_run`](../tensor.lm2#L123):**
+**Форма вызова [`mt_model_run`](../tensor.lm2#L122):**
 
 ```lm2
 tensor.mint\mt_model_run(input_model input_callbak input_data)
 ```
 
-**Реализация в заголовке:** [mint.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4120) · [LMX adapter: tensor.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-114)
+**Реализация в заголовке:** [mint.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4120) · [LMX adapter: tensor.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-113)
 
-Источник: [mint.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-384) · [LMX adapter: tensor.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-114)
+Источник: [mint.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-384) · [LMX adapter: tensor.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-113)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1068,15 +1068,15 @@ static inline void mt_model_set_input ( mt_model * model , const char * name , m
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_set_input`](../tensor.lm2#L109):**
+**Форма вызова [`mt_model_set_input`](../tensor.lm2#L108):**
 
 ```lm2
 tensor.mint\mt_model_set_input(input_model input_name input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:4172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4172) · [LMX adapter: tensor.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-101)
+**Реализация в заголовке:** [mint.h:4172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4172) · [LMX adapter: tensor.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-100)
 
-Источник: [mint.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-388) · [LMX adapter: tensor.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-101)
+Источник: [mint.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-388) · [LMX adapter: tensor.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-100)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1106,15 +1106,15 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_mul`](../tensor.lm2#L679):**
+**Форма вызова [`mt_mul`](../tensor.lm2#L678):**
 
 ```lm2
 tensor.mint\mt_mul(input_a input_b)
 ```
 
-**Реализация в заголовке:** [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+**Реализация в заголовке:** [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
-Источник: [mint.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-266) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-267) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+Источник: [mint.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-266) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-267) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1147,15 +1147,15 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_reduce`](../tensor.lm2#L380):**
+**Форма вызова [`mt_reduce`](../tensor.lm2#L379):**
 
 ```lm2
 tensor.mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
 ```
 
-**Реализация в заголовке:** [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-360)
+**Реализация в заголовке:** [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-359)
 
-Источник: [mint.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-268) · [LMX adapter: tensor.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-360) · [mint.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-269) · [LMX adapter: tensor.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-360) · [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-360)
+Источник: [mint.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-268) · [LMX adapter: tensor.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-359) · [mint.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-269) · [LMX adapter: tensor.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-359) · [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-359)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1182,7 +1182,7 @@ static inline void mt_relu_inplace ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_relu_inplace`](../tensor.lm2#L735):**
+**Форма вызова [`mt_relu_inplace`](../tensor.lm2#L734):**
 
 ```lm2
 tensor.mint\mt_relu_inplace(input_t)
@@ -1201,9 +1201,9 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [mint.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2719) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2719) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-271) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-272) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2719) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-271) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-272) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2719) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1230,15 +1230,15 @@ static inline void mt_sigmoid_inplace ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_sigmoid_inplace`](../tensor.lm2#L746):**
+**Форма вызова [`mt_sigmoid_inplace`](../tensor.lm2#L745):**
 
 ```lm2
 tensor.mint\mt_sigmoid_inplace(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-273) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-274) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-273) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-274) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1268,15 +1268,15 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_softmax`](../tensor.lm2#L180):**
+**Форма вызова [`mt_softmax`](../tensor.lm2#L179):**
 
 ```lm2
 tensor.mint\mt_softmax(input_input input_axis)
 ```
 
-**Реализация в заголовке:** [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780) · [LMX adapter: tensor.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-167)
+**Реализация в заголовке:** [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780) · [LMX adapter: tensor.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-166)
 
-Источник: [mint.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-275) · [LMX adapter: tensor.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-167) · [mint.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-276) · [LMX adapter: tensor.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-167) · [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780) · [LMX adapter: tensor.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-167)
+Источник: [mint.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-275) · [LMX adapter: tensor.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-166) · [mint.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-276) · [LMX adapter: tensor.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-166) · [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780) · [LMX adapter: tensor.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-166)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1306,15 +1306,15 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_sub`](../tensor.lm2#L691):**
+**Форма вызова [`mt_sub`](../tensor.lm2#L690):**
 
 ```lm2
 tensor.mint\mt_sub(input_a input_b)
 ```
 
-**Реализация в заголовке:** [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+**Реализация в заголовке:** [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
-Источник: [mint.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-277) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-278) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631) · [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
+Источник: [mint.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-277) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-278) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630) · [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804) · [LMX adapter: tensor.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-630)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1345,15 +1345,15 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_sum`](../tensor.lm2#L276):**
+**Форма вызова [`mt_sum`](../tensor.lm2#L275):**
 
 ```lm2
 tensor.mint\mt_sum(input_input input_axis input_keep_dims)
 ```
 
-**Реализация в заголовке:** [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+**Реализация в заголовке:** [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
-Источник: [mint.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-279) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-280) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223) · [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
+Источник: [mint.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-279) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-280) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222) · [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809) · [LMX adapter: tensor.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-222)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1383,15 +1383,15 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L32):**
+**Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L31):**
 
 ```lm2
 tensor.mint\mt_tensor_alloc(input_shape input_ndim)
 ```
 
-**Реализация в заголовке:** [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
+**Реализация в заголовке:** [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18)
 
-Источник: [mint.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-289) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19) · [mint.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-290) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19) · [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
+Источник: [mint.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-289) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18) · [mint.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-290) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18) · [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1422,15 +1422,15 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L64):**
+**Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L63):**
 
 ```lm2
 tensor.mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 ```
 
-**Реализация в заголовке:** [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199) · [LMX adapter: tensor.lm2:49](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-49)
+**Реализация в заголовке:** [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199) · [LMX adapter: tensor.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-48)
 
-Источник: [mint.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-291) · [LMX adapter: tensor.lm2:49](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-49) · [mint.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-292) · [LMX adapter: tensor.lm2:49](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-49) · [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199) · [LMX adapter: tensor.lm2:49](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-49)
+Источник: [mint.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-291) · [LMX adapter: tensor.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-48) · [mint.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-292) · [LMX adapter: tensor.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-48) · [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199) · [LMX adapter: tensor.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-48)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1460,15 +1460,15 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L44):**
+**Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L43):**
 
 ```lm2
 tensor.mint\mt_tensor_alloc_random(input_shape input_ndim)
 ```
 
-**Реализация в заголовке:** [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
+**Реализация в заголовке:** [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18)
 
-Источник: [mint.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-295) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19) · [mint.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-296) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19) · [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
+Источник: [mint.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-295) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18) · [mint.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-296) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18) · [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217) · [LMX adapter: tensor.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-18)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1499,15 +1499,15 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L84):**
+**Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L83):**
 
 ```lm2
 tensor.mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 ```
 
-**Реализация в заголовке:** [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208) · [LMX adapter: tensor.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-69)
+**Реализация в заголовке:** [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208) · [LMX adapter: tensor.lm2:68](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-68)
 
-Источник: [mint.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-293) · [LMX adapter: tensor.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-69) · [mint.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-294) · [LMX adapter: tensor.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-69) · [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208) · [LMX adapter: tensor.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-69)
+Источник: [mint.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-293) · [LMX adapter: tensor.lm2:68](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-68) · [mint.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-294) · [LMX adapter: tensor.lm2:68](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-68) · [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208) · [LMX adapter: tensor.lm2:68](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-68)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1536,15 +1536,15 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_clone`](../tensor.lm2#L706):**
+**Форма вызова [`mt_tensor_clone`](../tensor.lm2#L705):**
 
 ```lm2
 tensor.mint\mt_tensor_clone(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744) · [LMX adapter: tensor.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-695)
+**Реализация в заголовке:** [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744) · [LMX adapter: tensor.lm2:694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-694)
 
-Источник: [mint.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-297) · [LMX adapter: tensor.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-695) · [mint.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-299) · [LMX adapter: tensor.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-695) · [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744) · [LMX adapter: tensor.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-695)
+Источник: [mint.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-297) · [LMX adapter: tensor.lm2:694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-694) · [mint.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-299) · [LMX adapter: tensor.lm2:694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-694) · [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744) · [LMX adapter: tensor.lm2:694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-694)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1573,15 +1573,15 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mt_tensor_count_element`](../tensor.lm2#L721):**
+**Форма вызова [`mt_tensor_count_element`](../tensor.lm2#L720):**
 
 ```lm2
 tensor.mint\mt_tensor_count_element(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748) · [LMX adapter: tensor.lm2:710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-710)
+**Реализация в заголовке:** [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748) · [LMX adapter: tensor.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-709)
 
-Источник: [mint.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-300) · [LMX adapter: tensor.lm2:710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-710) · [mint.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-301) · [LMX adapter: tensor.lm2:710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-710) · [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748) · [LMX adapter: tensor.lm2:710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-710)
+Источник: [mint.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-300) · [LMX adapter: tensor.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-709) · [mint.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-301) · [LMX adapter: tensor.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-709) · [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748) · [LMX adapter: tensor.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-709)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1608,15 +1608,15 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_debug_info`](../tensor.lm2#L757):**
+**Форма вызова [`mt_tensor_debug_info`](../tensor.lm2#L756):**
 
 ```lm2
 tensor.mint\mt_tensor_debug_info(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-302) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-303) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-302) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-303) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1643,7 +1643,7 @@ static inline void mt_tensor_free ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_free`](../tensor.lm2#L768):**
+**Форма вызова [`mt_tensor_free`](../tensor.lm2#L767):**
 
 ```lm2
 tensor.mint\mt_tensor_free(input_t)
@@ -1662,9 +1662,9 @@ if: releasePending
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mt_tensor_free`.
 
-**Реализация в заголовке:** [mint.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3272) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3272) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-304) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-305) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3272) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-304) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-305) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3272) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1693,7 +1693,7 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_load_image`](../tensor.lm2#L592):**
+**Форма вызова [`mt_tensor_load_image`](../tensor.lm2#L591):**
 
 ```lm2
 tensor.mint\mt_tensor_load_image(input_filename)
@@ -1711,9 +1711,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mint.h:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3281) · [LMX adapter: tensor.lm2:580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-580)
+**Реализация в заголовке:** [mint.h:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3281) · [LMX adapter: tensor.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-579)
 
-Источник: [mint.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-306) · [LMX adapter: tensor.lm2:580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-580) · [mint.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-308) · [LMX adapter: tensor.lm2:580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-580) · [mint.h:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3281) · [LMX adapter: tensor.lm2:580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-580)
+Источник: [mint.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-306) · [LMX adapter: tensor.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-579) · [mint.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-308) · [LMX adapter: tensor.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-579) · [mint.h:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3281) · [LMX adapter: tensor.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-579)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1744,7 +1744,7 @@ static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mo
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_pad`](../tensor.lm2#L478):**
+**Форма вызова [`mt_tensor_pad`](../tensor.lm2#L477):**
 
 ```lm2
 tensor.mint\mt_tensor_pad(input_t input_pads input_mode)
@@ -1757,9 +1757,9 @@ constant_val: значение постоянного заполнения (не
 
 </details>
 
-**Реализация в заголовке:** [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271) · [LMX adapter: tensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-463)
+**Реализация в заголовке:** [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271) · [LMX adapter: tensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-462)
 
-Источник: [mint.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2264) · [LMX adapter: tensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-463) · [mint.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-310) · [LMX adapter: tensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-463) · [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271) · [LMX adapter: tensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-463)
+Источник: [mint.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2264) · [LMX adapter: tensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-462) · [mint.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-310) · [LMX adapter: tensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-462) · [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271) · [LMX adapter: tensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-462)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1789,15 +1789,15 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L439):**
+**Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L438):**
 
 ```lm2
 tensor.mint\mt_tensor_permute_dims(input_t input_dims)
 ```
 
-**Реализация в заголовке:** [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660) · [LMX adapter: tensor.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-426)
+**Реализация в заголовке:** [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660) · [LMX adapter: tensor.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-425)
 
-Источник: [mint.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2659) · [LMX adapter: tensor.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-426) · [mint.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-312) · [LMX adapter: tensor.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-426) · [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660) · [LMX adapter: tensor.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-426)
+Источник: [mint.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2659) · [LMX adapter: tensor.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-425) · [mint.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-312) · [LMX adapter: tensor.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-425) · [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660) · [LMX adapter: tensor.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-425)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1824,15 +1824,15 @@ static inline void mt_tensor_print ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_print`](../tensor.lm2#L779):**
+**Форма вызова [`mt_tensor_print`](../tensor.lm2#L778):**
 
 ```lm2
 tensor.mint\mt_tensor_print(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-313) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-314) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-313) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-314) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1861,15 +1861,15 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_reshape_inplace`](../tensor.lm2#L458):**
+**Форма вызова [`mt_tensor_reshape_inplace`](../tensor.lm2#L457):**
 
 ```lm2
 tensor.mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 ```
 
-**Реализация в заголовке:** [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070) · [LMX adapter: tensor.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-444)
+**Реализация в заголовке:** [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070) · [LMX adapter: tensor.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-443)
 
-Источник: [mint.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-315) · [LMX adapter: tensor.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-444) · [mint.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-316) · [LMX adapter: tensor.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-444) · [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070) · [LMX adapter: tensor.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-444)
+Источник: [mint.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-315) · [LMX adapter: tensor.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-443) · [mint.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-316) · [LMX adapter: tensor.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-443) · [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070) · [LMX adapter: tensor.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-443)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1903,15 +1903,15 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_slice`](../tensor.lm2#L501):**
+**Форма вызова [`mt_tensor_slice`](../tensor.lm2#L500):**
 
 ```lm2
 tensor.mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
 ```
 
-**Реализация в заголовке:** [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883) · [LMX adapter: tensor.lm2:483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-483)
+**Реализация в заголовке:** [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883) · [LMX adapter: tensor.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-482)
 
-Источник: [mint.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-318) · [LMX adapter: tensor.lm2:483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-483) · [mint.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-319) · [LMX adapter: tensor.lm2:483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-483) · [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883) · [LMX adapter: tensor.lm2:483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-483)
+Источник: [mint.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-318) · [LMX adapter: tensor.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-482) · [mint.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-319) · [LMX adapter: tensor.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-482) · [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883) · [LMX adapter: tensor.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-482)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1942,15 +1942,15 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_split`](../tensor.lm2#L403):**
+**Форма вызова [`mt_tensor_split`](../tensor.lm2#L402):**
 
 ```lm2
 tensor.mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
 ```
 
-**Реализация в заголовке:** [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095) · [LMX adapter: tensor.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-385)
+**Реализация в заголовке:** [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095) · [LMX adapter: tensor.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-384)
 
-Источник: [mint.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-321) · [LMX adapter: tensor.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-385) · [mint.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-322) · [LMX adapter: tensor.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-385) · [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095) · [LMX adapter: tensor.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-385)
+Источник: [mint.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-321) · [LMX adapter: tensor.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-384) · [mint.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-322) · [LMX adapter: tensor.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-384) · [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095) · [LMX adapter: tensor.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-384)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1977,15 +1977,15 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_squeeze_inplace`](../tensor.lm2#L790):**
+**Форма вызова [`mt_tensor_squeeze_inplace`](../tensor.lm2#L789):**
 
 ```lm2
 tensor.mint\mt_tensor_squeeze_inplace(input_t)
 ```
 
-**Реализация в заголовке:** [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+**Реализация в заголовке:** [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
-Источник: [mint.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-326) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-327) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725) · [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
+Источник: [mint.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-326) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-327) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724) · [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160) · [LMX adapter: tensor.lm2:724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-724)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2013,15 +2013,15 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L196):**
+**Форма вызова [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L195):**
 
 ```lm2
 tensor.mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 ```
 
-**Реализация в заголовке:** [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152) · [LMX adapter: tensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-184)
+**Реализация в заголовке:** [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152) · [LMX adapter: tensor.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-183)
 
-Источник: [mint.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-324) · [LMX adapter: tensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-184) · [mint.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-325) · [LMX adapter: tensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-184) · [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152) · [LMX adapter: tensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-184)
+Источник: [mint.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-324) · [LMX adapter: tensor.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-183) · [mint.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-325) · [LMX adapter: tensor.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-183) · [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152) · [LMX adapter: tensor.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-183)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2053,14 +2053,14 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 
 **Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_upsample`](../tensor.lm2#L162):**
+**Форма вызова [`mt_upsample`](../tensor.lm2#L161):**
 
 ```lm2
 tensor.mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
 ```
 
-**Реализация в заголовке:** [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813) · [LMX adapter: tensor.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-145)
+**Реализация в заголовке:** [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813) · [LMX adapter: tensor.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-144)
 
-Источник: [mint.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-281) · [LMX adapter: tensor.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-145) · [mint.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-283) · [LMX adapter: tensor.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-145) · [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813) · [LMX adapter: tensor.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-145)
+Источник: [mint.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-281) · [LMX adapter: tensor.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-144) · [mint.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-283) · [LMX adapter: tensor.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-144) · [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813) · [LMX adapter: tensor.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-144)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

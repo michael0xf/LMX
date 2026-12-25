@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_TinySoundFont.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L14).
+Адаптеры: [audio](../bindings/audio.lm2#L13).
 
 Версия: `header v0.9; pinned commit`.
 Записей: **109**; кандидатов вызова: **51**; scalar prototypes: **0**.

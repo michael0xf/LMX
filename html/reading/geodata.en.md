@@ -277,9 +277,9 @@ A separate temporary attributes.dbf is created. HEIGHT has width ten and precisi
 
 ```lmx
 table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
-Standard\assert(table != 0)
-Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
-Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+standard.assert(table != 0)
+standard.assert(geo.DBFAddField(table "HEIGHT" geospatial_shapelib.doubleField() 10 2) = 0)
+standard.assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
 geo.DBFClose(table)
 ```
 
@@ -311,11 +311,11 @@ Reopen the created file so the check reads the saved data.
 
 ```lmx
 table := geo.DBFOpen("attributes.dbf" "rb")
-Standard\assert(table != 0)
-Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
-Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+standard.assert(table != 0)
+standard.assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+standard.assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
 geo.DBFClose(table)
-Standard\assert(Standard\remove("attributes.dbf") = 0)
+standard.assert(standard.remove("attributes.dbf") = 0)
 ```
 
 The file contains one record with one field. That explains the two zeros in the read call. The first selects the record, the second the `HEIGHT` field. Reopening the file lets us compare the stored value of 31.25 with the original.
@@ -349,8 +349,8 @@ earth and the output variables are declared; the first line specifies WGS84 elli
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
 geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+standard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+standard.assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 The distance is calculated on the surface. The bearing, a direction measured from north, is 90°, pointing east.

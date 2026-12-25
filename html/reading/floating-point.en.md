@@ -495,9 +495,9 @@ SoftFloat implements floating-point operations in software. The example saves th
 a\v := 0x3ff0000000000000
 b\v := 0x3ca0000000000000
 sum := number.float\f64_add(a b)
-Standard\assert(sum\v = a\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())
-SoftFloatNative.setRoundingMode(old_mode)
-SoftFloatNative.setExceptionFlags(old_flags)
+standard.assert(sum\v = a\v && numeric_extra_softfloat.exceptionFlags() = numeric_extra_softfloat.inexactFlag())
+numeric_extra_softfloat.setRoundingMode(old_mode)
+numeric_extra_softfloat.setExceptionFlags(old_flags)
 ```
 
 The half-ULP addition rounds to one; Inexact distinguishes a rounded result from an exactly represented result.
@@ -533,8 +533,8 @@ The fp16 library converts a value from binary32 to binary16 and back.
 ```lmx
 stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
 restored :float number.float\fp16_ieee_to_fp32_value(stored)
-Standard\assert(stored = 0x3E00)
-Standard\assert(restored = 1.5)
+standard.assert(stored = 0x3E00)
+standard.assert(restored = 1.5)
 ```
 
 Both conversions are exact for 1.5. Other inputs may round or exceed the binary16 range.
@@ -574,13 +574,13 @@ The string `0.1` can represent one tenth exactly. If the number is first rounded
 The ctx settings and decDouble values a, b and total are prepared; text is a buffer with room for 25 bytes of output text.
 
 ```lmx
-number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
+number.decimal\decContextDefault(@ctx base_decnumber.decimal64Context())
 number.decimal\decDoubleFromString(@a "0.10" @ctx)
 number.decimal\decDoubleFromString(@b "0.20" @ctx)
 number.decimal\decDoubleAdd(@total @a @b @ctx)
 number.decimal\decDoubleToString(@total @text[0])
-Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
-Standard\assert(ctx\status = 0)
+standard.assert(standard.strcmp(@text[0] "0.30") = 0)
+standard.assert(ctx\status = 0)
 ```
 
 Under the chosen decimal context the sum is printed as 0.30; the text and the internal number serve different purposes.

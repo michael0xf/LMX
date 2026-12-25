@@ -10,8 +10,8 @@ Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L69552) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L78687) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L69551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L78686) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 ## Operations by purpose
 
@@ -45,13 +45,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 | `name`, `path`, `full_name`, `grp_name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dirs`, `pathlen`, `sep`, `lenp`, `numgrps`, `ncids`, `new_ncid`, `grpid` | Storage for group IDs/counts or full-name length; path/dirs helpers split path components using the specified separator. |
 
-- [`document.netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70789)
+- [`document.netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70788)
 
   Not allowed for classic model.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70789):**
+  **Call shape [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70788):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
@@ -59,7 +59,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-175)
 
-  Source: [dnotnc4.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-164) · [netcdf_dispatch.h.in:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-196) · [LMX adapter: document.lm2:70778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70778)
+  Source: [dnotnc4.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-164) · [netcdf_dispatch.h.in:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-196) · [LMX adapter: document.lm2:70777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44b1de52e0b98cd2).
 
@@ -67,13 +67,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70798)
+- [`document.netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70797)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70798):**
+  **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70797):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
@@ -81,7 +81,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-654)
 
-  Source: [dnotnc4.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-643) · [netcdf_dispatch.h.in:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-226) · [LMX adapter: document.lm2:70778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70778)
+  Source: [dnotnc4.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-643) · [netcdf_dispatch.h.in:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-226) · [LMX adapter: document.lm2:70777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_05d74f994fee11ac).
 
@@ -89,13 +89,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76648)
+- [`document.netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76647)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76648):**
+  **Call shape [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76647):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
@@ -103,7 +103,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-638)
 
-  Source: [dnotnc4.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-628) · [netcdf_dispatch.h.in:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-225) · [LMX adapter: document.lm2:76639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76639)
+  Source: [dnotnc4.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-628) · [netcdf_dispatch.h.in:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-225) · [LMX adapter: document.lm2:76638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aedc5d43267e906f).
 
@@ -111,13 +111,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76607)
+- [`document.netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76606)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76607):**
+  **Call shape [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76606):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
@@ -125,7 +125,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-607)
 
-  Source: [dnotnc4.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-597) · [netcdf_dispatch.h.in:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-223) · [LMX adapter: document.lm2:76598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76598)
+  Source: [dnotnc4.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-597) · [netcdf_dispatch.h.in:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-223) · [LMX adapter: document.lm2:76597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f280f2b70f77a9d).
 
@@ -133,13 +133,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77016)
+- [`document.netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77015)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77016):**
+  **Call shape [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77015):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
@@ -147,7 +147,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-623)
 
-  Source: [dnotnc4.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-612) · [netcdf_dispatch.h.in:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-224) · [LMX adapter: document.lm2:77005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77005)
+  Source: [dnotnc4.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-612) · [netcdf_dispatch.h.in:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-224) · [LMX adapter: document.lm2:77004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f45c5427ba04ff01).
 
@@ -155,13 +155,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76772)
+- [`document.netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76771)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76772):**
+  **Call shape [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76771):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
@@ -169,7 +169,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-592)
 
-  Source: [dnotnc4.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-581) · [netcdf_dispatch.h.in:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-222) · [LMX adapter: document.lm2:76762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76762)
+  Source: [dnotnc4.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-581) · [netcdf_dispatch.h.in:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-222) · [LMX adapter: document.lm2:76761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7810f125bc9826db).
 
@@ -177,13 +177,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70592)
+- [`document.netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70591)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70592):**
+  **Call shape [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70591):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
@@ -191,7 +191,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dnotnc4.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-190)
 
-  Source: [dnotnc4.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-180) · [netcdf_dispatch.h.in:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-197) · [LMX adapter: document.lm2:70583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70583)
+  Source: [dnotnc4.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-180) · [netcdf_dispatch.h.in:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-197) · [LMX adapter: document.lm2:70582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_480f0ae1e09540e4).
 
@@ -199,7 +199,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70904)
+- [`document.netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70903)
 
   Create a group. its ncid is returned in the new_ncid pointer.
 
@@ -228,7 +228,7 @@ A group associates names with variables, dimensions and child groups. Use identi
     if (nc_close(ncid)) ERR;
   ```
 
-  **Call shape [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70904):**
+  **Call shape [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L70903):**
 
   ```lm2
   document.netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
@@ -246,7 +246,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-296)
 
-  Source: [dgroup.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-253) · [netcdf.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-720) · [LMX adapter: document.lm2:70891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70891)
+  Source: [dgroup.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-253) · [netcdf.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-720) · [LMX adapter: document.lm2:70890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b7baa4439793bca6).
 
@@ -268,7 +268,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70823)
+- [`document.netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70822)
 
   Given a full name and ncid, find group ncid.
 
@@ -278,7 +278,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOMEM Out of memory.
   ::NC_EINVAL Name is required.
 
-  **Call shape [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70823):**
+  **Call shape [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L70822):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
@@ -286,7 +286,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-188)
 
-  Source: [dgroup.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-175) · [netcdf.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-697) · [LMX adapter: document.lm2:70811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70811)
+  Source: [dgroup.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-175) · [netcdf.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-697) · [LMX adapter: document.lm2:70810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_27ff7e229bf19c25).
 
@@ -294,7 +294,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L70839)
+- [`document.netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L70838)
 
   Given a name and parent ncid, find group ncid.
 
@@ -303,7 +303,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L70839):**
+  **Call shape [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L70838):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
@@ -318,7 +318,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-170)
 
-  Source: [dgroup.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-155) · [netcdf.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-693) · [LMX adapter: document.lm2:70827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70827)
+  Source: [dgroup.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-155) · [netcdf.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-693) · [LMX adapter: document.lm2:70826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e1c8ab7609fc43).
 
@@ -326,7 +326,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76729)
+- [`document.netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76728)
 
   Given an ncid, find the ncid of its parent group.
 
@@ -334,7 +334,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOGRP No parent group (i.e. the root group was given).
 
-  **Call shape [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76729):**
+  **Call shape [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L76728):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
@@ -342,7 +342,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-147)
 
-  Source: [dgroup.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-137) · [netcdf.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-689) · [LMX adapter: document.lm2:76720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76720)
+  Source: [dgroup.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-137) · [netcdf.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-689) · [LMX adapter: document.lm2:76719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d9ad510360e74f23).
 
@@ -350,14 +350,14 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76620)
+- [`document.netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76619)
 
   Given locid, find name of group. (Root group is named "/".)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76620):**
+  **Call shape [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L76619):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
@@ -365,7 +365,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-93)
 
-  Source: [dgroup.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-84) · [netcdf.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-676) · [LMX adapter: document.lm2:76611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76611)
+  Source: [dgroup.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-84) · [netcdf.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-676) · [LMX adapter: document.lm2:76610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ef1978ed25729772).
 
@@ -373,7 +373,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77031)
+- [`document.netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77030)
 
   Given ncid, find full name and len of full name. (Root group is named "/", with length 1.)
 
@@ -381,7 +381,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77031):**
+  **Call shape [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L77030):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
@@ -389,7 +389,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-113)
 
-  Source: [dgroup.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-101) · [netcdf.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-680) · [LMX adapter: document.lm2:77020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77020)
+  Source: [dgroup.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-101) · [netcdf.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-680) · [LMX adapter: document.lm2:77019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1d5cb444dbbd452).
 
@@ -397,7 +397,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L77000)
+- [`document.netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L76999)
 
   Given ncid, find len of full name.
 
@@ -405,7 +405,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L77000):**
+  **Call shape [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L76999):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
@@ -413,7 +413,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-131)
 
-  Source: [dgroup.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-121) · [netcdf.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-685) · [LMX adapter: document.lm2:76991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76991)
+  Source: [dgroup.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-121) · [netcdf.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-685) · [LMX adapter: document.lm2:76990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5907fcd5bdcf6aaa).
 
@@ -421,14 +421,14 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76833)
+- [`document.netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76832)
 
   Given a location id, return the number of groups it contains, and an array of their locids.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76833):**
+  **Call shape [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L76832):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
@@ -436,7 +436,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-76)
 
-  Source: [dgroup.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-66) · [netcdf.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-671) · [LMX adapter: document.lm2:76823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76823)
+  Source: [dgroup.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-66) · [netcdf.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-671) · [LMX adapter: document.lm2:76822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d5e7218152d80b23).
 
@@ -444,7 +444,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L77046)
+- [`document.netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L77045)
 
   Learn the path used to open/create the file.
 
@@ -452,7 +452,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L77046):**
+  **Call shape [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L77045):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
@@ -460,7 +460,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dfile.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-928)
 
-  Source: [dfile.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-910) · [netcdf.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-662) · [LMX adapter: document.lm2:77035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77035)
+  Source: [dfile.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-910) · [netcdf.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-662) · [LMX adapter: document.lm2:77034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_29f5874b337031ef).
 
@@ -468,13 +468,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L77591)
+- [`document.netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L77590)
 
   Return the current sequence of directories in the internal global plugin path list. Since this function does not modify the plugin path, it can be called at any time.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L77591):**
+  **Call shape [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L77590):**
 
   ```lm2
   document.netcdf\netcdf\nc_plugin_path_get(input_dirs)
@@ -482,7 +482,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dplugins.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-209)
 
-  Source: [netcdf_filter.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-144) · [LMX adapter: document.lm2:77583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77583) · [netcdf_filter.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-158) · [LMX adapter: document.lm2:77583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77583)
+  Source: [netcdf_filter.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-144) · [LMX adapter: document.lm2:77582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77582) · [netcdf_filter.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-158) · [LMX adapter: document.lm2:77582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_32e8f265188f9575).
 
@@ -490,13 +490,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L77695)
+- [`document.netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L77694)
 
   Return the length of the current sequence of directories in the internal global plugin path list.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L77695):**
+  **Call shape [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L77694):**
 
   ```lm2
   document.netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
@@ -504,7 +504,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dplugins.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-162)
 
-  Source: [netcdf_filter.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-134) · [LMX adapter: document.lm2:77688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77688) · [netcdf_filter.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-142) · [LMX adapter: document.lm2:77688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77688)
+  Source: [netcdf_filter.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-134) · [LMX adapter: document.lm2:77687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77687) · [netcdf_filter.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-142) · [LMX adapter: document.lm2:77687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddc57a2346b53e77).
 
@@ -512,13 +512,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L77598)
+- [`document.netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L77597)
 
   Empty the current internal path sequence and replace with the sequence of directories argument.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L77598):**
+  **Call shape [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L77597):**
 
   ```lm2
   document.netcdf\netcdf\nc_plugin_path_set(input_dirs)
@@ -537,7 +537,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dplugins.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-271)
 
-  Source: [dplugins.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-260) · [netcdf_filter.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-160) · [LMX adapter: document.lm2:77583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77583)
+  Source: [dplugins.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-260) · [netcdf_filter.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-160) · [LMX adapter: document.lm2:77582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1de7e09f1ec9d46a).
 
@@ -545,7 +545,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70606)
+- [`document.netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70605)
 
   Rename a group
 
@@ -556,7 +556,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADNAME Bad name.
   ::NC_ENAMEINUSE Name already in use.
 
-  **Call shape [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70606):**
+  **Call shape [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L70605):**
 
   ```lm2
   document.netcdf\netcdf\nc_rename_grp(input_grpid input_name)
@@ -564,7 +564,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dgroup.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-317)
 
-  Source: [dgroup.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-304) · [netcdf.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-724) · [LMX adapter: document.lm2:70596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70596)
+  Source: [dgroup.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-304) · [netcdf.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-724) · [LMX adapter: document.lm2:70595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc3a4c535165e382).
 
@@ -572,7 +572,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L77392)
+- [`document.netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L77391)
 
   Modify a plugin path set to append a new directory to the end.
 
@@ -581,7 +581,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L77392):**
+  **Call shape [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L77391):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
@@ -589,7 +589,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1141)
 
-  Source: [netcdf_aux.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-187) · [LMX adapter: document.lm2:77382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77382) · [netcdf_aux.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-195) · [LMX adapter: document.lm2:77382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77382)
+  Source: [netcdf_aux.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-187) · [LMX adapter: document.lm2:77381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77381) · [netcdf_aux.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-195) · [LMX adapter: document.lm2:77381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_201c4d43a5a744e1).
 
@@ -597,7 +597,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L77720)
+- [`document.netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L77719)
 
   Clear the contents of a NCPluginList object.
 
@@ -606,7 +606,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L77720):**
+  **Call shape [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L77719):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
@@ -614,7 +614,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1097)
 
-  Source: [netcdf_aux.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-166) · [LMX adapter: document.lm2:77712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77712) · [netcdf_aux.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-174) · [LMX adapter: document.lm2:77712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77712)
+  Source: [netcdf_aux.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-166) · [LMX adapter: document.lm2:77711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77711) · [netcdf_aux.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-174) · [LMX adapter: document.lm2:77711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e515e7ece6d394b3).
 
@@ -622,7 +622,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70045)
+- [`document.netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70044)
 
   Parse a nul-terminated string into a sequence of path directories.
 
@@ -630,7 +630,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   See also the comments for ncaux_plugin_path_parsen
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70045):**
+  **Call shape [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70044):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
@@ -638,7 +638,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1045)
 
-  Source: [netcdf_aux.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-129) · [LMX adapter: document.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70033) · [netcdf_aux.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-138) · [LMX adapter: document.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70033)
+  Source: [netcdf_aux.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-129) · [LMX adapter: document.lm2:70032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70032) · [netcdf_aux.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-138) · [LMX adapter: document.lm2:70032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_beffc9ebcf54b58a).
 
@@ -646,7 +646,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L77438)
+- [`document.netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L77437)
 
   Parse a counted string into a sequence of path directories.
 
@@ -659,7 +659,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L77438):**
+  **Call shape [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L77437):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
@@ -678,7 +678,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-981)
 
-  Source: [netcdf_aux.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-105) · [LMX adapter: document.lm2:77422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77422) · [netcdf_aux.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-127) · [LMX adapter: document.lm2:77422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77422)
+  Source: [netcdf_aux.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-105) · [LMX adapter: document.lm2:77421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77421) · [netcdf_aux.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-127) · [LMX adapter: document.lm2:77421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_437aad0891875a8a).
 
@@ -686,7 +686,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L77402)
+- [`document.netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L77401)
 
   Modify a plugin path set to prepend a new directory to the front.
 
@@ -702,7 +702,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L77402):**
+  **Call shape [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L77401):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
@@ -710,7 +710,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1171)
 
-  Source: [daux.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1160) · [netcdf_aux.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-197) · [LMX adapter: document.lm2:77382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77382)
+  Source: [daux.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1160) · [netcdf_aux.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-197) · [LMX adapter: document.lm2:77381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f5c4a664aa2cc0b).
 
@@ -718,7 +718,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L77729)
+- [`document.netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L77728)
 
   Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. WARNING: do not call with a static or stack allocated object.
 
@@ -727,7 +727,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L77729):**
+  **Call shape [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L77728):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
@@ -735,7 +735,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1120)
 
-  Source: [netcdf_aux.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-176) · [LMX adapter: document.lm2:77712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77712) · [netcdf_aux.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-185) · [LMX adapter: document.lm2:77712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77712)
+  Source: [netcdf_aux.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-176) · [LMX adapter: document.lm2:77711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77711) · [netcdf_aux.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-185) · [LMX adapter: document.lm2:77711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c967ac9f980ee3d7).
 
@@ -743,13 +743,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L76634)
+- [`document.netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L76633)
 
   Return the current sequence of directories in the internal global plugin path list encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L76634):**
+  **Call shape [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L76633):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
@@ -757,7 +757,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1234)
 
-  Source: [netcdf_aux.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-223) · [LMX adapter: document.lm2:76624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76624) · [netcdf_aux.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-233) · [LMX adapter: document.lm2:76624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76624)
+  Source: [netcdf_aux.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-223) · [LMX adapter: document.lm2:76623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76623) · [netcdf_aux.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-233) · [LMX adapter: document.lm2:76623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a77d01cf8e3b8ba1).
 
@@ -765,7 +765,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L77544)
+- [`document.netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L77543)
 
   Return the length (as in strlen) of the current plugin path directories encoded as a string.
 
@@ -773,7 +773,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   length of the string encoded plugin path or -1 if failed.
 
-  **Call shape [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L77544):**
+  **Call shape [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L77543):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -794,7 +794,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1204)
 
-  Source: [daux.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1196) · [netcdf_aux.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-214) · [LMX adapter: document.lm2:77523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77523)
+  Source: [daux.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1196) · [netcdf_aux.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-214) · [LMX adapter: document.lm2:77522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0a93cb48c4b246cc).
 
@@ -802,13 +802,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L70639)
+- [`document.netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L70638)
 
   Set the current sequence of directories in the internal global plugin path list to the sequence of directories encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L70639):**
+  **Call shape [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L70638):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
@@ -816,7 +816,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1266)
 
-  Source: [netcdf_aux.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-235) · [LMX adapter: document.lm2:70629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70629) · [netcdf_aux.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-246) · [LMX adapter: document.lm2:70629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70629)
+  Source: [netcdf_aux.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-235) · [LMX adapter: document.lm2:70628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70628) · [netcdf_aux.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-246) · [LMX adapter: document.lm2:70628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ee186aa57537b40).
 
@@ -824,7 +824,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L77362)
+- [`document.netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L77361)
 
   Concatenate a vector of directories with the separator between. This is more-or-less the inverse of the ncaux_plugin_path_parse function
 
@@ -838,7 +838,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L77362):**
+  **Call shape [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L77361):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
@@ -857,7 +857,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [daux.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1062)
 
-  Source: [netcdf_aux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-140) · [LMX adapter: document.lm2:77347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77347) · [netcdf_aux.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-164) · [LMX adapter: document.lm2:77347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77347)
+  Source: [netcdf_aux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-140) · [LMX adapter: document.lm2:77346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77346) · [netcdf_aux.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-164) · [LMX adapter: document.lm2:77346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f3f41bd215d6c6b1).
 
@@ -865,9 +865,9 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L94204)
+- [`document.netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L94203)
 
-  **Call shape [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L94204):**
+  **Call shape [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L94203):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
@@ -875,7 +875,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [file.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2284)
 
-  Source: [pnetcdf.h.in:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-930) · [LMX adapter: document.lm2:94194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94194) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
+  Source: [pnetcdf.h.in:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-930) · [LMX adapter: document.lm2:94193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94193) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_38c63cb5ea014fc3).
 
@@ -883,11 +883,11 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71073)
+- [`document.netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71072)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71073):**
+  **Call shape [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71072):**
 
   ```lm2
   document.netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
@@ -895,7 +895,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   **C implementation:** [dv2i.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1373)
 
-  Source: [dv2i.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1359) · [netcdf.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2145) · [LMX adapter: document.lm2:71023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71023)
+  Source: [dv2i.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1359) · [netcdf.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2145) · [LMX adapter: document.lm2:71022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7bcfe96656534401).
 
@@ -914,13 +914,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dimid`, `lenp`, `idp`, `len`, `dimidsp`, `unlimdimidp`, `dimids`, `ndims` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 
-- [`document.netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76885)
+- [`document.netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76884)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76885):**
+  **Call shape [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76884):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -928,7 +928,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dnotnc4.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-687)
 
-  Source: [dnotnc4.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-675) · [netcdf_dispatch.h.in:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-228) · [LMX adapter: document.lm2:76873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76873)
+  Source: [dnotnc4.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-675) · [netcdf_dispatch.h.in:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-228) · [LMX adapter: document.lm2:76872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af37fe006abf7a3c).
 
@@ -936,13 +936,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70954)
+- [`document.netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70953)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70954):**
+  **Call shape [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70953):**
 
   ```lm2
   document.netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
@@ -950,7 +950,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dreadonly.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-79)
 
-  Source: [dreadonly.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-67) · [netcdf_dispatch.h.in:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-182) · [LMX adapter: document.lm2:70941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70941)
+  Source: [dreadonly.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-67) · [netcdf_dispatch.h.in:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-182) · [LMX adapter: document.lm2:70940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9447a924fe72ca1d).
 
@@ -958,13 +958,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70984)
+- [`document.netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70983)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70984):**
+  **Call shape [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70983):**
 
   ```lm2
   document.netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
@@ -972,7 +972,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dreadonly.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-95)
 
-  Source: [dreadonly.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-84) · [netcdf_dispatch.h.in:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-183) · [LMX adapter: document.lm2:70974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70974)
+  Source: [dreadonly.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-84) · [netcdf_dispatch.h.in:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-183) · [LMX adapter: document.lm2:70973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_507b30d7d43f08ce).
 
@@ -980,11 +980,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L93699)
+- [`document.netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L93698)
 
   Returns the metadata of a given dimension, specified by its ID, 'dimid', including its name and size. Note users should not alter the contents of character string pointed by 'name'.
 
-  **Call shape [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L93699):**
+  **Call shape [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L93698):**
 
   ```lm2
   document.netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_size)
@@ -992,7 +992,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [cdl_header_parser.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-835)
 
-  Source: [cdl_header_parser.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-831) · [pnetcdf.h.in:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4590) · [LMX adapter: document.lm2:93686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93686)
+  Source: [cdl_header_parser.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-831) · [pnetcdf.h.in:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4590) · [LMX adapter: document.lm2:93685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93685)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d217e7ccc79f85f5).
 
@@ -1000,7 +1000,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70969)
+- [`document.netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70968)
 
   Begin _dim
 
@@ -1033,7 +1033,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70969):**
+  **Call shape [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L70968):**
 
   ```lm2
   document.netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
@@ -1060,7 +1060,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-121)
 
-  Source: [ddim.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-67) · [netcdf.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1095) · [LMX adapter: document.lm2:70941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70941)
+  Source: [ddim.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-67) · [netcdf.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1095) · [LMX adapter: document.lm2:70940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e5e7d16ab9e1475).
 
@@ -1068,7 +1068,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L75015)
+- [`document.netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L75014)
 
   Find the name and length of a dimension.
 
@@ -1099,7 +1099,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L75015):**
+  **Call shape [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L75014):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -1121,7 +1121,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-216)
 
-  Source: [ddim.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-161) · [netcdf.h:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1104) · [LMX adapter: document.lm2:74998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74998)
+  Source: [ddim.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-161) · [netcdf.h:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1104) · [LMX adapter: document.lm2:74997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1ff737fffd18c663).
 
@@ -1129,7 +1129,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L70871)
+- [`document.netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L70870)
 
   Find the ID of a dimension from the name.
 
@@ -1137,7 +1137,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Not a valid ID.
   ::NC_EBADDIM Invalid dimension ID.
 
-  **Call shape [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L70871):**
+  **Call shape [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L70870):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
@@ -1155,7 +1155,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-152)
 
-  Source: [ddim.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-130) · [netcdf.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1101) · [LMX adapter: document.lm2:70859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70859)
+  Source: [ddim.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-130) · [netcdf.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1101) · [LMX adapter: document.lm2:70858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f95cea5fd37bbe92).
 
@@ -1163,14 +1163,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76901)
+- [`document.netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76900)
 
   Find all dimids for a location. This finds all dimensions in a group, or any of its parents.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76901):**
+  **Call shape [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L76900):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
@@ -1178,7 +1178,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dgroup.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-226)
 
-  Source: [dgroup.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-215) · [netcdf.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-705) · [LMX adapter: document.lm2:76889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76889)
+  Source: [dgroup.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-215) · [netcdf.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-705) · [LMX adapter: document.lm2:76888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_acfc975fd2a3b7f1).
 
@@ -1186,7 +1186,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L75431)
+- [`document.netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L75430)
 
   Find the length of a dimension.
 
@@ -1217,7 +1217,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L75431):**
+  **Call shape [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L75430):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -1252,7 +1252,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-467)
 
-  Source: [ddim.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-419) · [netcdf.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1110) · [LMX adapter: document.lm2:75420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75420)
+  Source: [ddim.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-419) · [netcdf.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1110) · [LMX adapter: document.lm2:75419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_23dfbdd1c1a18237).
 
@@ -1260,7 +1260,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L74915)
+- [`document.netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L74914)
 
   Find out the name of a dimension.
 
@@ -1291,7 +1291,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L74915):**
+  **Call shape [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L74914):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
@@ -1310,7 +1310,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-409)
 
-  Source: [ddim.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-359) · [netcdf.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1107) · [LMX adapter: document.lm2:74901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74901)
+  Source: [ddim.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-359) · [netcdf.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1107) · [LMX adapter: document.lm2:74900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b5ac0c795e290872).
 
@@ -1318,14 +1318,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L76757)
+- [`document.netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L76756)
 
   Find the ID of the unlimited dimension.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L76757):**
+  **Call shape [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L76756):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1344,7 +1344,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-350)
 
-  Source: [ddim.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-327) · [netcdf.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1081) · [LMX adapter: document.lm2:76746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76746)
+  Source: [ddim.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-327) · [netcdf.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1081) · [LMX adapter: document.lm2:76745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5a931a36b0346fd9).
 
@@ -1352,7 +1352,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L76854)
+- [`document.netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L76853)
 
   The next function is for NetCDF-4 only
 
@@ -1389,7 +1389,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
         if (nunlimdims_in != 2 || unlimdimid_in[0] != 0 || unlimdimid_in[1] != 1) ERR;
   ```
 
-  **Call shape [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L76854):**
+  **Call shape [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L76853):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
@@ -1420,7 +1420,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dvarinq.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-673)
 
-  Source: [dvarinq.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-608) · [netcdf.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1083) · [LMX adapter: document.lm2:76837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76837)
+  Source: [dvarinq.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-608) · [netcdf.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1083) · [LMX adapter: document.lm2:76836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76836)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_10452ccd88de5671).
 
@@ -1428,7 +1428,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L75086)
+- [`document.netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L75085)
 
   Learn the dimension IDs associated with a variable.
 
@@ -1436,7 +1436,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L75086):**
+  **Call shape [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L75085):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1444,7 +1444,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dvarinq.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-225)
 
-  Source: [dvarinq.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-207) · [netcdf.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1262) · [LMX adapter: document.lm2:75075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75075)
+  Source: [dvarinq.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-207) · [netcdf.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1262) · [LMX adapter: document.lm2:75074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d7116352207c3952).
 
@@ -1452,7 +1452,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70997)
+- [`document.netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70996)
 
   Rename a dimension.
 
@@ -1485,7 +1485,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70997):**
+  **Call shape [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L70996):**
 
   ```lm2
   document.netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
@@ -1516,7 +1516,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [ddim.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-285)
 
-  Source: [ddim.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-225) · [netcdf.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1113) · [LMX adapter: document.lm2:70974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70974)
+  Source: [ddim.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-225) · [netcdf.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1113) · [LMX adapter: document.lm2:70973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_340875e933582206).
 
@@ -1524,11 +1524,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L70671)
+- [`document.netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L70670)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L70671):**
+  **Call shape [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L70670):**
 
   ```lm2
   document.netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
@@ -1536,7 +1536,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dv2i.c:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-726)
 
-  Source: [dv2i.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-711) · [netcdf.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2069) · [LMX adapter: document.lm2:70661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70661)
+  Source: [dv2i.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-711) · [netcdf.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2069) · [LMX adapter: document.lm2:70660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76001eb823c0d983).
 
@@ -1544,11 +1544,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L70618)
+- [`document.netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L70617)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L70618):**
+  **Call shape [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L70617):**
 
   ```lm2
   document.netcdf\netcdf\ncdimid(input_ncid input_name)
@@ -1556,7 +1556,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dv2i.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-761)
 
-  Source: [dv2i.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-748) · [netcdf.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2072) · [LMX adapter: document.lm2:70610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70610)
+  Source: [dv2i.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-748) · [netcdf.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2072) · [LMX adapter: document.lm2:70609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da7b0194b430fe69).
 
@@ -1564,11 +1564,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L74959)
+- [`document.netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L74958)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L74959):**
+  **Call shape [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L74958):**
 
   ```lm2
   document.netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
@@ -1576,7 +1576,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dv2i.c:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-788)
 
-  Source: [dv2i.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-773) · [netcdf.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2075) · [LMX adapter: document.lm2:74948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74948)
+  Source: [dv2i.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-773) · [netcdf.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2075) · [LMX adapter: document.lm2:74947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db0ec307a8912372).
 
@@ -1584,11 +1584,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71005)
+- [`document.netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71004)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71005):**
+  **Call shape [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71004):**
 
   ```lm2
   document.netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
@@ -1596,7 +1596,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dv2i.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-825)
 
-  Source: [dv2i.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-811) · [netcdf.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2078) · [LMX adapter: document.lm2:70974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70974)
+  Source: [dv2i.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-811) · [netcdf.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2078) · [LMX adapter: document.lm2:70973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f899902f4a83870e).
 
@@ -1604,11 +1604,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L78949)
+- [`document.netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L78948)
 
   Begin Define Mode Functions
 
-  **Call shape [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L78949):**
+  **Call shape [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L78948):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_def_dim(input_ncid input_name input_len input_idp)
@@ -1616,7 +1616,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-23)
 
-  Source: [pnetcdf.h.in:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-808) · [LMX adapter: document.lm2:78937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78937) · [pnetcdf.h.in:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-811) · [LMX adapter: document.lm2:78937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78937)
+  Source: [pnetcdf.h.in:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-808) · [LMX adapter: document.lm2:78936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78936) · [pnetcdf.h.in:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-811) · [LMX adapter: document.lm2:78936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c4267a96b0062c6).
 
@@ -1624,9 +1624,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82103)
+- [`document.netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82102)
 
-  **Call shape [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82103):**
+  **Call shape [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82102):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -1634,7 +1634,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-193)
 
-  Source: [pnetcdf.h.in:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-866) · [LMX adapter: document.lm2:82093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82093) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
+  Source: [pnetcdf.h.in:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-866) · [LMX adapter: document.lm2:82092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82092) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bac128a63afcf374).
 
@@ -1642,9 +1642,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L78984)
+- [`document.netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L78983)
 
-  **Call shape [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L78984):**
+  **Call shape [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L78983):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
@@ -1652,7 +1652,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-171)
 
-  Source: [pnetcdf.h.in:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-863) · [LMX adapter: document.lm2:78975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78975) · [dimension.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-168)
+  Source: [pnetcdf.h.in:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-863) · [LMX adapter: document.lm2:78974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78974) · [dimension.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d2045b7890a80e19).
 
@@ -1660,11 +1660,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81980)
+- [`document.netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81979)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81980):**
+  **Call shape [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81979):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -1672,7 +1672,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-224)
 
-  Source: [dimension.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-222) · [pnetcdf.h.in:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-872) · [LMX adapter: document.lm2:81971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81971)
+  Source: [dimension.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-222) · [pnetcdf.h.in:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-872) · [LMX adapter: document.lm2:81970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d735dc383d14dcd4).
 
@@ -1680,9 +1680,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L82057)
+- [`document.netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L82056)
 
-  **Call shape [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L82057):**
+  **Call shape [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L82056):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_dimname(input_ncid input_dimid input_name)
@@ -1690,7 +1690,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-214)
 
-  Source: [pnetcdf.h.in:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-869) · [LMX adapter: document.lm2:82049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82049) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
+  Source: [pnetcdf.h.in:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-869) · [LMX adapter: document.lm2:82048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82048) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a9c22d12ff2728bb).
 
@@ -1698,11 +1698,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L94189)
+- [`document.netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L94188)
 
   ----< ncmpi_inq_unlimdim() >-----------------------------------------------
 
-  **Call shape [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L94189):**
+  **Call shape [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L94188):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1710,7 +1710,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [file.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2272)
 
-  Source: [file.c:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2270) · [pnetcdf.h.in:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-860) · [LMX adapter: document.lm2:94181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94181)
+  Source: [file.c:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2270) · [pnetcdf.h.in:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-860) · [LMX adapter: document.lm2:94180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea91c410cd862f36).
 
@@ -1718,9 +1718,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L88644)
+- [`document.netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L88643)
 
-  **Call shape [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L88644):**
+  **Call shape [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L88643):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1728,7 +1728,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [variable.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-436)
 
-  Source: [pnetcdf.h.in:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-891) · [LMX adapter: document.lm2:88636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88636) · [variable.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-433)
+  Source: [pnetcdf.h.in:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-891) · [LMX adapter: document.lm2:88635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88635) · [variable.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed6b17b4bb4922af).
 
@@ -1736,9 +1736,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79095)
+- [`document.netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79094)
 
-  **Call shape [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79095):**
+  **Call shape [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79094):**
 
   ```lm2
   document.netcdf\pnetcdf\ncmpi_rename_dim(input_ncid input_dimid input_name)
@@ -1746,7 +1746,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   **C implementation:** [dimension.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fdimension.c&lang=en#line-234)
 
-  Source: [pnetcdf.h.in:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-818) · [LMX adapter: document.lm2:79087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79087) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
+  Source: [pnetcdf.h.in:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-818) · [LMX adapter: document.lm2:79086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79086) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d14f76aa6740801d).
 
@@ -1766,13 +1766,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 | `size`, `sizep`, `id`, `nelems`, `nelemsp`, `preemption`, `preemptionp`, `threshold` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `info`, `thresholdp`, `alignmentp`, `mode`, `ncidp`, `mem` | Current-alignment outputs, open mode and file-ID result; mem describes in-memory input, and info supplies parallel-open settings. |
 
-- [`document.netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77160)
+- [`document.netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77159)
 
   No-op for filter availability check. Always returns NC_ENOFILTER.
 
   **Result:** ::NC_ENOFILTER No filter available.
 
-  **Call shape [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77160):**
+  **Call shape [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77159):**
 
   ```lm2
   document.netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
@@ -1780,7 +1780,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dnotnc4.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-157)
 
-  Source: [dnotnc4.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-147) · [netcdf_dispatch.h.in:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-194) · [LMX adapter: document.lm2:77151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77151)
+  Source: [dnotnc4.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-147) · [netcdf_dispatch.h.in:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-194) · [LMX adapter: document.lm2:77150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_feeadc2aedcec297).
 
@@ -1788,7 +1788,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L76593)
+- [`document.netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L76592)
 
   Close memory file and return the final memory state
 
@@ -1826,7 +1826,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L76593):**
+  **Call shape [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L76592):**
 
   ```lm2
   document.netcdf\netcdf\nc_close_memio(input_ncid input_info)
@@ -1834,7 +1834,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dfile.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1389)
 
-  Source: [dfile.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1346) · [netcdf_mem.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-43) · [LMX adapter: document.lm2:76580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76580)
+  Source: [dfile.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1346) · [netcdf_mem.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-43) · [LMX adapter: document.lm2:76579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d08bc35e06f48d4e).
 
@@ -1842,14 +1842,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L77671)
+- [`document.netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L77670)
 
   Get the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L77671):**
+  **Call shape [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L77670):**
 
   ```lm2
   document.netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
@@ -1869,7 +1869,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [ddispatch.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-386)
 
-  Source: [ddispatch.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-368) · [netcdf.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-636) · [LMX adapter: document.lm2:77663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77663)
+  Source: [ddispatch.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-368) · [netcdf.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-636) · [LMX adapter: document.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0588944245a3d8da).
 
@@ -1877,13 +1877,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77377)
+- [`document.netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77376)
 
   Get the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77377):**
+  **Call shape [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77376):**
 
   ```lm2
   document.netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
@@ -1901,7 +1901,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [nc4cache.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-95)
 
-  Source: [nc4cache.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-77) · [netcdf.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1034) · [LMX adapter: document.lm2:77367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77367)
+  Source: [nc4cache.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-77) · [netcdf.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1034) · [LMX adapter: document.lm2:77366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2a6fb5f72a644fa5).
 
@@ -1909,13 +1909,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77707)
+- [`document.netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77706)
 
   Get the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77707):**
+  **Call shape [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77706):**
 
   ```lm2
   document.netcdf\netcdf\nc_get_meta_block_size(input_sizep)
@@ -1934,7 +1934,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [ddispatch.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-464)
 
-  Source: [ddispatch.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-450) · [netcdf.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-644) · [LMX adapter: document.lm2:77699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77699)
+  Source: [ddispatch.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-450) · [netcdf.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-644) · [LMX adapter: document.lm2:77698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77698)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_509d295909f9df1d).
 
@@ -1942,14 +1942,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L76742)
+- [`document.netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L76741)
 
   Learn base PE.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L76742):**
+  **Call shape [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L76741):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
@@ -1966,7 +1966,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dfile.c:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1527)
 
-  Source: [dfile.c:1512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1512) · [netcdf.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1987) · [LMX adapter: document.lm2:76733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76733)
+  Source: [dfile.c:1512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1512) · [netcdf.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1987) · [LMX adapter: document.lm2:76732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76732)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8827463b4d15fc24).
 
@@ -1974,7 +1974,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77169)
+- [`document.netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77168)
 
   See if filter is available
 
@@ -1982,7 +1982,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   NC_EBADID if ncid is invalid
   NC_ENOFILTER if filter is not available.
 
-  **Call shape [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77169):**
+  **Call shape [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L77168):**
 
   ```lm2
   document.netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
@@ -1999,7 +1999,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dfilter.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-209)
 
-  Source: [dfilter.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-195) · [netcdf_filter.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-97) · [LMX adapter: document.lm2:77151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77151)
+  Source: [dfilter.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-195) · [netcdf_filter.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=en#line-97) · [LMX adapter: document.lm2:77150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cff2cfe399a5d19a).
 
@@ -2007,7 +2007,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70224)
+- [`document.netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70223)
 
   Alternative to nc_open_mem with extended capabilities See docs/inmemory.md
 
@@ -2043,7 +2043,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70224):**
+  **Call shape [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70223):**
 
   ```lm2
   document.netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
@@ -2051,7 +2051,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dfile.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-871)
 
-  Source: [dfile.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-822) · [netcdf_mem.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-38) · [LMX adapter: document.lm2:70207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70207)
+  Source: [dfile.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-822) · [netcdf_mem.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-38) · [LMX adapter: document.lm2:70206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84d78c272ed4270f).
 
@@ -2059,14 +2059,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70028)
+- [`document.netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70027)
 
   Set the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70028):**
+  **Call shape [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70027):**
 
   ```lm2
   document.netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
@@ -2116,7 +2116,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [ddispatch.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-359)
 
-  Source: [ddispatch.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-312) · [netcdf.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-632) · [LMX adapter: document.lm2:70020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70020)
+  Source: [ddispatch.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-312) · [netcdf.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-632) · [LMX adapter: document.lm2:70019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fac1dc020b16d9c4).
 
@@ -2124,14 +2124,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L69861)
+- [`document.netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L69860)
 
   Sets base processing element (ignored).
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L69861):**
+  **Call shape [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L69860):**
 
   ```lm2
   document.netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
@@ -2148,7 +2148,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dfile.c:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1551)
 
-  Source: [dfile.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1536) · [netcdf.h:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1984) · [LMX adapter: document.lm2:69853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69853)
+  Source: [dfile.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1536) · [netcdf.h:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1984) · [LMX adapter: document.lm2:69852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24a55a77eead9bfb).
 
@@ -2156,14 +2156,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77497)
+- [`document.netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77496)
 
   Set the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Bad preemption.
 
-  **Call shape [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77497):**
+  **Call shape [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L77496):**
 
   ```lm2
   document.netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
@@ -2195,7 +2195,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [nc4cache.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-66)
 
-  Source: [nc4cache.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-16) · [netcdf.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1030) · [LMX adapter: document.lm2:77477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77477)
+  Source: [nc4cache.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-16) · [netcdf.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1030) · [LMX adapter: document.lm2:77476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5e31e3fae1c95fd).
 
@@ -2203,13 +2203,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77751)
+- [`document.netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77750)
 
   Set the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77751):**
+  **Call shape [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L77750):**
 
   ```lm2
   document.netcdf\netcdf\nc_set_meta_block_size(input_size)
@@ -2264,7 +2264,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [ddispatch.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-442)
 
-  Source: [ddispatch.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-405) · [netcdf.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-640) · [LMX adapter: document.lm2:77744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77744)
+  Source: [ddispatch.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-405) · [netcdf.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-640) · [LMX adapter: document.lm2:77743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d464f50b7e6f1ea).
 
@@ -2272,14 +2272,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L69787)
+- [`document.netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L69786)
 
   Show the netCDF library's in-memory metadata for a file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L69787):**
+  **Call shape [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L69786):**
 
   ```lm2
   document.netcdf\netcdf\nc_show_metadata(input_ncid)
@@ -2287,7 +2287,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [dgroup.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-333)
 
-  Source: [dgroup.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-325) · [netcdf.h:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1953) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
+  Source: [dgroup.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-325) · [netcdf.h:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1953) · [LMX adapter: document.lm2:69732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69732)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c4d7a645dd224365).
 
@@ -2295,9 +2295,9 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L76987)
+- [`document.netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L76986)
 
-  **Call shape [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L76987):**
+  **Call shape [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L76986):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
@@ -2305,7 +2305,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [daux.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-209)
 
-  Source: [daux.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-204) · [netcdf_aux.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-85) · [LMX adapter: document.lm2:76980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76980)
+  Source: [daux.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-204) · [netcdf_aux.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-85) · [LMX adapter: document.lm2:76979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72273e0825b2e34f).
 
@@ -2313,11 +2313,11 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L77417)
+- [`document.netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L77416)
 
   This function implements the 8-byte conversion algorithms for HDF5 Before calling *nc_def_var_filter* (unless *NC_parsefilterspec* was used), the client must call this function with the decode argument set to 0. Inside the filter code, this function should be called with the decode argument set to 1.
 
-  **Call shape [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L77417):**
+  **Call shape [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L77416):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
@@ -2334,7 +2334,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [daux.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-401)
 
-  Source: [daux.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-388) · [netcdf_aux.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-73) · [LMX adapter: document.lm2:77407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77407)
+  Source: [daux.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-388) · [netcdf_aux.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-73) · [LMX adapter: document.lm2:77406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_42104e179737e248).
 
@@ -2342,9 +2342,9 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L77739)
+- [`document.netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L77738)
 
-  **Call shape [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L77739):**
+  **Call shape [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L77738):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_h5filterspec_free(input_f)
@@ -2352,7 +2352,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   **C implementation:** [daux.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-643)
 
-  Source: [netcdf_aux.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-72) · [LMX adapter: document.lm2:77734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77734)
+  Source: [netcdf_aux.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-72) · [LMX adapter: document.lm2:77733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_738a2f517956e1e0).
 
@@ -2386,9 +2386,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L77330)
+- [`document.netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L77329)
 
-  **Call shape [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L77330):**
+  **Call shape [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L77329):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
@@ -2396,7 +2396,7 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   **C implementation:** [daux.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-126)
 
-  Source: [netcdf_aux.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-96) · [LMX adapter: document.lm2:77317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77317)
+  Source: [netcdf_aux.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-96) · [LMX adapter: document.lm2:77316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_19e39dddf48a17da).
 
@@ -2404,9 +2404,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L76328)
+- [`document.netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L76327)
 
-  **Call shape [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L76328):**
+  **Call shape [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L76327):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
@@ -2414,7 +2414,7 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   **C implementation:** [daux.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-960)
 
-  Source: [netcdf_aux.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-54) · [LMX adapter: document.lm2:76314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76314)
+  Source: [netcdf_aux.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-54) · [LMX adapter: document.lm2:76313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5f90b7e05bef961).
 
@@ -2422,11 +2422,11 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L70527)
+- [`document.netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L70526)
 
   Wrappers to export selected functions from libnetcdf
 
-  **Call shape [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L70527):**
+  **Call shape [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L70526):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
@@ -2434,7 +2434,7 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   **C implementation:** [daux.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-866)
 
-  Source: [daux.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-863) · [netcdf_aux.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-76) · [LMX adapter: document.lm2:70517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70517)
+  Source: [daux.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-863) · [netcdf_aux.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-76) · [LMX adapter: document.lm2:70516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14f2615eb49721b1).
 
@@ -2442,9 +2442,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L70578)
+- [`document.netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L70577)
 
-  **Call shape [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L70578):**
+  **Call shape [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L70577):**
 
   ```lm2
   document.netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
@@ -2452,7 +2452,7 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   **C implementation:** [daux.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-880)
 
-  Source: [netcdf_aux.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-79) · [LMX adapter: document.lm2:70569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70569)
+  Source: [netcdf_aux.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-79) · [LMX adapter: document.lm2:70568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c76db778a1f93c33).
 
@@ -2460,17 +2460,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L77616)
+- [`document.netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L77615)
 
-  **Call shape [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L77616):**
+  **Call shape [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L77615):**
 
   ```lm2
   document.netcdf\netcdf\vlistexpand(input_l)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-95) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  **Implementation in header:** [netcdf_vutils.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-95) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
-  Source: [netcdf_vutils.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-40) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  Source: [netcdf_vutils.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-40) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5719671dd8dbbeed).
 
@@ -2478,17 +2478,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L77608)
+- [`document.netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L77607)
 
-  **Call shape [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L77608):**
+  **Call shape [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L77607):**
 
   ```lm2
   document.netcdf\netcdf\vlistfirst(input_l)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-132) · [LMX adapter: document.lm2:77603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77603)
+  **Implementation in header:** [netcdf_vutils.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-132) · [LMX adapter: document.lm2:77602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77602)
 
-  Source: [netcdf_vutils.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-43) · [LMX adapter: document.lm2:77603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77603)
+  Source: [netcdf_vutils.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-43) · [LMX adapter: document.lm2:77602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6c2856cbdb1fcd5).
 
@@ -2496,17 +2496,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L77621)
+- [`document.netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L77620)
 
-  **Call shape [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L77621):**
+  **Call shape [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L77620):**
 
   ```lm2
   document.netcdf\netcdf\vlistfree(input_l)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-87) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  **Implementation in header:** [netcdf_vutils.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-87) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
-  Source: [netcdf_vutils.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-39) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  Source: [netcdf_vutils.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-39) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4b8583f265ae9656).
 
@@ -2514,17 +2514,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L77626)
+- [`document.netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L77625)
 
-  **Call shape [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L77626):**
+  **Call shape [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L77625):**
 
   ```lm2
   document.netcdf\netcdf\vlistfreeall(input_l)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-174) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  **Implementation in header:** [netcdf_vutils.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-174) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
-  Source: [netcdf_vutils.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-46) · [LMX adapter: document.lm2:77612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
+  Source: [netcdf_vutils.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-46) · [LMX adapter: document.lm2:77611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b9a04dabbb2dc566).
 
@@ -2532,17 +2532,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L77192)
+- [`document.netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L77191)
 
-  **Call shape [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L77192):**
+  **Call shape [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L77191):**
 
   ```lm2
   document.netcdf\netcdf\vlistget(input_l input_index)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-115) · [LMX adapter: document.lm2:77185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77185)
+  **Implementation in header:** [netcdf_vutils.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-115) · [LMX adapter: document.lm2:77184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77184)
 
-  Source: [netcdf_vutils.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-41) · [LMX adapter: document.lm2:77185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77185)
+  Source: [netcdf_vutils.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-41) · [LMX adapter: document.lm2:77184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c3dc5c0526ad8445).
 
@@ -2550,17 +2550,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L77216)
+- [`document.netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L77215)
 
-  **Call shape [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L77216):**
+  **Call shape [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L77215):**
 
   ```lm2
   document.netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-145) · [LMX adapter: document.lm2:77208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77208)
+  **Implementation in header:** [netcdf_vutils.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-145) · [LMX adapter: document.lm2:77207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77207)
 
-  Source: [netcdf_vutils.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-44) · [LMX adapter: document.lm2:77208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77208)
+  Source: [netcdf_vutils.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-44) · [LMX adapter: document.lm2:77207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea16cc0be2a84f21).
 
@@ -2568,19 +2568,19 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L77553)
+- [`document.netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L77552)
 
   Forward
 
-  **Call shape [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L77553):**
+  **Call shape [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L77552):**
 
   ```lm2
   document.netcdf\netcdf\vlistnew()
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-77) · [LMX adapter: document.lm2:77547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77547)
+  **Implementation in header:** [netcdf_vutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-77) · [LMX adapter: document.lm2:77546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77546)
 
-  Source: [netcdf_vutils.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-37) · [LMX adapter: document.lm2:77547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77547) · [netcdf_vutils.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-38) · [LMX adapter: document.lm2:77547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77547)
+  Source: [netcdf_vutils.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-37) · [LMX adapter: document.lm2:77546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77546) · [netcdf_vutils.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-38) · [LMX adapter: document.lm2:77546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24dd40c8bff6cc62).
 
@@ -2588,17 +2588,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L77180)
+- [`document.netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L77179)
 
-  **Call shape [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L77180):**
+  **Call shape [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L77179):**
 
   ```lm2
   document.netcdf\netcdf\vlistpush(input_l input_elem)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-123) · [LMX adapter: document.lm2:77174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77174)
+  **Implementation in header:** [netcdf_vutils.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-123) · [LMX adapter: document.lm2:77173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77173)
 
-  Source: [netcdf_vutils.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-42) · [LMX adapter: document.lm2:77174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77174)
+  Source: [netcdf_vutils.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-42) · [LMX adapter: document.lm2:77173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_926620eb57bfc2e1).
 
@@ -2606,17 +2606,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L77203)
+- [`document.netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L77202)
 
-  **Call shape [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L77203):**
+  **Call shape [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L77202):**
 
   ```lm2
   document.netcdf\netcdf\vlistremove(input_l input_pos)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-159) · [LMX adapter: document.lm2:77196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77196)
+  **Implementation in header:** [netcdf_vutils.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-159) · [LMX adapter: document.lm2:77195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77195)
 
-  Source: [netcdf_vutils.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-45) · [LMX adapter: document.lm2:77196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77196)
+  Source: [netcdf_vutils.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-45) · [LMX adapter: document.lm2:77195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_13977f82cee124a3).
 
@@ -2624,17 +2624,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L77227)
+- [`document.netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L77226)
 
-  **Call shape [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L77227):**
+  **Call shape [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L77226):**
 
   ```lm2
   document.netcdf\netcdf\vsappend(input_vs input_elem)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-242) · [LMX adapter: document.lm2:77221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77221)
+  **Implementation in header:** [netcdf_vutils.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-242) · [LMX adapter: document.lm2:77220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77220)
 
-  Source: [netcdf_vutils.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-51) · [LMX adapter: document.lm2:77221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77221)
+  Source: [netcdf_vutils.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-51) · [LMX adapter: document.lm2:77220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fd9e4e78ff86de1e).
 
@@ -2642,17 +2642,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L77240)
+- [`document.netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L77239)
 
-  **Call shape [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L77240):**
+  **Call shape [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L77239):**
 
   ```lm2
   document.netcdf\netcdf\vsappendn(input_vs input_elem input_n)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-222) · [LMX adapter: document.lm2:77232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77232)
+  **Implementation in header:** [netcdf_vutils.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-222) · [LMX adapter: document.lm2:77231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77231)
 
-  Source: [netcdf_vutils.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-50) · [LMX adapter: document.lm2:77232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77232)
+  Source: [netcdf_vutils.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-50) · [LMX adapter: document.lm2:77231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87ea651f35fc039f).
 
@@ -2660,17 +2660,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L77636)
+- [`document.netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L77635)
 
-  **Call shape [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L77636):**
+  **Call shape [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L77635):**
 
   ```lm2
   document.netcdf\netcdf\vsclone(input_vs)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-384) · [LMX adapter: document.lm2:77631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77631)
+  **Implementation in header:** [netcdf_vutils.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-384) · [LMX adapter: document.lm2:77630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77630)
 
-  Source: [netcdf_vutils.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-59) · [LMX adapter: document.lm2:77631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77631)
+  Source: [netcdf_vutils.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-59) · [LMX adapter: document.lm2:77630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6270f0a19da664c1).
 
@@ -2678,17 +2678,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L77653)
+- [`document.netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L77652)
 
-  **Call shape [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L77653):**
+  **Call shape [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L77652):**
 
   ```lm2
   document.netcdf\netcdf\vsexpand(input_vs)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-201) · [LMX adapter: document.lm2:77649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
+  **Implementation in header:** [netcdf_vutils.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-201) · [LMX adapter: document.lm2:77648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77648)
 
-  Source: [netcdf_vutils.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-49) · [LMX adapter: document.lm2:77649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
+  Source: [netcdf_vutils.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-49) · [LMX adapter: document.lm2:77648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_882244810747fdac).
 
@@ -2696,17 +2696,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L77645)
+- [`document.netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L77644)
 
-  **Call shape [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L77645):**
+  **Call shape [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L77644):**
 
   ```lm2
   document.netcdf\netcdf\vsextract(input_vs)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-402) · [LMX adapter: document.lm2:77640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77640)
+  **Implementation in header:** [netcdf_vutils.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-402) · [LMX adapter: document.lm2:77639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77639)
 
-  Source: [netcdf_vutils.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-57) · [LMX adapter: document.lm2:77640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77640)
+  Source: [netcdf_vutils.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-57) · [LMX adapter: document.lm2:77639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2d8a083a160de61b).
 
@@ -2714,17 +2714,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L77658)
+- [`document.netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L77657)
 
-  **Call shape [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L77658):**
+  **Call shape [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L77657):**
 
   ```lm2
   document.netcdf\netcdf\vsfree(input_vs)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-193) · [LMX adapter: document.lm2:77649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
+  **Implementation in header:** [netcdf_vutils.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-193) · [LMX adapter: document.lm2:77648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77648)
 
-  Source: [netcdf_vutils.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-48) · [LMX adapter: document.lm2:77649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
+  Source: [netcdf_vutils.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-48) · [LMX adapter: document.lm2:77648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_180b42b8c2548ae1).
 
@@ -2732,17 +2732,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L77265)
+- [`document.netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L77264)
 
-  **Call shape [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L77265):**
+  **Call shape [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L77264):**
 
   ```lm2
   document.netcdf\netcdf\vsgetp(input_vs input_index)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-372) · [LMX adapter: document.lm2:77258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77258)
+  **Implementation in header:** [netcdf_vutils.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-372) · [LMX adapter: document.lm2:77257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77257)
 
-  Source: [netcdf_vutils.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-58) · [LMX adapter: document.lm2:77258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77258)
+  Source: [netcdf_vutils.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-58) · [LMX adapter: document.lm2:77257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db764dd8d4e55a47).
 
@@ -2750,17 +2750,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L77300)
+- [`document.netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L77299)
 
-  **Call shape [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L77300):**
+  **Call shape [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L77299):**
 
   ```lm2
   document.netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-259) · [LMX adapter: document.lm2:77290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77290)
+  **Implementation in header:** [netcdf_vutils.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-259) · [LMX adapter: document.lm2:77289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77289)
 
-  Source: [netcdf_vutils.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-52) · [LMX adapter: document.lm2:77290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77290) · [netcdf_vutils.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-253) · [LMX adapter: document.lm2:77290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77290)
+  Source: [netcdf_vutils.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-52) · [LMX adapter: document.lm2:77289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77289) · [netcdf_vutils.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-253) · [LMX adapter: document.lm2:77289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ac1f4db248178f0).
 
@@ -2768,17 +2768,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L77561)
+- [`document.netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L77560)
 
-  **Call shape [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L77561):**
+  **Call shape [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L77560):**
 
   ```lm2
   document.netcdf\netcdf\vsnew()
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-183) · [LMX adapter: document.lm2:77556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77556)
+  **Implementation in header:** [netcdf_vutils.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-183) · [LMX adapter: document.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77555)
 
-  Source: [netcdf_vutils.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-47) · [LMX adapter: document.lm2:77556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77556)
+  Source: [netcdf_vutils.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-47) · [LMX adapter: document.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_373ec333ed3118bf).
 
@@ -2786,17 +2786,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L77312)
+- [`document.netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L77311)
 
-  **Call shape [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L77312):**
+  **Call shape [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L77311):**
 
   ```lm2
   document.netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-310) · [LMX adapter: document.lm2:77305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77305)
+  **Implementation in header:** [netcdf_vutils.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-310) · [LMX adapter: document.lm2:77304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77304)
 
-  Source: [netcdf_vutils.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-53) · [LMX adapter: document.lm2:77305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77305) · [netcdf_vutils.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-305) · [LMX adapter: document.lm2:77305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77305)
+  Source: [netcdf_vutils.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-53) · [LMX adapter: document.lm2:77304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77304) · [netcdf_vutils.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-305) · [LMX adapter: document.lm2:77304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bc7e778c59af9dc7).
 
@@ -2804,17 +2804,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L77275)
+- [`document.netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L77274)
 
-  **Call shape [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L77275):**
+  **Call shape [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L77274):**
 
   ```lm2
   document.netcdf\netcdf\vssetalloc(input_vs input_newalloc)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-339) · [LMX adapter: document.lm2:77269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77269)
+  **Implementation in header:** [netcdf_vutils.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-339) · [LMX adapter: document.lm2:77268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77268)
 
-  Source: [netcdf_vutils.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-54) · [LMX adapter: document.lm2:77269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77269) · [netcdf_vutils.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-335) · [LMX adapter: document.lm2:77269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77269)
+  Source: [netcdf_vutils.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-54) · [LMX adapter: document.lm2:77268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77268) · [netcdf_vutils.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-335) · [LMX adapter: document.lm2:77268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8f4e0e45c56aebfe).
 
@@ -2822,17 +2822,17 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L77253)
+- [`document.netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L77252)
 
-  **Call shape [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L77253):**
+  **Call shape [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L77252):**
 
   ```lm2
   document.netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-360) · [LMX adapter: document.lm2:77245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77245)
+  **Implementation in header:** [netcdf_vutils.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-360) · [LMX adapter: document.lm2:77244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77244)
 
-  Source: [netcdf_vutils.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-56) · [LMX adapter: document.lm2:77245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77245)
+  Source: [netcdf_vutils.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-56) · [LMX adapter: document.lm2:77244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb4d22ed06793bf1).
 
@@ -2840,9 +2840,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L77285)
+- [`document.netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L77284)
 
-  **Call shape [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L77285):**
+  **Call shape [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L77284):**
 
   ```lm2
   document.netcdf\netcdf\vssetlength(input_vs input_newlen)
@@ -2861,9 +2861,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [netcdf_vutils.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-345) · [LMX adapter: document.lm2:77279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77279)
+  **Implementation in header:** [netcdf_vutils.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-345) · [LMX adapter: document.lm2:77278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77278)
 
-  Source: [netcdf_vutils.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-55) · [LMX adapter: document.lm2:77279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77279)
+  Source: [netcdf_vutils.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-55) · [LMX adapter: document.lm2:77278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b8767810bf7c623a).
 

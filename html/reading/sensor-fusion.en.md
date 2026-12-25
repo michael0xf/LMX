@@ -317,9 +317,9 @@ In Q16.16, x=10 and P=4 are the prediction and its variance; z=14 and R=4 are th
 
 ```lmx
 math.filter\kalman_correct(@filter @observation)
-Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+standard.assert(filter\x\errors = 0 && filter\P\errors = 0)
+standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
 The measurement exceeds the prediction by `14 − 10 = 4`. In this model the correction weight is `4 / (4 + 4) = 1/2`. Add half the discrepancy to the prediction to get `10 + 2 = 12`. The updated variance uses the same weight, `(1 − 1/2) × 4 = 2`.
@@ -352,9 +352,9 @@ q holds quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Check the same rotatio
 
 ```lmx
 angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
-Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
-Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
-Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
+standard.assert(math.fabsf(angles\angle\roll) < 0.001)
+standard.assert(math.fabsf(angles\angle\pitch) < 0.001)
+standard.assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
 ```
 
 Together the three checks confirm a 90° rotation around z under this library’s convention.
@@ -381,8 +381,8 @@ a = diag(2, 3) and b = (4, 5) are prepared in Q16.16; out is zeroed.
 
 ```lmx
 math.linear\mf16_mul(@out @a @b)
-Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
+standard.assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+standard.assert(out\data[0][0] = 8 * numeric_extra_libfixmath.one() && out\data[1][0] = 15 * numeric_extra_libfixmath.one())
 ```
 
 The checks cover the result’s dimensions, absence of errors and values (8, 15). This is a separate coordinate transformation.

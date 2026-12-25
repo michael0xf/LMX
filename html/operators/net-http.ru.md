@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18068) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
+| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18067) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
 
 ## Содержание
 
@@ -30,9 +30,9 @@ Execute продвигает разбор, а запросы состояния 
 | `s`, `parser`, `p`, `endp`, `data`, `len` | S/parser хранит состояние разбора. Execute читает len байтов data; internal_execute получает диапазон p…endp с невключённой конечной границей. |
 | `method`, `status` | Код HTTP-метода или status, для которого требуется текстовое имя. |
 
-- [`net.http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124)
+- [`net.http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18123)
 
-  **Форма вызова [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124):**
+  **Форма вызова [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18123):**
 
   ```lm2
   net.http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
@@ -40,7 +40,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [llhttp.c:10162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-10162)
 
-  Источник: [llhttp.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43) · [LMX adapter: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18115)
+  Источник: [llhttp.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43) · [LMX adapter: net.lm2:18114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f5f553635dd4a66a).
 
@@ -48,11 +48,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
+- [`net.http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18153)
 
   Анализируйте полный или частичный запрос/ответ, вызывая по пути callback пользователя.
 
-  **Форма вызова [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154):**
+  **Форма вызова [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18153):**
 
   ```lm2
   net.http\llhttp\llhttp_execute(input_parser input_data input_len)
@@ -72,7 +72,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-125)
 
-  Источник: [llhttp.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-662) · [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18143) · [llhttp.h:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-679) · [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18143)
+  Источник: [llhttp.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-662) · [LMX adapter: net.lm2:18142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18142) · [llhttp.h:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-679) · [LMX adapter: net.lm2:18142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_44faeddefb6da093).
 
@@ -99,18 +99,18 @@ Execute продвигает разбор, а запросы состояния 
           parser :net.http\llhttp\llhttp_t
           settings :net.http\llhttp\llhttp_settings_t
           net.http\llhttp_settings_init(@settings)
-          net.http\llhttp_init(@parser LlhttpNative.HTTP_REQUEST() @settings)
-          if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative.HPE_OK()
+          net.http\llhttp_init(@parser llhttp.HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @first[0] length(first)) != llhttp.HPE_OK()
               return: 1
-          if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_execute(@parser @second[0] length(second)) != llhttp.HPE_OK()
               return: 1
-          if: net.http\llhttp_get_method(@parser) != LlhttpNative.HTTP_GET()
+          if: net.http\llhttp_get_method(@parser) != llhttp.HTTP_GET()
               return: 1
           if: net.http\llhttp_get_http_major(@parser) != 1 || net.http\llhttp_get_http_minor(@parser) != 1
               return: 1
-          if: net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_finish(@parser) != llhttp.HPE_OK()
               return: 1
-          Standard\puts("http-request-in-pieces: ok")
+          standard.puts("http-request-in-pieces: ok")
           return: 0
   ```
 
@@ -118,9 +118,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.lm3&lang=ru&ref=main#line-1)
 
-- [`net.http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386)
+- [`net.http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18385)
 
-  **Форма вызова [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386):**
+  **Форма вызова [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18385):**
 
   ```lm2
   net.http\llhttp\llhttp_get_method(input_parser)
@@ -128,7 +128,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-97)
 
-  Источник: [llhttp.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-644) · [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  Источник: [llhttp.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-644) · [LMX adapter: net.lm2:18367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1dc35ecb7ae23818).
 
@@ -136,9 +136,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
+- [`net.http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18351)
 
-  **Форма вызова [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352):**
+  **Форма вызова [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18351):**
 
   ```lm2
   net.http\llhttp\llhttp_get_status_code(input_parser)
@@ -146,7 +146,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-101)
 
-  Источник: [llhttp.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-647) · [LMX adapter: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18346)
+  Источник: [llhttp.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-647) · [LMX adapter: net.lm2:18345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_64ca20ce939906db).
 
@@ -171,24 +171,24 @@ Execute продвигает разбор, а запросы состояния 
           parser :net.http\llhttp\llhttp_t
           settings :net.http\llhttp\llhttp_settings_t
           net.http\llhttp_settings_init(@settings)
-          net.http\llhttp_init(@parser LlhttpNative.HTTP_RESPONSE() @settings)
+          net.http\llhttp_init(@parser llhttp.HTTP_RESPONSE() @settings)
           size_t:
               count := length(message)
               i := 0
           while: i < count
-              if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative.HPE_OK()
+              if: net.http\llhttp_execute(@parser @message[i] 1) != llhttp.HPE_OK()
                   return: 1
               i += 1
           if: net.http\llhttp_get_status_code(@parser) != 200
               return: 1
           following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
-          if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_execute(@parser @following[0] length(following)) != llhttp.HPE_OK()
               return: 1
           if: net.http\llhttp_get_status_code(@parser) != 204
               return: 1
-          if: net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_finish(@parser) != llhttp.HPE_OK()
               return: 1
-          Standard\puts("http-chunked-response: ok")
+          standard.puts("http-chunked-response: ok")
           return: 0
   ```
 
@@ -196,11 +196,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.lm3&lang=ru&ref=main#line-1)
 
-- [`net.http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089)
+- [`net.http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18088)
 
   Возвращает текстовое имя method HTTP.
 
-  **Форма вызова [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089):**
+  **Форма вызова [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18088):**
 
   ```lm2
   net.http\llhttp\llhttp_method_name(input_method)
@@ -220,7 +220,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-218)
 
-  Источник: [llhttp.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-761) · [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18083) · [llhttp.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-763) · [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18083)
+  Источник: [llhttp.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-761) · [LMX adapter: net.lm2:18082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18082) · [llhttp.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-763) · [LMX adapter: net.lm2:18082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18082)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_ce7f75bb3e5c46ef).
 
@@ -228,11 +228,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
+- [`net.http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18099)
 
   Возвращает текстовое имя статуса HTTP.
 
-  **Форма вызова [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100):**
+  **Форма вызова [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18099):**
 
   ```lm2
   net.http\llhttp\llhttp_status_name(input_status)
@@ -240,7 +240,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-227)
 
-  Источник: [llhttp.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-765) · [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18094) · [llhttp.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-767) · [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18094)
+  Источник: [llhttp.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-765) · [LMX adapter: net.lm2:18093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18093) · [llhttp.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-767) · [LMX adapter: net.lm2:18093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_5d02424bac4b456d).
 
@@ -255,11 +255,11 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду заголовка/тела, ноль выключает его.
 
-- [`net.http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168)
+- [`net.http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18167)
 
   Включает/отключает мягкую обработку конфликтующих заголовков `Transfer-Encoding` и `Content-Length` (отключено по умолчанию).
 
-  **Форма вызова [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168):**
+  **Форма вызова [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18167):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
@@ -276,7 +276,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-246)
 
-  Источник: [llhttp.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-783) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-795) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-783) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-795) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_cc46b76c10d86535).
 
@@ -284,11 +284,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
+- [`net.http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18184)
 
   Включает/выключает свободную обработку необычных символов в значениях заголовков.
 
-  **Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185):**
+  **Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18184):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
@@ -308,7 +308,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-319)
 
-  Источник: [llhttp.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-902) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-917) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-902) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-917) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_2f65aff226b70296).
 
@@ -316,11 +316,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
+- [`net.http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18192)
 
   Включает/отключает щадящий анализ значения заголовка (отключено по умолчанию).
 
-  **Форма вызова [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193):**
+  **Форма вызова [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18192):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
@@ -337,7 +337,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-237)
 
-  Источник: [llhttp.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-769) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-780) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-769) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-780) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_a16a82699c0d314d).
 
@@ -345,11 +345,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
+- [`net.http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18218)
 
   Включает/отключает мягкую обработку фрагментов, не разделенных с помощью CRLF.
 
-  **Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219):**
+  **Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18218):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
@@ -367,7 +367,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-295)
 
-  Источник: [llhttp.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-878) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-888) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-878) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-888) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_90ba1eeeada926c5).
 
@@ -375,11 +375,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
+- [`net.http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18236)
 
   Включает/отключает мягкую обработку пробелов после размера чанка.
 
-  **Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237):**
+  **Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18236):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
@@ -410,7 +410,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-311)
 
-  Источник: [llhttp.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-890) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-900) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-890) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-900) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f59ed200d23fba79).
 
@@ -429,9 +429,9 @@ Execute продвигает разбор, а запросы состояния 
 
 `s`, `parser`, `type`, `settings` — S/parser — создаваемое, сбрасываемое или освобождаемое состояние. Type выбирает запросы, ответы либо оба вида сообщений. Settings задаёт callbacks HTTP-событий; settings_init инициализирует этот набор.
 
-- [`net.http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330)
+- [`net.http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18329)
 
-  **Форма вызова [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330):**
+  **Форма вызова [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18329):**
 
   ```lm2
   net.http\llhttp\llhttp__internal_init(input_s)
@@ -439,7 +439,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [llhttp.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-1214)
 
-  Источник: [llhttp.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42) · [LMX adapter: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
+  Источник: [llhttp.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42) · [LMX adapter: net.lm2:18323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_93d29046a33fa353).
 
@@ -447,9 +447,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
+- [`net.http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18109)
 
-  **Форма вызова [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110):**
+  **Форма вызова [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18109):**
 
   ```lm2
   net.http\llhttp\llhttp_alloc(input_type)
@@ -457,7 +457,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-71)
 
-  Источник: [llhttp.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-629) · [LMX adapter: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18105)
+  Источник: [llhttp.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-629) · [LMX adapter: net.lm2:18104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9dd697bdc2b0af17).
 
@@ -465,9 +465,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
+- [`net.http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18407)
 
-  **Форма вызова [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408):**
+  **Форма вызова [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18407):**
 
   ```lm2
   net.http\llhttp\llhttp_free(input_parser)
@@ -475,7 +475,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-77)
 
-  Источник: [llhttp.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-632) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  Источник: [llhttp.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-632) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1a45d9420e948f62).
 
@@ -483,11 +483,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
+- [`net.http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18268)
 
   Инициализируйте parser с определенным type и пользовательскими настройками.
 
-  **Форма вызова [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269):**
+  **Форма вызова [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18268):**
 
   ```lm2
   net.http\llhttp\llhttp_init(input_parser input_type input_settings)
@@ -502,7 +502,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-33)
 
-  Источник: [llhttp.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-618) · [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18258) · [llhttp.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625) · [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18258)
+  Источник: [llhttp.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-618) · [LMX adapter: net.lm2:18257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18257) · [llhttp.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625) · [LMX adapter: net.lm2:18257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_81f11b0f8196b67b).
 
@@ -510,11 +510,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
+- [`net.http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18422)
 
   Сбросьте уже инициализированный parser обратно в начальное состояние, сохранив существующий type parser, настройки callback, пользовательские данные и flag щадящего режима.
 
-  **Форма вызова [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423):**
+  **Форма вызова [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18422):**
 
   ```lm2
   net.http\llhttp\llhttp_reset(input_parser)
@@ -535,7 +535,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-110)
 
-  Источник: [llhttp.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-652) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403) · [llhttp.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-656) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  Источник: [llhttp.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-652) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402) · [llhttp.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-656) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_131c4ec415023bfc).
 
@@ -543,11 +543,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
+- [`net.http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18340)
 
   Инициализируйте object настроек
 
-  **Форма вызова [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341):**
+  **Форма вызова [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18340):**
 
   ```lm2
   net.http\llhttp\llhttp_settings_init(input_settings)
@@ -555,7 +555,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-130)
 
-  Источник: [llhttp.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-658) · [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18335) · [llhttp.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-660) · [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18335)
+  Источник: [llhttp.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-658) · [LMX adapter: net.lm2:18334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18334) · [llhttp.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-660) · [LMX adapter: net.lm2:18334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_0d0f1e482e7441f8).
 
@@ -569,11 +569,11 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` хранит ошибку разбора и её позицию. `err` выбирает текстовое имя кода; `reason` задаёт пояснение ошибки.
 
-- [`net.http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078)
+- [`net.http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18077)
 
   Возвращает текстовое имя error code
 
-  **Форма вызова [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078):**
+  **Форма вызова [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18077):**
 
   ```lm2
   net.http\llhttp\llhttp_errno_name(input_err)
@@ -581,7 +581,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-208)
 
-  Источник: [llhttp.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-757) · [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18072) · [llhttp.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-759) · [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18072)
+  Источник: [llhttp.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-757) · [LMX adapter: net.lm2:18071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18071) · [llhttp.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-759) · [LMX adapter: net.lm2:18071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e06e464571eb92f6).
 
@@ -589,11 +589,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
+- [`net.http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18318)
 
   Возвращает последнюю ошибку возврата
 
-  **Форма вызова [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319):**
+  **Форма вызова [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18318):**
 
   ```lm2
   net.http\llhttp\llhttp_get_errno(input_parser)
@@ -616,7 +616,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-188)
 
-  Источник: [llhttp.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-729) · [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18312) · [llhttp.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-731) · [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18312)
+  Источник: [llhttp.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-729) · [LMX adapter: net.lm2:18311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18311) · [llhttp.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-731) · [LMX adapter: net.lm2:18311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_8c3ca10bcbee7957).
 
@@ -643,19 +643,19 @@ Execute продвигает разбор, а запросы состояния 
           parser :net.http\llhttp\llhttp_t
           settings :net.http\llhttp\llhttp_settings_t
           net.http\llhttp_settings_init(@settings)
-          net.http\llhttp_init(@parser LlhttpNative.HTTP_REQUEST() @settings)
-          if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative.HPE_INVALID_CONTENT_LENGTH()
+          net.http\llhttp_init(@parser llhttp.HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != llhttp.HPE_INVALID_CONTENT_LENGTH()
               return: 1
-          if: net.http\llhttp_get_errno(@parser) != LlhttpNative.HPE_INVALID_CONTENT_LENGTH()
+          if: net.http\llhttp_get_errno(@parser) != llhttp.HPE_INVALID_CONTENT_LENGTH()
               return: 1
           if: net.http\llhttp_get_error_reason(@parser) = 0
               return: 1
           net.http\llhttp_reset(@parser)
-          if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_execute(@parser @good[0] length(good)) != llhttp.HPE_OK()
               return: 1
-          if: net.http\llhttp_get_errno(@parser) != LlhttpNative.HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
+          if: net.http\llhttp_get_errno(@parser) != llhttp.HPE_OK() || net.http\llhttp_finish(@parser) != llhttp.HPE_OK()
               return: 1
-          Standard\puts("http-invalid-length: ok")
+          standard.puts("http-invalid-length: ok")
           return: 0
   ```
 
@@ -663,11 +663,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.lm3&lang=ru&ref=main#line-1)
 
-- [`net.http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282)
+- [`net.http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18281)
 
   Возвращает pointer на последний проанализированный byte перед возвращенной ошибкой. pointer относится к argument `data` `llhttp_execute()`.
 
-  **Форма вызова [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282):**
+  **Форма вызова [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18281):**
 
   ```lm2
   net.http\llhttp\llhttp_get_error_pos(input_parser)
@@ -682,7 +682,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-203)
 
-  Источник: [llhttp.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-749) · [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274) · [llhttp.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-755) · [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
+  Источник: [llhttp.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-749) · [LMX adapter: net.lm2:18273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18273) · [llhttp.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-755) · [LMX adapter: net.lm2:18273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_2652da1b85bbb3c2).
 
@@ -690,11 +690,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
+- [`net.http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18288)
 
   Возвращает устное объяснение последней возвращенной ошибки.
 
-  **Форма вызова [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289):**
+  **Форма вызова [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18288):**
 
   ```lm2
   net.http\llhttp\llhttp_get_error_reason(input_parser)
@@ -709,7 +709,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-193)
 
-  Источник: [llhttp.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-733) · [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274) · [llhttp.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-739) · [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
+  Источник: [llhttp.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-733) · [LMX adapter: net.lm2:18273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18273) · [llhttp.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-739) · [LMX adapter: net.lm2:18273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_33af83e51fa6f6e4).
 
@@ -717,11 +717,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
+- [`net.http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18137)
 
   Присвойте словесное описание возвращенной ошибке. Должен вызываться в callback пользователя непосредственно перед возвратом ошибки.
 
-  **Форма вызова [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138):**
+  **Форма вызова [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18137):**
 
   ```lm2
   net.http\llhttp\llhttp_set_error_reason(input_parser input_reason)
@@ -736,7 +736,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-198)
 
-  Источник: [llhttp.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-741) · [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18129) · [llhttp.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-747) · [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18129)
+  Источник: [llhttp.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-741) · [LMX adapter: net.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18128) · [llhttp.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-747) · [LMX adapter: net.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_0bae8ba3bb81dc31).
 
@@ -750,11 +750,11 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — текущее состояние HTTP parsing. Finish сообщает конец входа; pause/resume приостанавливает или продолжает разбор, resume_after_upgrade продолжает после protocol upgrade.
 
-- [`net.http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364)
+- [`net.http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18363)
 
   Этот method следует вызывать, когда у другой стороны больше нет byte для отправки (например, при отключении читаемой стороны соединения TCP).
 
-  **Форма вызова [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364):**
+  **Форма вызова [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18363):**
 
   ```lm2
   net.http\llhttp\llhttp_finish(input_parser)
@@ -784,7 +784,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-135)
 
-  Источник: [llhttp.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-681) · [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18356) · [llhttp.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-690) · [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18356)
+  Источник: [llhttp.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-681) · [LMX adapter: net.lm2:18355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18355) · [llhttp.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-690) · [LMX adapter: net.lm2:18355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9dded0483d0a4c93).
 
@@ -792,11 +792,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
+- [`net.http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18414)
 
   Дальнейшие вызовы `llhttp_execute()` возвращают `HPE_PAUSED` и устанавливают соответствующую причину ошибки.
 
-  **Форма вызова [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415):**
+  **Форма вызова [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18414):**
 
   ```lm2
   net.http\llhttp\llhttp_pause(input_parser)
@@ -811,7 +811,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-160)
 
-  Источник: [llhttp.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-704) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403) · [llhttp.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-711) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  Источник: [llhttp.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-704) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402) · [llhttp.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-711) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9244f9399ac426ee).
 
@@ -819,11 +819,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
+- [`net.http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18430)
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
-  **Форма вызова [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431):**
+  **Форма вызова [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18430):**
 
   ```lm2
   net.http\llhttp\llhttp_resume(input_parser)
@@ -838,7 +838,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-170)
 
-  Источник: [llhttp.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-713) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403) · [llhttp.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-719) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  Источник: [llhttp.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-713) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402) · [llhttp.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-719) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e73446591ec4684b).
 
@@ -846,11 +846,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
+- [`net.http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18438)
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
-  **Форма вызова [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439):**
+  **Форма вызова [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18438):**
 
   ```lm2
   net.http\llhttp\llhttp_resume_after_upgrade(input_parser)
@@ -865,7 +865,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-179)
 
-  Источник: [llhttp.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-721) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403) · [llhttp.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-727) · [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  Источник: [llhttp.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-721) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402) · [llhttp.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-727) · [LMX adapter: net.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_da432670d3a41cd0).
 
@@ -879,9 +879,9 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — обработанный HTTP parser; запросы читают из него версию, тип сообщения, upgrade и условия завершения тела.
 
-- [`net.http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374)
+- [`net.http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18373)
 
-  **Форма вызова [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374):**
+  **Форма вызова [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18373):**
 
   ```lm2
   net.http\llhttp\llhttp_get_http_major(input_parser)
@@ -889,7 +889,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89)
 
-  Источник: [llhttp.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-638) · [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  Источник: [llhttp.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-638) · [LMX adapter: net.lm2:18367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1a66d89f3f5099e5).
 
@@ -897,9 +897,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
+- [`net.http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18379)
 
-  **Форма вызова [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380):**
+  **Форма вызова [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18379):**
 
   ```lm2
   net.http\llhttp\llhttp_get_http_minor(input_parser)
@@ -907,7 +907,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-93)
 
-  Источник: [llhttp.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-641) · [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  Источник: [llhttp.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-641) · [LMX adapter: net.lm2:18367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_661b494a129065eb).
 
@@ -915,11 +915,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
+- [`net.http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18392)
 
   Некоторые геттеры необходимы для получения данных из parser
 
-  **Форма вызова [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393):**
+  **Форма вызова [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18392):**
 
   ```lm2
   net.http\llhttp\llhttp_get_type(input_parser)
@@ -939,7 +939,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-85)
 
-  Источник: [api.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-83) · [llhttp.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-635) · [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  Источник: [api.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-83) · [llhttp.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-635) · [LMX adapter: net.lm2:18367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_a7b3dc8ff7a08572).
 
@@ -947,9 +947,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
+- [`net.http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18398)
 
-  **Форма вызова [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399):**
+  **Форма вызова [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18398):**
 
   ```lm2
   net.http\llhttp\llhttp_get_upgrade(input_parser)
@@ -957,7 +957,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [api.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-105)
 
-  Источник: [llhttp.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-650) · [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  Источник: [llhttp.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-650) · [LMX adapter: net.lm2:18367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1ba55d8ab6952440).
 
@@ -965,11 +965,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
+- [`net.http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18300)
 
   Возвращает `1`, если входящее сообщение анализируется до последнего byte и должно быть завершено путем вызова `llhttp_finish()` для EOF.
 
-  **Форма вызова [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301):**
+  **Форма вызова [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18300):**
 
   ```lm2
   net.http\llhttp\llhttp_message_needs_eof(input_parser)
@@ -977,7 +977,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [http.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-129)
 
-  Источник: [llhttp.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-692) · [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293) · [llhttp.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-696) · [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
+  Источник: [llhttp.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-692) · [LMX adapter: net.lm2:18292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18292) · [llhttp.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-696) · [LMX adapter: net.lm2:18292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f7713a0b53f9415e).
 
@@ -985,11 +985,11 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
+- [`net.http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18307)
 
   Возвращает `1`, если после последнего успешно проанализированного сообщения могут быть какие-либо другие сообщения.
 
-  **Форма вызова [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308):**
+  **Форма вызова [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18307):**
 
   ```lm2
   net.http\llhttp\llhttp_should_keep_alive(input_parser)
@@ -997,7 +997,7 @@ Execute продвигает разбор, а запросы состояния 
 
   **Реализация C:** [http.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-156)
 
-  Источник: [llhttp.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-698) · [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293) · [llhttp.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-702) · [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
+  Источник: [llhttp.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-698) · [LMX adapter: net.lm2:18292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18292) · [llhttp.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-702) · [LMX adapter: net.lm2:18292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_340745d72b699f0f).
 
@@ -1034,11 +1034,11 @@ HttpSeries:
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду сообщения, ноль выключает его.
 
-- [`net.http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176)
+- [`net.http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18175)
 
   Включает/отключает мягкую обработку дополнительных данных, полученных после завершения сообщения и отключения поддержки активности.
 
-  **Форма вызова [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176):**
+  **Форма вызова [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18175):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
@@ -1056,7 +1056,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-279)
 
-  Источник: [llhttp.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-840) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-851) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-840) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-851) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_ee52d82ef39b5ba7).
 
@@ -1064,11 +1064,11 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
+- [`net.http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18200)
 
   Включает/отключает мягкую обработку ответов на запросы `Connection: close` и HTTP/1.0 .
 
-  **Форма вызова [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201):**
+  **Форма вызова [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18200):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
@@ -1085,7 +1085,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-255)
 
-  Источник: [llhttp.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-798) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-811) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-798) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-811) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_20ccef48c479b0ae).
 
@@ -1093,11 +1093,11 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
+- [`net.http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18209)
 
   Включает/выключает щадящую обработку разделителей строк.
 
-  **Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210):**
+  **Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18209):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
@@ -1115,7 +1115,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-303)
 
-  Источник: [llhttp.h:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-865) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-876) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-865) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-876) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e62e46677a3b5632).
 
@@ -1123,11 +1123,11 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
+- [`net.http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18227)
 
   Включает/отключает мягкую обработку неполных последовательностей CRLF.
 
-  **Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228):**
+  **Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18227):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
@@ -1145,7 +1145,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-287)
 
-  Источник: [llhttp.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-853) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-863) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-853) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-863) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_511bdfd169943041).
 
@@ -1153,11 +1153,11 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
+- [`net.http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18244)
 
   Включает/отключает мягкую обработку заголовка `Transfer-Encoding`.
 
-  **Форма вызова [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245):**
+  **Форма вызова [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18244):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
@@ -1176,7 +1176,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-263)
 
-  Источник: [llhttp.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-813) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-826) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-813) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-826) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_fcf723fd88c9d9c8).
 
@@ -1184,11 +1184,11 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net.http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
+- [`net.http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18252)
 
   Включает/отключает мягкую обработку версии HTTP.
 
-  **Форма вызова [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253):**
+  **Форма вызова [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18252):**
 
   ```lm2
   net.http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
@@ -1219,7 +1219,7 @@ HttpSeries:
 
   **Реализация C:** [api.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-271)
 
-  Источник: [llhttp.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-828) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159) · [llhttp.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-838) · [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  Источник: [llhttp.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-828) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158) · [llhttp.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-838) · [LMX adapter: net.lm2:18158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_7b71ad9fa2ab275f).
 

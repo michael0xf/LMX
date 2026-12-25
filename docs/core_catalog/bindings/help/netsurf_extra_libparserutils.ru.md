@@ -57,7 +57,7 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_append`](../text.lm2#L10092):**
+**Форма вызова [`parserutils_buffer_append`](../text.lm2#L10091):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -65,7 +65,7 @@ text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data in
 
 **Реализация C:** [buffer.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-120)
 
-Источник: [buffer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-112) · [buffer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-31) · [LMX adapter: text.lm2:10081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10081)
+Источник: [buffer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-112) · [buffer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-31) · [LMX adapter: text.lm2:10080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10080)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -119,7 +119,7 @@ parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-**Форма вызова [`parserutils_buffer_create`](../text.lm2#L10528):**
+**Форма вызова [`parserutils_buffer_create`](../text.lm2#L10527):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -127,7 +127,7 @@ text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
 
 **Реализация C:** [buffer.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-23)
 
-Источник: [buffer.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-15) · [buffer.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-28) · [LMX adapter: text.lm2:10521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10521)
+Источник: [buffer.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-15) · [buffer.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-28) · [LMX adapter: text.lm2:10520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10520)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -151,7 +151,7 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L10423):**
+**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L10422):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -159,7 +159,7 @@ text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 
 **Реализация C:** [buffer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-55)
 
-Источник: [buffer.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-49) · [buffer.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-29) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10416)
+Источник: [buffer.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-49) · [buffer.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-29) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10415)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -185,7 +185,7 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L10125):**
+**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L10124):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -193,7 +193,7 @@ text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 
 **Реализация C:** [buffer.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-208)
 
-Источник: [buffer.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-200) · [buffer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-37) · [LMX adapter: text.lm2:10115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10115)
+Источник: [buffer.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-200) · [buffer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-37) · [LMX adapter: text.lm2:10114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10114)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -217,7 +217,7 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L10430):**
+**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L10429):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -225,7 +225,7 @@ text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 
 **Реализация C:** [buffer.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-235)
 
-Источник: [buffer.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-229) · [buffer.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-40) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10416)
+Источник: [buffer.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-229) · [buffer.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-40) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10415)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -252,7 +252,7 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L10110):**
+**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L10109):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -260,7 +260,7 @@ text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset 
 
 **Реализация C:** [buffer.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-175)
 
-Источник: [buffer.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-166) · [buffer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-35) · [LMX adapter: text.lm2:10097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10097)
+Источник: [buffer.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-166) · [buffer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-35) · [LMX adapter: text.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10096)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -282,7 +282,7 @@ parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 
 **Нативный результат:** `parserutils_error`.
 
-**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L10436):**
+**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L10435):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -290,7 +290,7 @@ text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 
 **Реализация C:** [buffer.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-249)
 
-Источник: [buffer.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-42) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10416)
+Источник: [buffer.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-42) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10415)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -315,7 +315,7 @@ parserutils_error parserutils_charset_codec_create ( const char * charset , pars
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L9853):**
+**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L9852):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -323,7 +323,7 @@ text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 
 **Реализация C:** [codec.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-38)
 
-Источник: [codec.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-28) · [codec.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-91) · [LMX adapter: text.lm2:9843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9843) · [codec.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-92) · [LMX adapter: text.lm2:9843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9843)
+Источник: [codec.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-28) · [codec.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-91) · [LMX adapter: text.lm2:9842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9842) · [codec.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-92) · [LMX adapter: text.lm2:9842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9842)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -355,7 +355,7 @@ source, sourcelen, dest и destlen будут соответствующим о�
 
 Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L10146):**
+**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L10145):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -363,7 +363,7 @@ text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 
 **Реализация C:** [codec.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-163)
 
-Источник: [codec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-149) · [codec.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-110) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10130) · [codec.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-111) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10130)
+Источник: [codec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-149) · [codec.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-110) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10129) · [codec.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-111) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10129)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -387,7 +387,7 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L10448):**
+**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L10447):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -395,7 +395,7 @@ text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 
 **Реализация C:** [codec.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-86)
 
-Источник: [codec.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-80) · [codec.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-94) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10441) · [codec.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-95) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10441)
+Источник: [codec.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-80) · [codec.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-94) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10440) · [codec.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-95) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10440)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -425,7 +425,7 @@ parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec *
 
 source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L10158):**
+**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L10157):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -433,7 +433,7 @@ text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 
 **Реализация C:** [codec.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-136)
 
-Источник: [codec.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-124) · [codec.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-104) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10130) · [codec.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-105) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10130)
+Источник: [codec.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-124) · [codec.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-104) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10129) · [codec.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-105) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10129)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -457,7 +457,7 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10455):**
+**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10454):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -472,7 +472,7 @@ text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 
 **Реализация C:** [codec.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-182)
 
-Источник: [codec.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-176) · [codec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-116) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10441) · [codec.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-117) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10441)
+Источник: [codec.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-176) · [codec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-116) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10440) · [codec.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-117) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10440)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -498,7 +498,7 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L10174):**
+**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L10173):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -506,7 +506,7 @@ text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 
 **Реализация C:** [codec.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-107)
 
-Источник: [codec.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-99) · [codec.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-98) · [LMX adapter: text.lm2:10163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10163) · [codec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-99) · [LMX adapter: text.lm2:10163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10163)
+Источник: [codec.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-99) · [codec.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-98) · [LMX adapter: text.lm2:10162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10162) · [codec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-99) · [LMX adapter: text.lm2:10162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10162)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -531,7 +531,7 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 
 **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L9867):**
+**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L9866):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -546,7 +546,7 @@ text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias in
 
 **Реализация C:** [aliases.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-107)
 
-Источник: [aliases.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-100) · [mibenum.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-22) · [LMX adapter: text.lm2:9858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9858) · [mibenum.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-23) · [LMX adapter: text.lm2:9858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9858)
+Источник: [aliases.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-100) · [mibenum.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-22) · [LMX adapter: text.lm2:9857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9857) · [mibenum.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-23) · [LMX adapter: text.lm2:9857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9857)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -570,7 +570,7 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 
 **Результат:** true, если вариант Unicode, и false в противном случае
 
-**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10551):**
+**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10550):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -585,7 +585,7 @@ text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 
 **Реализация C:** [aliases.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-147)
 
-Источник: [aliases.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-141) · [mibenum.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-26) · [LMX adapter: text.lm2:10544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10544) · [mibenum.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-27) · [LMX adapter: text.lm2:10544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10544)
+Источник: [aliases.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-141) · [mibenum.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-26) · [LMX adapter: text.lm2:10543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10543) · [mibenum.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-27) · [LMX adapter: text.lm2:10543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10543)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -609,7 +609,7 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 
 **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L10540):**
+**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L10539):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -636,7 +636,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [aliases.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-127)
 
-Источник: [aliases.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-121) · [mibenum.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-24) · [LMX adapter: text.lm2:10533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10533) · [mibenum.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-25) · [LMX adapter: text.lm2:10533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10533)
+Источник: [aliases.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-121) · [mibenum.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-24) · [LMX adapter: text.lm2:10532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10532) · [mibenum.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-25) · [LMX adapter: text.lm2:10532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10532)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -661,7 +661,7 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L9915):**
+**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L9914):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -669,7 +669,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 
 **Реализация C:** [utf16.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-133)
 
-Источник: [utf16.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-126) · [utf16.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-31) · [LMX adapter: text.lm2:9906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9906)
+Источник: [utf16.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-126) · [utf16.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-31) · [LMX adapter: text.lm2:9905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9905)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -695,7 +695,7 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10399):**
+**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10398):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -703,7 +703,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 
 **Реализация C:** [utf16.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-70)
 
-Источник: [utf16.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-62) · [utf16.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-26) · [LMX adapter: text.lm2:10388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10388)
+Источник: [utf16.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-62) · [utf16.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-26) · [LMX adapter: text.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10387)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -729,7 +729,7 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L9939):**
+**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L9938):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -737,7 +737,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 
 **Реализация C:** [utf16.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-102)
 
-Источник: [utf16.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-94) · [utf16.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-29) · [LMX adapter: text.lm2:9928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9928)
+Источник: [utf16.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-94) · [utf16.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-29) · [LMX adapter: text.lm2:9927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9927)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -764,7 +764,7 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L10018):**
+**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L10017):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -772,7 +772,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 
 **Реализация C:** [utf16.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-186)
 
-Источник: [utf16.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-176) · [utf16.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-36) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10006)
+Источник: [utf16.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-176) · [utf16.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-36) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10005)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -799,7 +799,7 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10028):**
+**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10027):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -807,7 +807,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 
 **Реализация C:** [utf16.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-214)
 
-Источник: [utf16.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-204) · [utf16.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-39) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10006)
+Источник: [utf16.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-204) · [utf16.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-39) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10005)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -833,7 +833,7 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L9992):**
+**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L9991):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -841,7 +841,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 
 **Реализация C:** [utf16.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-158)
 
-Источник: [utf16.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-149) · [utf16.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-34) · [LMX adapter: text.lm2:9981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9981)
+Источник: [utf16.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-149) · [utf16.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-34) · [LMX adapter: text.lm2:9980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9980)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -868,7 +868,7 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L9966):**
+**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L9965):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -876,7 +876,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 
 **Реализация C:** [utf16.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-27)
 
-Источник: [utf16.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-18) · [utf16.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-24) · [LMX adapter: text.lm2:9953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9953)
+Источник: [utf16.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-18) · [utf16.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-24) · [LMX adapter: text.lm2:9952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9952)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -901,7 +901,7 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L9923):**
+**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L9922):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -909,7 +909,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 
 **Реализация C:** [utf8.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-107)
 
-Источник: [utf8.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-100) · [utf8.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-31) · [LMX adapter: text.lm2:9906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9906)
+Источник: [utf8.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-100) · [utf8.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-31) · [LMX adapter: text.lm2:9905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9905)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -935,7 +935,7 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10383):**
+**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10382):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -950,7 +950,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 
 **Реализация C:** [utf8.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-72)
 
-Источник: [utf8.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-61) · [utf8.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-26) · [LMX adapter: text.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10372)
+Источник: [utf8.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-61) · [utf8.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-26) · [LMX adapter: text.lm2:10371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10371)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -976,7 +976,7 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L9948):**
+**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L9947):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -984,7 +984,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 
 **Реализация C:** [utf8.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-90)
 
-Источник: [utf8.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-82) · [utf8.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-29) · [LMX adapter: text.lm2:9928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9928)
+Источник: [utf8.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-82) · [utf8.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-29) · [LMX adapter: text.lm2:9927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9927)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1011,7 +1011,7 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L10038):**
+**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L10037):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -1019,7 +1019,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 
 **Реализация C:** [utf8.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-146)
 
-Источник: [utf8.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-136) · [utf8.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-36) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10006)
+Источник: [utf8.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-136) · [utf8.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-36) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10005)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1046,7 +1046,7 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10048):**
+**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10047):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -1054,7 +1054,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 
 **Реализация C:** [utf8.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-166)
 
-Источник: [utf8.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-156) · [utf8.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-39) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10006)
+Источник: [utf8.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-156) · [utf8.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-39) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10005)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1080,7 +1080,7 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L10001):**
+**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L10000):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -1088,7 +1088,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 
 **Реализация C:** [utf8.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-126)
 
-Источник: [utf8.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-117) · [utf8.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-34) · [LMX adapter: text.lm2:9981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9981)
+Источник: [utf8.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-117) · [utf8.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-34) · [LMX adapter: text.lm2:9980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9980)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1115,7 +1115,7 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L9976):**
+**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L9975):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -1130,7 +1130,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 
 **Реализация C:** [utf8.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-51)
 
-Источник: [utf8.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-39) · [utf8.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-24) · [LMX adapter: text.lm2:9953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9953)
+Источник: [utf8.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-39) · [utf8.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-24) · [LMX adapter: text.lm2:9952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9952)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1151,15 +1151,15 @@ ParserutilsUtf8:
         output :[4]uint8_t
         codepoint :uint32_t 0
         length :size_t 0
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative.PARSERUTILS_OK())
-        Standard\assert(codepoint = 0x03bb && length = 2)
+        standard.assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = netsurf_extra_libparserutils.PARSERUTILS_OK())
+        standard.assert(codepoint = 0x03bb && length = 2)
         cursor :@uint8_t @output[0]
         length := 4
-        Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative.PARSERUTILS_OK())
-        Standard\assert(cursor = @output[2])
-        Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative.PARSERUTILS_NEEDDATA())
-        Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+        standard.assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = netsurf_extra_libparserutils.PARSERUTILS_OK())
+        standard.assert(cursor = @output[2])
+        standard.assert(length = 2 && standard.memcmp(@input[0], @output[0], 2) = 0)
+        standard.assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = netsurf_extra_libparserutils.PARSERUTILS_NEEDDATA())
+        standard.puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
         return: 0
 ```
 
@@ -1188,7 +1188,7 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 
 **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-**Форма вызова [`parserutils_error_from_string`](../text.lm2#L9880):**
+**Форма вызова [`parserutils_error_from_string`](../text.lm2#L9879):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -1203,7 +1203,7 @@ text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 
 **Реализация C:** [errors.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-59)
 
-Источник: [errors.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-52) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-32) · [LMX adapter: text.lm2:9871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9871) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-33) · [LMX adapter: text.lm2:9871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9871)
+Источник: [errors.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-52) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-32) · [LMX adapter: text.lm2:9870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9870) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-33) · [LMX adapter: text.lm2:9870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9870)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1227,7 +1227,7 @@ const char * parserutils_error_to_string ( parserutils_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`parserutils_error_to_string`](../text.lm2#L10411):**
+**Форма вызова [`parserutils_error_to_string`](../text.lm2#L10410):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -1242,7 +1242,7 @@ text.unicode\libparserutils\parserutils_error_to_string(input_error)
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-30) · [LMX adapter: text.lm2:10404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10404) · [errors.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-31) · [LMX adapter: text.lm2:10404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10404)
+Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-30) · [LMX adapter: text.lm2:10403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10403) · [errors.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-31) · [LMX adapter: text.lm2:10403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10403)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1265,15 +1265,15 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L10243):**
+**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L10242):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
 ```
 
-**Реализация в заголовке:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10236)
+**Реализация в заголовке:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10235)
 
-Источник: [inputstream.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-145) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10236) · [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10236)
+Источник: [inputstream.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-145) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10235) · [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10235)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1299,7 +1299,7 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L10208):**
+**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L10207):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1307,7 +1307,7 @@ text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 
 **Реализация C:** [inputstream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-169)
 
-Источник: [inputstream.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-161) · [inputstream.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-56) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10197) · [inputstream.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-57) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10197)
+Источник: [inputstream.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-161) · [inputstream.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-56) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10196) · [inputstream.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-57) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10196)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1333,7 +1333,7 @@ parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstre
 
 **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10192):**
+**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10191):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -1348,7 +1348,7 @@ text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 
 **Реализация C:** [inputstream.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-321)
 
-Источник: [inputstream.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-309) · [inputstream.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-174) · [LMX adapter: text.lm2:10179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10179) · [inputstream.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-175) · [LMX adapter: text.lm2:10179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10179)
+Источник: [inputstream.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-309) · [inputstream.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-174) · [LMX adapter: text.lm2:10178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10178) · [inputstream.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-175) · [LMX adapter: text.lm2:10178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10178)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1377,7 +1377,7 @@ parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t e
 
 Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L9901):**
+**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L9900):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1385,7 +1385,7 @@ text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 
 **Реализация C:** [inputstream.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-59)
 
-Источник: [inputstream.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-43) · [inputstream.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-48) · [LMX adapter: text.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9885) · [inputstream.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-49) · [LMX adapter: text.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9885)
+Источник: [inputstream.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-43) · [inputstream.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-48) · [LMX adapter: text.lm2:9884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9884) · [inputstream.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-49) · [LMX adapter: text.lm2:9884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9884)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1409,7 +1409,7 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L10467):**
+**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L10466):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1417,7 +1417,7 @@ text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 
 **Реализация C:** [inputstream.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-144)
 
-Источник: [inputstream.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-138) · [inputstream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-52) · [LMX adapter: text.lm2:10460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10460) · [inputstream.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-53) · [LMX adapter: text.lm2:10460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10460)
+Источник: [inputstream.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-138) · [inputstream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-52) · [LMX adapter: text.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10459) · [inputstream.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-53) · [LMX adapter: text.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10459)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1443,7 +1443,7 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L10217):**
+**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L10216):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1451,7 +1451,7 @@ text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 
 **Реализация C:** [inputstream.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-195)
 
-Источник: [inputstream.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-187) · [inputstream.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-60) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10197) · [inputstream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-61) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10197)
+Источник: [inputstream.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-187) · [inputstream.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-60) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10196) · [inputstream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-61) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10196)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1485,15 +1485,15 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L10266):**
+**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L10265):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
 ```
 
-**Реализация в заголовке:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248)
+**Реализация в заголовке:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10247)
 
-Источник: [inputstream.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-70) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248) · [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248)
+Источник: [inputstream.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-70) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10247) · [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10247)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1527,7 +1527,7 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L10281):**
+**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L10280):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1542,7 +1542,7 @@ text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 
 **Реализация C:** [inputstream.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-232)
 
-Источник: [inputstream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-211) · [inputstream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-65) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248) · [inputstream.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-66) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248)
+Источник: [inputstream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-211) · [inputstream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-65) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10247) · [inputstream.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-66) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10247)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1567,7 +1567,7 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 
 **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10231):**
+**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10230):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -1582,7 +1582,7 @@ text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream in
 
 **Реализация C:** [inputstream.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-292)
 
-Источник: [inputstream.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-285) · [inputstream.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-171) · [LMX adapter: text.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10222) · [inputstream.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-172) · [LMX adapter: text.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10222)
+Источник: [inputstream.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-285) · [inputstream.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-171) · [LMX adapter: text.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10221) · [inputstream.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-172) · [LMX adapter: text.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10221)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1608,7 +1608,7 @@ parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_siz
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_stack_create`](../text.lm2#L10352):**
+**Форма вызова [`parserutils_stack_create`](../text.lm2#L10351):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -1616,7 +1616,7 @@ text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 
 **Реализация C:** [stack.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-35)
 
-Источник: [stack.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-25) · [stack.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-24) · [LMX adapter: text.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10342)
+Источник: [stack.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-25) · [stack.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-24) · [LMX adapter: text.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10341)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1640,7 +1640,7 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L10479):**
+**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L10478):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -1648,7 +1648,7 @@ text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
 
 **Реализация C:** [stack.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-69)
 
-Источник: [stack.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-63) · [stack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-26) · [LMX adapter: text.lm2:10472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10472)
+Источник: [stack.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-63) · [stack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-26) · [LMX adapter: text.lm2:10471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10471)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1672,7 +1672,7 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 
 **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L10490):**
+**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L10489):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -1680,7 +1680,7 @@ text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
 
 **Реализация C:** [stack.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-151)
 
-Источник: [stack.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-145) · [stack.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-32) · [LMX adapter: text.lm2:10483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10483)
+Источник: [stack.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-145) · [stack.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-32) · [LMX adapter: text.lm2:10482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10482)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1705,7 +1705,7 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_pop`](../text.lm2#L10309):**
+**Форма вызова [`parserutils_stack_pop`](../text.lm2#L10308):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -1713,7 +1713,7 @@ text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 
 **Реализация C:** [stack.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-126)
 
-Источник: [stack.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-119) · [stack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-30) · [LMX adapter: text.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10300)
+Источник: [stack.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-119) · [stack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-30) · [LMX adapter: text.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10299)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1738,7 +1738,7 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_push`](../text.lm2#L10295):**
+**Форма вызова [`parserutils_stack_push`](../text.lm2#L10294):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -1746,7 +1746,7 @@ text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 
 **Реализация C:** [stack.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-87)
 
-Источник: [stack.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-80) · [stack.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-28) · [LMX adapter: text.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10286)
+Источник: [stack.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-80) · [stack.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-28) · [LMX adapter: text.lm2:10285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10285)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1771,7 +1771,7 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_append`](../text.lm2#L10323):**
+**Форма вызова [`parserutils_vector_append`](../text.lm2#L10322):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1779,7 +1779,7 @@ text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 
 **Реализация C:** [vector.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-87)
 
-Источник: [vector.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-80) · [vector.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-28) · [LMX adapter: text.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10314)
+Источник: [vector.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-80) · [vector.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-28) · [LMX adapter: text.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10313)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1803,7 +1803,7 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_clear`](../text.lm2#L10502):**
+**Форма вызова [`parserutils_vector_clear`](../text.lm2#L10501):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1811,7 +1811,7 @@ text.unicode\libparserutils\parserutils_vector_clear(input_vector)
 
 **Реализация C:** [vector.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-136)
 
-Источник: [vector.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-130) · [vector.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-30) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10495)
+Источник: [vector.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-130) · [vector.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-30) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10494)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1837,7 +1837,7 @@ parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_si
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_vector_create`](../text.lm2#L10367):**
+**Форма вызова [`parserutils_vector_create`](../text.lm2#L10366):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1845,7 +1845,7 @@ text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 
 **Реализация C:** [vector.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-35)
 
-Источник: [vector.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-25) · [vector.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-24) · [LMX adapter: text.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10357)
+Источник: [vector.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-25) · [vector.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-24) · [LMX adapter: text.lm2:10356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10356)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1869,7 +1869,7 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L10509):**
+**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L10508):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1877,7 +1877,7 @@ text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
 
 **Реализация C:** [vector.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-69)
 
-Источник: [vector.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-63) · [vector.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-26) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10495)
+Источник: [vector.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-63) · [vector.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-26) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10494)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1902,7 +1902,7 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L10337):**
+**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L10336):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1926,7 +1926,7 @@ ReadParserutilsVectorGetLength:
 
 **Реализация C:** [vector.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-175)
 
-Источник: [vector.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-168) · [vector.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-32) · [LMX adapter: text.lm2:10328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10328)
+Источник: [vector.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-168) · [vector.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-32) · [LMX adapter: text.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10327)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1951,7 +1951,7 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 
 **Результат:** pointer на текущий элемент или NULL, если его больше нет.
 
-**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10076):**
+**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10075):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -1978,7 +1978,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [vector.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-198)
 
-Источник: [vector.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-189) · [vector.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-34) · [LMX adapter: text.lm2:10067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10067)
+Источник: [vector.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-189) · [vector.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-34) · [LMX adapter: text.lm2:10066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10066)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2003,7 +2003,7 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 
 **Результат:** pointer на элемент или NULL, если его больше нет.
 
-**Форма вызова [`parserutils_vector_peek`](../text.lm2#L10062):**
+**Форма вызова [`parserutils_vector_peek`](../text.lm2#L10061):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -2011,7 +2011,7 @@ text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 
 **Реализация C:** [vector.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-223)
 
-Источник: [vector.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-216) · [vector.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-36) · [LMX adapter: text.lm2:10053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10053)
+Источник: [vector.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-216) · [vector.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-36) · [LMX adapter: text.lm2:10052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10052)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2035,7 +2035,7 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L10516):**
+**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L10515):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -2043,6 +2043,6 @@ text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
 
 **Реализация C:** [vector.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-155)
 
-Источник: [vector.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-149) · [vector.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-31) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10495)
+Источник: [vector.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-149) · [vector.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-31) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10494)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)

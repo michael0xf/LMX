@@ -52,15 +52,15 @@ void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cute_tiled_free_external_tileset`](../document.lm2#L66129):**
+**Форма вызова [`cute_tiled_free_external_tileset`](../document.lm2#L66128):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3173) · [LMX adapter: document.lm2:66123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66123)
+**Реализация в заголовке:** [cute_tiled.h:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3173) · [LMX adapter: document.lm2:66122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66122)
 
-Источник: [cute_tiled.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-186) · [LMX adapter: document.lm2:66123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66123) · [cute_tiled.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-189) · [LMX adapter: document.lm2:66123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66123)
+Источник: [cute_tiled.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-186) · [LMX adapter: document.lm2:66122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66122) · [cute_tiled.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-189) · [LMX adapter: document.lm2:66122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66122)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -82,7 +82,7 @@ void cute_tiled_free_map ( cute_tiled_map_t * map )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cute_tiled_free_map`](../document.lm2#L66111):**
+**Форма вызова [`cute_tiled_free_map`](../document.lm2#L66110):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_free_map(input_map)
@@ -101,9 +101,9 @@ if: releasePending
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `cute_tiled_free_map`.
 
-**Реализация в заголовке:** [cute_tiled.h:3140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3140) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105)
+**Реализация в заголовке:** [cute_tiled.h:3140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3140) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
-Источник: [cute_tiled.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-162) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105) · [cute_tiled.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-165) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105)
+Источник: [cute_tiled.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-162) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104) · [cute_tiled.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-165) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -128,15 +128,15 @@ static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * f
 
 **Нативный результат:** `CUTE_TILED_INLINE void`.
 
-**Форма вызова [`cute_tiled_get_flags`](../document.lm2#L66100):**
+**Форма вызова [`cute_tiled_get_flags`](../document.lm2#L66099):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328) · [LMX adapter: document.lm2:66090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66090)
+**Реализация в заголовке:** [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328) · [LMX adapter: document.lm2:66089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66089)
 
-Источник: [cute_tiled.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-324) · [LMX adapter: document.lm2:66090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66090) · [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328) · [LMX adapter: document.lm2:66090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66090)
+Источник: [cute_tiled.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-324) · [LMX adapter: document.lm2:66089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66089) · [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328) · [LMX adapter: document.lm2:66089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66089)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -161,7 +161,7 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , vo
 
 **Нативный результат:** `cute_tiled_tileset_t *`.
 
-**Форма вызова [`cute_tiled_load_external_tileset`](../document.lm2#L66056):**
+**Форма вызова [`cute_tiled_load_external_tileset`](../document.lm2#L66055):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
@@ -174,9 +174,9 @@ document.map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ct
 
 </details>
 
-**Реализация в заголовке:** [cute_tiled.h:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3146) · [LMX adapter: document.lm2:66047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66047)
+**Реализация в заголовке:** [cute_tiled.h:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3146) · [LMX adapter: document.lm2:66046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66046)
 
-Источник: [cute_tiled.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-167) · [LMX adapter: document.lm2:66047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66047) · [cute_tiled.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-175) · [LMX adapter: document.lm2:66047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66047)
+Источник: [cute_tiled.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-167) · [LMX adapter: document.lm2:66046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66046) · [cute_tiled.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-175) · [LMX adapter: document.lm2:66046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66046)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -202,7 +202,7 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void
 
 **Нативный результат:** `cute_tiled_tileset_t *`.
 
-**Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L66085):**
+**Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L66084):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
@@ -215,9 +215,9 @@ document.map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memor
 
 </details>
 
-**Реализация в заголовке:** [cute_tiled.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3163) · [LMX adapter: document.lm2:66075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66075)
+**Реализация в заголовке:** [cute_tiled.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3163) · [LMX adapter: document.lm2:66074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66074)
 
-Источник: [cute_tiled.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-177) · [LMX adapter: document.lm2:66075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66075) · [cute_tiled.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-184) · [LMX adapter: document.lm2:66075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66075)
+Источник: [cute_tiled.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-177) · [LMX adapter: document.lm2:66074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66074) · [cute_tiled.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-184) · [LMX adapter: document.lm2:66074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66074)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -242,15 +242,15 @@ cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * me
 
 **Нативный результат:** `cute_tiled_map_t *`.
 
-**Форма вызова [`cute_tiled_load_map_from_file`](../document.lm2#L66043):**
+**Форма вызова [`cute_tiled_load_map_from_file`](../document.lm2#L66042):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-1445) · [LMX adapter: document.lm2:66034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66034)
+**Реализация в заголовке:** [cute_tiled.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-1445) · [LMX adapter: document.lm2:66033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66033)
 
-Источник: [cute_tiled.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-146) · [LMX adapter: document.lm2:66034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66034) · [cute_tiled.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-150) · [LMX adapter: document.lm2:66034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66034)
+Источник: [cute_tiled.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-146) · [LMX adapter: document.lm2:66033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66033) · [cute_tiled.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-150) · [LMX adapter: document.lm2:66033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66033)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -276,15 +276,15 @@ cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int s
 
 **Нативный результат:** `cute_tiled_map_t *`.
 
-**Форма вызова [`cute_tiled_load_map_from_memory`](../document.lm2#L66071):**
+**Форма вызова [`cute_tiled_load_map_from_memory`](../document.lm2#L66070):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3091) · [LMX adapter: document.lm2:66061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66061)
+**Реализация в заголовке:** [cute_tiled.h:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3091) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060)
 
-Источник: [cute_tiled.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-152) · [LMX adapter: document.lm2:66061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66061) · [cute_tiled.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-155) · [LMX adapter: document.lm2:66061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66061)
+Источник: [cute_tiled.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-152) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060) · [cute_tiled.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-155) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -301,13 +301,13 @@ MoreSystemsTiledMap:
     return: int
     run:
         json :[]char "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
-        map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
-        Standard\assert(map != 0 && map\width = 2 && map\height = 1)
-        Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
-        Standard\assert(map\layers != 0 && map\layers\data_count = 2)
-        Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
+        map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] standard.strlen(@json[0]) 0)
+        standard.assert(map != 0 && map\width = 2 && map\height = 1)
+        standard.assert(map\tilewidth = 16 && map\tileheight = 16)
+        standard.assert(map\layers != 0 && map\layers\data_count = 2)
+        standard.assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
         document.map\cute_tiled\cute_tiled_free_map(map)
-        Standard\puts("Tiled: 2x1 cells, tile IDs 1 and 2")
+        standard.puts("Tiled: 2x1 cells, tile IDs 1 and 2")
         return: 0
 ```
 
@@ -333,15 +333,15 @@ void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cute_tiled_reverse_layers`](../document.lm2#L66118):**
+**Форма вызова [`cute_tiled_reverse_layers`](../document.lm2#L66117):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_reverse_layers(input_map)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3067) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105)
+**Реализация в заголовке:** [cute_tiled.h:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3067) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
-Источник: [cute_tiled.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-157) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105) · [cute_tiled.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-160) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105)
+Источник: [cute_tiled.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-157) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104) · [cute_tiled.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-160) · [LMX adapter: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
@@ -373,14 +373,14 @@ document.map\cute_tiled\cute_tiled_unset_flags(1073741831)
 
 Ожидаемый результат — `7`.
 
-**Форма вызова [`cute_tiled_unset_flags`](../document.lm2#L66029):**
+**Форма вызова [`cute_tiled_unset_flags`](../document.lm2#L66028):**
 
 ```lm2
 document.map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
 ```
 
-**Реализация в заголовке:** [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318) · [LMX adapter: document.lm2:66022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66022)
+**Реализация в заголовке:** [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318) · [LMX adapter: document.lm2:66021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66021)
 
-Источник: [cute_tiled.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-314) · [LMX adapter: document.lm2:66022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66022) · [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318) · [LMX adapter: document.lm2:66022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66022)
+Источник: [cute_tiled.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-314) · [LMX adapter: document.lm2:66021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66021) · [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318) · [LMX adapter: document.lm2:66021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66021)
 
 [По теме: Как tile map строит игровой мир из cells, layers и объектов](../../../../html/read.html?doc=html/reading/tilemaps.ru.md&lang=ru)

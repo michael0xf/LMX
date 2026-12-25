@@ -129,13 +129,13 @@ Stiffness возникает, когда некоторые методы вын�
 context и options обнулены. Начальное state=[1] задано при time=0; rtol=[10⁻⁹] и atol=[10⁻¹¹] задают относительный и абсолютный допуски.
 
 ```lmx
-context\function := LsodaNative.decayDerivative()
+context\function := science_extra_liblsoda.decayDerivative()
 context\neq := 1
 context\state := 1
 options\itask := 1
 options\rtol := @rtol[0]
 options\atol := @atol[0]
-Standard\assert(math.ode\lsoda_prepare(@context @options))
+standard.assert(math.ode\lsoda_prepare(@context @options))
 ```
 
 Функция `decayDerivative` задаёт правило `y′ = −y`. При начальном `y = 1` наклон равен `−1`. Когда значение уменьшится до `0,5`, наклон станет `−0,5`. Так можно заранее предсказать, что убывание замедлится.
@@ -171,9 +171,9 @@ Callback задаёт y′=−y; подготовка solver ещё не про�
 Продолжим подготовленную задачу от y(0)=1 до момента t=2.
 
 ```lmx
-Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
-Standard\assert(context\state = 2 && time = 2)
-Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+standard.assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
+standard.assert(context\state = 2 && time = 2)
+standard.assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
 math.ode\lsoda_free(@context)
 ```
 
@@ -206,9 +206,9 @@ Callback exponentialIntegrand вычисляет ту же exp(−t), но те�
 ```lmx
 error :double
 int: evaluations status
-integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
-Standard\assert(status = 0 && evaluations > 0)
-Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
+integral :double math.integrate\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+standard.assert(status = 0 && evaluations > 0)
+standard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
 Полученная площадь сравнивается с 1. Это проверка другого вопроса к той же функции, а не повтор вычисления y(2).

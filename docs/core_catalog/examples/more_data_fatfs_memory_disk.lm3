@@ -7,23 +7,23 @@ FatfsMemoryDisk:
     run:
         filesystem :fs.fatfs\FATFS
         file :fs.fatfs\FIL
-        FatfsNative.FormatOptions: options
-        Standard\memset(@options, 0, sizeof(options))
+        storage_extra_fatfs.FormatOptions: options
+        standard.memset(@options, 0, sizeof(options))
         work :[4096]uint8_t
         output :[6]char
-        Standard\memset(@output[0], 0, 6)
+        standard.memset(@output[0], 0, 6)
         transferred :uint 0
-        options\fmt := FatfsNative.FM_FAT() | FatfsNative.FM_SFD()
-        FatfsNative.resetMemoryDisk()
-        Standard\assert(fs.f_mkfs("0:", @options, @work[0], 4096) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative.FA_CREATE_ALWAYS() | FatfsNative.FA_WRITE()) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_write(@file, "hello", 5, @transferred) = FatfsNative.FR_OK() && transferred = 5)
-        Standard\assert(fs.f_close(@file) = FatfsNative.FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative.FA_READ()) = FatfsNative.FR_OK())
-        Standard\assert(fs.f_read(@file, @output[0], 5, @transferred) = FatfsNative.FR_OK() && transferred = 5)
-        Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
-        Standard\assert(fs.f_close(@file) = FatfsNative.FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative.FR_OK())
-        Standard\puts("FAT memory disk VALUE.TXT: hello")
+        options\fmt := storage_extra_fatfs.FM_FAT() | storage_extra_fatfs.FM_SFD()
+        storage_extra_fatfs.resetMemoryDisk()
+        standard.assert(fs.f_mkfs("0:", @options, @work[0], 4096) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_mount(@filesystem, "0:", 1) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_open(@file, "0:/VALUE.TXT", storage_extra_fatfs.FA_CREATE_ALWAYS() | storage_extra_fatfs.FA_WRITE()) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_write(@file, "hello", 5, @transferred) = storage_extra_fatfs.FR_OK() && transferred = 5)
+        standard.assert(fs.f_close(@file) = storage_extra_fatfs.FR_OK() && fs.f_mount(0, "0:", 0) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_mount(@filesystem, "0:", 1) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_open(@file, "0:/VALUE.TXT", storage_extra_fatfs.FA_READ()) = storage_extra_fatfs.FR_OK())
+        standard.assert(fs.f_read(@file, @output[0], 5, @transferred) = storage_extra_fatfs.FR_OK() && transferred = 5)
+        standard.assert(standard.strcmp(@output[0], "hello") = 0)
+        standard.assert(fs.f_close(@file) = storage_extra_fatfs.FR_OK() && fs.f_mount(0, "0:", 0) = storage_extra_fatfs.FR_OK())
+        standard.puts("FAT memory disk VALUE.TXT: hello")
         return: 0

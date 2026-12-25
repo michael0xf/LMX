@@ -56,7 +56,7 @@ int bgzf_check_EOF ( BGZF * fp )
 
 **Result:** 1 if EOF is present; 0 if not or on I/O error
 
-**Call shape [`bgzf_check_EOF`](../seq.lm2#L3927):**
+**Call shape [`bgzf_check_EOF`](../seq.lm2#L3926):**
 
 ```lm2
 seq.klib\bgzf_check_EOF(input_fp)
@@ -64,7 +64,7 @@ seq.klib\bgzf_check_EOF(input_fp)
 
 **C implementation:** [bgzf.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-460)
 
-Source: [bgzf.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-137) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920) · [bgzf.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-143) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920)
+Source: [bgzf.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-137) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919) · [bgzf.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-143) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -88,7 +88,7 @@ int bgzf_close ( BGZF * fp )
 
 **Result:** 0 on success and -1 on error
 
-**Call shape [`bgzf_close`](../seq.lm2#L3934):**
+**Call shape [`bgzf_close`](../seq.lm2#L3933):**
 
 ```lm2
 seq.klib\bgzf_close(input_fp)
@@ -96,7 +96,7 @@ seq.klib\bgzf_close(input_fp)
 
 **C implementation:** [bgzf.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-433)
 
-Source: [bgzf.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-86) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920) · [bgzf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-92) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920)
+Source: [bgzf.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-86) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919) · [bgzf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-92) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -121,7 +121,7 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 
 **Result:** BGZF file handler; 0 on error
 
-**Call shape [`bgzf_dopen`](../seq.lm2#L2904):**
+**Call shape [`bgzf_dopen`](../seq.lm2#L2903):**
 
 ```lm2
 seq.klib\bgzf_dopen(input_fd input_mode)
@@ -129,7 +129,7 @@ seq.klib\bgzf_dopen(input_fd input_mode)
 
 **C implementation:** [bgzf.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-154)
 
-Source: [bgzf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-69) · [LMX adapter: seq.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2894) · [bgzf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-77) · [LMX adapter: seq.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2894)
+Source: [bgzf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-69) · [LMX adapter: seq.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2893) · [bgzf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-77) · [LMX adapter: seq.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2893)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -153,7 +153,7 @@ int bgzf_flush ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_flush`](../seq.lm2#L3940):**
+**Call shape [`bgzf_flush`](../seq.lm2#L3939):**
 
 ```lm2
 seq.klib\bgzf_flush(input_fp)
@@ -161,7 +161,7 @@ seq.klib\bgzf_flush(input_fp)
 
 **C implementation:** [bgzf.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-391)
 
-Source: [bgzf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-114) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920) · [bgzf.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-117) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920)
+Source: [bgzf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-114) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919) · [bgzf.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-117) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -186,7 +186,7 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_flush_try`](../seq.lm2#L3183):**
+**Call shape [`bgzf_flush_try`](../seq.lm2#L3182):**
 
 ```lm2
 seq.klib\bgzf_flush_try(input_fp input_size)
@@ -194,7 +194,7 @@ seq.klib\bgzf_flush_try(input_fp input_size)
 
 **C implementation:** [bgzf.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-407)
 
-Source: [bgzf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-165) · [LMX adapter: seq.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3175) · [bgzf.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-168) · [LMX adapter: seq.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3175)
+Source: [bgzf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-165) · [LMX adapter: seq.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3174) · [bgzf.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-168) · [LMX adapter: seq.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3174)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -218,7 +218,7 @@ int bgzf_getc ( BGZF * fp )
 
 **Result:** byte read; -1 on end-of-file or error
 
-**Call shape [`bgzf_getc`](../seq.lm2#L3947):**
+**Call shape [`bgzf_getc`](../seq.lm2#L3946):**
 
 ```lm2
 seq.klib\bgzf_getc(input_fp)
@@ -226,7 +226,7 @@ seq.klib\bgzf_getc(input_fp)
 
 **C implementation:** [bgzf.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-505)
 
-Source: [bgzf.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-170) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920) · [bgzf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-175) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920)
+Source: [bgzf.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-170) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919) · [bgzf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-175) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -252,7 +252,7 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 
 **Result:** length of the string; 0 on end-of-file; negative on error
 
-**Call shape [`bgzf_getline`](../seq.lm2#L3170):**
+**Call shape [`bgzf_getline`](../seq.lm2#L3169):**
 
 ```lm2
 seq.klib\bgzf_getline(input_fp input_delim input_str)
@@ -260,7 +260,7 @@ seq.klib\bgzf_getline(input_fp input_delim input_str)
 
 **C implementation:** [bgzf.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-525)
 
-Source: [bgzf.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-177) · [LMX adapter: seq.lm2:3159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3159) · [bgzf.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-185) · [LMX adapter: seq.lm2:3159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3159)
+Source: [bgzf.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-177) · [LMX adapter: seq.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3158) · [bgzf.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-185) · [LMX adapter: seq.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3158)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -284,7 +284,7 @@ int bgzf_is_bgzf ( const char * fn )
 
 **Result:** 1 if _fn_ is BGZF; 0 if not or on I/O error
 
-**Call shape [`bgzf_is_bgzf`](../seq.lm2#L2513):**
+**Call shape [`bgzf_is_bgzf`](../seq.lm2#L2512):**
 
 ```lm2
 seq.klib\bgzf_is_bgzf(input_fn)
@@ -305,7 +305,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [bgzf.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-493)
 
-Source: [bgzf.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-145) · [LMX adapter: seq.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2506) · [bgzf.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-151) · [LMX adapter: seq.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2506)
+Source: [bgzf.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-145) · [LMX adapter: seq.lm2:2505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2505) · [bgzf.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-151) · [LMX adapter: seq.lm2:2505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2505)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -330,7 +330,7 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 
 **Native result:** `BGZF *`.
 
-**Call shape [`bgzf_open`](../seq.lm2#L2533):**
+**Call shape [`bgzf_open`](../seq.lm2#L2532):**
 
 ```lm2
 seq.klib\bgzf_open(input_path input_mode)
@@ -338,7 +338,7 @@ seq.klib\bgzf_open(input_path input_mode)
 
 **C implementation:** [bgzf.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-137)
 
-Source: [bgzf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-81) · [LMX adapter: seq.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2526) · [bgzf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-84) · [LMX adapter: seq.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2526)
+Source: [bgzf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-81) · [LMX adapter: seq.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2525) · [bgzf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-84) · [LMX adapter: seq.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2525)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -364,7 +364,7 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 
 **Result:** number of bytes actually read; 0 on end-of-file and -1 on error
 
-**Call shape [`bgzf_read`](../seq.lm2#L3199):**
+**Call shape [`bgzf_read`](../seq.lm2#L3198):**
 
 ```lm2
 seq.klib\bgzf_read(input_fp input_data input_length)
@@ -372,7 +372,7 @@ seq.klib\bgzf_read(input_fp input_data input_length)
 
 **C implementation:** [bgzf.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-363)
 
-Source: [bgzf.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-94) · [LMX adapter: seq.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3188) · [bgzf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-102) · [LMX adapter: seq.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3188)
+Source: [bgzf.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-94) · [LMX adapter: seq.lm2:3187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3187) · [bgzf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-102) · [LMX adapter: seq.lm2:3187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3187)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -396,7 +396,7 @@ int bgzf_read_block ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_read_block`](../seq.lm2#L3953):**
+**Call shape [`bgzf_read_block`](../seq.lm2#L3952):**
 
 ```lm2
 seq.klib\bgzf_read_block(input_fp)
@@ -404,7 +404,7 @@ seq.klib\bgzf_read_block(input_fp)
 
 **C implementation:** [bgzf.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-328)
 
-Source: [bgzf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-187) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920) · [bgzf.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-190) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3920)
+Source: [bgzf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-187) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919) · [bgzf.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-190) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -430,7 +430,7 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 
 **Result:** 0 on success and -1 on error
 
-**Call shape [`bgzf_seek`](../seq.lm2#L3154):**
+**Call shape [`bgzf_seek`](../seq.lm2#L3153):**
 
 ```lm2
 seq.klib\bgzf_seek(input_fp input_pos input_whence)
@@ -438,7 +438,7 @@ seq.klib\bgzf_seek(input_fp input_pos input_whence)
 
 **C implementation:** [bgzf.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-472)
 
-Source: [bgzf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-127) · [LMX adapter: seq.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3143) · [bgzf.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-135) · [LMX adapter: seq.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3143)
+Source: [bgzf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-127) · [LMX adapter: seq.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3142) · [bgzf.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-135) · [LMX adapter: seq.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3142)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -461,7 +461,7 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 
 **Native result:** `void`.
 
-**Call shape [`bgzf_set_cache_size`](../seq.lm2#L3138):**
+**Call shape [`bgzf_set_cache_size`](../seq.lm2#L3137):**
 
 ```lm2
 seq.klib\bgzf_set_cache_size(input_fp input_size)
@@ -469,7 +469,7 @@ seq.klib\bgzf_set_cache_size(input_fp input_size)
 
 **C implementation:** [bgzf.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-455)
 
-Source: [bgzf.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-157) · [LMX adapter: seq.lm2:3131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3131) · [bgzf.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-163) · [LMX adapter: seq.lm2:3131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3131)
+Source: [bgzf.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-157) · [LMX adapter: seq.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3130) · [bgzf.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-163) · [LMX adapter: seq.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3130)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -495,7 +495,7 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 
 **Result:** number of bytes actually written; -1 on error
 
-**Call shape [`bgzf_write`](../seq.lm2#L3126):**
+**Call shape [`bgzf_write`](../seq.lm2#L3125):**
 
 ```lm2
 seq.klib\bgzf_write(input_fp input_data input_length)
@@ -503,7 +503,7 @@ seq.klib\bgzf_write(input_fp input_data input_length)
 
 **C implementation:** [bgzf.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-414)
 
-Source: [bgzf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-104) · [LMX adapter: seq.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3115) · [bgzf.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-112) · [LMX adapter: seq.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3115)
+Source: [bgzf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-104) · [LMX adapter: seq.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3114) · [bgzf.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-112) · [LMX adapter: seq.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3114)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -527,15 +527,15 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 
 **Native result:** `void * *`.
 
-**Call shape [`calloc2`](../seq.lm2#L2645):**
+**Call shape [`calloc2`](../seq.lm2#L2644):**
 
 ```lm2
 seq.klib\calloc2(input_n_row input_n_col input_size)
 ```
 
-**Implementation in header:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2638)
+**Implementation in header:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2637)
 
-Source: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2638)
+Source: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2637)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -560,7 +560,7 @@ FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Q`](../seq.lm2#L3384):**
+**Call shape [`hmm_Q`](../seq.lm2#L3383):**
 
 ```lm2
 seq.klib\hmm_Q(input_hp input_he)
@@ -575,7 +575,7 @@ the EM-Q function
 
 **C implementation:** [khmm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-363)
 
-Source: [khmm.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-361) · [khmm.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-88) · [LMX adapter: seq.lm2:3374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3374) · [khmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-89) · [LMX adapter: seq.lm2:3374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3374)
+Source: [khmm.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-361) · [khmm.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-88) · [LMX adapter: seq.lm2:3373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3373) · [khmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-89) · [LMX adapter: seq.lm2:3373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3373)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -598,7 +598,7 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Q0`](../seq.lm2#L3443):**
+**Call shape [`hmm_Q0`](../seq.lm2#L3442):**
 
 ```lm2
 seq.klib\hmm_Q0(input_hp input_he)
@@ -606,7 +606,7 @@ seq.klib\hmm_Q0(input_hp input_he)
 
 **C implementation:** [khmm.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-326)
 
-Source: [khmm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-90) · [LMX adapter: seq.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3435)
+Source: [khmm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-90) · [LMX adapter: seq.lm2:3434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3434)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -631,7 +631,7 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Viterbi`](../seq.lm2#L3399):**
+**Call shape [`hmm_Viterbi`](../seq.lm2#L3398):**
 
 ```lm2
 seq.klib\hmm_Viterbi(input_hp input_hd)
@@ -646,7 +646,7 @@ Viterbi algorithm
 
 **C implementation:** [khmm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-83)
 
-Source: [khmm.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-81) · [khmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-73) · [LMX adapter: seq.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3389) · [khmm.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-74) · [LMX adapter: seq.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3389)
+Source: [khmm.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-81) · [khmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-73) · [LMX adapter: seq.lm2:3388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3388) · [khmm.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-74) · [LMX adapter: seq.lm2:3388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3388)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -669,7 +669,7 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_add_expect`](../seq.lm2#L3320):**
+**Call shape [`hmm_add_expect`](../seq.lm2#L3319):**
 
 ```lm2
 seq.klib\hmm_add_expect(input_he0 input_he1)
@@ -684,7 +684,7 @@ add he0 to he1
 
 **C implementation:** [khmm.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-346)
 
-Source: [khmm.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-344) · [khmm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-86) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3313) · [khmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-87) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3313)
+Source: [khmm.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-344) · [khmm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-86) · [LMX adapter: seq.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3312) · [khmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-87) · [LMX adapter: seq.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3312)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -707,7 +707,7 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_backward`](../seq.lm2#L3412):**
+**Call shape [`hmm_backward`](../seq.lm2#L3411):**
 
 ```lm2
 seq.klib\hmm_backward(input_hp input_hd)
@@ -715,7 +715,7 @@ seq.klib\hmm_backward(input_hp input_hd)
 
 **C implementation:** [khmm.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-210)
 
-Source: [khmm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-208) · [khmm.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-77) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3403)
+Source: [khmm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-208) · [khmm.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-77) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3402)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -735,7 +735,7 @@ void hmm_delete_data ( hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_data`](../seq.lm2#L4035):**
+**Call shape [`hmm_delete_data`](../seq.lm2#L4034):**
 
 ```lm2
 seq.klib\hmm_delete_data(input_hd)
@@ -743,7 +743,7 @@ seq.klib\hmm_delete_data(input_hd)
 
 **C implementation:** [khmm.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-46)
 
-Source: [khmm.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-69) · [LMX adapter: seq.lm2:4030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4030)
+Source: [khmm.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-69) · [LMX adapter: seq.lm2:4029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4029)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -763,7 +763,7 @@ void hmm_delete_exp ( hmm_exp_t * he )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_exp`](../seq.lm2#L4044):**
+**Call shape [`hmm_delete_exp`](../seq.lm2#L4043):**
 
 ```lm2
 seq.klib\hmm_delete_exp(input_he)
@@ -771,7 +771,7 @@ seq.klib\hmm_delete_exp(input_he)
 
 **C implementation:** [khmm.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-71)
 
-Source: [khmm.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-72) · [LMX adapter: seq.lm2:4040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4040)
+Source: [khmm.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-72) · [LMX adapter: seq.lm2:4039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4039)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -791,7 +791,7 @@ void hmm_delete_par ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_par`](../seq.lm2#L4054):**
+**Call shape [`hmm_delete_par`](../seq.lm2#L4053):**
 
 ```lm2
 seq.klib\hmm_delete_par(input_hp)
@@ -799,7 +799,7 @@ seq.klib\hmm_delete_par(input_hp)
 
 **C implementation:** [khmm.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-24)
 
-Source: [khmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-66) · [LMX adapter: seq.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4049)
+Source: [khmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-66) · [LMX adapter: seq.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4048)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -824,7 +824,7 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape [`hmm_expect`](../seq.lm2#L3349):**
+**Call shape [`hmm_expect`](../seq.lm2#L3348):**
 
 ```lm2
 seq.klib\hmm_expect(input_hp input_hd)
@@ -839,7 +839,7 @@ expected counts
 
 **C implementation:** [khmm.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-297)
 
-Source: [khmm.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-295) · [khmm.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-84) · [LMX adapter: seq.lm2:3339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3339) · [khmm.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-85) · [LMX adapter: seq.lm2:3339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3339)
+Source: [khmm.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-295) · [khmm.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-84) · [LMX adapter: seq.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3338) · [khmm.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-85) · [LMX adapter: seq.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3338)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -862,7 +862,7 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_forward`](../seq.lm2#L3421):**
+**Call shape [`hmm_forward`](../seq.lm2#L3420):**
 
 ```lm2
 seq.klib\hmm_forward(input_hp input_hd)
@@ -870,7 +870,7 @@ seq.klib\hmm_forward(input_hp input_hd)
 
 **C implementation:** [khmm.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-145)
 
-Source: [khmm.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-143) · [khmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-76) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3403)
+Source: [khmm.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-143) · [khmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-76) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3402)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -894,7 +894,7 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_lk`](../seq.lm2#L3965):**
+**Call shape [`hmm_lk`](../seq.lm2#L3964):**
 
 ```lm2
 seq.klib\hmm_lk(input_hd)
@@ -909,7 +909,7 @@ log-likelihood of the observation
 
 **C implementation:** [khmm.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-245)
 
-Source: [khmm.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-243) · [khmm.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-78) · [LMX adapter: seq.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3958) · [khmm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-79) · [LMX adapter: seq.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3958)
+Source: [khmm.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-243) · [khmm.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-78) · [LMX adapter: seq.lm2:3957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3957) · [khmm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-79) · [LMX adapter: seq.lm2:3957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3957)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -935,7 +935,7 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 
 **Native result:** `hmm_data_t *`.
 
-**Call shape [`hmm_new_data`](../seq.lm2#L2932):**
+**Call shape [`hmm_new_data`](../seq.lm2#L2931):**
 
 ```lm2
 seq.klib\hmm_new_data(input_L input_seq input_hp)
@@ -950,7 +950,7 @@ new/delete hmm_data_t
 
 **C implementation:** [khmm.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-37)
 
-Source: [khmm.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-35) · [khmm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-67) · [LMX adapter: seq.lm2:2921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2921) · [khmm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-68) · [LMX adapter: seq.lm2:2921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2921)
+Source: [khmm.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-35) · [khmm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-67) · [LMX adapter: seq.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2920) · [khmm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-68) · [LMX adapter: seq.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2920)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -974,7 +974,7 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape [`hmm_new_exp`](../seq.lm2#L3977):**
+**Call shape [`hmm_new_exp`](../seq.lm2#L3976):**
 
 ```lm2
 seq.klib\hmm_new_exp(input_hp)
@@ -989,7 +989,7 @@ new/delete hmm_exp_t
 
 **C implementation:** [khmm.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-60)
 
-Source: [khmm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-58) · [khmm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-70) · [LMX adapter: seq.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3970) · [khmm.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-71) · [LMX adapter: seq.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3970)
+Source: [khmm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-58) · [khmm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-70) · [LMX adapter: seq.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3969) · [khmm.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-71) · [LMX adapter: seq.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3969)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1014,7 +1014,7 @@ hmm_par_t * hmm_new_par ( int m , int n )
 
 **Native result:** `hmm_par_t *`.
 
-**Call shape [`hmm_new_par`](../seq.lm2#L2634):**
+**Call shape [`hmm_new_par`](../seq.lm2#L2633):**
 
 ```lm2
 seq.klib\hmm_new_par(input_m input_n)
@@ -1029,7 +1029,7 @@ new/delete hmm_par_t
 
 **C implementation:** [khmm.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-10)
 
-Source: [khmm.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-8) · [khmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-64) · [LMX adapter: seq.lm2:2627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2627) · [khmm.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-65) · [LMX adapter: seq.lm2:2627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2627)
+Source: [khmm.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-8) · [khmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-64) · [LMX adapter: seq.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2626) · [khmm.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-65) · [LMX adapter: seq.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2626)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1052,7 +1052,7 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_post_decode`](../seq.lm2#L3430):**
+**Call shape [`hmm_post_decode`](../seq.lm2#L3429):**
 
 ```lm2
 seq.klib\hmm_post_decode(input_hp input_hd)
@@ -1060,7 +1060,7 @@ seq.klib\hmm_post_decode(input_hp input_hd)
 
 **C implementation:** [khmm.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-264)
 
-Source: [khmm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-262) · [khmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-82) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3403) · [khmm.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-83) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3403)
+Source: [khmm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-262) · [khmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-82) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3402) · [khmm.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-83) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3402)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1087,7 +1087,7 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_post_state`](../seq.lm2#L3369):**
+**Call shape [`hmm_post_state`](../seq.lm2#L3368):**
 
 ```lm2
 seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
@@ -1102,7 +1102,7 @@ posterior probability of states
 
 **C implementation:** [khmm.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-286)
 
-Source: [khmm.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-284) · [khmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-80) · [LMX adapter: seq.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3354) · [khmm.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-81) · [LMX adapter: seq.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3354)
+Source: [khmm.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-284) · [khmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-80) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353) · [khmm.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-81) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1124,7 +1124,7 @@ void hmm_pre_backward ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_pre_backward`](../seq.lm2#L4061):**
+**Call shape [`hmm_pre_backward`](../seq.lm2#L4060):**
 
 ```lm2
 seq.klib\hmm_pre_backward(input_hp)
@@ -1132,7 +1132,7 @@ seq.klib\hmm_pre_backward(input_hp)
 
 **C implementation:** [khmm.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-194)
 
-Source: [khmm.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-192) · [khmm.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-75) · [LMX adapter: seq.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4049)
+Source: [khmm.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-192) · [khmm.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-75) · [LMX adapter: seq.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4048)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1157,7 +1157,7 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 
 **Native result:** `char *`.
 
-**Call shape [`hmm_simulate`](../seq.lm2#L3334):**
+**Call shape [`hmm_simulate`](../seq.lm2#L3333):**
 
 ```lm2
 seq.klib\hmm_simulate(input_hp input_L)
@@ -1172,7 +1172,7 @@ simulate sequence
 
 **C implementation:** [khmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-386)
 
-Source: [khmm.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-384) · [khmm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-91) · [LMX adapter: seq.lm2:3325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3325) · [khmm.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-92) · [LMX adapter: seq.lm2:3325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3325)
+Source: [khmm.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-384) · [khmm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-91) · [LMX adapter: seq.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3324) · [khmm.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-92) · [LMX adapter: seq.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3324)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1199,7 +1199,7 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 **Result:** pointer to the memory on success; NULL on insufficient memory or
 when len is longer than block length
 
-**Call shape [`kba_alloc`](../seq.lm2#L3291):**
+**Call shape [`kba_alloc`](../seq.lm2#L3290):**
 
 ```lm2
 seq.klib\kba_alloc(input_kba input_len input_aln)
@@ -1207,7 +1207,7 @@ seq.klib\kba_alloc(input_kba input_len input_aln)
 
 **C implementation:** [kbarena.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-62)
 
-Source: [kbarena.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-22) · [LMX adapter: seq.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3281) · [kbarena.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-31) · [LMX adapter: seq.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3281)
+Source: [kbarena.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-22) · [LMX adapter: seq.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3280) · [kbarena.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-31) · [LMX adapter: seq.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3280)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1231,7 +1231,7 @@ size_t kba_capacity ( const void * ba_ )
 
 **Native result:** `size_t`.
 
-**Call shape [`kba_capacity`](../seq.lm2#L2556):**
+**Call shape [`kba_capacity`](../seq.lm2#L2555):**
 
 ```lm2
 seq.klib\kba_capacity(input_ba_)
@@ -1239,7 +1239,7 @@ seq.klib\kba_capacity(input_ba_)
 
 **C implementation:** [kbarena.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-52)
 
-Source: [kbarena.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-39) · [LMX adapter: seq.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2549) · [kbarena.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-40) · [LMX adapter: seq.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2549)
+Source: [kbarena.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-39) · [LMX adapter: seq.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2548) · [kbarena.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-40) · [LMX adapter: seq.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2548)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1261,7 +1261,7 @@ void kba_destroy ( void * kba )
 
 **Native result:** `void`.
 
-**Call shape [`kba_destroy`](../seq.lm2#L3872):**
+**Call shape [`kba_destroy`](../seq.lm2#L3871):**
 
 ```lm2
 seq.klib\kba_destroy(input_kba)
@@ -1269,7 +1269,7 @@ seq.klib\kba_destroy(input_kba)
 
 **C implementation:** [kbarena.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-42)
 
-Source: [kbarena.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-19) · [LMX adapter: seq.lm2:3867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3867) · [kbarena.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-20) · [LMX adapter: seq.lm2:3867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3867)
+Source: [kbarena.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-19) · [LMX adapter: seq.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3866) · [kbarena.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-20) · [LMX adapter: seq.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3866)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1293,7 +1293,7 @@ void * kba_init ( unsigned blen )
 
 **Result:** pointer to a blocked arena
 
-**Call shape [`kba_init`](../seq.lm2#L4185):**
+**Call shape [`kba_init`](../seq.lm2#L4184):**
 
 ```lm2
 seq.klib\kba_init(input_blen)
@@ -1301,7 +1301,7 @@ seq.klib\kba_init(input_blen)
 
 **C implementation:** [kbarena.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-29)
 
-Source: [kbarena.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-10) · [LMX adapter: seq.lm2:4178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4178) · [kbarena.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-17) · [LMX adapter: seq.lm2:4178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4178)
+Source: [kbarena.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-10) · [LMX adapter: seq.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4177) · [kbarena.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-17) · [LMX adapter: seq.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4177)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1325,7 +1325,7 @@ int kba_restore ( void * kba )
 
 **Native result:** `int`.
 
-**Call shape [`kba_restore`](../seq.lm2#L3857):**
+**Call shape [`kba_restore`](../seq.lm2#L3856):**
 
 ```lm2
 seq.klib\kba_restore(input_kba)
@@ -1333,7 +1333,7 @@ seq.klib\kba_restore(input_kba)
 
 **C implementation:** [kbarena.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-96)
 
-Source: [kbarena.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-36) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3851) · [kbarena.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-37) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3851)
+Source: [kbarena.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-36) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3850) · [kbarena.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-37) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3850)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1357,7 +1357,7 @@ int kba_save ( void * kba )
 
 **Native result:** `int`.
 
-**Call shape [`kba_save`](../seq.lm2#L3863):**
+**Call shape [`kba_save`](../seq.lm2#L3862):**
 
 ```lm2
 seq.klib\kba_save(input_kba)
@@ -1365,7 +1365,7 @@ seq.klib\kba_save(input_kba)
 
 **C implementation:** [kbarena.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-86)
 
-Source: [kbarena.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-33) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3851) · [kbarena.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-34) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3851)
+Source: [kbarena.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-33) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3850) · [kbarena.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-34) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3850)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1388,15 +1388,15 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kbi_DNAcount64`](../seq.lm2#L3793):**
+**Call shape [`kbi_DNAcount64`](../seq.lm2#L3792):**
 
 ```lm2
 seq.klib\kbi_DNAcount64(input_y input_c)
 ```
 
-**Implementation in header:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3786)
+**Implementation in header:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:3785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3785)
 
-Source: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3786)
+Source: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:3785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3785)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1418,7 +1418,7 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kbi_popcount64`](../seq.lm2#L4213):**
+**Call shape [`kbi_popcount64`](../seq.lm2#L4212):**
 
 ```lm2
 seq.klib\kbi_popcount64(input_y)
@@ -1436,9 +1436,9 @@ atLeast16 :int (measured >= 16)
 
 The test is false for 15 and true for 16. The measured value remains available.
 
-**Implementation in header:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4208)
+**Implementation in header:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4207)
 
-Source: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4208)
+Source: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4207)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1462,7 +1462,7 @@ void * kcalloc ( void * km , size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`kcalloc`](../seq.lm2#L3276):**
+**Call shape [`kcalloc`](../seq.lm2#L3275):**
 
 ```lm2
 seq.klib\kcalloc(input_km input_count input_size)
@@ -1470,7 +1470,7 @@ seq.klib\kcalloc(input_km input_count input_size)
 
 **C implementation:** [kalloc.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-157)
 
-Source: [kalloc.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-17) · [LMX adapter: seq.lm2:3268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3268)
+Source: [kalloc.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-17) · [LMX adapter: seq.lm2:3267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3267)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1492,7 +1492,7 @@ int kclose ( void * handle )
 
 **Native result:** `int`.
 
-**Call shape [`kclose`](../seq.lm2#L3847):**
+**Call shape [`kclose`](../seq.lm2#L3846):**
 
 ```lm2
 seq.klib\kclose(input_handle)
@@ -1500,7 +1500,7 @@ seq.klib\kclose(input_handle)
 
 **C implementation:** [kopen.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-305)
 
-Source: [kopen.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-8) · [LMX adapter: seq.lm2:3842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3842)
+Source: [kopen.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-8) · [LMX adapter: seq.lm2:3841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3841)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1530,7 +1530,7 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape [`ke_core_sstq`](../seq.lm2#L3033):**
+**Call shape [`ke_core_sstq`](../seq.lm2#L3032):**
 
 ```lm2
 seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
@@ -1538,7 +1538,7 @@ seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps inp
 
 **C implementation:** [keigen.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-79)
 
-Source: [keigen.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-34) · [LMX adapter: seq.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3016) · [keigen.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-47) · [LMX adapter: seq.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3016)
+Source: [keigen.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-34) · [LMX adapter: seq.lm2:3015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3015) · [keigen.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-47) · [LMX adapter: seq.lm2:3015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3015)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1563,7 +1563,7 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 
 **Native result:** `void`.
 
-**Call shape [`ke_core_strq`](../seq.lm2#L3011):**
+**Call shape [`ke_core_strq`](../seq.lm2#L3010):**
 
 ```lm2
 seq.klib\ke_core_strq(input_n input_q input_b input_c)
@@ -1571,7 +1571,7 @@ seq.klib\ke_core_strq(input_n input_q input_b input_c)
 
 **C implementation:** [keigen.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-5)
 
-Source: [keigen.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-24) · [LMX adapter: seq.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3002) · [keigen.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-32) · [LMX adapter: seq.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3002)
+Source: [keigen.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-24) · [LMX adapter: seq.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3001) · [keigen.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-32) · [LMX adapter: seq.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3001)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1593,7 +1593,7 @@ void ke_destroy ( kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Call shape [`ke_destroy`](../seq.lm2#L4090):**
+**Call shape [`ke_destroy`](../seq.lm2#L4089):**
 
 ```lm2
 seq.klib\ke_destroy(input_ke)
@@ -1601,7 +1601,7 @@ seq.klib\ke_destroy(input_ke)
 
 **C implementation:** [kexpr.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-421)
 
-Source: [kexpr.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-34) · [LMX adapter: seq.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4085) · [kexpr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-35) · [LMX adapter: seq.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4085)
+Source: [kexpr.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-34) · [LMX adapter: seq.lm2:4084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4084) · [kexpr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-35) · [LMX adapter: seq.lm2:4084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4084)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1630,7 +1630,7 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape [`ke_eigen_sd`](../seq.lm2#L2997):**
+**Call shape [`ke_eigen_sd`](../seq.lm2#L2996):**
 
 ```lm2
 seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
@@ -1638,7 +1638,7 @@ seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 
 **C implementation:** [keigen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-175)
 
-Source: [keigen.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-10) · [LMX adapter: seq.lm2:2981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2981) · [keigen.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-22) · [LMX adapter: seq.lm2:2981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2981)
+Source: [keigen.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-10) · [LMX adapter: seq.lm2:2980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2980) · [keigen.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-22) · [LMX adapter: seq.lm2:2980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2980)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1666,7 +1666,7 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 
 **Native result:** `int`.
 
-**Call shape [`ke_eval`](../seq.lm2#L3485):**
+**Call shape [`ke_eval`](../seq.lm2#L3484):**
 
 ```lm2
 seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
@@ -1674,7 +1674,7 @@ seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 
 **C implementation:** [kexpr.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-366)
 
-Source: [kexpr.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-56) · [LMX adapter: seq.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3471) · [kexpr.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-57) · [LMX adapter: seq.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3471)
+Source: [kexpr.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-56) · [LMX adapter: seq.lm2:3470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3470) · [kexpr.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-57) · [LMX adapter: seq.lm2:3470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3470)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1697,7 +1697,7 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 
 **Native result:** `int64_t`.
 
-**Call shape [`ke_eval_int`](../seq.lm2#L3466):**
+**Call shape [`ke_eval_int`](../seq.lm2#L3465):**
 
 ```lm2
 seq.klib\ke_eval_int(input_ke input_err)
@@ -1705,7 +1705,7 @@ seq.klib\ke_eval_int(input_ke input_err)
 
 **C implementation:** [kexpr.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-401)
 
-Source: [kexpr.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-58) · [LMX adapter: seq.lm2:3459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3459)
+Source: [kexpr.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-58) · [LMX adapter: seq.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3458)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1728,7 +1728,7 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 
 **Native result:** `double`.
 
-**Call shape [`ke_eval_real`](../seq.lm2#L3455):**
+**Call shape [`ke_eval_real`](../seq.lm2#L3454):**
 
 ```lm2
 seq.klib\ke_eval_real(input_ke input_err)
@@ -1736,7 +1736,7 @@ seq.klib\ke_eval_real(input_ke input_err)
 
 **C implementation:** [kexpr.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-411)
 
-Source: [kexpr.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-59) · [LMX adapter: seq.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3448)
+Source: [kexpr.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-59) · [LMX adapter: seq.lm2:3447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3447)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1761,7 +1761,7 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 
 **Native result:** `kexpr_t *`.
 
-**Call shape [`ke_parse`](../seq.lm2#L2767):**
+**Call shape [`ke_parse`](../seq.lm2#L2766):**
 
 ```lm2
 seq.klib\ke_parse(input__s input_err)
@@ -1769,7 +1769,7 @@ seq.klib\ke_parse(input__s input_err)
 
 **C implementation:** [kexpr.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-354)
 
-Source: [kexpr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-31) · [LMX adapter: seq.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2759) · [kexpr.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-32) · [LMX adapter: seq.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2759)
+Source: [kexpr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-31) · [LMX adapter: seq.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2758) · [kexpr.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-32) · [LMX adapter: seq.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2758)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1791,7 +1791,7 @@ void ke_print ( const kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Call shape [`ke_print`](../seq.lm2#L3987):**
+**Call shape [`ke_print`](../seq.lm2#L3986):**
 
 ```lm2
 seq.klib\ke_print(input_ke)
@@ -1799,7 +1799,7 @@ seq.klib\ke_print(input_ke)
 
 **C implementation:** [kexpr.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-517)
 
-Source: [kexpr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-61) · [LMX adapter: seq.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3982) · [kexpr.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-62) · [LMX adapter: seq.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3982)
+Source: [kexpr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-61) · [LMX adapter: seq.lm2:3981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3981) · [kexpr.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-62) · [LMX adapter: seq.lm2:3981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3981)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1823,7 +1823,7 @@ int ke_set_default_func ( kexpr_t * ke )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_default_func`](../seq.lm2#L4081):**
+**Call shape [`ke_set_default_func`](../seq.lm2#L4080):**
 
 ```lm2
 seq.klib\ke_set_default_func(input_ke)
@@ -1831,7 +1831,7 @@ seq.klib\ke_set_default_func(input_ke)
 
 **C implementation:** [kexpr.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-494)
 
-Source: [kexpr.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-50) · [LMX adapter: seq.lm2:4075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4075) · [kexpr.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-51) · [LMX adapter: seq.lm2:4075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4075)
+Source: [kexpr.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-50) · [LMX adapter: seq.lm2:4074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4074) · [kexpr.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-51) · [LMX adapter: seq.lm2:4074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4074)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1857,7 +1857,7 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_int`](../seq.lm2#L3589):**
+**Call shape [`ke_set_int`](../seq.lm2#L3588):**
 
 ```lm2
 seq.klib\ke_set_int(input_ke input_var input_x)
@@ -1865,7 +1865,7 @@ seq.klib\ke_set_int(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-432)
 
-Source: [kexpr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-37) · [LMX adapter: seq.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3579) · [kexpr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-38) · [LMX adapter: seq.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3579)
+Source: [kexpr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-37) · [LMX adapter: seq.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3578) · [kexpr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-38) · [LMX adapter: seq.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3578)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1891,7 +1891,7 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real`](../seq.lm2#L3574):**
+**Call shape [`ke_set_real`](../seq.lm2#L3573):**
 
 ```lm2
 seq.klib\ke_set_real(input_ke input_var input_x)
@@ -1899,7 +1899,7 @@ seq.klib\ke_set_real(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-444)
 
-Source: [kexpr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-40) · [LMX adapter: seq.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3564) · [kexpr.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-41) · [LMX adapter: seq.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3564)
+Source: [kexpr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-40) · [LMX adapter: seq.lm2:3563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3563) · [kexpr.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-41) · [LMX adapter: seq.lm2:3563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3563)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1925,7 +1925,7 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real_func1`](../seq.lm2#L3604):**
+**Call shape [`ke_set_real_func1`](../seq.lm2#L3603):**
 
 ```lm2
 seq.klib\ke_set_real_func1(input_ke input_name input_func)
@@ -1933,7 +1933,7 @@ seq.klib\ke_set_real_func1(input_ke input_name input_func)
 
 **C implementation:** [kexpr.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-472)
 
-Source: [kexpr.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-46) · [LMX adapter: seq.lm2:3594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3594) · [kexpr.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-47) · [LMX adapter: seq.lm2:3594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3594)
+Source: [kexpr.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-46) · [LMX adapter: seq.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3593) · [kexpr.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-47) · [LMX adapter: seq.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3593)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1957,7 +1957,7 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real_func2`](../seq.lm2#L3618):**
+**Call shape [`ke_set_real_func2`](../seq.lm2#L3617):**
 
 ```lm2
 seq.klib\ke_set_real_func2(input_ke input_name input_func)
@@ -1965,7 +1965,7 @@ seq.klib\ke_set_real_func2(input_ke input_name input_func)
 
 **C implementation:** [kexpr.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-483)
 
-Source: [kexpr.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-48) · [LMX adapter: seq.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3609)
+Source: [kexpr.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-48) · [LMX adapter: seq.lm2:3608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3608)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1991,7 +1991,7 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_str`](../seq.lm2#L3559):**
+**Call shape [`ke_set_str`](../seq.lm2#L3558):**
 
 ```lm2
 seq.klib\ke_set_str(input_ke input_var input_x)
@@ -1999,7 +1999,7 @@ seq.klib\ke_set_str(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-456)
 
-Source: [kexpr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-43) · [LMX adapter: seq.lm2:3550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3550) · [kexpr.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-44) · [LMX adapter: seq.lm2:3550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3550)
+Source: [kexpr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-43) · [LMX adapter: seq.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3549) · [kexpr.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-44) · [LMX adapter: seq.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3549)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2021,7 +2021,7 @@ void ke_unset ( kexpr_t * e )
 
 **Native result:** `void`.
 
-**Call shape [`ke_unset`](../seq.lm2#L4071):**
+**Call shape [`ke_unset`](../seq.lm2#L4070):**
 
 ```lm2
 seq.klib\ke_unset(input_e)
@@ -2029,7 +2029,7 @@ seq.klib\ke_unset(input_e)
 
 **C implementation:** [kexpr.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-508)
 
-Source: [kexpr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-53) · [LMX adapter: seq.lm2:4066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4066) · [kexpr.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-54) · [LMX adapter: seq.lm2:4066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4066)
+Source: [kexpr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-53) · [LMX adapter: seq.lm2:4065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4065) · [kexpr.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-54) · [LMX adapter: seq.lm2:4065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4065)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2060,7 +2060,7 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 argv[] is fully processed; '?' for an unknown option or an ambiguous
 long option; ':' if an option argument is missing
 
-**Call shape [`ketopt`](../seq.lm2#L3545):**
+**Call shape [`ketopt`](../seq.lm2#L3544):**
 
 ```lm2
 seq.klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
@@ -2077,9 +2077,9 @@ argument.
 
 </details>
 
-**Implementation in header:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3527)
+**Implementation in header:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3526)
 
-Source: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-36) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3527) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3527)
+Source: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-36) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3526) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3526)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2101,15 +2101,15 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ketopt_permute`](../seq.lm2#L2697):**
+**Call shape [`ketopt_permute`](../seq.lm2#L2696):**
 
 ```lm2
 seq.klib\ketopt_permute(input_argv input_j input_n)
 ```
 
-**Implementation in header:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
+**Implementation in header:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2689)
 
-Source: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
+Source: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2689)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2133,7 +2133,7 @@ double kf_betai ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`kf_betai`](../seq.lm2#L2576):**
+**Call shape [`kf_betai`](../seq.lm2#L2575):**
 
 ```lm2
 seq.klib\kf_betai(input_a input_b input_x)
@@ -2141,7 +2141,7 @@ seq.klib\kf_betai(input_a input_b input_x)
 
 **C implementation:** [kmath.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-405)
 
-Source: [kmath.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-32) · [LMX adapter: seq.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2569)
+Source: [kmath.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-32) · [LMX adapter: seq.lm2:2568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2568)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2173,7 +2173,7 @@ seq.klib\kf_erfc(0.0)
 
 Expected result — `1.0`.
 
-**Call shape [`kf_erfc`](../seq.lm2#L2603):**
+**Call shape [`kf_erfc`](../seq.lm2#L2602):**
 
 ```lm2
 seq.klib\kf_erfc(input_x)
@@ -2181,7 +2181,7 @@ seq.klib\kf_erfc(input_x)
 
 **C implementation:** [kmath.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-287)
 
-Source: [kmath.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-283) · [kmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-29) · [LMX adapter: seq.lm2:2596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2596)
+Source: [kmath.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-283) · [kmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-29) · [LMX adapter: seq.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2595)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2204,7 +2204,7 @@ double kf_gammap ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_gammap`](../seq.lm2#L2586):**
+**Call shape [`kf_gammap`](../seq.lm2#L2585):**
 
 ```lm2
 seq.klib\kf_gammap(input_s input_z)
@@ -2223,7 +2223,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [kmath.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-364)
 
-Source: [kmath.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-30) · [LMX adapter: seq.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2580)
+Source: [kmath.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-30) · [LMX adapter: seq.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2579)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2246,7 +2246,7 @@ double kf_gammaq ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_gammaq`](../seq.lm2#L2592):**
+**Call shape [`kf_gammaq`](../seq.lm2#L2591):**
 
 ```lm2
 seq.klib\kf_gammaq(input_s input_z)
@@ -2254,7 +2254,7 @@ seq.klib\kf_gammaq(input_s input_z)
 
 **C implementation:** [kmath.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-369)
 
-Source: [kmath.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-31) · [LMX adapter: seq.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2580)
+Source: [kmath.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-31) · [LMX adapter: seq.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2579)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2278,7 +2278,7 @@ double kf_lgamma ( double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_lgamma`](../seq.lm2#L2613):**
+**Call shape [`kf_lgamma`](../seq.lm2#L2612):**
 
 ```lm2
 seq.klib\kf_lgamma(input_z)
@@ -2306,7 +2306,7 @@ AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
 
 **C implementation:** [kmath.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-268)
 
-Source: [kmath.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-264) · [kmath.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-24) · [LMX adapter: seq.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2607) · [kmath.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-28) · [LMX adapter: seq.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2607)
+Source: [kmath.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-264) · [kmath.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-24) · [LMX adapter: seq.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2606) · [kmath.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-28) · [LMX adapter: seq.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2606)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2327,7 +2327,7 @@ void kfree ( void * km , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`kfree`](../seq.lm2#L3881):**
+**Call shape [`kfree`](../seq.lm2#L3880):**
 
 ```lm2
 seq.klib\kfree(input_km input_ptr)
@@ -2335,7 +2335,7 @@ seq.klib\kfree(input_km input_ptr)
 
 **C implementation:** [kalloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-80)
 
-Source: [kalloc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-18) · [LMX adapter: seq.lm2:3876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3876)
+Source: [kalloc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-18) · [LMX adapter: seq.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3875)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2359,7 +2359,7 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 
 **Native result:** `int`.
 
-**Call shape [`kgetline`](../seq.lm2#L3702):**
+**Call shape [`kgetline`](../seq.lm2#L3701):**
 
 ```lm2
 seq.klib\kgetline(input_s input_fgets input_fp)
@@ -2367,7 +2367,7 @@ seq.klib\kgetline(input_s input_fgets input_fp)
 
 **C implementation:** [kstring.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-109)
 
-Source: [kstring.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3693)
+Source: [kstring.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:3692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3692)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2390,15 +2390,15 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_bytes`](../seq.lm2#L2944):**
+**Call shape [`kh_hash_bytes`](../seq.lm2#L2943):**
 
 ```lm2
 seq.klib\kh_hash_bytes(input_len input_s)
 ```
 
-**Implementation in header:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2937)
+**Implementation in header:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2936)
 
-Source: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2937)
+Source: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2936)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2420,15 +2420,15 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_str`](../seq.lm2#L2664):**
+**Call shape [`kh_hash_str`](../seq.lm2#L2663):**
 
 ```lm2
 seq.klib\kh_hash_str(input_s)
 ```
 
-**Implementation in header:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2659)
+**Implementation in header:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2658)
 
-Source: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2659)
+Source: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2658)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2452,15 +2452,15 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_uint32`](../seq.lm2#L2685):**
+**Call shape [`kh_hash_uint32`](../seq.lm2#L2684):**
 
 ```lm2
 seq.klib\kh_hash_uint32(input_x)
 ```
 
-**Implementation in header:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2679)
+**Implementation in header:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678)
 
-Source: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-440) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2679) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2679)
+Source: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-440) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2482,15 +2482,15 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_uint64`](../seq.lm2#L2674):**
+**Call shape [`kh_hash_uint64`](../seq.lm2#L2673):**
 
 ```lm2
 seq.klib\kh_hash_uint64(input_x)
 ```
 
-**Implementation in header:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2669)
+**Implementation in header:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2668)
 
-Source: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2669)
+Source: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2668)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2510,7 +2510,7 @@ void km_destroy ( void * km )
 
 **Native result:** `void`.
 
-**Call shape [`km_destroy`](../seq.lm2#L3889):**
+**Call shape [`km_destroy`](../seq.lm2#L3888):**
 
 ```lm2
 seq.klib\km_destroy(input_km)
@@ -2518,7 +2518,7 @@ seq.klib\km_destroy(input_km)
 
 **C implementation:** [kalloc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-50)
 
-Source: [kalloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-22) · [LMX adapter: seq.lm2:3885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3885)
+Source: [kalloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-22) · [LMX adapter: seq.lm2:3884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3884)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2538,7 +2538,7 @@ void * km_init ( void )
 
 **Native result:** `void *`.
 
-**Call shape [`km_init`](../seq.lm2#L3822):**
+**Call shape [`km_init`](../seq.lm2#L3821):**
 
 ```lm2
 seq.klib\km_init()
@@ -2546,7 +2546,7 @@ seq.klib\km_init()
 
 **C implementation:** [kalloc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-48)
 
-Source: [kalloc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-20) · [LMX adapter: seq.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3817)
+Source: [kalloc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-20) · [LMX adapter: seq.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3816)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2569,7 +2569,7 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 
 **Native result:** `void *`.
 
-**Call shape [`km_init2`](../seq.lm2#L3252):**
+**Call shape [`km_init2`](../seq.lm2#L3251):**
 
 ```lm2
 seq.klib\km_init2(input_km_par input_min_core_size)
@@ -2577,7 +2577,7 @@ seq.klib\km_init2(input_km_par input_min_core_size)
 
 **C implementation:** [kalloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-38)
 
-Source: [kalloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-21) · [LMX adapter: seq.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3245)
+Source: [kalloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-21) · [LMX adapter: seq.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3244)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2598,7 +2598,7 @@ void km_stat ( const void * _km , km_stat_t * s )
 
 **Native result:** `void`.
 
-**Call shape [`km_stat`](../seq.lm2#L2889):**
+**Call shape [`km_stat`](../seq.lm2#L2888):**
 
 ```lm2
 seq.klib\km_stat(input__km input_s)
@@ -2606,7 +2606,7 @@ seq.klib\km_stat(input__km input_s)
 
 **C implementation:** [kalloc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-197)
 
-Source: [kalloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-23) · [LMX adapter: seq.lm2:2883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2883)
+Source: [kalloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-23) · [LMX adapter: seq.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2882)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2626,7 +2626,7 @@ void km_stat_print ( const void * km )
 
 **Native result:** `void`.
 
-**Call shape [`km_stat_print`](../seq.lm2#L2564):**
+**Call shape [`km_stat_print`](../seq.lm2#L2563):**
 
 ```lm2
 seq.klib\km_stat_print(input_km)
@@ -2634,7 +2634,7 @@ seq.klib\km_stat_print(input_km)
 
 **C implementation:** [kalloc.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-218)
 
-Source: [kalloc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-24) · [LMX adapter: seq.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2560)
+Source: [kalloc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-24) · [LMX adapter: seq.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2559)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2657,7 +2657,7 @@ void * kmalloc ( void * km , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`kmalloc`](../seq.lm2#L3263):**
+**Call shape [`kmalloc`](../seq.lm2#L3262):**
 
 ```lm2
 seq.klib\kmalloc(input_km input_size)
@@ -2665,7 +2665,7 @@ seq.klib\kmalloc(input_km input_size)
 
 **C implementation:** [kalloc.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-128)
 
-Source: [kalloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-14) · [LMX adapter: seq.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3256)
+Source: [kalloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-14) · [LMX adapter: seq.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3255)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2691,7 +2691,7 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 
 **Native result:** `void *`.
 
-**Call shape [`kmemmem`](../seq.lm2#L2864):**
+**Call shape [`kmemmem`](../seq.lm2#L2863):**
 
 ```lm2
 seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -2699,7 +2699,7 @@ seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
 
 **C implementation:** [kstring.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-176)
 
-Source: [kstring.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:2851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2851)
+Source: [kstring.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:2850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2850)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2728,7 +2728,7 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 
 **Native result:** `double`.
 
-**Call shape [`kmin_brent`](../seq.lm2#L3077):**
+**Call shape [`kmin_brent`](../seq.lm2#L3076):**
 
 ```lm2
 seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
@@ -2736,7 +2736,7 @@ seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 
 **C implementation:** [kmath.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-88)
 
-Source: [kmath.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-87) · [kmath.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-22) · [LMX adapter: seq.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3062)
+Source: [kmath.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-87) · [kmath.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-22) · [LMX adapter: seq.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3061)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2764,7 +2764,7 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 
 **Native result:** `double`.
 
-**Call shape [`kmin_hj`](../seq.lm2#L3098):**
+**Call shape [`kmin_hj`](../seq.lm2#L3097):**
 
 ```lm2
 seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
@@ -2772,7 +2772,7 @@ seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_m
 
 **C implementation:** [kmath.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-46)
 
-Source: [kmath.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-21) · [LMX adapter: seq.lm2:3082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3082)
+Source: [kmath.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-21) · [LMX adapter: seq.lm2:3081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3081)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2794,7 +2794,7 @@ void * kmp_alloc ( void * mp )
 
 **Native result:** `void *`.
 
-**Call shape [`kmp_alloc`](../seq.lm2#L3898):**
+**Call shape [`kmp_alloc`](../seq.lm2#L3897):**
 
 ```lm2
 seq.klib\kmp_alloc(input_mp)
@@ -2802,7 +2802,7 @@ seq.klib\kmp_alloc(input_mp)
 
 **C implementation:** [kmempool.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-51)
 
-Source: [kmempool.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-10) · [LMX adapter: seq.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3893)
+Source: [kmempool.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-10) · [LMX adapter: seq.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3892)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2822,7 +2822,7 @@ void kmp_destroy ( void * mp )
 
 **Native result:** `void`.
 
-**Call shape [`kmp_destroy`](../seq.lm2#L3915):**
+**Call shape [`kmp_destroy`](../seq.lm2#L3914):**
 
 ```lm2
 seq.klib\kmp_destroy(input_mp)
@@ -2830,7 +2830,7 @@ seq.klib\kmp_destroy(input_mp)
 
 **C implementation:** [kmempool.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-42)
 
-Source: [kmempool.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-9) · [LMX adapter: seq.lm2:3911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3911)
+Source: [kmempool.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-9) · [LMX adapter: seq.lm2:3910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3910)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2851,7 +2851,7 @@ void kmp_free ( void * mp , void * p )
 
 **Native result:** `void`.
 
-**Call shape [`kmp_free`](../seq.lm2#L3907):**
+**Call shape [`kmp_free`](../seq.lm2#L3906):**
 
 ```lm2
 seq.klib\kmp_free(input_mp input_p)
@@ -2859,7 +2859,7 @@ seq.klib\kmp_free(input_mp input_p)
 
 **C implementation:** [kmempool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-65)
 
-Source: [kmempool.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-11) · [LMX adapter: seq.lm2:3902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3902)
+Source: [kmempool.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-11) · [LMX adapter: seq.lm2:3901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3901)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2881,7 +2881,7 @@ void * kmp_init ( unsigned sz )
 
 **Native result:** `void *`.
 
-**Call shape [`kmp_init`](../seq.lm2#L4194):**
+**Call shape [`kmp_init`](../seq.lm2#L4193):**
 
 ```lm2
 seq.klib\kmp_init(input_sz)
@@ -2889,7 +2889,7 @@ seq.klib\kmp_init(input_sz)
 
 **C implementation:** [kmempool.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-37)
 
-Source: [kmempool.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-8) · [LMX adapter: seq.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4189)
+Source: [kmempool.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-8) · [LMX adapter: seq.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4188)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2911,7 +2911,7 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 
 **Native result:** `void`.
 
-**Call shape [`kn_format`](../seq.lm2#L3498):**
+**Call shape [`kn_format`](../seq.lm2#L3497):**
 
 ```lm2
 seq.klib\kn_format(input_node input_root input_s)
@@ -2919,7 +2919,7 @@ seq.klib\kn_format(input_node input_root input_s)
 
 **C implementation:** [knhx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-145)
 
-Source: [knhx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-29) · [LMX adapter: seq.lm2:3490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3490)
+Source: [knhx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-29) · [LMX adapter: seq.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3489)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2943,7 +2943,7 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 
 **Native result:** `knhx1_t *`.
 
-**Call shape [`kn_parse`](../seq.lm2#L2791):**
+**Call shape [`kn_parse`](../seq.lm2#L2790):**
 
 ```lm2
 seq.klib\kn_parse(input_nhx input__n input__error)
@@ -2951,7 +2951,7 @@ seq.klib\kn_parse(input_nhx input__n input__error)
 
 **C implementation:** [knhx.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-44)
 
-Source: [knhx.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-28) · [LMX adapter: seq.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2783)
+Source: [knhx.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-28) · [LMX adapter: seq.lm2:2782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2782)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2973,7 +2973,7 @@ int knet_close ( knetFile * fp )
 
 **Native result:** `int`.
 
-**Call shape [`knet_close`](../seq.lm2#L4100):**
+**Call shape [`knet_close`](../seq.lm2#L4099):**
 
 ```lm2
 seq.klib\knet_close(input_fp)
@@ -2981,7 +2981,7 @@ seq.klib\knet_close(input_fp)
 
 **C implementation:** [knetfile.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-572)
 
-Source: [knetfile.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-69) · [LMX adapter: seq.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4095)
+Source: [knetfile.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-69) · [LMX adapter: seq.lm2:4094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4094)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3006,7 +3006,7 @@ knetFile * knet_dopen ( int fd , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Call shape [`knet_dopen`](../seq.lm2#L2916):**
+**Call shape [`knet_dopen`](../seq.lm2#L2915):**
 
 ```lm2
 seq.klib\knet_dopen(input_fd input_mode)
@@ -3014,7 +3014,7 @@ seq.klib\knet_dopen(input_fd input_mode)
 
 **C implementation:** [knetfile.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-495)
 
-Source: [knetfile.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-53) · [LMX adapter: seq.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2908) · [knetfile.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-56) · [LMX adapter: seq.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2908)
+Source: [knetfile.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-53) · [LMX adapter: seq.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2907) · [knetfile.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-56) · [LMX adapter: seq.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2907)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3039,7 +3039,7 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Call shape [`knet_open`](../seq.lm2#L2502):**
+**Call shape [`knet_open`](../seq.lm2#L2501):**
 
 ```lm2
 seq.klib\knet_open(input_fn input_mode)
@@ -3047,7 +3047,7 @@ seq.klib\knet_open(input_fn input_mode)
 
 **C implementation:** [knetfile.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-451)
 
-Source: [knetfile.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-447) · [knetfile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-51) · [LMX adapter: seq.lm2:2495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2495)
+Source: [knetfile.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-447) · [knetfile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-51) · [LMX adapter: seq.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2494)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3073,7 +3073,7 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 
 **Native result:** `off_t`.
 
-**Call shape [`knet_read`](../seq.lm2#L3648):**
+**Call shape [`knet_read`](../seq.lm2#L3647):**
 
 ```lm2
 seq.klib\knet_read(input_fp input_buf input_len)
@@ -3081,7 +3081,7 @@ seq.klib\knet_read(input_fp input_buf input_len)
 
 **C implementation:** [knetfile.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-503)
 
-Source: [knetfile.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-58) · [LMX adapter: seq.lm2:3638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3638) · [knetfile.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-62) · [LMX adapter: seq.lm2:3638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3638)
+Source: [knetfile.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-58) · [LMX adapter: seq.lm2:3637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3637) · [knetfile.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-62) · [LMX adapter: seq.lm2:3637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3637)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3107,7 +3107,7 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 
 **Native result:** `off_t`.
 
-**Call shape [`knet_seek`](../seq.lm2#L3633):**
+**Call shape [`knet_seek`](../seq.lm2#L3632):**
 
 ```lm2
 seq.klib\knet_seek(input_fp input_off input_whence)
@@ -3115,7 +3115,7 @@ seq.klib\knet_seek(input_fp input_off input_whence)
 
 **C implementation:** [knetfile.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-531)
 
-Source: [knetfile.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-64) · [LMX adapter: seq.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3623) · [knetfile.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-68) · [LMX adapter: seq.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3623)
+Source: [knetfile.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-64) · [LMX adapter: seq.lm2:3622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3622) · [knetfile.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-68) · [LMX adapter: seq.lm2:3622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3622)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3184,7 +3184,7 @@ void * kopen ( const char * filename , int * fd )
 
 **Native result:** `void *`.
 
-**Call shape [`kopen`](../seq.lm2#L2778):**
+**Call shape [`kopen`](../seq.lm2#L2777):**
 
 ```lm2
 seq.klib\kopen(input_filename input_fd)
@@ -3192,7 +3192,7 @@ seq.klib\kopen(input_filename input_fd)
 
 **C implementation:** [kopen.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-236)
 
-Source: [kopen.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-7) · [LMX adapter: seq.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2771)
+Source: [kopen.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-7) · [LMX adapter: seq.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2770)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3215,7 +3215,7 @@ static inline int kputc ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputc`](../seq.lm2#L3045):**
+**Call shape [`kputc`](../seq.lm2#L3044):**
 
 ```lm2
 seq.klib\kputc(input_c input_s)
@@ -3223,9 +3223,9 @@ seq.klib\kputc(input_c input_s)
 
 **C implementation:** [knhx.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-110)
 
-**Implementation in header:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+**Implementation in header:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-Source: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+Source: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3248,15 +3248,15 @@ static inline int kputc_ ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputc_`](../seq.lm2#L3051):**
+**Call shape [`kputc_`](../seq.lm2#L3050):**
 
 ```lm2
 seq.klib\kputc_(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+**Implementation in header:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-Source: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+Source: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3279,15 +3279,15 @@ static inline int kputl ( long c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputl`](../seq.lm2#L3110):**
+**Call shape [`kputl`](../seq.lm2#L3109):**
 
 ```lm2
 seq.klib\kputl(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3103)
+**Implementation in header:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3102)
 
-Source: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3103)
+Source: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3102)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3310,15 +3310,15 @@ static inline int kputs ( const char * p , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputs`](../seq.lm2#L2803):**
+**Call shape [`kputs`](../seq.lm2#L2802):**
 
 ```lm2
 seq.klib\kputs(input_p input_s)
 ```
 
-**Implementation in header:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2796)
+**Implementation in header:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2795)
 
-Source: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2796)
+Source: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2795)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3338,13 +3338,13 @@ KlibString:
         text\l := 0
         text\m := 0
         text\s := 0
-        Standard\assert(seq.kputs("sensor-", @text) >= 0)
-        Standard\assert(seq.kputw(42, @text) >= 0)
-        Standard\assert(seq.ks_len(@text) = 9 && Standard\strcmp(seq.ks_str(@text), "sensor-42") = 0)
+        standard.assert(seq.kputs("sensor-", @text) >= 0)
+        standard.assert(seq.kputw(42, @text) >= 0)
+        standard.assert(seq.ks_len(@text) = 9 && standard.strcmp(seq.ks_str(@text), "sensor-42") = 0)
         owned :@char seq.ks_release(@text)
-        Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
-        Standard\puts(owned)
-        Standard\free(owned)
+        standard.assert(owned != 0 && text\s = 0 && text\l = 0)
+        standard.puts(owned)
+        standard.free(owned)
         return: 0
 ```
 
@@ -3372,7 +3372,7 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputsn`](../seq.lm2#L2754):**
+**Call shape [`kputsn`](../seq.lm2#L2753):**
 
 ```lm2
 seq.klib\kputsn(input_p input_l input_s)
@@ -3380,9 +3380,9 @@ seq.klib\kputsn(input_p input_l input_s)
 
 **C implementation — source variants:** [knhx.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-98) · [kurl.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-469)
 
-**Implementation in header:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2745)
+**Implementation in header:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2744)
 
-Source: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2745)
+Source: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2744)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3406,15 +3406,15 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputsn_`](../seq.lm2#L2878):**
+**Call shape [`kputsn_`](../seq.lm2#L2877):**
 
 ```lm2
 seq.klib\kputsn_(input_p input_l input_s)
 ```
 
-**Implementation in header:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2869)
+**Implementation in header:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2868)
 
-Source: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2869)
+Source: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2868)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3437,15 +3437,15 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputuw`](../seq.lm2#L3805):**
+**Call shape [`kputuw`](../seq.lm2#L3804):**
 
 ```lm2
 seq.klib\kputuw(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3798)
+**Implementation in header:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3797)
 
-Source: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3798)
+Source: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3797)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3468,15 +3468,15 @@ static inline int kputw ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputw`](../seq.lm2#L3057):**
+**Call shape [`kputw`](../seq.lm2#L3056):**
 
 ```lm2
 seq.klib\kputw(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+**Implementation in header:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-Source: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+Source: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3498,15 +3498,15 @@ static inline double kr_drand_r ( krng_t * r )
 
 **Native result:** `double`.
 
-**Call shape [`kr_drand_r`](../seq.lm2#L4110):**
+**Call shape [`kr_drand_r`](../seq.lm2#L4109):**
 
 ```lm2
 seq.klib\kr_drand_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4105)
+**Implementation in header:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4104)
 
-Source: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4105)
+Source: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4104)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3526,15 +3526,15 @@ static inline void kr_jump_r ( krng_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`kr_jump_r`](../seq.lm2#L4127):**
+**Call shape [`kr_jump_r`](../seq.lm2#L4126):**
 
 ```lm2
 seq.klib\kr_jump_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4123)
+**Implementation in header:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4122)
 
-Source: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4123)
+Source: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4122)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3556,15 +3556,15 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kr_rand_r`](../seq.lm2#L4119):**
+**Call shape [`kr_rand_r`](../seq.lm2#L4118):**
 
 ```lm2
 seq.klib\kr_rand_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4114)
+**Implementation in header:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4113)
 
-Source: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4114)
+Source: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4113)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3586,15 +3586,15 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kr_splitmix64`](../seq.lm2#L4204):**
+**Call shape [`kr_splitmix64`](../seq.lm2#L4203):**
 
 ```lm2
 seq.klib\kr_splitmix64(input_x)
 ```
 
-**Implementation in header:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4199)
+**Implementation in header:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4198)
 
-Source: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4199)
+Source: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4198)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3615,15 +3615,15 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`kr_srand_r`](../seq.lm2#L3659):**
+**Call shape [`kr_srand_r`](../seq.lm2#L3658):**
 
 ```lm2
 seq.klib\kr_srand_r(input_r input_seed)
 ```
 
-**Implementation in header:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3653)
+**Implementation in header:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3652)
 
-Source: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3653)
+Source: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3652)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3647,7 +3647,7 @@ void * krealloc ( void * km , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`krealloc`](../seq.lm2#L3240):**
+**Call shape [`krealloc`](../seq.lm2#L3239):**
 
 ```lm2
 seq.klib\krealloc(input_km input_ptr input_size)
@@ -3655,7 +3655,7 @@ seq.klib\krealloc(input_km input_ptr input_size)
 
 **C implementation:** [kalloc.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-168)
 
-Source: [kalloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-15) · [LMX adapter: seq.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3232)
+Source: [kalloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-15) · [LMX adapter: seq.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3231)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3679,7 +3679,7 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`krelocate`](../seq.lm2#L3228):**
+**Call shape [`krelocate`](../seq.lm2#L3227):**
 
 ```lm2
 seq.klib\krelocate(input_km input_ap input_n_bytes)
@@ -3687,7 +3687,7 @@ seq.klib\krelocate(input_km input_ap input_n_bytes)
 
 **C implementation:** [kalloc.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-187)
 
-Source: [kalloc.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-16) · [LMX adapter: seq.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3220)
+Source: [kalloc.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-16) · [LMX adapter: seq.lm2:3219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3219)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3709,15 +3709,15 @@ static inline size_t ks_len ( kstring_t * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`ks_len`](../seq.lm2#L4163):**
+**Call shape [`ks_len`](../seq.lm2#L4162):**
 
 ```lm2
 seq.klib\ks_len(input_s)
 ```
 
-**Implementation in header:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4158)
+**Implementation in header:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4157)
 
-Source: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4158)
+Source: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4157)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3741,15 +3741,15 @@ static inline char * ks_release ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Call shape [`ks_release`](../seq.lm2#L4149):**
+**Call shape [`ks_release`](../seq.lm2#L4148):**
 
 ```lm2
 seq.klib\ks_release(input_s)
 ```
 
-**Implementation in header:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+**Implementation in header:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
-Source: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-120) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+Source: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-120) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3772,7 +3772,7 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 
 **Native result:** `int`.
 
-**Call shape [`ks_resize`](../seq.lm2#L3714):**
+**Call shape [`ks_resize`](../seq.lm2#L3713):**
 
 ```lm2
 seq.klib\ks_resize(input_s input_size)
@@ -3789,9 +3789,9 @@ int: observed := seq.klib\ks_resize(s size), matches := observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3707)
+**Implementation in header:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3706)
 
-Source: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3707)
+Source: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3706)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3813,15 +3813,15 @@ static inline char * ks_str ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Call shape [`ks_str`](../seq.lm2#L4154):**
+**Call shape [`ks_str`](../seq.lm2#L4153):**
 
 ```lm2
 seq.klib\ks_str(input_s)
 ```
 
-**Implementation in header:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+**Implementation in header:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
-Source: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+Source: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3845,7 +3845,7 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_bwt`](../seq.lm2#L3781):**
+**Call shape [`ksa_bwt`](../seq.lm2#L3780):**
 
 ```lm2
 seq.klib\ksa_bwt(input_text input_n input_k)
@@ -3853,7 +3853,7 @@ seq.klib\ksa_bwt(input_text input_n input_k)
 
 **C implementation:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
 
-Source: [ksa.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-10) · [LMX adapter: seq.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3773)
+Source: [ksa.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-10) · [LMX adapter: seq.lm2:3772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3772)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3877,7 +3877,7 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_bwt64`](../seq.lm2#L3768):**
+**Call shape [`ksa_bwt64`](../seq.lm2#L3767):**
 
 ```lm2
 seq.klib\ksa_bwt64(input_text input_n input_k)
@@ -3885,7 +3885,7 @@ seq.klib\ksa_bwt64(input_text input_n input_k)
 
 **C implementation:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
 
-Source: [ksa.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-12) · [LMX adapter: seq.lm2:3759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3759)
+Source: [ksa.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-12) · [LMX adapter: seq.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3758)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3910,7 +3910,7 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_sa`](../seq.lm2#L2846):**
+**Call shape [`ksa_sa`](../seq.lm2#L2845):**
 
 ```lm2
 seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
@@ -3918,7 +3918,7 @@ seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
 
 **C implementation:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
 
-Source: [ksa.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-9) · [LMX adapter: seq.lm2:2836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2836)
+Source: [ksa.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-9) · [LMX adapter: seq.lm2:2835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2835)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3943,7 +3943,7 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 
 **Native result:** `int`.
 
-**Call shape [`ksa_sa64`](../seq.lm2#L2831):**
+**Call shape [`ksa_sa64`](../seq.lm2#L2830):**
 
 ```lm2
 seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
@@ -3951,7 +3951,7 @@ seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 
 **C implementation:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
 
-Source: [ksa.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-11) · [LMX adapter: seq.lm2:2820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2820)
+Source: [ksa.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-11) · [LMX adapter: seq.lm2:2819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2819)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3974,15 +3974,15 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape [`kson_by_index`](../seq.lm2#L3522):**
+**Call shape [`kson_by_index`](../seq.lm2#L3521):**
 
 ```lm2
 seq.klib\kson_by_index(input_p input_i)
 ```
 
-**Implementation in header:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3515)
+**Implementation in header:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3514)
 
-Source: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3515)
+Source: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3514)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4005,15 +4005,15 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape [`kson_by_key`](../seq.lm2#L3510):**
+**Call shape [`kson_by_key`](../seq.lm2#L3509):**
 
 ```lm2
 seq.klib\kson_by_key(input_p input_key)
 ```
 
-**Implementation in header:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3503)
+**Implementation in header:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3502)
 
-Source: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3503)
+Source: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3502)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4063,7 +4063,7 @@ void kson_destroy ( kson_t * kson )
 
 **Native result:** `void`.
 
-**Call shape [`kson_destroy`](../seq.lm2#L4136):**
+**Call shape [`kson_destroy`](../seq.lm2#L4135):**
 
 ```lm2
 seq.klib\kson_destroy(input_kson)
@@ -4071,7 +4071,7 @@ seq.klib\kson_destroy(input_kson)
 
 **C implementation:** [kson.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-111)
 
-Source: [kson.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-36) · [LMX adapter: seq.lm2:4132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4132)
+Source: [kson.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-36) · [LMX adapter: seq.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4131)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4091,7 +4091,7 @@ void kson_format ( const kson_node_t * root )
 
 **Native result:** `void`.
 
-**Call shape [`kson_format`](../seq.lm2#L3996):**
+**Call shape [`kson_format`](../seq.lm2#L3995):**
 
 ```lm2
 seq.klib\kson_format(input_root)
@@ -4099,7 +4099,7 @@ seq.klib\kson_format(input_root)
 
 **C implementation:** [kson.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-186)
 
-Source: [kson.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-38) · [LMX adapter: seq.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3992)
+Source: [kson.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-38) · [LMX adapter: seq.lm2:3991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3991)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4121,7 +4121,7 @@ kson_t * kson_parse ( const char * json )
 
 **Native result:** `kson_t *`.
 
-**Call shape [`kson_parse`](../seq.lm2#L2522):**
+**Call shape [`kson_parse`](../seq.lm2#L2521):**
 
 ```lm2
 seq.klib\kson_parse(input_json)
@@ -4141,7 +4141,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [kson.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-121)
 
-Source: [kson.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-35) · [LMX adapter: seq.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2517)
+Source: [kson.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-35) · [LMX adapter: seq.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2516)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4167,15 +4167,15 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 
 **Native result:** `int *`.
 
-**Call shape [`ksplit`](../seq.lm2#L3688):**
+**Call shape [`ksplit`](../seq.lm2#L3687):**
 
 ```lm2
 seq.klib\ksplit(input_s input_delimiter input_n)
 ```
 
-**Implementation in header:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678)
+**Implementation in header:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677)
 
-Source: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-266) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678)
+Source: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-266) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4202,7 +4202,7 @@ int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 
 **Native result:** `int`.
 
-**Call shape [`ksplit_core`](../seq.lm2#L3308):**
+**Call shape [`ksplit_core`](../seq.lm2#L3307):**
 
 ```lm2
 seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -4210,7 +4210,7 @@ seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 
 **C implementation:** [kstring.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-65)
 
-Source: [kstring.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-64) · [kstring.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3296)
+Source: [kstring.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-64) · [kstring.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3295)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4265,7 +4265,7 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrnstr`](../seq.lm2#L2712):**
+**Call shape [`kstrnstr`](../seq.lm2#L2711):**
 
 ```lm2
 seq.klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -4273,7 +4273,7 @@ seq.klib\kstrnstr(input_str input_pat input_n input__prep)
 
 **C implementation:** [kstring.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-202)
 
-Source: [kstring.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2702)
+Source: [kstring.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2701)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4297,7 +4297,7 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrstr`](../seq.lm2#L2740):**
+**Call shape [`kstrstr`](../seq.lm2#L2739):**
 
 ```lm2
 seq.klib\kstrstr(input_str input_pat input__prep)
@@ -4305,7 +4305,7 @@ seq.klib\kstrstr(input_str input_pat input__prep)
 
 **C implementation:** [kstring.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-197)
 
-Source: [kstring.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2732)
+Source: [kstring.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:2731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2731)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4331,7 +4331,7 @@ char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrtok`](../seq.lm2#L2727):**
+**Call shape [`kstrtok`](../seq.lm2#L2726):**
 
 ```lm2
 seq.klib\kstrtok(input_str input_sep input_aux)
@@ -4339,7 +4339,7 @@ seq.klib\kstrtok(input_str input_sep input_aux)
 
 **C implementation:** [kstring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-37)
 
-Source: [kstring.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-79) · [LMX adapter: seq.lm2:2717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2717) · [kstring.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:2717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2717)
+Source: [kstring.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-79) · [LMX adapter: seq.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2716) · [kstring.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2716)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4362,7 +4362,7 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 
 **Native result:** `void`.
 
-**Call shape [`kt_for`](../seq.lm2#L2960):**
+**Call shape [`kt_for`](../seq.lm2#L2959):**
 
 ```lm2
 seq.klib\kt_for(input_n_threads input_func input_data input_n)
@@ -4370,7 +4370,7 @@ seq.klib\kt_for(input_n_threads input_func input_data input_n)
 
 **C implementation:** [kthread.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-48)
 
-Source: [kthread.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-8) · [LMX adapter: seq.lm2:2949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2949)
+Source: [kthread.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-8) · [LMX adapter: seq.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2948)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4393,7 +4393,7 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 
 **Native result:** `void`.
 
-**Call shape [`kt_forpool`](../seq.lm2#L3215):**
+**Call shape [`kt_forpool`](../seq.lm2#L3214):**
 
 ```lm2
 seq.klib\kt_forpool(input__fp input_func input_data input_n)
@@ -4401,7 +4401,7 @@ seq.klib\kt_forpool(input__fp input_func input_data input_n)
 
 **C implementation:** [kthread.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-158)
 
-Source: [kthread.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-13) · [LMX adapter: seq.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3204)
+Source: [kthread.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-13) · [LMX adapter: seq.lm2:3203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3203)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4421,7 +4421,7 @@ void kt_forpool_destroy ( void * _fp )
 
 **Native result:** `void`.
 
-**Call shape [`kt_forpool_destroy`](../seq.lm2#L3838):**
+**Call shape [`kt_forpool_destroy`](../seq.lm2#L3837):**
 
 ```lm2
 seq.klib\kt_forpool_destroy(input__fp)
@@ -4429,7 +4429,7 @@ seq.klib\kt_forpool_destroy(input__fp)
 
 **C implementation:** [kthread.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-145)
 
-Source: [kthread.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-12) · [LMX adapter: seq.lm2:3834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3834)
+Source: [kthread.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-12) · [LMX adapter: seq.lm2:3833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3833)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4451,7 +4451,7 @@ void * kt_forpool_init ( int n_threads )
 
 **Native result:** `void *`.
 
-**Call shape [`kt_forpool_init`](../seq.lm2#L2654):**
+**Call shape [`kt_forpool_init`](../seq.lm2#L2653):**
 
 ```lm2
 seq.klib\kt_forpool_init(input_n_threads)
@@ -4459,7 +4459,7 @@ seq.klib\kt_forpool_init(input_n_threads)
 
 **C implementation:** [kthread.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-126)
 
-Source: [kthread.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-11) · [LMX adapter: seq.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2649)
+Source: [kthread.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-11) · [LMX adapter: seq.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2648)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4482,7 +4482,7 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 
 **Native result:** `void`.
 
-**Call shape [`kt_pipeline`](../seq.lm2#L2976):**
+**Call shape [`kt_pipeline`](../seq.lm2#L2975):**
 
 ```lm2
 seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
@@ -4490,7 +4490,7 @@ seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 
 **C implementation:** [kthread.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-228)
 
-Source: [kthread.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-9) · [LMX adapter: seq.lm2:2965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2965)
+Source: [kthread.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-9) · [LMX adapter: seq.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2964)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4513,7 +4513,7 @@ int kurl_buflen ( kurl_t * ku , int len )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_buflen`](../seq.lm2#L3726):**
+**Call shape [`kurl_buflen`](../seq.lm2#L3725):**
 
 ```lm2
 seq.klib\kurl_buflen(input_ku input_len)
@@ -4521,7 +4521,7 @@ seq.klib\kurl_buflen(input_ku input_len)
 
 **C implementation:** [kurl.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-209)
 
-Source: [kurl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-32) · [LMX adapter: seq.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3719)
+Source: [kurl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-32) · [LMX adapter: seq.lm2:3718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3718)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4543,7 +4543,7 @@ int kurl_close ( kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_close`](../seq.lm2#L4173):**
+**Call shape [`kurl_close`](../seq.lm2#L4172):**
 
 ```lm2
 seq.klib\kurl_close(input_ku)
@@ -4551,7 +4551,7 @@ seq.klib\kurl_close(input_ku)
 
 **C implementation:** [kurl.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-127)
 
-Source: [kurl.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-29) · [LMX adapter: seq.lm2:4168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4168)
+Source: [kurl.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-29) · [LMX adapter: seq.lm2:4167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4167)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4569,7 +4569,7 @@ void kurl_destroy ( void )
 
 **Native result:** `void`.
 
-**Call shape [`kurl_destroy`](../seq.lm2#L3829):**
+**Call shape [`kurl_destroy`](../seq.lm2#L3828):**
 
 ```lm2
 seq.klib\kurl_destroy()
@@ -4577,7 +4577,7 @@ seq.klib\kurl_destroy()
 
 **C implementation:** [kurl.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-48)
 
-Source: [kurl.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-25) · [LMX adapter: seq.lm2:3825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3825)
+Source: [kurl.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-25) · [LMX adapter: seq.lm2:3824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3824)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4599,7 +4599,7 @@ kurl_t * kurl_dopen ( int fd )
 
 **Native result:** `kurl_t *`.
 
-**Call shape [`kurl_dopen`](../seq.lm2#L2623):**
+**Call shape [`kurl_dopen`](../seq.lm2#L2622):**
 
 ```lm2
 seq.klib\kurl_dopen(input_fd)
@@ -4607,7 +4607,7 @@ seq.klib\kurl_dopen(input_fd)
 
 **C implementation:** [kurl.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-195)
 
-Source: [kurl.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-28) · [LMX adapter: seq.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2618)
+Source: [kurl.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-28) · [LMX adapter: seq.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2617)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4629,7 +4629,7 @@ int kurl_eof ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_eof`](../seq.lm2#L4006):**
+**Call shape [`kurl_eof`](../seq.lm2#L4005):**
 
 ```lm2
 seq.klib\kurl_eof(input_ku)
@@ -4637,7 +4637,7 @@ seq.klib\kurl_eof(input_ku)
 
 **C implementation:** [kurl.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-281)
 
-Source: [kurl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-35) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4001)
+Source: [kurl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-35) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4659,7 +4659,7 @@ int kurl_error ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_error`](../seq.lm2#L4011):**
+**Call shape [`kurl_error`](../seq.lm2#L4010):**
 
 ```lm2
 seq.klib\kurl_error(input_ku)
@@ -4667,7 +4667,7 @@ seq.klib\kurl_error(input_ku)
 
 **C implementation:** [kurl.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-293)
 
-Source: [kurl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-37) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4001)
+Source: [kurl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-37) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4689,7 +4689,7 @@ int kurl_fileno ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_fileno`](../seq.lm2#L4016):**
+**Call shape [`kurl_fileno`](../seq.lm2#L4015):**
 
 ```lm2
 seq.klib\kurl_fileno(input_ku)
@@ -4697,7 +4697,7 @@ seq.klib\kurl_fileno(input_ku)
 
 **C implementation:** [kurl.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-287)
 
-Source: [kurl.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-36) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4001)
+Source: [kurl.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-36) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4717,7 +4717,7 @@ int kurl_init ( void )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_init`](../seq.lm2#L3814):**
+**Call shape [`kurl_init`](../seq.lm2#L3813):**
 
 ```lm2
 seq.klib\kurl_init()
@@ -4725,7 +4725,7 @@ seq.klib\kurl_init()
 
 **C implementation:** [kurl.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-43)
 
-Source: [kurl.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-24) · [LMX adapter: seq.lm2:3809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3809)
+Source: [kurl.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-24) · [LMX adapter: seq.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3808)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4748,7 +4748,7 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 
 **Native result:** `kurl_t *`.
 
-**Call shape [`kurl_open`](../seq.lm2#L2815):**
+**Call shape [`kurl_open`](../seq.lm2#L2814):**
 
 ```lm2
 seq.klib\kurl_open(input_url input_opt)
@@ -4756,7 +4756,7 @@ seq.klib\kurl_open(input_url input_opt)
 
 **C implementation:** [kurl.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-141)
 
-Source: [kurl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-27) · [LMX adapter: seq.lm2:2808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2808)
+Source: [kurl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-27) · [LMX adapter: seq.lm2:2807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2807)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4780,7 +4780,7 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`kurl_read`](../seq.lm2#L3754):**
+**Call shape [`kurl_read`](../seq.lm2#L3753):**
 
 ```lm2
 seq.klib\kurl_read(input_ku input_buf input_nbytes)
@@ -4788,7 +4788,7 @@ seq.klib\kurl_read(input_ku input_buf input_nbytes)
 
 **C implementation:** [kurl.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-219)
 
-Source: [kurl.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-30) · [LMX adapter: seq.lm2:3745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3745)
+Source: [kurl.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-30) · [LMX adapter: seq.lm2:3744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3744)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4812,7 +4812,7 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 
 **Native result:** `off_t`.
 
-**Call shape [`kurl_seek`](../seq.lm2#L3740):**
+**Call shape [`kurl_seek`](../seq.lm2#L3739):**
 
 ```lm2
 seq.klib\kurl_seek(input_ku input_offset input_whence)
@@ -4820,7 +4820,7 @@ seq.klib\kurl_seek(input_ku input_offset input_whence)
 
 **C implementation:** [kurl.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-241)
 
-Source: [kurl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-31) · [LMX adapter: seq.lm2:3731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3731)
+Source: [kurl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-31) · [LMX adapter: seq.lm2:3730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3730)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4842,7 +4842,7 @@ off_t kurl_tell ( const kurl_t * ku )
 
 **Native result:** `off_t`.
 
-**Call shape [`kurl_tell`](../seq.lm2#L4025):**
+**Call shape [`kurl_tell`](../seq.lm2#L4024):**
 
 ```lm2
 seq.klib\kurl_tell(input_ku)
@@ -4850,7 +4850,7 @@ seq.klib\kurl_tell(input_ku)
 
 **C implementation:** [kurl.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-275)
 
-Source: [kurl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-34) · [LMX adapter: seq.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4020)
+Source: [kurl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-34) · [LMX adapter: seq.lm2:4019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4019)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4874,7 +4874,7 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 
 **Native result:** `int`.
 
-**Call shape [`kvsprintf`](../seq.lm2#L3673):**
+**Call shape [`kvsprintf`](../seq.lm2#L3672):**
 
 ```lm2
 seq.klib\kvsprintf(input_s input_fmt input_ap)
@@ -4882,7 +4882,7 @@ seq.klib\kvsprintf(input_s input_fmt input_ap)
 
 **C implementation:** [kstring.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-8)
 
-Source: [kstring.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3664)
+Source: [kstring.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3663)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4906,14 +4906,14 @@ static char * lmx_klib_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_klib_strdup`](../seq.lm2#L2544):**
+**Call shape [`lmx_klib_strdup`](../seq.lm2#L2543):**
 
 ```lm2
 seq.klib\lmx_klib_strdup(input_s)
 ```
 
-**Implementation in header:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537)
+**Implementation in header:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536)
 
-Source: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-1) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537)
+Source: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-1) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)

@@ -62,7 +62,7 @@ CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * ne
 **Result:** Returns the size which the complete new path would have if it was
 not truncated.
 
-**Call shape [`cwk_path_change_basename`](../os.lm2#L6098):**
+**Call shape [`cwk_path_change_basename`](../os.lm2#L6097):**
 
 ```lm2
 os.path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -82,7 +82,7 @@ path may be the same memory address as the buffer.
 
 **C implementation:** [cwalk.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
-Source: [cwalk.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086) · [cwalk.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086)
+Source: [cwalk.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6085) · [cwalk.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6085)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -110,7 +110,7 @@ CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * n
 **Result:** Returns the total size which the output would have if it was not
 truncated.
 
-**Call shape [`cwk_path_change_extension`](../os.lm2#L6114):**
+**Call shape [`cwk_path_change_extension`](../os.lm2#L6113):**
 
 ```lm2
 os.path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -132,7 +132,7 @@ path may be the same memory address as the buffer.
 
 **C implementation:** [cwalk.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
-Source: [cwalk.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102) · [cwalk.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102)
+Source: [cwalk.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6101) · [cwalk.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6101)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -153,17 +153,17 @@ PathExtension:
             sourcePath := "archive/report.csv\0"
             newExtension := ".json\0"
         @char:
-            output := Standard\malloc(128)
+            output := standard.malloc(128)
             extension := 0
         length :size_t 0
-        Standard\assert(output != 0)
-        os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
-        Standard\assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
-        Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
-        Standard\assert(os.path\cwk_path_get_extension(output, @extension, @length))
-        Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
-        Standard\puts(output)
-        Standard\free(output)
+        standard.assert(output != 0)
+        os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
+        standard.assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+        standard.assert(standard.strcmp(output, "archive/report.json") = 0)
+        standard.assert(os.path\cwk_path_get_extension(output, @extension, @length))
+        standard.assert(length = 5 && standard.memcmp(extension, ".json", length) = 0)
+        standard.puts(output)
+        standard.free(output)
         return: 0
 ```
 
@@ -194,7 +194,7 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 
 **Result:** Returns the total amount of characters of the new path.
 
-**Call shape [`cwk_path_change_root`](../os.lm2#L6130):**
+**Call shape [`cwk_path_change_root`](../os.lm2#L6129):**
 
 ```lm2
 os.path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -214,7 +214,7 @@ characters which the resulting path would take if it was not truncated
 
 **C implementation:** [cwalk.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
-Source: [cwalk.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118) · [cwalk.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118)
+Source: [cwalk.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6117) · [cwalk.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6117)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -242,7 +242,7 @@ CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const
 **Result:** Returns the total size which would have been written if the output
 was not truncated.
 
-**Call shape [`cwk_path_change_segment`](../os.lm2#L6221):**
+**Call shape [`cwk_path_change_segment`](../os.lm2#L6220):**
 
 ```lm2
 os.path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -262,7 +262,7 @@ the segment and the submitted buffer may be the same.
 
 **C implementation:** [cwalk.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
-Source: [cwalk.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208) · [cwalk.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208)
+Source: [cwalk.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6207) · [cwalk.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6207)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -289,7 +289,7 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 
 **Result:** Returns the total amount of characters of the new absolute path.
 
-**Call shape [`cwk_path_get_absolute`](../os.lm2#L6066):**
+**Call shape [`cwk_path_get_absolute`](../os.lm2#L6065):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -311,7 +311,7 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
-Source: [cwalk.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054) · [cwalk.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054)
+Source: [cwalk.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6053) · [cwalk.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6053)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -335,7 +335,7 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_basename`](../os.lm2#L6018):**
+**Call shape [`cwk_path_get_basename`](../os.lm2#L6017):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -355,7 +355,7 @@ available.
 
 **C implementation:** [cwalk.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
-Source: [cwalk.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009) · [cwalk.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009)
+Source: [cwalk.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6008) · [cwalk.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6008)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -378,7 +378,7 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_dirname`](../os.lm2#L6174):**
+**Call shape [`cwk_path_get_dirname`](../os.lm2#L6173):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -396,7 +396,7 @@ always equal to the submitted path pointer.
 
 **C implementation:** [cwalk.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
-Source: [cwalk.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+Source: [cwalk.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166) · [cwalk.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -422,7 +422,7 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 
 **Result:** Returns true if an extension is found or false otherwise.
 
-**Call shape [`cwk_path_get_extension`](../os.lm2#L6033):**
+**Call shape [`cwk_path_get_extension`](../os.lm2#L6032):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -442,7 +442,7 @@ won't be touched and false will be returned.
 
 **C implementation:** [cwalk.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
-Source: [cwalk.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022) · [cwalk.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022)
+Source: [cwalk.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6021) · [cwalk.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6021)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -467,7 +467,7 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape [`cwk_path_get_first_segment`](../os.lm2#L6195):**
+**Call shape [`cwk_path_get_first_segment`](../os.lm2#L6194):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -484,7 +484,7 @@ counts all characters until the next separator (excluding the separator).
 
 **C implementation:** [cwalk.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
-Source: [cwalk.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+Source: [cwalk.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185) · [cwalk.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -509,7 +509,7 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 
 **Result:** Returns the number of characters which are common in the base path.
 
-**Call shape [`cwk_path_get_intersection`](../os.lm2#L5947):**
+**Call shape [`cwk_path_get_intersection`](../os.lm2#L5946):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -526,7 +526,7 @@ path.
 
 **C implementation:** [cwalk.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
-Source: [cwalk.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939) · [cwalk.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939)
+Source: [cwalk.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5938) · [cwalk.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5938)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -551,7 +551,7 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape [`cwk_path_get_last_segment`](../os.lm2#L6203):**
+**Call shape [`cwk_path_get_last_segment`](../os.lm2#L6202):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -570,7 +570,7 @@ characters until the end of the path (excluding the separator).
 
 **C implementation:** [cwalk.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
-Source: [cwalk.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+Source: [cwalk.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185) · [cwalk.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -594,7 +594,7 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 
 **Result:** Returns true if another segment was found or false otherwise.
 
-**Call shape [`cwk_path_get_next_segment`](../os.lm2#L6256):**
+**Call shape [`cwk_path_get_next_segment`](../os.lm2#L6255):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -611,7 +611,7 @@ unchanged and false is returned.
 
 **C implementation:** [cwalk.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
-Source: [cwalk.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+Source: [cwalk.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248) · [cwalk.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -636,7 +636,7 @@ CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 **Result:** Returns true if there is a segment before this one or false
 otherwise.
 
-**Call shape [`cwk_path_get_previous_segment`](../os.lm2#L6263):**
+**Call shape [`cwk_path_get_previous_segment`](../os.lm2#L6262):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -653,7 +653,7 @@ unchanged and false is returned.
 
 **C implementation:** [cwalk.c:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
-Source: [cwalk.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+Source: [cwalk.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248) · [cwalk.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -680,7 +680,7 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 
 **Result:** Returns the total amount of characters of the full path.
 
-**Call shape [`cwk_path_get_relative`](../os.lm2#L6050):**
+**Call shape [`cwk_path_get_relative`](../os.lm2#L6049):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -701,7 +701,7 @@ truncated (excluding the null-terminating character).
 
 **C implementation:** [cwalk.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
-Source: [cwalk.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038) · [cwalk.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038)
+Source: [cwalk.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6037) · [cwalk.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6037)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -722,18 +722,18 @@ PathRelative:
             basePath := "/srv/site/pages\0"
             imagePath := "/srv/site/assets/logo.svg\0"
         @char:
-            relative := Standard\malloc(128)
-            restored := Standard\malloc(128)
-        Standard\assert(relative != 0 && restored != 0)
-        os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
-        Standard\assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
-        Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
-        Standard\assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
-        Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
-        Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
-        Standard\puts("link: ../assets/logo.svg")
-        Standard\free(restored)
-        Standard\free(relative)
+            relative := standard.malloc(128)
+            restored := standard.malloc(128)
+        standard.assert(relative != 0 && restored != 0)
+        os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
+        standard.assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+        standard.assert(standard.strcmp(relative, "../assets/logo.svg") = 0)
+        standard.assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+        standard.assert(standard.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+        standard.assert(standard.strcmp(relative "../assets/logo.svg") = 0)
+        standard.puts("link: ../assets/logo.svg")
+        standard.free(restored)
+        standard.free(relative)
         return: 0
 ```
 
@@ -760,7 +760,7 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_root`](../os.lm2#L6181):**
+**Call shape [`cwk_path_get_root`](../os.lm2#L6180):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_root(input_path input_length)
@@ -777,7 +777,7 @@ length will be set to zero.
 
 **C implementation:** [cwalk.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
-Source: [cwalk.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+Source: [cwalk.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166) · [cwalk.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -801,7 +801,7 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 
 **Result:** Returns the type of the segment.
 
-**Call shape [`cwk_path_get_segment_type`](../os.lm2#L6244):**
+**Call shape [`cwk_path_get_segment_type`](../os.lm2#L6243):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -819,7 +819,7 @@ CWK_CURRENT is a "./" and a CWK_BACK a "../" segment.
 
 **C implementation:** [cwalk.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
-Source: [cwalk.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237) · [cwalk.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237)
+Source: [cwalk.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6236) · [cwalk.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6236)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -841,7 +841,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 
 **Result:** Returns the current path style configuration.
 
-**Call shape [`cwk_path_get_style`](../os.lm2#L6232):**
+**Call shape [`cwk_path_get_style`](../os.lm2#L6231):**
 
 ```lm2
 os.path\cwalk\cwk_path_get_style()
@@ -857,7 +857,7 @@ paths. This configuration determines how paths are parsed and generated.
 
 **C implementation:** [cwalk.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
-Source: [cwalk.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225) · [cwalk.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225)
+Source: [cwalk.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6224) · [cwalk.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6224)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -881,7 +881,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 
 **Result:** Returns the style which is most likely used for the path.
 
-**Call shape [`cwk_path_guess_style`](../os.lm2#L5958):**
+**Call shape [`cwk_path_guess_style`](../os.lm2#L5957):**
 
 ```lm2
 os.path\cwalk\cwk_path_guess_style(input_path)
@@ -898,7 +898,7 @@ path and return the style which is more likely used in the path.
 
 **C implementation:** [cwalk.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
-Source: [cwalk.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951) · [cwalk.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951)
+Source: [cwalk.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5950) · [cwalk.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5950)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -922,7 +922,7 @@ CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 
 **Result:** Returns true if the path has an extension or false otherwise.
 
-**Call shape [`cwk_path_has_extension`](../os.lm2#L5969):**
+**Call shape [`cwk_path_has_extension`](../os.lm2#L5968):**
 
 ```lm2
 os.path\cwalk\cwk_path_has_extension(input_path)
@@ -952,7 +952,7 @@ This will evaluate to true if the last segment of the path contains a dot.
 
 **C implementation:** [cwalk.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
-Source: [cwalk.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+Source: [cwalk.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -976,7 +976,7 @@ CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 
 **Result:** Returns true if the path is absolute or false otherwise.
 
-**Call shape [`cwk_path_is_absolute`](../os.lm2#L5976):**
+**Call shape [`cwk_path_is_absolute`](../os.lm2#L5975):**
 
 ```lm2
 os.path\cwalk\cwk_path_is_absolute(input_path)
@@ -1004,7 +1004,7 @@ considered to be absolute if the root ends with a separator.
 
 **C implementation:** [cwalk.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
-Source: [cwalk.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+Source: [cwalk.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1028,7 +1028,7 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 
 **Result:** Returns true if the path is relative or false otherwise.
 
-**Call shape [`cwk_path_is_relative`](../os.lm2#L5983):**
+**Call shape [`cwk_path_is_relative`](../os.lm2#L5982):**
 
 ```lm2
 os.path\cwalk\cwk_path_is_relative(input_path)
@@ -1044,7 +1044,7 @@ considered to be relative if the root does not end with a separator.
 
 **C implementation:** [cwalk.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
-Source: [cwalk.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+Source: [cwalk.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1068,7 +1068,7 @@ CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 
 **Result:** Returns true if it is a separator, or false otherwise.
 
-**Call shape [`cwk_path_is_separator`](../os.lm2#L5994):**
+**Call shape [`cwk_path_is_separator`](../os.lm2#L5993):**
 
 ```lm2
 os.path\cwalk\cwk_path_is_separator(input_str)
@@ -1100,7 +1100,7 @@ otherwise.
 
 **C implementation:** [cwalk.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
-Source: [cwalk.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987) · [cwalk.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987)
+Source: [cwalk.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:5986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5986) · [cwalk.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5986)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1127,7 +1127,7 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape [`cwk_path_join`](../os.lm2#L6082):**
+**Call shape [`cwk_path_join`](../os.lm2#L6081):**
 
 ```lm2
 os.path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -1163,7 +1163,7 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
-Source: [cwalk.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070) · [cwalk.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070)
+Source: [cwalk.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6069) · [cwalk.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6069)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1189,7 +1189,7 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape [`cwk_path_join_multiple`](../os.lm2#L6146):**
+**Call shape [`cwk_path_join_multiple`](../os.lm2#L6145):**
 
 ```lm2
 os.path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -1212,7 +1212,7 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
-Source: [cwalk.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135) · [cwalk.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135)
+Source: [cwalk.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6134) · [cwalk.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6134)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1239,7 +1239,7 @@ CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_
 **Result:** The size which the complete normalized path has if it was not
 truncated.
 
-**Call shape [`cwk_path_normalize`](../os.lm2#L6162):**
+**Call shape [`cwk_path_normalize`](../os.lm2#L6161):**
 
 ```lm2
 os.path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -1265,7 +1265,7 @@ The following will be true for the normalized path:
 
 **C implementation:** [cwalk.c:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
-Source: [cwalk.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151) · [cwalk.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151)
+Source: [cwalk.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6150) · [cwalk.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6150)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
@@ -1283,14 +1283,14 @@ PathNormalize:
     return: int
     run:
         sourcePath :[]char "/home/ana/./notes/../report.txt\0"
-        normalized :@char Standard\malloc(128)
-        Standard\assert(normalized != 0)
-        os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
+        normalized :@char standard.malloc(128)
+        standard.assert(normalized != 0)
+        os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
         length :size_t os.path\cwk_path_normalize(@sourcePath[0], normalized, 128)
-        Standard\assert(length < 128 && length = Standard\strlen(normalized))
-        Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
-        Standard\puts(normalized)
-        Standard\free(normalized)
+        standard.assert(length < 128 && length = standard.strlen(normalized))
+        standard.assert(standard.strcmp(normalized, "/home/ana/report.txt") = 0)
+        standard.puts(normalized)
+        standard.free(normalized)
         return: 0
 ```
 
@@ -1316,7 +1316,7 @@ CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_set_style`](../os.lm2#L6004):**
+**Call shape [`cwk_path_set_style`](../os.lm2#L6003):**
 
 ```lm2
 os.path\cwalk\cwk_path_set_style(input_style)
@@ -1335,6 +1335,6 @@ CWK_STYLE_UNIX: Use slashes as a separator and a slash for the root.
 
 **C implementation:** [cwalk.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
-Source: [cwalk.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:5999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999) · [cwalk.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999)
+Source: [cwalk.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:5998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5998) · [cwalk.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5998)
 
 [Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)

@@ -12,8 +12,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_cmpfit.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2757) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1965) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_cmpfit.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2756) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1964) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
@@ -33,15 +33,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
 | `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
 
-- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2358)
+- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2357)
 
-  **Call shape [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2358):**
+  **Call shape [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2357):**
 
   ```lm2
   math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Source: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2333)
+  Source: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0bc0c6425b59a728).
 
@@ -49,15 +49,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2404)
+- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2403)
 
-  **Call shape [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2404):**
+  **Call shape [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2403):**
 
   ```lm2
   math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Source: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2363)
+  Source: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_b23100bb9a977a8d).
 
@@ -65,15 +65,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2281)
+- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2280)
 
-  **Call shape [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2281):**
+  **Call shape [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2280):**
 
   ```lm2
   math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
-  Source: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2259)
+  Source: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7369ca7ac0515fd8).
 
@@ -81,15 +81,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2328)
+- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2327)
 
-  **Call shape [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2328):**
+  **Call shape [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2327):**
 
   ```lm2
   math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Source: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2286)
+  Source: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_8171e2837f370054).
 
@@ -97,9 +97,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2178)
+- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2177)
 
-  **Call shape [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2178):**
+  **Call shape [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2177):**
 
   ```lm2
   math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -118,7 +118,7 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  Source: [cminpack.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2160)
+  Source: [cminpack.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_2ba09feffb6cabc4).
 
@@ -142,11 +142,11 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
               x := [1]
               residual
           work :[8]double
-          status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
-          Standard\assert(status = 1)
-          Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
-          Standard\assert(math.fabs(residual[0]) < 1e-12)
-          Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+          status :int math.fit\hybrd1(numeric_extra_cminpack.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          standard.assert(status = 1)
+          standard.assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+          standard.assert(math.fabs(residual[0]) < 1e-12)
+          standard.puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
           return: 0
   ```
 
@@ -154,15 +154,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en&ref=main#line-1)
 
-- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2155)
+- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2154)
 
-  **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2155):**
+  **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2154):**
 
   ```lm2
   math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Source: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2110)
+  Source: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ac25b6f8d8f3096c).
 
@@ -170,15 +170,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2254)
+- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2253)
 
-  **Call shape [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2254):**
+  **Call shape [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2253):**
 
   ```lm2
   math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Source: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2213)
+  Source: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_145d7be088dce97c).
 
@@ -186,15 +186,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2208)
+- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2207)
 
-  **Call shape [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2208):**
+  **Call shape [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2207):**
 
   ```lm2
   math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Source: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2183)
+  Source: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_426e4f1dc54bb345).
 
@@ -202,15 +202,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2050)
+- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2049)
 
-  **Call shape [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2050):**
+  **Call shape [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2049):**
 
   ```lm2
   math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Source: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2007)
+  Source: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ebba22cf594ca118).
 
@@ -218,15 +218,15 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2076)
+- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2075)
 
-  **Call shape [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2076):**
+  **Call shape [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2075):**
 
   ```lm2
   math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
 
-  Source: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2055)
+  Source: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cedcb3f6954005a6).
 
@@ -234,11 +234,11 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2784)
+- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2783)
 
   External function prototype declarations
 
-  **Call shape [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2784):**
+  **Call shape [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2783):**
 
   ```lm2
   math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -459,7 +459,7 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **C implementation:** [mpfit.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 
-  Source: [mpfit.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2761)
+  Source: [mpfit.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2760)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cmpfit.md#method-capi_093ab4309a828439).
 
@@ -481,12 +481,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
       run:
           parameters :[2]double [0, 0]
           result :math.fit\cmpfit\mp_result
-          Standard\memset(@result 0 sizeof(result))
-          status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-          Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
-          Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
-          Standard\assert(result\bestnorm < 1e-18)
-          Standard\puts("fitted calibration: y = 1 + 2*x")
+          standard.memset(@result 0 sizeof(result))
+          status :int math.fit\mpfit(base_cmpfit.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          standard.assert(status >= base_cmpfit.chiConverged() && status <= base_cmpfit.directionConverged())
+          standard.assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+          standard.assert(result\bestnorm < 1e-18)
+          standard.puts("fitted calibration: y = 1 + 2*x")
           return: 0
   ```
 
@@ -534,9 +534,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
 | `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
 
-- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2464)
+- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2463)
 
-  **Call shape [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2464):**
+  **Call shape [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2463):**
 
   ```lm2
   math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -544,7 +544,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [chkder.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=en#line-11)
 
-  Source: [cminpack.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2443)
+  Source: [cminpack.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2442)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7774c65c31c0e1dd).
 
@@ -552,9 +552,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2654)
+- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2653)
 
-  **Call shape [`covar`](../../docs/core_catalog/bindings/math.lm2#L2654):**
+  **Call shape [`covar`](../../docs/core_catalog/bindings/math.lm2#L2653):**
 
   ```lm2
   math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -562,7 +562,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [covar.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=en#line-6)
 
-  Source: [cminpack.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2640)
+  Source: [cminpack.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_124d7695c502971c).
 
@@ -570,9 +570,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2487)
+- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2486)
 
-  **Call shape [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2487):**
+  **Call shape [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2486):**
 
   ```lm2
   math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -580,7 +580,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [covar1.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=en#line-12)
 
-  Source: [cminpack.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2469)
+  Source: [cminpack.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_87fc9bbdeb00a280).
 
@@ -588,9 +588,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2438)
+- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2437)
 
-  **Call shape [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2438):**
+  **Call shape [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2437):**
 
   ```lm2
   math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -598,7 +598,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [dogleg.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=en#line-13)
 
-  Source: [cminpack.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2421)
+  Source: [cminpack.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cdfb1223f9c4875b).
 
@@ -606,9 +606,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1975)
+- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1974)
 
-  **Call shape [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1975):**
+  **Call shape [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1974):**
 
   ```lm2
   math.fit\cminpack\dpmpar(input_i)
@@ -628,7 +628,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [dpmpar.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdpmpar.c&lang=en#line-9)
 
-  Source: [cminpack.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1969)
+  Source: [cminpack.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_aa549ecdc1e6355d).
 
@@ -636,9 +636,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2416)
+- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2415)
 
-  **Call shape [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2416):**
+  **Call shape [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2415):**
 
   ```lm2
   math.fit\cminpack\enorm(input_n input_x)
@@ -646,7 +646,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [enorm.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98)
 
-  Source: [cminpack.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2409)
+  Source: [cminpack.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584).
 
@@ -654,15 +654,15 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2105)
+- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2104)
 
-  **Call shape [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2105):**
+  **Call shape [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2104):**
 
   ```lm2
   math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
-  Source: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2081)
+  Source: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0938c6c6897a4a61).
 
@@ -670,15 +670,15 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2002)
+- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2001)
 
-  **Call shape [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2002):**
+  **Call shape [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2001):**
 
   ```lm2
   math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
-  Source: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1980)
+  Source: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_6597ddabd45c6292).
 
@@ -686,9 +686,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2612)
+- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2611)
 
-  **Call shape [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2612):**
+  **Call shape [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2611):**
 
   ```lm2
   math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -696,7 +696,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [lmpar.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=en#line-11)
 
-  Source: [cminpack.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2589)
+  Source: [cminpack.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_18d5e629fc8b1c52).
 
@@ -704,9 +704,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2564)
+- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2563)
 
-  **Call shape [`qform`](../../docs/core_catalog/bindings/math.lm2#L2564):**
+  **Call shape [`qform`](../../docs/core_catalog/bindings/math.lm2#L2563):**
 
   ```lm2
   math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -714,7 +714,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [qform.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=en#line-10)
 
-  Source: [cminpack.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2553)
+  Source: [cminpack.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_c2c36b97ffc4f9f5).
 
@@ -722,9 +722,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2548)
+- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2547)
 
-  **Call shape [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2548):**
+  **Call shape [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2547):**
 
   ```lm2
   math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -732,7 +732,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [qrfac.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=en#line-12)
 
-  Source: [cminpack.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2530)
+  Source: [cminpack.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a50d792843e5bdbb).
 
@@ -740,9 +740,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2635)
+- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2634)
 
-  **Call shape [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2635):**
+  **Call shape [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2634):**
 
   ```lm2
   math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -750,7 +750,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [qrsolv.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=en#line-6)
 
-  Source: [cminpack.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2617)
+  Source: [cminpack.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_1c4b0c1a60bf29d9).
 
@@ -758,9 +758,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2504)
+- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2503)
 
-  **Call shape [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2504):**
+  **Call shape [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2503):**
 
   ```lm2
   math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -768,7 +768,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [r1mpyq.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=en#line-11)
 
-  Source: [cminpack.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2492)
+  Source: [cminpack.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_51818d7d8ba22d95).
 
@@ -776,9 +776,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2525)
+- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2524)
 
-  **Call shape [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2525):**
+  **Call shape [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2524):**
 
   ```lm2
   math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -786,7 +786,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [r1updt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=en#line-11)
 
-  Source: [cminpack.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2509)
+  Source: [cminpack.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_714df8fa0032c0f6).
 
@@ -794,9 +794,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
-- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2584)
+- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2583)
 
-  **Call shape [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2584):**
+  **Call shape [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2583):**
 
   ```lm2
   math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
@@ -804,7 +804,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **C implementation:** [rwupdt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=en#line-11)
 
-  Source: [cminpack.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2569)
+  Source: [cminpack.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0ae54311ed6ae7be).
 

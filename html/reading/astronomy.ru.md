@@ -121,8 +121,8 @@ Time scale задаёт способ отсчёта времени. UTC, Coordin
 ```lmx
 double: base day fraction
 int: year month date
-Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
-Standard\assert(base + day = 2451544.5)
+standard.assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
+standard.assert(base + day = 2451544.5)
 ```
 
 У [юлианской даты](../read.html?doc=html/operators/astro.ru.md&lang=ru#purpose-time) целое число приходится на полдень. Поэтому сумма `2451544,5` соответствует полуночи 1 января 2000 года. Прибавьте половину суток и получите `2451545,0`. Если в обратной проверке вместо полуночи вышел полдень, прежде всего проверьте эту половину.
@@ -152,8 +152,8 @@ Midnight 2000-01-01 соответствует сумме 2451544.5.
 base и day содержат две части предыдущего результата; переменные для календарных полей объявлены.
 
 ```lmx
-Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
-Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+standard.assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
+standard.assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
 Возвращаются 2000-01-01 и нулевая доля суток. Это проверка обратимости календарного преобразования.
@@ -185,7 +185,7 @@ line1 и line2 содержат TLE 2000 года; tle, position и velocity в�
 ```lmx
 orbit.parseLines(@tle @line1[0] @line2[0])
 orbit.getRV(@tle 0 @position[0] @velocity[0])
-Standard\assert(tle\sgp4Error = 0)
+standard.assert(tle\sgp4Error = 0)
 ```
 
 Модель вычисляется в исходный epoch; sgp4Error проверяет завершение именно этого расчёта.

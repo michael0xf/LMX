@@ -64,7 +64,7 @@ DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , said
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`bw_transform`](../text.lm2#L9026):**
+**Call shape [`bw_transform`](../text.lm2#L9025):**
 
 ```lm2
 text.search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
@@ -79,7 +79,7 @@ Burrows-Wheeler transform.
 
 **C implementation:** [utils.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
-Source: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-101) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9011) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-112) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9011)
+Source: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-101) · [LMX adapter: text.lm2:9010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9010) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-112) · [LMX adapter: text.lm2:9010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9010)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -107,7 +107,7 @@ DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , sa
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`bw_transform64`](../text.lm2#L8969):**
+**Call shape [`bw_transform64`](../text.lm2#L8968):**
 
 ```lm2
 text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
@@ -115,7 +115,7 @@ text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_
 
 **C implementation:** [utils.c:53 (bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
-Source: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-101) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8954) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-112) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8954)
+Source: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-101) · [LMX adapter: text.lm2:8953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8953) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-112) · [LMX adapter: text.lm2:8953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8953)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -142,7 +142,7 @@ DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * 
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`divbwt`](../text.lm2#L9006):**
+**Call shape [`divbwt`](../text.lm2#L9005):**
 
 ```lm2
 text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
@@ -150,7 +150,7 @@ text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 
 **C implementation:** [divsufsort.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
-Source: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-80) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8993) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-90) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8993)
+Source: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-80) · [LMX adapter: text.lm2:8992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8992) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-90) · [LMX adapter: text.lm2:8992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8992)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -177,7 +177,7 @@ DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx6
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`divbwt64`](../text.lm2#L8949):**
+**Call shape [`divbwt64`](../text.lm2#L8948):**
 
 ```lm2
 text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
@@ -185,7 +185,7 @@ text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 
 **C implementation:** [divsufsort.c:361 (divbwt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
-Source: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-80) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8936) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-90) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8936)
+Source: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-80) · [LMX adapter: text.lm2:8935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8935) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-90) · [LMX adapter: text.lm2:8935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8935)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -211,7 +211,7 @@ DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`divsufsort`](../text.lm2#L8931):**
+**Call shape [`divsufsort`](../text.lm2#L8930):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
@@ -226,7 +226,7 @@ text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
 
 **C implementation:** [divsufsort.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
-Source: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-69) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8920) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-78) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8920)
+Source: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-69) · [LMX adapter: text.lm2:8919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8919) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-78) · [LMX adapter: text.lm2:8919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8919)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -247,12 +247,12 @@ DivsufsortSearch:
             expected := [5, 3, 1, 0, 4, 2]
             suffixes
         first :int32_t -1
-        Standard\assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
-        Standard\assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
-        Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
-        Standard\assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
-        Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
-        Standard\puts("banana: ana occurs at positions 1 and 3")
+        standard.assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
+        standard.assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+        standard.assert(standard.memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
+        standard.assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
+        standard.assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
+        standard.puts("banana: ana occurs at positions 1 and 3")
         return: 0
 ```
 
@@ -282,7 +282,7 @@ DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , sai
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`divsufsort64`](../text.lm2#L8915):**
+**Call shape [`divsufsort64`](../text.lm2#L8914):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
@@ -290,7 +290,7 @@ text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 
 **C implementation:** [divsufsort.c:332 (divsufsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
-Source: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-69) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8904) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-78) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8904)
+Source: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-69) · [LMX adapter: text.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8903) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-78) · [LMX adapter: text.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8903)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -312,7 +312,7 @@ DIVSUFSORT_API const char * divsufsort64_version ( void )
 
 **Result:** The version number string.
 
-**Call shape [`divsufsort64_version`](../text.lm2#L9152):**
+**Call shape [`divsufsort64_version`](../text.lm2#L9151):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort64_version()
@@ -320,7 +320,7 @@ text.search\libdivsufsort\divsufsort64_version()
 
 **C implementation:** [divsufsort.c:396 (divsufsort_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
-Source: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145)
+Source: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-92) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9144) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-98) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9144)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -342,7 +342,7 @@ DIVSUFSORT_API const char * divsufsort_version ( void )
 
 **Result:** The version number string.
 
-**Call shape [`divsufsort_version`](../text.lm2#L9159):**
+**Call shape [`divsufsort_version`](../text.lm2#L9158):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort_version()
@@ -362,7 +362,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [divsufsort.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
-Source: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145)
+Source: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-92) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9144) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-98) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9144)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -390,7 +390,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * 
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`inverse_bw_transform`](../text.lm2#L9045):**
+**Call shape [`inverse_bw_transform`](../text.lm2#L9044):**
 
 ```lm2
 text.search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
@@ -405,7 +405,7 @@ Inverse Burrows-Wheeler transform.
 
 **C implementation:** [utils.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
-Source: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-116) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9031) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-127) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9031)
+Source: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-116) · [LMX adapter: text.lm2:9030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9030) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-127) · [LMX adapter: text.lm2:9030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9030)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -433,7 +433,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t 
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-**Call shape [`inverse_bw_transform64`](../text.lm2#L8988):**
+**Call shape [`inverse_bw_transform64`](../text.lm2#L8987):**
 
 ```lm2
 text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
@@ -441,7 +441,7 @@ text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 
 **C implementation:** [utils.c:112 (inverse_bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
-Source: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-116) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8974) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-127) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8974)
+Source: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-116) · [LMX adapter: text.lm2:8973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8973) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-127) · [LMX adapter: text.lm2:8973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8973)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -471,7 +471,7 @@ DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const s
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape [`sa_search`](../text.lm2#L9141):**
+**Call shape [`sa_search`](../text.lm2#L9140):**
 
 ```lm2
 text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -479,7 +479,7 @@ text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 
 **C implementation:** [utils.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
-Source: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-143) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9121) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-156) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9121)
+Source: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-143) · [LMX adapter: text.lm2:9120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9120) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-156) · [LMX adapter: text.lm2:9120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9120)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -509,7 +509,7 @@ DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , c
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape [`sa_search64`](../text.lm2#L9093):**
+**Call shape [`sa_search64`](../text.lm2#L9092):**
 
 ```lm2
 text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -517,7 +517,7 @@ text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 
 **C implementation:** [utils.c:259 (sa_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
-Source: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-143) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9073) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-156) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9073)
+Source: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-143) · [LMX adapter: text.lm2:9072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9072) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-156) · [LMX adapter: text.lm2:9072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9072)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -546,7 +546,7 @@ DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , c
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape [`sa_simplesearch`](../text.lm2#L9116):**
+**Call shape [`sa_simplesearch`](../text.lm2#L9115):**
 
 ```lm2
 text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -554,7 +554,7 @@ text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 
 **C implementation:** [utils.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
-Source: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-161) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9098) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-173) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9098)
+Source: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-161) · [LMX adapter: text.lm2:9097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9097) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-173) · [LMX adapter: text.lm2:9097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9097)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -583,7 +583,7 @@ DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsi
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
-**Call shape [`sa_simplesearch64`](../text.lm2#L9068):**
+**Call shape [`sa_simplesearch64`](../text.lm2#L9067):**
 
 ```lm2
 text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -591,7 +591,7 @@ text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_S
 
 **C implementation:** [utils.c:329 (sa_simplesearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
-Source: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-161) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9050) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-173) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9050)
+Source: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-161) · [LMX adapter: text.lm2:9049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9049) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-173) · [LMX adapter: text.lm2:9049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9049)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -618,7 +618,7 @@ DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , sai
 
 **Result:** 0 if no error occurred.
 
-**Call shape [`sufcheck`](../text.lm2#L8899):**
+**Call shape [`sufcheck`](../text.lm2#L8898):**
 
 ```lm2
 text.search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
@@ -633,7 +633,7 @@ Checks the suffix array SA of the string T.
 
 **C implementation:** [utils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
-Source: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-131) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8886) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-141) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8886)
+Source: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-131) · [LMX adapter: text.lm2:8885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8885) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-141) · [LMX adapter: text.lm2:8885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8885)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -660,7 +660,7 @@ DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA ,
 
 **Result:** 0 if no error occurred.
 
-**Call shape [`sufcheck64`](../text.lm2#L8881):**
+**Call shape [`sufcheck64`](../text.lm2#L8880):**
 
 ```lm2
 text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
@@ -668,6 +668,6 @@ text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 
 **C implementation:** [utils.c:161 (sufcheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
-Source: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-131) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8868) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-141) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8868)
+Source: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-131) · [LMX adapter: text.lm2:8867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8867) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-141) · [LMX adapter: text.lm2:8867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8867)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)

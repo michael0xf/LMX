@@ -52,7 +52,7 @@ const char * hubbub_error_to_string ( hubbub_error error )
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`hubbub_error_to_string`](../document.lm2#L61636):**
+**Call shape [`hubbub_error_to_string`](../document.lm2#L61635):**
 
 ```lm2
 document.html\libhubbub\hubbub_error_to_string(input_error)
@@ -67,7 +67,7 @@ Convert a hubbub error code to a string
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=en#line-34) · [LMX adapter: document.lm2:61629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61629) · [errors.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=en#line-35) · [LMX adapter: document.lm2:61629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61629)
+Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=en#line-34) · [LMX adapter: document.lm2:61628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61628) · [errors.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=en#line-35) · [LMX adapter: document.lm2:61628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61628)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -91,7 +91,7 @@ hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape [`hubbub_parser_completed`](../document.lm2#L61720):**
+**Call shape [`hubbub_parser_completed`](../document.lm2#L61719):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_completed(input_parser)
@@ -99,7 +99,7 @@ document.html\libhubbub\hubbub_parser_completed(input_parser)
 
 **C implementation:** [parser.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-279)
 
-Source: [parser.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-273) · [parser.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-98) · [LMX adapter: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713) · [parser.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-99) · [LMX adapter: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713)
+Source: [parser.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-273) · [parser.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-98) · [LMX adapter: document.lm2:61712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61712) · [parser.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-99) · [LMX adapter: document.lm2:61712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61712)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -128,7 +128,7 @@ HUBBUB_BADPARM on bad parameters,
 HUBBUB_NOMEM on memory exhaustion,
 HUBBUB_BADENCODING if `enc` is unsupported
 
-**Call shape [`hubbub_parser_create`](../document.lm2#L61653):**
+**Call shape [`hubbub_parser_create`](../document.lm2#L61652):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
@@ -136,7 +136,7 @@ document.html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parse
 
 **C implementation:** [parser.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-41)
 
-Source: [parser.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-30) · [parser.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-66) · [LMX adapter: document.lm2:61641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61641) · [parser.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-67) · [LMX adapter: document.lm2:61641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61641)
+Source: [parser.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-30) · [parser.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-66) · [LMX adapter: document.lm2:61640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61640) · [parser.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-67) · [LMX adapter: document.lm2:61640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61640)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -160,7 +160,7 @@ hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape [`hubbub_parser_destroy`](../document.lm2#L61727):**
+**Call shape [`hubbub_parser_destroy`](../document.lm2#L61726):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_destroy(input_parser)
@@ -183,7 +183,7 @@ Calling `run` yields a `hubbub_error` value that another method of the same inpu
 
 **C implementation:** [parser.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-102)
 
-Source: [parser.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-96) · [parser.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-69) · [LMX adapter: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713) · [parser.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-70) · [LMX adapter: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713)
+Source: [parser.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-96) · [parser.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-69) · [LMX adapter: document.lm2:61712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61712) · [parser.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-70) · [LMX adapter: document.lm2:61712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61712)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -209,7 +209,7 @@ hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L61669):**
+**Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L61668):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
@@ -234,7 +234,7 @@ useful to allow hubbub callbacks to add computed data to the input.
 
 **C implementation:** [parser.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-218)
 
-Source: [parser.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-206) · [parser.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-82) · [LMX adapter: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658) · [parser.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-96) · [LMX adapter: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658)
+Source: [parser.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-206) · [parser.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-82) · [LMX adapter: document.lm2:61657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61657) · [parser.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-96) · [LMX adapter: document.lm2:61657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61657)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -260,7 +260,7 @@ hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t 
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape [`hubbub_parser_parse_chunk`](../document.lm2#L61678):**
+**Call shape [`hubbub_parser_parse_chunk`](../document.lm2#L61677):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -275,7 +275,7 @@ Pass a chunk of data to a hubbub parser for parsing
 
 **C implementation:** [parser.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-235)
 
-Source: [parser.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-227) · [parser.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-78) · [LMX adapter: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658) · [parser.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-79) · [LMX adapter: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658)
+Source: [parser.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-227) · [parser.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-78) · [LMX adapter: document.lm2:61657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61657) · [parser.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-79) · [LMX adapter: document.lm2:61657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61657)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -294,18 +294,18 @@ HubbubChunks:
     run:
         parser :@document.html\libhubbub\hubbub_parser
         options :document.html\libhubbub\hubbub_parser_optparams
-        HubbubNative.Tokens: output
-        Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative.HUBBUB_OK())
-        options\token_handler\handler := HubbubNative.tokenCallback()
+        netsurf_extra_libhubbub.Tokens: output
+        standard.memset(@output, 0, sizeof(output))
+        standard.assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+        options\token_handler\handler := netsurf_extra_libhubbub.tokenCallback()
         options\token_handler\pw := @output
-        Standard\assert(document.html\hubbub_parser_setopt(parser, HubbubNative.HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative.HUBBUB_OK())
-        Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative.HUBBUB_OK())
-        Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative.HUBBUB_OK())
-        Standard\assert(document.html\hubbub_parser_completed(parser) = HubbubNative.HUBBUB_OK())
-        Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@(output\text[0]), "A&B") = 0)
-        Standard\assert(document.html\hubbub_parser_destroy(parser) = HubbubNative.HUBBUB_OK())
-        Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
+        standard.assert(document.html\hubbub_parser_setopt(parser, netsurf_extra_libhubbub.HUBBUB_PARSER_TOKEN_HANDLER(), @options) = netsurf_extra_libhubbub.HUBBUB_OK())
+        standard.assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = netsurf_extra_libhubbub.HUBBUB_OK())
+        standard.assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = netsurf_extra_libhubbub.HUBBUB_OK())
+        standard.assert(document.html\hubbub_parser_completed(parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+        standard.assert(output\starts = 1 && output\ends = 1 && standard.strcmp(@(output\text[0]), "A&B") = 0)
+        standard.assert(document.html\hubbub_parser_destroy(parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+        standard.puts("HTML tokens: 1 start, 1 end, text A&B")
         return: 0
 ```
 
@@ -334,7 +334,7 @@ const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charse
 
 **Result:** Pointer to charset name (constant; do not free), or NULL if unknown
 
-**Call shape [`hubbub_parser_read_charset`](../document.lm2#L61708):**
+**Call shape [`hubbub_parser_read_charset`](../document.lm2#L61707):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
@@ -342,7 +342,7 @@ document.html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 
 **C implementation:** [parser.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-305)
 
-Source: [parser.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-298) · [parser.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-101) · [LMX adapter: document.lm2:61699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61699) · [parser.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-102) · [LMX adapter: document.lm2:61699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61699)
+Source: [parser.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-298) · [parser.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-101) · [LMX adapter: document.lm2:61698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61698) · [parser.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-102) · [LMX adapter: document.lm2:61698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61698)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -368,7 +368,7 @@ hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_optty
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape [`hubbub_parser_setopt`](../document.lm2#L61694):**
+**Call shape [`hubbub_parser_setopt`](../document.lm2#L61693):**
 
 ```lm2
 document.html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
@@ -376,6 +376,6 @@ document.html\libhubbub\hubbub_parser_setopt(input_parser input_type input_param
 
 **C implementation:** [parser.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-126)
 
-Source: [parser.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-118) · [parser.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-72) · [LMX adapter: document.lm2:61683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61683) · [parser.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-73) · [LMX adapter: document.lm2:61683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61683)
+Source: [parser.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-118) · [parser.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-72) · [LMX adapter: document.lm2:61682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61682) · [parser.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-73) · [LMX adapter: document.lm2:61682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61682)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)

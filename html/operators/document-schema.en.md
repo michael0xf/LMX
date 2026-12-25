@@ -10,7 +10,7 @@ Group: `document.schema`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L100858) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L100857) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -30,11 +30,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 | `URL`, `buffer`, `size` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `err`, `warn`, `serror` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document.schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101850)
+- [`document.schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101849)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101850):**
+  **Call shape [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101849):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
@@ -42,7 +42,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:6640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6640)
 
-  Source: [relaxng.c:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6634) · [relaxng.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-144) · [LMX adapter: document.lm2:101845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101845)
+  Source: [relaxng.c:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6634) · [relaxng.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-144) · [LMX adapter: document.lm2:101844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edd43ea7ef1285a4).
 
@@ -50,13 +50,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100990)
+- [`document.schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100989)
 
   Get the callback information used to handle errors for a validation context
 
   **Result:** -1 in case of failure, 0 otherwise.
 
-  **Call shape [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100990):**
+  **Call shape [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100989):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -64,7 +64,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:7463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7463)
 
-  Source: [relaxng.c:7453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7453) · [relaxng.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-151) · [LMX adapter: document.lm2:100977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100977)
+  Source: [relaxng.c:7453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7453) · [relaxng.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-151) · [LMX adapter: document.lm2:100976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8db008324cb2a3c0).
 
@@ -72,13 +72,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101783)
+- [`document.schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101782)
 
   Create an XML RelaxNGs parser context for that document.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101783):**
+  **Call shape [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101782):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
@@ -95,7 +95,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:6609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6609)
 
-  Source: [relaxng.c:6600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6600) · [relaxng.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-133) · [LMX adapter: document.lm2:101775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101775)
+  Source: [relaxng.c:6600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6600) · [relaxng.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-133) · [LMX adapter: document.lm2:101774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0551e56f3ba54824).
 
@@ -103,13 +103,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100915)
+- [`document.schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100914)
 
   Create an XML RelaxNGs parse context for that memory buffer expected to contain an XML RelaxNGs file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100915):**
+  **Call shape [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100914):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
@@ -117,7 +117,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:6581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6581)
 
-  Source: [relaxng.c:6572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6572) · [relaxng.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-130) · [LMX adapter: document.lm2:100906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100906)
+  Source: [relaxng.c:6572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6572) · [relaxng.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-130) · [LMX adapter: document.lm2:100905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6645ef65b26f497).
 
@@ -125,13 +125,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100879)
+- [`document.schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100878)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100879):**
+  **Call shape [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100878):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
@@ -147,7 +147,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6554)
 
-  Source: [relaxng.c:6546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6546) · [relaxng.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-124) · [LMX adapter: document.lm2:100872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100872)
+  Source: [relaxng.c:6546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6546) · [relaxng.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-124) · [LMX adapter: document.lm2:100871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c9de437ebed88d).
 
@@ -155,14 +155,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101841)
+- [`document.schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101840)
 
   parse a schema definition resource and build an internal XML Schema structure which can be used to validate instances.
 
   **Result:** the internal XML RelaxNG structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101841):**
+  **Call shape [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101840):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGParse(input_ctxt)
@@ -170,7 +170,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:7282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7282)
 
-  Source: [relaxng.c:7273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7273) · [relaxng.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-165) · [LMX adapter: document.lm2:101833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101833)
+  Source: [relaxng.c:7273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7273) · [relaxng.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-165) · [LMX adapter: document.lm2:101832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_47138d3e34286d41).
 
@@ -178,11 +178,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101006)
+- [`document.schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101005)
 
   Set the callback functions used to handle errors for a validation context
 
-  **Call shape [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101006):**
+  **Call shape [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101005):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -197,7 +197,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:7441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7441)
 
-  Source: [relaxng.c:7430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7430) · [relaxng.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-146) · [LMX adapter: document.lm2:100995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100995)
+  Source: [relaxng.c:7430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7430) · [relaxng.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-146) · [LMX adapter: document.lm2:100994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4299551a5cb74018).
 
@@ -205,11 +205,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101034)
+- [`document.schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101033)
 
   Set the callback functions used to handle errors for a parsing context
 
-  **Call shape [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101034):**
+  **Call shape [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101033):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -217,7 +217,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [relaxng.c:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7486)
 
-  Source: [relaxng.c:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7478) · [relaxng.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-156) · [LMX adapter: document.lm2:101025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101025)
+  Source: [relaxng.c:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7478) · [relaxng.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-156) · [LMX adapter: document.lm2:101024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0593ebda47c1f648).
 
@@ -225,11 +225,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101930)
+- [`document.schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101929)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101930):**
+  **Call shape [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101929):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
@@ -237,7 +237,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:12242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12242)
 
-  Source: [xmlschemas.c:12236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12236) · [xmlschemas.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-143) · [LMX adapter: document.lm2:101925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101925)
+  Source: [xmlschemas.c:12236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12236) · [xmlschemas.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-143) · [LMX adapter: document.lm2:101924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101924)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52b9a0ead090de78).
 
@@ -245,13 +245,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101243)
+- [`document.schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101242)
 
   Get the callback information used to handle errors for a parser context
 
   **Result:** -1 in case of failure, 0 otherwise
 
-  **Call shape [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101243):**
+  **Call shape [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101242):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -259,7 +259,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:21033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21033)
 
-  Source: [xmlschemas.c:21023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21023) · [xmlschemas.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-154) · [LMX adapter: document.lm2:101230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101230)
+  Source: [xmlschemas.c:21023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21023) · [xmlschemas.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-154) · [LMX adapter: document.lm2:101229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea587561a2aedd12).
 
@@ -267,13 +267,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101795)
+- [`document.schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101794)
 
   Create an XML Schemas parse context for that document. NB. The document may be modified during the parsing process.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101795):**
+  **Call shape [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101794):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
@@ -281,7 +281,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:12219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12219)
 
-  Source: [xmlschemas.c:12211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12211) · [xmlschemas.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-141) · [LMX adapter: document.lm2:101787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101787)
+  Source: [xmlschemas.c:12211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12211) · [xmlschemas.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-141) · [LMX adapter: document.lm2:101786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_582cd48b867da6e4).
 
@@ -289,13 +289,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100928)
+- [`document.schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100927)
 
   Create an XML Schemas parse context for that memory buffer expected to contain an XML Schemas file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100928):**
+  **Call shape [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100927):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
@@ -303,7 +303,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:12196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12196)
 
-  Source: [xmlschemas.c:12187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12187) · [xmlschemas.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-138) · [LMX adapter: document.lm2:100919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100919)
+  Source: [xmlschemas.c:12187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12187) · [xmlschemas.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-138) · [LMX adapter: document.lm2:100918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac08c67f344d354b).
 
@@ -311,13 +311,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100890)
+- [`document.schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100889)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100890):**
+  **Call shape [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100889):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
@@ -333,7 +333,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:12172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12172)
 
-  Source: [xmlschemas.c:12164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12164) · [xmlschemas.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-132) · [LMX adapter: document.lm2:100883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100883)
+  Source: [xmlschemas.c:12164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12164) · [xmlschemas.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-132) · [LMX adapter: document.lm2:100882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_842bab1cdfd8ee65).
 
@@ -341,14 +341,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101921)
+- [`document.schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101920)
 
   parse a schema definition resource and build an internal XML Schema structure which can be used to validate instances.
 
   **Result:** the internal XML Schema structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101921):**
+  **Call shape [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101920):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaParse(input_ctxt)
@@ -356,7 +356,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:20865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20865)
 
-  Source: [xmlschemas.c:20856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20856) · [xmlschemas.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-166) · [LMX adapter: document.lm2:101913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101913)
+  Source: [xmlschemas.c:20856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20856) · [xmlschemas.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-166) · [LMX adapter: document.lm2:101912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d5b2f33b6dda9c70).
 
@@ -364,11 +364,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101273)
+- [`document.schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101272)
 
   Set the callback functions used to handle errors for a validation context
 
-  **Call shape [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101273):**
+  **Call shape [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101272):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -383,7 +383,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:20990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20990)
 
-  Source: [xmlschemas.c:20979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20979) · [xmlschemas.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-145) · [LMX adapter: document.lm2:101262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101262)
+  Source: [xmlschemas.c:20979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20979) · [xmlschemas.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-145) · [LMX adapter: document.lm2:101261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_57ff95941479e884).
 
@@ -391,11 +391,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101287)
+- [`document.schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101286)
 
   Set the structured error callback
 
-  **Call shape [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101287):**
+  **Call shape [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101286):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -403,7 +403,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:21011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21011)
 
-  Source: [xmlschemas.c:21003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21003) · [xmlschemas.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-150) · [LMX adapter: document.lm2:101278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101278)
+  Source: [xmlschemas.c:21003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21003) · [xmlschemas.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-150) · [LMX adapter: document.lm2:101277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36350cdd71c80319).
 
@@ -411,14 +411,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102084)
+- [`document.schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102083)
 
   allow access to the parser context of the schema validation context
 
   **Result:** the parser context of the schema validation context or NULL
   in case of error.
 
-  **Call shape [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102084):**
+  **Call shape [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102083):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
@@ -438,7 +438,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [xmlschemas.c:28485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28485)
 
-  Source: [xmlschemas.c:28477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28477) · [xmlschemas.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-222) · [LMX adapter: document.lm2:102077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102077)
+  Source: [xmlschemas.c:28477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28477) · [xmlschemas.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-222) · [LMX adapter: document.lm2:102076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f5e012e8fa0c6a46).
 
@@ -446,11 +446,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102137)
+- [`document.schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102136)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102137):**
+  **Call shape [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102136):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
@@ -458,7 +458,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [schematron.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-742)
 
-  Source: [schematron.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-736) · [schematron.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-89) · [LMX adapter: document.lm2:102132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102132)
+  Source: [schematron.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-736) · [schematron.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-89) · [LMX adapter: document.lm2:102131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45b81e7f32ba115a).
 
@@ -466,13 +466,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101807)
+- [`document.schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101806)
 
   Create an XML Schematrons parse context for that document. NB. The document may be modified during the parsing process.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101807):**
+  **Call shape [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101806):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
@@ -480,7 +480,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [schematron.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-707)
 
-  Source: [schematron.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-699) · [schematron.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-87) · [LMX adapter: document.lm2:101799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101799)
+  Source: [schematron.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-699) · [schematron.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-87) · [LMX adapter: document.lm2:101798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101798)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a529afd5db21dcb3).
 
@@ -488,13 +488,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100941)
+- [`document.schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100940)
 
   Create an XML Schematrons parse context for that memory buffer expected to contain an XML Schematrons file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100941):**
+  **Call shape [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100940):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
@@ -502,7 +502,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [schematron.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-672)
 
-  Source: [schematron.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-663) · [schematron.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-84) · [LMX adapter: document.lm2:100932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100932)
+  Source: [schematron.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-663) · [schematron.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-84) · [LMX adapter: document.lm2:100931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_caba5ddd743b6554).
 
@@ -510,13 +510,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100901)
+- [`document.schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100900)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100901):**
+  **Call shape [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100900):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
@@ -532,7 +532,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [schematron.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-634)
 
-  Source: [schematron.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-626) · [schematron.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-78) · [LMX adapter: document.lm2:100894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100894)
+  Source: [schematron.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-626) · [schematron.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-78) · [LMX adapter: document.lm2:100893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bdcd0b0e36cea262).
 
@@ -540,14 +540,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102128)
+- [`document.schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102127)
 
   ** XMLPUBFUN void xmlSchematronSetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc err, xmlSchematronValidityWarningFunc warn, void *ctx); XMLPUBFUN int xmlSchematronGetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc * err, xmlSchematronValidityWarningFunc * warn, void **ctx); XMLPUBFUN int xmlSchematronIsValid (xmlSchematronValidCtxt *ctxt); ***
 
   **Result:** the internal XML Schematron structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102128):**
+  **Call shape [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102127):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronParse(input_ctxt)
@@ -563,7 +563,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   **C implementation:** [schematron.c:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1217)
 
-  Source: [schematron.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1208) · [schematron.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-90) · [LMX adapter: document.lm2:102118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102118)
+  Source: [schematron.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1208) · [schematron.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-90) · [LMX adapter: document.lm2:102117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18f608fa89433c3e).
 
@@ -583,11 +583,11 @@ A validation context connects the schema, document and error handlers. Validate 
 | `facet`, `value`, `val`, `type`, `options`, `valType`, `ws`, `typeDecl` | A value and its schema datatype/facet. WS controls whitespace handling; actualLen/expectedLen participates in length checks. |
 | `elem`, `instance`, `filename`, `length`, `input`, `data`, `len`, `enc` | An XML instance or stream to validate against the schema. Length bounds supplied text; SAX/user_data services streaming validation. |
 
-- [`document.schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101860)
+- [`document.schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101859)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101860):**
+  **Call shape [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101859):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
@@ -595,7 +595,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10617)
 
-  Source: [relaxng.c:10611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10611) · [relaxng.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-197) · [LMX adapter: document.lm2:101855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101855)
+  Source: [relaxng.c:10611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10611) · [relaxng.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-197) · [LMX adapter: document.lm2:101854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_99a2cb5b5c539810).
 
@@ -603,13 +603,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101114)
+- [`document.schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101113)
 
   Get the error and warning callback information
 
   **Result:** -1 in case of error and 0 otherwise
 
-  **Call shape [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101114):**
+  **Call shape [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101113):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -617,7 +617,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10704)
 
-  Source: [relaxng.c:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10694) · [relaxng.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-187) · [LMX adapter: document.lm2:101101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101101)
+  Source: [relaxng.c:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10694) · [relaxng.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-187) · [LMX adapter: document.lm2:101100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7207404a2bf91253).
 
@@ -625,13 +625,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101819)
+- [`document.schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101818)
 
   Create an XML RelaxNGs validation context based on the given schema
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101819):**
+  **Call shape [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101818):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
@@ -639,7 +639,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10587)
 
-  Source: [relaxng.c:10580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10580) · [relaxng.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-195) · [LMX adapter: document.lm2:101812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101812)
+  Source: [relaxng.c:10580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10580) · [relaxng.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-195) · [LMX adapter: document.lm2:101811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101811)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6b96e8ca3e8a6b4c).
 
@@ -647,11 +647,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101130)
+- [`document.schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101129)
 
   Interfaces for validating
 
-  **Call shape [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101130):**
+  **Call shape [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101129):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -668,7 +668,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10663)
 
-  Source: [relaxng.c:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10652) · [relaxng.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-178) · [LMX adapter: document.lm2:101119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101119)
+  Source: [relaxng.c:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10652) · [relaxng.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-178) · [LMX adapter: document.lm2:101118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_95dcad58cd11cdff).
 
@@ -676,11 +676,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101144)
+- [`document.schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101143)
 
   Set the structured error callback
 
-  **Call shape [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101144):**
+  **Call shape [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101143):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -688,7 +688,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10683)
 
-  Source: [relaxng.c:10675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10675) · [relaxng.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-192) · [LMX adapter: document.lm2:101135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101135)
+  Source: [relaxng.c:10675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10675) · [relaxng.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-192) · [LMX adapter: document.lm2:101134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b35e516be1e3bc).
 
@@ -696,11 +696,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101866)
+- [`document.schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101865)
 
   Clear errors in the context, allowing to recover from errors during streaming validation and continue it
 
-  **Call shape [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101866):**
+  **Call shape [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101865):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
@@ -715,7 +715,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:8289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8289)
 
-  Source: [relaxng.c:8281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8281) · [relaxng.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-221) · [LMX adapter: document.lm2:101855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101855)
+  Source: [relaxng.c:8281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8281) · [relaxng.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-221) · [LMX adapter: document.lm2:101854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e3edaf5347e60a1c).
 
@@ -723,14 +723,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101064)
+- [`document.schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101063)
 
   Validate a document tree in memory.
 
   **Result:** 0 if the document is valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101064):**
+  **Call shape [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101063):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
@@ -738,7 +738,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10728)
 
-  Source: [relaxng.c:10719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10719) · [relaxng.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-199) · [LMX adapter: document.lm2:101054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101054)
+  Source: [relaxng.c:10719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10719) · [relaxng.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-199) · [LMX adapter: document.lm2:101053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c1598d3ec537bb3).
 
@@ -746,9 +746,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101079)
+- [`document.schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101078)
 
-  **Call shape [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101079):**
+  **Call shape [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101078):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
@@ -756,7 +756,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:8255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8255)
 
-  Source: [relaxng.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-217) · [LMX adapter: document.lm2:101069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101069)
+  Source: [relaxng.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-217) · [LMX adapter: document.lm2:101068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77f8c2fa70793cc7).
 
@@ -764,9 +764,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101087)
+- [`document.schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101086)
 
-  **Call shape [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101087):**
+  **Call shape [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101086):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
@@ -774,7 +774,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:8216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8216)
 
-  Source: [relaxng.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-213) · [LMX adapter: document.lm2:101069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101069)
+  Source: [relaxng.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-213) · [LMX adapter: document.lm2:101068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76a54eab0badb0a7).
 
@@ -782,9 +782,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101049)
+- [`document.schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101048)
 
-  **Call shape [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101049):**
+  **Call shape [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101048):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
@@ -792,7 +792,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:8182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8182)
 
-  Source: [relaxng.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-209) · [LMX adapter: document.lm2:101039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101039)
+  Source: [relaxng.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-209) · [LMX adapter: document.lm2:101038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d525d6f1aa3a0b53).
 
@@ -800,11 +800,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101096)
+- [`document.schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101095)
 
   Interfaces for progressive validation when possible
 
-  **Call shape [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101096):**
+  **Call shape [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101095):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
@@ -812,7 +812,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [relaxng.c:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8100)
 
-  Source: [relaxng.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-201) · [LMX adapter: document.lm2:101069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101069) · [relaxng.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-205) · [LMX adapter: document.lm2:101069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101069)
+  Source: [relaxng.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-201) · [LMX adapter: document.lm2:101068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101068) · [relaxng.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-205) · [LMX adapter: document.lm2:101068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b528cd322c4a4e45).
 
@@ -820,9 +820,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101178)
+- [`document.schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101177)
 
-  **Call shape [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101178):**
+  **Call shape [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101177):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
@@ -830,7 +830,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:18233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-18233)
 
-  Source: [xmlschemastypes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-73) · [LMX adapter: document.lm2:101167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101167)
+  Source: [xmlschemastypes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-73) · [LMX adapter: document.lm2:101166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1bded102475c3ca5).
 
@@ -838,11 +838,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101908)
+- [`document.schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101907)
 
   Deallocate a Schema Facet structure.
 
-  **Call shape [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101908):**
+  **Call shape [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101907):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeFacet(input_facet)
@@ -850,7 +850,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:3883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3883)
 
-  Source: [xmlschemas.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3877) · [xmlschemastypes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-78) · [LMX adapter: document.lm2:101903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101903)
+  Source: [xmlschemas.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3877) · [xmlschemastypes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-78) · [LMX adapter: document.lm2:101902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9349ed60fa48d5d3).
 
@@ -858,11 +858,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102093)
+- [`document.schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102092)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102093):**
+  **Call shape [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102092):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
@@ -870,7 +870,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27214)
 
-  Source: [xmlschemas.c:27208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27208) · [xmlschemas.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-203) · [LMX adapter: document.lm2:102088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102088)
+  Source: [xmlschemas.c:27208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27208) · [xmlschemas.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-203) · [LMX adapter: document.lm2:102087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a144a26eb6b3e99).
 
@@ -878,13 +878,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101899)
+- [`document.schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101898)
 
   Extract the value of a facet
 
   **Result:** the value as a long
 
-  **Call shape [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101899):**
+  **Call shape [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101898):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
@@ -892,7 +892,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5226)
 
-  Source: [xmlschemastypes.c:5219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5219) · [xmlschemastypes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-99) · [LMX adapter: document.lm2:101892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101892)
+  Source: [xmlschemastypes.c:5219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5219) · [xmlschemastypes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-99) · [LMX adapter: document.lm2:101891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f6175201f62d378).
 
@@ -900,13 +900,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101565)
+- [`document.schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101564)
 
   Get the error and warning callback information
 
   **Result:** -1 in case of error and 0 otherwise
 
-  **Call shape [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101565):**
+  **Call shape [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101564):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -914,7 +914,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27365)
 
-  Source: [xmlschemas.c:27355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27355) · [xmlschemas.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-187) · [LMX adapter: document.lm2:101552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101552)
+  Source: [xmlschemas.c:27355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27355) · [xmlschemas.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-187) · [LMX adapter: document.lm2:101551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc4f26d91f52dad5).
 
@@ -922,14 +922,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101302)
+- [`document.schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101301)
 
   Evaluates if a specific facet can be used in conjunction with a type.
 
   **Result:** 1 if the facet can be used with the given built-in type,
   0 otherwise and -1 in case the type is not a built-in type.
 
-  **Call shape [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101302):**
+  **Call shape [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101301):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
@@ -937,7 +937,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-914)
 
-  Source: [xmlschemastypes.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-904) · [xmlschemastypes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-92) · [LMX adapter: document.lm2:101292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101292)
+  Source: [xmlschemastypes.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-904) · [xmlschemastypes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-92) · [LMX adapter: document.lm2:101291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c06183342f2ea1ea).
 
@@ -945,14 +945,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102066)
+- [`document.schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102065)
 
   Check if any error was detected during validation.
 
   **Result:** 1 if valid so far, 0 if errors were detected, and -1 in case
   of internal error.
 
-  **Call shape [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102066):**
+  **Call shape [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102065):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaIsValid(input_ctxt)
@@ -960,7 +960,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27303)
 
-  Source: [xmlschemas.c:27295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27295) · [xmlschemas.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-163) · [LMX adapter: document.lm2:102059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102059)
+  Source: [xmlschemas.c:27295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27295) · [xmlschemas.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-163) · [LMX adapter: document.lm2:102058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9df9a38cb4896068).
 
@@ -968,13 +968,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101715)
+- [`document.schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101714)
 
   Allocate a new Facet structure.
 
   **Result:** the newly allocated structure or NULL in case or error
 
-  **Call shape [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101715):**
+  **Call shape [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101714):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewFacet()
@@ -982,7 +982,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3292)
 
-  Source: [xmlschemas.c:3286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3286) · [xmlschemastypes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-71) · [LMX adapter: document.lm2:101708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101708)
+  Source: [xmlschemas.c:3286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3286) · [xmlschemastypes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-71) · [LMX adapter: document.lm2:101707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1ba562805f775f93).
 
@@ -990,13 +990,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101878)
+- [`document.schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101877)
 
   Create an XML Schemas validation context based on the given schema.
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101878):**
+  **Call shape [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101877):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
@@ -1004,7 +1004,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27040)
 
-  Source: [xmlschemas.c:27033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27033) · [xmlschemas.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-201) · [LMX adapter: document.lm2:101871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101871)
+  Source: [xmlschemas.c:27033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27033) · [xmlschemas.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-201) · [LMX adapter: document.lm2:101870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d995251ffeb6ac2a).
 
@@ -1012,11 +1012,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101581)
+- [`document.schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101580)
 
   Interfaces for validating
 
-  **Call shape [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101581):**
+  **Call shape [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101580):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -1033,7 +1033,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27321)
 
-  Source: [xmlschemas.c:27310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27310) · [xmlschemas.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-174) · [LMX adapter: document.lm2:101570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101570)
+  Source: [xmlschemas.c:27310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27310) · [xmlschemas.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-174) · [LMX adapter: document.lm2:101569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6b3ec15c0619af36).
 
@@ -1041,14 +1041,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101478)
+- [`document.schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101477)
 
   Sets the options to be used during the validation.
 
   **Result:** 0 in case of success, -1 in case of an
   API error.
 
-  **Call shape [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101478):**
+  **Call shape [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101477):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
@@ -1056,7 +1056,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27390)
 
-  Source: [xmlschemas.c:27381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27381) · [xmlschemas.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-192) · [LMX adapter: document.lm2:101469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101469)
+  Source: [xmlschemas.c:27381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27381) · [xmlschemas.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-192) · [LMX adapter: document.lm2:101468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de835c04075256ec).
 
@@ -1064,11 +1064,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101611)
+- [`document.schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101610)
 
   Set the structured error callback
 
-  **Call shape [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101611):**
+  **Call shape [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101610):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -1076,7 +1076,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27342)
 
-  Source: [xmlschemas.c:27334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27334) · [xmlschemas.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-183) · [LMX adapter: document.lm2:101602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101602)
+  Source: [xmlschemas.c:27334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27334) · [xmlschemas.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-183) · [LMX adapter: document.lm2:101601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_af2705333e6995f5).
 
@@ -1084,13 +1084,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102073)
+- [`document.schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102072)
 
   Get the validation context options.
 
   **Result:** the option combination or -1 on error.
 
-  **Call shape [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102073):**
+  **Call shape [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102072):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
@@ -1098,7 +1098,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27419)
 
-  Source: [xmlschemas.c:27412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27412) · [xmlschemas.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-198) · [LMX adapter: document.lm2:102059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102059)
+  Source: [xmlschemas.c:27412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27412) · [xmlschemas.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-198) · [LMX adapter: document.lm2:102058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c52ac8aae74b80c).
 
@@ -1106,14 +1106,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101510)
+- [`document.schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101509)
 
   Validate a document tree in memory.
 
   **Result:** 0 if the document is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101510):**
+  **Call shape [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101509):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
@@ -1121,7 +1121,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27743)
 
-  Source: [xmlschemas.c:27734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27734) · [xmlschemas.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-205) · [LMX adapter: document.lm2:101500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101500)
+  Source: [xmlschemas.c:27734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27734) · [xmlschemas.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-205) · [LMX adapter: document.lm2:101499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_28b159207855ac3e).
 
@@ -1129,14 +1129,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101368)
+- [`document.schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101367)
 
   Check a value against a facet condition
 
   **Result:** 0 if the element is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101368):**
+  **Call shape [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101367):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
@@ -1144,7 +1144,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5698)
 
-  Source: [xmlschemastypes.c:5687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5687) · [xmlschemastypes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-57) · [LMX adapter: document.lm2:101354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101354)
+  Source: [xmlschemastypes.c:5687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5687) · [xmlschemastypes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-57) · [LMX adapter: document.lm2:101353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3860ec41826034c9).
 
@@ -1152,14 +1152,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101225)
+- [`document.schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101224)
 
   Check a value against a facet condition. This takes value normalization according to the specified whitespace types into account. Note that `value` needs to be the *normalized* value if the facet is of type "pattern".
 
   **Result:** 0 if the element is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101225):**
+  **Call shape [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101224):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
@@ -1167,7 +1167,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5735)
 
-  Source: [xmlschemastypes.c:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5719) · [xmlschemastypes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-62) · [LMX adapter: document.lm2:101206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101206)
+  Source: [xmlschemastypes.c:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5719) · [xmlschemastypes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-62) · [LMX adapter: document.lm2:101205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d717e92a1f8cc85).
 
@@ -1175,9 +1175,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101464)
+- [`document.schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101463)
 
-  **Call shape [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101464):**
+  **Call shape [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101463):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
@@ -1185,7 +1185,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:28456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28456)
 
-  Source: [xmlschemas.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-217) · [LMX adapter: document.lm2:101454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101454)
+  Source: [xmlschemas.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-217) · [LMX adapter: document.lm2:101453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4355913e7b61446).
 
@@ -1193,14 +1193,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101389)
+- [`document.schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101388)
 
   Checka a value against a "length", "minLength" and "maxLength" facet; sets `length` to the computed length of `value`.
 
   **Result:** 0 if the value is valid, a positive error code
   otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101389):**
+  **Call shape [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101388):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
@@ -1208,7 +1208,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5415)
 
-  Source: [xmlschemastypes.c:5402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5402) · [xmlschemastypes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-101) · [LMX adapter: document.lm2:101373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101373)
+  Source: [xmlschemastypes.c:5402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5402) · [xmlschemastypes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-101) · [LMX adapter: document.lm2:101372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ced6a2a9ab31e0d2).
 
@@ -1216,14 +1216,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101201)
+- [`document.schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101200)
 
   Checka a value against a "length", "minLength" and "maxLength" facet; sets `length` to the computed length of `value`.
 
   **Result:** 0 if the value is valid, a positive error code
   otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101201):**
+  **Call shape [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101200):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
@@ -1231,7 +1231,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5442)
 
-  Source: [xmlschemastypes.c:5428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5428) · [xmlschemastypes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-107) · [LMX adapter: document.lm2:101183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101183)
+  Source: [xmlschemastypes.c:5428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5428) · [xmlschemastypes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-107) · [LMX adapter: document.lm2:101182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c65157a23a485c).
 
@@ -1239,14 +1239,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101162)
+- [`document.schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101161)
 
   Checks the value of a list simple type against a facet.
 
   **Result:** 0 if the value is valid, a positive error code
   number otherwise and -1 in case of an internal error.
 
-  **Call shape [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101162):**
+  **Call shape [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101161):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
@@ -1254,7 +1254,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:5248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5248)
 
-  Source: [xmlschemastypes.c:5237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5237) · [xmlschemastypes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-85) · [LMX adapter: document.lm2:101149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101149)
+  Source: [xmlschemastypes.c:5237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5237) · [xmlschemastypes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-85) · [LMX adapter: document.lm2:101148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf7d71cc925f12ab).
 
@@ -1262,14 +1262,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101525)
+- [`document.schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101524)
 
   Validate a branch of a tree, starting with the given `elem`.
 
   **Result:** 0 if the element and its subtree is valid, a positive error
   code number otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101525):**
+  **Call shape [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101524):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
@@ -1277,7 +1277,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27720)
 
-  Source: [xmlschemas.c:27711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27711) · [xmlschemas.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-208) · [LMX adapter: document.lm2:101515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101515)
+  Source: [xmlschemas.c:27711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27711) · [xmlschemas.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-208) · [LMX adapter: document.lm2:101514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e6f559d01b14ac5).
 
@@ -1285,14 +1285,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101319)
+- [`document.schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101318)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101319):**
+  **Call shape [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101318):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
@@ -1300,7 +1300,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemastypes.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3667)
 
-  Source: [xmlschemastypes.c:3656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3656) · [xmlschemastypes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-48) · [LMX adapter: document.lm2:101307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101307)
+  Source: [xmlschemastypes.c:3656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3656) · [xmlschemastypes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-48) · [LMX adapter: document.lm2:101306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7311ec70747b5ae2).
 
@@ -1308,11 +1308,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101449)
+- [`document.schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101448)
 
   Workaround to provide file error reporting information when this is not provided by current APIs
 
-  **Call shape [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101449):**
+  **Call shape [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101448):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
@@ -1333,7 +1333,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:27073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27073)
 
-  Source: [xmlschemas.c:27065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27065) · [xmlschemas.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-195) · [LMX adapter: document.lm2:101442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101442)
+  Source: [xmlschemas.c:27065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27065) · [xmlschemas.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-195) · [LMX adapter: document.lm2:101441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc53c147eaa46319).
 
@@ -1341,11 +1341,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101597)
+- [`document.schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101596)
 
   Allows to set a locator function to the validation context, which will be used to provide file and line information since those are not provided as part of the SAX validation flow Setting `f` to NULL disable the locator.
 
-  **Call shape [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101597):**
+  **Call shape [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101596):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
@@ -1353,7 +1353,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:28289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28289)
 
-  Source: [xmlschemas.c:28277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28277) · [xmlschemas.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-239) · [LMX adapter: document.lm2:101586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101586)
+  Source: [xmlschemas.c:28277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28277) · [xmlschemas.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-239) · [LMX adapter: document.lm2:101585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9bba5825f91c8ade).
 
@@ -1361,14 +1361,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101547)
+- [`document.schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101546)
 
   Validate an input based on a flow of SAX event from the parser and forward the events to the `sax` handler with the provided `user_data` the user provided `sax` handler must be a SAX2 one.
 
   **Result:** 0 if the document is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101547):**
+  **Call shape [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101546):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
@@ -1376,7 +1376,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [xmlschemas.c:28391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28391)
 
-  Source: [xmlschemas.c:28377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28377) · [xmlschemas.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-211) · [LMX adapter: document.lm2:101530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101530)
+  Source: [xmlschemas.c:28377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28377) · [xmlschemas.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-211) · [LMX adapter: document.lm2:101529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db71200f2c0e200e).
 
@@ -1384,11 +1384,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102147)
+- [`document.schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102146)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102147):**
+  **Call shape [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102146):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
@@ -1396,7 +1396,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [schematron.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1743)
 
-  Source: [schematron.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1737) · [schematron.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-141) · [LMX adapter: document.lm2:102142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102142)
+  Source: [schematron.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1737) · [schematron.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-141) · [LMX adapter: document.lm2:102141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de287772d7e0b4df).
 
@@ -1404,13 +1404,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101656)
+- [`document.schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101655)
 
   *** XMLPUBFUN void xmlSchematronSetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc err, xmlSchematronValidityWarningFunc warn, void *ctx); XMLPUBFUN int xmlSchematronGetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc *err, xmlSchematronValidityWarningFunc *warn, void **ctx); XMLPUBFUN int xmlSchematronSetValidOptions(xmlSchematronValidCtxt *ctxt, int options); XMLPUBFUN int xmlSchematronValidCtxtGetOptions(xmlSchematronValidCtxt *ctxt); XMLPUBFUN int xmlSchematronValidateOneElement (xmlSchematronValidCtxt *ctxt, xmlNode *elem); *****
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101656):**
+  **Call shape [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101655):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
@@ -1425,7 +1425,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [schematron.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1704)
 
-  Source: [schematron.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1696) · [schematron.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-116) · [LMX adapter: document.lm2:101644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101644)
+  Source: [schematron.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1696) · [schematron.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-116) · [LMX adapter: document.lm2:101643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fc4cc2800fbb63c).
 
@@ -1433,11 +1433,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101639)
+- [`document.schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101638)
 
   Interfaces for validating
 
-  **Call shape [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101639):**
+  **Call shape [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101638):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -1452,7 +1452,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [schematron.c:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1685)
 
-  Source: [schematron.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1677) · [schematron.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-108) · [LMX adapter: document.lm2:101630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101630)
+  Source: [schematron.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1677) · [schematron.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-108) · [LMX adapter: document.lm2:101629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_01ec6a7ac55c6010).
 
@@ -1460,14 +1460,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101625)
+- [`document.schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101624)
 
   Validate a tree instance against the schematron
 
   **Result:** 0 in case of success, -1 in case of internal error
   and an error count otherwise.
 
-  **Call shape [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101625):**
+  **Call shape [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101624):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
@@ -1475,7 +1475,7 @@ A validation context connects the schema, document and error handlers. Validate 
 
   **C implementation:** [schematron.c:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1921)
 
-  Source: [schematron.c:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1912) · [schematron.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-143) · [LMX adapter: document.lm2:101616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101616)
+  Source: [schematron.c:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1912) · [schematron.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-143) · [LMX adapter: document.lm2:101615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101615)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_783dcad9f34b268b).
 
@@ -1493,11 +1493,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 | `node`, `cur` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `type`, `value`, `x`, `y`, `name`, `ns`, `retValue` | Schema values and whitespace rules, or a type name/namespace. RetValue receives comparison/conversion results. |
 
-- [`document.schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101682)
+- [`document.schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101681)
 
   Cleanup the default Schemas type library associated to RelaxNG
 
-  **Call shape [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101682):**
+  **Call shape [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101681):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGCleanupTypes()
@@ -1515,7 +1515,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [relaxng.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2768)
 
-  Source: [relaxng.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2758) · [relaxng.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-122) · [LMX adapter: document.lm2:101676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101676)
+  Source: [relaxng.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2758) · [relaxng.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-122) · [LMX adapter: document.lm2:101675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e750a8b94b8658b0).
 
@@ -1523,13 +1523,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101698)
+- [`document.schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101697)
 
   Initialize the default type libraries.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101698):**
+  **Call shape [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101697):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGInitTypes()
@@ -1537,7 +1537,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [relaxng.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2726)
 
-  Source: [relaxng.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2720) · [relaxng.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-119) · [LMX adapter: document.lm2:101691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101691)
+  Source: [relaxng.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2720) · [relaxng.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-119) · [LMX adapter: document.lm2:101690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c266593ee88a69c7).
 
@@ -1545,11 +1545,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101688)
+- [`document.schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101687)
 
   Cleanup the default XML Schemas type library
 
-  **Call shape [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101688):**
+  **Call shape [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101687):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCleanupTypes()
@@ -1567,7 +1567,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-895)
 
-  Source: [xmlschemastypes.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-885) · [xmlschemastypes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-43) · [LMX adapter: document.lm2:101676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101676)
+  Source: [xmlschemastypes.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-885) · [xmlschemastypes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-43) · [LMX adapter: document.lm2:101675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a203e8a1fb13b25).
 
@@ -1575,13 +1575,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101763)
+- [`document.schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101762)
 
   Removes and normalize white spaces in the string
 
   **Result:** the new string or NULL if no change was required.
 
-  **Call shape [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101763):**
+  **Call shape [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101762):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCollapseString(input_value)
@@ -1589,7 +1589,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2242)
 
-  Source: [xmlschemastypes.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2235) · [xmlschemastypes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-95) · [LMX adapter: document.lm2:101756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101756)
+  Source: [xmlschemastypes.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2235) · [xmlschemastypes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-95) · [LMX adapter: document.lm2:101755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_94172934eebdea9a).
 
@@ -1597,14 +1597,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102054)
+- [`document.schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102053)
 
   Compare 2 values
 
   **Result:** -1 if x < y, 0 if x == y, 1 if x > y, 2 if x <> y, and -2 in
   case of error
 
-  **Call shape [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102054):**
+  **Call shape [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102053):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCompareValues(input_x input_y)
@@ -1612,7 +1612,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:5102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5102)
 
-  Source: [xmlschemastypes.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5093) · [xmlschemastypes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-80) · [LMX adapter: document.lm2:102046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102046)
+  Source: [xmlschemastypes.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5093) · [xmlschemastypes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-80) · [LMX adapter: document.lm2:102045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5e219db7e407ef5e).
 
@@ -1620,14 +1620,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101437)
+- [`document.schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101436)
 
   Compare 2 values
 
   **Result:** -1 if x < y, 0 if x == y, 1 if x > y, 2 if x <> y, and -2 in
   case of error
 
-  **Call shape [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101437):**
+  **Call shape [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101436):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
@@ -1635,7 +1635,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5136)
 
-  Source: [xmlschemastypes.c:5125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5125) · [xmlschemastypes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-144) · [LMX adapter: document.lm2:101424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101424)
+  Source: [xmlschemastypes.c:5125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5125) · [xmlschemastypes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-144) · [LMX adapter: document.lm2:101423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d673e545b104bd0e).
 
@@ -1643,13 +1643,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L102000)
+- [`document.schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L101999)
 
   Copies the precomputed value. This duplicates any string within.
 
   **Result:** the copy or NULL if a copy for a data-type is not implemented.
 
-  **Call shape [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L102000):**
+  **Call shape [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L101999):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaCopyValue(input_val)
@@ -1657,7 +1657,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:3820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3820)
 
-  Source: [xmlschemastypes.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3813) · [xmlschemastypes.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-149) · [LMX adapter: document.lm2:101993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101993)
+  Source: [xmlschemastypes.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3813) · [xmlschemastypes.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-149) · [LMX adapter: document.lm2:101992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1c53c7b44a373b1).
 
@@ -1665,11 +1665,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101965)
+- [`document.schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101964)
 
   Deallocate a Schema Type structure.
 
-  **Call shape [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101965):**
+  **Call shape [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101964):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeType(input_type)
@@ -1677,7 +1677,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemas.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3902)
 
-  Source: [xmlschemas.c:3896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3896) · [schemasInternals.h:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FschemasInternals.h&lang=en#line-797) · [LMX adapter: document.lm2:101960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101960)
+  Source: [xmlschemas.c:3896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3896) · [schemasInternals.h:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FschemasInternals.h&lang=en#line-797) · [LMX adapter: document.lm2:101959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_43b21c758f6fd9c6).
 
@@ -1685,11 +1685,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102031)
+- [`document.schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102030)
 
   Cleanup the default XML Schemas type library
 
-  **Call shape [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102031):**
+  **Call shape [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102030):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeValue(input_val)
@@ -1697,7 +1697,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1252)
 
-  Source: [xmlschemastypes.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1246) · [xmlschemastypes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-69) · [LMX adapter: document.lm2:102026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102026)
+  Source: [xmlschemastypes.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1246) · [xmlschemastypes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-69) · [LMX adapter: document.lm2:102025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa0dca43c14f4556).
 
@@ -1705,14 +1705,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101956)
+- [`document.schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101955)
 
   Lookup function
 
   **Result:** the item type of `type` as defined by the built-in datatype
   hierarchy of XML Schema Part 2: Datatypes, or NULL in case of an error.
 
-  **Call shape [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101956):**
+  **Call shape [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101955):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
@@ -1720,7 +1720,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1340)
 
-  Source: [xmlschemastypes.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1332) · [xmlschemastypes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-83) · [LMX adapter: document.lm2:101948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101948)
+  Source: [xmlschemastypes.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1332) · [xmlschemastypes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-83) · [LMX adapter: document.lm2:101947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_27bb69b2e78c545f).
 
@@ -1728,13 +1728,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102159)
+- [`document.schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102158)
 
   Gives you the type struct for a built-in type by its type id.
 
   **Result:** the type if found, NULL otherwise.
 
-  **Call shape [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102159):**
+  **Call shape [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102158):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetBuiltInType(input_type)
@@ -1754,7 +1754,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-990)
 
-  Source: [xmlschemastypes.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-982) · [xmlschemastypes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-90) · [LMX adapter: document.lm2:102152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102152)
+  Source: [xmlschemastypes.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-982) · [xmlschemastypes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-90) · [LMX adapter: document.lm2:102151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_89e01b4a04e47617).
 
@@ -1762,14 +1762,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101403)
+- [`document.schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101402)
 
   Get the canonical lexical representation of the value. The caller has to FREE the returned retValue.
 
   **Result:** 0 if the value could be built, 1 if the value type is
   not supported yet and -1 in case of API errors.
 
-  **Call shape [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101403):**
+  **Call shape [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101402):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
@@ -1789,7 +1789,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:5764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5764)
 
-  Source: [xmlschemastypes.c:5746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5746) · [xmlschemastypes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-119) · [LMX adapter: document.lm2:101394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101394)
+  Source: [xmlschemastypes.c:5746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5746) · [xmlschemastypes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-119) · [LMX adapter: document.lm2:101393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_802cdda1c3bd3edf).
 
@@ -1797,14 +1797,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101419)
+- [`document.schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101418)
 
   Get the canonical representation of the value. The caller has to free the returned `retValue`.
 
   **Result:** 0 if the value could be built, 1 if the value type is
   not supported yet and -1 in case of API errors.
 
-  **Call shape [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101419):**
+  **Call shape [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101418):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
@@ -1812,7 +1812,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:6094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6094)
 
-  Source: [xmlschemastypes.c:6083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6083) · [xmlschemastypes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-122) · [LMX adapter: document.lm2:101408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101408)
+  Source: [xmlschemastypes.c:6083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6083) · [xmlschemastypes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-122) · [LMX adapter: document.lm2:101407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ff272741ab669c63).
 
@@ -1820,13 +1820,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101728)
+- [`document.schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101727)
 
   Lookup a type in the default XML Schemas type library
 
   **Result:** the type if found, NULL otherwise
 
-  **Call shape [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101728):**
+  **Call shape [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101727):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
@@ -1834,7 +1834,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1324)
 
-  Source: [xmlschemastypes.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1316) · [xmlschemastypes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-45) · [LMX adapter: document.lm2:101720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101720)
+  Source: [xmlschemastypes.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1316) · [xmlschemastypes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-45) · [LMX adapter: document.lm2:101719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1cde81a926e1f17c).
 
@@ -1842,13 +1842,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102042)
+- [`document.schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102041)
 
   Accessor for the type of a value
 
   **Result:** the xmlSchemaValType of the value
 
-  **Call shape [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102042):**
+  **Call shape [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102041):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaGetValType(input_val)
@@ -1856,7 +1856,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:6141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6141)
 
-  Source: [xmlschemastypes.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6134) · [xmlschemastypes.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-151) · [LMX adapter: document.lm2:102035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102035)
+  Source: [xmlschemastypes.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6134) · [xmlschemastypes.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-151) · [LMX adapter: document.lm2:102034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0dc64a40ccf0a28b).
 
@@ -1864,13 +1864,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101705)
+- [`document.schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101704)
 
   Initialize the default XML Schemas type library
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101705):**
+  **Call shape [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101704):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaInitTypes()
@@ -1878,7 +1878,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-538)
 
-  Source: [xmlschemastypes.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-532) · [xmlschemastypes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-40) · [LMX adapter: document.lm2:101691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101691)
+  Source: [xmlschemastypes.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-532) · [xmlschemastypes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-40) · [LMX adapter: document.lm2:101690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_437635a7a039b9d4).
 
@@ -1886,13 +1886,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101740)
+- [`document.schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101739)
 
   Allocate a new NOTATION value. The given values are consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of error
 
-  **Call shape [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101740):**
+  **Call shape [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101739):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
@@ -1900,7 +1900,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1208)
 
-  Source: [xmlschemastypes.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1199) · [xmlschemastypes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-138) · [LMX adapter: document.lm2:101732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101732)
+  Source: [xmlschemastypes.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1199) · [xmlschemastypes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-138) · [LMX adapter: document.lm2:101731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101731)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_309a8e8807960219).
 
@@ -1908,13 +1908,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101752)
+- [`document.schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101751)
 
   Allocate a new QName value. The given values are consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of an error.
 
-  **Call shape [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101752):**
+  **Call shape [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101751):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
@@ -1922,7 +1922,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1232)
 
-  Source: [xmlschemastypes.c:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1223) · [xmlschemastypes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-141) · [LMX adapter: document.lm2:101744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101744)
+  Source: [xmlschemastypes.c:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1223) · [xmlschemastypes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-141) · [LMX adapter: document.lm2:101743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4da6715fa6b2620e).
 
@@ -1930,13 +1930,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101672)
+- [`document.schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101671)
 
   Allocate a new simple type value. The type can be of XML_SCHEMAS_STRING. WARNING: This one is intended to be expanded for other string based types. We need this for anySimpleType as well. The given value is consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of error
 
-  **Call shape [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101672):**
+  **Call shape [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101671):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
@@ -1944,7 +1944,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1182)
 
-  Source: [xmlschemastypes.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1170) · [xmlschemastypes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-135) · [LMX adapter: document.lm2:101661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101661)
+  Source: [xmlschemastypes.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1170) · [xmlschemastypes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-135) · [LMX adapter: document.lm2:101660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3b46f3027f6f5d6b).
 
@@ -1952,14 +1952,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101338)
+- [`document.schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101337)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101338):**
+  **Call shape [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101337):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
@@ -1967,7 +1967,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:3631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3631)
 
-  Source: [xmlschemastypes.c:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3619) · [xmlschemastypes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-52) · [LMX adapter: document.lm2:101324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101324)
+  Source: [xmlschemastypes.c:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3619) · [xmlschemastypes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-52) · [LMX adapter: document.lm2:101323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d96f6490962e840d).
 
@@ -1975,14 +1975,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101349)
+- [`document.schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101348)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`. This one does apply any normalization to the value.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101349):**
+  **Call shape [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101348):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
@@ -1990,7 +1990,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3650)
 
-  Source: [xmlschemastypes.c:3637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3637) · [xmlschemastypes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-114) · [LMX adapter: document.lm2:101324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101324)
+  Source: [xmlschemastypes.c:3637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3637) · [xmlschemastypes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-114) · [LMX adapter: document.lm2:101323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a36051951b074956).
 
@@ -1998,13 +1998,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101989)
+- [`document.schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101988)
 
   Appends a next sibling to a list of computed values.
 
   **Result:** 0 if succeeded and -1 on API errors.
 
-  **Call shape [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101989):**
+  **Call shape [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101988):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
@@ -2012,7 +2012,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1101)
 
-  Source: [xmlschemastypes.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1093) · [xmlschemastypes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-126) · [LMX adapter: document.lm2:101981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101981)
+  Source: [xmlschemastypes.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1093) · [xmlschemastypes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-126) · [LMX adapter: document.lm2:101980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6ec01718d2d8d342).
 
@@ -2020,13 +2020,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102011)
+- [`document.schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102010)
 
   Accessor for the boolean value of a computed value.
 
   **Result:** 1 if true and 0 if false, or in case of an error. Hmm.
 
-  **Call shape [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102011):**
+  **Call shape [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102010):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
@@ -2034,7 +2034,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1163)
 
-  Source: [xmlschemastypes.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1156) · [xmlschemastypes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-133) · [LMX adapter: document.lm2:102004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102004)
+  Source: [xmlschemastypes.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1156) · [xmlschemastypes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-133) · [LMX adapter: document.lm2:102003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7db9c68f3ed1dd20).
 
@@ -2042,14 +2042,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102022)
+- [`document.schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102021)
 
   Accessor for the string value of a computed value.
 
   **Result:** the string value or NULL if there was none, or on
   API errors.
 
-  **Call shape [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102022):**
+  **Call shape [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102021):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValueGetAsString(input_val)
@@ -2057,7 +2057,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1132)
 
-  Source: [xmlschemastypes.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1124) · [xmlschemastypes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-131) · [LMX adapter: document.lm2:102015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102015)
+  Source: [xmlschemastypes.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1124) · [xmlschemastypes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-131) · [LMX adapter: document.lm2:102014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_000b46813ed28197).
 
@@ -2065,14 +2065,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101977)
+- [`document.schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101976)
 
   Accessor for the next sibling of a list of computed values.
 
   **Result:** the next value or NULL if there was none, or on
   API errors.
 
-  **Call shape [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101977):**
+  **Call shape [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101976):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaValueGetNext(input_cur)
@@ -2080,7 +2080,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1117)
 
-  Source: [xmlschemastypes.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1109) · [xmlschemastypes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-129) · [LMX adapter: document.lm2:101970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101970)
+  Source: [xmlschemastypes.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1109) · [xmlschemastypes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-129) · [LMX adapter: document.lm2:101969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9c7d1e63cbd146f).
 
@@ -2088,13 +2088,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101770)
+- [`document.schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101769)
 
   Replaces 0xd, 0x9 and 0xa with a space.
 
   **Result:** the new string or NULL if no change was required.
 
-  **Call shape [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101770):**
+  **Call shape [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101769):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
@@ -2102,7 +2102,7 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   **C implementation:** [xmlschemastypes.c:2209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2209)
 
-  Source: [xmlschemastypes.c:2202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2202) · [xmlschemastypes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-97) · [LMX adapter: document.lm2:101756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101756)
+  Source: [xmlschemastypes.c:2202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2202) · [xmlschemastypes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemastypes.h&lang=en#line-97) · [LMX adapter: document.lm2:101755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7ce3a895c457988).
 
@@ -2121,11 +2121,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 | `sax`, `user_data` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `output`, `loader`, `sax`, `user_data`, `plug`, `data`, `wildcard` | Diagnostic output, an external-resource loader or SAX plug with user state; wildcard is a schema name-constraint object. |
 
-- [`document.schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100953)
+- [`document.schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100952)
 
   Dump a RelaxNG structure back
 
-  **Call shape [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100953):**
+  **Call shape [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100952):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGDump(input_output input_schema)
@@ -2133,7 +2133,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [relaxng.c:7703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7703)
 
-  Source: [relaxng.c:7696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7696) · [relaxng.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-170) · [LMX adapter: document.lm2:100946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100946)
+  Source: [relaxng.c:7696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7696) · [relaxng.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-170) · [LMX adapter: document.lm2:100945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_985e1eebc65abd8e).
 
@@ -2141,11 +2141,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100960)
+- [`document.schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100959)
 
   Dump the transformed RelaxNG tree.
 
-  **Call shape [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100960):**
+  **Call shape [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100959):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
@@ -2153,7 +2153,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [relaxng.c:7735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7735)
 
-  Source: [relaxng.c:7728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7728) · [relaxng.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-175) · [LMX adapter: document.lm2:100946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100946)
+  Source: [relaxng.c:7728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7728) · [relaxng.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-175) · [LMX adapter: document.lm2:100945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0103a760fd24d36a).
 
@@ -2161,11 +2161,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101828)
+- [`document.schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101827)
 
   Deallocate a RelaxNG structure.
 
-  **Call shape [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101828):**
+  **Call shape [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101827):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGFree(input_schema)
@@ -2173,7 +2173,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [relaxng.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-751)
 
-  Source: [relaxng.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-745) · [relaxng.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-167) · [LMX adapter: document.lm2:101823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101823)
+  Source: [relaxng.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-745) · [relaxng.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-167) · [LMX adapter: document.lm2:101822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c54e1fb7dade3ff3).
 
@@ -2181,11 +2181,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101020)
+- [`document.schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101019)
 
   Set the callback function used to load external resources.
 
-  **Call shape [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101020):**
+  **Call shape [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101019):**
 
   ```lm2
   document.schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
@@ -2193,7 +2193,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [relaxng.c:7506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7506)
 
-  Source: [relaxng.c:7498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7498) · [relaxng.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-161) · [LMX adapter: document.lm2:101011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101011)
+  Source: [relaxng.c:7498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7498) · [relaxng.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Frelaxng.h&lang=en#line-161) · [LMX adapter: document.lm2:101010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_141937968467cf93).
 
@@ -2201,11 +2201,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100972)
+- [`document.schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100971)
 
   Dump a Schema structure.
 
-  **Call shape [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100972):**
+  **Call shape [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100971):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaDump(input_output input_schema)
@@ -2213,7 +2213,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:4437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4437)
 
-  Source: [xmlschemas.c:4430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4430) · [xmlschemas.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-171) · [LMX adapter: document.lm2:100965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100965)
+  Source: [xmlschemas.c:4430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4430) · [xmlschemas.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-171) · [LMX adapter: document.lm2:100964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-100964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12d9b63627f4c62a).
 
@@ -2221,11 +2221,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101887)
+- [`document.schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101886)
 
   Deallocate a Schema structure.
 
-  **Call shape [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101887):**
+  **Call shape [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101886):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFree(input_schema)
@@ -2233,7 +2233,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4043)
 
-  Source: [xmlschemas.c:4037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4037) · [xmlschemas.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-168) · [LMX adapter: document.lm2:101882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101882)
+  Source: [xmlschemas.c:4037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4037) · [xmlschemas.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-168) · [LMX adapter: document.lm2:101881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d03f0a384df2353).
 
@@ -2241,11 +2241,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102103)
+- [`document.schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102102)
 
   Deallocates a wildcard structure.
 
-  **Call shape [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102103):**
+  **Call shape [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102102):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
@@ -2253,7 +2253,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:3751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3751)
 
-  Source: [xmlschemas.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3745) · [schemasInternals.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FschemasInternals.h&lang=en#line-798) · [LMX adapter: document.lm2:102098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102098)
+  Source: [xmlschemas.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3745) · [schemasInternals.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FschemasInternals.h&lang=en#line-798) · [LMX adapter: document.lm2:102097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa1d585976e79765).
 
@@ -2261,14 +2261,14 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101495)
+- [`document.schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101494)
 
   Plug a SAX based validation layer in a SAX parsing event flow. The original `saxptr` and `dataptr` data are replaced by new pointers but the calls to the original will be maintained.
 
   **Result:** a pointer to a data structure needed to unplug the validation layer
   or NULL in case of errors.
 
-  **Call shape [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101495):**
+  **Call shape [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101494):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
@@ -2276,7 +2276,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:28114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28114)
 
-  Source: [xmlschemas.c:28102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28102) · [xmlschemas.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-231) · [LMX adapter: document.lm2:101483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101483)
+  Source: [xmlschemas.c:28102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28102) · [xmlschemas.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-231) · [LMX adapter: document.lm2:101482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_faf3c475d9daec57).
 
@@ -2284,13 +2284,13 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101943)
+- [`document.schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101942)
 
   Unplug a SAX based validation layer in a SAX parsing event flow. The original pointers used in the call are restored.
 
   **Result:** 0 in case of success and -1 in case of failure.
 
-  **Call shape [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101943):**
+  **Call shape [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101942):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSAXUnplug(input_plug)
@@ -2311,7 +2311,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:28254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28254)
 
-  Source: [xmlschemas.c:28246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28246) · [xmlschemas.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-235) · [LMX adapter: document.lm2:101935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101935)
+  Source: [xmlschemas.c:28246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28246) · [xmlschemas.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-235) · [LMX adapter: document.lm2:101934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f8220b82ed3aae4).
 
@@ -2319,11 +2319,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101257)
+- [`document.schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101256)
 
   Register a callback function that will be called to load documents or external entities.
 
-  **Call shape [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101257):**
+  **Call shape [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101256):**
 
   ```lm2
   document.schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
@@ -2338,7 +2338,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [xmlschemas.c:21058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21058)
 
-  Source: [xmlschemas.c:21048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21048) · [xmlschemas.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-159) · [LMX adapter: document.lm2:101248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101248)
+  Source: [xmlschemas.c:21048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21048) · [xmlschemas.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlschemas.h&lang=en#line-159) · [LMX adapter: document.lm2:101247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-101247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52d231474efe2021).
 
@@ -2346,11 +2346,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102113)
+- [`document.schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102112)
 
   Deallocate a Schematron structure.
 
-  **Call shape [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102113):**
+  **Call shape [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102112):**
 
   ```lm2
   document.schema\libxml2\xmlSchematronFree(input_schema)
@@ -2358,7 +2358,7 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   **C implementation:** [schematron.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-609)
 
-  Source: [schematron.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-603) · [schematron.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-107) · [LMX adapter: document.lm2:102108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102108)
+  Source: [schematron.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-603) · [schematron.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fschematron.h&lang=en#line-107) · [LMX adapter: document.lm2:102107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9f58a1ff38960f93).
 

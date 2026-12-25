@@ -69,7 +69,7 @@ wcscat(lBuffer, lWcharBuff);
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_beep`](../ui.lm2#L13741):**
+**Call shape [`tinyfd_beep`](../ui.lm2#L13740):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_beep()
@@ -77,7 +77,7 @@ ui.tinyfiledialogs\tinyfd_beep()
 
 **C implementation — source variants:** [tinyfiledialogs.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-738) · [tinyfiledialogs.c:4713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4713)
 
-Source: [tinyfiledialogs.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-120) · [LMX adapter: ui.lm2:13733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13733) · [tinyfiledialogs.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-132) · [LMX adapter: ui.lm2:13733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13733) · [hello_wchar_t.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-76)
+Source: [tinyfiledialogs.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-120) · [LMX adapter: ui.lm2:13732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13732) · [tinyfiledialogs.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-132) · [LMX adapter: ui.lm2:13732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13732) · [hello_wchar_t.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-76)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -124,7 +124,7 @@ if (!lTheHexColor)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_colorChooser`](../ui.lm2#L13583):**
+**Call shape [`tinyfd_colorChooser`](../ui.lm2#L13582):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -132,7 +132,7 @@ ui.tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_a
 
 **C implementation — source variants:** [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572) · [tinyfiledialogs.c:8063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-8063)
 
-Source: [tinyfiledialogs.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-175) · [LMX adapter: ui.lm2:13568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13568) · [tinyfiledialogs.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-177) · [LMX adapter: ui.lm2:13568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13568) · [hello.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-253) · [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572)
+Source: [tinyfiledialogs.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-175) · [LMX adapter: ui.lm2:13567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13567) · [tinyfiledialogs.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-177) · [LMX adapter: ui.lm2:13567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13567) · [hello.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-253) · [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -179,7 +179,7 @@ if (!lTheHexColor)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L13664):**
+**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L13663):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -187,7 +187,7 @@ ui.tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_
 
 **C implementation:** [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
 
-Source: [tinyfiledialogs.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-239) · [LMX adapter: ui.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13649) · [tinyfiledialogs.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-240) · [LMX adapter: ui.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13649) · [hello_wchar_t.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-194) · [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
+Source: [tinyfiledialogs.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-239) · [LMX adapter: ui.lm2:13648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13648) · [tinyfiledialogs.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-240) · [LMX adapter: ui.lm2:13648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13648) · [hello_wchar_t.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-194) · [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -211,7 +211,7 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 
 **Native result:** `char const *`.
 
-**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13404):**
+**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13403):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -231,7 +231,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [tinyfiledialogs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-488)
 
-Source: [tinyfiledialogs.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-90) · [LMX adapter: ui.lm2:13397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13397) · [tinyfiledialogs.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-91) · [LMX adapter: ui.lm2:13397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13397) · [tinyfiledialogs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-488)
+Source: [tinyfiledialogs.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-90) · [LMX adapter: ui.lm2:13396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13396) · [tinyfiledialogs.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-91) · [LMX adapter: ui.lm2:13396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13396) · [tinyfiledialogs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-488)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -255,7 +255,7 @@ int tinyfd_getGlobalInt ( char const * aIntVariableName )
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13415):**
+**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13414):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -263,7 +263,7 @@ ui.tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 
 **C implementation:** [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
 
-Source: [tinyfiledialogs.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-92) · [LMX adapter: ui.lm2:13408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13408) · [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
+Source: [tinyfiledialogs.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-92) · [LMX adapter: ui.lm2:13407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13407) · [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -280,13 +280,13 @@ MoreSystemsTinyfdConsoleSettings:
     return: int
     run:
         original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
-        Standard\assert(original >= 0)
-        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
-        Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
-        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
-        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
-        Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
-        Standard\puts("dialog console preference set and restored")
+        standard.assert(original >= 0)
+        standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+        standard.assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+        standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+        standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+        standard.assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+        standard.puts("dialog console preference set and restored")
         return: 0
 ```
 
@@ -336,7 +336,7 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_inputBox`](../ui.lm2#L13459):**
+**Call shape [`tinyfd_inputBox`](../ui.lm2#L13458):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -344,7 +344,7 @@ ui.tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInp
 
 **C implementation — source variants:** [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249) · [tinyfiledialogs.c:6074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6074)
 
-Source: [tinyfiledialogs.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-146) · [LMX adapter: ui.lm2:13449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13449) · [tinyfiledialogs.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-148) · [LMX adapter: ui.lm2:13449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13449) · [hello.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-114) · [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249)
+Source: [tinyfiledialogs.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-146) · [LMX adapter: ui.lm2:13448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13448) · [tinyfiledialogs.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-148) · [LMX adapter: ui.lm2:13448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13448) · [hello.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-114) · [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -390,7 +390,7 @@ if (lWillBeGraphicMode)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13518):**
+**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13517):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -398,7 +398,7 @@ ui.tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultIn
 
 **C implementation:** [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
 
-Source: [tinyfiledialogs.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-207) · [LMX adapter: ui.lm2:13508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13508) · [tinyfiledialogs.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-208) · [LMX adapter: ui.lm2:13508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13508) · [hello_wchar_t.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-79) · [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
+Source: [tinyfiledialogs.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-207) · [LMX adapter: ui.lm2:13507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13507) · [tinyfiledialogs.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-208) · [LMX adapter: ui.lm2:13507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13507) · [hello_wchar_t.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-79) · [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -420,7 +420,7 @@ wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 
 **Native result:** `wchar_t *`.
 
-**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13433):**
+**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13432):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -428,7 +428,7 @@ ui.tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
 
 **C implementation:** [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
 
-Source: [tinyfiledialogs.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-81) · [LMX adapter: ui.lm2:13428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13428) · [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
+Source: [tinyfiledialogs.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-81) · [LMX adapter: ui.lm2:13427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13427) · [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -450,7 +450,7 @@ char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13424):**
+**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13423):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -458,7 +458,7 @@ ui.tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 
 **C implementation:** [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
 
-Source: [tinyfiledialogs.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-82) · [LMX adapter: ui.lm2:13419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13419) · [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
+Source: [tinyfiledialogs.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-82) · [LMX adapter: ui.lm2:13418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13418) · [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -506,7 +506,7 @@ int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_messageBox`](../ui.lm2#L13563):**
+**Call shape [`tinyfd_messageBox`](../ui.lm2#L13562):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -514,7 +514,7 @@ ui.tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogTy
 
 **C implementation — source variants:** [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108) · [tinyfiledialogs.c:4784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4784)
 
-Source: [tinyfiledialogs.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-138) · [LMX adapter: ui.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13550) · [tinyfiledialogs.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-140) · [LMX adapter: ui.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13550) · [hello.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-127) · [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108)
+Source: [tinyfiledialogs.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-138) · [LMX adapter: ui.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13549) · [tinyfiledialogs.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-140) · [LMX adapter: ui.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13549) · [hello.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-127) · [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -562,7 +562,7 @@ if (!lPassword) return 1;
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L13682):**
+**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L13681):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -570,7 +570,7 @@ ui.tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogT
 
 **C implementation:** [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
 
-Source: [tinyfiledialogs.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-198) · [LMX adapter: ui.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13669) · [tinyfiledialogs.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-199) · [LMX adapter: ui.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13669) · [hello_wchar_t.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-98) · [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
+Source: [tinyfiledialogs.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-198) · [LMX adapter: ui.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13668) · [tinyfiledialogs.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-199) · [LMX adapter: ui.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13668) · [hello_wchar_t.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-98) · [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -616,7 +616,7 @@ console mode [No]\n\
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13472):**
+**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13471):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -624,7 +624,7 @@ ui.tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconTyp
 
 **C implementation — source variants:** [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229) · [tinyfiledialogs.c:5819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-5819)
 
-Source: [tinyfiledialogs.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-134) · [LMX adapter: ui.lm2:13463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13463) · [hello.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-129) · [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229)
+Source: [tinyfiledialogs.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-134) · [LMX adapter: ui.lm2:13462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13462) · [hello.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-129) · [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -670,7 +670,7 @@ lTheSaveFileName = tinyfd_saveFileDialogW(
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13531):**
+**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13530):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -678,7 +678,7 @@ ui.tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconTy
 
 **C implementation:** [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
 
-Source: [tinyfiledialogs.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-192) · [LMX adapter: ui.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13522) · [tinyfiledialogs.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-193) · [LMX adapter: ui.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13522) · [hello_wchar_t.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-100) · [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
+Source: [tinyfiledialogs.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-192) · [LMX adapter: ui.lm2:13521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13521) · [tinyfiledialogs.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-193) · [LMX adapter: ui.lm2:13521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13521) · [hello_wchar_t.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-100) · [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -727,7 +727,7 @@ lTheOpenFileName = tinyfd_openFileDialog(
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L13630):**
+**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L13629):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -735,7 +735,7 @@ ui.tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 **C implementation — source variants:** [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457) · [tinyfiledialogs.c:7146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7146)
 
-Source: [tinyfiledialogs.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-160) · [LMX adapter: ui.lm2:13610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13610) · [tinyfiledialogs.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-162) · [LMX adapter: ui.lm2:13610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13610) · [hello.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-194) · [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457)
+Source: [tinyfiledialogs.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-160) · [LMX adapter: ui.lm2:13609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13609) · [tinyfiledialogs.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-162) · [LMX adapter: ui.lm2:13609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13609) · [hello.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-194) · [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -784,7 +784,7 @@ lTheOpenFileName = tinyfd_openFileDialogW(
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L13707):**
+**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L13706):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -792,7 +792,7 @@ ui.tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 **C implementation:** [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
 
-Source: [tinyfiledialogs.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-222) · [LMX adapter: ui.lm2:13687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13687) · [tinyfiledialogs.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-223) · [LMX adapter: ui.lm2:13687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13687) · [hello_wchar_t.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-139) · [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
+Source: [tinyfiledialogs.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-222) · [LMX adapter: ui.lm2:13686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13686) · [tinyfiledialogs.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-223) · [LMX adapter: ui.lm2:13686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13686) · [hello_wchar_t.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-139) · [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -840,7 +840,7 @@ if (! lTheSaveFileName)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L13605):**
+**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L13604):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -848,7 +848,7 @@ ui.tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 **C implementation — source variants:** [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387) · [tinyfiledialogs.c:6672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6672)
 
-Source: [tinyfiledialogs.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-152) · [LMX adapter: ui.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13588) · [tinyfiledialogs.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-154) · [LMX adapter: ui.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13588) · [hello.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-156) · [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387)
+Source: [tinyfiledialogs.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-152) · [LMX adapter: ui.lm2:13587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13587) · [tinyfiledialogs.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-154) · [LMX adapter: ui.lm2:13587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13587) · [hello.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-156) · [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -896,7 +896,7 @@ if (! lTheSaveFileName)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L13729):**
+**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L13728):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -904,7 +904,7 @@ ui.tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 **C implementation:** [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
 
-Source: [tinyfiledialogs.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-213) · [LMX adapter: ui.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13712) · [tinyfiledialogs.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-214) · [LMX adapter: ui.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13712) · [hello_wchar_t.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-107) · [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
+Source: [tinyfiledialogs.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-213) · [LMX adapter: ui.lm2:13711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13711) · [tinyfiledialogs.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-214) · [LMX adapter: ui.lm2:13711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13711) · [hello_wchar_t.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-107) · [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -949,7 +949,7 @@ if (!lTheSelectFolderName)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13445):**
+**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13444):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -957,7 +957,7 @@ ui.tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 
 **C implementation — source variants:** [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522) · [tinyfiledialogs.c:7736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7736)
 
-Source: [tinyfiledialogs.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-170) · [LMX adapter: ui.lm2:13437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13437) · [tinyfiledialogs.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-172) · [LMX adapter: ui.lm2:13437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13437) · [hello.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-237) · [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522)
+Source: [tinyfiledialogs.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-170) · [LMX adapter: ui.lm2:13436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13436) · [tinyfiledialogs.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-172) · [LMX adapter: ui.lm2:13436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13436) · [hello.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-237) · [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1002,7 +1002,7 @@ if (!lTheSelectFolderName)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13504):**
+**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13503):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -1010,7 +1010,7 @@ ui.tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 
 **C implementation:** [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
 
-Source: [tinyfiledialogs.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-233) · [LMX adapter: ui.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13496) · [tinyfiledialogs.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-234) · [LMX adapter: ui.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13496) · [hello_wchar_t.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-177) · [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
+Source: [tinyfiledialogs.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-233) · [LMX adapter: ui.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13495) · [tinyfiledialogs.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-234) · [LMX adapter: ui.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13495) · [hello_wchar_t.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-177) · [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1035,7 +1035,7 @@ int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L13644):**
+**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L13643):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -1056,7 +1056,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tinyfiledialogs.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-513)
 
-Source: [tinyfiledialogs.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-93) · [LMX adapter: ui.lm2:13635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13635) · [tinyfiledialogs.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-513)
+Source: [tinyfiledialogs.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-93) · [LMX adapter: ui.lm2:13634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13634) · [tinyfiledialogs.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-513)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1078,7 +1078,7 @@ char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16to8`](../ui.lm2#L13540):**
+**Call shape [`tinyfd_utf16to8`](../ui.lm2#L13539):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -1086,7 +1086,7 @@ ui.tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
 
 **C implementation:** [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
 
-Source: [tinyfiledialogs.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-84) · [LMX adapter: ui.lm2:13535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13535) · [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
+Source: [tinyfiledialogs.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-84) · [LMX adapter: ui.lm2:13534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13534) · [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1108,7 +1108,7 @@ char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L13545):**
+**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L13544):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -1116,7 +1116,7 @@ ui.tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
 
 **C implementation:** [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
 
-Source: [tinyfiledialogs.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-80) · [LMX adapter: ui.lm2:13535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13535) · [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
+Source: [tinyfiledialogs.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-80) · [LMX adapter: ui.lm2:13534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13534) · [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1158,7 +1158,7 @@ wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_utf8to16`](../ui.lm2#L13491):**
+**Call shape [`tinyfd_utf8to16`](../ui.lm2#L13490):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -1166,7 +1166,7 @@ ui.tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 
 **C implementation:** [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
 
-Source: [tinyfiledialogs.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-83) · [LMX adapter: ui.lm2:13486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13486) · [hello.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-176) · [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
+Source: [tinyfiledialogs.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-83) · [LMX adapter: ui.lm2:13485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13485) · [hello.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-176) · [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)
 
@@ -1190,7 +1190,7 @@ char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13482):**
+**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13481):**
 
 ```lm2
 ui.tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
@@ -1198,6 +1198,6 @@ ui.tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
 
 **C implementation:** [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)
 
-Source: [tinyfiledialogs.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-78) · [LMX adapter: ui.lm2:13476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13476) · [tinyfiledialogs.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-79) · [LMX adapter: ui.lm2:13476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13476) · [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)
+Source: [tinyfiledialogs.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-78) · [LMX adapter: ui.lm2:13475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13475) · [tinyfiledialogs.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-79) · [LMX adapter: ui.lm2:13475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13475) · [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)
 
 [Explore: How windows, controls and input devices connect people to programs](../../../../html/read.html?doc=html/reading/gui.en.md&lang=en)

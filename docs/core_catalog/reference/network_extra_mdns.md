@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/network_extra_mdns.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net.discovery](../bindings/net.lm2#L4320).
+Адаптеры: [net.discovery](../bindings/net.lm2#L4319).
 
 Версия: `snapshot a569c4759bd4`.
 Записей: **51**; кандидатов вызова: **44**; scalar prototypes: **0**.

@@ -1333,7 +1333,7 @@ net uses linear activation and input=[3]. The weight and bias are assigned expli
 net\layers[1]\neurons[0]\weights[0] := 2
 net\layers[1]\neurons[0]\bias := 1
 ml.forward_propagation(net @input[0])
-Standard\assert(net\layers[1]\neurons[0]\output = 7)
+standard.assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
@@ -1374,9 +1374,9 @@ before :double prediction[0]
 ml.genann_train(network @input[0] @desired[0] 0.1)
 prediction := ml.genann_run(network @input[0])
 after :double prediction[0]
-Standard\assert(before = 0.0)
-Standard\assert(math.fabs(after - 2.0) < 1e-12)
-Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+standard.assert(before = 0.0)
+standard.assert(math.fabs(after - 2.0) < 1e-12)
+standard.assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
 ```
 
 genann_train performs one update. The new answer two is closer to four, but this single experiment does not assess generalization to other inputs.
@@ -1411,13 +1411,13 @@ Tensor values have finite precision. [Floating-point formats](../read.html?doc=h
 operation connects input float tensor [-2, 0, 3, -0.5] to an output with shape [4], meaning four elements.
 
 ```lmx
-Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
-Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative.success())
+standard.assert(ml.nnabla\allocate_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
+standard.assert(ml.nnabla\exec_relu(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
 i :int 0
 while: i < 4
-    Standard\assert(result[i] = expected[i])
+    standard.assert(result[i] = expected[i])
     i := i + 1
-Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
+standard.assert(ml.nnabla\free_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
 ```
 
 The check visits all four expected values [0, 0, 3, 0], then releases the ReLU working data.

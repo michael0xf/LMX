@@ -12,8 +12,8 @@ These methods convert representations of keys and binary data: ASN.1 describes s
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2128) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9883) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 <a id="purpose-encoding"></a>
 ## Encoding and parsing
@@ -32,13 +32,13 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 | `tag`, `tag_must_mask`, `tag_must_val`, `tag_may_mask`, `tag_may_val` | Expected tag; masks and values select required and permitted tags during sequence traversal. |
 | `cb`, `ctx` | Callback for matched elements and its user data. |
 
-- [`crypto.mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12226)
+- [`crypto.mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12225)
 
   Find a specific named_data entry in a sequence or list based on the OID.
 
   **Result:** NULL if not found, or a pointer to the existing entry.
 
-  **Call shape [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12226):**
+  **Call shape [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12225):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
@@ -46,7 +46,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-453)
 
-  Source: [asn1.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-585) · [LMX adapter: crypto.lm2:12215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12215) · [asn1.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-595) · [LMX adapter: crypto.lm2:12215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12215)
+  Source: [asn1.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-585) · [LMX adapter: crypto.lm2:12214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12214) · [asn1.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-595) · [LMX adapter: crypto.lm2:12214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8fa03a87f232825).
 
@@ -54,11 +54,11 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764)
+- [`crypto.mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21763)
 
   Free a mbedtls_asn1_named_data entry
 
-  **Call shape [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764):**
+  **Call shape [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21763):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_free_named_data(input_entry)
@@ -76,7 +76,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-420)
 
-  Source: [asn1.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-599) · [LMX adapter: crypto.lm2:21757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21757) · [asn1.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-611) · [LMX adapter: crypto.lm2:21757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21757)
+  Source: [asn1.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-599) · [LMX adapter: crypto.lm2:21756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21756) · [asn1.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-611) · [LMX adapter: crypto.lm2:21756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d5bea8b242b2231).
 
@@ -84,11 +84,11 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727)
+- [`crypto.mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22726)
 
   Free all entries in a mbedtls_asn1_named_data list.
 
-  **Call shape [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727):**
+  **Call shape [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22726):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_free_named_data_list(input_head)
@@ -96,7 +96,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-433)
 
-  Source: [asn1.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-614) · [LMX adapter: crypto.lm2:22720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22720) · [asn1.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-622) · [LMX adapter: crypto.lm2:22720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22720)
+  Source: [asn1.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-614) · [LMX adapter: crypto.lm2:22719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22719) · [asn1.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-622) · [LMX adapter: crypto.lm2:22719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8c9b7fd7edc29831).
 
@@ -104,11 +104,11 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774)
+- [`crypto.mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21773)
 
   Free all shallow entries in a mbedtls_asn1_named_data list, but do not free internal pointer targets.
 
-  **Call shape [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774):**
+  **Call shape [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21773):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
@@ -116,7 +116,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-445)
 
-  Source: [asn1.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-624) · [LMX adapter: crypto.lm2:21768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21768) · [asn1.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-631) · [LMX adapter: crypto.lm2:21768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21768)
+  Source: [asn1.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-624) · [LMX adapter: crypto.lm2:21767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21767) · [asn1.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-631) · [LMX adapter: crypto.lm2:21767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_314a74a07d10da9f).
 
@@ -124,13 +124,13 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318)
+- [`crypto.mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20317)
 
   Retrieve an AlgorithmIdentifier ASN.1 sequence. Updates the pointer to immediately behind the full AlgorithmIdentifier.
 
   **Result:** 0 if successful or a specific ASN.1 or MPI error code.
 
-  **Call shape [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318):**
+  **Call shape [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20317):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
@@ -138,7 +138,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-351)
 
-  Source: [asn1.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-546) · [LMX adapter: crypto.lm2:20303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20303) · [asn1.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-562) · [LMX adapter: crypto.lm2:20303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20303)
+  Source: [asn1.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-546) · [LMX adapter: crypto.lm2:20302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20302) · [asn1.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-562) · [LMX adapter: crypto.lm2:20302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d28b87d7ef15a641).
 
@@ -146,13 +146,13 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298)
+- [`crypto.mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20297)
 
   Retrieve an AlgorithmIdentifier ASN.1 sequence with NULL or no params. Updates the pointer to immediately behind the full AlgorithmIdentifier.
 
   **Result:** 0 if successful or a specific ASN.1 or MPI error code.
 
-  **Call shape [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298):**
+  **Call shape [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20297):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
@@ -160,7 +160,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-399)
 
-  Source: [asn1.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-566) · [LMX adapter: crypto.lm2:20285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20285) · [asn1.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-581) · [LMX adapter: crypto.lm2:20285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20285)
+  Source: [asn1.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-566) · [LMX adapter: crypto.lm2:20284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20284) · [asn1.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-581) · [LMX adapter: crypto.lm2:20284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7df1da18cc68ac4f).
 
@@ -168,7 +168,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280)
+- [`crypto.mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20279)
 
   Retrieve a bitstring ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
 
@@ -178,7 +178,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BIT STRING.
 
-  **Call shape [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280):**
+  **Call shape [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20279):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
@@ -186,7 +186,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-182)
 
-  Source: [asn1.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-312) · [LMX adapter: crypto.lm2:20267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20267) · [asn1.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-329) · [LMX adapter: crypto.lm2:20267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20267)
+  Source: [asn1.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-312) · [LMX adapter: crypto.lm2:20266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20266) · [asn1.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-329) · [LMX adapter: crypto.lm2:20266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d5bef2acae08c78a).
 
@@ -194,7 +194,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400)
+- [`crypto.mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20399)
 
   Retrieve a bitstring ASN.1 tag without unused bits and its value. Updates the pointer to the beginning of the bit/octet string.
 
@@ -204,7 +204,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BIT STRING.
 
-  **Call shape [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400):**
+  **Call shape [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20399):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
@@ -219,7 +219,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-271)
 
-  Source: [asn1parse.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-268) · [asn1.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-332) · [LMX adapter: crypto.lm2:20386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20386)
+  Source: [asn1parse.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-268) · [asn1.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-332) · [LMX adapter: crypto.lm2:20385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_26dcec48bcc7861b).
 
@@ -227,7 +227,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240)
+- [`crypto.mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20239)
 
   Retrieve a boolean ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
 
@@ -235,7 +235,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BOOLEAN.
 
-  **Call shape [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240):**
+  **Call shape [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20239):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
@@ -243,7 +243,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-80)
 
-  Source: [asn1.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-251) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228) · [asn1.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-266) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228)
+  Source: [asn1.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-251) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227) · [asn1.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-266) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec2361df68e763cb).
 
@@ -251,7 +251,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251)
+- [`crypto.mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20250)
 
   Retrieve an enumerated ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
 
@@ -261,7 +261,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
   not fit in an `int.`
 
-  **Call shape [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251):**
+  **Call shape [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20250):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
@@ -269,7 +269,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-155)
 
-  Source: [asn1.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-291) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228) · [asn1.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-308) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228)
+  Source: [asn1.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-291) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227) · [asn1.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-308) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52b2099bf364df6c).
 
@@ -277,7 +277,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262)
+- [`crypto.mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20261)
 
   Retrieve an integer ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
 
@@ -287,7 +287,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
   not fit in an `int.`
 
-  **Call shape [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262):**
+  **Call shape [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20261):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
@@ -295,7 +295,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-148)
 
-  Source: [asn1.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-270) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228) · [asn1.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-287) · [LMX adapter: crypto.lm2:20228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20228)
+  Source: [asn1.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-270) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227) · [asn1.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-287) · [LMX adapter: crypto.lm2:20227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9de755443b8945e).
 
@@ -303,7 +303,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412)
+- [`crypto.mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20411)
 
   Get the length of an ASN.1 element. Updates the pointer to immediately behind the length.
 
@@ -312,7 +312,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   would end beyond `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
 
-  **Call shape [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412):**
+  **Call shape [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20411):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
@@ -338,7 +338,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-28)
 
-  Source: [asn1parse.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-25) · [asn1.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-202) · [LMX adapter: crypto.lm2:20386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20386)
+  Source: [asn1parse.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-25) · [asn1.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-202) · [LMX adapter: crypto.lm2:20385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e01732b891deb179).
 
@@ -346,7 +346,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365)
+- [`crypto.mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20364)
 
   Retrieve an integer ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
 
@@ -357,7 +357,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   not fit in an `int.`
   An MPI error code if the parsed value is too large.
 
-  **Call shape [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365):**
+  **Call shape [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20364):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
@@ -365,7 +365,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-163)
 
-  Source: [asn1.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-523) · [LMX adapter: crypto.lm2:20351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20351) · [asn1.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-541) · [LMX adapter: crypto.lm2:20351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20351)
+  Source: [asn1.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-523) · [LMX adapter: crypto.lm2:20350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20350) · [asn1.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-541) · [LMX adapter: crypto.lm2:20350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9b893ab901685d9).
 
@@ -373,7 +373,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346)
+- [`crypto.mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20345)
 
   Parses and splits an ASN.1 "SEQUENCE OF <tag>". Updates the pointer to immediately behind the full sequence tag.
 
@@ -387,7 +387,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 SEQUENCE.
 
-  **Call shape [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346):**
+  **Call shape [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20345):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
@@ -417,7 +417,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-339)
 
-  Source: [asn1parse.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-336) · [asn1.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-354) · [LMX adapter: crypto.lm2:20323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20323)
+  Source: [asn1parse.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-336) · [asn1.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-354) · [LMX adapter: crypto.lm2:20322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0161113dae0d593).
 
@@ -425,7 +425,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435)
+- [`crypto.mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20434)
 
   Get the tag and length of the element. Check for the requested tag. Updates the pointer to immediately behind the tag and length.
 
@@ -436,7 +436,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   would end beyond `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
 
-  **Call shape [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435):**
+  **Call shape [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20434):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
@@ -444,7 +444,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-61)
 
-  Source: [asn1.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-224) · [LMX adapter: crypto.lm2:20417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20417) · [asn1.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-245) · [LMX adapter: crypto.lm2:20417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20417)
+  Source: [asn1.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-224) · [LMX adapter: crypto.lm2:20416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20416) · [asn1.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-245) · [LMX adapter: crypto.lm2:20416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_abd6a5a53c27d32c).
 
@@ -452,11 +452,11 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785)
+- [`crypto.mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21784)
 
   Free a heap-allocated linked list presentation of an ASN.1 sequence, including the first element.
 
-  **Call shape [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785):**
+  **Call shape [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21784):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_sequence_free(input_seq)
@@ -482,7 +482,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-293)
 
-  Source: [asn1.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-405) · [LMX adapter: crypto.lm2:21779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21779) · [asn1.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-426) · [LMX adapter: crypto.lm2:21779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21779)
+  Source: [asn1.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-405) · [LMX adapter: crypto.lm2:21778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21778) · [asn1.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-426) · [LMX adapter: crypto.lm2:21778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b5ccad93a494b8b).
 
@@ -490,14 +490,14 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980)
+- [`crypto.mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19979)
 
   Create or find a specific named_data entry for writing in a sequence or list based on the OID. If not already in there, a new entry is added to the head of the list.
 
   **Result:** A pointer to the new / existing entry on success.
   `NULL` if there was a memory allocation error.
 
-  **Call shape [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980):**
+  **Call shape [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19979):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
@@ -514,7 +514,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1write.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-376)
 
-  Source: [asn1write.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-358) · [LMX adapter: crypto.lm2:19961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19961) · [asn1write.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-379) · [LMX adapter: crypto.lm2:19961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19961)
+  Source: [asn1write.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-358) · [LMX adapter: crypto.lm2:19960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19960) · [asn1write.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-379) · [LMX adapter: crypto.lm2:19960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_019bd70f1832308e).
 
@@ -522,7 +522,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505)
+- [`crypto.mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20504)
 
   Traverse an ASN.1 SEQUENCE container and call a callback for each entry.
 
@@ -538,7 +538,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   a valid ASN.1 SEQUENCE.
   A non-zero error code forwarded from the callback
 
-  **Call shape [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505):**
+  **Call shape [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20504):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
@@ -590,7 +590,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **C implementation:** [asn1parse.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-220)
 
-  Source: [asn1parse.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-216) · [asn1.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-428) · [LMX adapter: crypto.lm2:20472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20472)
+  Source: [asn1parse.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-216) · [asn1.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1.h&lang=en#line-428) · [LMX adapter: crypto.lm2:20471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bf390e65ba85e87c).
 
@@ -612,14 +612,14 @@ Writing encodes values with their tags and lengths into an output buffer.
 
 The result is the byte count written or a negative error code. The next call continues from the updated p.
 
-- [`crypto.mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20071)
+- [`crypto.mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20070)
 
   Write an AlgorithmIdentifier sequence in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20071):**
+  **Call shape [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20070):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
@@ -634,7 +634,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-160)
 
-  Source: [asn1write.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-138) · [LMX adapter: crypto.lm2:20057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20057) · [asn1write.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-153) · [LMX adapter: crypto.lm2:20057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20057)
+  Source: [asn1write.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-138) · [LMX adapter: crypto.lm2:20056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20056) · [asn1write.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-153) · [LMX adapter: crypto.lm2:20056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_209ce75bffb2db15).
 
@@ -642,14 +642,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093)
+- [`crypto.mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20092)
 
   Write an AlgorithmIdentifier sequence in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093):**
+  **Call shape [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20092):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
@@ -664,7 +664,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-167)
 
-  Source: [asn1write.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-158) · [LMX adapter: crypto.lm2:20076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20076) · [asn1write.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-174) · [LMX adapter: crypto.lm2:20076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20076)
+  Source: [asn1write.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-158) · [LMX adapter: crypto.lm2:20075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20075) · [asn1write.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-174) · [LMX adapter: crypto.lm2:20075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd86e00f0e62aa6).
 
@@ -672,14 +672,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110)
+- [`crypto.mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20109)
 
   Write a bitstring tag (#MBEDTLS_ASN1_BIT_STRING) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110):**
+  **Call shape [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20109):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
@@ -694,7 +694,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-312)
 
-  Source: [asn1write.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-302) · [LMX adapter: crypto.lm2:20098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20098) · [asn1write.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-316) · [LMX adapter: crypto.lm2:20098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20098)
+  Source: [asn1write.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-302) · [LMX adapter: crypto.lm2:20097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20097) · [asn1write.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-316) · [LMX adapter: crypto.lm2:20097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_049f00d9df764666).
 
@@ -702,14 +702,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162)
+- [`crypto.mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20161)
 
   Write a boolean tag (#MBEDTLS_ASN1_BOOLEAN) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162):**
+  **Call shape [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20161):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
@@ -724,7 +724,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-188)
 
-  Source: [asn1write.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-179) · [LMX adapter: crypto.lm2:20151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20151) · [asn1write.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-192) · [LMX adapter: crypto.lm2:20151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20151)
+  Source: [asn1write.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-179) · [LMX adapter: crypto.lm2:20150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20150) · [asn1write.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-192) · [LMX adapter: crypto.lm2:20150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a42ad638c5939c7).
 
@@ -732,14 +732,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177)
+- [`crypto.mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20176)
 
   Write an enum tag (#MBEDTLS_ASN1_ENUMERATED) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177):**
+  **Call shape [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20176):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
@@ -754,7 +754,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-231)
 
-  Source: [asn1write.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-211) · [LMX adapter: crypto.lm2:20166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20166) · [asn1write.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-224) · [LMX adapter: crypto.lm2:20166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20166)
+  Source: [asn1write.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-211) · [LMX adapter: crypto.lm2:20165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20165) · [asn1write.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-224) · [LMX adapter: crypto.lm2:20165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d7b893fdf773e2e).
 
@@ -762,14 +762,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030)
+- [`crypto.mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20029)
 
   Write a string in ASN.1 format using the IA5String string encoding tag (#MBEDTLS_ASN1_IA5_STRING).
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030):**
+  **Call shape [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20029):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
@@ -784,7 +784,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-262)
 
-  Source: [asn1write.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-284) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016) · [asn1write.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-299) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016)
+  Source: [asn1write.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-284) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015) · [asn1write.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-299) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc81f94eac8ec4fa).
 
@@ -792,14 +792,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186)
+- [`crypto.mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20185)
 
   Write an int tag (#MBEDTLS_ASN1_INTEGER) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186):**
+  **Call shape [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20185):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
@@ -814,7 +814,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-226)
 
-  Source: [asn1write.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-195) · [LMX adapter: crypto.lm2:20166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20166) · [asn1write.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-209) · [LMX adapter: crypto.lm2:20166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20166)
+  Source: [asn1write.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-195) · [LMX adapter: crypto.lm2:20165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20165) · [asn1write.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-209) · [LMX adapter: crypto.lm2:20165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe02abff3278861).
 
@@ -822,14 +822,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451)
+- [`crypto.mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20450)
 
   Write a length field in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451):**
+  **Call shape [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20450):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
@@ -857,7 +857,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-24)
 
-  Source: [asn1write.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-41) · [LMX adapter: crypto.lm2:20440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20440) · [asn1write.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-53) · [LMX adapter: crypto.lm2:20440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20440)
+  Source: [asn1write.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-41) · [LMX adapter: crypto.lm2:20439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20439) · [asn1write.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-53) · [LMX adapter: crypto.lm2:20439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b433f1b00a1f97c1).
 
@@ -865,14 +865,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223)
+- [`crypto.mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20222)
 
   Write an arbitrary-precision number (#MBEDTLS_ASN1_INTEGER) in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223):**
+  **Call shape [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20222):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
@@ -887,7 +887,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-101)
 
-  Source: [asn1write.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-89) · [LMX adapter: crypto.lm2:20212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20212) · [asn1write.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-103) · [LMX adapter: crypto.lm2:20212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20212)
+  Source: [asn1write.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-89) · [LMX adapter: crypto.lm2:20211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20211) · [asn1write.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-103) · [LMX adapter: crypto.lm2:20211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74b5929925d2d9f2).
 
@@ -895,14 +895,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120)
+- [`crypto.mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20119)
 
   This function writes a named bitstring tag (#MBEDTLS_ASN1_BIT_STRING) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120):**
+  **Call shape [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20119):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
@@ -920,7 +920,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-268)
 
-  Source: [asn1write.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-319) · [LMX adapter: crypto.lm2:20098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20098) · [asn1write.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-336) · [LMX adapter: crypto.lm2:20098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20098)
+  Source: [asn1write.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-319) · [LMX adapter: crypto.lm2:20097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20097) · [asn1write.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-336) · [LMX adapter: crypto.lm2:20097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6367514b60f3be5b).
 
@@ -928,14 +928,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994)
+- [`crypto.mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19993)
 
   Write a NULL tag (#MBEDTLS_ASN1_NULL) with zero data in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994):**
+  **Call shape [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19993):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_null(input_p input_start)
@@ -950,7 +950,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-142)
 
-  Source: [asn1write.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-107) · [LMX adapter: crypto.lm2:19985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19985) · [asn1write.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-119) · [LMX adapter: crypto.lm2:19985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19985)
+  Source: [asn1write.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-107) · [LMX adapter: crypto.lm2:19984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19984) · [asn1write.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-119) · [LMX adapter: crypto.lm2:19984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02463a0423024ea2).
 
@@ -958,14 +958,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136)
+- [`crypto.mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20135)
 
   Write an octet string tag (#MBEDTLS_ASN1_OCTET_STRING) and value in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136):**
+  **Call shape [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20135):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
@@ -980,7 +980,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-341)
 
-  Source: [asn1write.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-341) · [LMX adapter: crypto.lm2:20124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20124) · [asn1write.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-355) · [LMX adapter: crypto.lm2:20124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20124)
+  Source: [asn1write.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-341) · [LMX adapter: crypto.lm2:20123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20123) · [asn1write.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-355) · [LMX adapter: crypto.lm2:20123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1ad0aa28cd5ed4d8).
 
@@ -988,14 +988,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012)
+- [`crypto.mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20011)
 
   Write an OID tag (#MBEDTLS_ASN1_OID) and data in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012):**
+  **Call shape [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20011):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
@@ -1010,7 +1010,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-149)
 
-  Source: [asn1write.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-121) · [LMX adapter: crypto.lm2:19999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19999) · [asn1write.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-135) · [LMX adapter: crypto.lm2:19999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19999)
+  Source: [asn1write.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-121) · [LMX adapter: crypto.lm2:19998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19998) · [asn1write.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-135) · [LMX adapter: crypto.lm2:19998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d5ac4e3b7fb8c0e).
 
@@ -1018,14 +1018,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041)
+- [`crypto.mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20040)
 
   Write a string in ASN.1 format using the PrintableString string encoding tag (#MBEDTLS_ASN1_PRINTABLE_STRING).
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041):**
+  **Call shape [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20040):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
@@ -1040,7 +1040,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-255)
 
-  Source: [asn1write.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-247) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016) · [asn1write.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-262) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016)
+  Source: [asn1write.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-247) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015) · [asn1write.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-262) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ed550740c13c556).
 
@@ -1048,14 +1048,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146)
+- [`crypto.mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20145)
 
   Write raw buffer data.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146):**
+  **Call shape [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20145):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
@@ -1070,7 +1070,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-82)
 
-  Source: [asn1write.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-72) · [LMX adapter: crypto.lm2:20124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20124) · [asn1write.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-85) · [LMX adapter: crypto.lm2:20124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20124)
+  Source: [asn1write.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-72) · [LMX adapter: crypto.lm2:20123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20123) · [asn1write.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-85) · [LMX adapter: crypto.lm2:20123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b970276e9e5e49fc).
 
@@ -1078,14 +1078,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467)
+- [`crypto.mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20466)
 
   Write an ASN.1 tag in ASN.1 format.
 
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467):**
+  **Call shape [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20466):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
@@ -1100,7 +1100,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-56)
 
-  Source: [asn1write.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-55) · [LMX adapter: crypto.lm2:20456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20456) · [asn1write.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-67) · [LMX adapter: crypto.lm2:20456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20456)
+  Source: [asn1write.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-55) · [LMX adapter: crypto.lm2:20455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20455) · [asn1write.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-67) · [LMX adapter: crypto.lm2:20455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8682c79d2e058ea).
 
@@ -1108,14 +1108,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207)
+- [`crypto.mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20206)
 
   Write a string in ASN.1 format using a specific string encoding tag.
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207):**
+  **Call shape [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20206):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
@@ -1130,7 +1130,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-236)
 
-  Source: [asn1write.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-226) · [LMX adapter: crypto.lm2:20191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20191) · [asn1write.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-243) · [LMX adapter: crypto.lm2:20191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20191)
+  Source: [asn1write.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-226) · [LMX adapter: crypto.lm2:20190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20190) · [asn1write.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-243) · [LMX adapter: crypto.lm2:20190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac3214a2165f23fc).
 
@@ -1138,14 +1138,14 @@ The result is the byte count written or a negative error code. The next call con
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052)
+- [`crypto.mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20051)
 
   Write a UTF8 string in ASN.1 format using the UTF8String string encoding tag (#MBEDTLS_ASN1_UTF8_STRING).
 
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052):**
+  **Call shape [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20051):**
 
   ```lm2
   crypto.mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
@@ -1160,7 +1160,7 @@ The result is the byte count written or a negative error code. The next call con
 
   **C implementation:** [asn1write.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-249)
 
-  Source: [asn1write.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-266) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016) · [asn1write.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-281) · [LMX adapter: crypto.lm2:20016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20016)
+  Source: [asn1write.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-266) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015) · [asn1write.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fasn1write.h&lang=en#line-281) · [LMX adapter: crypto.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa234c4e33397a8).
 
@@ -1183,7 +1183,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 | `der_data`, `der_len`, `buf`, `buf_len`, `buflen` | DER input and length for PEM writing; `buf` is output and `buf_len` its capacity. `pem_get_buffer` returns the internal buffer and writes its length to `buflen`. For OID formatting, `buf` receives text. |
 | `verbose` | Enables self-test result output. |
 
-- [`crypto.mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20621)
+- [`crypto.mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20620)
 
   Decode a base64-formatted buffer
 
@@ -1192,7 +1192,7 @@ Conversions change the byte representation; the output buffer must hold the enco
   not correct. *olen is always updated to reflect the amount
   of data that has (or would have) been written.
 
-  **Call shape [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20621):**
+  **Call shape [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20620):**
 
   ```lm2
   crypto.mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
@@ -1208,7 +1208,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [base64.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-128)
 
-  Source: [base64.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-48) · [LMX adapter: crypto.lm2:20604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20604) · [base64.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-65) · [LMX adapter: crypto.lm2:20604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20604)
+  Source: [base64.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-48) · [LMX adapter: crypto.lm2:20603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20603) · [base64.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-65) · [LMX adapter: crypto.lm2:20603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64f8e213c87f1545).
 
@@ -1216,7 +1216,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634)
+- [`crypto.mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20633)
 
   Encode a buffer into base64 format
 
@@ -1227,7 +1227,7 @@ Conversions change the byte representation; the output buffer must hold the enco
   written to the buffer and *olen is set to the maximum
   length representable as a size_t.
 
-  **Call shape [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634):**
+  **Call shape [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20633):**
 
   ```lm2
   crypto.mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
@@ -1243,7 +1243,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [base64.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-61)
 
-  Source: [base64.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-26) · [LMX adapter: crypto.lm2:20604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20604) · [base64.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-45) · [LMX adapter: crypto.lm2:20604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20604)
+  Source: [base64.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-26) · [LMX adapter: crypto.lm2:20603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20603) · [base64.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-45) · [LMX adapter: crypto.lm2:20603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55baa4e72d26a738).
 
@@ -1270,15 +1270,15 @@ Conversions change the byte representation; the output buffer must hold the enco
           size_t:
               required := 0
               written := 0
-          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative.MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
-          Standard\assert(required = 5)
-          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
-          Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
-          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
-          Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
+          standard.assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = base_mbedtls.MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+          standard.assert(required = 5)
+          standard.assert(crypto.mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+          standard.assert(written = 4 && standard.memcmp(@encoded[0] "AP9B" 5) = 0)
+          standard.assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+          standard.assert(written = 3 && standard.memcmp(@restored[0] @binary[0] 3) = 0)
           invalid :[]uchar [65 36 57 66]
-          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative.MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
-          Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
+          standard.assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = base_mbedtls.MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+          standard.puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
           return: 0
   ```
 
@@ -1286,13 +1286,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.lm3&lang=en&ref=main#line-1)
 
-- [`crypto.mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10057)
+- [`crypto.mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10056)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10057):**
+  **Call shape [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10056):**
 
   ```lm2
   crypto.mbedtls\mbedtls_base64_self_test(input_verbose)
@@ -1300,7 +1300,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [base64.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-277)
 
-  Source: [base64.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-274) · [base64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-69) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
+  Source: [base64.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-274) · [base64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbase64.h&lang=en#line-69) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9257ac33190176).
 
@@ -1308,7 +1308,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910)
+- [`crypto.mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13909)
 
   Translate a string containing a dotted-decimal representation of an ASN.1 OID into its encoded form (e.g. "1.2.840.113549" into "\x2A\x86\x48\x86\xF7\x0D"). On success, this function allocates oid->buf from the heap. It must be freed by the caller using mbedtls_free().
 
@@ -1318,7 +1318,7 @@ Conversions change the byte representation; the output buffer must hold the enco
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED if the function fails to
   allocate oid->buf
 
-  **Call shape [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910):**
+  **Call shape [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13909):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
@@ -1333,7 +1333,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [oid.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-1042)
 
-  Source: [oid.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-1041) · [oid.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-498) · [LMX adapter: crypto.lm2:13896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13896)
+  Source: [oid.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-1041) · [oid.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-498) · [LMX adapter: crypto.lm2:13895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6364a6c70bd7babd).
 
@@ -1341,13 +1341,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029)
+- [`crypto.mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12028)
 
   Translate an X.509 attribute type OID into the short name (e.g. the OID for an X520 Common Name into "CN")
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029):**
+  **Call shape [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12028):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
@@ -1355,7 +1355,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-259) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-527) · [LMX adapter: crypto.lm2:12020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12020) · [oid.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-536) · [LMX adapter: crypto.lm2:12020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12020)
+  Source: [oid.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-527) · [LMX adapter: crypto.lm2:12019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12019) · [oid.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-536) · [LMX adapter: crypto.lm2:12019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f77a47511e6dec68).
 
@@ -1363,13 +1363,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000)
+- [`crypto.mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L11999)
 
   Translate certificate policies OID into description
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000):**
+  **Call shape [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L11999):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
@@ -1377,7 +1377,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-363) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-675) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991) · [oid.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-683) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991)
+  Source: [oid.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-675) · [LMX adapter: crypto.lm2:11990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11990) · [oid.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-683) · [LMX adapter: crypto.lm2:11990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_552f12b1117706bb).
 
@@ -1385,13 +1385,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128)
+- [`crypto.mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12127)
 
   Translate NamedCurve OID into an EC group identifier
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128):**
+  **Call shape [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12127):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
@@ -1399,7 +1399,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-618) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-561) · [LMX adapter: crypto.lm2:12119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12119) · [oid.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-569) · [LMX adapter: crypto.lm2:12119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12119)
+  Source: [oid.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-561) · [LMX adapter: crypto.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12118) · [oid.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-569) · [LMX adapter: crypto.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84c1ec87d474201e).
 
@@ -1407,13 +1407,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137)
+- [`crypto.mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12136)
 
   Translate AlgorithmIdentifier OID into an EC group identifier, for curves that are directly encoded at this level
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137):**
+  **Call shape [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12136):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
@@ -1421,7 +1421,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-655) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-583) · [LMX adapter: crypto.lm2:12119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12119) · [oid.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-592) · [LMX adapter: crypto.lm2:12119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12119)
+  Source: [oid.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-583) · [LMX adapter: crypto.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12118) · [oid.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-592) · [LMX adapter: crypto.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c112fb61b8a173cc).
 
@@ -1429,13 +1429,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151)
+- [`crypto.mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12150)
 
   Translate hash algorithm OID into md_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151):**
+  **Call shape [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12150):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
@@ -1443,7 +1443,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-795) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-653) · [LMX adapter: crypto.lm2:12142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12142) · [oid.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-661) · [LMX adapter: crypto.lm2:12142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12142)
+  Source: [oid.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-653) · [LMX adapter: crypto.lm2:12141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12141) · [oid.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-661) · [LMX adapter: crypto.lm2:12141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa8dd7ed681759c).
 
@@ -1451,14 +1451,14 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986)
+- [`crypto.mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11985)
 
   Translate an ASN.1 OID into its numeric representation (e.g. "\x2A\x86\x48\x86\xF7\x0D" into "1.2.840.113549")
 
   **Result:** Length of the string written (excluding final NULL) or
   MBEDTLS_ERR_OID_BUF_TOO_SMALL in case of error
 
-  **Call shape [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986):**
+  **Call shape [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11985):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
@@ -1486,7 +1486,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [oid.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-922)
 
-  Source: [oid.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-921) · [oid.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-485) · [LMX adapter: crypto.lm2:11975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11975)
+  Source: [oid.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-921) · [oid.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-485) · [LMX adapter: crypto.lm2:11974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_24e946bc69923319).
 
@@ -1494,13 +1494,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804)
+- [`crypto.mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10803)
 
   Translate EC group identifier into NamedCurve OID
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804):**
+  **Call shape [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10803):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
@@ -1508,7 +1508,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-619) · [macro body: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-111)
 
-  Source: [oid.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-571) · [LMX adapter: crypto.lm2:10793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10793) · [oid.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-580) · [LMX adapter: crypto.lm2:10793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10793)
+  Source: [oid.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-571) · [LMX adapter: crypto.lm2:10792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10792) · [oid.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-580) · [LMX adapter: crypto.lm2:10792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bba7b195d54f33b3).
 
@@ -1516,13 +1516,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813)
+- [`crypto.mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10812)
 
   Translate EC group identifier into AlgorithmIdentifier OID, for curves that are directly encoded at this level
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813):**
+  **Call shape [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10812):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
@@ -1530,7 +1530,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-660) · [macro body: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-111)
 
-  Source: [oid.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-594) · [LMX adapter: crypto.lm2:10793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10793) · [oid.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-604) · [LMX adapter: crypto.lm2:10793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10793)
+  Source: [oid.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-594) · [LMX adapter: crypto.lm2:10792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10792) · [oid.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-604) · [LMX adapter: crypto.lm2:10792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_823b45cb8a8dc5d8).
 
@@ -1538,13 +1538,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
+- [`crypto.mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10906)
 
   Translate md_type into hash algorithm OID
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907):**
+  **Call shape [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10906):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
@@ -1552,7 +1552,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-796) · [macro body: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-111)
 
-  Source: [oid.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-685) · [LMX adapter: crypto.lm2:10896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10896) · [oid.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-694) · [LMX adapter: crypto.lm2:10896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10896)
+  Source: [oid.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-685) · [LMX adapter: crypto.lm2:10895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10895) · [oid.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-694) · [LMX adapter: crypto.lm2:10895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7245eba0c6310acc).
 
@@ -1560,13 +1560,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949)
+- [`crypto.mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10948)
 
   Translate pk_type into PublicKeyAlgorithm OID
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949):**
+  **Call shape [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10948):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
@@ -1574,7 +1574,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-528) · [macro body: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-111)
 
-  Source: [oid.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-548) · [LMX adapter: crypto.lm2:10938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10938) · [oid.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-557) · [LMX adapter: crypto.lm2:10938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10938)
+  Source: [oid.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-548) · [LMX adapter: crypto.lm2:10937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10937) · [oid.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-557) · [LMX adapter: crypto.lm2:10937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b6ff0a4e7c60f98d).
 
@@ -1582,13 +1582,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995)
+- [`crypto.mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10994)
 
   Translate md_type and pk_type into SignatureAlgorithm OID
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995):**
+  **Call shape [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10994):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
@@ -1596,7 +1596,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-490) · [macro body: oid.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-130)
 
-  Source: [oid.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-630) · [LMX adapter: crypto.lm2:10982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10982) · [oid.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-640) · [LMX adapter: crypto.lm2:10982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10982)
+  Source: [oid.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-630) · [LMX adapter: crypto.lm2:10981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10981) · [oid.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-640) · [LMX adapter: crypto.lm2:10981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6cacabb1ef3a6150).
 
@@ -1604,13 +1604,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
+- [`crypto.mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12209)
 
   Translate PublicKeyAlgorithm OID into pk_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
+  **Call shape [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12209):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
@@ -1618,7 +1618,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-527) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-538) · [LMX adapter: crypto.lm2:12201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12201) · [oid.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-546) · [LMX adapter: crypto.lm2:12201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12201)
+  Source: [oid.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-538) · [LMX adapter: crypto.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12200) · [oid.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-546) · [LMX adapter: crypto.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1029407d261dba81).
 
@@ -1626,13 +1626,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196)
+- [`crypto.mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12195)
 
   Translate SignatureAlgorithm OID into md_type and pk_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196):**
+  **Call shape [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12195):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
@@ -1640,7 +1640,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-483) · [macro body: oid.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-95)
 
-  Source: [oid.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-608) · [LMX adapter: crypto.lm2:12185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12185) · [oid.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-617) · [LMX adapter: crypto.lm2:12185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12185)
+  Source: [oid.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-608) · [LMX adapter: crypto.lm2:12184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12184) · [oid.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-617) · [LMX adapter: crypto.lm2:12184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_313c34db2456f6d7).
 
@@ -1648,13 +1648,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016)
+- [`crypto.mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12015)
 
   Translate SignatureAlgorithm OID into description
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016):**
+  **Call shape [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12015):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
@@ -1662,7 +1662,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-476) · [macro body: oid.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-68)
 
-  Source: [oid.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-620) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991) · [oid.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-628) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991)
+  Source: [oid.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-620) · [LMX adapter: crypto.lm2:11990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11990) · [oid.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-628) · [LMX adapter: crypto.lm2:11990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78797d337e9797a4).
 
@@ -1670,13 +1670,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100)
+- [`crypto.mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12099)
 
   Translate an X.509 extension OID into local values
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100):**
+  **Call shape [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12099):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
@@ -1684,7 +1684,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Macro-generated implementation:** [oid.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-328) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-517) · [LMX adapter: crypto.lm2:12091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12091) · [oid.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-525) · [LMX adapter: crypto.lm2:12091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12091)
+  Source: [oid.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-517) · [LMX adapter: crypto.lm2:12090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12090) · [oid.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-525) · [LMX adapter: crypto.lm2:12090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93f804da50dfeef5).
 
@@ -1692,11 +1692,11 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311)
+- [`crypto.mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22310)
 
   PEM context memory freeing
 
-  **Call shape [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311):**
+  **Call shape [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22310):**
 
   ```lm2
   crypto.mbedtls\mbedtls_pem_free(input_ctx)
@@ -1704,7 +1704,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [pem.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-485)
 
-  Source: [pem.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-116) · [LMX adapter: crypto.lm2:22306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22306) · [pem.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-121) · [LMX adapter: crypto.lm2:22306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22306)
+  Source: [pem.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-116) · [LMX adapter: crypto.lm2:22305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22305) · [pem.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-121) · [LMX adapter: crypto.lm2:22305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_73f196956a5fb40e).
 
@@ -1712,13 +1712,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490)
+- [`crypto.mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17489)
 
   Get the pointer to the decoded binary data in a PEM context.
 
   **Result:** A pointer to the decoded binary data.
 
-  **Call shape [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490):**
+  **Call shape [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17489):**
 
   ```lm2
   crypto.mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
@@ -1732,9 +1732,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   </details>
 
-  **Implementation in header:** [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-109) · [LMX adapter: crypto.lm2:17480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17480)
+  **Implementation in header:** [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-109) · [LMX adapter: crypto.lm2:17479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17479)
 
-  Source: [pem.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-97) · [LMX adapter: crypto.lm2:17480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17480) · [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-109) · [LMX adapter: crypto.lm2:17480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17480)
+  Source: [pem.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-97) · [LMX adapter: crypto.lm2:17479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17479) · [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-109) · [LMX adapter: crypto.lm2:17479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91ea9cf608d93a84).
 
@@ -1742,11 +1742,11 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317)
+- [`crypto.mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22316)
 
   PEM context setup
 
-  **Call shape [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317):**
+  **Call shape [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22316):**
 
   ```lm2
   crypto.mbedtls\mbedtls_pem_init(input_ctx)
@@ -1754,7 +1754,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [pem.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-38)
 
-  Source: [pem.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-59) · [LMX adapter: crypto.lm2:22306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22306) · [pem.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-64) · [LMX adapter: crypto.lm2:22306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22306)
+  Source: [pem.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-59) · [LMX adapter: crypto.lm2:22305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22305) · [pem.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-64) · [LMX adapter: crypto.lm2:22305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a6b3b118aa44d6e0).
 
@@ -1762,13 +1762,13 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475)
+- [`crypto.mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17474)
 
   Read a buffer for PEM information and store the resulting data into the specified context buffers.
 
   **Result:** 0 on success, or a specific PEM error code
 
-  **Call shape [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475):**
+  **Call shape [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17474):**
 
   ```lm2
   crypto.mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
@@ -1790,7 +1790,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [pem.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-271)
 
-  Source: [pem.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-66) · [LMX adapter: crypto.lm2:17456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17456) · [pem.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-92) · [LMX adapter: crypto.lm2:17456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17456)
+  Source: [pem.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-66) · [LMX adapter: crypto.lm2:17455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17455) · [pem.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-92) · [LMX adapter: crypto.lm2:17455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9563e1b47771793).
 
@@ -1798,7 +1798,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521)
+- [`crypto.mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10520)
 
   Write a buffer of PEM information from a DER encoded buffer.
 
@@ -1808,7 +1808,7 @@ Conversions change the byte representation; the output buffer must hold the enco
   the required minimum size of `buf.`
   Another PEM or BASE64 error code on other kinds of failure.
 
-  **Call shape [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521):**
+  **Call shape [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10520):**
 
   ```lm2
   crypto.mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
@@ -1828,7 +1828,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [pem.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-501)
 
-  Source: [pem.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-125) · [LMX adapter: crypto.lm2:10500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10500) · [pem.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-151) · [LMX adapter: crypto.lm2:10500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10500)
+  Source: [pem.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-125) · [LMX adapter: crypto.lm2:10499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10499) · [pem.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-151) · [LMX adapter: crypto.lm2:10499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_71fd5396efe61912).
 
@@ -1836,9 +1836,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781)
+- [`crypto.base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5780)
 
-  **Call shape [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781):**
+  **Call shape [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5780):**
 
   ```lm2
   crypto.libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
@@ -1861,7 +1861,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-276)
 
-  Source: [utils.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-98) · [LMX adapter: crypto.lm2:5762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5762)
+  Source: [utils.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-98) · [LMX adapter: crypto.lm2:5761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c6f8421c3e9b7cc4).
 
@@ -1869,9 +1869,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`crypto.base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404)
+- [`crypto.base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2403)
 
-  **Call shape [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404):**
+  **Call shape [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2403):**
 
   ```lm2
   crypto.libsodium\base64_encoded_len(input_bin_len input_variant)
@@ -1891,7 +1891,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-174)
 
-  Source: [utils.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-91) · [LMX adapter: crypto.lm2:2397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2397)
+  Source: [utils.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-91) · [LMX adapter: crypto.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_877015e106ee25e7).
 
@@ -1899,9 +1899,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`crypto.bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323)
+- [`crypto.bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2322)
 
-  **Call shape [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323):**
+  **Call shape [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2322):**
 
   ```lm2
   crypto.libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
@@ -1922,7 +1922,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-185)
 
-  Source: [utils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-94) · [LMX adapter: crypto.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2310)
+  Source: [utils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-94) · [LMX adapter: crypto.lm2:2309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81e4990d27c77c73).
 
@@ -1930,11 +1930,11 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`crypto.bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305)
+- [`crypto.bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2304)
 
   Derived from original code by CodesInChaos
 
-  **Call shape [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305):**
+  **Call shape [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2304):**
 
   ```lm2
   crypto.libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
@@ -1942,7 +1942,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-15)
 
-  Source: [codecs.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-13) · [utils.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-62) · [LMX adapter: crypto.lm2:2293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2293)
+  Source: [codecs.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-13) · [utils.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-62) · [LMX adapter: crypto.lm2:2292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ee23b0a0163d6d9).
 
@@ -1950,9 +1950,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574)
+- [`crypto.bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2573)
 
-  **Call shape [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574):**
+  **Call shape [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2573):**
 
   ```lm2
   crypto.libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
@@ -1960,7 +1960,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-551)
 
-  Source: [utils.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-107) · [LMX adapter: crypto.lm2:2565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2565)
+  Source: [utils.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-107) · [LMX adapter: crypto.lm2:2564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67d48b9107110418).
 
@@ -1968,9 +1968,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757)
+- [`crypto.hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5756)
 
-  **Call shape [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757):**
+  **Call shape [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5756):**
 
   ```lm2
   crypto.libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
@@ -1978,7 +1978,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-42)
 
-  Source: [utils.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-66) · [LMX adapter: crypto.lm2:5740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5740)
+  Source: [utils.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-66) · [LMX adapter: crypto.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c902136004ea86d1).
 
@@ -1986,9 +1986,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735)
+- [`crypto.ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5734)
 
-  **Call shape [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735):**
+  **Call shape [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5734):**
 
   ```lm2
   crypto.libsodium\ip2bin(input_bin input_ip input_ip_len_)
@@ -1996,7 +1996,7 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **C implementation:** [codecs.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-485)
 
-  Source: [utils.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-103) · [LMX adapter: crypto.lm2:5726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5726)
+  Source: [utils.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-103) · [LMX adapter: crypto.lm2:5725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54bcb671634013).
 

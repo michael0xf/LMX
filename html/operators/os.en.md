@@ -12,10 +12,10 @@ System operations expose processes, environment settings, platform information a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1996) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1730) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6617) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1995) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1729) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6616) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -291,13 +291,13 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
+- [`os.EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7379)
 
   An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS.
 
   **Result:** standard Unix main return value.
 
-  **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380):**
+  **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7379):**
 
   ```lm2
   os.sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
@@ -324,7 +324,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation — source variants:** [emscripten/SDL_sysmain_callbacks.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_callbacks.c&lang=en#line-89) · [generic/SDL_sysmain_callbacks.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fgeneric%2FSDL_sysmain_callbacks.c&lang=en#line-54) · [ngage/SDL_sysmain_callbacks.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fngage%2FSDL_sysmain_callbacks.c&lang=en#line-25)
 
-  Source: [SDL_main.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-584) · [LMX adapter: os.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7363) · [SDL_main.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-609) · [LMX adapter: os.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7363)
+  Source: [SDL_main.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-584) · [LMX adapter: os.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7362) · [SDL_main.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-609) · [LMX adapter: os.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2a983008b88633a).
 
@@ -332,13 +332,13 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
+- [`os.IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7775)
 
   Return whether this is the main thread.
 
   **Result:** true if this thread is the main thread, or false otherwise.
 
-  **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776):**
+  **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7775):**
 
   ```lm2
   os.sdl\IsMainThread()
@@ -378,7 +378,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation:** [SDL.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-272)
 
-  Source: [SDL_init.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-312) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_init.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-330) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_init.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-312) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_init.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-330) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d101cc35c238a113).
 
@@ -386,14 +386,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os.RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7267)
 
   Register a win32 window class for SDL's use.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268):**
+  **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7267):**
 
   ```lm2
   os.sdl\RegisterApp(input_name input_style input_hInst)
@@ -422,7 +422,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation — source variants:** [SDL_core_unsupported.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-76) · [SDL_video_unsupported.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-29) · [SDL_windowsevents.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2807)
 
-  Source: [SDL_main.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-614) · [LMX adapter: os.lm2:7255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7255) · [SDL_main.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-641) · [LMX adapter: os.lm2:7255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7255)
+  Source: [SDL_main.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-614) · [LMX adapter: os.lm2:7254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7254) · [SDL_main.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-641) · [LMX adapter: os.lm2:7254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2c3d41a0b2497a3).
 
@@ -430,7 +430,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
+- [`os.RunApp`](../../docs/core_catalog/bindings/os.lm2#L7403)
 
   Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction.
 
@@ -438,7 +438,7 @@ Entry points and notifications connect application startup, event handling and s
   failure; SDL_GetError() might have more information on the
   failure.
 
-  **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404):**
+  **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7403):**
 
   ```lm2
   os.sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
@@ -476,7 +476,7 @@ Entry points and notifications connect application startup, event handling and s
 
   </details>
 
-  Source: [SDL_sysmain_runapp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=en#line-28) · [SDL_main.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-551) · [LMX adapter: os.lm2:7385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7385)
+  Source: [SDL_sysmain_runapp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=en#line-28) · [SDL_main.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-551) · [LMX adapter: os.lm2:7384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8860345fb186f).
 
@@ -484,14 +484,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
+- [`os.RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7136)
 
   Call a function on the main thread during event processing.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137):**
+  **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7136):**
 
   ```lm2
   os.sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
@@ -518,7 +518,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation:** [SDL_events.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1405)
 
-  Source: [SDL_init.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-343) · [LMX adapter: os.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7126) · [SDL_init.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-367) · [LMX adapter: os.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7126)
+  Source: [SDL_init.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-343) · [LMX adapter: os.lm2:7125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7125) · [SDL_init.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-367) · [LMX adapter: os.lm2:7125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47a3c881b263302a).
 
@@ -526,11 +526,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
+- [`os.SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7916)
 
   Circumvent failure of SDL_Init() when not using SDL_main() as an entry point.
 
-  **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917):**
+  **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7916):**
 
   ```lm2
   os.sdl\SetMainReady()
@@ -554,7 +554,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation:** [SDL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-263)
 
-  Source: [SDL_main.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-534) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_main.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-549) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_main.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-534) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_main.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-549) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e399e4afaaea0e0).
 
@@ -562,11 +562,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
+- [`os.UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7922)
 
   Deregister the win32 window class from an SDL_RegisterApp call.
 
-  **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923):**
+  **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7922):**
 
   ```lm2
   os.sdl\UnregisterApp()
@@ -595,7 +595,7 @@ Entry points and notifications connect application startup, event handling and s
 
   **C implementation — source variants:** [SDL_core_unsupported.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-91) · [SDL_video_unsupported.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-37) · [SDL_windowsevents.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2863)
 
-  Source: [SDL_windowsevents.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2862) · [SDL_main.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-643) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_windowsevents.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2862) · [SDL_main.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-643) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39150ed3c0075b9f).
 
@@ -660,14 +660,14 @@ Named parameters store environment values, settings and application properties.
 | `name`, `envvar`, `value`, `overwrite` | A name selects a variable; a setter stores value, and overwrite permits replacement. APR env_get writes the found value through output value. |
 | `pool` | The APR pool owns a returned string-value copy. |
 
-- [`os.CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
+- [`os.CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7527)
 
   Create a set of environment variables
 
   **Result:** a pointer to the new environment or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528):**
+  **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7527):**
 
   ```lm2
   os.sdl\CreateEnvironment(input_populated)
@@ -692,7 +692,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-89)
 
-  Source: [SDL_stdinc.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1675) · [LMX adapter: os.lm2:7521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7521) · [SDL_stdinc.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1695) · [LMX adapter: os.lm2:7521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7521)
+  Source: [SDL_stdinc.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1675) · [LMX adapter: os.lm2:7520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7520) · [SDL_stdinc.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1695) · [LMX adapter: os.lm2:7520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e2d8e9e0cf1f7a).
 
@@ -700,11 +700,11 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
+- [`os.DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7945)
 
   Destroy a set of environment variables.
 
-  **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946):**
+  **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7945):**
 
   ```lm2
   os.sdl\DestroyEnvironment(input_env)
@@ -724,7 +724,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-318)
 
-  Source: [SDL_stdinc.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1783) · [LMX adapter: os.lm2:7941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7941) · [SDL_stdinc.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1795) · [LMX adapter: os.lm2:7941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7941)
+  Source: [SDL_stdinc.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1783) · [LMX adapter: os.lm2:7940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7940) · [SDL_stdinc.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1795) · [LMX adapter: os.lm2:7940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b176b03917fb8f2).
 
@@ -732,14 +732,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
+- [`os.GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7826)
 
   Get the process environment.
 
   **Result:** a pointer to the environment for the process or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827):**
+  **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7826):**
 
   ```lm2
   os.sdl\GetEnvironment()
@@ -767,7 +767,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-66)
 
-  Source: [SDL_stdinc.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1652) · [LMX adapter: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7819) · [SDL_stdinc.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1673) · [LMX adapter: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7819)
+  Source: [SDL_stdinc.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1652) · [LMX adapter: os.lm2:7818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7818) · [SDL_stdinc.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1673) · [LMX adapter: os.lm2:7818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd8ca0d8e317684).
 
@@ -775,14 +775,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
+- [`os.GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7417)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418):**
+  **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7417):**
 
   ```lm2
   os.sdl\GetEnvironmentVariable(input_env input_name)
@@ -805,7 +805,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-155)
 
-  Source: [SDL_stdinc.h:1697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1697) · [LMX adapter: os.lm2:7409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7409) · [SDL_stdinc.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1715) · [LMX adapter: os.lm2:7409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7409)
+  Source: [SDL_stdinc.h:1697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1697) · [LMX adapter: os.lm2:7408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7408) · [SDL_stdinc.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1715) · [LMX adapter: os.lm2:7408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ac6eab9fd1974fe).
 
@@ -813,7 +813,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
+- [`os.GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7936)
 
   Get all variables in the environment.
 
@@ -822,7 +822,7 @@ Named parameters store environment values, settings and application properties.
   for more information. This is a single allocation that should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937):**
+  **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7936):**
 
   ```lm2
   os.sdl\GetEnvironmentVariables(input_env)
@@ -845,7 +845,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-221)
 
-  Source: [SDL_stdinc.h:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1717) · [LMX adapter: os.lm2:7928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7928) · [SDL_stdinc.h:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1736) · [LMX adapter: os.lm2:7928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7928)
+  Source: [SDL_stdinc.h:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1717) · [LMX adapter: os.lm2:7927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7927) · [SDL_stdinc.h:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1736) · [LMX adapter: os.lm2:7927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e2f2a62dfd4e5bf).
 
@@ -853,14 +853,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
+- [`os.SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7448)
 
   Set the value of a variable in the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449):**
+  **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7448):**
 
   ```lm2
   os.sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
@@ -883,7 +883,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-252)
 
-  Source: [SDL_stdinc.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1738) · [LMX adapter: os.lm2:7436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7436) · [SDL_stdinc.h:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1760) · [LMX adapter: os.lm2:7436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7436)
+  Source: [SDL_stdinc.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1738) · [LMX adapter: os.lm2:7435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7435) · [SDL_stdinc.h:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1760) · [LMX adapter: os.lm2:7435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae736995ea2c6229).
 
@@ -891,14 +891,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
+- [`os.UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7430)
 
   Clear a variable from the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431):**
+  **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7430):**
 
   ```lm2
   os.sdl\UnsetEnvironmentVariable(input_env input_name)
@@ -936,7 +936,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-293)
 
-  Source: [SDL_stdinc.h:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1762) · [LMX adapter: os.lm2:7422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7422) · [SDL_stdinc.h:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1781) · [LMX adapter: os.lm2:7422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7422)
+  Source: [SDL_stdinc.h:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1762) · [LMX adapter: os.lm2:7421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7421) · [SDL_stdinc.h:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1781) · [LMX adapter: os.lm2:7421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cd888fe531c9cf6).
 
@@ -944,14 +944,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
+- [`os.getenv`](../../docs/core_catalog/bindings/os.lm2#L7009)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7010):**
+  **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7009):**
 
   ```lm2
   os.sdl\getenv(input_name)
@@ -972,7 +972,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL_getenv.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-620)
 
-  Source: [SDL_stdinc.h:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1797) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988) · [SDL_stdinc.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1812) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988)
+  Source: [SDL_stdinc.h:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1797) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987) · [SDL_stdinc.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1812) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1d10744d2ccfef).
 
@@ -980,14 +980,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
+- [`os.getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7016)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017):**
+  **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7016):**
 
   ```lm2
   os.sdl\getenv_unsafe(input_name)
@@ -1015,7 +1015,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [SDL_getenv.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-544) · [SDL_getenv.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-559) · [SDL_getenv.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-596)
 
-  Source: [SDL_stdinc.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1814) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988) · [SDL_stdinc.h:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1836) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988)
+  Source: [SDL_stdinc.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1814) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987) · [SDL_stdinc.h:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1836) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f72c3a1b39c910a).
 
@@ -1023,13 +1023,13 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
+- [`os.setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7298)
 
   Set the value of a variable in the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299):**
+  **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7298):**
 
   ```lm2
   os.sdl\setenv_unsafe(input_name input_value input_overwrite)
@@ -1049,7 +1049,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [SDL_getenv.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-333) · [SDL_getenv.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-348) · [SDL_getenv.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-376) · [SDL_getenv.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-399)
 
-  Source: [SDL_stdinc.h:1838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1838) · [LMX adapter: os.lm2:7288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7288) · [SDL_stdinc.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1854) · [LMX adapter: os.lm2:7288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7288)
+  Source: [SDL_stdinc.h:1838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1838) · [LMX adapter: os.lm2:7287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7287) · [SDL_stdinc.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1854) · [LMX adapter: os.lm2:7287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5793bd5f4d36ffd).
 
@@ -1057,13 +1057,13 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
+- [`os.unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7027)
 
   Clear a variable from the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028):**
+  **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7027):**
 
   ```lm2
   os.sdl\unsetenv_unsafe(input_name)
@@ -1085,7 +1085,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [SDL_getenv.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-466) · [SDL_getenv.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-481) · [SDL_getenv.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-497) · [SDL_getenv.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-514)
 
-  Source: [SDL_getenv.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-479) · [SDL_stdinc.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1856) · [LMX adapter: os.lm2:7021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7021)
+  Source: [SDL_getenv.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-479) · [SDL_stdinc.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-1856) · [LMX adapter: os.lm2:7020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dfc0e14e44717b5).
 
@@ -1093,11 +1093,11 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
+- [`os.env_delete`](../../docs/core_catalog/bindings/os.lm2#L480)
 
   Delete a variable from the environment
 
-  **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L481):**
+  **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L480):**
 
   ```lm2
   os.apr\env_delete(input_envvar input_pool)
@@ -1105,7 +1105,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [unix/env.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-71) · [win32/env.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-163)
 
-  Source: [apr_env.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-54) · [LMX adapter: os.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-473) · [apr_env.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-59) · [LMX adapter: os.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-473)
+  Source: [apr_env.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-54) · [LMX adapter: os.lm2:472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-472) · [apr_env.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-59) · [LMX adapter: os.lm2:472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07eebfbbe25f6baf).
 
@@ -1113,11 +1113,11 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
+- [`os.env_get`](../../docs/core_catalog/bindings/os.lm2#L1375)
 
   Get the value of an environment variable
 
-  **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1376):**
+  **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1375):**
 
   ```lm2
   os.apr\env_get(input_value input_envvar input_pool)
@@ -1125,7 +1125,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [unix/env.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-31) · [win32/env.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-45)
 
-  Source: [apr_env.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-36) · [LMX adapter: os.lm2:1366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1366) · [apr_env.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-42) · [LMX adapter: os.lm2:1366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1366)
+  Source: [apr_env.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-36) · [LMX adapter: os.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1365) · [apr_env.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-42) · [LMX adapter: os.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba986ba3495420e2).
 
@@ -1133,11 +1133,11 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
+- [`os.env_set`](../../docs/core_catalog/bindings/os.lm2#L454)
 
   Set the value of an environment variable
 
-  **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L455):**
+  **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L454):**
 
   ```lm2
   os.apr\env_set(input_envvar input_value input_pool)
@@ -1145,7 +1145,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation — source variants:** [unix/env.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-49) · [win32/env.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-121)
 
-  Source: [apr_env.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-45) · [LMX adapter: os.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-446) · [apr_env.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-51) · [LMX adapter: os.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-446)
+  Source: [apr_env.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-45) · [LMX adapter: os.lm2:445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-445) · [apr_env.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-51) · [LMX adapter: os.lm2:445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a171191e79501ac3).
 
@@ -1153,17 +1153,17 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
+- [`os.set_env`](../../docs/core_catalog/bindings/os.lm2#L2091)
 
-  **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2092):**
+  **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2091):**
 
   ```lm2
   os.gb\set_env(input_name input_value)
   ```
 
-  **Implementation in header:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8984) · [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
+  **Implementation in header:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8984) · [LMX adapter: os.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2086)
 
-  Source: [gb.h:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2150) · [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
+  Source: [gb.h:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2150) · [LMX adapter: os.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f56591458d7bf7d7).
 
@@ -1171,17 +1171,17 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
+- [`os.unset_env`](../../docs/core_catalog/bindings/os.lm2#L2082)
 
-  **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083):**
+  **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2082):**
 
   ```lm2
   os.gb\unset_env(input_name)
   ```
 
-  **Implementation in header:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8993) · [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
+  **Implementation in header:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8993) · [LMX adapter: os.lm2:2078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2078)
 
-  Source: [gb.h:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2151) · [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
+  Source: [gb.h:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2151) · [LMX adapter: os.lm2:2078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2d35e76072c95fdd).
 
@@ -1195,11 +1195,11 @@ Queries return properties of the current platform, devices and available instruc
 
 There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend preparation is complete; SDL_GetAndroidJNIEnv returns the current thread’s JNI environment.
 
-- [`os.GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
+- [`os.GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7844)
 
   Callback from the application to let the suspend continue.
 
-  **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845):**
+  **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7844):**
 
   ```lm2
   os.sdl\GDKSuspendComplete()
@@ -1233,7 +1233,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   **C implementation:** [SDL_core_unsupported.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-54)
 
-  Source: [SDL_main.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-664) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_main.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-688) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_main.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-664) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_main.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=en#line-688) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2291481e9710e35a).
 
@@ -1241,7 +1241,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
+- [`os.GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7815)
 
   Get the Android Java Native Interface Environment of the current thread.
 
@@ -1249,7 +1249,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   current thread is attached, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816):**
+  **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7815):**
 
   ```lm2
   os.sdl\GetAndroidJNIEnv()
@@ -1292,7 +1292,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   **C implementation — source variants:** [SDL_core_unsupported.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-135) · [SDL_android.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2822)
 
-  Source: [SDL_android.c:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2815) · [SDL_system.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-306) · [LMX adapter: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7800)
+  Source: [SDL_android.c:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2815) · [SDL_system.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-306) · [LMX adapter: os.lm2:7799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f213fa675fa533a2).
 
@@ -1309,11 +1309,11 @@ Start a process with arguments and an environment; separate methods access its s
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR converts native and APR process-mutex forms; mech selects the mechanism, cont the pool, and register_cleanup cleanup registration. |
 | `dll`, `proc_name` | A GB DLL handle and exported-function name; the result is the found function’s address. |
 
-- [`os.os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
+- [`os.os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L593)
 
   Convert the proc mutex from apr type to os specific type
 
-  **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594):**
+  **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L593):**
 
   ```lm2
   os.apr\os_proc_mutex_get(input_ospmutex input_pmutex)
@@ -1342,7 +1342,7 @@ Start a process with arguments and an environment; separate methods access its s
 
   </details>
 
-  Source: [apr_portable.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-250) · [LMX adapter: os.lm2:586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-586) · [apr_portable.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-255) · [LMX adapter: os.lm2:586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-586)
+  Source: [apr_portable.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-250) · [LMX adapter: os.lm2:585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-585) · [apr_portable.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-255) · [LMX adapter: os.lm2:585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f73beff92e8eee36).
 
@@ -1350,11 +1350,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
+- [`os.os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L609)
 
   Convert the proc mutex from apr type to os specific type, also providing the mechanism used by the apr mutex. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610):**
+  **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L609):**
 
   ```lm2
   os.apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
@@ -1371,7 +1371,7 @@ Start a process with arguments and an environment; separate methods access its s
 
   </details>
 
-  Source: [apr_portable.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-258) · [LMX adapter: os.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-599) · [apr_portable.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-267) · [LMX adapter: os.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-599)
+  Source: [apr_portable.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-258) · [LMX adapter: os.lm2:598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-598) · [apr_portable.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-267) · [LMX adapter: os.lm2:598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_103e1f21caace1ff).
 
@@ -1379,11 +1379,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
+- [`os.os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1220)
 
   Convert the proc mutex from os specific type to apr type
 
-  **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221):**
+  **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1220):**
 
   ```lm2
   os.apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
@@ -1400,7 +1400,7 @@ Start a process with arguments and an environment; separate methods access its s
 
   </details>
 
-  Source: [apr_portable.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-431) · [LMX adapter: os.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1211) · [apr_portable.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-437) · [LMX adapter: os.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1211)
+  Source: [apr_portable.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-431) · [LMX adapter: os.lm2:1210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1210) · [apr_portable.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-437) · [LMX adapter: os.lm2:1210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_380e841a4697e681).
 
@@ -1408,11 +1408,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
+- [`os.os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1205)
 
   Convert the proc mutex from os specific type to apr type, using the specified mechanism. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206):**
+  **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1205):**
 
   ```lm2
   os.apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
@@ -1429,7 +1429,7 @@ Start a process with arguments and an environment; separate methods access its s
 
   </details>
 
-  Source: [apr_portable.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-441) · [LMX adapter: os.lm2:1190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1190) · [apr_portable.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-453) · [LMX adapter: os.lm2:1190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1190)
+  Source: [apr_portable.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-441) · [LMX adapter: os.lm2:1189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1189) · [apr_portable.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-453) · [LMX adapter: os.lm2:1189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_daf00ada496a008e).
 
@@ -1437,17 +1437,17 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
+- [`os.dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2251)
 
-  **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252):**
+  **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2251):**
 
   ```lm2
   os.gb\dll_proc_address(input_dll input_proc_name)
   ```
 
-  **Implementation in header — source variants:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8661) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8671) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
+  **Implementation in header — source variants:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8661) · [LMX adapter: os.lm2:2244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2244) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8671) · [LMX adapter: os.lm2:2244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2244)
 
-  Source: [gb.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2109) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
+  Source: [gb.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2109) · [LMX adapter: os.lm2:2244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b34e3a65d224ff34).
 
@@ -1461,9 +1461,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `code` is the process exit code passed to gb_exit.
 
-- [`os.exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
+- [`os.exit`](../../docs/core_catalog/bindings/os.lm2#L2756)
 
-  **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2757):**
+  **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2756):**
 
   ```lm2
   os.gb\exit(input_code)
@@ -1482,9 +1482,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header — source variants:** [gb.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8971) · [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753) · [gb.h:8973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8973) · [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753)
+  **Implementation in header — source variants:** [gb.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8971) · [LMX adapter: os.lm2:2752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2752) · [gb.h:8973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8973) · [LMX adapter: os.lm2:2752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2752)
 
-  Source: [gb.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2148) · [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753)
+  Source: [gb.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2148) · [LMX adapter: os.lm2:2752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_67bdb86ff98eddd6).
 
@@ -1503,14 +1503,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Outputs receive a module/symbol; get/put converts between APR DSO and native handles. |
 | `buf`, `bufsize` | Dso_error writes error text into a buffer of the specified byte capacity. |
 
-- [`os.LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
+- [`os.LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7488)
 
   Look up the address of the named function in a shared object.
 
   **Result:** a pointer to the function or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489):**
+  **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7488):**
 
   ```lm2
   os.sdl\LoadFunction(input_handle input_name)
@@ -1541,7 +1541,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-55) · [dummy/SDL_sysloadso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-34) · [windows/SDL_sysloadso.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-50)
 
-  Source: [SDL_loadso.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-95) · [LMX adapter: os.lm2:7480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7480) · [SDL_loadso.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-121) · [LMX adapter: os.lm2:7480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7480)
+  Source: [SDL_loadso.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-95) · [LMX adapter: os.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7479) · [SDL_loadso.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-121) · [LMX adapter: os.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aee954a28fa03a60).
 
@@ -1549,14 +1549,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
+- [`os.LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7067)
 
   Dynamically load a shared object.
 
   **Result:** an opaque pointer to the object handle or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068):**
+  **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7067):**
 
   ```lm2
   os.sdl\LoadObject(input_sofile)
@@ -1590,7 +1590,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-35) · [dummy/SDL_sysloadso.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-28) · [windows/SDL_sysloadso.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-30)
 
-  Source: [SDL_sysloadso.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-26) · [SDL_loadso.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-79) · [LMX adapter: os.lm2:7061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7061)
+  Source: [SDL_sysloadso.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-26) · [SDL_loadso.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-79) · [LMX adapter: os.lm2:7060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0e88c4c9760931).
 
@@ -1598,11 +1598,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
+- [`os.UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7955)
 
   Unload a shared object from memory.
 
-  **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956):**
+  **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7955):**
 
   ```lm2
   os.sdl\UnloadObject(input_handle)
@@ -1624,7 +1624,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-75) · [dummy/SDL_sysloadso.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-40) · [windows/SDL_sysloadso.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-61)
 
-  Source: [SDL_loadso.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-123) · [LMX adapter: os.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7951) · [SDL_loadso.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-137) · [LMX adapter: os.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7951)
+  Source: [SDL_loadso.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-123) · [LMX adapter: os.lm2:7950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7950) · [SDL_loadso.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=en#line-137) · [LMX adapter: os.lm2:7950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb453615a28982ad).
 
@@ -1632,11 +1632,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os.dso_error`](../../docs/core_catalog/bindings/os.lm2#L525)
 
   Report more information when a DSO function fails.
 
-  **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L526):**
+  **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L525):**
 
   ```lm2
   os.apr\dso_error(input_dso input_buf input_bufsize)
@@ -1655,7 +1655,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_dso.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-78) · [LMX adapter: os.lm2:516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-516) · [apr_dso.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-84) · [LMX adapter: os.lm2:516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-516)
+  Source: [apr_dso.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-78) · [LMX adapter: os.lm2:515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-515) · [apr_dso.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-84) · [LMX adapter: os.lm2:515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67188f2b45dcc57e).
 
@@ -1663,11 +1663,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
+- [`os.dso_load`](../../docs/core_catalog/bindings/os.lm2#L1080)
 
   Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is the only supported method of loading DSOs today.
 
-  **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081):**
+  **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1080):**
 
   ```lm2
   os.apr\dso_load(input_res_handle input_path input_ctx)
@@ -1686,7 +1686,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_dso.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-51) · [LMX adapter: os.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1070) · [apr_dso.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-59) · [LMX adapter: os.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1070)
+  Source: [apr_dso.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-51) · [LMX adapter: os.lm2:1069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1069) · [apr_dso.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-59) · [LMX adapter: os.lm2:1069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff55f1bc0152a70c).
 
@@ -1694,11 +1694,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
+- [`os.dso_sym`](../../docs/core_catalog/bindings/os.lm2#L510)
 
   Load a symbol from a DSO handle.
 
-  **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511):**
+  **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L510):**
 
   ```lm2
   os.apr\dso_sym(input_ressym input_handle input_symname)
@@ -1717,7 +1717,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_dso.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-68) · [LMX adapter: os.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-501) · [apr_dso.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-74) · [LMX adapter: os.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-501)
+  Source: [apr_dso.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-68) · [LMX adapter: os.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-500) · [apr_dso.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-74) · [LMX adapter: os.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_536eed7b2f3a1871).
 
@@ -1725,11 +1725,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
+- [`os.dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1449)
 
   Close a DSO library.
 
-  **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450):**
+  **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1449):**
 
   ```lm2
   os.apr\dso_unload(input_handle)
@@ -1748,7 +1748,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_dso.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-62) · [LMX adapter: os.lm2:1444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1444) · [apr_dso.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-66) · [LMX adapter: os.lm2:1444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1444)
+  Source: [apr_dso.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-62) · [LMX adapter: os.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1443) · [apr_dso.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-66) · [LMX adapter: os.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6bb665cf0f04d669).
 
@@ -1756,11 +1756,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
+- [`os.os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L553)
 
   convert the apr dso handle into an os specific one
 
-  **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554):**
+  **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L553):**
 
   ```lm2
   os.apr\os_dso_handle_get(input_dso input_aprdso)
@@ -1779,7 +1779,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_portable.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-508) · [LMX adapter: os.lm2:546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-546) · [apr_portable.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-513) · [LMX adapter: os.lm2:546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-546)
+  Source: [apr_portable.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-508) · [LMX adapter: os.lm2:545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-545) · [apr_portable.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-513) · [LMX adapter: os.lm2:545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a73adf254f0a530a).
 
@@ -1787,11 +1787,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
+- [`os.os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1064)
 
   convert the dso handle from os specific to apr
 
-  **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065):**
+  **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1064):**
 
   ```lm2
   os.apr\os_dso_handle_put(input_dso input_thedso input_pool)
@@ -1810,7 +1810,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   </details>
 
-  Source: [apr_portable.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-498) · [LMX adapter: os.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1055) · [apr_portable.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-504) · [LMX adapter: os.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1055)
+  Source: [apr_portable.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-498) · [LMX adapter: os.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1054) · [apr_portable.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-504) · [LMX adapter: os.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e5f269d6ae4657e4).
 
@@ -1837,7 +1837,7 @@ Queries return properties of the current platform, devices and available instruc
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/title takes a string; controller vibration selects an index and motor strengths, and positioning takes coordinates. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` selects desktop fullscreen mode; `show` controls cursor visibility. `varargs` supplies values for the window-title format string. |
 
-- [`os.GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
+- [`os.GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7807)
 
   Retrieve the Java instance of the Android activity class.
 
@@ -1845,7 +1845,7 @@ Queries return properties of the current platform, devices and available instruc
   Android application, or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808):**
+  **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7807):**
 
   ```lm2
   os.sdl\GetAndroidActivity()
@@ -1874,7 +1874,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-105) · [SDL_android.c:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2827)
 
-  Source: [SDL_system.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-328) · [LMX adapter: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7800) · [SDL_system.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-351) · [LMX adapter: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7800)
+  Source: [SDL_system.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-328) · [LMX adapter: os.lm2:7799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7799) · [SDL_system.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-351) · [LMX adapter: os.lm2:7799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61c08d1b0022821a).
 
@@ -1882,14 +1882,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
+- [`os.GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7570)
 
   Get the path used for caching data for this Android application.
 
   **Result:** the path used for caches for this application on success or NULL
   on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571):**
+  **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7570):**
 
   ```lm2
   os.sdl\GetAndroidCachePath()
@@ -1916,7 +1916,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-111) · [SDL_android.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3058)
 
-  Source: [SDL_system.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-502) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563) · [SDL_system.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-522) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563)
+  Source: [SDL_system.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-502) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562) · [SDL_system.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-522) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16df6890f201f682).
 
@@ -1924,14 +1924,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
+- [`os.GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7578)
 
   Get the path used for external storage for this Android application.
 
   **Result:** the path used for external storage for this application on success
   or NULL on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579):**
+  **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7578):**
 
   ```lm2
   os.sdl\GetAndroidExternalStoragePath()
@@ -1960,7 +1960,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-118) · [SDL_android.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3013)
 
-  Source: [SDL_system.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-478) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563) · [SDL_system.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-500) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563)
+  Source: [SDL_system.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-478) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562) · [SDL_system.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-500) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56a1ce6be78b67ac).
 
@@ -1968,14 +1968,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
+- [`os.GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7559)
 
   Get the current state of external storage for this Android application.
 
   **Result:** the current state of external storage, or 0 if external storage is
   currently unavailable.
 
-  **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560):**
+  **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7559):**
 
   ```lm2
   os.sdl\GetAndroidExternalStorageState()
@@ -1997,7 +1997,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-124) · [SDL_android.c:2973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2973)
 
-  Source: [SDL_system.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-461) · [LMX adapter: os.lm2:7553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7553) · [SDL_system.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-476) · [LMX adapter: os.lm2:7553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7553)
+  Source: [SDL_system.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-461) · [LMX adapter: os.lm2:7552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7552) · [SDL_system.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-476) · [LMX adapter: os.lm2:7552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f94d0851df334f41).
 
@@ -2005,14 +2005,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
+- [`os.GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7585)
 
   Get the path used for internal storage for this Android application.
 
   **Result:** the path used for internal storage or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586):**
+  **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7585):**
 
   ```lm2
   os.sdl\GetAndroidInternalStoragePath()
@@ -2040,7 +2040,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-129) · [SDL_android.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2919)
 
-  Source: [SDL_system.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-438) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563) · [SDL_system.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-459) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563)
+  Source: [SDL_system.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-438) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562) · [SDL_system.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-459) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d605b5595ddb91a5).
 
@@ -2048,13 +2048,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
+- [`os.GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7610)
 
   Query Android API level of the current device.
 
   **Result:** the Android API level.
 
-  **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611):**
+  **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7610):**
 
   ```lm2
   os.sdl\GetAndroidSDKVersion()
@@ -2098,7 +2098,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-166) · [SDL_android.c:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2840)
 
-  Source: [SDL_system.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-353) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604) · [SDL_system.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-389) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL_system.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-353) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603) · [SDL_system.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-389) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21c7bd64425c08b).
 
@@ -2106,13 +2106,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
+- [`os.GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7617)
 
   Determine the L1 cache line size of the CPU.
 
   **Result:** the L1 cache line size of the CPU, in bytes.
 
-  **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618):**
+  **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7617):**
 
   ```lm2
   os.sdl\GetCPUCacheLineSize()
@@ -2132,7 +2132,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-862)
 
-  Source: [SDL_cpuinfo.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-75) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604) · [SDL_cpuinfo.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-87) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL_cpuinfo.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-75) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603) · [SDL_cpuinfo.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-87) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13df3323a48f3c3b).
 
@@ -2140,14 +2140,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
+- [`os.GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7094)
 
   Get the DXGI graphics adapter and Output indices for the specified display. A **graphics adapter** is an API object representing a graphics device; these indices select the device and display output.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095):**
+  **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7094):**
 
   ```lm2
   os.sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
@@ -2166,7 +2166,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_video_unsupported.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-47) · [SDL_windowsvideo.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=en#line-806)
 
-  Source: [SDL_system.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-116) · [LMX adapter: os.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7085) · [SDL_system.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-131) · [LMX adapter: os.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7085)
+  Source: [SDL_system.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-116) · [LMX adapter: os.lm2:7084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7084) · [SDL_system.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-131) · [LMX adapter: os.lm2:7084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766ba448b566e769).
 
@@ -2174,14 +2174,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
+- [`os.GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6917)
 
   Get the D3D9 graphics adapter index that matches the specified display.
 
   **Result:** the D3D9 graphics adapter index on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918):**
+  **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6917):**
 
   ```lm2
   os.sdl\GetDirect3D9AdapterIndex(input_displayID)
@@ -2199,7 +2199,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_video_unsupported.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-55) · [SDL_video_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-64) · [SDL_windowsvideo.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=en#line-767)
 
-  Source: [SDL_system.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-102) · [LMX adapter: os.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6911) · [SDL_system.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-114) · [LMX adapter: os.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6911)
+  Source: [SDL_system.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-102) · [LMX adapter: os.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6910) · [SDL_system.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-114) · [LMX adapter: os.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fee4d8f55ef52d7).
 
@@ -2207,14 +2207,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
+- [`os.GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7979)
 
   Gets a reference to the default user handle for GDK.
 
   **Result:** true if success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980):**
+  **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7979):**
 
   ```lm2
   os.sdl\GetGDKDefaultUser(input_outUserHandle)
@@ -2232,7 +2232,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_core_unsupported.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-59)
 
-  Source: [SDL_system.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-817) · [LMX adapter: os.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7973) · [SDL_system.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-830) · [LMX adapter: os.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7973)
+  Source: [SDL_system.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-817) · [LMX adapter: os.lm2:7972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7972) · [SDL_system.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-830) · [LMX adapter: os.lm2:7972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b3390127801f7d6).
 
@@ -2240,14 +2240,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
+- [`os.GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7967)
 
   Gets a reference to the global async task queue handle for GDK, initializing if needed.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968):**
+  **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7967):**
 
   ```lm2
   os.sdl\GetGDKTaskQueue(input_outTaskQueue)
@@ -2280,7 +2280,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_video_unsupported.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-75)
 
-  Source: [SDL_system.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-801) · [LMX adapter: os.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7961) · [SDL_system.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-815) · [LMX adapter: os.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7961)
+  Source: [SDL_system.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-801) · [LMX adapter: os.lm2:7960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7960) · [SDL_system.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-815) · [LMX adapter: os.lm2:7960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_872e7e2f3583dcaf).
 
@@ -2288,14 +2288,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
+- [`os.GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7995)
 
   Get the current power supply details.
 
   **Result:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996):**
+  **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7995):**
 
   ```lm2
   os.sdl\GetPowerInfo(input_seconds input_percent)
@@ -2329,7 +2329,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_power.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fpower%2FSDL_power.c&lang=en#line-84)
 
-  Source: [SDL_power.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=en#line-66) · [LMX adapter: os.lm2:7985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7985) · [SDL_power.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=en#line-100) · [LMX adapter: os.lm2:7985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7985)
+  Source: [SDL_power.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=en#line-66) · [LMX adapter: os.lm2:7984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7984) · [SDL_power.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=en#line-100) · [LMX adapter: os.lm2:7984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4664260aa60f8771).
 
@@ -2337,14 +2337,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
+- [`os.GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7600)
 
   Get the code revision of the SDL library that is linked against your program.
 
   **Result:** an arbitrary string, uniquely identifying the exact revision of
   the SDL library in use.
 
-  **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601):**
+  **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7600):**
 
   ```lm2
   os.sdl\GetRevision()
@@ -2379,7 +2379,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-755)
 
-  Source: [SDL.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-754) · [SDL_version.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=en#line-162) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563)
+  Source: [SDL.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-754) · [SDL_version.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=en#line-162) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6a0b123543054c1).
 
@@ -2387,14 +2387,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
+- [`os.GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7836)
 
   Report the alignment this system needs for SIMD allocations.
 
   **Result:** the alignment in bytes needed for available, known SIMD
   instructions.
 
-  **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837):**
+  **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7836):**
 
   ```lm2
   os.sdl\GetSIMDAlignment()
@@ -2423,7 +2423,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1268)
 
-  Source: [SDL_cpuinfo.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-323) · [LMX adapter: os.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7830) · [SDL_cpuinfo.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-345) · [LMX adapter: os.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7830)
+  Source: [SDL_cpuinfo.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-323) · [LMX adapter: os.lm2:7829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7829) · [SDL_cpuinfo.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-345) · [LMX adapter: os.lm2:7829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_748e7ae9415dcbdb).
 
@@ -2431,14 +2431,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
+- [`os.GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7632)
 
   Report the size of a page of memory.
 
   **Result:** the size of a single page of memory, in bytes, or 0 if SDL can't
   determine this information.
 
-  **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633):**
+  **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7632):**
 
   ```lm2
   os.sdl\GetSystemPageSize()
@@ -2464,7 +2464,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1212)
 
-  Source: [SDL_cpuinfo.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-347) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604) · [SDL_cpuinfo.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-366) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL_cpuinfo.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-347) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603) · [SDL_cpuinfo.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-366) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da41d10165d3f622).
 
@@ -2472,13 +2472,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
+- [`os.GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7639)
 
   Get the amount of RAM configured in the system.
 
   **Result:** the amount of RAM configured in the system in MiB.
 
-  **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640):**
+  **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7639):**
 
   ```lm2
   os.sdl\GetSystemRAM()
@@ -2495,7 +2495,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1127)
 
-  Source: [SDL_cpuinfo.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-312) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604) · [SDL_cpuinfo.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-321) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL_cpuinfo.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-312) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603) · [SDL_cpuinfo.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-321) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_622efd5d67b10966).
 
@@ -2503,13 +2503,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
+- [`os.GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7646)
 
   Get the version of SDL that is linked against your program.
 
   **Result:** the version of the linked library.
 
-  **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647):**
+  **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7646):**
 
   ```lm2
   os.sdl\GetVersion()
@@ -2537,7 +2537,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-749)
 
-  Source: [SDL.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-748) · [SDL_version.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=en#line-142) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-748) · [SDL_version.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=en#line-142) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a394e04aaf5c17f8).
 
@@ -2545,13 +2545,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
+- [`os.HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7663)
 
   Determine whether the CPU has ARM SIMD (ARMv6) features.
 
   **Result:** true if the CPU has ARM SIMD features or false if not.
 
-  **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664):**
+  **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7663):**
 
   ```lm2
   os.sdl\HasARMSIMD()
@@ -2574,7 +2574,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1105)
 
-  Source: [SDL_cpuinfo.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-254) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-269) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-254) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-269) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8288bd332e40020).
 
@@ -2582,13 +2582,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
+- [`os.HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7670)
 
   Determine whether the CPU has AVX features.
 
   **Result:** true if the CPU has AVX features or false if not.
 
-  **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671):**
+  **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7670):**
 
   ```lm2
   os.sdl\HasAVX()
@@ -2610,7 +2610,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1090)
 
-  Source: [SDL_cpuinfo.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-206) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-220) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-206) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-220) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ce97b6961d18ee4).
 
@@ -2618,13 +2618,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
+- [`os.HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7677)
 
   Determine whether the CPU has AVX2 features.
 
   **Result:** true if the CPU has AVX2 features or false if not.
 
-  **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678):**
+  **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7677):**
 
   ```lm2
   os.sdl\HasAVX2()
@@ -2646,7 +2646,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1095)
 
-  Source: [SDL_cpuinfo.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-222) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-236) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-222) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-236) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4cd3c9c99491684).
 
@@ -2654,13 +2654,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
+- [`os.HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7684)
 
   Determine whether the CPU has AVX-512F (foundation) features.
 
   **Result:** true if the CPU has AVX-512F features or false if not.
 
-  **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685):**
+  **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7684):**
 
   ```lm2
   os.sdl\HasAVX512F()
@@ -2682,7 +2682,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1100)
 
-  Source: [SDL_cpuinfo.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-238) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-252) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-238) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-252) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f31c629140eaff62).
 
@@ -2690,13 +2690,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
+- [`os.HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7691)
 
   Determine whether the CPU has AltiVec features.
 
   **Result:** true if the CPU has AltiVec features or false if not.
 
-  **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692):**
+  **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7691):**
 
   ```lm2
   os.sdl\HasAltiVec()
@@ -2716,7 +2716,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1055)
 
-  Source: [SDL_cpuinfo.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-89) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-101) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-89) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-101) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06308db5aacdc075).
 
@@ -2724,13 +2724,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
+- [`os.HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7698)
 
   Determine whether the CPU has LASX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LASX features or false if not.
 
-  **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699):**
+  **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7698):**
 
   ```lm2
   os.sdl\HasLASX()
@@ -2750,7 +2750,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1120)
 
-  Source: [SDL_cpuinfo.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-298) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-310) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-298) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-310) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81b9c5c9f3911665).
 
@@ -2758,13 +2758,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
+- [`os.HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7705)
 
   Determine whether the CPU has LSX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LSX features or false if not.
 
-  **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706):**
+  **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7705):**
 
   ```lm2
   os.sdl\HasLSX()
@@ -2784,7 +2784,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1115)
 
-  Source: [SDL_cpuinfo.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-284) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-296) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-284) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-296) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f52d67ce6ce55f2).
 
@@ -2792,13 +2792,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
+- [`os.HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7712)
 
   Determine whether the CPU has MMX features.
 
   **Result:** true if the CPU has MMX features or false if not.
 
-  **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713):**
+  **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7712):**
 
   ```lm2
   os.sdl\HasMMX()
@@ -2817,7 +2817,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1060)
 
-  Source: [SDL_cpuinfo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-103) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-114) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-103) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-114) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af61232b51f75aec).
 
@@ -2825,13 +2825,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
+- [`os.HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7719)
 
   Determine whether the CPU has NEON (ARM SIMD) features.
 
   **Result:** true if the CPU has ARM NEON features or false if not.
 
-  **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720):**
+  **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7719):**
 
   ```lm2
   os.sdl\HasNEON()
@@ -2850,7 +2850,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1110)
 
-  Source: [SDL_cpuinfo.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-271) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-282) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-271) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-282) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7a434ef3ee9b3a7).
 
@@ -2858,13 +2858,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
+- [`os.HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7726)
 
   Determine whether the CPU has SSE features.
 
   **Result:** true if the CPU has SSE features or false if not.
 
-  **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727):**
+  **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7726):**
 
   ```lm2
   os.sdl\HasSSE()
@@ -2888,7 +2888,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1065)
 
-  Source: [SDL_cpuinfo.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-116) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-132) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-116) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-132) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849460993c8712d6).
 
@@ -2896,13 +2896,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
+- [`os.HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7733)
 
   Determine whether the CPU has SSE2 features.
 
   **Result:** true if the CPU has SSE2 features or false if not.
 
-  **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734):**
+  **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7733):**
 
   ```lm2
   os.sdl\HasSSE2()
@@ -2926,7 +2926,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1070)
 
-  Source: [SDL_cpuinfo.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-134) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-150) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-134) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-150) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dd9654c9a5ba5c0).
 
@@ -2934,13 +2934,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
+- [`os.HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7740)
 
   Determine whether the CPU has SSE3 features.
 
   **Result:** true if the CPU has SSE3 features or false if not.
 
-  **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741):**
+  **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7740):**
 
   ```lm2
   os.sdl\HasSSE3()
@@ -2964,7 +2964,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1075)
 
-  Source: [SDL_cpuinfo.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-152) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-168) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-152) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-168) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e210b56211613350).
 
@@ -2972,13 +2972,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
+- [`os.HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7747)
 
   Determine whether the CPU has SSE4.1 features.
 
   **Result:** true if the CPU has SSE4.1 features or false if not.
 
-  **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748):**
+  **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7747):**
 
   ```lm2
   os.sdl\HasSSE41()
@@ -3002,7 +3002,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1080)
 
-  Source: [SDL_cpuinfo.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-170) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-186) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-170) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-186) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36cb2a1ebb24604).
 
@@ -3010,13 +3010,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
+- [`os.HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7754)
 
   Determine whether the CPU has SSE4.2 features.
 
   **Result:** true if the CPU has SSE4.2 features or false if not.
 
-  **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755):**
+  **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7754):**
 
   ```lm2
   os.sdl\HasSSE42()
@@ -3040,7 +3040,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation:** [SDL_cpuinfo.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1085)
 
-  Source: [SDL_cpuinfo.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-188) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_cpuinfo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-204) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_cpuinfo.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-188) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_cpuinfo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-204) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1c9112d034f75dc).
 
@@ -3048,7 +3048,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
+- [`os.RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7249)
 
   Request permissions at runtime, asynchronously.
 
@@ -3056,7 +3056,7 @@ Queries return properties of the current platform, devices and available instruc
   submitting. The result of the request is only ever reported
   through the callback, not this return value.
 
-  **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250):**
+  **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7249):**
 
   ```lm2
   os.sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
@@ -3093,7 +3093,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-141) · [SDL_android.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3203)
 
-  Source: [SDL_system.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-537) · [LMX adapter: os.lm2:7238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7238) · [SDL_system.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-571) · [LMX adapter: os.lm2:7238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7238)
+  Source: [SDL_system.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-537) · [LMX adapter: os.lm2:7237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7237) · [SDL_system.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-571) · [LMX adapter: os.lm2:7237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1f257b8e07dad10).
 
@@ -3101,11 +3101,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
+- [`os.SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7910)
 
   Trigger the Android system back button behavior.
 
-  **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911):**
+  **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7910):**
 
   ```lm2
   os.sdl\SendAndroidBackButton()
@@ -3122,7 +3122,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-100) · [SDL_android.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2913)
 
-  Source: [SDL_system.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-413) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-420) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-413) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-420) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cf603e2f92d3ea1).
 
@@ -3130,14 +3130,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
+- [`os.SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7203)
 
   Send a user command to SDLActivity.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204):**
+  **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7203):**
 
   ```lm2
   os.sdl\SendAndroidMessage(input_command input_param)
@@ -3158,7 +3158,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-149) · [SDL_android.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2684)
 
-  Source: [SDL_android.c:2681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2681) · [SDL_system.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-601) · [LMX adapter: os.lm2:7195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7195)
+  Source: [SDL_android.c:2681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2681) · [SDL_system.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-601) · [LMX adapter: os.lm2:7194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_415bdc74e890f9a8).
 
@@ -3166,14 +3166,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
+- [`os.ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7315)
 
   Shows an Android toast notification.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316):**
+  **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7315):**
 
   ```lm2
   os.sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
@@ -3201,7 +3201,7 @@ Queries return properties of the current platform, devices and available instruc
 
   **C implementation — source variants:** [SDL_core_unsupported.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-156) · [SDL_android.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3104)
 
-  Source: [SDL_system.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-573) · [LMX adapter: os.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7304) · [SDL_system.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-599) · [LMX adapter: os.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7304)
+  Source: [SDL_system.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-573) · [LMX adapter: os.lm2:7303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7303) · [SDL_system.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-599) · [LMX adapter: os.lm2:7303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fa76b7e944582bf).
 
@@ -3209,17 +3209,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
+- [`os.platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2685)
 
-  **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686):**
+  **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2685):**
 
   ```lm2
   os.gb\platform_destroy(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9805) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10624) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9805) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10624) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2509) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2509) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d4a2f4786c8cdf0).
 
@@ -3227,17 +3227,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
+- [`os.platform_display`](../../docs/core_catalog/bindings/os.lm2#L2690)
 
-  **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691):**
+  **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2690):**
 
   ```lm2
   os.gb\platform_display(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9782) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10605) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9782) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10605) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2508) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2508) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5adbdc155d45539d).
 
@@ -3245,19 +3245,19 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
+- [`os.platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2491)
 
   Handle UTF-8
 
-  **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492):**
+  **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2491):**
 
   ```lm2
   os.gb\platform_get_clipboard_text(input_p input_a)
   ```
 
-  **Implementation in header — source variants:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10015) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10665) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
+  **Implementation in header — source variants:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10015) · [LMX adapter: os.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2483) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10665) · [LMX adapter: os.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2483)
 
-  Source: [gb.h:10014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10014) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484) · [gb.h:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2515) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
+  Source: [gb.h:10014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10014) · [LMX adapter: os.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2483) · [gb.h:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2515) · [LMX adapter: os.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0dcd4905f95fa95e).
 
@@ -3265,17 +3265,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
+- [`os.platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2677)
 
-  **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678):**
+  **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2677):**
 
   ```lm2
   os.gb\platform_has_clipboard_text(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9962) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10656) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
+  **Implementation in header — source variants:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9962) · [LMX adapter: os.lm2:2672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2672) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10656) · [LMX adapter: os.lm2:2672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2672)
 
-  Source: [gb.h:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2513) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
+  Source: [gb.h:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2513) · [LMX adapter: os.lm2:2672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ecee9bcf31fe155c).
 
@@ -3283,17 +3283,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
+- [`os.platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2695)
 
-  **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696):**
+  **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2695):**
 
   ```lm2
   os.gb\platform_hide_window(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9936) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10702) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9936) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10702) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2522) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2522) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_05c319c8dcc5b1b0).
 
@@ -3301,19 +3301,19 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
+- [`os.platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2478)
 
   OpenGL Rendering
 
-  **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479):**
+  **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2478):**
 
   ```lm2
   os.gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9547) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10283) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
+  **Implementation in header — source variants:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9547) · [LMX adapter: os.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2459) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10283) · [LMX adapter: os.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2459)
 
-  Source: [gb.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2505) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460) · [gb.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2506) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
+  Source: [gb.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2505) · [LMX adapter: os.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2459) · [gb.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2506) · [LMX adapter: os.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e1e5e145624e3aff).
 
@@ -3321,19 +3321,19 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
+- [`os.platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2454)
 
   Software rendering
 
-  **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455):**
+  **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2454):**
 
   ```lm2
   os.gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9538) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10278) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
+  **Implementation in header — source variants:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9538) · [LMX adapter: os.lm2:2441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2441) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10278) · [LMX adapter: os.lm2:2441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2441)
 
-  Source: [gb.h:10277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10277) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442) · [gb.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2504) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
+  Source: [gb.h:10277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10277) · [LMX adapter: os.lm2:2441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2441) · [gb.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2504) · [LMX adapter: os.lm2:2441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_299576d7081d5a85).
 
@@ -3341,17 +3341,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
+- [`os.platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2700)
 
-  **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701):**
+  **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2700):**
 
   ```lm2
   os.gb\platform_make_opengl_context_current(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9925) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10694) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9925) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10694) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2520) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2520) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3b97dd718d6d266b).
 
@@ -3359,19 +3359,19 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
+- [`os.platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2436)
 
   Handle UTF-8
 
-  **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437):**
+  **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2436):**
 
   ```lm2
   os.gb\platform_set_clipboard_text(input_p input_str)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9985) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10661) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
+  **Implementation in header — source variants:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9985) · [LMX adapter: os.lm2:2429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2429) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10661) · [LMX adapter: os.lm2:2429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2429)
 
-  Source: [gb.h:9984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9984) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430) · [gb.h:2514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2514) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
+  Source: [gb.h:9984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9984) · [LMX adapter: os.lm2:2429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2429) · [gb.h:2514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2514) · [LMX adapter: os.lm2:2429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b3588b522889912).
 
@@ -3379,17 +3379,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
+- [`os.platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2524)
 
-  **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525):**
+  **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2524):**
 
   ```lm2
   os.gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9833) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10652) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
+  **Implementation in header — source variants:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9833) · [LMX adapter: os.lm2:2515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2515) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10652) · [LMX adapter: os.lm2:2515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2515)
 
-  Source: [gb.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2512) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
+  Source: [gb.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2512) · [LMX adapter: os.lm2:2515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_833929bf47192154).
 
@@ -3397,17 +3397,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
+- [`os.platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2503)
 
-  **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504):**
+  **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2503):**
 
   ```lm2
   os.gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9820) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10644) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  **Implementation in header — source variants:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9820) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10644) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496)
 
-  Source: [gb.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2511) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  Source: [gb.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2511) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13336cf50bb88b40).
 
@@ -3415,17 +3415,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
+- [`os.platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2510)
 
-  **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511):**
+  **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2510):**
 
   ```lm2
   os.gb\platform_set_window_position(input_p input_x input_y)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9846) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10670) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  **Implementation in header — source variants:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9846) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10670) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496)
 
-  Source: [gb.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2516) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  Source: [gb.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2516) · [LMX adapter: os.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_007076a433fbd023).
 
@@ -3447,17 +3447,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
+- [`os.platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2424)
 
-  **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425):**
+  **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2424):**
 
   ```lm2
   os.gb\platform_show_cursor(input_p input_show)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9815) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10636) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
+  **Implementation in header — source variants:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9815) · [LMX adapter: os.lm2:2418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2418) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10636) · [LMX adapter: os.lm2:2418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2418)
 
-  Source: [gb.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2510) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
+  Source: [gb.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2510) · [LMX adapter: os.lm2:2418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b67185914bb0e4df).
 
@@ -3465,17 +3465,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
+- [`os.platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2705)
 
-  **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706):**
+  **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2705):**
 
   ```lm2
   os.gb\platform_show_window(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9931) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10698) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9931) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10698) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2521) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2521) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fc741f192c32e0be).
 
@@ -3483,17 +3483,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
+- [`os.platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2710)
 
-  **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711):**
+  **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2710):**
 
   ```lm2
   os.gb\platform_toggle_borderless(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9910) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10690) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9910) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10690) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2519) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2519) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bfb2f70c631f4e8f).
 
@@ -3501,17 +3501,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
+- [`os.platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2414)
 
-  **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415):**
+  **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2414):**
 
   ```lm2
   os.gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9869) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10686) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
+  **Implementation in header — source variants:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9869) · [LMX adapter: os.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2408) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10686) · [LMX adapter: os.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2408)
 
-  Source: [gb.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2518) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
+  Source: [gb.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2518) · [LMX adapter: os.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_de498578b9c924c3).
 
@@ -3519,17 +3519,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
+- [`os.platform_update`](../../docs/core_catalog/bindings/os.lm2#L2715)
 
-  **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716):**
+  **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2715):**
 
   ```lm2
   os.gb\platform_update(input_p)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9604) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10488) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  **Implementation in header — source variants:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9604) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10488) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
-  Source: [gb.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2507) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  Source: [gb.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2507) · [LMX adapter: os.lm2:2681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c77a3832a86e40d).
 
@@ -3547,14 +3547,14 @@ Methods transform values, addresses and memory ranges used by system services.
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Platform hooks take a callback and user data; an iOS animation callback is associated with a window and frame interval. Enabled controls the iOS event pump. |
 | `pvsn`, `x` | APR version writes its version into pvsn; gb_is_power_of_two tests integer x. |
 
-- [`os.GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
+- [`os.GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7549)
 
   Get the application sandbox environment, if any.
 
   **Result:** the application sandbox environment or SDL_SANDBOX_NONE if the
   application is not running in a sandbox environment.
 
-  **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550):**
+  **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7549):**
 
   ```lm2
   os.sdl\GetSandbox()
@@ -3569,7 +3569,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [SDL.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-884)
 
-  Source: [SDL_system.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-659) · [LMX adapter: os.lm2:7542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7542) · [SDL_system.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-667) · [LMX adapter: os.lm2:7542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7542)
+  Source: [SDL_system.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-659) · [LMX adapter: os.lm2:7541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7541) · [SDL_system.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-667) · [LMX adapter: os.lm2:7541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9bbc068ab7ab25c).
 
@@ -3577,13 +3577,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
+- [`os.IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7761)
 
   Query if the application is running on a Chromebook.
 
   **Result:** true if this is a Chromebook, false otherwise.
 
-  **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762):**
+  **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7761):**
 
   ```lm2
   os.sdl\IsChromebook()
@@ -3600,7 +3600,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-171) · [SDL_android.c:2901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2901)
 
-  Source: [SDL_system.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-391) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_system.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-400) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_system.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-391) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_system.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-400) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f058ab29f4766e2).
 
@@ -3608,13 +3608,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
+- [`os.IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7768)
 
   Query if the application is running on a Samsung DeX docking station.
 
   **Result:** true if this is a DeX docking station, false otherwise.
 
-  **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769):**
+  **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7768):**
 
   ```lm2
   os.sdl\IsDeXMode()
@@ -3631,7 +3631,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-177) · [SDL_android.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2907)
 
-  Source: [SDL_system.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-402) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_system.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-411) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_system.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-402) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_system.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-411) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76784b9def00f934).
 
@@ -3639,13 +3639,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
+- [`os.IsTV`](../../docs/core_catalog/bindings/os.lm2#L7782)
 
   Query if the current device is a TV.
 
   **Result:** true if the device is a TV, false otherwise.
 
-  **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783):**
+  **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7782):**
 
   ```lm2
   os.sdl\IsTV()
@@ -3678,7 +3678,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [SDL.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-846)
 
-  Source: [SDL_system.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-632) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_system.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-643) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_system.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-632) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_system.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-643) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68521cf3f51f5a1).
 
@@ -3686,13 +3686,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
+- [`os.IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7789)
 
   Query if the current device is a tablet.
 
   **Result:** true if the device is a tablet, false otherwise.
 
-  **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790):**
+  **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7789):**
 
   ```lm2
   os.sdl\IsTablet()
@@ -3711,7 +3711,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [SDL.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-834)
 
-  Source: [SDL_system.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-619) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_system.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-630) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_system.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-619) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_system.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-630) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcee8ef3fee32b93).
 
@@ -3719,14 +3719,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
+- [`os.SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7174)
 
   Sets the UNIX nice value for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175):**
+  **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7174):**
 
   ```lm2
   os.sdl\SetLinuxThreadPriority(input_threadID input_priority)
@@ -3745,7 +3745,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-35) · [SDL_threadprio.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-252)
 
-  Source: [SDL_system.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-183) · [LMX adapter: os.lm2:7166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7166) · [SDL_system.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-197) · [LMX adapter: os.lm2:7166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7166)
+  Source: [SDL_system.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-183) · [LMX adapter: os.lm2:7165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7165) · [SDL_system.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-197) · [LMX adapter: os.lm2:7165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9938693bf1dfef49).
 
@@ -3753,14 +3753,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
+- [`os.SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7189)
 
   Sets the priority (not nice level) and scheduling policy for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190):**
+  **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7189):**
 
   ```lm2
   os.sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
@@ -3781,7 +3781,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-42) · [SDL_threadprio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-284)
 
-  Source: [SDL_threadprio.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-283) · [SDL_system.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-199) · [LMX adapter: os.lm2:7180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7180)
+  Source: [SDL_threadprio.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-283) · [SDL_system.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-199) · [LMX adapter: os.lm2:7179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cbfd36e1d121c19).
 
@@ -3789,11 +3789,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
+- [`os.SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7148)
 
   Set a callback for every Windows message, run before TranslateMessage().
 
-  **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149):**
+  **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7148):**
 
   ```lm2
   os.sdl\SetWindowsMessageHook(input_callback input_userdata)
@@ -3816,7 +3816,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-84) · [SDL_video_unsupported.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-41) · [SDL_windowsevents.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-193)
 
-  Source: [SDL_system.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-80) · [LMX adapter: os.lm2:7142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7142) · [SDL_system.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-96) · [LMX adapter: os.lm2:7142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7142)
+  Source: [SDL_system.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-80) · [LMX adapter: os.lm2:7141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7141) · [SDL_system.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-96) · [LMX adapter: os.lm2:7141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f66e1603a9542d).
 
@@ -3824,11 +3824,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
+- [`os.SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7160)
 
   Set a callback for every X11 event.
 
-  **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161):**
+  **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7160):**
 
   ```lm2
   os.sdl\SetX11EventHook(input_callback input_userdata)
@@ -3848,7 +3848,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [SDL_core_unsupported.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-27) · [SDL_x11events.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fx11%2FSDL_x11events.c&lang=en#line-236)
 
-  Source: [SDL_system.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-165) · [LMX adapter: os.lm2:7154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7154) · [SDL_system.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-178) · [LMX adapter: os.lm2:7154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7154)
+  Source: [SDL_system.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-165) · [LMX adapter: os.lm2:7153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7153) · [SDL_system.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-178) · [LMX adapter: os.lm2:7153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65fc7bb5ef3d0535).
 
@@ -3856,14 +3856,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`os.SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
+- [`os.SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7506)
 
   Use this function to set the animation callback on Apple iOS.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507):**
+  **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7506):**
 
   ```lm2
   os.sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
@@ -3904,7 +3904,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [SDL_video_unsupported.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-94)
 
-  Source: [SDL_system.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-242) · [LMX adapter: os.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7494) · [SDL_system.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-281) · [LMX adapter: os.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7494)
+  Source: [SDL_system.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-242) · [LMX adapter: os.lm2:7493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7493) · [SDL_system.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-281) · [LMX adapter: os.lm2:7493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cc519a8f1a1150).
 
@@ -3912,11 +3912,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
+- [`os.SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7516)
 
   Use this function to enable or disable the SDL event pump on Apple iOS.
 
-  **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517):**
+  **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7516):**
 
   ```lm2
   os.sdl\SetiOSEventPump(input_enabled)
@@ -3937,7 +3937,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [SDL_video_unsupported.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-103)
 
-  Source: [SDL_system.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-283) · [LMX adapter: os.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7512) · [SDL_system.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-296) · [LMX adapter: os.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7512)
+  Source: [SDL_system.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-283) · [LMX adapter: os.lm2:7511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7511) · [SDL_system.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-296) · [LMX adapter: os.lm2:7511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3fc968127ce5882a).
 
@@ -3945,11 +3945,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`os.version`](../../docs/core_catalog/bindings/os.lm2#L1522)
+- [`os.version`](../../docs/core_catalog/bindings/os.lm2#L1521)
 
   Return APR's version information information in a numeric form.
 
-  **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1522):**
+  **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1521):**
 
   ```lm2
   os.apr\version(input_pvsn)
@@ -3957,7 +3957,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=en#line-20)
 
-  Source: [apr_version.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-146) · [LMX adapter: os.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1517) · [apr_version.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-152) · [LMX adapter: os.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1517)
+  Source: [apr_version.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-146) · [LMX adapter: os.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1516) · [apr_version.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-152) · [LMX adapter: os.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bfc5ebc665dab20).
 
@@ -3965,11 +3965,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
+- [`os.apu_version`](../../docs/core_catalog/bindings/os.lm2#L1966)
 
   Return APR-util's version information information in a numeric form.
 
-  **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967):**
+  **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1966):**
 
   ```lm2
   os.apr_util\apu_version(input_pvsn)
@@ -3977,7 +3977,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [apu_version.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-22)
 
-  Source: [apu_version.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-121) · [LMX adapter: os.lm2:1962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1962) · [apu_version.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-127) · [LMX adapter: os.lm2:1962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1962)
+  Source: [apu_version.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-121) · [LMX adapter: os.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1961) · [apu_version.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-127) · [LMX adapter: os.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e32c57226c3109ba).
 
@@ -3985,11 +3985,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
+- [`os.is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2168)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169):**
+  **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2168):**
 
   ```lm2
   os.gb\is_power_of_two(input_x)
@@ -4002,9 +4002,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   </details>
 
-  **Implementation in header:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3632) · [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163)
+  **Implementation in header:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3632) · [LMX adapter: os.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2162)
 
-  Source: [gb.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-792) · [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163) · [gb.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-799) · [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163)
+  Source: [gb.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-792) · [LMX adapter: os.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2162) · [gb.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-799) · [LMX adapter: os.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9969bf89bc7a0aef).
 
@@ -4018,14 +4018,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `flags` is an SDL_INIT_* bitmask; the selected subsystems are initialized or shut down.
 
-- [`os.InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
+- [`os.InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6948)
 
   Compatibility function to initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949):**
+  **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6948):**
 
   ```lm2
   os.sdl\InitSubSystem(input_flags)
@@ -4062,7 +4062,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-329)
 
-  Source: [SDL_init.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-240) · [LMX adapter: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6935) · [SDL_init.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-257) · [LMX adapter: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6935)
+  Source: [SDL_init.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-240) · [LMX adapter: os.lm2:6934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6934) · [SDL_init.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-257) · [LMX adapter: os.lm2:6934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_409294002a7c55de).
 
@@ -4070,11 +4070,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
+- [`os.QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6957)
 
   Shut down specific SDL subsystems.
 
-  **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958):**
+  **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6957):**
 
   ```lm2
   os.sdl\QuitSubSystem(input_flags)
@@ -4097,7 +4097,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-589)
 
-  Source: [SDL_init.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-259) · [LMX adapter: os.lm2:6953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6953) · [SDL_init.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-274) · [LMX adapter: os.lm2:6953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6953)
+  Source: [SDL_init.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-259) · [LMX adapter: os.lm2:6952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6952) · [SDL_init.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-274) · [LMX adapter: os.lm2:6952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6031578eaa41546).
 
@@ -4111,11 +4111,11 @@ Entry points and notifications connect application startup, event handling and s
 
 There are no arguments; each function notifies SDL of the application-lifecycle event named by that function.
 
-- [`os.OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
+- [`os.OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7850)
 
   Let iOS apps with external event handling report onApplicationDidChangeStatusBarOrientation.
 
-  **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851):**
+  **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7850):**
 
   ```lm2
   os.sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -4139,7 +4139,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video_unsupported.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-85)
 
-  Source: [SDL_system.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-776) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-791) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-776) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-791) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487aa4fa878cacea).
 
@@ -4147,11 +4147,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
+- [`os.OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7856)
 
   Let iOS apps with external event handling report onApplicationDidEnterBackground.
 
-  **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857):**
+  **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7856):**
 
   ```lm2
   os.sdl\OnApplicationDidEnterBackground()
@@ -4175,7 +4175,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6241)
 
-  Source: [SDL_system.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-723) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-738) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-723) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-738) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05faf77ff165a92).
 
@@ -4183,11 +4183,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
+- [`os.OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7862)
 
   Let iOS apps with external event handling report onApplicationDidBecomeActive.
 
-  **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863):**
+  **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7862):**
 
   ```lm2
   os.sdl\OnApplicationDidEnterForeground()
@@ -4211,7 +4211,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6251)
 
-  Source: [SDL_system.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-757) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-772) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-757) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-772) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57ce2af1b08dd481).
 
@@ -4219,11 +4219,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
+- [`os.OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7868)
 
   Let iOS apps with external event handling report onApplicationDidReceiveMemoryWarning.
 
-  **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869):**
+  **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7868):**
 
   ```lm2
   os.sdl\OnApplicationDidReceiveMemoryWarning()
@@ -4247,7 +4247,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6218)
 
-  Source: [SDL_system.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-689) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-704) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-689) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-704) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d4df74aee44a6ae).
 
@@ -4255,11 +4255,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
+- [`os.OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7874)
 
   Let iOS apps with external event handling report onApplicationWillResignActive.
 
-  **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875):**
+  **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7874):**
 
   ```lm2
   os.sdl\OnApplicationWillEnterBackground()
@@ -4283,7 +4283,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6223)
 
-  Source: [SDL_system.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-706) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-721) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-706) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-721) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0e31513d1acad6).
 
@@ -4291,11 +4291,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
+- [`os.OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7880)
 
   Let iOS apps with external event handling report onApplicationWillEnterForeground.
 
-  **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881):**
+  **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7880):**
 
   ```lm2
   os.sdl\OnApplicationWillEnterForeground()
@@ -4319,7 +4319,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6246)
 
-  Source: [SDL_system.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-740) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_system.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-755) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_system.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-740) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_system.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-755) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c2415525a8f0f03).
 
@@ -4327,11 +4327,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
+- [`os.OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7886)
 
   Let iOS apps with external event handling report onApplicationWillTerminate.
 
-  **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887):**
+  **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7886):**
 
   ```lm2
   os.sdl\OnApplicationWillTerminate()
@@ -4370,7 +4370,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   **C implementation:** [SDL_video.c:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6213)
 
-  Source: [SDL_video.c:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6210) · [SDL_system.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-672) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_video.c:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6210) · [SDL_system.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=en#line-672) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a167feae4a3dd4e2).
 
@@ -4384,11 +4384,11 @@ Supporting functions compare and convert textual values.
 
 There are no arguments; the result is the APR or APR-util version string.
 
-- [`os.version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
+- [`os.version_string`](../../docs/core_catalog/bindings/os.lm2#L1418)
 
   Return APR's version information as a string.
 
-  **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1419):**
+  **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1418):**
 
   ```lm2
   os.apr\version_string()
@@ -4408,7 +4408,7 @@ There are no arguments; the result is the APR or APR-util version string.
 
   **C implementation:** [version.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=en#line-32)
 
-  Source: [apr_version.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-154) · [LMX adapter: os.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1413) · [apr_version.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-155) · [LMX adapter: os.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1413)
+  Source: [apr_version.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-154) · [LMX adapter: os.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1412) · [apr_version.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-155) · [LMX adapter: os.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_593dc0c95709b738).
 
@@ -4416,11 +4416,11 @@ There are no arguments; the result is the APR or APR-util version string.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
+- [`os.apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1942)
 
   Return APU's version information as a string.
 
-  **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943):**
+  **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1942):**
 
   ```lm2
   os.apr_util\apu_version_string()
@@ -4428,7 +4428,7 @@ There are no arguments; the result is the APR or APR-util version string.
 
   **C implementation:** [apu_version.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-34)
 
-  Source: [apu_version.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-129) · [LMX adapter: os.lm2:1937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1937) · [apu_version.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-130) · [LMX adapter: os.lm2:1937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1937)
+  Source: [apu_version.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-129) · [LMX adapter: os.lm2:1936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1936) · [apu_version.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-130) · [LMX adapter: os.lm2:1936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ba740464e3b6fd1d).
 
@@ -4447,14 +4447,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 | `ostime`, `aprtime`, `cont` | APR native-time get/put converts between native and APR time; cont owns a created representation. |
 | `ms` | Gb_sleep_ms takes a delay in milliseconds; yield and utc_time_now take no arguments. |
 
-- [`os.SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
+- [`os.SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7282)
 
   Set a hint with a specific priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283):**
+  **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7282):**
 
   ```lm2
   os.sdl\SetHintWithPriority(input_name input_value input_priority)
@@ -4493,7 +4493,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   **C implementation:** [SDL_hints.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-105)
 
-  Source: [SDL_hints.h:4862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4862) · [LMX adapter: os.lm2:7273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7273) · [SDL_hints.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4883) · [LMX adapter: os.lm2:7273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7273)
+  Source: [SDL_hints.h:4862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4862) · [LMX adapter: os.lm2:7272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7272) · [SDL_hints.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4883) · [LMX adapter: os.lm2:7272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c56436fd822f9f31).
 
@@ -4501,11 +4501,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
+- [`os.os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1158)
 
   Get the exploded time in the platforms native format.
 
-  **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159):**
+  **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1158):**
 
   ```lm2
   os.apr\os_exp_time_get(input_ostime input_aprtime)
@@ -4513,7 +4513,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   **C implementation — source variants:** [unix/time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-184) · [win32/time.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-274)
 
-  Source: [apr_portable.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-271) · [LMX adapter: os.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1151) · [apr_portable.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-276) · [LMX adapter: os.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1151)
+  Source: [apr_portable.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-271) · [LMX adapter: os.lm2:1150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1150) · [apr_portable.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-276) · [LMX adapter: os.lm2:1150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e1c40dc84105770).
 
@@ -4521,11 +4521,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
+- [`os.os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L970)
 
   Put the exploded time in the APR format.
 
-  **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971):**
+  **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L970):**
 
   ```lm2
   os.apr\os_exp_time_put(input_aprtime input_ostime input_cont)
@@ -4533,7 +4533,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   **C implementation — source variants:** [unix/time.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-214) · [win32/time.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-298)
 
-  Source: [apr_portable.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-469) · [LMX adapter: os.lm2:961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-961) · [apr_portable.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-475) · [LMX adapter: os.lm2:961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-961)
+  Source: [apr_portable.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-469) · [LMX adapter: os.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-960) · [apr_portable.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-475) · [LMX adapter: os.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2646947f72102820).
 
@@ -4541,11 +4541,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
+- [`os.os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1171)
 
   Get the imploded time in the platforms native format.
 
-  **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172):**
+  **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1171):**
 
   ```lm2
   os.apr\os_imp_time_get(input_ostime input_aprtime)
@@ -4553,7 +4553,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   **C implementation — source variants:** [unix/time.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-176) · [win32/time.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-266)
 
-  Source: [apr_portable.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-279) · [LMX adapter: os.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1164) · [apr_portable.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-284) · [LMX adapter: os.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1164)
+  Source: [apr_portable.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-279) · [LMX adapter: os.lm2:1163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1163) · [apr_portable.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-284) · [LMX adapter: os.lm2:1163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a016da5902164ea8).
 
@@ -4561,11 +4561,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
+- [`os.os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L985)
 
   Put the imploded time in the APR format.
 
-  **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
+  **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L985):**
 
   ```lm2
   os.apr\os_imp_time_put(input_aprtime input_ostime input_cont)
@@ -4573,7 +4573,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   **C implementation — source variants:** [unix/time.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-206) · [win32/time.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-288)
 
-  Source: [apr_portable.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-459) · [LMX adapter: os.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-976) · [apr_portable.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-465) · [LMX adapter: os.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-976)
+  Source: [apr_portable.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-459) · [LMX adapter: os.lm2:975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-975) · [apr_portable.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-465) · [LMX adapter: os.lm2:975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1069d2a0e99e7c16).
 
@@ -4581,17 +4581,17 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
+- [`os.sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2773)
 
-  **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774):**
+  **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2773):**
 
   ```lm2
   os.gb\sleep_ms(input_ms)
   ```
 
-  **Implementation in header — source variants:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8745) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8795) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
+  **Implementation in header — source variants:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8745) · [LMX adapter: os.lm2:2769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2769) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8795) · [LMX adapter: os.lm2:2769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2769)
 
-  Source: [gb.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2121) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
+  Source: [gb.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2121) · [LMX adapter: os.lm2:2769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8e3e40488a5ab0b2).
 
@@ -4599,17 +4599,17 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
+- [`os.utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2613)
 
-  **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614):**
+  **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2613):**
 
   ```lm2
   os.gb\utc_time_now()
   ```
 
-  **Implementation in header — source variants:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8734) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8778) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  **Implementation in header — source variants:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8734) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8778) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602)
 
-  Source: [gb.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2120) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  Source: [gb.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2120) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_21eb697661654123).
 
@@ -4617,17 +4617,17 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
+- [`os.yield`](../../docs/core_catalog/bindings/os.lm2#L2635)
 
-  **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2636):**
+  **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2635):**
 
   ```lm2
   os.gb\yield()
   ```
 
-  **Implementation in header:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8976) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  **Implementation in header:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8976) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
-  Source: [gb.h:2149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2149) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  Source: [gb.h:2149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2149) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_477df23ada38cdb7).
 
@@ -4635,19 +4635,19 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
+- [`os.yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2641)
 
   Fences
 
-  **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642):**
+  **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2641):**
 
   ```lm2
   os.gb\yield_thread()
   ```
 
-  **Implementation in header:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4539) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  **Implementation in header:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4539) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
-  Source: [gb.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-913) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617) · [gb.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-914) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  Source: [gb.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-913) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616) · [gb.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-914) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b8d5d5bcb3d52dc2).
 
@@ -4666,14 +4666,14 @@ Register a handler for an event or parameter change and remove the registration 
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError formats error text; apr_strerror converts statcode to a string with explicit byte capacity. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks are registered by name with a function, order and before/after dependencies; aHooks selects the collection to sort. |
 
-- [`os.AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
+- [`os.AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7219)
 
   Add a function to watch a particular hint.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220):**
+  **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7219):**
 
   ```lm2
   os.sdl\AddHintCallback(input_name input_callback input_userdata)
@@ -4695,7 +4695,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-317)
 
-  Source: [SDL_hints.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4996) · [LMX adapter: os.lm2:7209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7209) · [SDL_hints.h:5015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5015) · [LMX adapter: os.lm2:7209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7209)
+  Source: [SDL_hints.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4996) · [LMX adapter: os.lm2:7208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7208) · [SDL_hints.h:5015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5015) · [LMX adapter: os.lm2:7208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cae20e06e2905e).
 
@@ -4703,13 +4703,13 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
+- [`os.GetHint`](../../docs/core_catalog/bindings/os.lm2#L7002)
 
   Get the value of a hint.
 
   **Result:** the string value of a hint or NULL if the hint isn't set.
 
-  **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003):**
+  **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7002):**
 
   ```lm2
   os.sdl\GetHint(input_name)
@@ -4729,7 +4729,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-258)
 
-  Source: [SDL_hints.h:4942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4942) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988) · [SDL_hints.h:4955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4955) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988)
+  Source: [SDL_hints.h:4942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4942) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987) · [SDL_hints.h:4955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4955) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94be8a349b936058).
 
@@ -4737,14 +4737,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
+- [`os.GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7329)
 
   Get the boolean value of a hint variable.
 
   **Result:** the boolean value of a hint or the provided default value if the
   hint does not exist.
 
-  **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330):**
+  **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7329):**
 
   ```lm2
   os.sdl\GetHintBoolean(input_name input_default_value)
@@ -4778,7 +4778,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-311)
 
-  Source: [SDL_hints.h:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4957) · [LMX adapter: os.lm2:7321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7321) · [SDL_hints.h:4972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4972) · [LMX adapter: os.lm2:7321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7321)
+  Source: [SDL_hints.h:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4957) · [LMX adapter: os.lm2:7320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7320) · [SDL_hints.h:4972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4972) · [LMX adapter: os.lm2:7320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a023738841552e12).
 
@@ -4786,11 +4786,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
+- [`os.RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7232)
 
   Remove a function watching a particular hint.
 
-  **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233):**
+  **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7232):**
 
   ```lm2
   os.sdl\RemoveHintCallback(input_name input_callback input_userdata)
@@ -4809,7 +4809,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-374)
 
-  Source: [SDL_hints.h:5017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5017) · [LMX adapter: os.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7224) · [SDL_hints.h:5031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5031) · [LMX adapter: os.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7224)
+  Source: [SDL_hints.h:5017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5017) · [LMX adapter: os.lm2:7223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7223) · [SDL_hints.h:5031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-5031) · [LMX adapter: os.lm2:7223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10db4ea264fc1277).
 
@@ -4817,14 +4817,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
+- [`os.ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7038)
 
   Reset a hint to the default value.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039):**
+  **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7038):**
 
   ```lm2
   os.sdl\ResetHint(input_name)
@@ -4848,7 +4848,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-166)
 
-  Source: [SDL_hints.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4907) · [LMX adapter: os.lm2:7032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7032) · [SDL_hints.h:4925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4925) · [LMX adapter: os.lm2:7032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7032)
+  Source: [SDL_hints.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4907) · [LMX adapter: os.lm2:7031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7031) · [SDL_hints.h:4925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4925) · [LMX adapter: os.lm2:7031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32657fa205e68ea7).
 
@@ -4856,11 +4856,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
+- [`os.ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7898)
 
   Reset all hints to the default values.
 
-  **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899):**
+  **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7898):**
 
   ```lm2
   os.sdl\ResetHints()
@@ -4883,7 +4883,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-248)
 
-  Source: [SDL_hints.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4927) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_hints.h:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4940) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_hints.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4927) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_hints.h:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4940) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d02cc445f8f2bc4).
 
@@ -4936,13 +4936,13 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
+- [`os.SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7474)
 
   Set the SDL error message for the current thread.
 
   **Result:** false.
 
-  **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475):**
+  **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7474):**
 
   ```lm2
   os.sdl\SetErrorV(input_fmt input_ap)
@@ -4965,7 +4965,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_error.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-40)
 
-  Source: [SDL_error.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-91) · [LMX adapter: os.lm2:7466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7466) · [SDL_error.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-108) · [LMX adapter: os.lm2:7466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7466)
+  Source: [SDL_error.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-91) · [LMX adapter: os.lm2:7465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7465) · [SDL_error.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-108) · [LMX adapter: os.lm2:7465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b7b6140197a0c24).
 
@@ -4973,14 +4973,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
+- [`os.SetHint`](../../docs/core_catalog/bindings/os.lm2#L7056)
 
   Set a hint with normal priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057):**
+  **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7056):**
 
   ```lm2
   os.sdl\SetHint(input_name input_value)
@@ -5005,7 +5005,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [SDL_hints.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-253)
 
-  Source: [SDL_hints.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4885) · [LMX adapter: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7043) · [SDL_hints.h:4905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4905) · [LMX adapter: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7043)
+  Source: [SDL_hints.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4885) · [LMX adapter: os.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7042) · [SDL_hints.h:4905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=en#line-4905) · [LMX adapter: os.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61d44efcce78c66a).
 
@@ -5013,11 +5013,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
+- [`os.hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1883)
 
   Print all of the information about the current hook. This is used for debugging purposes.
 
-  **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884):**
+  **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1883):**
 
   ```lm2
   os.apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -5025,7 +5025,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-286)
 
-  Source: [apr_hooks.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-337) · [LMX adapter: os.lm2:1876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1876) · [apr_hooks.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-344) · [LMX adapter: os.lm2:1876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1876)
+  Source: [apr_hooks.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-337) · [LMX adapter: os.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1875) · [apr_hooks.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-344) · [LMX adapter: os.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2798b17fcef3bf4).
 
@@ -5033,11 +5033,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
+- [`os.hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1950)
 
   Remove all currently registered functions.
 
-  **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951):**
+  **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1950):**
 
   ```lm2
   os.apr_util\hook_deregister_all()
@@ -5045,7 +5045,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-266)
 
-  Source: [apr_hooks.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-348) · [LMX adapter: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946) · [apr_hooks.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-351) · [LMX adapter: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946)
+  Source: [apr_hooks.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-348) · [LMX adapter: os.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1945) · [apr_hooks.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-351) · [LMX adapter: os.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bad3f18a02484903).
 
@@ -5053,11 +5053,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
+- [`os.hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1956)
 
   Sort all of the registered functions for a given hook.
 
-  **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957):**
+  **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1956):**
 
   ```lm2
   os.apr_util\hook_sort_all()
@@ -5065,7 +5065,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-244)
 
-  Source: [apr_hooks.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-332) · [LMX adapter: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946) · [apr_hooks.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-335) · [LMX adapter: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946)
+  Source: [apr_hooks.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-332) · [LMX adapter: os.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1945) · [apr_hooks.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-335) · [LMX adapter: os.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f57e94f41348b69).
 
@@ -5073,11 +5073,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
+- [`os.hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1906)
 
   Register a hook function to be sorted.
 
-  **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907):**
+  **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1906):**
 
   ```lm2
   os.apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -5085,7 +5085,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-229)
 
-  Source: [apr_hooks.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-325) · [LMX adapter: os.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1900) · [apr_hooks.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-330) · [LMX adapter: os.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1900)
+  Source: [apr_hooks.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-325) · [LMX adapter: os.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1899) · [apr_hooks.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-330) · [LMX adapter: os.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_140d5b89a8157590).
 
@@ -5093,11 +5093,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
+- [`os.optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1870)
 
   Function to implement the APR_OPTIONAL_HOOK Macro
 
-  **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871):**
+  **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1870):**
 
   ```lm2
   os.apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -5112,7 +5112,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-339)
 
-  Source: [apr_optional_hooks.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-35) · [LMX adapter: os.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1857) · [apr_optional_hooks.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-48) · [LMX adapter: os.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1857)
+  Source: [apr_optional_hooks.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-35) · [LMX adapter: os.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1856) · [apr_optional_hooks.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-48) · [LMX adapter: os.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9e37ab8e8043b221).
 
@@ -5120,11 +5120,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
+- [`os.optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1819)
 
   **Result:** the hook structure for a given hook
 
-  **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820):**
+  **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1819):**
 
   ```lm2
   os.apr_util\optional_hook_get(input_szName)
@@ -5132,7 +5132,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [apr_hooks.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-324)
 
-  Source: [apr_optional_hooks.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-69) · [LMX adapter: os.lm2:1814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1814) · [apr_optional_hooks.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-74) · [LMX adapter: os.lm2:1814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1814)
+  Source: [apr_optional_hooks.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-69) · [LMX adapter: os.lm2:1813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1813) · [apr_optional_hooks.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-74) · [LMX adapter: os.lm2:1813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_46f0e26ed0b5aefd).
 
@@ -5140,11 +5140,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
+- [`os.strerror`](../../docs/core_catalog/bindings/os.lm2#L440)
 
   Return a human readable string describing the specified error.
 
-  **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L441):**
+  **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L440):**
 
   ```lm2
   os.apr\strerror(input_statcode input_buf input_bufsize)
@@ -5152,7 +5152,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   **C implementation:** [errorcodes.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Ferrorcodes.c&lang=en#line-416)
 
-  Source: [apr_errno.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-46) · [LMX adapter: os.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-431) · [apr_errno.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-52) · [LMX adapter: os.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-431)
+  Source: [apr_errno.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-46) · [LMX adapter: os.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-430) · [apr_errno.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-52) · [LMX adapter: os.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fcd46e3fceb303d0).
 
@@ -5171,14 +5171,14 @@ Named parameters store environment values, settings and application properties.
 
 `appname`, `appversion`, `appidentifier` supply basic application metadata. For an individual property, `name` selects the key and `value` supplies its value; the getter returns the stored string.
 
-- [`os.GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
+- [`os.GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6995)
 
   Get metadata about your app.
 
   **Result:** the current value of the metadata property, or the default if it
   is not set, NULL for properties with no default.
 
-  **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996):**
+  **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6995):**
 
   ```lm2
   os.sdl\GetAppMetadataProperty(input_name)
@@ -5205,7 +5205,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-158)
 
-  Source: [SDL_init.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-479) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988) · [SDL_init.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-500) · [LMX adapter: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6988)
+  Source: [SDL_init.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-479) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987) · [SDL_init.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-500) · [LMX adapter: os.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dd0ba0b89583c9f).
 
@@ -5213,14 +5213,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
+- [`os.SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6983)
 
   Specify basic metadata about your app.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984):**
+  **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6983):**
 
   ```lm2
   os.sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
@@ -5273,7 +5273,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-123)
 
-  Source: [SDL.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-121) · [SDL_init.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-369) · [LMX adapter: os.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6973)
+  Source: [SDL.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-121) · [SDL_init.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-369) · [LMX adapter: os.lm2:6972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00cb291fde5be83f).
 
@@ -5281,9 +5281,9 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
+- [`os.SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7048)
 
-  **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049):**
+  **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7048):**
 
   ```lm2
   os.sdl\SetAppMetadataProperty(input_name input_value)
@@ -5291,7 +5291,7 @@ Named parameters store environment values, settings and application properties.
 
   **C implementation:** [SDL.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-149)
 
-  Source: [SDL_init.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-469) · [LMX adapter: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7043) · [SDL_init.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-457) · [LMX adapter: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7043)
+  Source: [SDL_init.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-469) · [LMX adapter: os.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7042) · [SDL_init.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-457) · [LMX adapter: os.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_186b0da8a461c7ac).
 
@@ -5308,14 +5308,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `flags`, `argc`, `argv`, `env` | SDL flags selects subsystems; APR app init takes argv/environment and updates parameters for platform startup. |
 | `a`, `core`, `thread` | GB affinity a holds CPU topology; core/thread selects an available hardware thread for affinity. |
 
-- [`os.Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
+- [`os.Init`](../../docs/core_catalog/bindings/os.lm2#L6941)
 
   Initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6942):**
+  **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6941):**
 
   ```lm2
   os.sdl\Init(input_flags)
@@ -5392,7 +5392,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-584)
 
-  Source: [SDL_init.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-181) · [LMX adapter: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6935) · [SDL_init.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-238) · [LMX adapter: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6935)
+  Source: [SDL_init.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-181) · [LMX adapter: os.lm2:6934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6934) · [SDL_init.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-238) · [LMX adapter: os.lm2:6934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aa61475695e0c60).
 
@@ -5400,11 +5400,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
+- [`os.Quit`](../../docs/core_catalog/bindings/os.lm2#L7892)
 
   Clean up all initialized subsystems.
 
-  **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7893):**
+  **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7892):**
 
   ```lm2
   os.sdl\Quit()
@@ -5432,7 +5432,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-705)
 
-  Source: [SDL_init.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-292) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_init.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-310) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_init.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-292) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_init.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-310) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67dc2ab451e17925).
 
@@ -5440,14 +5440,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
+- [`os.WasInit`](../../docs/core_catalog/bindings/os.lm2#L6930)
 
   Get a mask of the specified subsystems which are currently initialized.
 
   **Result:** a mask of all initialized subsystems if `flags` is 0, otherwise it
   returns the initialization status of the specified subsystems.
 
-  **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931):**
+  **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6930):**
 
   ```lm2
   os.sdl\WasInit(input_flags)
@@ -5467,7 +5467,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-675)
 
-  Source: [SDL_init.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-276) · [LMX adapter: os.lm2:6923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6923) · [SDL_init.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-290) · [LMX adapter: os.lm2:6923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6923)
+  Source: [SDL_init.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-276) · [LMX adapter: os.lm2:6922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6922) · [SDL_init.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=en#line-290) · [LMX adapter: os.lm2:6922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2714e745a6ad9e07).
 
@@ -5475,17 +5475,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
+- [`os.app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1034)
 
   Set up an application with normalized argc, argv (and optionally env) in order to deal with platform-specific oddities, such as Win32 services, code pages and signals. This must be the first function called for any APR program. See apr_initialize() if this is a library consumer of apr. Otherwise, this call is identical to apr_initialize(), and must be closed with a call to apr_terminate() at the end of program execution.
 
-  **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035):**
+  **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1034):**
 
   ```lm2
   os.apr\app_initialize(input_argc input_argv input_env)
   ```
 
-  Source: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-186) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-198) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024)
+  Source: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-186) · [LMX adapter: os.lm2:1023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1023) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-198) · [LMX adapter: os.lm2:1023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fce9271aefbeb732).
 
@@ -5493,11 +5493,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
+- [`os.initialize`](../../docs/core_catalog/bindings/os.lm2#L1409)
 
   Setup any APR internal data structures. This MUST be the first function called for any APR library. It is safe to call apr_initialize several times as long as apr_terminate() is called the same number of times. See apr_app_initialize() if this is an application, rather than a library consumer of apr.
 
-  **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1410):**
+  **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1409):**
 
   ```lm2
   os.apr\initialize()
@@ -5505,7 +5505,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation — source variants:** [netware/start.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-135) · [unix/start.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-41) · [win32/start.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-170)
 
-  Source: [apr_general.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-177) · [LMX adapter: os.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1402) · [apr_general.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-184) · [LMX adapter: os.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1402)
+  Source: [apr_general.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-177) · [LMX adapter: os.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1401) · [apr_general.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-184) · [LMX adapter: os.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec6699cedc87f849).
 
@@ -5527,21 +5527,21 @@ Creation and initialization prepare working state; reset returns it to the start
   MoreSystemsAprHashPool:
       return: int
       run:
-          Standard\assert(os.apr\initialize() = AprNative.APR_SUCCESS())
+          standard.assert(os.apr\initialize() = platform_extra_apr.APR_SUCCESS())
           pool :@os.memory\apr\apr_pool_t 0
-          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprNative.APR_SUCCESS())
+          standard.assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = platform_extra_apr.APR_SUCCESS())
           settings :@seq.apr\apr_hash_t seq.apr\hash_make(pool)
-          Standard\assert(settings != 0)
-          seq.apr\hash_set(settings "host" AprNative.APR_HASH_KEY_STRING() "localhost")
-          seq.apr\hash_set(settings "port" AprNative.APR_HASH_KEY_STRING() "8080")
-          Standard\assert(seq.apr\hash_count(settings) = 2)
-          port :@char seq.apr\hash_get(settings "port" AprNative.APR_HASH_KEY_STRING())
-          Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
-          seq.apr\hash_set(settings "host" AprNative.APR_HASH_KEY_STRING() 0)
-          Standard\assert(seq.apr\hash_count(settings) = 1 && seq.apr\hash_get(settings "host" AprNative.APR_HASH_KEY_STRING()) = 0)
+          standard.assert(settings != 0)
+          seq.apr\hash_set(settings "host" platform_extra_apr.APR_HASH_KEY_STRING() "localhost")
+          seq.apr\hash_set(settings "port" platform_extra_apr.APR_HASH_KEY_STRING() "8080")
+          standard.assert(seq.apr\hash_count(settings) = 2)
+          port :@char seq.apr\hash_get(settings "port" platform_extra_apr.APR_HASH_KEY_STRING())
+          standard.assert(port != 0 && standard.strcmp(port "8080") = 0)
+          seq.apr\hash_set(settings "host" platform_extra_apr.APR_HASH_KEY_STRING() 0)
+          standard.assert(seq.apr\hash_count(settings) = 1 && seq.apr\hash_get(settings "host" platform_extra_apr.APR_HASH_KEY_STRING()) = 0)
           os.memory\apr\pool_destroy(pool)
           os.apr\terminate()
-          Standard\puts("APR settings: port=8080; host removed")
+          standard.puts("APR settings: port=8080; host removed")
           return: 0
   ```
 
@@ -5549,11 +5549,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=en&ref=main#line-1)
 
-- [`os.terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
+- [`os.terminate`](../../docs/core_catalog/bindings/os.lm2#L1429)
 
   Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
 
-  **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1430):**
+  **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1429):**
 
   ```lm2
   os.apr\terminate()
@@ -5568,7 +5568,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation — source variants:** [netware/start.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-173) · [unix/start.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-76) · [win32/start.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-216)
 
-  Source: [apr_general.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-202) · [LMX adapter: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422) · [apr_general.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-213) · [LMX adapter: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422)
+  Source: [apr_general.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-202) · [LMX adapter: os.lm2:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1421) · [apr_general.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-213) · [LMX adapter: os.lm2:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e088ee009e819d70).
 
@@ -5576,11 +5576,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
+- [`os.terminate2`](../../docs/core_catalog/bindings/os.lm2#L1438)
 
   Tear down any APR internal data structures which aren't torn down automatically, same as apr_terminate() An APR program must call either the apr_terminate() or apr_terminate2 function once it it has finished using APR services. The APR developers suggest using `atexit`(apr_terminate) to ensure this is done. apr_terminate2 exists to allow non-c language apps to tear down apr, while apr_terminate() is recommended from c language applications.
 
-  **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439):**
+  **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1438):**
 
   ```lm2
   os.apr\terminate2()
@@ -5588,7 +5588,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation — source variants:** [netware/start.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-200) · [unix/start.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-86) · [win32/start.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-229)
 
-  Source: [apr_general.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-215) · [LMX adapter: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422) · [apr_general.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-224) · [LMX adapter: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422)
+  Source: [apr_general.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-215) · [LMX adapter: os.lm2:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1421) · [apr_general.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-224) · [LMX adapter: os.lm2:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0e010497c34f7c33).
 
@@ -5596,19 +5596,19 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
+- [`os.affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2657)
 
   IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
 
-  **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658):**
+  **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2657):**
 
   ```lm2
   os.gb\affinity_init(input_a)
   ```
 
-  **Implementation in header — source variants:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4951) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5027) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5085) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  **Implementation in header — source variants:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4951) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5027) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5085) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646)
 
-  Source: [gb.h:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5081) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1049) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  Source: [gb.h:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5081) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646) · [gb.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1049) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1322e1ba75833e44).
 
@@ -5616,17 +5616,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
+- [`os.affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2392)
 
-  **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393):**
+  **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2392):**
 
   ```lm2
   os.gb\affinity_set(input_a input_core input_thread)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5005) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5059) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5155) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
+  **Implementation in header — source variants:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5005) · [LMX adapter: os.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2384) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5059) · [LMX adapter: os.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2384) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5155) · [LMX adapter: os.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2384)
 
-  Source: [gb.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1051) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
+  Source: [gb.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1051) · [LMX adapter: os.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5eef3bb6c109d34).
 
@@ -5634,17 +5634,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
+- [`os.affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2379)
 
-  **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380):**
+  **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2379):**
 
   ```lm2
   os.gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5021) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5075) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5159) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373)
+  **Implementation in header — source variants:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5021) · [LMX adapter: os.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2372) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5075) · [LMX adapter: os.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2372) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5159) · [LMX adapter: os.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2372)
 
-  Source: [gb.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1052) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373)
+  Source: [gb.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1052) · [LMX adapter: os.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3fc1e303bcbf1768).
 
@@ -5658,11 +5658,11 @@ LDAP provides access to a directory such as an organisation’s address book. Pr
 
 You can now read or change connection options. The `option` number determines the value type. When writing, `invalue` points to the new value. When reading, `outvalue` points to its destination. Details returned through `result_err` remain valid for the lifetime of `pool`.
 
-- [`os.apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
+- [`os.apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L66)
 
   Reads an LDAP session option into caller-provided storage.
 
-  **Call shape [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67):**
+  **Call shape [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L66):**
 
   ```lm2
   os.apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
@@ -5691,11 +5691,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
+- [`os.apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L101)
 
   Reports the LDAP toolkit in the reason field of the returned record.
 
-  **Call shape [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102):**
+  **Call shape [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L101):**
 
   ```lm2
   os.apr_util\ldap_info(input_pool input_result_err)
@@ -5721,11 +5721,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
+- [`os.apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L54)
 
   Initializes an LDAP connection handle for the given host, port and security mode.
 
-  **Call shape [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55):**
+  **Call shape [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L54):**
 
   ```lm2
   os.apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
@@ -5752,11 +5752,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
+- [`os.apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L74)
 
   Initializes the lock that protects the table of credentials for following LDAP referrals.
 
-  **Call shape [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75):**
+  **Call shape [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L74):**
 
   ```lm2
   os.apr_util\ldap_rebind_init(input_pool)
@@ -5782,11 +5782,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
+- [`os.apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L113)
 
   Sets the selected LDAP session option.
 
-  **Call shape [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114):**
+  **Call shape [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L113):**
 
   ```lm2
   os.apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
@@ -5813,11 +5813,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
+- [`os.apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L81)
 
   Releases resources allocated by the secure LDAP initializer.
 
-  **Call shape [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82):**
+  **Call shape [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L81):**
 
   ```lm2
   os.apr_util\ldap_ssl_deinit()
@@ -5842,11 +5842,11 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
+- [`os.apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L92)
 
   Initializes secure LDAP connections using the specified certificate settings.
 
-  **Call shape [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93):**
+  **Call shape [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L92):**
 
   ```lm2
   os.apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
@@ -5881,11 +5881,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `sl`, `p`, `to` | Sl is the skiplist; init creates it in pool p, and preheight takes integer to. |
 | `XXX1`, `XXX2`, `myfree` | XXX1/XXX2 are APR comparator functions for element order and lookup; myfree is called for a released element. |
 
-- [`os.skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
+- [`os.skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L696)
 
   Remove each element from the skip list.
 
-  **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697):**
+  **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L696):**
 
   ```lm2
   os.apr\skiplist_destroy(input_sl input_myfree)
@@ -5893,7 +5893,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-825)
 
-  Source: [apr_skiplist.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-312) · [LMX adapter: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690) · [apr_skiplist.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-317) · [LMX adapter: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690)
+  Source: [apr_skiplist.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-312) · [LMX adapter: os.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-689) · [apr_skiplist.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-317) · [LMX adapter: os.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a05e3436021b76ad).
 
@@ -5901,11 +5901,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
+- [`os.skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1251)
 
   Allocate a new skip list Unlike most APR functions, a pool is optional. If no pool is provided, the C standard library heap functions will be used instead.
 
-  **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252):**
+  **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1251):**
 
   ```lm2
   os.apr\skiplist_init(input_sl input_p)
@@ -5913,7 +5913,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-239)
 
-  Source: [apr_skiplist.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-90) · [LMX adapter: os.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1243) · [apr_skiplist.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-97) · [LMX adapter: os.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1243)
+  Source: [apr_skiplist.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-90) · [LMX adapter: os.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1242) · [apr_skiplist.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-97) · [LMX adapter: os.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21ca28a32df250ae).
 
@@ -5921,11 +5921,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
+- [`os.skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L671)
 
   Set the comparison functions to be used for searching the skip list. If existing comparison functions are being replaced, the index will be replaced during this call. That is a potentially expensive operation.
 
-  **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672):**
+  **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L671):**
 
   ```lm2
   os.apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
@@ -5933,7 +5933,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-258)
 
-  Source: [apr_skiplist.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-99) · [LMX adapter: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654) · [apr_skiplist.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-109) · [LMX adapter: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654)
+  Source: [apr_skiplist.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-99) · [LMX adapter: os.lm2:653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-653) · [apr_skiplist.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-109) · [LMX adapter: os.lm2:653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d4d62e9ce62635d9).
 
@@ -5941,11 +5941,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
+- [`os.skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L717)
 
   Set a predefined maximum height for the skip list.
 
-  **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718):**
+  **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L717):**
 
   ```lm2
   os.apr\skiplist_set_preheight(input_sl input_to)
@@ -5975,7 +5975,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-815)
 
-  Source: [apr_skiplist.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-352) · [LMX adapter: os.lm2:709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-709) · [apr_skiplist.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-366) · [LMX adapter: os.lm2:709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-709)
+  Source: [apr_skiplist.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-352) · [LMX adapter: os.lm2:708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-708) · [apr_skiplist.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-366) · [LMX adapter: os.lm2:708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b22f932a198d4d51).
 
@@ -5989,9 +5989,9 @@ Supporting functions compare and convert textual values.
 
 `a` is the gbAffinity whose resources are released by gb_affinity_destroy.
 
-- [`os.affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
+- [`os.affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2650)
 
-  **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651):**
+  **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2650):**
 
   ```lm2
   os.gb\affinity_destroy(input_a)
@@ -6010,9 +6010,9 @@ Supporting functions compare and convert textual values.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `affinity_destroy`.
 
-  **Implementation in header — source variants:** [gb.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5000) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5055) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5151) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  **Implementation in header — source variants:** [gb.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5000) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646) · [gb.h:5055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5055) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646) · [gb.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5151) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646)
 
-  Source: [gb.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1050) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  Source: [gb.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1050) · [LMX adapter: os.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2f9649307cb2c4d9).
 
@@ -6026,9 +6026,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `mask` is a 64-bit integer; the result is its number of set bits.
 
-- [`os.count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
+- [`os.count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2792)
 
-  **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793):**
+  **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2792):**
 
   ```lm2
   os.gb\count_set_bits(input_mask)
@@ -6049,9 +6049,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   Calling `run` yields a `isize` value that another method of the same input type can receive.
 
-  **Implementation in header:** [gb.h:9020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9020) · [LMX adapter: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2788)
+  **Implementation in header:** [gb.h:9020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9020) · [LMX adapter: os.lm2:2787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2787)
 
-  Source: [gb.h:2157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2157) · [LMX adapter: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2788)
+  Source: [gb.h:2157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2157) · [LMX adapter: os.lm2:2787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4d253ce1e719ffe9).
 
@@ -6065,9 +6065,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 `s` is a gbScratchMemory; `start` and `size` supply an external memory region and its byte length for the scratch allocator.
 
-- [`os.scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
+- [`os.scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2551)
 
-  **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552):**
+  **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2551):**
 
   ```lm2
   os.gb\scratch_memory_init(input_s input_start input_size)
@@ -6086,9 +6086,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [gb.h:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5699) · [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2543)
+  **Implementation in header:** [gb.h:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5699) · [LMX adapter: os.lm2:2542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2542)
 
-  Source: [gb.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1283) · [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2543)
+  Source: [gb.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1283) · [LMX adapter: os.lm2:2542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_383a53f98977704b).
 
@@ -6102,9 +6102,9 @@ Queries return properties of the current platform, devices and available instruc
 
 `modes` is an output gbVideoMode array, and `max_mode_count` is its element capacity. Get_fullscreen_modes returns the number of written modes; get_desktop takes no arguments and returns the desktop mode.
 
-- [`os.video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
+- [`os.video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2599)
 
-  **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600):**
+  **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2599):**
 
   ```lm2
   os.gb\video_mode_get_desktop()
@@ -6124,9 +6124,9 @@ Queries return properties of the current platform, devices and available instruc
 
   Calling `run` yields a `gbVideoMode` value that another method of the same input type can receive.
 
-  **Implementation in header — source variants:** [gb.h:9941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9941) · [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595) · [gb.h:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10728) · [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595)
+  **Implementation in header — source variants:** [gb.h:9941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9941) · [LMX adapter: os.lm2:2594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2594) · [gb.h:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10728) · [LMX adapter: os.lm2:2594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2594)
 
-  Source: [gb.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2497) · [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595)
+  Source: [gb.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2497) · [LMX adapter: os.lm2:2594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8279e7a9a52a15c4).
 
@@ -6134,17 +6134,17 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
+- [`os.video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2563)
 
-  **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564):**
+  **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2563):**
 
   ```lm2
   os.gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
-  **Implementation in header — source variants:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9947) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10736) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
+  **Implementation in header — source variants:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9947) · [LMX adapter: os.lm2:2556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2556) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10736) · [LMX adapter: os.lm2:2556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2556)
 
-  Source: [gb.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2498) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
+  Source: [gb.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2498) · [LMX adapter: os.lm2:2556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_977c0a6eaee9a684).
 
@@ -6356,11 +6356,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
+- [`os.LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7357)
 
   Log a message with the specified category and priority.
 
-  **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358):**
+  **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7357):**
 
   ```lm2
   os.sdl\LogMessageV(input_category input_priority input_fmt input_ap)
@@ -6387,7 +6387,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-587)
 
-  Source: [SDL_log.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-444) · [LMX adapter: os.lm2:7347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7347) · [SDL_log.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-466) · [LMX adapter: os.lm2:7347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7347)
+  Source: [SDL_log.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-444) · [LMX adapter: os.lm2:7346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7346) · [SDL_log.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-466) · [LMX adapter: os.lm2:7346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07e152253befec32).
 
@@ -6508,7 +6508,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
+- [`os.GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7625)
 
   Get the number of logical CPU cores available.
 
@@ -6516,7 +6516,7 @@ A category and priority characterize a log entry; an error message describes the
   technologies such as hyperthreading, the number of logical cores
   may be more than the number of physical cores.
 
-  **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626):**
+  **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7625):**
 
   ```lm2
   os.sdl\GetNumLogicalCPUCores()
@@ -6544,7 +6544,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_cpuinfo.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-633)
 
-  Source: [SDL_cpuinfo.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-62) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604) · [SDL_cpuinfo.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-73) · [LMX adapter: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7604)
+  Source: [SDL_cpuinfo.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-62) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603) · [SDL_cpuinfo.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=en#line-73) · [LMX adapter: os.lm2:7603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d9cdddf02e8d36c).
 
@@ -6552,13 +6552,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
+- [`os.GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7079)
 
   Get the priority of a particular log category.
 
   **Result:** the SDL_LogPriority for the requested category.
 
-  **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080):**
+  **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7079):**
 
   ```lm2
   os.sdl\GetLogPriority(input_category)
@@ -6577,7 +6577,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-238)
 
-  Source: [SDL_log.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-174) · [LMX adapter: os.lm2:7073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7073) · [SDL_log.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-186) · [LMX adapter: os.lm2:7073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7073)
+  Source: [SDL_log.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-174) · [LMX adapter: os.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7072) · [SDL_log.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-186) · [LMX adapter: os.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab35f1945c1cf10).
 
@@ -6585,11 +6585,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os.SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7341)
 
   Set the priority of a particular log category.
 
-  **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342):**
+  **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7341):**
 
   ```lm2
   os.sdl\SetLogPriority(input_category input_priority)
@@ -6610,7 +6610,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-206)
 
-  Source: [SDL_log.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-158) · [LMX adapter: os.lm2:7335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7335) · [SDL_log.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-172) · [LMX adapter: os.lm2:7335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7335)
+  Source: [SDL_log.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-158) · [LMX adapter: os.lm2:7334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7334) · [SDL_log.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-172) · [LMX adapter: os.lm2:7334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9a339abddbdc0d).
 
@@ -6618,14 +6618,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
+- [`os.SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7120)
 
   Set the text prepended to log messages of a given priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121):**
+  **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7120):**
 
   ```lm2
   os.sdl\SetLogPriorityPrefix(input_priority input_prefix)
@@ -6652,7 +6652,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-464)
 
-  Source: [SDL_log.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-202) · [LMX adapter: os.lm2:7112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7112) · [SDL_log.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-225) · [LMX adapter: os.lm2:7112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7112)
+  Source: [SDL_log.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-202) · [LMX adapter: os.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7111) · [SDL_log.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-225) · [LMX adapter: os.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4227a432913277).
 
@@ -6660,13 +6660,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
+- [`os.ClearError`](../../docs/core_catalog/bindings/os.lm2#L7656)
 
   Clear any previous error message for this thread.
 
   **Result:** true.
 
-  **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657):**
+  **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7656):**
 
   ```lm2
   os.sdl\ClearError()
@@ -6686,7 +6686,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_error.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-102)
 
-  Source: [SDL_error.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-160) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_error.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-172) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_error.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-160) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_error.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-172) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee181ac0f24ca426).
 
@@ -6694,7 +6694,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
+- [`os.GetError`](../../docs/core_catalog/bindings/os.lm2#L7593)
 
   Retrieve a message about the last error that occurred on the current thread.
 
@@ -6702,7 +6702,7 @@ A category and priority characterize a log entry; an error message describes the
   or an empty string if there hasn't been an error message set since
   the last call to SDL_ClearError().
 
-  **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7594):**
+  **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7593):**
 
   ```lm2
   os.sdl\GetError()
@@ -6742,7 +6742,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_error.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-83)
 
-  Source: [SDL_error.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-123) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563) · [SDL_error.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-158) · [LMX adapter: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7563)
+  Source: [SDL_error.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-123) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562) · [SDL_error.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-158) · [LMX adapter: os.lm2:7562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58a362bedd3f6501).
 
@@ -6788,13 +6788,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
+- [`os.OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7796)
 
   Set an error indicating that memory allocation failed.
 
   **Result:** false.
 
-  **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797):**
+  **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7796):**
 
   ```lm2
   os.sdl\OutOfMemory()
@@ -6813,7 +6813,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_error.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-113)
 
-  Source: [SDL_error.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-110) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650) · [SDL_error.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-121) · [LMX adapter: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7650)
+  Source: [SDL_error.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-110) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649) · [SDL_error.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=en#line-121) · [LMX adapter: os.lm2:7649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0751845f66631d7a).
 
@@ -6821,14 +6821,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
+- [`os.GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7538)
 
   Get the default log output function.
 
   **Result:** the default log output callback. It should be called with NULL for
   the userdata argument.
 
-  **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539):**
+  **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7538):**
 
   ```lm2
   os.sdl\GetDefaultLogOutputFunction()
@@ -6848,7 +6848,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-812)
 
-  Source: [SDL_log.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-487) · [LMX adapter: os.lm2:7532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7532) · [SDL_log.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-500) · [LMX adapter: os.lm2:7532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7532)
+  Source: [SDL_log.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-487) · [LMX adapter: os.lm2:7531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7531) · [SDL_log.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-500) · [LMX adapter: os.lm2:7531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98b82d2ba78262eb).
 
@@ -6856,11 +6856,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
+- [`os.GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7460)
 
   Get the current log output function.
 
-  **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461):**
+  **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7460):**
 
   ```lm2
   os.sdl\GetLogOutputFunction(input_callback input_userdata)
@@ -6880,7 +6880,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-817)
 
-  Source: [SDL_log.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-502) · [LMX adapter: os.lm2:7454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7454) · [SDL_log.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-517) · [LMX adapter: os.lm2:7454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7454)
+  Source: [SDL_log.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-502) · [LMX adapter: os.lm2:7453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7453) · [SDL_log.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-517) · [LMX adapter: os.lm2:7453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49dc98dcd21b67e).
 
@@ -6888,11 +6888,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
+- [`os.ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7904)
 
   Reset all priorities to default.
 
-  **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905):**
+  **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7904):**
 
   ```lm2
   os.sdl\ResetLogPriorities()
@@ -6914,7 +6914,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-376)
 
-  Source: [SDL_log.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-188) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840) · [SDL_log.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-200) · [LMX adapter: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7840)
+  Source: [SDL_log.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-188) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839) · [SDL_log.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-200) · [LMX adapter: os.lm2:7839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d24cc31ddcd3450).
 
@@ -6922,11 +6922,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
+- [`os.SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7106)
 
   Replace the default log output function with one of your own.
 
-  **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107):**
+  **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7106):**
 
   ```lm2
   os.sdl\SetLogOutputFunction(input_callback input_userdata)
@@ -6946,7 +6946,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-831)
 
-  Source: [SDL_log.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-519) · [LMX adapter: os.lm2:7100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7100) · [SDL_log.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-532) · [LMX adapter: os.lm2:7100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7100)
+  Source: [SDL_log.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-519) · [LMX adapter: os.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7099) · [SDL_log.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-532) · [LMX adapter: os.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-7099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b05f6f68c14bc14).
 
@@ -6954,11 +6954,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
+- [`os.SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6967)
 
   Set the priority of all log categories.
 
-  **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968):**
+  **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6967):**
 
   ```lm2
   os.sdl\SetLogPriorities(input_priority)
@@ -6978,7 +6978,7 @@ A category and priority characterize a log entry; an error message describes the
 
   **C implementation:** [SDL_log.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-190)
 
-  Source: [SDL_log.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-144) · [LMX adapter: os.lm2:6963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6963) · [SDL_log.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-156) · [LMX adapter: os.lm2:6963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6963)
+  Source: [SDL_log.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-144) · [LMX adapter: os.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6962) · [SDL_log.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=en#line-156) · [LMX adapter: os.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e94b0f8a8ae2ac9).
 
@@ -6999,9 +6999,9 @@ Methods transform values, addresses and memory ranges used by system services.
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap takes integer i; key_state_update takes the new press state. The assert handler takes a condition, location and message. |
 | `vm` | The gb virtual-memory region to purge or trim. `lead_size` and `size` give the retained region’s offset and size in bytes. |
 
-- [`os.dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
+- [`os.dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1894)
 
-  **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895):**
+  **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1894):**
 
   ```lm2
   os.apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -7009,7 +7009,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [apr_hooks.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-384)
 
-  Source: [apr_optional.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-60) · [LMX adapter: os.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1889) · [apr_optional.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-61) · [LMX adapter: os.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1889)
+  Source: [apr_optional.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-60) · [LMX adapter: os.lm2:1888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1888) · [apr_optional.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-61) · [LMX adapter: os.lm2:1888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f8d951be2bf15aaa).
 
@@ -7017,11 +7017,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
+- [`os.dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1829)
 
   Private function! DO NOT USE!
 
-  **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830):**
+  **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1829):**
 
   ```lm2
   os.apr_util\dynamic_fn_retrieve(input_szName)
@@ -7029,7 +7029,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [apr_hooks.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-373)
 
-  Source: [apr_optional.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-75) · [LMX adapter: os.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1824) · [apr_optional.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-78) · [LMX adapter: os.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1824)
+  Source: [apr_optional.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-75) · [LMX adapter: os.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1823) · [apr_optional.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-78) · [LMX adapter: os.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_574657af30eabda2).
 
@@ -7037,11 +7037,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
+- [`os.generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1388)
 
   Generate random bytes.
 
-  **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389):**
+  **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1388):**
 
   ```lm2
   os.apr\generate_random_bytes(input_buf input_length)
@@ -7061,7 +7061,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation — source variants:** [netware/rand.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Frand.c&lang=en#line-59) · [unix/rand.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-112) · [win32/rand.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=en#line-26)
 
-  Source: [apr_general.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-236) · [LMX adapter: os.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1381) · [apr_general.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-241) · [LMX adapter: os.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1381)
+  Source: [apr_general.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-236) · [LMX adapter: os.lm2:1380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1380) · [apr_general.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-241) · [LMX adapter: os.lm2:1380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83f41cb3509e3af4).
 
@@ -7069,17 +7069,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
+- [`os.align_forward`](../../docs/core_catalog/bindings/os.lm2#L2321)
 
-  **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322):**
+  **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2321):**
 
   ```lm2
   os.gb\align_forward(input_ptr input_alignment)
   ```
 
-  **Implementation in header:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3638) · [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
+  **Implementation in header:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3638) · [LMX adapter: os.lm2:2314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2314)
 
-  Source: [gb.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-801) · [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
+  Source: [gb.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-801) · [LMX adapter: os.lm2:2314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d481e00ef323b37).
 
@@ -7101,19 +7101,19 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
+- [`os.binary_search`](../../docs/core_catalog/bindings/os.lm2#L2222)
 
   Returns index or -1 if not found
 
-  **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223):**
+  **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2222):**
 
   ```lm2
   os.gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
-  **Implementation in header:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5954) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
+  **Implementation in header:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5954) · [LMX adapter: os.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2209)
 
-  Source: [gb.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1336) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210) · [gb.h:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1338) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
+  Source: [gb.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1336) · [LMX adapter: os.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2209) · [gb.h:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1338) · [LMX adapter: os.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1663dc2275477d1).
 
@@ -7121,19 +7121,19 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
+- [`os.default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2239)
 
   Use this if you don't need a "fancy" resize allocation
 
-  **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240):**
+  **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2239):**
 
   ```lm2
   os.gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
-  **Implementation in header:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4057) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
+  **Implementation in header:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4057) · [LMX adapter: os.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2227)
 
-  Source: [gb.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1137) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228) · [gb.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1138) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
+  Source: [gb.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1137) · [LMX adapter: os.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2227) · [gb.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1138) · [LMX adapter: os.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2c2bc6dfc6efea98).
 
@@ -7141,11 +7141,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
+- [`os.dll_load`](../../docs/core_catalog/bindings/os.lm2#L2074)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075):**
+  **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2074):**
 
   ```lm2
   os.gb\dll_load(input_filepath)
@@ -7158,9 +7158,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   </details>
 
-  **Implementation in header — source variants:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8657) · [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8665) · [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069)
+  **Implementation in header — source variants:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8657) · [LMX adapter: os.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2068) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8665) · [LMX adapter: os.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2068)
 
-  Source: [gb.h:8649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8649) · [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069) · [gb.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2107) · [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069)
+  Source: [gb.h:8649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8649) · [LMX adapter: os.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2068) · [gb.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2107) · [LMX adapter: os.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d88fd549525bfec7).
 
@@ -7168,17 +7168,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
+- [`os.dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2111)
 
-  **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112):**
+  **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2111):**
 
   ```lm2
   os.gb\dll_unload(input_dll)
   ```
 
-  **Implementation in header — source variants:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8660) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8670) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
+  **Implementation in header — source variants:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8660) · [LMX adapter: os.lm2:2107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2107) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8670) · [LMX adapter: os.lm2:2107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2107)
 
-  Source: [gb.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2108) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
+  Source: [gb.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2108) · [LMX adapter: os.lm2:2107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12a355d78bdb9ef9).
 
@@ -7186,17 +7186,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
+- [`os.endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2747)
 
-  **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748):**
+  **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2747):**
 
   ```lm2
   os.gb\endian_swap16(input_i)
   ```
 
-  **Implementation in header:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9003) · [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
+  **Implementation in header:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9003) · [LMX adapter: os.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2742)
 
-  Source: [gb.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2153) · [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
+  Source: [gb.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2153) · [LMX adapter: os.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d61f29f29effb59).
 
@@ -7204,17 +7204,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
+- [`os.endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2765)
 
-  **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766):**
+  **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2765):**
 
   ```lm2
   os.gb\endian_swap32(input_i)
   ```
 
-  **Implementation in header:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9007) · [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
+  **Implementation in header:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9007) · [LMX adapter: os.lm2:2760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2760)
 
-  Source: [gb.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2154) · [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
+  Source: [gb.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2154) · [LMX adapter: os.lm2:2760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2760)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d8fdf168ab829d34).
 
@@ -7222,17 +7222,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
+- [`os.endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2783)
 
-  **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784):**
+  **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2783):**
 
   ```lm2
   os.gb\endian_swap64(input_i)
   ```
 
-  **Implementation in header:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9012) · [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
+  **Implementation in header:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9012) · [LMX adapter: os.lm2:2778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2778)
 
-  Source: [gb.h:2155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2155) · [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
+  Source: [gb.h:2155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2155) · [LMX adapter: os.lm2:2778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8093d770ed9a73c).
 
@@ -7240,17 +7240,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
+- [`os.key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2403)
 
-  **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404):**
+  **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2403):**
 
   ```lm2
   os.gb\key_state_update(input_s input_is_down)
   ```
 
-  **Implementation in header:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9042) · [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
+  **Implementation in header:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9042) · [LMX adapter: os.lm2:2397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2397)
 
-  Source: [gb.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2314) · [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
+  Source: [gb.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2314) · [LMX adapter: os.lm2:2397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b5564f03bb198ed).
 
@@ -7258,17 +7258,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
+- [`os.lfence`](../../docs/core_catalog/bindings/os.lm2#L2620)
 
-  **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2621):**
+  **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2620):**
 
   ```lm2
   os.gb\lfence()
   ```
 
-  **Implementation in header:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4575) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  **Implementation in header:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4575) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
-  Source: [gb.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-917) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  Source: [gb.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-917) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_acc12f29d47aa774).
 
@@ -7276,17 +7276,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
+- [`os.mfence`](../../docs/core_catalog/bindings/os.lm2#L2625)
 
-  **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2626):**
+  **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2625):**
 
   ```lm2
   os.gb\mfence()
   ```
 
-  **Implementation in header:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4551) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  **Implementation in header:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4551) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
-  Source: [gb.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-915) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  Source: [gb.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-915) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5efe38b7599bceb1).
 
@@ -7294,17 +7294,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
+- [`os.pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2332)
 
-  **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333):**
+  **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2332):**
 
   ```lm2
   os.gb\pointer_add(input_ptr input_bytes)
   ```
 
-  **Implementation in header:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3649) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  **Implementation in header:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3649) · [LMX adapter: os.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2325)
 
-  Source: [gb.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-803) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  Source: [gb.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-803) · [LMX adapter: os.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7563bd2cbe8228e9).
 
@@ -7312,17 +7312,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
+- [`os.pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2198)
 
-  **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199):**
+  **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2198):**
 
   ```lm2
   os.gb\pointer_add_const(input_ptr input_bytes)
   ```
 
-  **Implementation in header:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3651) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  **Implementation in header:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3651) · [LMX adapter: os.lm2:2191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2191)
 
-  Source: [gb.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-805) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  Source: [gb.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-805) · [LMX adapter: os.lm2:2191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b47bbfd09d3e424e).
 
@@ -7330,17 +7330,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
+- [`os.pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2102)
 
-  **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103):**
+  **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2102):**
 
   ```lm2
   os.gb\pointer_diff(input_begin input_end)
   ```
 
-  **Implementation in header:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3653) · [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
+  **Implementation in header:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3653) · [LMX adapter: os.lm2:2096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2096)
 
-  Source: [gb.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-807) · [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
+  Source: [gb.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-807) · [LMX adapter: os.lm2:2096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_af22a50486b74cda).
 
@@ -7348,17 +7348,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
+- [`os.pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2338)
 
-  **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339):**
+  **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2338):**
 
   ```lm2
   os.gb\pointer_sub(input_ptr input_bytes)
   ```
 
-  **Implementation in header:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3650) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  **Implementation in header:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3650) · [LMX adapter: os.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2325)
 
-  Source: [gb.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-804) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  Source: [gb.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-804) · [LMX adapter: os.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ea1650053f0e0ef6).
 
@@ -7366,17 +7366,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
+- [`os.pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2204)
 
-  **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205):**
+  **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2204):**
 
   ```lm2
   os.gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
-  **Implementation in header:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3652) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  **Implementation in header:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3652) · [LMX adapter: os.lm2:2191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2191)
 
-  Source: [gb.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-806) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  Source: [gb.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-806) · [LMX adapter: os.lm2:2191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4fdb629e8e8feb63).
 
@@ -7384,11 +7384,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
+- [`os.rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2608)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609):**
+  **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2608):**
 
   ```lm2
   os.gb\rdtsc()
@@ -7401,9 +7401,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   </details>
 
-  **Implementation in header — source variants:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8683) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8685) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8691) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8697) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  **Implementation in header — source variants:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8683) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8685) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8691) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8697) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602)
 
-  Source: [gb.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2112) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2118) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  Source: [gb.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2112) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602) · [gb.h:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2118) · [LMX adapter: os.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7dd6c36530deb284).
 
@@ -7411,17 +7411,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
+- [`os.reverse`](../../docs/core_catalog/bindings/os.lm2#L2360)
 
-  **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2361):**
+  **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2360):**
 
   ```lm2
   os.gb\reverse(input_base input_count input_size)
   ```
 
-  **Implementation in header:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5985) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  **Implementation in header:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5985) · [LMX adapter: os.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2353)
 
-  Source: [gb.h:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1344) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  Source: [gb.h:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1344) · [LMX adapter: os.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b13fd7ff7d20219).
 
@@ -7429,17 +7429,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
+- [`os.sfence`](../../docs/core_catalog/bindings/os.lm2#L2630)
 
-  **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2631):**
+  **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2630):**
 
   ```lm2
   os.gb\sfence()
   ```
 
-  **Implementation in header:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4563) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  **Implementation in header:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4563) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
-  Source: [gb.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-916) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  Source: [gb.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-916) · [LMX adapter: os.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_127fa273d07a6247).
 
@@ -7447,17 +7447,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
+- [`os.shuffle`](../../docs/core_catalog/bindings/os.lm2#L2367)
 
-  **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368):**
+  **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2367):**
 
   ```lm2
   os.gb\shuffle(input_base input_count input_size)
   ```
 
-  **Implementation in header:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5972) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  **Implementation in header:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5972) · [LMX adapter: os.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2353)
 
-  Source: [gb.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1341) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  Source: [gb.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1341) · [LMX adapter: os.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_faa3772da35ebc34).
 
@@ -7465,17 +7465,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
+- [`os.vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2145)
 
-  **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146):**
+  **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2145):**
 
   ```lm2
   os.gb\vm_purge(input_vm)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5232) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5280) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  **Implementation in header — source variants:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5232) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5280) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135)
 
-  Source: [gb.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1072) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  Source: [gb.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1072) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0fcf26c63f7e15d9).
 
@@ -7483,17 +7483,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
+- [`os.vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2264)
 
-  **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265):**
+  **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2264):**
 
   ```lm2
   os.gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5216) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5264) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
+  **Implementation in header — source variants:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5216) · [LMX adapter: os.lm2:2256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2256) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5264) · [LMX adapter: os.lm2:2256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2256)
 
-  Source: [gb.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1071) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
+  Source: [gb.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1071) · [LMX adapter: os.lm2:2256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ac87d128fbbf118d).
 
@@ -7501,17 +7501,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
+- [`os.zero_size`](../../docs/core_catalog/bindings/os.lm2#L2348)
 
-  **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349):**
+  **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2348):**
 
   ```lm2
   os.gb\zero_size(input_ptr input_size)
   ```
 
-  **Implementation in header:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3655) · [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
+  **Implementation in header:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3655) · [LMX adapter: os.lm2:2342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2342)
 
-  Source: [gb.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-810) · [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
+  Source: [gb.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-810) · [LMX adapter: os.lm2:2342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6fdf7cd6b4b47109).
 
@@ -7519,11 +7519,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
+- [`os.memchr`](../../docs/core_catalog/bindings/os.lm2#L495)
 
   Helper macro for APR_STRINGIFY
 
-  **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L496):**
+  **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L495):**
 
   ```lm2
   os.apr\memchr(input_s input_c input_n)
@@ -7531,7 +7531,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   **C implementation:** [apr_strings.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-216)
 
-  Source: [apr_general.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-158) · [LMX adapter: os.lm2:486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-486) · [apr_general.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-167) · [LMX adapter: os.lm2:486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-486)
+  Source: [apr_general.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-158) · [LMX adapter: os.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-485) · [apr_general.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-167) · [LMX adapter: os.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d197b9d1cdc1d36).
 
@@ -7549,14 +7549,14 @@ User or group identifiers and names are converted using operating-system informa
 | `dirname`, `p` | `dirname` receives the named user’s home directory; output strings are allocated from APR pool `p`. |
 | `left`, `right` | Two identifiers of the same kind to compare. |
 
-- [`os.gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
+- [`os.gid_compare`](../../docs/core_catalog/bindings/os.lm2#L386)
 
   Compare two group identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
   **Result:** APR_SUCCESS if the apr_gid_t structures identify the same group,
   APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
 
-  **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387):**
+  **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L386):**
 
   ```lm2
   os.apr\gid_compare(input_left input_right)
@@ -7576,7 +7576,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation:** [groupinfo.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-89)
 
-  Source: [apr_user.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-136) · [LMX adapter: os.lm2:378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-378) · [apr_user.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-145) · [LMX adapter: os.lm2:378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-378)
+  Source: [apr_user.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-136) · [LMX adapter: os.lm2:377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-377) · [apr_user.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-145) · [LMX adapter: os.lm2:377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_af828884b3263df4).
 
@@ -7584,11 +7584,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
+- [`os.gid_get`](../../docs/core_catalog/bindings/os.lm2#L540)
 
   Get the groupid for a specified group name This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L541):**
+  **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L540):**
 
   ```lm2
   os.apr\gid_get(input_groupid input_groupname input_p)
@@ -7596,7 +7596,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/groupinfo.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-37) · [unix/groupinfo.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-61) · [win32/groupinfo.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-25)
 
-  Source: [apr_user.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-126) · [LMX adapter: os.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-531) · [apr_user.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-133) · [LMX adapter: os.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-531)
+  Source: [apr_user.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-126) · [LMX adapter: os.lm2:530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-530) · [apr_user.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-133) · [LMX adapter: os.lm2:530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bed8b3e6db7ab4d).
 
@@ -7604,11 +7604,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
+- [`os.gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1331)
 
   Get the group name for a specified groupid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332):**
+  **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1331):**
 
   ```lm2
   os.apr\gid_name_get(input_groupname input_groupid input_p)
@@ -7616,7 +7616,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/groupinfo.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-31) · [unix/groupinfo.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-33) · [win32/groupinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-69)
 
-  Source: [apr_user.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-116) · [LMX adapter: os.lm2:1322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1322) · [apr_user.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-123) · [LMX adapter: os.lm2:1322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1322)
+  Source: [apr_user.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-116) · [LMX adapter: os.lm2:1321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1321) · [apr_user.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-123) · [LMX adapter: os.lm2:1321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dac79a01a564236f).
 
@@ -7624,14 +7624,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
+- [`os.uid_compare`](../../docs/core_catalog/bindings/os.lm2#L413)
 
   Compare two user identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
   **Result:** APR_SUCCESS if the apr_uid_t structures identify the same user,
   APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
 
-  **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414):**
+  **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L413):**
 
   ```lm2
   os.apr\uid_compare(input_left input_right)
@@ -7639,7 +7639,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation:** [userinfo.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-279)
 
-  Source: [apr_user.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-102) · [LMX adapter: os.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-405) · [apr_user.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-111) · [LMX adapter: os.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-405)
+  Source: [apr_user.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-102) · [LMX adapter: os.lm2:404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-404) · [apr_user.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-111) · [LMX adapter: os.lm2:404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54bf12fa39f833ac).
 
@@ -7647,11 +7647,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
+- [`os.uid_current`](../../docs/core_catalog/bindings/os.lm2#L1018)
 
   Get the userid (and groupid) of the calling process This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019):**
+  **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1018):**
 
   ```lm2
   os.apr\uid_current(input_userid input_groupid input_p)
@@ -7659,7 +7659,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/userinfo.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-49) · [unix/userinfo.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-91) · [win32/userinfo.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-163)
 
-  Source: [apr_user.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-59) · [LMX adapter: os.lm2:1009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1009) · [apr_user.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-66) · [LMX adapter: os.lm2:1009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1009)
+  Source: [apr_user.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-59) · [LMX adapter: os.lm2:1008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1008) · [apr_user.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-66) · [LMX adapter: os.lm2:1008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9c32122c6786e730).
 
@@ -7667,11 +7667,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
+- [`os.uid_get`](../../docs/core_catalog/bindings/os.lm2#L1003)
 
   Get the userid (and groupid) for the specified username This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004):**
+  **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1003):**
 
   ```lm2
   os.apr\uid_get(input_userid input_groupid input_username input_p)
@@ -7679,7 +7679,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/userinfo.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-59) · [unix/userinfo.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-104) · [win32/userinfo.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-211)
 
-  Source: [apr_user.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-80) · [LMX adapter: os.lm2:991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-991) · [apr_user.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-88) · [LMX adapter: os.lm2:991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-991)
+  Source: [apr_user.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-80) · [LMX adapter: os.lm2:990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-990) · [apr_user.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-88) · [LMX adapter: os.lm2:990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16bfe2587ea0333e).
 
@@ -7687,11 +7687,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
+- [`os.uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1361)
 
   Get the home directory for the named user This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362):**
+  **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1361):**
 
   ```lm2
   os.apr\uid_homepath_get(input_dirname input_username input_p)
@@ -7699,7 +7699,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/userinfo.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-40) · [unix/userinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-69) · [win32/userinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-67)
 
-  Source: [apr_user.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-91) · [LMX adapter: os.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1352) · [apr_user.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-98) · [LMX adapter: os.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1352)
+  Source: [apr_user.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-91) · [LMX adapter: os.lm2:1351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1351) · [apr_user.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-98) · [LMX adapter: os.lm2:1351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66f78dd68d01cb06).
 
@@ -7707,11 +7707,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
+- [`os.uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1346)
 
   Get the user name for a specified userid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347):**
+  **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1346):**
 
   ```lm2
   os.apr\uid_name_get(input_username input_userid input_p)
@@ -7719,7 +7719,7 @@ User or group identifiers and names are converted using operating-system informa
 
   **C implementation — source variants:** [netware/userinfo.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-65) · [unix/userinfo.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-120) · [win32/userinfo.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-258)
 
-  Source: [apr_user.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-70) · [LMX adapter: os.lm2:1337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1337) · [apr_user.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-77) · [LMX adapter: os.lm2:1337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1337)
+  Source: [apr_user.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-70) · [LMX adapter: os.lm2:1336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1336) · [apr_user.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-77) · [LMX adapter: os.lm2:1336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dca7d36c50bc847).
 
@@ -7737,11 +7737,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 | `ld`, `bindDN`, `bindPW` | LDAP connection and bind name/password for rebinding when following a referral. |
 | `pool`, `result_err` | APR pool for created data and output result/error details. |
 
-- [`os.ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
+- [`os.ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1839)
 
   Is this URL an ldap url? ldap://
 
-  **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840):**
+  **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1839):**
 
   ```lm2
   os.apr_util\ldap_is_ldap_url(input_url)
@@ -7762,7 +7762,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **C implementation:** [apr_ldap_url.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-117)
 
-  Source: [apr_ldap_url.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-70) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834) · [apr_ldap_url.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-74) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834)
+  Source: [apr_ldap_url.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-70) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833) · [apr_ldap_url.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-74) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_efbec99ade192405).
 
@@ -7770,11 +7770,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
+- [`os.ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1845)
 
   Is this URL an ldap socket url? ldapi://
 
-  **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846):**
+  **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1845):**
 
   ```lm2
   os.apr_util\ldap_is_ldapi_url(input_url)
@@ -7782,7 +7782,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **C implementation:** [apr_ldap_url.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-157)
 
-  Source: [apr_ldap_url.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-82) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834) · [apr_ldap_url.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-86) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834)
+  Source: [apr_ldap_url.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-82) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833) · [apr_ldap_url.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-86) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3ed1f46050fa5750).
 
@@ -7790,11 +7790,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
+- [`os.ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1851)
 
   Is this URL an SSL ldap url? ldaps://
 
-  **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852):**
+  **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1851):**
 
   ```lm2
   os.apr_util\ldap_is_ldaps_url(input_url)
@@ -7802,7 +7802,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **C implementation:** [apr_ldap_url.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-137)
 
-  Source: [apr_ldap_url.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-76) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834) · [apr_ldap_url.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-80) · [LMX adapter: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1834)
+  Source: [apr_ldap_url.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-76) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833) · [apr_ldap_url.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-80) · [LMX adapter: os.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02b19af014b32af1).
 
@@ -7869,11 +7869,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
+- [`os.ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1923)
 
   Parse an LDAP URL.
 
-  **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924):**
+  **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1923):**
 
   ```lm2
   os.apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -7881,7 +7881,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **C implementation:** [apr_ldap_url.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-582)
 
-  Source: [apr_ldap_url.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-100) · [LMX adapter: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1912) · [apr_ldap_url.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-107) · [LMX adapter: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1912)
+  Source: [apr_ldap_url.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-100) · [LMX adapter: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911) · [apr_ldap_url.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-107) · [LMX adapter: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f9a39d891d8398ac).
 
@@ -7889,11 +7889,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
+- [`os.ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1932)
 
   Parse an LDAP URL.
 
-  **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933):**
+  **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1932):**
 
   ```lm2
   os.apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -7901,7 +7901,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **C implementation:** [apr_ldap_url.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-259)
 
-  Source: [apr_ldap_url.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-88) · [LMX adapter: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1912) · [apr_ldap_url.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-95) · [LMX adapter: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1912)
+  Source: [apr_ldap_url.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-88) · [LMX adapter: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911) · [apr_ldap_url.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-95) · [LMX adapter: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bec7663d376d29b6).
 
@@ -7920,11 +7920,11 @@ Conversions associate a portable resource representation with its platform handl
 | `pool`, `cont`, `flags`, `register_cleanup` | A pool owns the wrapper; flags select file behavior, and register_cleanup selects cleanup when the pool ends. |
 | `tid1`, `tid2`, `uuid_data` | Thread_equal compares two native thread IDs; uuid_data receives a 16-byte UUID. |
 
-- [`os.os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
+- [`os.os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1460)
 
   Get the name of the system default character set.
 
-  **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461):**
+  **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1460):**
 
   ```lm2
   os.apr\os_default_encoding(input_pool)
@@ -7932,7 +7932,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [netware/charset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-25) · [unix/charset.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-36) · [win32/charset.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-22)
 
-  Source: [apr_portable.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-528) · [LMX adapter: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455) · [apr_portable.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-532) · [LMX adapter: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455)
+  Source: [apr_portable.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-528) · [LMX adapter: os.lm2:1454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1454) · [apr_portable.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-532) · [LMX adapter: os.lm2:1454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bcb529e3576d5b1).
 
@@ -7940,11 +7940,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
+- [`os.os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1145)
 
   convert the dir from apr type to os specific type.
 
-  **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146):**
+  **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1145):**
 
   ```lm2
   os.apr\os_dir_get(input_thedir input_dir)
@@ -7952,7 +7952,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/dir.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-147) · [unix/dir.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-353) · [win32/dir.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-407)
 
-  Source: [apr_portable.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-234) · [LMX adapter: os.lm2:1138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1138) · [apr_portable.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-239) · [LMX adapter: os.lm2:1138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1138)
+  Source: [apr_portable.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-234) · [LMX adapter: os.lm2:1137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1137) · [apr_portable.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-239) · [LMX adapter: os.lm2:1137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da2abbbe615049f4).
 
@@ -7960,11 +7960,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
+- [`os.os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1049)
 
   convert the dir from os specific type to apr type.
 
-  **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050):**
+  **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1049):**
 
   ```lm2
   os.apr\os_dir_put(input_dir input_thedir input_cont)
@@ -7972,7 +7972,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/dir.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-158) · [unix/dir.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-362) · [win32/dir.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-417)
 
-  Source: [apr_portable.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-392) · [LMX adapter: os.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1040) · [apr_portable.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-398) · [LMX adapter: os.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1040)
+  Source: [apr_portable.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-392) · [LMX adapter: os.lm2:1039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1039) · [apr_portable.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-398) · [LMX adapter: os.lm2:1039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21b2a10c25aad6b2).
 
@@ -7980,11 +7980,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
+- [`os.os_file_get`](../../docs/core_catalog/bindings/os.lm2#L567)
 
   convert the file from apr type to os specific type. On Unix, it is only possible to get a file descriptor from an apr file type.
 
-  **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568):**
+  **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L567):**
 
   ```lm2
   os.apr\os_file_get(input_thefile input_file)
@@ -7992,7 +7992,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/open.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-180) · [unix/open.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-278) · [win32/open.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-621)
 
-  Source: [apr_portable.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-224) · [LMX adapter: os.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-559) · [apr_portable.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-231) · [LMX adapter: os.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-559)
+  Source: [apr_portable.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-224) · [LMX adapter: os.lm2:558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-558) · [apr_portable.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-231) · [LMX adapter: os.lm2:558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_63495d02455c9e5a).
 
@@ -8000,11 +8000,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
+- [`os.os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1098)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099):**
+  **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1098):**
 
   ```lm2
   os.apr\os_file_put(input_file input_thefile input_flags input_cont)
@@ -8012,7 +8012,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/open.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-188) · [unix/open.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-285) · [win32/open.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-628)
 
-  Source: [apr_portable.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-352) · [LMX adapter: os.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1086) · [apr_portable.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-361) · [LMX adapter: os.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1086)
+  Source: [apr_portable.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-352) · [LMX adapter: os.lm2:1085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1085) · [apr_portable.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-361) · [LMX adapter: os.lm2:1085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dc2d0b9efe37212).
 
@@ -8020,9 +8020,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
+- [`os.os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L580)
 
-  **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581):**
+  **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L580):**
 
   ```lm2
   os.apr\os_global_mutex_get(input_ospmutex input_pmutex)
@@ -8030,7 +8030,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation:** [global_mutex.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-204)
 
-  Source: [apr_portable.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-219) · [LMX adapter: os.lm2:573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-573)
+  Source: [apr_portable.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-219) · [LMX adapter: os.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca489cd225ebd756).
 
@@ -8038,11 +8038,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
+- [`os.os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1467)
 
   Get the name of the current locale character set. Defers to apr_os_default_encoding() if the current locale's data can't be retrieved on this system.
 
-  **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468):**
+  **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1467):**
 
   ```lm2
   os.apr\os_locale_encoding(input_pool)
@@ -8050,7 +8050,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [netware/charset.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-31) · [unix/charset.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-66) · [win32/charset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-28)
 
-  Source: [apr_portable.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-535) · [LMX adapter: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455) · [apr_portable.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-541) · [LMX adapter: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455)
+  Source: [apr_portable.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-535) · [LMX adapter: os.lm2:1454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1454) · [apr_portable.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-541) · [LMX adapter: os.lm2:1454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a3844acb91487cb2).
 
@@ -8058,11 +8058,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
+- [`os.os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1132)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133):**
+  **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1132):**
 
   ```lm2
   os.apr\os_pipe_put(input_file input_thefile input_cont)
@@ -8070,7 +8070,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [netware/pipe.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-129) · [os2/pipe.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-231) · [unix/pipe.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-172) · [win32/pipe.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-269)
 
-  Source: [apr_portable.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-365) · [LMX adapter: os.lm2:1122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1122) · [apr_portable.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-373) · [LMX adapter: os.lm2:1122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1122)
+  Source: [apr_portable.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-365) · [LMX adapter: os.lm2:1121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1121) · [apr_portable.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-373) · [LMX adapter: os.lm2:1121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70414c2b6a6f2fd4).
 
@@ -8078,11 +8078,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
+- [`os.os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1116)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117):**
+  **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1116):**
 
   ```lm2
   os.apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
@@ -8090,7 +8090,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [netware/pipe.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-99) · [os2/pipe.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-208) · [unix/pipe.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-136) · [win32/pipe.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-246)
 
-  Source: [apr_portable.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-377) · [LMX adapter: os.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1104) · [apr_portable.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-387) · [LMX adapter: os.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1104)
+  Source: [apr_portable.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-377) · [LMX adapter: os.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1103) · [apr_portable.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-387) · [LMX adapter: os.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ce656e6b232e2fc).
 
@@ -8098,11 +8098,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
+- [`os.os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L622)
 
   convert the shm from apr type to os specific type.
 
-  **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623):**
+  **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L622):**
 
   ```lm2
   os.apr\os_shm_get(input_osshm input_shm)
@@ -8110,7 +8110,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [beos/shm.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-183) · [os2/shm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-142) · [unix/shm.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-758) · [win32/shm.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-421)
 
-  Source: [apr_portable.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-287) · [LMX adapter: os.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-615) · [apr_portable.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-292) · [LMX adapter: os.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-615)
+  Source: [apr_portable.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-287) · [LMX adapter: os.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-614) · [apr_portable.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-292) · [LMX adapter: os.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_79b6ac03ba25b738).
 
@@ -8118,11 +8118,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
+- [`os.os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1237)
 
   convert the shared memory from os specific type to apr type. On fork()ed architectures, this is typically nothing more than the memory block mapped. On non-fork architectures, this is typically some internal handle to pass the mapping from process to process.
 
-  **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238):**
+  **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1237):**
 
   ```lm2
   os.apr\os_shm_put(input_shm input_osshm input_cont)
@@ -8130,7 +8130,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [beos/shm.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-189) · [os2/shm.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-149) · [unix/shm.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-764) · [win32/shm.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-428)
 
-  Source: [apr_portable.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-479) · [LMX adapter: os.lm2:1226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1226) · [apr_portable.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-488) · [LMX adapter: os.lm2:1226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1226)
+  Source: [apr_portable.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-479) · [LMX adapter: os.lm2:1225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1225) · [apr_portable.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-488) · [LMX adapter: os.lm2:1225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3088b1c0338e653).
 
@@ -8138,11 +8138,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
+- [`os.os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L635)
 
   Convert the socket from an apr type to an OS specific socket
 
-  **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636):**
+  **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L635):**
 
   ```lm2
   os.apr\os_sock_get(input_thesock input_sock)
@@ -8150,7 +8150,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/sockets.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-254) · [unix/sockets.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-506) · [win32/sockets.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-485)
 
-  Source: [apr_portable.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-242) · [LMX adapter: os.lm2:628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-628) · [apr_portable.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-247) · [LMX adapter: os.lm2:628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-628)
+  Source: [apr_portable.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-242) · [LMX adapter: os.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-627) · [apr_portable.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-247) · [LMX adapter: os.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d6b9c56693173de).
 
@@ -8158,11 +8158,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
+- [`os.os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1268)
 
   Create a socket from an existing descriptor and local and remote socket addresses. If you only know the descriptor/handle or if it isn't really a true socket, use apr_os_sock_put() instead.
 
-  **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269):**
+  **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1268):**
 
   ```lm2
   os.apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
@@ -8170,7 +8170,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/sockets.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-260) · [unix/sockets.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-512) · [win32/sockets.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-492)
 
-  Source: [apr_portable.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-417) · [LMX adapter: os.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1257) · [apr_portable.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-427) · [LMX adapter: os.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1257)
+  Source: [apr_portable.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-417) · [LMX adapter: os.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1256) · [apr_portable.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-427) · [LMX adapter: os.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f878120e3651d19).
 
@@ -8178,11 +8178,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
+- [`os.os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1286)
 
   Convert a socket from the os specific type to the APR type. If sock points to NULL, a socket will be created from the pool provided. If **sock does not point to NULL, the structure pointed to by sock will be reused and updated with the given socket. If it is a true socket, it is best to call apr_os_sock_make() and provide APR with more information about the socket.
 
-  **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287):**
+  **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1286):**
 
   ```lm2
   os.apr\os_sock_put(input_sock input_thesock input_cont)
@@ -8190,7 +8190,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [os2/sockets.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-295) · [unix/sockets.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-550) · [win32/sockets.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-528)
 
-  Source: [apr_portable.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-402) · [LMX adapter: os.lm2:1274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1274) · [apr_portable.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-413) · [LMX adapter: os.lm2:1274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1274)
+  Source: [apr_portable.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-402) · [LMX adapter: os.lm2:1273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1273) · [apr_portable.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-413) · [LMX adapter: os.lm2:1273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_addce4698f2509eb).
 
@@ -8198,11 +8198,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
+- [`os.os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1398)
 
   Get the thread ID
 
-  **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399):**
+  **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1398):**
 
   ```lm2
   os.apr\os_thread_current()
@@ -8219,7 +8219,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-335) · [LMX adapter: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1393) · [apr_portable.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-338) · [LMX adapter: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1393)
+  Source: [apr_portable.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-335) · [LMX adapter: os.lm2:1392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1392) · [apr_portable.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-338) · [LMX adapter: os.lm2:1392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c986fd177943dca4).
 
@@ -8227,13 +8227,13 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
+- [`os.os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L399)
 
   Compare two thread id's
 
   **Result:** non-zero if the two threads are equal, zero otherwise
 
-  **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400):**
+  **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L399):**
 
   ```lm2
   os.apr\os_thread_equal(input_tid1 input_tid2)
@@ -8261,7 +8261,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-340) · [LMX adapter: os.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-392) · [apr_portable.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-346) · [LMX adapter: os.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-392)
+  Source: [apr_portable.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-340) · [LMX adapter: os.lm2:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-391) · [apr_portable.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-346) · [LMX adapter: os.lm2:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe3003a3f58e26b1).
 
@@ -8269,11 +8269,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
+- [`os.os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1184)
 
   convert the thread to os specific type from apr type.
 
-  **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185):**
+  **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1184):**
 
   ```lm2
   os.apr\os_thread_get(input_thethd input_thd)
@@ -8290,7 +8290,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-300) · [LMX adapter: os.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1177) · [apr_portable.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-305) · [LMX adapter: os.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1177)
+  Source: [apr_portable.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-300) · [LMX adapter: os.lm2:1176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1176) · [apr_portable.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-305) · [LMX adapter: os.lm2:1176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_56457c4e03d0c586).
 
@@ -8298,11 +8298,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
+- [`os.os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1301)
 
   convert the thread from os specific type to apr type.
 
-  **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302):**
+  **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1301):**
 
   ```lm2
   os.apr\os_thread_put(input_thd input_thethd input_cont)
@@ -8319,7 +8319,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-316) · [LMX adapter: os.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1292) · [apr_portable.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-322) · [LMX adapter: os.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1292)
+  Source: [apr_portable.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-316) · [LMX adapter: os.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1291) · [apr_portable.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-322) · [LMX adapter: os.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7e833a27ba316837).
 
@@ -8327,11 +8327,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
+- [`os.os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L648)
 
   convert the thread private memory key to os specific type from an apr type.
 
-  **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649):**
+  **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L648):**
 
   ```lm2
   os.apr\os_threadkey_get(input_thekey input_key)
@@ -8348,7 +8348,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-308) · [LMX adapter: os.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-641) · [apr_portable.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-313) · [LMX adapter: os.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-641)
+  Source: [apr_portable.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-308) · [LMX adapter: os.lm2:640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-640) · [apr_portable.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-313) · [LMX adapter: os.lm2:640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3aebe013c1f5ae7c).
 
@@ -8356,11 +8356,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
+- [`os.os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1316)
 
   convert the thread private memory key from os specific type to apr type.
 
-  **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317):**
+  **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1316):**
 
   ```lm2
   os.apr\os_threadkey_put(input_key input_thekey input_cont)
@@ -8377,7 +8377,7 @@ Conversions associate a portable resource representation with its platform handl
 
   </details>
 
-  Source: [apr_portable.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-326) · [LMX adapter: os.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1307) · [apr_portable.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-332) · [LMX adapter: os.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1307)
+  Source: [apr_portable.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-326) · [LMX adapter: os.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1306) · [apr_portable.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-332) · [LMX adapter: os.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49cdbfa2a44f2147).
 
@@ -8385,11 +8385,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os.os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
+- [`os.os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1559)
 
   Private: apr-util's apr_uuid module when supported by the platform
 
-  **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560):**
+  **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1559):**
 
   ```lm2
   os.apr\os_uuid_get(input_uuid_data)
@@ -8397,7 +8397,7 @@ Conversions associate a portable resource representation with its platform handl
 
   **C implementation — source variants:** [unix/rand.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-79) · [unix/rand.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-96) · [win32/rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=en#line-53)
 
-  Source: [apr_portable.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-521) · [LMX adapter: os.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1554) · [apr_portable.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-524) · [LMX adapter: os.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1554)
+  Source: [apr_portable.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-521) · [LMX adapter: os.lm2:1553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1553) · [apr_portable.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-524) · [LMX adapter: os.lm2:1553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07485b534ce4c6c1).
 
@@ -8418,11 +8418,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `mem`, `size` | Memory block and byte size for allocation/release through the skip list. |
 | `sl1`, `sl2` | Lists to merge: elements move into `sl1`, leaving `sl2` empty. |
 
-- [`os.skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
+- [`os.skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L731)
 
   Add an element into the skip list using the existing comparison function allowing for duplicates. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732):**
+  **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L731):**
 
   ```lm2
   os.apr\skiplist_add(input_sl input_data)
@@ -8430,7 +8430,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-615)
 
-  Source: [apr_skiplist.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-233) · [LMX adapter: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723) · [apr_skiplist.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-241) · [LMX adapter: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723)
+  Source: [apr_skiplist.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-233) · [LMX adapter: os.lm2:722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-722) · [apr_skiplist.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-241) · [LMX adapter: os.lm2:722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc2536677cfcbb5d).
 
@@ -8438,11 +8438,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
+- [`os.skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L768)
 
   Add an element into the skip list using the specified comparison function allowing for duplicates.
 
-  **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769):**
+  **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L768):**
 
   ```lm2
   os.apr\skiplist_add_compare(input_sl input_data input_comp)
@@ -8450,7 +8450,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-606)
 
-  Source: [apr_skiplist.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-223) · [LMX adapter: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759) · [apr_skiplist.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-230) · [LMX adapter: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759)
+  Source: [apr_skiplist.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-223) · [LMX adapter: os.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-758) · [apr_skiplist.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-230) · [LMX adapter: os.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df2b4e2888d2fcb5).
 
@@ -8458,11 +8458,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
+- [`os.skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L662)
 
   Set the indexing functions to the specified comparison functions and rebuild the index. If an index already exists, it will not be replaced and the comparison functions will not be changed.
 
-  **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663):**
+  **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L662):**
 
   ```lm2
   os.apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
@@ -8470,7 +8470,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-271)
 
-  Source: [apr_skiplist.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-112) · [LMX adapter: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654) · [apr_skiplist.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-122) · [LMX adapter: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654)
+  Source: [apr_skiplist.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-112) · [LMX adapter: os.lm2:653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-653) · [apr_skiplist.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-122) · [LMX adapter: os.lm2:653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0bac282c926a8a72).
 
@@ -8478,11 +8478,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
+- [`os.skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L955)
 
   Allocate memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be allocated from the pool or from a free list maintained with the skip list. Otherwise, memory will be allocated using the C standard library heap functions.
 
-  **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956):**
+  **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L955):**
 
   ```lm2
   os.apr\skiplist_alloc(input_sl input_size)
@@ -8490,7 +8490,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-84)
 
-  Source: [apr_skiplist.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-67) · [LMX adapter: os.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-946) · [apr_skiplist.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-76) · [LMX adapter: os.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-946)
+  Source: [apr_skiplist.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-67) · [LMX adapter: os.lm2:945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-945) · [apr_skiplist.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-76) · [LMX adapter: os.lm2:945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24e99b44c16298b5).
 
@@ -8498,11 +8498,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
+- [`os.skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1511)
 
   Return the element of the skip list node
 
-  **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512):**
+  **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1511):**
 
   ```lm2
   os.apr\skiplist_element(input_iter)
@@ -8510,7 +8510,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-433)
 
-  Source: [apr_skiplist.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-197) · [LMX adapter: os.lm2:1506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1506) · [apr_skiplist.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-201) · [LMX adapter: os.lm2:1506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1506)
+  Source: [apr_skiplist.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-197) · [LMX adapter: os.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1505) · [apr_skiplist.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-201) · [LMX adapter: os.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee80e28f8c4b5c15).
 
@@ -8518,11 +8518,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
+- [`os.skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L862)
 
   Return the next matching element in the skip list using the current comparison function.
 
-  **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863):**
+  **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L862):**
 
   ```lm2
   os.apr\skiplist_find(input_sl input_data input_iter)
@@ -8530,7 +8530,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-388)
 
-  Source: [apr_skiplist.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-145) · [LMX adapter: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853) · [apr_skiplist.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-153) · [LMX adapter: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853)
+  Source: [apr_skiplist.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-145) · [LMX adapter: os.lm2:852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-852) · [apr_skiplist.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-153) · [LMX adapter: os.lm2:852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f869fdb583a2d3b1).
 
@@ -8538,11 +8538,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
+- [`os.skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L903)
 
   Return the next matching element in the skip list using the specified comparison function.
 
-  **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904):**
+  **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L903):**
 
   ```lm2
   os.apr\skiplist_find_compare(input_sl input_data input_iter input_func)
@@ -8550,7 +8550,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-381)
 
-  Source: [apr_skiplist.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-131) · [LMX adapter: os.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-892) · [apr_skiplist.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-140) · [LMX adapter: os.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-892)
+  Source: [apr_skiplist.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-131) · [LMX adapter: os.lm2:891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-891) · [apr_skiplist.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-140) · [LMX adapter: os.lm2:891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_817768bcb84df6eb).
 
@@ -8558,11 +8558,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
+- [`os.skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L753)
 
   Free memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be added to a free list maintained with the skip list and be available to operations on the skip list or to other calls to apr_skiplist_alloc(). Otherwise, memory will be freed using the C standard library heap functions.
 
-  **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754):**
+  **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L753):**
 
   ```lm2
   os.apr\skiplist_free(input_sl input_mem)
@@ -8570,7 +8570,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-132)
 
-  Source: [apr_skiplist.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-78) · [LMX adapter: os.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-744) · [apr_skiplist.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-88) · [LMX adapter: os.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-744)
+  Source: [apr_skiplist.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-78) · [LMX adapter: os.lm2:743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-743) · [apr_skiplist.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-88) · [LMX adapter: os.lm2:743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb8814c0e4c1d123).
 
@@ -8578,11 +8578,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os.skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1500)
 
   Return the list maintained by the skip list abstraction.
 
-  **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501):**
+  **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1500):**
 
   ```lm2
   os.apr\skiplist_getlist(input_sl)
@@ -8590,7 +8590,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-407)
 
-  Source: [apr_skiplist.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-125) · [LMX adapter: os.lm2:1495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1495) · [apr_skiplist.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-129) · [LMX adapter: os.lm2:1495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1495)
+  Source: [apr_skiplist.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-125) · [LMX adapter: os.lm2:1494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1494) · [apr_skiplist.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-129) · [LMX adapter: os.lm2:1494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e3d2b0d4304015e).
 
@@ -8598,11 +8598,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
+- [`os.skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1532)
 
   Return the height of the list (number of skip paths), in O(1).
 
-  **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533):**
+  **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1532):**
 
   ```lm2
   os.apr\skiplist_height(input_sl)
@@ -8610,7 +8610,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-805)
 
-  Source: [apr_skiplist.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-340) · [LMX adapter: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527) · [apr_skiplist.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-344) · [LMX adapter: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527)
+  Source: [apr_skiplist.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-340) · [LMX adapter: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1526) · [apr_skiplist.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-344) · [LMX adapter: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c8b710c41614701).
 
@@ -8618,11 +8618,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
+- [`os.skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L739)
 
   Insert an element into the skip list using the existing comparison function if it does not already exist. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740):**
+  **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L739):**
 
   ```lm2
   os.apr\skiplist_insert(input_sl input_data)
@@ -8630,7 +8630,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-601)
 
-  Source: [apr_skiplist.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-213) · [LMX adapter: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723) · [apr_skiplist.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-221) · [LMX adapter: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723)
+  Source: [apr_skiplist.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-213) · [LMX adapter: os.lm2:722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-722) · [apr_skiplist.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-221) · [LMX adapter: os.lm2:722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6a9b950114caf5c0).
 
@@ -8638,11 +8638,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
+- [`os.skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L776)
 
   Insert an element into the skip list using the specified comparison function if it does not already exist.
 
-  **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777):**
+  **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L776):**
 
   ```lm2
   os.apr\skiplist_insert_compare(input_sl input_data input_comp)
@@ -8650,7 +8650,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-592)
 
-  Source: [apr_skiplist.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-203) · [LMX adapter: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759) · [apr_skiplist.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-210) · [LMX adapter: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759)
+  Source: [apr_skiplist.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-203) · [LMX adapter: os.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-758) · [apr_skiplist.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-210) · [LMX adapter: os.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_620e1ef06441c747).
 
@@ -8658,11 +8658,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
+- [`os.skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L870)
 
   Return the last matching element in the skip list using the current comparison function.
 
-  **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871):**
+  **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L870):**
 
   ```lm2
   os.apr\skiplist_last(input_sl input_data input_iter)
@@ -8670,7 +8670,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-400)
 
-  Source: [apr_skiplist.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-168) · [LMX adapter: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853) · [apr_skiplist.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-176) · [LMX adapter: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853)
+  Source: [apr_skiplist.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-168) · [LMX adapter: os.lm2:852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-852) · [apr_skiplist.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-176) · [LMX adapter: os.lm2:852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_92d72ea72b5439b8).
 
@@ -8678,11 +8678,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
+- [`os.skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L887)
 
   Return the last matching element in the skip list using the specified comparison function.
 
-  **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888):**
+  **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L887):**
 
   ```lm2
   os.apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
@@ -8690,7 +8690,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-393)
 
-  Source: [apr_skiplist.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-155) · [LMX adapter: os.lm2:876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-876) · [apr_skiplist.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-164) · [LMX adapter: os.lm2:876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-876)
+  Source: [apr_skiplist.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-155) · [LMX adapter: os.lm2:875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-875) · [apr_skiplist.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-164) · [LMX adapter: os.lm2:875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_80a7b3bf158061a3).
 
@@ -8698,11 +8698,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
+- [`os.skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1479)
 
   Merge two skip lists. XXX SEMANTICS
 
-  **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480):**
+  **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1479):**
 
   ```lm2
   os.apr\skiplist_merge(input_sl1 input_sl2)
@@ -8710,7 +8710,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-839)
 
-  Source: [apr_skiplist.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-368) · [LMX adapter: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1473) · [apr_skiplist.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-373) · [LMX adapter: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1473)
+  Source: [apr_skiplist.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-368) · [LMX adapter: os.lm2:1472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1472) · [apr_skiplist.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-373) · [LMX adapter: os.lm2:1472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64102e55fd811d81).
 
@@ -8718,11 +8718,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
+- [`os.skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L932)
 
   Return the next element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933):**
+  **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L932):**
 
   ```lm2
   os.apr\skiplist_next(input_sl input_iter)
@@ -8730,7 +8730,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-415)
 
-  Source: [apr_skiplist.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-179) · [LMX adapter: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924) · [apr_skiplist.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-186) · [LMX adapter: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924)
+  Source: [apr_skiplist.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-179) · [LMX adapter: os.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-923) · [apr_skiplist.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-186) · [LMX adapter: os.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f648c139ab3a4f71).
 
@@ -8738,11 +8738,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
+- [`os.skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1490)
 
   Return the first element in the skip list, leaving the element in the skip list. NULL will be returned if there are no elements
 
-  **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491):**
+  **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1490):**
 
   ```lm2
   os.apr\skiplist_peek(input_sl)
@@ -8750,7 +8750,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-790)
 
-  Source: [apr_skiplist.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-327) · [LMX adapter: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1484) · [apr_skiplist.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-332) · [LMX adapter: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1484)
+  Source: [apr_skiplist.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-327) · [LMX adapter: os.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1483) · [apr_skiplist.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-332) · [LMX adapter: os.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_51fba7ba690bfc8a).
 
@@ -8758,11 +8758,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
+- [`os.skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L685)
 
   Return the first element in the skip list, removing the element from the skip list. NULL will be returned if there are no elements
 
-  **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686):**
+  **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L685):**
 
   ```lm2
   os.apr\skiplist_pop(input_sl input_myfree)
@@ -8770,7 +8770,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-778)
 
-  Source: [apr_skiplist.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-319) · [LMX adapter: os.lm2:677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-677) · [apr_skiplist.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-325) · [LMX adapter: os.lm2:677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-677)
+  Source: [apr_skiplist.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-319) · [LMX adapter: os.lm2:676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-676) · [apr_skiplist.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-325) · [LMX adapter: os.lm2:676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_043797c40684c978).
 
@@ -8778,11 +8778,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
+- [`os.skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1538)
 
   Return the predefined maximum height of the skip list.
 
-  **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539):**
+  **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1538):**
 
   ```lm2
   os.apr\skiplist_preheight(input_sl)
@@ -8790,7 +8790,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-810)
 
-  Source: [apr_skiplist.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-346) · [LMX adapter: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527) · [apr_skiplist.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-350) · [LMX adapter: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527)
+  Source: [apr_skiplist.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-346) · [LMX adapter: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1526) · [apr_skiplist.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-350) · [LMX adapter: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c93d4ebb5b045b7).
 
@@ -8798,11 +8798,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
+- [`os.skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L940)
 
   Return the previous element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941):**
+  **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L940):**
 
   ```lm2
   os.apr\skiplist_previous(input_sl input_iter)
@@ -8810,7 +8810,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-424)
 
-  Source: [apr_skiplist.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-188) · [LMX adapter: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924) · [apr_skiplist.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-195) · [LMX adapter: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924)
+  Source: [apr_skiplist.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-188) · [LMX adapter: os.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-923) · [apr_skiplist.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-195) · [LMX adapter: os.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe42934ba09fcd6c).
 
@@ -8818,11 +8818,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
+- [`os.skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L794)
 
   Remove an element from the skip list using the existing comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned. If no comparison function has been set for the skip list, the element will not be removed and 0 will be returned.
 
-  **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795):**
+  **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L794):**
 
   ```lm2
   os.apr\skiplist_remove(input_sl input_data input_myfree)
@@ -8830,7 +8830,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-746)
 
-  Source: [apr_skiplist.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-292) · [LMX adapter: os.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-782) · [apr_skiplist.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-303) · [LMX adapter: os.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-782)
+  Source: [apr_skiplist.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-292) · [LMX adapter: os.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-781) · [apr_skiplist.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-303) · [LMX adapter: os.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-781)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c834201de754cbc).
 
@@ -8838,11 +8838,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
+- [`os.skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L703)
 
   Remove all elements from the skip list.
 
-  **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704):**
+  **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L703):**
 
   ```lm2
   os.apr\skiplist_remove_all(input_sl input_myfree)
@@ -8850,7 +8850,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-751)
 
-  Source: [apr_skiplist.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-305) · [LMX adapter: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690) · [apr_skiplist.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-310) · [LMX adapter: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690)
+  Source: [apr_skiplist.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-305) · [LMX adapter: os.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-689) · [apr_skiplist.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-310) · [LMX adapter: os.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c00c04170f05d87a).
 
@@ -8858,11 +8858,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
+- [`os.skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L829)
 
   Remove an element from the skip list using the specified comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned.
 
-  **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830):**
+  **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L829):**
 
   ```lm2
   os.apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
@@ -8870,7 +8870,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-717)
 
-  Source: [apr_skiplist.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-279) · [LMX adapter: os.lm2:816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-816) · [apr_skiplist.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-289) · [LMX adapter: os.lm2:816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-816)
+  Source: [apr_skiplist.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-279) · [LMX adapter: os.lm2:815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-815) · [apr_skiplist.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-289) · [LMX adapter: os.lm2:815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_50c47cb3e95e2f9a).
 
@@ -8878,11 +8878,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
+- [`os.skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L918)
 
   Remove a node from the skip list.
 
-  **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919):**
+  **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L918):**
 
   ```lm2
   os.apr\skiplist_remove_node(input_sl input_iter input_myfree)
@@ -8890,7 +8890,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-700)
 
-  Source: [apr_skiplist.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-269) · [LMX adapter: os.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-909) · [apr_skiplist.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-275) · [LMX adapter: os.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-909)
+  Source: [apr_skiplist.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-269) · [LMX adapter: os.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-908) · [apr_skiplist.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-275) · [LMX adapter: os.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_801e2b4b717d26fa).
 
@@ -8898,11 +8898,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
+- [`os.skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L810)
 
   Add an element into the skip list using the existing comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811):**
+  **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L810):**
 
   ```lm2
   os.apr\skiplist_replace(input_sl input_data input_myfree)
@@ -8910,7 +8910,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-630)
 
-  Source: [apr_skiplist.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-257) · [LMX adapter: os.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-799) · [apr_skiplist.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-266) · [LMX adapter: os.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-799)
+  Source: [apr_skiplist.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-257) · [LMX adapter: os.lm2:798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-798) · [apr_skiplist.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-266) · [LMX adapter: os.lm2:798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-798)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7ffec6ccde8ab614).
 
@@ -8918,11 +8918,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
+- [`os.skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L847)
 
   Add an element into the skip list using the specified comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848):**
+  **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L847):**
 
   ```lm2
   os.apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
@@ -8930,7 +8930,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-620)
 
-  Source: [apr_skiplist.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-243) · [LMX adapter: os.lm2:834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-834) · [apr_skiplist.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-253) · [LMX adapter: os.lm2:834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-834)
+  Source: [apr_skiplist.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-243) · [LMX adapter: os.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-833) · [apr_skiplist.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-253) · [LMX adapter: os.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b18dff08a1e78bca).
 
@@ -8938,11 +8938,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
+- [`os.skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1548)
 
   Return the size of the list (number of elements), in O(1).
 
-  **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549):**
+  **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1548):**
 
   ```lm2
   os.apr\skiplist_size(input_sl)
@@ -8962,7 +8962,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   **C implementation:** [apr_skiplist.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-800)
 
-  Source: [apr_skiplist.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-334) · [LMX adapter: os.lm2:1543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1543) · [apr_skiplist.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-338) · [LMX adapter: os.lm2:1543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1543)
+  Source: [apr_skiplist.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-334) · [LMX adapter: os.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1542) · [apr_skiplist.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-338) · [LMX adapter: os.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_22aaadfb0d4800eb).
 
@@ -8980,17 +8980,17 @@ Supporting functions compare and convert textual values.
 | `buffer`, `len` | UCS-2 → UTF-8 writes buffer with byte capacity len. |
 | `a`, `b`, `n` | Case-insensitive comparison takes two strings; n limits comparison to their first n bytes. |
 
-- [`os.char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
+- [`os.char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2180)
 
-  **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181):**
+  **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2180):**
 
   ```lm2
   os.gb\char_first_occurence(input_str input_c)
   ```
 
-  **Implementation in header:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6260) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  **Implementation in header:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6260) · [LMX adapter: os.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2173)
 
-  Source: [gb.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1381) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  Source: [gb.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1381) · [LMX adapter: os.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0a3ec27a5f0de4c9).
 
@@ -8998,17 +8998,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
+- [`os.char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2029)
 
-  **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030):**
+  **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2029):**
 
   ```lm2
   os.gb\char_is_alpha(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6040) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  **Implementation in header:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6040) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
-  Source: [gb.h:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1357) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  Source: [gb.h:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1357) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_79d4dc89deacd6e8).
 
@@ -9016,9 +9016,9 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
+- [`os.char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2034)
 
-  **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035):**
+  **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2034):**
 
   ```lm2
   os.gb\char_is_alphanumeric(input_c)
@@ -9039,9 +9039,9 @@ Supporting functions compare and convert textual values.
 
   Calling `run` yields a `b32` value that another method of the same input type can receive.
 
-  **Implementation in header:** [gb.h:6047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6047) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  **Implementation in header:** [gb.h:6047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6047) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
-  Source: [gb.h:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1358) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  Source: [gb.h:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1358) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b9545684c2539ab4).
 
@@ -9049,17 +9049,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
+- [`os.char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2039)
 
-  **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040):**
+  **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2039):**
 
   ```lm2
   os.gb\char_is_digit(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6026) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  **Implementation in header:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6026) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
-  Source: [gb.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1355) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  Source: [gb.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1355) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_90e1c678f2d290b2).
 
@@ -9067,17 +9067,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
+- [`os.char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2044)
 
-  **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045):**
+  **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2044):**
 
   ```lm2
   os.gb\char_is_hex_digit(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6032) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  **Implementation in header:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6032) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
-  Source: [gb.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1356) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  Source: [gb.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1356) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d0622a2860cb52c).
 
@@ -9085,17 +9085,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
+- [`os.char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2049)
 
-  **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050):**
+  **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2049):**
 
   ```lm2
   os.gb\char_is_space(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6015) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  **Implementation in header:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6015) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
-  Source: [gb.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1354) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  Source: [gb.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1354) · [LMX adapter: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_753a3e0d92b56f2c).
 
@@ -9103,17 +9103,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
+- [`os.char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2186)
 
-  **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187):**
+  **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2186):**
 
   ```lm2
   os.gb\char_last_occurence(input_str input_c)
   ```
 
-  **Implementation in header:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6271) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  **Implementation in header:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6271) · [LMX adapter: os.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2173)
 
-  Source: [gb.h:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1382) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  Source: [gb.h:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1382) · [LMX adapter: os.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe1614ca8209e761).
 
@@ -9121,11 +9121,11 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
+- [`os.char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2015)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016):**
+  **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2015):**
 
   ```lm2
   os.gb\char_to_lower(input_c)
@@ -9138,9 +9138,9 @@ Supporting functions compare and convert textual values.
 
   </details>
 
-  **Implementation in header:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  **Implementation in header:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003) · [LMX adapter: os.lm2:2009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2009)
 
-  Source: [gb.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1346) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010) · [gb.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1352) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  Source: [gb.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1346) · [LMX adapter: os.lm2:2009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2009) · [gb.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1352) · [LMX adapter: os.lm2:2009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0).
 
@@ -9148,17 +9148,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
+- [`os.char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2020)
 
-  **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021):**
+  **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2020):**
 
   ```lm2
   os.gb\char_to_upper(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6009) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  **Implementation in header:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6009) · [LMX adapter: os.lm2:2009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2009)
 
-  Source: [gb.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1353) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  Source: [gb.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1353) · [LMX adapter: os.lm2:2009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_44b76cc98929ab3d).
 
@@ -9166,17 +9166,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
+- [`os.digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2058)
 
-  **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059):**
+  **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2058):**
 
   ```lm2
   os.gb\digit_to_int(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6051) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  **Implementation in header:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6051) · [LMX adapter: os.lm2:2053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2053)
 
-  Source: [gb.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1359) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  Source: [gb.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1359) · [LMX adapter: os.lm2:2053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_897f8836c285c580).
 
@@ -9184,17 +9184,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
+- [`os.hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2063)
 
-  **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064):**
+  **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2063):**
 
   ```lm2
   os.gb\hex_digit_to_int(input_c)
   ```
 
-  **Implementation in header:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6055) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  **Implementation in header:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6055) · [LMX adapter: os.lm2:2053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2053)
 
-  Source: [gb.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1360) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  Source: [gb.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1360) · [LMX adapter: os.lm2:2053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_be538fc6bd3a4758).
 
@@ -9202,17 +9202,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
+- [`os.i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2277)
 
-  **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278):**
+  **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2277):**
 
   ```lm2
   os.gb\i64_to_str(input_value input_string input_base)
   ```
 
-  **Implementation in header:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6403) · [LMX adapter: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2270)
+  **Implementation in header:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6403) · [LMX adapter: os.lm2:2269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2269)
 
-  Source: [gb.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1392) · [LMX adapter: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2270)
+  Source: [gb.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1392) · [LMX adapter: os.lm2:2269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_390abbf68a7bc06a).
 
@@ -9220,17 +9220,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
+- [`os.u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2590)
 
-  **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591):**
+  **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2590):**
 
   ```lm2
   os.gb\u64_to_str(input_value input_string input_base)
   ```
 
-  **Implementation in header:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6429) · [LMX adapter: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2583)
+  **Implementation in header:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6429) · [LMX adapter: os.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2582)
 
-  Source: [gb.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1393) · [LMX adapter: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2583)
+  Source: [gb.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1393) · [LMX adapter: os.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fd31bd3085212627).
 
@@ -9238,17 +9238,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
+- [`os.ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2577)
 
-  **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578):**
+  **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2577):**
 
   ```lm2
   os.gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
-  **Implementation in header:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6810) · [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
+  **Implementation in header:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6810) · [LMX adapter: os.lm2:2568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2568)
 
-  Source: [gb.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1408) · [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
+  Source: [gb.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1408) · [LMX adapter: os.lm2:2568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e830254c2dc3628b).
 
@@ -9256,17 +9256,17 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
+- [`os.ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2737)
 
-  **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738):**
+  **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2737):**
 
   ```lm2
   os.gb\ucs2_to_utf8_buf(input_str)
   ```
 
-  **Implementation in header:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6854) · [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
+  **Implementation in header:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6854) · [LMX adapter: os.lm2:2732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2732)
 
-  Source: [gb.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1410) · [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
+  Source: [gb.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1410) · [LMX adapter: os.lm2:2732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2732)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_17c6a93c9c3793df).
 
@@ -9274,11 +9274,11 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
+- [`os.strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L425)
 
   A couple of prototypes for functions in case some platform doesn't have it
 
-  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426):**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L425):**
 
   ```lm2
   os.apr\strcasecmp(input_a input_b)
@@ -9293,7 +9293,7 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_cpystrn.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-248)
 
-  Source: [apr_cpystrn.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-246) · [apr_general.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-121) · [LMX adapter: os.lm2:419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-419)
+  Source: [apr_cpystrn.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-246) · [apr_general.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-121) · [LMX adapter: os.lm2:418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb9748c98bd1db26).
 
@@ -9301,9 +9301,9 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
+- [`os.strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L467)
 
-  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468):**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L467):**
 
   ```lm2
   os.apr\strncasecmp(input_a input_b input_n)
@@ -9311,7 +9311,7 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_cpystrn.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-267)
 
-  Source: [apr_general.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-133) · [LMX adapter: os.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-460)
+  Source: [apr_general.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-133) · [LMX adapter: os.lm2:459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fdef6af28758033).
 
@@ -9350,11 +9350,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | The allocator callback takes the operation type, byte size/alignment and the old allocation for resize. |
 | `addr`, `vm`, `ptr` | VM alloc/free takes a requested address/mapping description; scratch is_in_use checks whether ptr belongs to an active scratch allocation. |
 
-- [`os.scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
+- [`os.scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2727)
 
   Allocation Types: alloc, free, free_all, resize
 
-  **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728):**
+  **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2727):**
 
   ```lm2
   os.gb\scratch_allocator(input_s)
@@ -9375,9 +9375,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   Calling `run` yields a `gbAllocator` value that another method of the same input type can receive.
 
-  **Implementation in header:** [gb.h:5715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5715) · [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2721)
+  **Implementation in header:** [gb.h:5715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5715) · [LMX adapter: os.lm2:2720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2720)
 
-  Source: [gb.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1287) · [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2721) · [gb.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1288) · [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2721)
+  Source: [gb.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1287) · [LMX adapter: os.lm2:2720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2720) · [gb.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1288) · [LMX adapter: os.lm2:2720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ae8f54c876bbf9a).
 
@@ -9385,15 +9385,15 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
+- [`os.scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2298)
 
-  **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299):**
+  **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2298):**
 
   ```lm2
   os.gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Source: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289) · [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
+  Source: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289) · [LMX adapter: os.lm2:2282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_816fd9b4a53d7376).
 
@@ -9401,17 +9401,17 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
+- [`os.scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2537)
 
-  **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538):**
+  **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2537):**
 
   ```lm2
   os.gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
-  **Implementation in header:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5707) · [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
+  **Implementation in header:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5707) · [LMX adapter: os.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2529)
 
-  Source: [gb.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1284) · [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
+  Source: [gb.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1284) · [LMX adapter: os.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_32dfc451a0b98b17).
 
@@ -9419,17 +9419,17 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
+- [`os.temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2667)
 
-  **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668):**
+  **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2667):**
 
   ```lm2
   os.gb\temp_arena_memory_begin(input_arena)
   ```
 
-  **Implementation in header:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5410) · [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
+  **Implementation in header:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5410) · [LMX adapter: os.lm2:2662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2662)
 
-  Source: [gb.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1187) · [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
+  Source: [gb.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1187) · [LMX adapter: os.lm2:2662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f14fc4a2feff298c).
 
@@ -9437,17 +9437,17 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
+- [`os.temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2120)
 
-  **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121):**
+  **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2120):**
 
   ```lm2
   os.gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
-  **Implementation in header:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5418) · [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
+  **Implementation in header:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5418) · [LMX adapter: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2116)
 
-  Source: [gb.h:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1188) · [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
+  Source: [gb.h:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1188) · [LMX adapter: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10f36c3774c9eb99).
 
@@ -9455,17 +9455,17 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
+- [`os.vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2310)
 
-  **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311):**
+  **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2310):**
 
   ```lm2
   os.gb\vm_alloc(input_addr input_size)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5190) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5251) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
+  **Implementation in header — source variants:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5190) · [LMX adapter: os.lm2:2303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2303) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5251) · [LMX adapter: os.lm2:2303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2303)
 
-  Source: [gb.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1069) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
+  Source: [gb.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1069) · [LMX adapter: os.lm2:2303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_afb4501447584fdf).
 
@@ -9473,17 +9473,17 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os.vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
+- [`os.vm_free`](../../docs/core_catalog/bindings/os.lm2#L2140)
 
-  **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141):**
+  **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2140):**
 
   ```lm2
   os.gb\vm_free(input_vm)
   ```
 
-  **Implementation in header — source variants:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5198) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5259) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  **Implementation in header — source variants:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5198) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5259) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135)
 
-  Source: [gb.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1070) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  Source: [gb.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1070) · [LMX adapter: os.lm2:2135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f2960eb1fea78028).
 
@@ -9500,17 +9500,17 @@ Queries return properties of the current platform, devices and available instruc
 | `width`, `height`, `bits_per_pixel` | Pixel dimensions and bits per pixel form a gbVideoMode value. |
 | `mode` | A gbVideoMode value is passed to the mode-availability check. |
 
-- [`os.video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
+- [`os.video_mode`](../../docs/core_catalog/bindings/os.lm2#L2157)
 
-  **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158):**
+  **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2157):**
 
   ```lm2
   os.gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
-  **Implementation in header:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10763) · [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
+  **Implementation in header:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10763) · [LMX adapter: os.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2150)
 
-  Source: [gb.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2495) · [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
+  Source: [gb.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2495) · [LMX adapter: os.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d43d557636583d92).
 
@@ -9518,9 +9518,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os.video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2130)
 
-  **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131):**
+  **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2130):**
 
   ```lm2
   os.gb\video_mode_is_valid(input_mode)
@@ -9541,9 +9541,9 @@ Queries return properties of the current platform, devices and available instruc
 
   Calling `run` yields a `b32` value that another method of the same input type can receive.
 
-  **Implementation in header:** [gb.h:10771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10771) · [LMX adapter: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2126)
+  **Implementation in header:** [gb.h:10771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10771) · [LMX adapter: os.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2125)
 
-  Source: [gb.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2496) · [LMX adapter: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2126)
+  Source: [gb.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2496) · [LMX adapter: os.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9110a952cdb67a9).
 

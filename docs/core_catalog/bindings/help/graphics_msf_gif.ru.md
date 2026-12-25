@@ -55,15 +55,15 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_begin`](../image.lm2#L69919):**
+**Форма вызова [`msf_gif_begin`](../image.lm2#L69918):**
 
 ```lm2
 image.msf_gif\msf_gif_begin(input_handle input_width input_height)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [LMX adapter: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
+**Реализация в заголовке:** [msf_gif.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [LMX adapter: image.lm2:69909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69909)
 
-Источник: [msf_gif.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [LMX adapter: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [LMX adapter: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [LMX adapter: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
+Источник: [msf_gif.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [LMX adapter: image.lm2:69909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69909) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [LMX adapter: image.lm2:69909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69909) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [LMX adapter: image.lm2:69909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69909)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -81,24 +81,24 @@ MoreSystemsMsfGifMemory:
     run:
         pixels :[]uchar [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
         state :image.msf_gif\MsfGifState
-        Standard\memset(@state 0 sizeof(state))
-        Standard\assert(image.msf_gif\msf_gif_begin(@state 2 2))
-        Standard\assert(image.msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+        standard.memset(@state 0 sizeof(state))
+        standard.assert(image.msf_gif\msf_gif_begin(@state 2 2))
+        standard.assert(image.msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
         result :image.msf_gif\MsfGifResult image.msf_gif\msf_gif_end(@state)
-        Standard\assert(result\data != 0 && result\dataSize > 0)
+        standard.assert(result\data != 0 && result\dataSize > 0)
         int:
             width := 0
             height := 0
             channels := 0
         rgb :@uchar image.stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
-        Standard\assert(rgb != 0 && width = 2 && height = 2)
+        standard.assert(rgb != 0 && width = 2 && height = 2)
         i :int 0
         while: i < 4
-            Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+            standard.assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
             i += 1
         image.stb\stbi_image_free(rgb)
         image.msf_gif\msf_gif_free(result)
-        Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+        standard.puts("GIF memory encode: 2x2 red, delay = 10 cs")
         return: 0
 ```
 
@@ -130,7 +130,7 @@ int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfG
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L69940):**
+**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L69939):**
 
 ```lm2
 image.msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -147,9 +147,9 @@ TO-FILE FUNCTIONS Эти function эквивалентны приведенны�
 
 </details>
 
-**Реализация в заголовке:** [msf_gif.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [LMX adapter: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
+**Реализация в заголовке:** [msf_gif.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [LMX adapter: image.lm2:69923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69923)
 
-Источник: [msf_gif.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [LMX adapter: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [LMX adapter: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [LMX adapter: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
+Источник: [msf_gif.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [LMX adapter: image.lm2:69923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69923) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [LMX adapter: image.lm2:69923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69923) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [LMX adapter: image.lm2:69923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69923)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -172,7 +172,7 @@ MsfGifResult msf_gif_end ( MsfGifState * handle )
 **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
 Вы несете ответственность за его освобождение через `msf_gif_free()`.
 
-**Форма вызова [`msf_gif_end`](../image.lm2#L69987):**
+**Форма вызова [`msf_gif_end`](../image.lm2#L69986):**
 
 ```lm2
 image.msf_gif\msf_gif_end(input_handle)
@@ -193,9 +193,9 @@ ReadMsfGifEnd:
 
 При вызове `run` получим значение типа `MsfGifResult`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [msf_gif.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [LMX adapter: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
+**Реализация в заголовке:** [msf_gif.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [LMX adapter: image.lm2:69979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69979)
 
-Источник: [msf_gif.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [LMX adapter: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [LMX adapter: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [LMX adapter: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
+Источник: [msf_gif.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [LMX adapter: image.lm2:69979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69979) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [LMX adapter: image.lm2:69979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69979) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [LMX adapter: image.lm2:69979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69979)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -217,15 +217,15 @@ int msf_gif_end_to_file ( MsfGifState * handle )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L69996):**
+**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L69995):**
 
 ```lm2
 image.msf_gif\msf_gif_end_to_file(input_handle)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [LMX adapter: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
+**Реализация в заголовке:** [msf_gif.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [LMX adapter: image.lm2:69990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69990)
 
-Источник: [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [LMX adapter: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991) · [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [LMX adapter: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
+Источник: [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [LMX adapter: image.lm2:69990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69990) · [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [LMX adapter: image.lm2:69990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69990)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -251,15 +251,15 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_frame`](../image.lm2#L69966):**
+**Форма вызова [`msf_gif_frame`](../image.lm2#L69965):**
 
 ```lm2
 image.msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+**Реализация в заголовке:** [msf_gif.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944)
 
-Источник: [msf_gif.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+Источник: [msf_gif.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -285,15 +285,15 @@ int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int cen
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L69975):**
+**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L69974):**
 
 ```lm2
 image.msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+**Реализация в заголовке:** [msf_gif.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944)
 
-Источник: [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+Источник: [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944) · [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [LMX adapter: image.lm2:69944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69944)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -313,14 +313,14 @@ void msf_gif_free ( MsfGifResult result )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`msf_gif_free`](../image.lm2#L69905):**
+**Форма вызова [`msf_gif_free`](../image.lm2#L69904):**
 
 ```lm2
 image.msf_gif\msf_gif_free(input_result)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [LMX adapter: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
+**Реализация в заголовке:** [msf_gif.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [LMX adapter: image.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900)
 
-Источник: [msf_gif.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [LMX adapter: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901) · [msf_gif.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [LMX adapter: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
+Источник: [msf_gif.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [LMX adapter: image.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900) · [msf_gif.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [LMX adapter: image.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)

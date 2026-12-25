@@ -18,11 +18,11 @@ Lz4HighCompression:
             return: 1
         if: archive.decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
             return: 1
-        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+        if: standard.memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
         if: archive.decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
             return: 1
-        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+        if: standard.memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
-        Standard\puts("lz4-high-compression: ok")
+        standard.puts("lz4-high-compression: ok")
         return: 0

@@ -16,11 +16,11 @@ MoreSystemsH264Golomb:
             value := 99
             expected := 0
         while: expected < 3
-            Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative.HANTRO_OK())
-            Standard\assert(value = expected)
+            standard.assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = media_h264bsd.HANTRO_OK())
+            standard.assert(value = expected)
             expected += 1
-        Standard\assert(stream\strmBuffReadBits = 7)
-        Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
-        Standard\assert(stream\strmBuffReadBits = 8)
-        Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+        standard.assert(stream\strmBuffReadBits = 7)
+        standard.assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
+        standard.assert(stream\strmBuffReadBits = 8)
+        standard.puts("Exp-Golomb values = 0, 1, 2; bits = 7")
         return: 0

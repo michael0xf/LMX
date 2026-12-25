@@ -10,8 +10,8 @@ Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104661) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104977) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104660) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104976) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-strings"></a>
 ## Text, encodings and URIs
@@ -25,13 +25,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 | `cur`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | xmlChar/UTF-8 strings, appended text and a length bound. UTF8 variants select code points; ordinary byte variants count bytes. |
 
-- [`document.xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115207)
+- [`document.xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115206)
 
   Check if both strings are equal of have same content. Should be a bit more readable and faster than #xmlStrcmp
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115207):**
+  **Call shape [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115206):**
 
   ```lm2
   document.xml\libxml2\xmlStrEqual(input_str1 input_str2)
@@ -39,7 +39,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-157)
 
-  Source: [xmlstring.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-147) · [xmlstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-77) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115199)
+  Source: [xmlstring.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-147) · [xmlstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-77) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa13314a3fb6dc9b).
 
@@ -61,13 +61,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115138)
+- [`document.xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115137)
 
   Check if a QName is Equal to a given string
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115138):**
+  **Call shape [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115137):**
 
   ```lm2
   document.xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
@@ -75,7 +75,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-181)
 
-  Source: [xmlstring.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-171) · [xmlstring.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-80) · [LMX adapter: document.lm2:115129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115129)
+  Source: [xmlstring.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-171) · [xmlstring.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-80) · [LMX adapter: document.lm2:115128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36f5904b5323596d).
 
@@ -83,13 +83,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108853)
+- [`document.xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108852)
 
   Formats `msg` and places result into `buf`.
 
   **Result:** the number of characters written to `buf` or -1 if an error occurs.
 
-  **Call shape [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108853):**
+  **Call shape [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108852):**
 
   ```lm2
   document.xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
@@ -97,7 +97,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-549)
 
-  Source: [xmlstring.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-539) · [xmlstring.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-102) · [LMX adapter: document.lm2:108840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108840)
+  Source: [xmlstring.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-539) · [xmlstring.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-102) · [LMX adapter: document.lm2:108839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_be335a153c1b4179).
 
@@ -105,13 +105,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115215)
+- [`document.xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115214)
 
   a strcasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115215):**
+  **Call shape [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115214):**
 
   ```lm2
   document.xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
@@ -119,7 +119,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-266)
 
-  Source: [xmlstring.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-257) · [xmlstring.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-70) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115199)
+  Source: [xmlstring.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-257) · [xmlstring.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-70) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0387037c39814e8).
 
@@ -127,13 +127,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115271)
+- [`document.xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115270)
 
   a case-ignoring strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115271):**
+  **Call shape [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115270):**
 
   ```lm2
   document.xml\libxml2\xmlStrcasestr(input_str input_val)
@@ -141,7 +141,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-356)
 
-  Source: [xmlstring.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-347) · [xmlstring.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-60) · [LMX adapter: document.lm2:115263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115263)
+  Source: [xmlstring.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-347) · [xmlstring.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-60) · [LMX adapter: document.lm2:115262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac0152d1a6c3b40b).
 
@@ -149,14 +149,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108869)
+- [`document.xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108868)
 
   a strcat for array of xmlChar's. Since they are supposed to be encoded in UTF-8 or an encoding with 8bit based chars, we assume a termination mark of '0'.
 
   **Result:** a new xmlChar * containing the concatenated string. The original
   `cur` is reallocated and should not be freed.
 
-  **Call shape [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108869):**
+  **Call shape [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108868):**
 
   ```lm2
   document.xml\libxml2\xmlStrcat(input_cur input_add)
@@ -164,7 +164,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-502)
 
-  Source: [xmlstring.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-491) · [xmlstring.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-86) · [LMX adapter: document.lm2:108858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108858)
+  Source: [xmlstring.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-491) · [xmlstring.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-86) · [LMX adapter: document.lm2:108857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_086e88b7261d380d).
 
@@ -172,13 +172,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107735)
+- [`document.xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107734)
 
   a strchr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107735):**
+  **Call shape [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107734):**
 
   ```lm2
   document.xml\libxml2\xmlStrchr(input_str input_val)
@@ -186,7 +186,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-312)
 
-  Source: [xmlstring.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-303) · [xmlstring.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-54) · [LMX adapter: document.lm2:107726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107726)
+  Source: [xmlstring.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-303) · [xmlstring.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-54) · [LMX adapter: document.lm2:107725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2415519d978b070).
 
@@ -194,13 +194,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115223)
+- [`document.xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115222)
 
   a strcmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115223):**
+  **Call shape [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115222):**
 
   ```lm2
   document.xml\libxml2\xmlStrcmp(input_str1 input_str2)
@@ -208,7 +208,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-132)
 
-  Source: [xmlstring.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-123) · [xmlstring.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-63) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115199)
+  Source: [xmlstring.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-123) · [xmlstring.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-63) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_80c56e302c2271be).
 
@@ -216,13 +216,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115028)
+- [`document.xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115027)
 
   xmlChar handling
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115028):**
+  **Call shape [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115027):**
 
   ```lm2
   document.xml\libxml2\xmlStrdup(input_cur)
@@ -239,7 +239,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-72)
 
-  Source: [xmlstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-63) · [xmlstring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-36) · [LMX adapter: document.lm2:115021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115021)
+  Source: [xmlstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-63) · [xmlstring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-36) · [LMX adapter: document.lm2:115020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73fc332b7e49213b).
 
@@ -247,14 +247,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107814)
+- [`document.xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107813)
 
   Parse an attribute value and build a node list with text and entity reference nodes. The resulting nodes will be associated with the document if provided. The document is also used to look up entities.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107814):**
+  **Call shape [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107813):**
 
   ```lm2
   document.xml\libxml2\xmlStringGetNodeList(input_doc input_value)
@@ -273,7 +273,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [tree.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1283)
 
-  Source: [tree.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1265) · [tree.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1237) · [LMX adapter: document.lm2:107804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107804)
+  Source: [tree.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1265) · [tree.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1237) · [LMX adapter: document.lm2:107803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b22947def191a7fe).
 
@@ -281,14 +281,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107830)
+- [`document.xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107829)
 
   See #xmlStringGetNodeList.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107830):**
+  **Call shape [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107829):**
 
   ```lm2
   document.xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
@@ -303,7 +303,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [tree.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1257)
 
-  Source: [tree.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1245) · [tree.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1240) · [LMX adapter: document.lm2:107819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107819)
+  Source: [tree.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1245) · [tree.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1240) · [LMX adapter: document.lm2:107818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b4ed4bb22c3674c5).
 
@@ -311,13 +311,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115247)
+- [`document.xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115246)
 
   length of a xmlChar's string
 
   **Result:** the number of xmlChar contained in the ARRAY.
 
-  **Call shape [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115247):**
+  **Call shape [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115246):**
 
   ```lm2
   document.xml\libxml2\xmlStrlen(input_str)
@@ -325,7 +325,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-405)
 
-  Source: [xmlstring.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-397) · [xmlstring.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-84) · [LMX adapter: document.lm2:115240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115240)
+  Source: [xmlstring.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-397) · [xmlstring.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-84) · [LMX adapter: document.lm2:115239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae).
 
@@ -333,13 +333,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107572)
+- [`document.xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107571)
 
   a strncasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107572):**
+  **Call shape [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107571):**
 
   ```lm2
   document.xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
@@ -347,7 +347,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-289)
 
-  Source: [xmlstring.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-279) · [xmlstring.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-73) · [LMX adapter: document.lm2:107562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107562)
+  Source: [xmlstring.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-279) · [xmlstring.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-73) · [LMX adapter: document.lm2:107561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5679d1cb3eac491).
 
@@ -355,14 +355,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108886)
+- [`document.xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108885)
 
   a strncat for array of xmlChar's, it will extend `cur` with the len first bytes of `add`. Note that if `len` < 0 then this is an API error and NULL will be returned.
 
   **Result:** a new xmlChar *, the original `cur` is reallocated and should
   not be freed.
 
-  **Call shape [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108886):**
+  **Call shape [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108885):**
 
   ```lm2
   document.xml\libxml2\xmlStrncat(input_cur input_add input_len)
@@ -370,7 +370,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-423)
 
-  Source: [xmlstring.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-410) · [xmlstring.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-89) · [LMX adapter: document.lm2:108874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108874)
+  Source: [xmlstring.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-410) · [xmlstring.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-89) · [LMX adapter: document.lm2:108873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108873)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44eeb0202e74805a).
 
@@ -378,13 +378,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107596)
+- [`document.xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107595)
 
   same as #xmlStrncat, but creates a new string. The original two strings are not freed. If `len` is < 0 then the length will be calculated automatically.
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107596):**
+  **Call shape [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107595):**
 
   ```lm2
   document.xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
@@ -392,7 +392,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-465)
 
-  Source: [xmlstring.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-454) · [xmlstring.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-93) · [LMX adapter: document.lm2:107585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107585)
+  Source: [xmlstring.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-454) · [xmlstring.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-93) · [LMX adapter: document.lm2:107584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_905bee83e9a3a61d).
 
@@ -400,13 +400,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107581)
+- [`document.xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107580)
 
   a strncmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107581):**
+  **Call shape [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107580):**
 
   ```lm2
   document.xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
@@ -414,7 +414,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-206)
 
-  Source: [xmlstring.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-196) · [xmlstring.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-66) · [LMX adapter: document.lm2:107562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107562)
+  Source: [xmlstring.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-196) · [xmlstring.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-66) · [LMX adapter: document.lm2:107561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f5c8ebd314b52f4).
 
@@ -422,13 +422,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107451)
+- [`document.xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107450)
 
   a strndup for array of xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107451):**
+  **Call shape [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107450):**
 
   ```lm2
   document.xml\libxml2\xmlStrndup(input_cur input_len)
@@ -436,7 +436,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-50)
 
-  Source: [xmlstring.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-42) · [xmlstring.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-42) · [LMX adapter: document.lm2:107442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107442)
+  Source: [xmlstring.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-42) · [xmlstring.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-42) · [LMX adapter: document.lm2:107441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7aebfb4fd836c669).
 
@@ -444,13 +444,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115279)
+- [`document.xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115278)
 
   a strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115279):**
+  **Call shape [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115278):**
 
   ```lm2
   document.xml\libxml2\xmlStrstr(input_str input_val)
@@ -458,7 +458,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-330)
 
-  Source: [xmlstring.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-321) · [xmlstring.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-57) · [LMX adapter: document.lm2:115263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115263)
+  Source: [xmlstring.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-321) · [xmlstring.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-57) · [LMX adapter: document.lm2:115262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_082919557b8527b8).
 
@@ -466,13 +466,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107542)
+- [`document.xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107541)
 
   Extract a substring of a given string
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107542):**
+  **Call shape [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107541):**
 
   ```lm2
   document.xml\libxml2\xmlStrsub(input_str input_start input_len)
@@ -480,7 +480,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-382)
 
-  Source: [xmlstring.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-372) · [xmlstring.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-50) · [LMX adapter: document.lm2:107532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107532)
+  Source: [xmlstring.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-372) · [xmlstring.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-50) · [LMX adapter: document.lm2:107531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_50eabf3aea988cd2).
 
@@ -488,13 +488,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115339)
+- [`document.xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115338)
 
   compares the two UCS4 values
 
   **Result:** result of the compare as with #xmlStrncmp
 
-  **Call shape [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115339):**
+  **Call shape [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115338):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
@@ -502,7 +502,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-752)
 
-  Source: [xmlstring.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-744) · [xmlstring.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-133) · [LMX adapter: document.lm2:115331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115331)
+  Source: [xmlstring.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-744) · [xmlstring.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-133) · [LMX adapter: document.lm2:115330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_20ea24761e460def).
 
@@ -510,13 +510,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115350)
+- [`document.xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115349)
 
   calculates the internal size of a UTF8 character
 
   **Result:** the numbers of bytes in the character, -1 on format error
 
-  **Call shape [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115350):**
+  **Call shape [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115349):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Size(input_utf)
@@ -535,7 +535,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-723)
 
-  Source: [xmlstring.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-716) · [xmlstring.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-131) · [LMX adapter: document.lm2:115343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115343)
+  Source: [xmlstring.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-716) · [xmlstring.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-131) · [LMX adapter: document.lm2:115342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18d0684aa9520dc0).
 
@@ -543,13 +543,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115357)
+- [`document.xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115356)
 
   compute the length of an UTF8 string, it doesn't do a full UTF8 checking of the content of the string.
 
   **Result:** the number of characters in the string or -1 in case of error
 
-  **Call shape [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115357):**
+  **Call shape [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115356):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strlen(input_utf)
@@ -557,7 +557,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-770)
 
-  Source: [xmlstring.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-762) · [xmlstring.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-129) · [LMX adapter: document.lm2:115343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115343)
+  Source: [xmlstring.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-762) · [xmlstring.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-129) · [LMX adapter: document.lm2:115342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b16970308d927675).
 
@@ -565,14 +565,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115369)
+- [`document.xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115368)
 
   a function to provide the relative location of a UTF8 char
 
   **Result:** the relative character position of the desired char
   or -1 if not found
 
-  **Call shape [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115369):**
+  **Call shape [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115368):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
@@ -580,7 +580,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1023)
 
-  Source: [xmlstring.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1014) · [xmlstring.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-122) · [LMX adapter: document.lm2:115361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115361)
+  Source: [xmlstring.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1014) · [xmlstring.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-122) · [LMX adapter: document.lm2:115360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115360)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0609ab043ebf7d5e).
 
@@ -588,13 +588,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107477)
+- [`document.xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107476)
 
   a strndup for array of UTF8's
 
   **Result:** a new UTF8 * or NULL
 
-  **Call shape [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107477):**
+  **Call shape [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107476):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strndup(input_utf input_len)
@@ -602,7 +602,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-967)
 
-  Source: [xmlstring.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-959) · [xmlstring.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-116) · [LMX adapter: document.lm2:107468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107468)
+  Source: [xmlstring.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-959) · [xmlstring.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-116) · [LMX adapter: document.lm2:107467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2bdef006426d5e21).
 
@@ -610,13 +610,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107490)
+- [`document.xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107489)
 
   a function to provide the equivalent of fetching a character from a string array
 
   **Result:** a pointer to the UTF8 character or NULL
 
-  **Call shape [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107490):**
+  **Call shape [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107489):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
@@ -624,7 +624,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-991)
 
-  Source: [xmlstring.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-982) · [xmlstring.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-119) · [LMX adapter: document.lm2:107481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107481)
+  Source: [xmlstring.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-982) · [xmlstring.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-119) · [LMX adapter: document.lm2:107480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e44131584af129e1).
 
@@ -632,14 +632,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107464)
+- [`document.xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107463)
 
   storage size of an UTF8 string the behaviour is not guaranteed if the input string is not UTF-8
 
   **Result:** the storage size of
   the first 'len' characters of ARRAY
 
-  **Call shape [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107464):**
+  **Call shape [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107463):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strsize(input_utf input_len)
@@ -647,7 +647,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-933)
 
-  Source: [xmlstring.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-922) · [xmlstring.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-113) · [LMX adapter: document.lm2:107455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107455)
+  Source: [xmlstring.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-922) · [xmlstring.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-113) · [LMX adapter: document.lm2:107454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed7f98e57e0be874).
 
@@ -655,7 +655,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107557)
+- [`document.xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107556)
 
   Create a substring from a given UTF-8 string
 
@@ -663,7 +663,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   start index is out of bounds or a memory allocation failed.
   If len is too large, the result is truncated.
 
-  **Call shape [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107557):**
+  **Call shape [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107556):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
@@ -680,7 +680,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [xmlstring.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1060)
 
-  Source: [xmlstring.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1047) · [xmlstring.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-125) · [LMX adapter: document.lm2:107546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107546)
+  Source: [xmlstring.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1047) · [xmlstring.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-125) · [LMX adapter: document.lm2:107545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2923cdce4889d9e).
 
@@ -688,13 +688,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108076)
+- [`document.xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108075)
 
   Export a few useful functions
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108076):**
+  **Call shape [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108075):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
@@ -713,7 +713,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   **C implementation:** [encoding.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2478)
 
-  Source: [encoding.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2464) · [encoding.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-321) · [LMX adapter: document.lm2:108053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108053)
+  Source: [encoding.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2464) · [encoding.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-321) · [LMX adapter: document.lm2:108052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108052)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_af0f43f420a74ae5).
 
@@ -748,13 +748,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Encoding-conversion input/output and available lengths; after the call, inlen/outlen reports consumed/written lengths. Handler and its contexts retain converter state. |
 
-- [`document.xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105567)
+- [`document.xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105566)
 
   Interfaces for encoding names and aliases.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105567):**
+  **Call shape [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105566):**
 
   ```lm2
   document.xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
@@ -773,7 +773,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-512)
 
-  Source: [encoding.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-500) · [encoding.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-275) · [LMX adapter: document.lm2:105559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105559)
+  Source: [encoding.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-500) · [encoding.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-275) · [LMX adapter: document.lm2:105558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f06e9e4523197d9a).
 
@@ -781,13 +781,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115775)
+- [`document.xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115774)
 
   Releases an xmlCharEncodingHandler. Must be called after a handler is no longer in use.
 
   **Result:** 0.
 
-  **Call shape [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115775):**
+  **Call shape [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115774):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncCloseFunc(input_handler)
@@ -795,7 +795,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2192)
 
-  Source: [encoding.c:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2184) · [encoding.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-319) · [LMX adapter: document.lm2:115768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115768)
+  Source: [encoding.c:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2184) · [encoding.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-319) · [LMX adapter: document.lm2:115767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0b6961b7f19fcd01).
 
@@ -803,13 +803,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108798)
+- [`document.xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108797)
 
   DEPERECATED: Don't use.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108798):**
+  **Call shape [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108797):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
@@ -817,7 +817,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1777)
 
-  Source: [encoding.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1768) · [encoding.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-315) · [LMX adapter: document.lm2:108788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108788)
+  Source: [encoding.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1768) · [encoding.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-315) · [LMX adapter: document.lm2:108787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc45835bec64314b).
 
@@ -825,13 +825,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108812)
+- [`document.xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108811)
 
   Generic front-end for input encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108812):**
+  **Call shape [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108811):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
@@ -839,7 +839,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1893)
 
-  Source: [encoding.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1884) · [encoding.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-310) · [LMX adapter: document.lm2:108802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108802)
+  Source: [encoding.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1884) · [encoding.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-310) · [LMX adapter: document.lm2:108801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108801)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69021894180b661d).
 
@@ -847,13 +847,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106395)
+- [`document.xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106394)
 
   Create a custom xmlCharEncodingHandler.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106395):**
+  **Call shape [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106394):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
@@ -861,7 +861,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-766)
 
-  Source: [encoding.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-753) · [encoding.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-267) · [LMX adapter: document.lm2:106378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106378)
+  Source: [encoding.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-753) · [encoding.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-267) · [LMX adapter: document.lm2:106377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_936f6865494221b9).
 
@@ -869,13 +869,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108821)
+- [`document.xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108820)
 
   Generic front-end for output encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108821):**
+  **Call shape [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108820):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
@@ -894,7 +894,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2100)
 
-  Source: [encoding.c:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2085) · [encoding.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-305) · [LMX adapter: document.lm2:108802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108802)
+  Source: [encoding.c:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2085) · [encoding.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-305) · [LMX adapter: document.lm2:108801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108801)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_002495ed92ab664a).
 
@@ -902,13 +902,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105659)
+- [`document.xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105658)
 
   Checks `utf` for being valid UTF-8. `utf` is assumed to be null-terminated. This function is not super-strict, as it will allow longer UTF-8 sequences than necessary. Note that Java is capable of producing these sequences if provoked. Also note, this routine checks for the 4-byte maximum size, but does not check for 0x10ffff maximum value.
 
   **Result:** value: true if `utf` is valid.
 
-  **Call shape [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105659):**
+  **Call shape [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105658):**
 
   ```lm2
   document.xml\libxml2\xmlCheckUTF8(input_utf)
@@ -916,7 +916,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [xmlstring.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-881)
 
-  Source: [xmlstring.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-869) · [xmlstring.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-111) · [LMX adapter: document.lm2:105649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105649)
+  Source: [xmlstring.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-869) · [xmlstring.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-111) · [LMX adapter: document.lm2:105648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e06489fb5decf4d).
 
@@ -924,11 +924,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114338)
+- [`document.xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114337)
 
   Cleanup the memory allocated for the char encoding support, it unregisters all the encoding handlers and the aliases.
 
-  **Call shape [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114338):**
+  **Call shape [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114337):**
 
   ```lm2
   document.xml\libxml2\xmlCleanupCharEncodingHandlers()
@@ -946,7 +946,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-840)
 
-  Source: [encoding.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-829) · [encoding.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-240) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114331)
+  Source: [encoding.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-829) · [encoding.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-240) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d68206ca6f8d9f83).
 
@@ -954,11 +954,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114344)
+- [`document.xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114343)
 
   Unregisters all aliases.
 
-  **Call shape [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114344):**
+  **Call shape [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114343):**
 
   ```lm2
   document.xml\libxml2\xmlCleanupEncodingAliases()
@@ -974,7 +974,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-446)
 
-  Source: [encoding.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-438) · [encoding.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-290) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114331)
+  Source: [encoding.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-438) · [encoding.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-290) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d62ee66691fe2a93).
 
@@ -982,14 +982,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106415)
+- [`document.xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106414)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106415):**
+  **Call shape [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106414):**
 
   ```lm2
   document.xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
@@ -1017,7 +1017,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1064)
 
-  Source: [encoding.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1036) · [encoding.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-252) · [LMX adapter: document.lm2:106400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106400)
+  Source: [encoding.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1036) · [encoding.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-252) · [LMX adapter: document.lm2:106399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106399)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_253dc1cb247ac728).
 
@@ -1025,13 +1025,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105409)
+- [`document.xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105408)
 
   Unregisters an encoding alias.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105409):**
+  **Call shape [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105408):**
 
   ```lm2
   document.xml\libxml2\xmlDelEncodingAlias(input_alias)
@@ -1047,7 +1047,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-584)
 
-  Source: [encoding.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-574) · [encoding.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-284) · [LMX adapter: document.lm2:105402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105402)
+  Source: [encoding.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-574) · [encoding.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-284) · [LMX adapter: document.lm2:105401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_927097622dc2e555).
 
@@ -1055,13 +1055,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106496)
+- [`document.xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106495)
 
   Interfaces directly used by the parsers.
 
   **Result:** a xmlCharEncoding value.
 
-  **Call shape [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106496):**
+  **Call shape [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106495):**
 
   ```lm2
   document.xml\libxml2\xmlDetectCharEncoding(input_in input_len)
@@ -1077,7 +1077,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-390)
 
-  Source: [encoding.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-380) · [encoding.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-296) · [LMX adapter: document.lm2:106486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106486)
+  Source: [encoding.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-380) · [encoding.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-296) · [LMX adapter: document.lm2:106485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36a19c89355d149d).
 
@@ -1085,14 +1085,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105578)
+- [`document.xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105577)
 
   If the encoding is UTF-8, this will return a no-op handler that shouldn't be used.
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105578):**
+  **Call shape [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105577):**
 
   ```lm2
   document.xml\libxml2\xmlFindCharEncodingHandler(input_name)
@@ -1108,7 +1108,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1187)
 
-  Source: [encoding.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1175) · [encoding.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-260) · [LMX adapter: document.lm2:105571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105571)
+  Source: [encoding.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1175) · [encoding.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-260) · [LMX adapter: document.lm2:105570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4016865a9b578093).
 
@@ -1116,12 +1116,12 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117934)
+- [`document.xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117933)
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117934):**
+  **Call shape [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117933):**
 
   ```lm2
   document.xml\libxml2\xmlGetCharEncodingHandler(input_enc)
@@ -1137,7 +1137,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1029)
 
-  Source: [encoding.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1020) · [encoding.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-258) · [LMX adapter: document.lm2:117928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117928)
+  Source: [encoding.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1020) · [encoding.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-258) · [LMX adapter: document.lm2:117927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e480ab7da54cbb15).
 
@@ -1145,13 +1145,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117924)
+- [`document.xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117923)
 
   The "canonical" name for XML encoding. C.f. http://www.w3.org/TR/REC-xml#charencoding Section 4.3.3 Character Encoding in Entities
 
   **Result:** the canonical name for the given encoding.
 
-  **Call shape [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117924):**
+  **Call shape [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117923):**
 
   ```lm2
   document.xml\libxml2\xmlGetCharEncodingName(input_enc)
@@ -1159,7 +1159,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-663)
 
-  Source: [encoding.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-654) · [encoding.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-294) · [LMX adapter: document.lm2:117916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117916)
+  Source: [encoding.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-654) · [encoding.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-294) · [LMX adapter: document.lm2:117915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26caef7bc44d6688).
 
@@ -1167,13 +1167,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105420)
+- [`document.xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105419)
 
   Lookup an encoding name for the given alias.
 
   **Result:** NULL if not found, otherwise the original name.
 
-  **Call shape [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105420):**
+  **Call shape [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105419):**
 
   ```lm2
   document.xml\libxml2\xmlGetEncodingAlias(input_alias)
@@ -1200,7 +1200,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-473)
 
-  Source: [encoding.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-464) · [encoding.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-287) · [LMX adapter: document.lm2:105413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105413)
+  Source: [encoding.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-464) · [encoding.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-287) · [LMX adapter: document.lm2:105412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9761a43d5524b898).
 
@@ -1208,14 +1208,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106512)
+- [`document.xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106511)
 
   Read the first UTF8 character from `utf`
 
   **Result:** the char value or -1 in case of error, and sets *len to
   the actual number of bytes consumed (0 in case of error)
 
-  **Call shape [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106512):**
+  **Call shape [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106511):**
 
   ```lm2
   document.xml\libxml2\xmlGetUTF8Char(input_utf input_len)
@@ -1223,7 +1223,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [xmlstring.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-812)
 
-  Source: [xmlstring.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-801) · [xmlstring.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-108) · [LMX adapter: document.lm2:106501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106501)
+  Source: [xmlstring.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-801) · [xmlstring.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-108) · [LMX adapter: document.lm2:106500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c8fad6736efc1cc).
 
@@ -1231,11 +1231,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114378)
+- [`document.xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114377)
 
   Interfaces for encoding handlers.
 
-  **Call shape [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114378):**
+  **Call shape [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114377):**
 
   ```lm2
   document.xml\libxml2\xmlInitCharEncodingHandlers()
@@ -1250,7 +1250,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-813)
 
-  Source: [encoding.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-809) · [encoding.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-232) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114331)
+  Source: [encoding.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-809) · [encoding.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-232) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e212ace04a05b805).
 
@@ -1258,13 +1258,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108066)
+- [`document.xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108065)
 
   Take a block of ISO Latin 1 chars in and try to convert it to an UTF-8 block of chars out.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108066):**
+  **Call shape [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108065):**
 
   ```lm2
   document.xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
@@ -1280,7 +1280,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2375)
 
-  Source: [encoding.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2361) · [encoding.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-332) · [LMX adapter: document.lm2:108053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108053)
+  Source: [encoding.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2361) · [encoding.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-332) · [LMX adapter: document.lm2:108052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108052)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c6ded24621516cbe).
 
@@ -1288,14 +1288,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114108)
+- [`document.xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114107)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114108):**
+  **Call shape [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114107):**
 
   ```lm2
   document.xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
@@ -1320,7 +1320,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-985)
 
-  Source: [encoding.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-963) · [encoding.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-245) · [LMX adapter: document.lm2:114099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114099)
+  Source: [encoding.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-963) · [encoding.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-245) · [LMX adapter: document.lm2:114098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7721ce9572e7041a).
 
@@ -1328,13 +1328,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106447)
+- [`document.xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106446)
 
   Create and registers an xmlCharEncodingHandler.
 
   **Result:** the xmlCharEncodingHandler created (or NULL in case of error).
 
-  **Call shape [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106447):**
+  **Call shape [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106446):**
 
   ```lm2
   document.xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
@@ -1350,7 +1350,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-701)
 
-  Source: [encoding.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-689) · [encoding.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-263) · [LMX adapter: document.lm2:106436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106436)
+  Source: [encoding.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-689) · [encoding.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-263) · [LMX adapter: document.lm2:106435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88fec74312352efe).
 
@@ -1358,14 +1358,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106209)
+- [`document.xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106208)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106209):**
+  **Call shape [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106208):**
 
   ```lm2
   document.xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
@@ -1390,7 +1390,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1168)
 
-  Source: [encoding.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1145) · [encoding.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-248) · [LMX adapter: document.lm2:106198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106198)
+  Source: [encoding.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1145) · [encoding.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-248) · [LMX adapter: document.lm2:106197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f194dafd062a650).
 
@@ -1398,11 +1398,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115764)
+- [`document.xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115763)
 
   Register the char encoding handler.
 
-  **Call shape [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115764):**
+  **Call shape [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115763):**
 
   ```lm2
   document.xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
@@ -1418,7 +1418,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [encoding.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-870)
 
-  Source: [encoding.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-861) · [encoding.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-243) · [LMX adapter: document.lm2:115758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115758)
+  Source: [encoding.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-861) · [encoding.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=en#line-243) · [LMX adapter: document.lm2:115757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_225bbcc8f281df57).
 
@@ -1433,11 +1433,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 | `cur`, `elem` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | A URI/path and base URI for resolution, or text to represent with quotes. Pbuf/psize receives the constructed string and its size. |
 
-- [`document.xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L104804)
+- [`document.xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L104803)
 
   Append a piece of text to the end of a list
 
-  **Call shape [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L104804):**
+  **Call shape [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L104803):**
 
   ```lm2
   document.xml\apr_util\text_append(input_p input_hdr input_text)
@@ -1445,7 +1445,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [apr_xml.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-572)
 
-  Source: [apr_xml.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-71) · [LMX adapter: document.lm2:104795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104795) · [apr_xml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-77) · [LMX adapter: document.lm2:104795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104795)
+  Source: [apr_xml.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-71) · [LMX adapter: document.lm2:104794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104794) · [apr_xml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-77) · [LMX adapter: document.lm2:104794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_19c7d87691b5cabe).
 
@@ -1453,13 +1453,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104774)
+- [`document.xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104773)
 
   return the URI's (existing) index, or insert it and return a new index
 
   **Result:** int The uri's index
 
-  **Call shape [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104774):**
+  **Call shape [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104773):**
 
   ```lm2
   document.xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -1467,7 +1467,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [apr_xml.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-991)
 
-  Source: [apr_xml.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-329) · [LMX adapter: document.lm2:104765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104765) · [apr_xml.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-335) · [LMX adapter: document.lm2:104765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104765)
+  Source: [apr_xml.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-329) · [LMX adapter: document.lm2:104764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104764) · [apr_xml.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-335) · [LMX adapter: document.lm2:104764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6d7106be78076d98).
 
@@ -1475,11 +1475,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104832)
+- [`document.xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104831)
 
   Quote an XML element
 
-  **Call shape [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104832):**
+  **Call shape [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104831):**
 
   ```lm2
   document.xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -1487,7 +1487,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [apr_xml.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-925)
 
-  Source: [apr_xml.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-320) · [LMX adapter: document.lm2:104825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104825) · [apr_xml.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-325) · [LMX adapter: document.lm2:104825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104825)
+  Source: [apr_xml.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-320) · [LMX adapter: document.lm2:104824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104824) · [apr_xml.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-325) · [LMX adapter: document.lm2:104824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c30dc69229a2cc40).
 
@@ -1495,13 +1495,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104790)
+- [`document.xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104789)
 
   quote an XML string Replace '\<', '\>', and '\&' with '\<', '\>', and '\&'.
 
   **Result:** The quoted string
 
-  **Call shape [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104790):**
+  **Call shape [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104789):**
 
   ```lm2
   document.xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -1517,7 +1517,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [apr_xml.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-606)
 
-  Source: [apr_xml.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-307) · [LMX adapter: document.lm2:104779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104779) · [apr_xml.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-317) · [LMX adapter: document.lm2:104779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104779)
+  Source: [apr_xml.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-307) · [LMX adapter: document.lm2:104778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104778) · [apr_xml.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-317) · [LMX adapter: document.lm2:104778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_029c5d43f01e7863).
 
@@ -1525,11 +1525,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104870)
+- [`document.xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104869)
 
   Converts an XML element tree to flat text
 
-  **Call shape [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104870):**
+  **Call shape [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104869):**
 
   ```lm2
   document.xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -1537,7 +1537,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [apr_xml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-959)
 
-  Source: [apr_xml.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-269) · [LMX adapter: document.lm2:104851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104851) · [apr_xml.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-286) · [LMX adapter: document.lm2:104851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104851)
+  Source: [apr_xml.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-269) · [LMX adapter: document.lm2:104850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104850) · [apr_xml.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-286) · [LMX adapter: document.lm2:104850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-104850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c835d7d0cd1f2cf).
 
@@ -1545,14 +1545,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114954)
+- [`document.xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114953)
 
   See #xmlBuildRelativeURISafe.
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   error.
 
-  **Call shape [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114954):**
+  **Call shape [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114953):**
 
   ```lm2
   document.xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
@@ -1560,7 +1560,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2720)
 
-  Source: [uri.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2711) · [uri.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-66) · [LMX adapter: document.lm2:114946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114946)
+  Source: [uri.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2711) · [uri.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-66) · [LMX adapter: document.lm2:114945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_72ab821f655ecfad).
 
@@ -1568,14 +1568,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107611)
+- [`document.xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107610)
 
   Expresses the URI of the reference in terms relative to the base. Some examples of this operation include:
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107611):**
+  **Call shape [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107610):**
 
   ```lm2
   document.xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
@@ -1602,7 +1602,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2491)
 
-  Source: [uri.c:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2466) · [uri.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-62) · [LMX adapter: document.lm2:107601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107601)
+  Source: [uri.c:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2466) · [uri.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-62) · [LMX adapter: document.lm2:107600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_016952d38ed81dfa).
 
@@ -1610,14 +1610,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114963)
+- [`document.xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114962)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   of error.
 
-  **Call shape [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114963):**
+  **Call shape [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114962):**
 
   ```lm2
   document.xml\libxml2\xmlBuildURI(input_URI input_base)
@@ -1632,7 +1632,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2336)
 
-  Source: [uri.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2322) · [uri.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-59) · [LMX adapter: document.lm2:114946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114946)
+  Source: [uri.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2322) · [uri.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-59) · [LMX adapter: document.lm2:114945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c77ceb64ec9e5d).
 
@@ -1640,14 +1640,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107621)
+- [`document.xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107620)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107621):**
+  **Call shape [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107620):**
 
   ```lm2
   document.xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
@@ -1664,7 +1664,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1972)
 
-  Source: [uri.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1955) · [uri.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-55) · [LMX adapter: document.lm2:107601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107601)
+  Source: [uri.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1955) · [uri.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-55) · [LMX adapter: document.lm2:107600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c5a614fdf0418b2).
 
@@ -1672,13 +1672,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115116)
+- [`document.xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115115)
 
   Prepares a path.
 
   **Result:** the escaped path.
 
-  **Call shape [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115116):**
+  **Call shape [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115115):**
 
   ```lm2
   document.xml\libxml2\xmlCanonicPath(input_path)
@@ -1702,7 +1702,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2746)
 
-  Source: [uri.c:2728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2728) · [uri.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-98) · [LMX adapter: document.lm2:115109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115109)
+  Source: [uri.c:2728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2728) · [uri.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-98) · [LMX adapter: document.lm2:115108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0231e9645092f7a4).
 
@@ -1710,13 +1710,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105431)
+- [`document.xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105430)
 
   a strdup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105431):**
+  **Call shape [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105430):**
 
   ```lm2
   document.xml\libxml2\xmlCharStrdup(input_cur)
@@ -1736,7 +1736,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [xmlstring.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-115)
 
-  Source: [xmlstring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-107) · [xmlstring.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-48) · [LMX adapter: document.lm2:105424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105424)
+  Source: [xmlstring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-107) · [xmlstring.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-48) · [LMX adapter: document.lm2:105423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6308e3c5fe1dee6c).
 
@@ -1744,13 +1744,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106073)
+- [`document.xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106072)
 
   a strndup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106073):**
+  **Call shape [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106072):**
 
   ```lm2
   document.xml\libxml2\xmlCharStrndup(input_cur input_len)
@@ -1758,7 +1758,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [xmlstring.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-89)
 
-  Source: [xmlstring.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-80) · [xmlstring.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-45) · [LMX adapter: document.lm2:106064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106064)
+  Source: [xmlstring.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-80) · [xmlstring.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=en#line-45) · [LMX adapter: document.lm2:106063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6326a010e1d69ee).
 
@@ -1766,13 +1766,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114579)
+- [`document.xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114578)
 
   Simply creates an empty xmlURI
 
   **Result:** the new structure or NULL in case of error
 
-  **Call shape [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114579):**
+  **Call shape [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114578):**
 
   ```lm2
   document.xml\libxml2\xmlCreateURI()
@@ -1780,7 +1780,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1058)
 
-  Source: [uri.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1052) · [uri.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-53) · [LMX adapter: document.lm2:114572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114572)
+  Source: [uri.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1052) · [uri.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-53) · [LMX adapter: document.lm2:114571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0842d5ce2fd8a4b5).
 
@@ -1788,11 +1788,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117760)
+- [`document.xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117759)
 
   Free up the xmlURI struct
 
-  **Call shape [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117760):**
+  **Call shape [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117759):**
 
   ```lm2
   document.xml\libxml2\xmlFreeURI(input_uri)
@@ -1800,7 +1800,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1412)
 
-  Source: [uri.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1406) · [uri.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-96) · [LMX adapter: document.lm2:117755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117755)
+  Source: [uri.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1406) · [uri.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-96) · [LMX adapter: document.lm2:117754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4f3525e4a6a0580f).
 
@@ -1808,13 +1808,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114905)
+- [`document.xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114904)
 
   Applies the 5 normalization steps to a path string--that is, RFC 2396 Section 5.2, steps 6.c through 6.g.
 
   **Result:** 0 or an error code
 
-  **Call shape [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114905):**
+  **Call shape [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114904):**
 
   ```lm2
   document.xml\libxml2\xmlNormalizeURIPath(input_path)
@@ -1829,7 +1829,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1555)
 
-  Source: [uri.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1545) · [uri.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-92) · [LMX adapter: document.lm2:114898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114898)
+  Source: [uri.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1545) · [uri.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-92) · [LMX adapter: document.lm2:114897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_592642c3c720b5cc).
 
@@ -1837,7 +1837,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115125)
+- [`document.xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115124)
 
   Constructs an URI expressing the existing path
 
@@ -1846,7 +1846,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   occupied by the returned string. If there is insufficient memory available,
   or the argument is NULL, the function returns NULL.
 
-  **Call shape [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115125):**
+  **Call shape [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115124):**
 
   ```lm2
   document.xml\libxml2\xmlPathToURI(input_path)
@@ -1854,7 +1854,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2780)
 
-  Source: [uri.c:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2770) · [uri.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-100) · [LMX adapter: document.lm2:115109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115109)
+  Source: [uri.c:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2770) · [uri.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-100) · [LMX adapter: document.lm2:115108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea9167fab546dc19).
 
@@ -1862,11 +1862,11 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106854)
+- [`document.xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106853)
 
   Prints the URI in the stream `stream`.
 
-  **Call shape [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106854):**
+  **Call shape [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106853):**
 
   ```lm2
   document.xml\libxml2\xmlPrintURI(input_stream input_uri)
@@ -1874,7 +1874,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1367)
 
-  Source: [uri.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1360) · [uri.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-82) · [LMX adapter: document.lm2:106847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106847)
+  Source: [uri.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1360) · [uri.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-82) · [LMX adapter: document.lm2:106846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106846)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b33e88d009e323fc).
 
@@ -1882,13 +1882,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115259)
+- [`document.xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115258)
 
   Escaping routine, does not do validity checks ! It will try to escape the chars needing this, but this is heuristic based it's impossible to be sure.
 
   **Result:** an copy of the string, but escaped
 
-  **Call shape [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115259):**
+  **Call shape [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115258):**
 
   ```lm2
   document.xml\libxml2\xmlURIEscape(input_str)
@@ -1906,7 +1906,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1713)
 
-  Source: [uri.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1700) · [uri.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-94) · [LMX adapter: document.lm2:115251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115251)
+  Source: [uri.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1700) · [uri.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-94) · [LMX adapter: document.lm2:115250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7d42dae1074369c5).
 
@@ -1914,13 +1914,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115236)
+- [`document.xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115235)
 
   This routine escapes a string to hex, ignoring unreserved characters a-z, A-Z, 0-9, "-._~", a few sub-delims "!*'()", the gen-delim "@" (why?) and the characters in the exception list.
 
   **Result:** a new escaped string or NULL in case of error.
 
-  **Call shape [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115236):**
+  **Call shape [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115235):**
 
   ```lm2
   document.xml\libxml2\xmlURIEscapeStr(input_str input_list)
@@ -1928,7 +1928,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1637)
 
-  Source: [uri.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1627) · [uri.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-85) · [LMX adapter: document.lm2:115227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115227)
+  Source: [uri.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1627) · [uri.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-85) · [LMX adapter: document.lm2:115226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb2c6f4fcae52494).
 
@@ -1936,14 +1936,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106193)
+- [`document.xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106192)
 
   Unescaping routine, but does not check that the string is an URI. The output is a direct unsigned char translation of %XX values (no encoding) Note that the length of the result can only be smaller or same size as the input string.
 
   **Result:** a copy of the string, but unescaped, will return NULL only in case
   of error
 
-  **Call shape [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106193):**
+  **Call shape [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106192):**
 
   ```lm2
   document.xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
@@ -1951,7 +1951,7 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   **C implementation:** [uri.c:1580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1580)
 
-  Source: [uri.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1567) · [uri.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-88) · [LMX adapter: document.lm2:106180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106180)
+  Source: [uri.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1567) · [uri.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-88) · [LMX adapter: document.lm2:106179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5137affe8ae9254).
 

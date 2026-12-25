@@ -52,15 +52,15 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fast_obj_destroy`](../image.lm2#L71599):**
+**Форма вызова [`fast_obj_destroy`](../image.lm2#L71598):**
 
 ```lm2
 image.scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [LMX adapter: image.lm2:71595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
+**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [LMX adapter: image.lm2:71594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71594)
 
-Источник: [fast_obj.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-177) · [LMX adapter: image.lm2:71595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
+Источник: [fast_obj.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-177) · [LMX adapter: image.lm2:71594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71594)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -82,7 +82,7 @@ fastObjMesh * fast_obj_read ( const char * path )
 
 **Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read`](../image.lm2#L71575):**
+**Форма вызова [`fast_obj_read`](../image.lm2#L71574):**
 
 ```lm2
 image.scene\fast_obj\fast_obj_read(input_path)
@@ -100,9 +100,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411) · [LMX adapter: image.lm2:71570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71570)
+**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411) · [LMX adapter: image.lm2:71569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71569)
 
-Источник: [fast_obj.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-175) · [LMX adapter: image.lm2:71570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71570)
+Источник: [fast_obj.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-175) · [LMX adapter: image.lm2:71569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71569)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -119,17 +119,17 @@ FastObjTriangle:
     return: int
     run:
         obj :[]char "v 0 0 0\nv 2 0 0\nv 0 3 0\nf 1 2 3\n\0"
-        file :@Standard\File Standard\fopen("triangle.obj", "wb")
-        Standard\assert(file != 0)
-        Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
-        Standard\assert(Standard\fclose(file) = 0)
+        file :@standard.File standard.fopen("triangle.obj", "wb")
+        standard.assert(file != 0)
+        standard.assert(standard.fwrite(@obj[0], 1, standard.strlen(@obj[0]), file) = standard.strlen(@obj[0]))
+        standard.assert(standard.fclose(file) = 0)
         mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
-        Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
-        Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
-        Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
+        standard.assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
+        standard.assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
+        standard.assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
         image.scene\fast_obj_destroy(mesh)
-        Standard\assert(Standard\remove("triangle.obj") = 0)
-        Standard\puts("triangle: 3 vertices, 1 face")
+        standard.assert(standard.remove("triangle.obj") = 0)
+        standard.puts("triangle: 3 vertices, 1 face")
         return: 0
 ```
 
@@ -157,14 +157,14 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 
 **Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L71590):**
+**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L71589):**
 
 ```lm2
 image.scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [LMX adapter: image.lm2:71580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
+**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [LMX adapter: image.lm2:71579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71579)
 
-Источник: [fast_obj.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-176) · [LMX adapter: image.lm2:71580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
+Источник: [fast_obj.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-176) · [LMX adapter: image.lm2:71579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71579)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)

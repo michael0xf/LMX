@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_pid.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [control](../bindings/control.lm2#L4).
+Адаптеры: [control](../bindings/control.lm2#L3).
 
 Версия: `snapshot b871f94ebbeb`.
 Записей: **2**; кандидатов вызова: **2**; scalar prototypes: **0**.

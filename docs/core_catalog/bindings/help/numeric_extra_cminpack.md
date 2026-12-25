@@ -60,7 +60,7 @@ void chkder ( int m , int n , const double * x , double * fvec , double * fjac ,
 
 **Native result:** `void`.
 
-**Call shape [`chkder`](../math.lm2#L2464):**
+**Call shape [`chkder`](../math.lm2#L2463):**
 
 ```lm2
 math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -68,7 +68,7 @@ math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 
 **C implementation:** [chkder.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=en#line-11)
 
-Source: [cminpack.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2443)
+Source: [cminpack.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2442)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -93,7 +93,7 @@ void covar ( int n , double * r , int ldr , const int * ipvt , double tol , doub
 
 **Native result:** `void`.
 
-**Call shape [`covar`](../math.lm2#L2654):**
+**Call shape [`covar`](../math.lm2#L2653):**
 
 ```lm2
 math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -101,7 +101,7 @@ math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 
 **C implementation:** [covar.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=en#line-6)
 
-Source: [cminpack.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2640)
+Source: [cminpack.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2639)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -130,7 +130,7 @@ int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * 
 
 **Native result:** `int`.
 
-**Call shape [`covar1`](../math.lm2#L2487):**
+**Call shape [`covar1`](../math.lm2#L2486):**
 
 ```lm2
 math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -138,7 +138,7 @@ math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 
 **C implementation:** [covar1.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=en#line-12)
 
-Source: [cminpack.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2469)
+Source: [cminpack.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2468)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -166,7 +166,7 @@ void dogleg ( int n , const double * r , int lr , const double * diag , const do
 
 **Native result:** `void`.
 
-**Call shape [`dogleg`](../math.lm2#L2438):**
+**Call shape [`dogleg`](../math.lm2#L2437):**
 
 ```lm2
 math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -174,7 +174,7 @@ math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_del
 
 **C implementation:** [dogleg.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=en#line-13)
 
-Source: [cminpack.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2421)
+Source: [cminpack.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2420)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -196,7 +196,7 @@ double dpmpar ( int i )
 
 **Native result:** `double`.
 
-**Call shape [`dpmpar`](../math.lm2#L1975):**
+**Call shape [`dpmpar`](../math.lm2#L1974):**
 
 ```lm2
 math.fit\cminpack\dpmpar(input_i)
@@ -216,7 +216,7 @@ For standard double precision it is about 2.22 × 10⁻¹⁶.
 
 **C implementation:** [dpmpar.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdpmpar.c&lang=en#line-9)
 
-Source: [cminpack.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1969)
+Source: [cminpack.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1968)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -239,7 +239,7 @@ double enorm ( int n , const double * x )
 
 **Native result:** `double`.
 
-**Call shape [`enorm`](../math.lm2#L2416):**
+**Call shape [`enorm`](../math.lm2#L2415):**
 
 ```lm2
 math.fit\cminpack\enorm(input_n input_x)
@@ -247,7 +247,7 @@ math.fit\cminpack\enorm(input_n input_x)
 
 **C implementation:** [enorm.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98)
 
-Source: [cminpack.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2409)
+Source: [cminpack.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2408)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -280,13 +280,13 @@ int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const dou
 
 **Native result:** `int`.
 
-**Call shape [`fdjac1`](../math.lm2#L2105):**
+**Call shape [`fdjac1`](../math.lm2#L2104):**
 
 ```lm2
 math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
 ```
 
-Source: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2081)
+Source: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2080)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -317,13 +317,13 @@ int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , c
 
 **Native result:** `int`.
 
-**Call shape [`fdjac2`](../math.lm2#L2002):**
+**Call shape [`fdjac2`](../math.lm2#L2001):**
 
 ```lm2
 math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
 ```
 
-Source: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1980)
+Source: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1979)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -368,13 +368,13 @@ int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * f
 
 **Native result:** `int`.
 
-**Call shape [`hybrd`](../math.lm2#L2155):**
+**Call shape [`hybrd`](../math.lm2#L2154):**
 
 ```lm2
 math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Source: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2110)
+Source: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2109)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -403,7 +403,7 @@ int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * 
 
 **Native result:** `int`.
 
-**Call shape [`hybrd1`](../math.lm2#L2178):**
+**Call shape [`hybrd1`](../math.lm2#L2177):**
 
 ```lm2
 math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -422,7 +422,7 @@ int:
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-Source: [cminpack.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2160)
+Source: [cminpack.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2159)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -442,11 +442,11 @@ NonlinearSquareRoot:
             x := [1]
             residual
         work :[8]double
-        status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
-        Standard\assert(status = 1)
-        Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
-        Standard\assert(math.fabs(residual[0]) < 1e-12)
-        Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+        status :int math.fit\hybrd1(numeric_extra_cminpack.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+        standard.assert(status = 1)
+        standard.assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+        standard.assert(math.fabs(residual[0]) < 1e-12)
+        standard.puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
         return: 0
 ```
 
@@ -493,13 +493,13 @@ int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , doub
 
 **Native result:** `int`.
 
-**Call shape [`hybrj`](../math.lm2#L2328):**
+**Call shape [`hybrj`](../math.lm2#L2327):**
 
 ```lm2
 math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Source: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2286)
+Source: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2285)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -530,13 +530,13 @@ int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , dou
 
 **Native result:** `int`.
 
-**Call shape [`hybrj1`](../math.lm2#L2281):**
+**Call shape [`hybrj1`](../math.lm2#L2280):**
 
 ```lm2
 math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
 ```
 
-Source: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2259)
+Source: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2258)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -581,13 +581,13 @@ int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * 
 
 **Native result:** `int`.
 
-**Call shape [`lmder`](../math.lm2#L2254):**
+**Call shape [`lmder`](../math.lm2#L2253):**
 
 ```lm2
 math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Source: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2213)
+Source: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2212)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -620,13 +620,13 @@ int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double *
 
 **Native result:** `int`.
 
-**Call shape [`lmder1`](../math.lm2#L2208):**
+**Call shape [`lmder1`](../math.lm2#L2207):**
 
 ```lm2
 math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
-Source: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2183)
+Source: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2182)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -671,13 +671,13 @@ int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , do
 
 **Native result:** `int`.
 
-**Call shape [`lmdif`](../math.lm2#L2050):**
+**Call shape [`lmdif`](../math.lm2#L2049):**
 
 ```lm2
 math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Source: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2007)
+Source: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2006)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -708,13 +708,13 @@ int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , d
 
 **Native result:** `int`.
 
-**Call shape [`lmdif1`](../math.lm2#L2076):**
+**Call shape [`lmdif1`](../math.lm2#L2075):**
 
 ```lm2
 math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
 ```
 
-Source: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2055)
+Source: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2054)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -745,7 +745,7 @@ void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * di
 
 **Native result:** `void`.
 
-**Call shape [`lmpar`](../math.lm2#L2612):**
+**Call shape [`lmpar`](../math.lm2#L2611):**
 
 ```lm2
 math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -753,7 +753,7 @@ math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 **C implementation:** [lmpar.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=en#line-11)
 
-Source: [cminpack.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2589)
+Source: [cminpack.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2588)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -798,13 +798,13 @@ int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , dou
 
 **Native result:** `int`.
 
-**Call shape [`lmstr`](../math.lm2#L2404):**
+**Call shape [`lmstr`](../math.lm2#L2403):**
 
 ```lm2
 math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Source: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2363)
+Source: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2362)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -837,13 +837,13 @@ int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , do
 
 **Native result:** `int`.
 
-**Call shape [`lmstr1`](../math.lm2#L2358):**
+**Call shape [`lmstr1`](../math.lm2#L2357):**
 
 ```lm2
 math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
-Source: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2333)
+Source: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2332)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -867,7 +867,7 @@ void qform ( int m , int n , double * q , int ldq , double * wa )
 
 **Native result:** `void`.
 
-**Call shape [`qform`](../math.lm2#L2564):**
+**Call shape [`qform`](../math.lm2#L2563):**
 
 ```lm2
 math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -875,7 +875,7 @@ math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 
 **C implementation:** [qform.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=en#line-10)
 
-Source: [cminpack.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2553)
+Source: [cminpack.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2552)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -904,7 +904,7 @@ void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int
 
 **Native result:** `void`.
 
-**Call shape [`qrfac`](../math.lm2#L2548):**
+**Call shape [`qrfac`](../math.lm2#L2547):**
 
 ```lm2
 math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -912,7 +912,7 @@ math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 
 **C implementation:** [qrfac.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=en#line-12)
 
-Source: [cminpack.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2530)
+Source: [cminpack.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2529)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -940,7 +940,7 @@ void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * d
 
 **Native result:** `void`.
 
-**Call shape [`qrsolv`](../math.lm2#L2635):**
+**Call shape [`qrsolv`](../math.lm2#L2634):**
 
 ```lm2
 math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -948,7 +948,7 @@ math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 
 **C implementation:** [qrsolv.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=en#line-6)
 
-Source: [cminpack.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2617)
+Source: [cminpack.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2616)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -973,7 +973,7 @@ void r1mpyq ( int m , int n , double * a , int lda , const double * v , const do
 
 **Native result:** `void`.
 
-**Call shape [`r1mpyq`](../math.lm2#L2504):**
+**Call shape [`r1mpyq`](../math.lm2#L2503):**
 
 ```lm2
 math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -981,7 +981,7 @@ math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 
 **C implementation:** [r1mpyq.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=en#line-11)
 
-Source: [cminpack.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2492)
+Source: [cminpack.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2491)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -1008,7 +1008,7 @@ void r1updt ( int m , int n , double * s , int ls , const double * u , double * 
 
 **Native result:** `void`.
 
-**Call shape [`r1updt`](../math.lm2#L2525):**
+**Call shape [`r1updt`](../math.lm2#L2524):**
 
 ```lm2
 math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -1016,7 +1016,7 @@ math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 
 **C implementation:** [r1updt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=en#line-11)
 
-Source: [cminpack.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2509)
+Source: [cminpack.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2508)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -1043,7 +1043,7 @@ void rwupdt ( int n , double * r , int ldr , const double * w , double * b , dou
 
 **Native result:** `void`.
 
-**Call shape [`rwupdt`](../math.lm2#L2584):**
+**Call shape [`rwupdt`](../math.lm2#L2583):**
 
 ```lm2
 math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
@@ -1051,6 +1051,6 @@ math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha i
 
 **C implementation:** [rwupdt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=en#line-11)
 
-Source: [cminpack.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2569)
+Source: [cminpack.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2568)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)

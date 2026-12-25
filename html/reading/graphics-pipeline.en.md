@@ -1830,9 +1830,9 @@ triangle.obj already contains vertices (0,0,0), (2,0,0), (0,3,0). Reading connec
 
 ```lmx
 mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
-Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
-Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
-Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
+standard.assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
+standard.assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
+standard.assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
 image.scene\fast_obj_destroy(mesh)
 ```
 
@@ -1864,11 +1864,11 @@ The example node specifies a translation, a displacement, of (2, 3, 4). The libr
 JSON, a textual data description, supplies one node with translation [2, 3, 4]. Options are zeroed beforehand and storage for the resulting matrix is allocated.
 
 ```lmx
-Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())
-Standard\assert(image.scene\cgltf_validate(data) = CgltfNative.cgltf_result_success() && data\nodes_count = 1)
+standard.assert(image.scene\cgltf_parse(@options, @json[0], standard.strlen(@json[0]), @data) = documents_cgltf.cgltf_result_success())
+standard.assert(image.scene\cgltf_validate(data) = documents_cgltf.cgltf_result_success() && data\nodes_count = 1)
 image.scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
-Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
-Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
+standard.assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
+standard.assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
 image.scene\cgltf_free(data)
 ```
 
@@ -1911,9 +1911,9 @@ math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
 math.linear\mat4x4_mul_vec4(world transform local)
 math.linear\mat4x4_invert(inverse transform)
 math.linear\mat4x4_mul_vec4(restored inverse world)
-Standard\assert(world[0] = 11.0)
-Standard\assert(world[1] = 0.0)
-Standard\assert(world[2] = 8.0)
+standard.assert(world[0] = 11.0)
+standard.assert(world[1] = 0.0)
+standard.assert(world[2] = 8.0)
 ```
 
 Translation (10, −2, 5) gives world (11, 0, 8); its inverse restores local.

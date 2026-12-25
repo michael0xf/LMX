@@ -7,13 +7,13 @@ WapcapletIntern:
     run:
         @text.libwapcaplet\lwc_string: first again upper
         equal :native_bool false
-        Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative.lwc_error_ok())
-        Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative.lwc_error_ok())
-        Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative.lwc_error_ok())
-        Standard\assert(first = again)
-        Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative.lwc_error_ok() && equal)
-        WapcapletNative.unref(first)
-        WapcapletNative.unref(again)
-        WapcapletNative.unref(upper)
-        Standard\puts("shared name: color; case-insensitive match")
+        standard.assert(text.lwc_intern_string("color", 5, @first) = netsurf_extra_libwapcaplet.lwc_error_ok())
+        standard.assert(text.lwc_intern_string("color", 5, @again) = netsurf_extra_libwapcaplet.lwc_error_ok())
+        standard.assert(text.lwc_intern_string("COLOR", 5, @upper) = netsurf_extra_libwapcaplet.lwc_error_ok())
+        standard.assert(first = again)
+        standard.assert(text.lwc_string_caseless_isequal(first, upper, @equal) = netsurf_extra_libwapcaplet.lwc_error_ok() && equal)
+        netsurf_extra_libwapcaplet.unref(first)
+        netsurf_extra_libwapcaplet.unref(again)
+        netsurf_extra_libwapcaplet.unref(upper)
+        standard.puts("shared name: color; case-insensitive match")
         return: 0

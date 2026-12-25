@@ -40,7 +40,7 @@ In a [group assignment](../LMX_semantics.en.md#group-assign), LMX evaluates and 
 
 ![Sequential writes leave two sevens. A simultaneous swap leaves 7 and 3.](../figures/basic-swap.en.svg)
 
-`Swap.run()` returns 73. The tens digit is the new value of `a` and the units digit is the new value of `b`.
+`Swap\run()` returns 73. The tens digit is the new value of `a` and the units digit is the new value of `b`.
 
 The same technique orders two adjacent [array elements](seq.en.md#operator-index).
 
@@ -70,7 +70,7 @@ Write:
         return: x
 ```
 
-The assignment `p@ := 7` changes the value of `x`. The address in `p` stays the same. `Write.run()` returns 7.
+The assignment `p@ := 7` changes the value of `x`. The address in `p` stays the same. `Write\run()` returns 7.
 
 ![Writing 7 to the address of x changes x itself.](../figures/basic-store.en.svg)
 
@@ -156,7 +156,7 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 <a id="operator-price"></a>
 ### Choosing a price
 
-Members pay 2 and guests pay 10. In `Price.run()`, the condition `member = 1` determines which price to return.
+Members pay 2 and guests pay 10. In `Price\run()`, the condition `member = 1` determines which price to return.
 
 ```lmx
 Price:
@@ -183,11 +183,11 @@ Guard:
         return: d != 0 && 12 / d > 2
 ```
 
-The `&&` operator tests `d != 0` first. If the test fails, the whole expression is false and `Guard.accepts(0)` returns 0 immediately. This [evaluation rule](../LMX_semantics.en.md#grouping-and-evaluation) is called short-circuiting.
+The `&&` operator tests `d != 0` first. If the test fails, the whole expression is false and `Guard\accepts(0)` returns 0 immediately. This [evaluation rule](../LMX_semantics.en.md#grouping-and-evaluation) is called short-circuiting.
 
 ![A zero divisor skips division. For 3 and 6 the quotients are 4 and 2.](../figures/basic-guard.en.svg)
 
-For a nonzero `d`, LMX evaluates the right side of `&&`. `Guard.accepts(3)` returns 1 because 4 is greater than 2. In `Guard.accepts(6)` the quotient is exactly 2, so the comparison yields 0.
+For a nonzero `d`, LMX evaluates the right side of `&&`. `Guard\accepts(3)` returns 1 because 4 is greater than 2. In `Guard\accepts(6)` the quotient is exactly 2, so the comparison yields 0.
 
 <a id="operator-loop"></a>
 ### Adding up the elements
@@ -209,7 +209,7 @@ The control method `each` reads `total := total + item` as an action in the loop
 
 ![Starting from 0, adding 3, 5 and 7 gives 3, 8 and 15.](../figures/basic-sum.en.svg)
 
-The running totals are 3, 8 and 15. If the array is empty, the loop body never runs and `Total.run()` returns the initial value of `total`, which is 0. To sum part of the array, [specify the bounds](seq.en.md#operator-index).
+The running totals are 3, 8 and 15. If the array is empty, the loop body never runs and `Total\run()` returns the initial value of `total`, which is 0. To sum part of the array, [specify the bounds](seq.en.md#operator-index).
 
 ## 6. Requirements and qualifiers
 
@@ -333,7 +333,9 @@ For a long operation add `background: true` beside `method`. On receiving `pendi
 | `c.name(args)` | Call a native function through an **adapter**, an LMX method that passes arguments to it. |
 | `C: text` | Supply explicitly written C text. |
 | `cast: (T) value` | Perform a machine cast to T. |
-| `include`, `predef` | Include explicitly listed dependencies in the written order. |
+| `include: "parts.lm2"` | Make the [fields of the file](graph.en.md#base-field-paths) available through `parts` in the current frame. |
+| `include: "<math.h>"` | Include the C header. Refer to C functions with the `c.` prefix, as in `c.sqrt`. |
+| `predef` | Include explicitly listed dependencies in the written order. |
 | `os` | Select the target-platform branch before semantic processing of its contents. |
 
 L2 machine types retain the representation of their corresponding C99 types on the target platform. A C adapter has its own parameter, result and ownership contract.

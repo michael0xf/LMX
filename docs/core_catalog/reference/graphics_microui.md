@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_microui.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L9).
+Адаптеры: [ui](../bindings/ui.lm2#L8).
 
 Версия: `0850aba86095`.
 Записей: **78**; кандидатов вызова: **63**; scalar prototypes: **0**.

@@ -56,7 +56,7 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`areNeighborCells`](../geo.lm2#L2754):**
+**Call shape [`areNeighborCells`](../geo.lm2#L2753):**
 
 ```lm2
 geo.h3\areNeighborCells(input_origin input_destination input_out)
@@ -64,7 +64,7 @@ geo.h3\areNeighborCells(input_origin input_destination input_out)
 
 **C implementation:** [directedEdge.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-38)
 
-Source: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2746)
+Source: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2745)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -87,7 +87,7 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaKm2`](../geo.lm2#L3136):**
+**Call shape [`cellAreaKm2`](../geo.lm2#L3135):**
 
 ```lm2
 geo.h3\cellAreaKm2(input_h input_out)
@@ -95,7 +95,7 @@ geo.h3\cellAreaKm2(input_h input_out)
 
 **C implementation:** [area.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-210)
 
-Source: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+Source: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3128)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -118,7 +118,7 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaM2`](../geo.lm2#L3142):**
+**Call shape [`cellAreaM2`](../geo.lm2#L3141):**
 
 ```lm2
 geo.h3\cellAreaM2(input_h input_out)
@@ -126,7 +126,7 @@ geo.h3\cellAreaM2(input_h input_out)
 
 **C implementation:** [area.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-225)
 
-Source: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+Source: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3128)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -149,7 +149,7 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaRads2`](../geo.lm2#L3148):**
+**Call shape [`cellAreaRads2`](../geo.lm2#L3147):**
 
 ```lm2
 geo.h3\cellAreaRads2(input_h input_out)
@@ -157,7 +157,7 @@ geo.h3\cellAreaRads2(input_h input_out)
 
 **C implementation:** [area.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-120)
 
-Source: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+Source: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3128)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -200,7 +200,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`cellToBoundary`](../geo.lm2#L2977):**
+**Call shape [`cellToBoundary`](../geo.lm2#L2976):**
 
 ```lm2
 geo.h3\cellToBoundary(input_h3 input_gp)
@@ -208,7 +208,7 @@ geo.h3\cellToBoundary(input_h3 input_gp)
 
 **C implementation:** [h3Index.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1211)
 
-Source: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:2970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2970) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-40)
+Source: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:2969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2969) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-40)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -232,7 +232,7 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToCenterChild`](../geo.lm2#L2808):**
+**Call shape [`cellToCenterChild`](../geo.lm2#L2807):**
 
 ```lm2
 geo.h3\cellToCenterChild(input_h input_childRes input_child)
@@ -240,7 +240,7 @@ geo.h3\cellToCenterChild(input_h input_childRes input_child)
 
 **C implementation:** [h3Index.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-536)
 
-Source: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2799)
+Source: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2798)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -264,7 +264,7 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildPos`](../geo.lm2#L2941):**
+**Call shape [`cellToChildPos`](../geo.lm2#L2940):**
 
 ```lm2
 geo.h3\cellToChildPos(input_child input_parentRes input_out)
@@ -272,7 +272,7 @@ geo.h3\cellToChildPos(input_child input_parentRes input_out)
 
 **C implementation:** [h3Index.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1387)
 
-Source: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:2932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2932)
+Source: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:2931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2931)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -296,7 +296,7 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildren`](../geo.lm2#L2821):**
+**Call shape [`cellToChildren`](../geo.lm2#L2820):**
 
 ```lm2
 geo.h3\cellToChildren(input_h input_childRes input_children)
@@ -304,7 +304,7 @@ geo.h3\cellToChildren(input_h input_childRes input_children)
 
 **C implementation:** [h3Index.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-499)
 
-Source: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2812)
+Source: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2811)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -328,7 +328,7 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildrenSize`](../geo.lm2#L2954):**
+**Call shape [`cellToChildrenSize`](../geo.lm2#L2953):**
 
 ```lm2
 geo.h3\cellToChildrenSize(input_h input_childRes input_out)
@@ -336,7 +336,7 @@ geo.h3\cellToChildrenSize(input_h input_childRes input_out)
 
 **C implementation:** [h3Index.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-460)
 
-Source: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:2945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2945)
+Source: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2944)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -378,7 +378,7 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 
 Example license — Apache-2.0.
 
-**Call shape [`cellToLatLng`](../geo.lm2#L3060):**
+**Call shape [`cellToLatLng`](../geo.lm2#L3059):**
 
 ```lm2
 geo.h3\cellToLatLng(input_h3 input_g)
@@ -386,7 +386,7 @@ geo.h3\cellToLatLng(input_h3 input_g)
 
 **C implementation:** [h3Index.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1195)
 
-Source: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3053) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-54)
+Source: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3052) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-54)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -411,7 +411,7 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToLocalIj`](../geo.lm2#L2794):**
+**Call shape [`cellToLocalIj`](../geo.lm2#L2793):**
 
 ```lm2
 geo.h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
@@ -419,7 +419,7 @@ geo.h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 
 **C implementation:** [localij.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-536)
 
-Source: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2784)
+Source: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2783)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -443,7 +443,7 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToParent`](../geo.lm2#L2834):**
+**Call shape [`cellToParent`](../geo.lm2#L2833):**
 
 ```lm2
 geo.h3\cellToParent(input_h input_parentRes input_parent)
@@ -451,7 +451,7 @@ geo.h3\cellToParent(input_h input_parentRes input_parent)
 
 **C implementation:** [h3Index.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-416)
 
-Source: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2825)
+Source: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2824)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -469,13 +469,13 @@ CellParentAggregation:
     run:
         geo.h3\H3Index: cell parent
         text :[17]char
-        Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
-        Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
-        Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())
-        Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
-        Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
-        Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
-        Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+        standard.assert(geo.stringToH3("8928308280fffff" @cell) = geospatial_h3.success())
+        standard.assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+        standard.assert(geo.cellToParent(cell 7 @parent) = geospatial_h3.success())
+        standard.assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+        standard.assert(geo.h3ToString(parent @text[0] 17) = geospatial_h3.success())
+        standard.assert(standard.strcmp(@text[0] "872830828ffffff") = 0)
+        standard.puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
         return: 0
 ```
 
@@ -503,7 +503,7 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertex`](../geo.lm2#L2881):**
+**Call shape [`cellToVertex`](../geo.lm2#L2880):**
 
 ```lm2
 geo.h3\cellToVertex(input_origin input_vertexNum input_out)
@@ -511,7 +511,7 @@ geo.h3\cellToVertex(input_origin input_vertexNum input_out)
 
 **C implementation:** [vertex.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-213)
 
-Source: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2872)
+Source: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2871)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -534,7 +534,7 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertexes`](../geo.lm2#L3035):**
+**Call shape [`cellToVertexes`](../geo.lm2#L3034):**
 
 ```lm2
 geo.h3\cellToVertexes(input_origin input_vertexes)
@@ -542,7 +542,7 @@ geo.h3\cellToVertexes(input_origin input_vertexes)
 
 **C implementation:** [vertex.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-301)
 
-Source: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3028)
+Source: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3027)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -586,7 +586,7 @@ int main(int argc, char *argv[]) {
 
 Example license — Apache-2.0.
 
-**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2729):**
+**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2728):**
 
 ```lm2
 geo.h3\cellsToDirectedEdge(input_origin input_destination input_out)
@@ -594,7 +594,7 @@ geo.h3\cellsToDirectedEdge(input_origin input_destination input_out)
 
 **C implementation:** [directedEdge.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-132)
 
-Source: [h3api.h.in:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-709) · [LMX adapter: geo.lm2:2721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2721) · [edge.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-30)
+Source: [h3api.h.in:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-709) · [LMX adapter: geo.lm2:2720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2720) · [edge.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-30)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -618,7 +618,7 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L3414):**
+**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L3413):**
 
 ```lm2
 geo.h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
@@ -626,7 +626,7 @@ geo.h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 
 **C implementation:** [algos.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1193)
 
-Source: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3405)
+Source: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3404)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -651,7 +651,7 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`childPosToCell`](../geo.lm2#L3194):**
+**Call shape [`childPosToCell`](../geo.lm2#L3193):**
 
 ```lm2
 geo.h3\childPosToCell(input_childPos input_parent input_childRes input_child)
@@ -659,7 +659,7 @@ geo.h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 
 **C implementation:** [h3Index.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1467)
 
-Source: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3183)
+Source: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3182)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -703,7 +703,7 @@ for (int i = 0; i < inputSize; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`compactCells`](../geo.lm2#L3428):**
+**Call shape [`compactCells`](../geo.lm2#L3427):**
 
 ```lm2
 geo.h3\compactCells(input_h3Set input_compactedSet input_numHexes)
@@ -711,7 +711,7 @@ geo.h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 
 **C implementation:** [h3Index.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-556)
 
-Source: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3419) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-38)
+Source: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3418) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-38)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -736,7 +736,7 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`constructCell`](../geo.lm2#L3209):**
+**Call shape [`constructCell`](../geo.lm2#L3208):**
 
 ```lm2
 geo.h3\constructCell(input_res input_baseCellNumber input_digits input_out)
@@ -744,7 +744,7 @@ geo.h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 
 **C implementation:** [h3Index.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-135)
 
-Source: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3199)
+Source: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3198)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -786,7 +786,7 @@ int main(int argc, char *argv[]) {
 
 Example license — Apache-2.0.
 
-**Call shape [`degsToRads`](../geo.lm2#L2707):**
+**Call shape [`degsToRads`](../geo.lm2#L2706):**
 
 ```lm2
 geo.h3\degsToRads(input_degrees)
@@ -794,7 +794,7 @@ geo.h3\degsToRads(input_degrees)
 
 **C implementation:** [latLng.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-101)
 
-Source: [h3api.h.in:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-356) · [LMX adapter: geo.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2702) · [index.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-28)
+Source: [h3api.h.in:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-356) · [LMX adapter: geo.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2701) · [index.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-28)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -816,7 +816,7 @@ const char * describeH3Error ( H3Error err )
 
 **Native result:** `const char *`.
 
-**Call shape [`describeH3Error`](../geo.lm2#L2644):**
+**Call shape [`describeH3Error`](../geo.lm2#L2643):**
 
 ```lm2
 geo.h3\describeH3Error(input_err)
@@ -824,7 +824,7 @@ geo.h3\describeH3Error(input_err)
 
 **C implementation:** [h3Index.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-74)
 
-Source: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2639)
+Source: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2638)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -844,7 +844,7 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 
 **Native result:** `void`.
 
-**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3476):**
+**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3475):**
 
 ```lm2
 geo.h3\destroyLinkedMultiPolygon(input_polygon)
@@ -852,7 +852,7 @@ geo.h3\destroyLinkedMultiPolygon(input_polygon)
 
 **C implementation:** [linkedGeo.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=en#line-112)
 
-Source: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3471)
+Source: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3470)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -895,7 +895,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`directedEdgeToBoundary`](../geo.lm2#L2966):**
+**Call shape [`directedEdgeToBoundary`](../geo.lm2#L2965):**
 
 ```lm2
 geo.h3\directedEdgeToBoundary(input_edge input_gb)
@@ -903,7 +903,7 @@ geo.h3\directedEdgeToBoundary(input_edge input_gb)
 
 **C implementation:** [directedEdge.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-258)
 
-Source: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:2959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2959) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-34)
+Source: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:2958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2958) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-34)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -926,7 +926,7 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 
 **Native result:** `H3Error`.
 
-**Call shape [`directedEdgeToCells`](../geo.lm2#L2990):**
+**Call shape [`directedEdgeToCells`](../geo.lm2#L2989):**
 
 ```lm2
 geo.h3\directedEdgeToCells(input_edge input_originDestination)
@@ -934,7 +934,7 @@ geo.h3\directedEdgeToCells(input_edge input_originDestination)
 
 **C implementation:** [directedEdge.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-214)
 
-Source: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:2982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2982)
+Source: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:2981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2981)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -957,7 +957,7 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthKm`](../geo.lm2#L3113):**
+**Call shape [`edgeLengthKm`](../geo.lm2#L3112):**
 
 ```lm2
 geo.h3\edgeLengthKm(input_edge input_length)
@@ -965,7 +965,7 @@ geo.h3\edgeLengthKm(input_edge input_length)
 
 **C implementation:** [latLng.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-318)
 
-Source: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+Source: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3105)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -988,7 +988,7 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthM`](../geo.lm2#L3119):**
+**Call shape [`edgeLengthM`](../geo.lm2#L3118):**
 
 ```lm2
 geo.h3\edgeLengthM(input_edge input_length)
@@ -996,7 +996,7 @@ geo.h3\edgeLengthM(input_edge input_length)
 
 **C implementation:** [latLng.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-331)
 
-Source: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+Source: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3105)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1019,7 +1019,7 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthRads`](../geo.lm2#L3125):**
+**Call shape [`edgeLengthRads`](../geo.lm2#L3124):**
 
 ```lm2
 geo.h3\edgeLengthRads(input_edge input_length)
@@ -1027,7 +1027,7 @@ geo.h3\edgeLengthRads(input_edge input_length)
 
 **C implementation:** [latLng.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-294)
 
-Source: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+Source: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3105)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1051,7 +1051,7 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeToVertexes`](../geo.lm2#L3048):**
+**Call shape [`edgeToVertexes`](../geo.lm2#L3047):**
 
 ```lm2
 geo.h3\edgeToVertexes(input_edge input_v1 input_v2)
@@ -1059,7 +1059,7 @@ geo.h3\edgeToVertexes(input_edge input_v1 input_v2)
 
 **C implementation:** [vertex.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-327)
 
-Source: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3040)
+Source: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3039)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1081,7 +1081,7 @@ int getBaseCellNumber ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getBaseCellNumber`](../geo.lm2#L2663):**
+**Call shape [`getBaseCellNumber`](../geo.lm2#L2662):**
 
 ```lm2
 geo.h3\getBaseCellNumber(input_h)
@@ -1100,7 +1100,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [h3Index.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-98)
 
-Source: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1123,7 +1123,7 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L3001):**
+**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L3000):**
 
 ```lm2
 geo.h3\getDirectedEdgeDestination(input_edge input_out)
@@ -1131,7 +1131,7 @@ geo.h3\getDirectedEdgeDestination(input_edge input_out)
 
 **C implementation:** [directedEdge.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-172)
 
-Source: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+Source: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:2993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2993)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1154,7 +1154,7 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L3007):**
+**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L3006):**
 
 ```lm2
 geo.h3\getDirectedEdgeOrigin(input_edge input_out)
@@ -1162,7 +1162,7 @@ geo.h3\getDirectedEdgeOrigin(input_edge input_out)
 
 **C implementation:** [directedEdge.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-156)
 
-Source: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+Source: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:2993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2993)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1185,7 +1185,7 @@ H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3233):**
+**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3232):**
 
 ```lm2
 geo.h3\getHexagonAreaAvgKm2(input_res input_out)
@@ -1193,7 +1193,7 @@ geo.h3\getHexagonAreaAvgKm2(input_res input_out)
 
 **C implementation:** [latLng.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-223)
 
-Source: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+Source: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3225)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1216,7 +1216,7 @@ H3Error getHexagonAreaAvgM2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3239):**
+**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3238):**
 
 ```lm2
 geo.h3\getHexagonAreaAvgM2(input_res input_out)
@@ -1224,7 +1224,7 @@ geo.h3\getHexagonAreaAvgM2(input_res input_out)
 
 **C implementation:** [latLng.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-238)
 
-Source: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+Source: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3225)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1247,7 +1247,7 @@ H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3245):**
+**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3244):**
 
 ```lm2
 geo.h3\getHexagonEdgeLengthAvgKm(input_res input_out)
@@ -1255,7 +1255,7 @@ geo.h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 
 **C implementation:** [latLng.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-253)
 
-Source: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+Source: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3225)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1278,7 +1278,7 @@ H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3251):**
+**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3250):**
 
 ```lm2
 geo.h3\getHexagonEdgeLengthAvgM(input_res input_out)
@@ -1302,7 +1302,7 @@ Calling `run` yields a `H3Error` value that another method of the same input typ
 
 **C implementation:** [latLng.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-266)
 
-Source: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+Source: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3225)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1325,7 +1325,7 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIcosahedronFaces`](../geo.lm2#L3160):**
+**Call shape [`getIcosahedronFaces`](../geo.lm2#L3159):**
 
 ```lm2
 geo.h3\getIcosahedronFaces(input_h3 input_out)
@@ -1333,7 +1333,7 @@ geo.h3\getIcosahedronFaces(input_h3 input_out)
 
 **C implementation:** [h3Index.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1249)
 
-Source: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3153)
+Source: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3152)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1357,7 +1357,7 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIndexDigit`](../geo.lm2#L2927):**
+**Call shape [`getIndexDigit`](../geo.lm2#L2926):**
 
 ```lm2
 geo.h3\getIndexDigit(input_h input_res input_out)
@@ -1365,7 +1365,7 @@ geo.h3\getIndexDigit(input_h input_res input_out)
 
 **C implementation:** [h3Index.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-116)
 
-Source: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:2918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2918)
+Source: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:2917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2917)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1388,7 +1388,7 @@ H3Error getNumCells ( int res , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getNumCells`](../geo.lm2#L3280):**
+**Call shape [`getNumCells`](../geo.lm2#L3279):**
 
 ```lm2
 geo.h3\getNumCells(input_res input_out)
@@ -1396,7 +1396,7 @@ geo.h3\getNumCells(input_res input_out)
 
 **C implementation:** [latLng.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-279)
 
-Source: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3273)
+Source: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3272)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1419,7 +1419,7 @@ H3Error getPentagons ( int res , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getPentagons`](../geo.lm2#L3221):**
+**Call shape [`getPentagons`](../geo.lm2#L3220):**
 
 ```lm2
 geo.h3\getPentagons(input_res input_out)
@@ -1427,7 +1427,7 @@ geo.h3\getPentagons(input_res input_out)
 
 **C implementation:** [h3Index.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1337)
 
-Source: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3214)
+Source: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3213)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1449,7 +1449,7 @@ H3Error getRes0Cells ( H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getRes0Cells`](../geo.lm2#L3466):**
+**Call shape [`getRes0Cells`](../geo.lm2#L3465):**
 
 ```lm2
 geo.h3\getRes0Cells(input_out)
@@ -1457,7 +1457,7 @@ geo.h3\getRes0Cells(input_out)
 
 **C implementation:** [baseCells.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-931)
 
-Source: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3461)
+Source: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3460)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1479,7 +1479,7 @@ int getResolution ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getResolution`](../geo.lm2#L2668):**
+**Call shape [`getResolution`](../geo.lm2#L2667):**
 
 ```lm2
 geo.h3\getResolution(input_h)
@@ -1487,7 +1487,7 @@ geo.h3\getResolution(input_h)
 
 **C implementation:** [h3Index.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-87)
 
-Source: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1510,7 +1510,7 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceKm`](../geo.lm2#L3487):**
+**Call shape [`greatCircleDistanceKm`](../geo.lm2#L3486):**
 
 ```lm2
 geo.h3\greatCircleDistanceKm(input_a input_b)
@@ -1518,7 +1518,7 @@ geo.h3\greatCircleDistanceKm(input_a input_b)
 
 **C implementation:** [latLng.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-199)
 
-Source: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+Source: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3480)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1541,7 +1541,7 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceM`](../geo.lm2#L3493):**
+**Call shape [`greatCircleDistanceM`](../geo.lm2#L3492):**
 
 ```lm2
 geo.h3\greatCircleDistanceM(input_a input_b)
@@ -1549,7 +1549,7 @@ geo.h3\greatCircleDistanceM(input_a input_b)
 
 **C implementation:** [latLng.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-211)
 
-Source: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+Source: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3480)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1572,7 +1572,7 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceRads`](../geo.lm2#L3499):**
+**Call shape [`greatCircleDistanceRads`](../geo.lm2#L3498):**
 
 ```lm2
 geo.h3\greatCircleDistanceRads(input_a input_b)
@@ -1580,7 +1580,7 @@ geo.h3\greatCircleDistanceRads(input_a input_b)
 
 **C implementation:** [latLng.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-171)
 
-Source: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+Source: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3480)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1624,7 +1624,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`gridDisk`](../geo.lm2#L2847):**
+**Call shape [`gridDisk`](../geo.lm2#L2846):**
 
 ```lm2
 geo.h3\gridDisk(input_origin input_k input_out)
@@ -1632,7 +1632,7 @@ geo.h3\gridDisk(input_origin input_k input_out)
 
 **C implementation:** [algos.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-201)
 
-Source: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-33)
+Source: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2837) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-33)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1657,7 +1657,7 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistances`](../geo.lm2#L2897):**
+**Call shape [`gridDiskDistances`](../geo.lm2#L2896):**
 
 ```lm2
 geo.h3\gridDiskDistances(input_origin input_k input_out input_distances)
@@ -1665,7 +1665,7 @@ geo.h3\gridDiskDistances(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-222)
 
-Source: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+Source: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2885)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1690,7 +1690,7 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L2905):**
+**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L2904):**
 
 ```lm2
 geo.h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
@@ -1698,7 +1698,7 @@ geo.h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-328)
 
-Source: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+Source: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2885)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1723,7 +1723,7 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L2913):**
+**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L2912):**
 
 ```lm2
 geo.h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
@@ -1731,7 +1731,7 @@ geo.h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-671)
 
-Source: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+Source: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2885)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1755,7 +1755,7 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskUnsafe`](../geo.lm2#L2854):**
+**Call shape [`gridDiskUnsafe`](../geo.lm2#L2853):**
 
 ```lm2
 geo.h3\gridDiskUnsafe(input_origin input_k input_out)
@@ -1763,7 +1763,7 @@ geo.h3\gridDiskUnsafe(input_origin input_k input_out)
 
 **C implementation:** [algos.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-649)
 
-Source: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+Source: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2837)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1788,7 +1788,7 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDisksUnsafe`](../geo.lm2#L3295):**
+**Call shape [`gridDisksUnsafe`](../geo.lm2#L3294):**
 
 ```lm2
 geo.h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
@@ -1796,7 +1796,7 @@ geo.h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 
 **C implementation:** [algos.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-767)
 
-Source: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3285)
+Source: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3284)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1840,7 +1840,7 @@ printf(
 
 Example license — Apache-2.0.
 
-**Call shape [`gridDistance`](../geo.lm2#L2767):**
+**Call shape [`gridDistance`](../geo.lm2#L2766):**
 
 ```lm2
 geo.h3\gridDistance(input_origin input_h3 input_distance)
@@ -1848,7 +1848,7 @@ geo.h3\gridDistance(input_origin input_h3 input_distance)
 
 **C implementation:** [localij.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-597)
 
-Source: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2759) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-65)
+Source: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2758) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-65)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1872,7 +1872,7 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCells`](../geo.lm2#L2741):**
+**Call shape [`gridPathCells`](../geo.lm2#L2740):**
 
 ```lm2
 geo.h3\gridPathCells(input_start input_end input_out)
@@ -1880,7 +1880,7 @@ geo.h3\gridPathCells(input_start input_end input_out)
 
 **C implementation:** [localij.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-768)
 
-Source: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2733)
+Source: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1904,7 +1904,7 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCellsSize`](../geo.lm2#L2779):**
+**Call shape [`gridPathCellsSize`](../geo.lm2#L2778):**
 
 ```lm2
 geo.h3\gridPathCellsSize(input_start input_end input_size)
@@ -1912,7 +1912,7 @@ geo.h3\gridPathCellsSize(input_start input_end input_size)
 
 **C implementation:** [localij.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-624)
 
-Source: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2771)
+Source: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2770)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1936,7 +1936,7 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRing`](../geo.lm2#L2861):**
+**Call shape [`gridRing`](../geo.lm2#L2860):**
 
 ```lm2
 geo.h3\gridRing(input_origin input_k input_out)
@@ -1944,7 +1944,7 @@ geo.h3\gridRing(input_origin input_k input_out)
 
 **C implementation:** [algos.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-369)
 
-Source: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+Source: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2837)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -1968,7 +1968,7 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRingUnsafe`](../geo.lm2#L2868):**
+**Call shape [`gridRingUnsafe`](../geo.lm2#L2867):**
 
 ```lm2
 geo.h3\gridRingUnsafe(input_origin input_k input_out)
@@ -1976,7 +1976,7 @@ geo.h3\gridRingUnsafe(input_origin input_k input_out)
 
 **C implementation:** [algos.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-797)
 
-Source: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+Source: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2837)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2000,7 +2000,7 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 
 **Native result:** `H3Error`.
 
-**Call shape [`h3ToString`](../geo.lm2#L3085):**
+**Call shape [`h3ToString`](../geo.lm2#L3084):**
 
 ```lm2
 geo.h3\h3ToString(input_h input_str input_sz)
@@ -2008,7 +2008,7 @@ geo.h3\h3ToString(input_h input_str input_sz)
 
 **C implementation:** [h3Index.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-196)
 
-Source: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3076)
+Source: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3075)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2030,7 +2030,7 @@ int isPentagon ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isPentagon`](../geo.lm2#L2673):**
+**Call shape [`isPentagon`](../geo.lm2#L2672):**
 
 ```lm2
 geo.h3\isPentagon(input_h)
@@ -2038,7 +2038,7 @@ geo.h3\isPentagon(input_h)
 
 **C implementation:** [h3Index.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-845)
 
-Source: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2060,7 +2060,7 @@ int isResClassIII ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isResClassIII`](../geo.lm2#L2678):**
+**Call shape [`isResClassIII`](../geo.lm2#L2677):**
 
 ```lm2
 geo.h3\isResClassIII(input_h)
@@ -2068,7 +2068,7 @@ geo.h3\isResClassIII(input_h)
 
 **C implementation:** [h3Index.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-838)
 
-Source: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2090,7 +2090,7 @@ int isValidCell ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidCell`](../geo.lm2#L2683):**
+**Call shape [`isValidCell`](../geo.lm2#L2682):**
 
 ```lm2
 geo.h3\isValidCell(input_h)
@@ -2098,7 +2098,7 @@ geo.h3\isValidCell(input_h)
 
 **C implementation:** [h3Index.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-343)
 
-Source: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2120,7 +2120,7 @@ int isValidDirectedEdge ( H3Index edge )
 
 **Native result:** `int`.
 
-**Call shape [`isValidDirectedEdge`](../geo.lm2#L2654):**
+**Call shape [`isValidDirectedEdge`](../geo.lm2#L2653):**
 
 ```lm2
 geo.h3\isValidDirectedEdge(input_edge)
@@ -2128,7 +2128,7 @@ geo.h3\isValidDirectedEdge(input_edge)
 
 **C implementation:** [directedEdge.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-189)
 
-Source: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2649)
+Source: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2648)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2150,7 +2150,7 @@ int isValidIndex ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidIndex`](../geo.lm2#L2688):**
+**Call shape [`isValidIndex`](../geo.lm2#L2687):**
 
 ```lm2
 geo.h3\isValidIndex(input_h)
@@ -2158,7 +2158,7 @@ geo.h3\isValidIndex(input_h)
 
 **C implementation:** [h3Index.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-388)
 
-Source: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+Source: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2657)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2180,7 +2180,7 @@ int isValidVertex ( H3Index vertex )
 
 **Native result:** `int`.
 
-**Call shape [`isValidVertex`](../geo.lm2#L2697):**
+**Call shape [`isValidVertex`](../geo.lm2#L2696):**
 
 ```lm2
 geo.h3\isValidVertex(input_vertex)
@@ -2199,7 +2199,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [vertex.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-396)
 
-Source: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2692)
+Source: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2691)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2243,7 +2243,7 @@ CellBoundary boundary;
 
 Example license — Apache-2.0.
 
-**Call shape [`latLngToCell`](../geo.lm2#L3442):**
+**Call shape [`latLngToCell`](../geo.lm2#L3441):**
 
 ```lm2
 geo.h3\latLngToCell(input_g input_res input_out)
@@ -2251,7 +2251,7 @@ geo.h3\latLngToCell(input_g input_res input_out)
 
 **C implementation:** [h3Index.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1042)
 
-Source: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3433) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-32)
+Source: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3432) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-32)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2276,7 +2276,7 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 
 **Native result:** `H3Error`.
 
-**Call shape [`localIjToCell`](../geo.lm2#L3101):**
+**Call shape [`localIjToCell`](../geo.lm2#L3100):**
 
 ```lm2
 geo.h3\localIjToCell(input_origin input_ij input_mode input_out)
@@ -2284,7 +2284,7 @@ geo.h3\localIjToCell(input_origin input_ij input_mode input_out)
 
 **C implementation:** [localij.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-570)
 
-Source: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3090)
+Source: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3089)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2307,7 +2307,7 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxFaceCount`](../geo.lm2#L3166):**
+**Call shape [`maxFaceCount`](../geo.lm2#L3165):**
 
 ```lm2
 geo.h3\maxFaceCount(input_h3 input_out)
@@ -2315,7 +2315,7 @@ geo.h3\maxFaceCount(input_h3 input_out)
 
 **C implementation:** [h3Index.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1233)
 
-Source: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3153)
+Source: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3152)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2358,7 +2358,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`maxGridDiskSize`](../geo.lm2#L3263):**
+**Call shape [`maxGridDiskSize`](../geo.lm2#L3262):**
 
 ```lm2
 geo.h3\maxGridDiskSize(input_k input_out)
@@ -2366,7 +2366,7 @@ geo.h3\maxGridDiskSize(input_k input_out)
 
 **C implementation:** [algos.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-169)
 
-Source: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3256) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-31)
+Source: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3255) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-31)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2389,7 +2389,7 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxGridRingSize`](../geo.lm2#L3269):**
+**Call shape [`maxGridRingSize`](../geo.lm2#L3268):**
 
 ```lm2
 geo.h3\maxGridRingSize(input_k input_out)
@@ -2397,7 +2397,7 @@ geo.h3\maxGridRingSize(input_k input_out)
 
 **C implementation:** [algos.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-345)
 
-Source: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3256)
+Source: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3255)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2422,7 +2422,7 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L3348):**
+**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L3347):**
 
 ```lm2
 geo.h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
@@ -2448,7 +2448,7 @@ Calling `run` yields a `H3Error` value that another method of the same input typ
 
 **C implementation:** [algos.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-880)
 
-Source: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3336)
+Source: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3335)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2473,7 +2473,7 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3364):**
+**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3363):**
 
 ```lm2
 geo.h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
@@ -2481,7 +2481,7 @@ geo.h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags inp
 
 **C implementation:** [polyfill.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-732)
 
-Source: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3352)
+Source: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3351)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2504,7 +2504,7 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 
 **Native result:** `H3Error`.
 
-**Call shape [`originToDirectedEdges`](../geo.lm2#L3024):**
+**Call shape [`originToDirectedEdges`](../geo.lm2#L3023):**
 
 ```lm2
 geo.h3\originToDirectedEdges(input_origin input_edges)
@@ -2512,7 +2512,7 @@ geo.h3\originToDirectedEdges(input_origin input_edges)
 
 **C implementation:** [directedEdge.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-234)
 
-Source: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3017)
+Source: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3016)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2532,7 +2532,7 @@ int pentagonCount ( void )
 
 **Native result:** `int`.
 
-**Call shape [`pentagonCount`](../geo.lm2#L3451):**
+**Call shape [`pentagonCount`](../geo.lm2#L3450):**
 
 ```lm2
 geo.h3\pentagonCount()
@@ -2540,7 +2540,7 @@ geo.h3\pentagonCount()
 
 **C implementation:** [h3Index.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1329)
 
-Source: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3446)
+Source: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3445)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2565,7 +2565,7 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCells`](../geo.lm2#L3331):**
+**Call shape [`polygonToCells`](../geo.lm2#L3330):**
 
 ```lm2
 geo.h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
@@ -2573,7 +2573,7 @@ geo.h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 
 **C implementation:** [algos.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1004)
 
-Source: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3319)
+Source: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3318)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2599,7 +2599,7 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCellsExperimental`](../geo.lm2#L3314):**
+**Call shape [`polygonToCellsExperimental`](../geo.lm2#L3313):**
 
 ```lm2
 geo.h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
@@ -2607,7 +2607,7 @@ geo.h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size
 
 **C implementation:** [polyfill.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-700)
 
-Source: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3300)
+Source: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3299)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2649,7 +2649,7 @@ double radsToDegs ( double radians )
 
 Example license — Apache-2.0.
 
-**Call shape [`radsToDegs`](../geo.lm2#L2716):**
+**Call shape [`radsToDegs`](../geo.lm2#L2715):**
 
 ```lm2
 geo.h3\radsToDegs(input_radians)
@@ -2668,7 +2668,7 @@ The result is approximately 45° north.
 
 **C implementation:** [latLng.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-109)
 
-Source: [h3api.h.in:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-364) · [LMX adapter: geo.lm2:2711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2711) · [edge.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-37)
+Source: [h3api.h.in:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-364) · [LMX adapter: geo.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2710) · [edge.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-37)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2688,7 +2688,7 @@ int res0CellCount ( void )
 
 **Native result:** `int`.
 
-**Call shape [`res0CellCount`](../geo.lm2#L3456):**
+**Call shape [`res0CellCount`](../geo.lm2#L3455):**
 
 ```lm2
 geo.h3\res0CellCount()
@@ -2696,7 +2696,7 @@ geo.h3\res0CellCount()
 
 **C implementation:** [baseCells.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-922)
 
-Source: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3446)
+Source: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3445)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2719,7 +2719,7 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`reverseDirectedEdge`](../geo.lm2#L3013):**
+**Call shape [`reverseDirectedEdge`](../geo.lm2#L3012):**
 
 ```lm2
 geo.h3\reverseDirectedEdge(input_edge input_out)
@@ -2727,7 +2727,7 @@ geo.h3\reverseDirectedEdge(input_edge input_out)
 
 **C implementation:** [directedEdge.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-301)
 
-Source: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+Source: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:2993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2993)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2770,7 +2770,7 @@ int main(int argc, char *argv[]) {
 
 Example license — Apache-2.0.
 
-**Call shape [`stringToH3`](../geo.lm2#L3178):**
+**Call shape [`stringToH3`](../geo.lm2#L3177):**
 
 ```lm2
 geo.h3\stringToH3(input_str input_out)
@@ -2778,7 +2778,7 @@ geo.h3\stringToH3(input_str input_out)
 
 **C implementation:** [h3Index.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-179)
 
-Source: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3171) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-54)
+Source: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3170) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-54)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2824,7 +2824,7 @@ printf("Uncompacted:\n");
 
 Example license — Apache-2.0.
 
-**Call shape [`uncompactCells`](../geo.lm2#L3400):**
+**Call shape [`uncompactCells`](../geo.lm2#L3399):**
 
 ```lm2
 geo.h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
@@ -2832,7 +2832,7 @@ geo.h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_n
 
 **C implementation:** [h3Index.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-779)
 
-Source: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3386) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-58)
+Source: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3385) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-58)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2877,7 +2877,7 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 
 Example license — Apache-2.0.
 
-**Call shape [`uncompactCellsSize`](../geo.lm2#L3381):**
+**Call shape [`uncompactCellsSize`](../geo.lm2#L3380):**
 
 ```lm2
 geo.h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
@@ -2885,7 +2885,7 @@ geo.h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_
 
 **C implementation:** [h3Index.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-806)
 
-Source: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3369) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-54)
+Source: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3368) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-54)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -2908,7 +2908,7 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 
 **Native result:** `H3Error`.
 
-**Call shape [`vertexToLatLng`](../geo.lm2#L3071):**
+**Call shape [`vertexToLatLng`](../geo.lm2#L3070):**
 
 ```lm2
 geo.h3\vertexToLatLng(input_vertex input_point)
@@ -2916,6 +2916,6 @@ geo.h3\vertexToLatLng(input_vertex input_point)
 
 **C implementation:** [vertex.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-364)
 
-Source: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3064)
+Source: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3063)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)

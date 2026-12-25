@@ -633,9 +633,9 @@ random.pcg_setseq_64_srandom_r(@generator 42 54)
 i :int 0
 while: i < 6
     face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
-    Standard\assert(face >= 1)
-    Standard\assert(face <= 6)
-    Standard\assert(face = expected[i])
+    standard.assert(face >= 1)
+    standard.assert(face <= 6)
+    standard.assert(face = expected[i])
     i := i + 1
 ```
 
@@ -667,7 +667,7 @@ random.pcg_setseq_64_srandom_r(@second 42 54)
 i :int 0
 while: i < 6
     sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)
-    Standard\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
+    standard.assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
     i := i + 1
 ```
 
@@ -712,9 +712,9 @@ In this Sobol interface, seed starts at zero and acts as the current sequence po
 i :int 0
 while: i < 4
     random.lmx_sobol_i4_sobol(2 @seed @point[0])
-    Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+    standard.assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
     i := i + 1
-Standard\assert(seed = 4)
+standard.assert(seed = 4)
 ```
 
 The points are (0, 0), (0.5, 0.5), (0.75, 0.25), (0.25, 0.75). After four steps the position is four.

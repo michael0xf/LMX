@@ -317,9 +317,9 @@ Q16.16 задаёт постоянный шаг чисел; [floating-point ме
 
 ```lmx
 math.filter\kalman_correct(@filter @observation)
-Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+standard.assert(filter\x\errors = 0 && filter\P\errors = 0)
+standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
 Измерение выше прогноза на `14 − 10 = 4`. В этой модели вес поправки равен `4 / (4 + 4) = 1/2`. Прибавим к прогнозу половину расхождения и получим `10 + 2 = 12`. Дисперсия после поправки тоже вычисляется через этот вес, `(1 − 1/2) × 4 = 2`.
@@ -352,9 +352,9 @@ q уже содержит quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Пр
 
 ```lmx
 angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
-Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
-Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
-Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
+standard.assert(math.fabsf(angles\angle\roll) < 0.001)
+standard.assert(math.fabsf(angles\angle\pitch) < 0.001)
+standard.assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
 ```
 
 Три проверки вместе подтверждают поворот на 90° вокруг z в соглашении этой библиотеки.
@@ -381,8 +381,8 @@ a = diag(2, 3) и b = (4, 5) подготовлены в Q16.16; out обнул�
 
 ```lmx
 math.linear\mf16_mul(@out @a @b)
-Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
+standard.assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+standard.assert(out\data[0][0] = 8 * numeric_extra_libfixmath.one() && out\data[1][0] = 15 * numeric_extra_libfixmath.one())
 ```
 
 Проверяются размер результата, отсутствие ошибок и значения (8, 15). Это отдельное преобразование координат.

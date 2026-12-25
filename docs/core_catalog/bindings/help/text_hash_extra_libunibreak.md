@@ -48,7 +48,7 @@ void init_graphemebreak ( void )
 
 **Native result:** `void`.
 
-**Call shape [`init_graphemebreak`](../text.lm2#L10962):**
+**Call shape [`init_graphemebreak`](../text.lm2#L10961):**
 
 ```lm2
 text.unicode\libunibreak\init_graphemebreak()
@@ -56,7 +56,7 @@ text.unicode\libunibreak\init_graphemebreak()
 
 **C implementation:** [graphemebreak.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-77)
 
-Source: [graphemebreak.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-73) · [graphemebreak.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-61) · [LMX adapter: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
+Source: [graphemebreak.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-73) · [graphemebreak.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-61) · [LMX adapter: text.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10956)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -76,7 +76,7 @@ void init_linebreak ( void )
 
 **Native result:** `void`.
 
-**Call shape [`init_linebreak`](../text.lm2#L10968):**
+**Call shape [`init_linebreak`](../text.lm2#L10967):**
 
 ```lm2
 text.unicode\libunibreak\init_linebreak()
@@ -84,7 +84,7 @@ text.unicode\libunibreak\init_linebreak()
 
 **C implementation:** [linebreak.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-548)
 
-Source: [linebreak.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-545) · [linebreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-65) · [LMX adapter: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
+Source: [linebreak.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-545) · [linebreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-65) · [LMX adapter: text.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10956)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -104,7 +104,7 @@ void init_wordbreak ( void )
 
 **Native result:** `void`.
 
-**Call shape [`init_wordbreak`](../text.lm2#L10974):**
+**Call shape [`init_wordbreak`](../text.lm2#L10973):**
 
 ```lm2
 text.unicode\libunibreak\init_wordbreak()
@@ -112,7 +112,7 @@ text.unicode\libunibreak\init_wordbreak()
 
 **C implementation:** [wordbreak.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-63)
 
-Source: [wordbreak.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-59) · [wordbreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-64) · [LMX adapter: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
+Source: [wordbreak.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-59) · [wordbreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-64) · [LMX adapter: text.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10956)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -139,7 +139,7 @@ int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
 
-**Call shape [`is_line_breakable`](../text.lm2#L10953):**
+**Call shape [`is_line_breakable`](../text.lm2#L10952):**
 
 ```lm2
 text.unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -147,7 +147,7 @@ text.unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 
 **C implementation:** [linebreak.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1656)
 
-Source: [linebreak.c:1643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1643) · [linebreak.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-76) · [LMX adapter: text.lm2:10941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10941)
+Source: [linebreak.c:1643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1643) · [linebreak.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-76) · [LMX adapter: text.lm2:10940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10940)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -172,7 +172,7 @@ void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * la
 
 **Native result:** `void`.
 
-**Call shape [`set_graphemebreaks_utf16`](../text.lm2#L10807):**
+**Call shape [`set_graphemebreaks_utf16`](../text.lm2#L10806):**
 
 ```lm2
 text.unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -180,7 +180,7 @@ text.unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang i
 
 **C implementation:** [graphemebreak.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-348)
 
-Source: [graphemebreak.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-335) · [graphemebreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-64) · [LMX adapter: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10794)
+Source: [graphemebreak.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-335) · [graphemebreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-64) · [LMX adapter: text.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10793)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -205,7 +205,7 @@ void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * la
 
 **Native result:** `void`.
 
-**Call shape [`set_graphemebreaks_utf32`](../text.lm2#L10845):**
+**Call shape [`set_graphemebreaks_utf32`](../text.lm2#L10844):**
 
 ```lm2
 text.unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -213,7 +213,7 @@ text.unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang i
 
 **C implementation:** [graphemebreak.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-369)
 
-Source: [graphemebreak.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-356) · [graphemebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10832)
+Source: [graphemebreak.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-356) · [graphemebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10831)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -238,7 +238,7 @@ void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang
 
 **Native result:** `void`.
 
-**Call shape [`set_graphemebreaks_utf8`](../text.lm2#L10901):**
+**Call shape [`set_graphemebreaks_utf8`](../text.lm2#L10900):**
 
 ```lm2
 text.unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -246,7 +246,7 @@ text.unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 
 **C implementation:** [graphemebreak.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-327)
 
-Source: [graphemebreak.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-314) · [graphemebreak.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-62) · [LMX adapter: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10888)
+Source: [graphemebreak.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-314) · [graphemebreak.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-62) · [LMX adapter: text.lm2:10887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10887)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -267,9 +267,9 @@ UnibreakGraphemes:
         marks :[4]char
         text.unicode\init_graphemebreak()
         text.unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
-        Standard\assert(marks[0] = UnibreakNative.GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative.GRAPHEMEBREAK_INSIDEACHAR())
-        Standard\assert(marks[2] = UnibreakNative.GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative.GRAPHEMEBREAK_BREAK())
-        Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
+        standard.assert(marks[0] = text_hash_extra_libunibreak.GRAPHEMEBREAK_NOBREAK() && marks[1] = text_hash_extra_libunibreak.GRAPHEMEBREAK_INSIDEACHAR())
+        standard.assert(marks[2] = text_hash_extra_libunibreak.GRAPHEMEBREAK_BREAK() && marks[3] = text_hash_extra_libunibreak.GRAPHEMEBREAK_BREAK())
+        standard.puts("4 UTF-8 bytes: 2 grapheme clusters")
         return: 0
 ```
 
@@ -298,7 +298,7 @@ void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Call shape [`set_linebreaks_utf16`](../text.lm2#L10817):**
+**Call shape [`set_linebreaks_utf16`](../text.lm2#L10816):**
 
 ```lm2
 text.unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -313,7 +313,7 @@ see: #set_linebreaks for a note about `lang.`
 
 **C implementation:** [linebreak.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1589)
 
-Source: [linebreak.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1578) · [linebreak.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-68) · [LMX adapter: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10794)
+Source: [linebreak.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1578) · [linebreak.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-68) · [LMX adapter: text.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10793)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -341,7 +341,7 @@ size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , co
 **Result:** The number of entries in brks filled. This is equal to
 the number of code-points in the source string.
 
-**Call shape [`set_linebreaks_utf16_per_code_point`](../text.lm2#L10790):**
+**Call shape [`set_linebreaks_utf16_per_code_point`](../text.lm2#L10789):**
 
 ```lm2
 text.unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -356,7 +356,7 @@ see: #set_linebreaks for a note about `lang.`
 
 **C implementation:** [linebreak.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1612)
 
-Source: [linebreak.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1599) · [linebreak.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-74) · [LMX adapter: text.lm2:10776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10776)
+Source: [linebreak.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1599) · [linebreak.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-74) · [LMX adapter: text.lm2:10775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10775)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -381,7 +381,7 @@ void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Call shape [`set_linebreaks_utf32`](../text.lm2#L10855):**
+**Call shape [`set_linebreaks_utf32`](../text.lm2#L10854):**
 
 ```lm2
 text.unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -396,7 +396,7 @@ see: #set_linebreaks for a note about `lang.`
 
 **C implementation:** [linebreak.c:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1633)
 
-Source: [linebreak.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1622) · [linebreak.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-70) · [LMX adapter: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10832)
+Source: [linebreak.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1622) · [linebreak.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-70) · [LMX adapter: text.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10831)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -421,7 +421,7 @@ void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 **Native result:** `void`.
 
-**Call shape [`set_linebreaks_utf8`](../text.lm2#L10911):**
+**Call shape [`set_linebreaks_utf8`](../text.lm2#L10910):**
 
 ```lm2
 text.unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -436,7 +436,7 @@ see: #set_linebreaks for a note about `lang.`
 
 **C implementation:** [linebreak.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1545)
 
-Source: [linebreak.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1534) · [linebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10888)
+Source: [linebreak.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1534) · [linebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:10887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10887)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -464,7 +464,7 @@ size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , cons
 **Result:** The number of entries in brks filled. This is equal to
 the number of code-points in the source string.
 
-**Call shape [`set_linebreaks_utf8_per_code_point`](../text.lm2#L10884):**
+**Call shape [`set_linebreaks_utf8_per_code_point`](../text.lm2#L10883):**
 
 ```lm2
 text.unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -479,7 +479,7 @@ see: #set_linebreaks for a note about `lang.`
 
 **C implementation:** [linebreak.c:1568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1568)
 
-Source: [linebreak.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1555) · [linebreak.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-72) · [LMX adapter: text.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10870)
+Source: [linebreak.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1555) · [linebreak.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-72) · [LMX adapter: text.lm2:10869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10869)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -504,7 +504,7 @@ void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Call shape [`set_wordbreaks_utf16`](../text.lm2#L10827):**
+**Call shape [`set_wordbreaks_utf16`](../text.lm2#L10826):**
 
 ```lm2
 text.unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -512,7 +512,7 @@ text.unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input
 
 **C implementation:** [wordbreak.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-497)
 
-Source: [wordbreak.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-487) · [wordbreak.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-67) · [LMX adapter: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10794)
+Source: [wordbreak.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-487) · [wordbreak.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-67) · [LMX adapter: text.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10793)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -537,7 +537,7 @@ void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Call shape [`set_wordbreaks_utf32`](../text.lm2#L10865):**
+**Call shape [`set_wordbreaks_utf32`](../text.lm2#L10864):**
 
 ```lm2
 text.unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -545,7 +545,7 @@ text.unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input
 
 **C implementation:** [wordbreak.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-517)
 
-Source: [wordbreak.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-507) · [wordbreak.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-69) · [LMX adapter: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10832)
+Source: [wordbreak.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-507) · [wordbreak.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-69) · [LMX adapter: text.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10831)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -570,7 +570,7 @@ void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 **Native result:** `void`.
 
-**Call shape [`set_wordbreaks_utf8`](../text.lm2#L10921):**
+**Call shape [`set_wordbreaks_utf8`](../text.lm2#L10920):**
 
 ```lm2
 text.unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -578,7 +578,7 @@ text.unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_
 
 **C implementation:** [wordbreak.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-477)
 
-Source: [wordbreak.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-467) · [wordbreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-65) · [LMX adapter: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10888)
+Source: [wordbreak.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-467) · [wordbreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-65) · [LMX adapter: text.lm2:10887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10887)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -603,15 +603,15 @@ inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , 
 
 **Native result:** `const void *`.
 
-**Call shape [`ub_bsearch`](../text.lm2#L10936):**
+**Call shape [`ub_bsearch`](../text.lm2#L10935):**
 
 ```lm2
 text.unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```
 
-**Implementation in header:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10926)
+**Implementation in header:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:10925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10925)
 
-Source: [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10926)
+Source: [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:10925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10925)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -638,7 +638,7 @@ utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape [`ub_get_next_char_utf16`](../text.lm2#L10753):**
+**Call shape [`ub_get_next_char_utf16`](../text.lm2#L10752):**
 
 ```lm2
 text.unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -646,7 +646,7 @@ text.unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 
 **C implementation:** [unibreakdef.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-119)
 
-Source: [unibreakdef.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-108) · [unibreakdef.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-62) · [LMX adapter: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10741)
+Source: [unibreakdef.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-108) · [unibreakdef.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-62) · [LMX adapter: text.lm2:10740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10740)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -673,7 +673,7 @@ utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape [`ub_get_next_char_utf32`](../text.lm2#L10762):**
+**Call shape [`ub_get_next_char_utf32`](../text.lm2#L10761):**
 
 ```lm2
 text.unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -681,7 +681,7 @@ text.unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 
 **C implementation:** [unibreakdef.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-161)
 
-Source: [unibreakdef.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-151) · [unibreakdef.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-63) · [LMX adapter: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10741)
+Source: [unibreakdef.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-151) · [unibreakdef.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-63) · [LMX adapter: text.lm2:10740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10740)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -708,7 +708,7 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
-**Call shape [`ub_get_next_char_utf8`](../text.lm2#L10771):**
+**Call shape [`ub_get_next_char_utf8`](../text.lm2#L10770):**
 
 ```lm2
 text.unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
@@ -725,6 +725,6 @@ is reached in the middle of a UTF-8 sequence.
 
 **C implementation:** [unibreakdef.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-50)
 
-Source: [unibreakdef.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-39) · [unibreakdef.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-60) · [LMX adapter: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10741) · [unibreakdef.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-61) · [LMX adapter: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10741)
+Source: [unibreakdef.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-39) · [unibreakdef.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-60) · [LMX adapter: text.lm2:10740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10740) · [unibreakdef.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-61) · [LMX adapter: text.lm2:10740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10740)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)

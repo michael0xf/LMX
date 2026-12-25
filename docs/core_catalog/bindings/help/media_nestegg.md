@@ -51,7 +51,7 @@ void nestegg_destroy ( nestegg * context )
 
 **Native result:** `void`.
 
-**Call shape [`nestegg_destroy`](../video.lm2#L2870):**
+**Call shape [`nestegg_destroy`](../video.lm2#L2869):**
 
 ```lm2
 video.nestegg\nestegg_destroy(input_context)
@@ -59,7 +59,7 @@ video.nestegg\nestegg_destroy(input_context)
 
 **C implementation:** [nestegg.c:2755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2755)
 
-Source: [nestegg.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-231) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2865) · [nestegg.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2865)
+Source: [nestegg.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-231) · [LMX adapter: video.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2864) · [nestegg.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2864)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -85,7 +85,7 @@ int nestegg_duration ( nestegg * context , uint64_t * duration )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_duration`](../video.lm2#L2589):**
+**Call shape [`nestegg_duration`](../video.lm2#L2588):**
 
 ```lm2
 video.nestegg\nestegg_duration(input_context input_duration)
@@ -93,7 +93,7 @@ video.nestegg\nestegg_duration(input_context input_duration)
 
 **C implementation:** [nestegg.c:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2765)
 
-Source: [nestegg.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-235) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580) · [nestegg.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580)
+Source: [nestegg.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-235) · [LMX adapter: video.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2579) · [nestegg.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2579)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -115,7 +115,7 @@ void nestegg_free_packet ( nestegg_packet * packet )
 
 **Native result:** `void`.
 
-**Call shape [`nestegg_free_packet`](../video.lm2#L2903):**
+**Call shape [`nestegg_free_packet`](../video.lm2#L2902):**
 
 ```lm2
 video.nestegg\nestegg_free_packet(input_packet)
@@ -123,7 +123,7 @@ video.nestegg\nestegg_free_packet(input_packet)
 
 **C implementation:** [nestegg.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3761)
 
-Source: [nestegg.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-421) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2898) · [nestegg.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2898)
+Source: [nestegg.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-421) · [LMX adapter: video.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2897) · [nestegg.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2897)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -153,7 +153,7 @@ int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_get_cue_point`](../video.lm2#L2705):**
+**Call shape [`nestegg_get_cue_point`](../video.lm2#L2704):**
 
 ```lm2
 video.nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -161,7 +161,7 @@ video.nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 
 **C implementation:** [nestegg.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2803)
 
-Source: [nestegg.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-258) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689) · [nestegg.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689)
+Source: [nestegg.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-258) · [LMX adapter: video.lm2:2688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2688) · [nestegg.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2688)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -186,7 +186,7 @@ int nestegg_has_cues ( nestegg * context )
 **Result:** 0 The media has no cues.
 1 The media has cues.
 
-**Call shape [`nestegg_has_cues`](../video.lm2#L2854):**
+**Call shape [`nestegg_has_cues`](../video.lm2#L2853):**
 
 ```lm2
 video.nestegg\nestegg_has_cues(input_context)
@@ -194,7 +194,7 @@ video.nestegg\nestegg_has_cues(input_context)
 
 **C implementation:** [nestegg.c:3953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3953)
 
-Source: [nestegg.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-548) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847) · [nestegg.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
+Source: [nestegg.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-548) · [LMX adapter: video.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2846) · [nestegg.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2846)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -222,7 +222,7 @@ int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_init`](../video.lm2#L2842):**
+**Call shape [`nestegg_init`](../video.lm2#L2841):**
 
 ```lm2
 video.nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -230,7 +230,7 @@ video.nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 
 **C implementation:** [nestegg.c:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2675)
 
-Source: [nestegg.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-220) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2828) · [nestegg.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2828)
+Source: [nestegg.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-220) · [LMX adapter: video.lm2:2827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2827) · [nestegg.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2827)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -256,7 +256,7 @@ int nestegg_offset_seek ( nestegg * context , uint64_t offset )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_offset_seek`](../video.lm2#L2665):**
+**Call shape [`nestegg_offset_seek`](../video.lm2#L2664):**
 
 ```lm2
 video.nestegg\nestegg_offset_seek(input_context input_offset)
@@ -264,7 +264,7 @@ video.nestegg\nestegg_offset_seek(input_context input_offset)
 
 **C implementation:** [nestegg.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2869)
 
-Source: [nestegg.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-272) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2655) · [nestegg.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2655)
+Source: [nestegg.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-272) · [LMX adapter: video.lm2:2654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2654) · [nestegg.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2654)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -292,7 +292,7 @@ int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id ,
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_additional_data`](../video.lm2#L2527):**
+**Call shape [`nestegg_packet_additional_data`](../video.lm2#L2526):**
 
 ```lm2
 video.nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -300,7 +300,7 @@ video.nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 
 **C implementation:** [nestegg.c:3854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3854)
 
-Source: [nestegg.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-472) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511) · [nestegg.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511)
+Source: [nestegg.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-472) · [LMX adapter: video.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2510) · [nestegg.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2510)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -326,7 +326,7 @@ int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_count`](../video.lm2#L2466):**
+**Call shape [`nestegg_packet_count`](../video.lm2#L2465):**
 
 ```lm2
 video.nestegg\nestegg_packet_count(input_packet input_count)
@@ -334,7 +334,7 @@ video.nestegg\nestegg_packet_count(input_packet input_count)
 
 **C implementation:** [nestegg.c:3829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3829)
 
-Source: [nestegg.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-454) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2457) · [nestegg.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2457)
+Source: [nestegg.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-454) · [LMX adapter: video.lm2:2456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2456) · [nestegg.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2456)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -362,7 +362,7 @@ int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_data`](../video.lm2#L2545):**
+**Call shape [`nestegg_packet_data`](../video.lm2#L2544):**
 
 ```lm2
 video.nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -370,7 +370,7 @@ video.nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 
 **C implementation:** [nestegg.c:3836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3836)
 
-Source: [nestegg.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-461) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2531) · [nestegg.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2531)
+Source: [nestegg.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-461) · [LMX adapter: video.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2530) · [nestegg.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2530)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -396,7 +396,7 @@ int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2424):**
+**Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2423):**
 
 ```lm2
 video.nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -404,7 +404,7 @@ video.nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 
 **C implementation:** [nestegg.c:3804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3804)
 
-Source: [nestegg.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-485) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2415) · [nestegg.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2415)
+Source: [nestegg.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-485) · [LMX adapter: video.lm2:2414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2414) · [nestegg.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2414)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -430,7 +430,7 @@ int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_duration`](../video.lm2#L2493):**
+**Call shape [`nestegg_packet_duration`](../video.lm2#L2492):**
 
 ```lm2
 video.nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -438,7 +438,7 @@ video.nestegg\nestegg_packet_duration(input_packet input_duration)
 
 **C implementation:** [nestegg.c:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3795)
 
-Source: [nestegg.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-447) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2484) · [nestegg.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2484)
+Source: [nestegg.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-447) · [LMX adapter: video.lm2:2483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2483) · [nestegg.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2483)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -470,7 +470,7 @@ encryption infomation read from packet.
 encryption and parition information read from packet.
 -1 Error.
 
-**Call shape [`nestegg_packet_encryption`](../video.lm2#L2886):**
+**Call shape [`nestegg_packet_encryption`](../video.lm2#L2885):**
 
 ```lm2
 video.nestegg\nestegg_packet_encryption(input_packet)
@@ -478,7 +478,7 @@ video.nestegg\nestegg_packet_encryption(input_packet)
 
 **C implementation:** [nestegg.c:3875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3875)
 
-Source: [nestegg.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-493) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875) · [nestegg.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
+Source: [nestegg.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-493) · [LMX adapter: video.lm2:2874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2874) · [nestegg.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:2874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2874)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -504,7 +504,7 @@ int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_end_offset`](../video.lm2#L2439):**
+**Call shape [`nestegg_packet_end_offset`](../video.lm2#L2438):**
 
 ```lm2
 video.nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -512,7 +512,7 @@ video.nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 
 **C implementation:** [nestegg.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3822)
 
-Source: [nestegg.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-538) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2428) · [nestegg.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2428)
+Source: [nestegg.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-538) · [LMX adapter: video.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427) · [nestegg.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -539,7 +539,7 @@ int nestegg_packet_has_keyframe ( nestegg_packet * packet )
 #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
 -1 Error.
 
-**Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L2894):**
+**Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L2893):**
 
 ```lm2
 video.nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -547,7 +547,7 @@ video.nestegg\nestegg_packet_has_keyframe(input_packet)
 
 **C implementation:** [nestegg.c:3775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3775)
 
-Source: [nestegg.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-425) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875) · [nestegg.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
+Source: [nestegg.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-425) · [LMX adapter: video.lm2:2874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2874) · [nestegg.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:2874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2874)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -574,7 +574,7 @@ int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , s
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_iv`](../video.lm2#L2393):**
+**Call shape [`nestegg_packet_iv`](../video.lm2#L2392):**
 
 ```lm2
 video.nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -582,7 +582,7 @@ video.nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 
 **C implementation:** [nestegg.c:3900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3900)
 
-Source: [nestegg.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-506) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2381) · [nestegg.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2381)
+Source: [nestegg.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-506) · [LMX adapter: video.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2380) · [nestegg.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2380)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -609,7 +609,7 @@ int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partit
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_offsets`](../video.lm2#L2410):**
+**Call shape [`nestegg_packet_offsets`](../video.lm2#L2409):**
 
 ```lm2
 video.nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -617,7 +617,7 @@ video.nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 
 **C implementation:** [nestegg.c:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3924)
 
-Source: [nestegg.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-518) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2398) · [nestegg.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2398)
+Source: [nestegg.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-518) · [LMX adapter: video.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2397) · [nestegg.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2397)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -643,7 +643,7 @@ int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * referen
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_reference_block`](../video.lm2#L2452):**
+**Call shape [`nestegg_packet_reference_block`](../video.lm2#L2451):**
 
 ```lm2
 video.nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -651,7 +651,7 @@ video.nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 
 **C implementation:** [nestegg.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3813)
 
-Source: [nestegg.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-530) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2443) · [nestegg.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2443)
+Source: [nestegg.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-530) · [LMX adapter: video.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2442) · [nestegg.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2442)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -677,7 +677,7 @@ int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_track`](../video.lm2#L2479):**
+**Call shape [`nestegg_packet_track`](../video.lm2#L2478):**
 
 ```lm2
 video.nestegg\nestegg_packet_track(input_packet input_track)
@@ -685,7 +685,7 @@ video.nestegg\nestegg_packet_track(input_packet input_track)
 
 **C implementation:** [nestegg.c:3781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3781)
 
-Source: [nestegg.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-433) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2470) · [nestegg.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2470)
+Source: [nestegg.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-433) · [LMX adapter: video.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2469) · [nestegg.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2469)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -711,7 +711,7 @@ int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_tstamp`](../video.lm2#L2506):**
+**Call shape [`nestegg_packet_tstamp`](../video.lm2#L2505):**
 
 ```lm2
 video.nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -719,7 +719,7 @@ video.nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 
 **C implementation:** [nestegg.c:3788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3788)
 
-Source: [nestegg.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-440) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2497) · [nestegg.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2497)
+Source: [nestegg.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-440) · [LMX adapter: video.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2496) · [nestegg.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2496)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -746,7 +746,7 @@ int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_
 **Result:** 0       Success.
 -1      Error.
 
-**Call shape [`nestegg_read_last_packet`](../video.lm2#L2753):**
+**Call shape [`nestegg_read_last_packet`](../video.lm2#L2752):**
 
 ```lm2
 video.nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -754,7 +754,7 @@ video.nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 
 **C implementation:** [nestegg.c:3684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3684)
 
-Source: [nestegg.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-403) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2742) · [nestegg.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2742)
+Source: [nestegg.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-403) · [LMX adapter: video.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2741) · [nestegg.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2741)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -781,7 +781,7 @@ int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
 0 End of stream.
 -1 Error.
 
-**Call shape [`nestegg_read_packet`](../video.lm2#L2561):**
+**Call shape [`nestegg_read_packet`](../video.lm2#L2560):**
 
 ```lm2
 video.nestegg\nestegg_read_packet(input_context input_packet)
@@ -789,7 +789,7 @@ video.nestegg\nestegg_read_packet(input_context input_packet)
 
 **C implementation:** [nestegg.c:3444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3444)
 
-Source: [nestegg.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-392) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2550) · [nestegg.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2550)
+Source: [nestegg.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-392) · [LMX adapter: video.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2549) · [nestegg.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2549)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -814,7 +814,7 @@ int nestegg_read_reset ( nestegg * context )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_read_reset`](../video.lm2#L2861):**
+**Call shape [`nestegg_read_reset`](../video.lm2#L2860):**
 
 ```lm2
 video.nestegg\nestegg_read_reset(input_context)
@@ -833,7 +833,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [nestegg.c:3437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3437)
 
-Source: [nestegg.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-386) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847) · [nestegg.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
+Source: [nestegg.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-386) · [LMX adapter: video.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2846) · [nestegg.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2846)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -859,7 +859,7 @@ int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out 
 **Result:** 0         Success.
 -1        Error.
 
-**Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2603):**
+**Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2602):**
 
 ```lm2
 video.nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -867,7 +867,7 @@ video.nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 
 **C implementation:** [nestegg.c:4235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-4235)
 
-Source: [nestegg.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-413) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593) · [nestegg.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593)
+Source: [nestegg.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-413) · [LMX adapter: video.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2592) · [nestegg.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2592)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -893,7 +893,7 @@ int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
 **Result:** 0 The file is not a Mkv file.
 1 The file is a Mkv Mkv.
 
-**Call shape [`nestegg_sniff_mkv`](../video.lm2#L2368):**
+**Call shape [`nestegg_sniff_mkv`](../video.lm2#L2367):**
 
 ```lm2
 video.nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -901,7 +901,7 @@ video.nestegg\nestegg_sniff_mkv(input_buffer input_length)
 
 **C implementation:** [nestegg.c:3981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3981)
 
-Source: [nestegg.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-561) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359) · [nestegg.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
+Source: [nestegg.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-561) · [LMX adapter: video.lm2:2358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2358) · [nestegg.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2358)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -927,7 +927,7 @@ int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
 **Result:** 0 The file is not a WebM file.
 1 The file is a WebM file.
 
-**Call shape [`nestegg_sniff_webm`](../video.lm2#L2376):**
+**Call shape [`nestegg_sniff_webm`](../video.lm2#L2375):**
 
 ```lm2
 video.nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -935,7 +935,7 @@ video.nestegg\nestegg_sniff_webm(input_buffer input_length)
 
 **C implementation:** [nestegg.c:3976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3976)
 
-Source: [nestegg.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-554) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359) · [nestegg.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
+Source: [nestegg.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-554) · [LMX adapter: video.lm2:2358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2358) · [nestegg.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2358)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -952,10 +952,10 @@ MoreSystemsWebmSignature:
     return: int
     run:
         header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
-        Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
-        Standard\assert(video.nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
-        Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
-        Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
+        standard.assert(video.nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+        standard.assert(video.nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+        standard.assert(video.nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+        standard.puts("EBML DocType: WebM accepted, Matroska rejected")
         return: 0
 ```
 
@@ -986,7 +986,7 @@ int nestegg_track_audio_params ( nestegg * context , unsigned int track , nesteg
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_audio_params`](../video.lm2#L2721):**
+**Call shape [`nestegg_track_audio_params`](../video.lm2#L2720):**
 
 ```lm2
 video.nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -994,7 +994,7 @@ video.nestegg\nestegg_track_audio_params(input_context input_track input_params)
 
 **C implementation:** [nestegg.c:3280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3280)
 
-Source: [nestegg.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-345) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2710) · [nestegg.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2710)
+Source: [nestegg.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-345) · [LMX adapter: video.lm2:2709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2709) · [nestegg.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2709)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1023,7 +1023,7 @@ int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_data`](../video.lm2#L2823):**
+**Call shape [`nestegg_track_codec_data`](../video.lm2#L2822):**
 
 ```lm2
 video.nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -1031,7 +1031,7 @@ video.nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 
 **C implementation:** [nestegg.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3065)
 
-Source: [nestegg.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-323) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2809) · [nestegg.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2809)
+Source: [nestegg.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-323) · [LMX adapter: video.lm2:2808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2808) · [nestegg.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2808)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1058,7 +1058,7 @@ int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , un
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2770):**
+**Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2769):**
 
 ```lm2
 video.nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -1066,7 +1066,7 @@ video.nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 
 **C implementation:** [nestegg.c:3013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3013)
 
-Source: [nestegg.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-312) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2758) · [nestegg.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2758)
+Source: [nestegg.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-312) · [LMX adapter: video.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2757) · [nestegg.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2757)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1097,7 +1097,7 @@ int nestegg_track_codec_id ( nestegg * context , unsigned int track )
 #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_id`](../video.lm2#L2632):**
+**Call shape [`nestegg_track_codec_id`](../video.lm2#L2631):**
 
 ```lm2
 video.nestegg\nestegg_track_codec_id(input_context input_track)
@@ -1105,7 +1105,7 @@ video.nestegg\nestegg_track_codec_id(input_context input_track)
 
 **C implementation:** [nestegg.c:2956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2956)
 
-Source: [nestegg.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-300) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+Source: [nestegg.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-300) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620) · [nestegg.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1133,7 +1133,7 @@ int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2684):**
+**Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2683):**
 
 ```lm2
 video.nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -1141,7 +1141,7 @@ video.nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 
 **C implementation:** [nestegg.c:3347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3347)
 
-Source: [nestegg.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-363) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2670) · [nestegg.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2670)
+Source: [nestegg.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-363) · [LMX adapter: video.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2669) · [nestegg.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2669)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1167,7 +1167,7 @@ int nestegg_track_count ( nestegg * context , unsigned int * tracks )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_count`](../video.lm2#L2575):**
+**Call shape [`nestegg_track_count`](../video.lm2#L2574):**
 
 ```lm2
 video.nestegg\nestegg_track_count(input_context input_tracks)
@@ -1175,7 +1175,7 @@ video.nestegg\nestegg_track_count(input_context input_tracks)
 
 **C implementation:** [nestegg.c:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2796)
 
-Source: [nestegg.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-251) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566) · [nestegg.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566)
+Source: [nestegg.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-251) · [LMX adapter: video.lm2:2565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2565) · [nestegg.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2565)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1202,7 +1202,7 @@ int nestegg_track_default_duration ( nestegg * context , unsigned int track , ui
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_default_duration`](../video.lm2#L2787):**
+**Call shape [`nestegg_track_default_duration`](../video.lm2#L2786):**
 
 ```lm2
 video.nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -1210,7 +1210,7 @@ video.nestegg\nestegg_track_default_duration(input_context input_track input_dur
 
 **C implementation:** [nestegg.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3419)
 
-Source: [nestegg.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-376) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2775) · [nestegg.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2775)
+Source: [nestegg.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-376) · [LMX adapter: video.lm2:2774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2774) · [nestegg.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2774)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1237,7 +1237,7 @@ int nestegg_track_encoding ( nestegg * context , unsigned int track )
 #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
 -1 Error.
 
-**Call shape [`nestegg_track_encoding`](../video.lm2#L2641):**
+**Call shape [`nestegg_track_encoding`](../video.lm2#L2640):**
 
 ```lm2
 video.nestegg\nestegg_track_encoding(input_context input_track)
@@ -1245,7 +1245,7 @@ video.nestegg\nestegg_track_encoding(input_context input_track)
 
 **C implementation:** [nestegg.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3317)
 
-Source: [nestegg.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-354) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+Source: [nestegg.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-354) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620) · [nestegg.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1272,7 +1272,7 @@ int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstam
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_seek`](../video.lm2#L2804):**
+**Call shape [`nestegg_track_seek`](../video.lm2#L2803):**
 
 ```lm2
 video.nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -1280,7 +1280,7 @@ video.nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 
 **C implementation:** [nestegg.c:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2888)
 
-Source: [nestegg.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-281) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2792) · [nestegg.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2792)
+Source: [nestegg.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-281) · [LMX adapter: video.lm2:2791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2791) · [nestegg.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2791)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1308,7 +1308,7 @@ int nestegg_track_type ( nestegg * context , unsigned int track )
 #NESTEGG_TRACK_UNKNOWN Track type is unknown.
 -1 Error.
 
-**Call shape [`nestegg_track_type`](../video.lm2#L2650):**
+**Call shape [`nestegg_track_type`](../video.lm2#L2649):**
 
 ```lm2
 video.nestegg\nestegg_track_type(input_context input_track)
@@ -1316,7 +1316,7 @@ video.nestegg\nestegg_track_type(input_context input_track)
 
 **C implementation:** [nestegg.c:2934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2934)
 
-Source: [nestegg.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-291) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+Source: [nestegg.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-291) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620) · [nestegg.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2620)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1343,7 +1343,7 @@ int nestegg_track_video_params ( nestegg * context , unsigned int track , nesteg
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_video_params`](../video.lm2#L2737):**
+**Call shape [`nestegg_track_video_params`](../video.lm2#L2736):**
 
 ```lm2
 video.nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -1351,7 +1351,7 @@ video.nestegg\nestegg_track_video_params(input_context input_track input_params)
 
 **C implementation:** [nestegg.c:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3146)
 
-Source: [nestegg.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-336) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2726) · [nestegg.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2726)
+Source: [nestegg.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-336) · [LMX adapter: video.lm2:2725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2725) · [nestegg.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2725)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1377,7 +1377,7 @@ int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_tstamp_scale`](../video.lm2#L2616):**
+**Call shape [`nestegg_tstamp_scale`](../video.lm2#L2615):**
 
 ```lm2
 video.nestegg\nestegg_tstamp_scale(input_context input_scale)
@@ -1393,6 +1393,6 @@ before presentation to the caller.
 
 **C implementation:** [nestegg.c:2787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2787)
 
-Source: [nestegg.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-242) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607) · [nestegg.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607)
+Source: [nestegg.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-242) · [LMX adapter: video.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2606) · [nestegg.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2606)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)

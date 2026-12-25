@@ -12,9 +12,9 @@ Matrix dimensions are explicit. In cglm names, `matCxR` means C columns and R ro
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| linmath.h | [Help](../../docs/core_catalog/bindings/base_linmath.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_linmath.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L33083) | Small float vector, matrix and quaternion operations. |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_cglm.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8587) | Vectors, matrices, quaternions and graphics transforms. |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L32320) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+| linmath.h | [Help](../../docs/core_catalog/bindings/base_linmath.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_linmath.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L33082) | Small float vector, matrix and quaternion operations. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_cglm.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8586) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L32319) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="purpose-matrices"></a>
 ## Matrices and linear systems
@@ -33,13 +33,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `l`, `r`, `b`, `t`, `n`, `f` | linmath matrices are 4 × 4. Arithmetic and transform constructors write their first argument; `M` in `invert`/`rotate` and in `col`/`row` reads is the source matrix. |
 | `y_fov`, `aspect`, `angle`, `x`, `y`, `z`, `s`, `k` | Angles in radians, width/height ratio, axis/translation/scale components and scalar scale factor. |
 
-- [`math.linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L28801)
+- [`math.linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L28800)
 
   Zero out the mat4x2s (dest).
 
   **Result:** [out] dest constructed mat4x2s from raw pointer
 
-  **Call shape [`glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L28801):**
+  **Call shape [`glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L28800):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_(input_arg1)
@@ -63,16 +63,16 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   <details>
   <summary>Implementation in header — source variants (6)</summary>
 
-  - [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
-  - [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
-  - [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
-  - [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
-  - [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
-  - [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
+  - [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
+  - [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
+  - [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
+  - [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
+  - [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
+  - [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
 
   </details>
 
-  Source: [mat4x2.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-38) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793) · [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:28793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28793)
+  Source: [mat4x2.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-38) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792) · [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:28792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1c23da14ac49a9b6).
 
@@ -80,17 +80,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8738)
+- [`math.linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8737)
 
-  **Call shape [`glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8738):**
+  **Call shape [`glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8737):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_make(input_src)
   ```
 
-  **Implementation in header:** [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:8732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8732)
+  **Implementation in header:** [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:8731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8731)
 
-  Source: [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:8732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8732) · [mat4x2.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-54) · [LMX adapter: math.lm2:8732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8732)
+  Source: [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:8731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8731) · [mat4x2.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-54) · [LMX adapter: math.lm2:8731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8731)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b31b5564da5c6ed).
 
@@ -98,17 +98,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19172)
+- [`math.linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19171)
 
-  **Call shape [`glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19172):**
+  **Call shape [`glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19171):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_mul(input_m1 input_m2)
   ```
 
-  **Implementation in header:** [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:19164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19164)
+  **Implementation in header:** [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:19163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19163)
 
-  Source: [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:19164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19164) · [mat4x2.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-72) · [LMX adapter: math.lm2:19164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19164)
+  Source: [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:19163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19163) · [mat4x2.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-72) · [LMX adapter: math.lm2:19163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6586f8a41405bbc6).
 
@@ -116,17 +116,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19186)
+- [`math.linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19185)
 
-  **Call shape [`glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19186):**
+  **Call shape [`glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19185):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_mulv(input_m input_v)
   ```
 
-  **Implementation in header:** [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:19177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19177)
+  **Implementation in header:** [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:19176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19176)
 
-  Source: [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:19177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19177) · [mat4x2.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-87) · [LMX adapter: math.lm2:19177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19177)
+  Source: [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:19176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19176) · [mat4x2.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-87) · [LMX adapter: math.lm2:19176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e953267f579c313).
 
@@ -134,17 +134,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19159)
+- [`math.linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19158)
 
-  **Call shape [`glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19159):**
+  **Call shape [`glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19158):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_scale(input_m input_s)
   ```
 
-  **Implementation in header:** [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
+  **Implementation in header:** [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:19150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19150)
 
-  Source: [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151) · [mat4x2.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-116) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
+  Source: [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:19150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19150) · [mat4x2.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-116) · [LMX adapter: math.lm2:19150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_410664c1e958edfa).
 
@@ -152,17 +152,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12759)
+- [`math.linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12758)
 
-  **Call shape [`glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12759):**
+  **Call shape [`glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12758):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_transpose(input_m)
   ```
 
-  **Implementation in header:** [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:12754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12754)
+  **Implementation in header:** [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:12753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12753)
 
-  Source: [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:12754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12754) · [mat4x2.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-102) · [LMX adapter: math.lm2:12754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12754)
+  Source: [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:12753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12753) · [mat4x2.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-102) · [LMX adapter: math.lm2:12753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12753)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_49a88a16153fcd14).
 
@@ -170,17 +170,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23900)
+- [`math.linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23899)
 
-  **Call shape [`glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23900):**
+  **Call shape [`glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23899):**
 
   ```lm2
   math.linear\cglm\glms_mat4x2_zero()
   ```
 
-  **Implementation in header:** [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:23895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23895)
+  **Implementation in header:** [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:23894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23894)
 
-  Source: [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:23895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23895)
+  Source: [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:23894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23894)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_022077fd22a8c29e).
 
@@ -188,13 +188,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L28813)
+- [`math.linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L28812)
 
   Zero out the mat4x3s (dest).
 
   **Result:** [out] dest constructed mat4x3s from raw pointer
 
-  **Call shape [`glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L28813):**
+  **Call shape [`glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L28812):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_(input_arg1)
@@ -203,16 +203,16 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   <details>
   <summary>Implementation in header — source variants (6)</summary>
 
-  - [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
-  - [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
-  - [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
-  - [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
-  - [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
-  - [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
+  - [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
+  - [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
+  - [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
+  - [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
+  - [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
+  - [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
 
   </details>
 
-  Source: [mat4x3.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-37) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805) · [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:28805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28805)
+  Source: [mat4x3.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-37) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804) · [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:28804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53bdcf1bd000a97d).
 
@@ -220,17 +220,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8748)
+- [`math.linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8747)
 
-  **Call shape [`glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8748):**
+  **Call shape [`glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8747):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_make(input_src)
   ```
 
-  **Implementation in header:** [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8742)
+  **Implementation in header:** [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8741)
 
-  Source: [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8742) · [mat4x3.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-53) · [LMX adapter: math.lm2:8742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8742)
+  Source: [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8741) · [mat4x3.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-53) · [LMX adapter: math.lm2:8741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bcaf2da18de9ec99).
 
@@ -238,17 +238,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19290)
+- [`math.linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19289)
 
-  **Call shape [`glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19290):**
+  **Call shape [`glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19289):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_mul(input_m1 input_m2)
   ```
 
-  **Implementation in header:** [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19282)
+  **Implementation in header:** [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:19281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19281)
 
-  Source: [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19282) · [mat4x3.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-71) · [LMX adapter: math.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19282)
+  Source: [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:19281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19281) · [mat4x3.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-71) · [LMX adapter: math.lm2:19281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0899c66149c37fb).
 
@@ -256,17 +256,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19304)
+- [`math.linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19303)
 
-  **Call shape [`glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19304):**
+  **Call shape [`glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19303):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_mulv(input_m input_v)
   ```
 
-  **Implementation in header:** [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19295)
+  **Implementation in header:** [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:19294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19294)
 
-  Source: [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19295) · [mat4x3.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-86) · [LMX adapter: math.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19295)
+  Source: [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:19294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19294) · [mat4x3.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-86) · [LMX adapter: math.lm2:19294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_458d2de486e547b7).
 
@@ -274,17 +274,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19277)
+- [`math.linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19276)
 
-  **Call shape [`glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19277):**
+  **Call shape [`glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19276):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_scale(input_m input_s)
   ```
 
-  **Implementation in header:** [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:19269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19269)
+  **Implementation in header:** [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:19268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19268)
 
-  Source: [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:19269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19269) · [mat4x3.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-115) · [LMX adapter: math.lm2:19269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19269)
+  Source: [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:19268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19268) · [mat4x3.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-115) · [LMX adapter: math.lm2:19268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8a797436cc2610a).
 
@@ -292,17 +292,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12800)
+- [`math.linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12799)
 
-  **Call shape [`glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12800):**
+  **Call shape [`glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12799):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_transpose(input_m)
   ```
 
-  **Implementation in header:** [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12795)
+  **Implementation in header:** [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:12794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12794)
 
-  Source: [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12795) · [mat4x3.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-101) · [LMX adapter: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12795)
+  Source: [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:12794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12794) · [mat4x3.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-101) · [LMX adapter: math.lm2:12794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4603411aef22a3c4).
 
@@ -310,17 +310,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23908)
+- [`math.linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23907)
 
-  **Call shape [`glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23908):**
+  **Call shape [`glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23907):**
 
   ```lm2
   math.linear\cglm\glms_mat4x3_zero()
   ```
 
-  **Implementation in header:** [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:23903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23903)
+  **Implementation in header:** [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:23902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23902)
 
-  Source: [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:23903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23903)
+  Source: [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:23902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_645daca3d2a3cfa1).
 
@@ -328,17 +328,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33277)
+- [`math.linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33276)
 
-  **Call shape [`mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33277):**
+  **Call shape [`mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33276):**
 
   ```lm2
   math.linear\linmath\mat4x4_add(input_M input_a input_b)
   ```
 
-  **Implementation in header:** [linmath.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  **Implementation in header:** [linmath.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-  Source: [linmath.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  Source: [linmath.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_a91b25f97bef8e88).
 
@@ -346,17 +346,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33320)
+- [`math.linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33319)
 
-  **Call shape [`mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33320):**
+  **Call shape [`mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33319):**
 
   ```lm2
   math.linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
   ```
 
-  **Implementation in header:** [linmath.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33309)
+  **Implementation in header:** [linmath.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33308)
 
-  Source: [linmath.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33309)
+  Source: [linmath.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_8ccb6d15de0c0dc7).
 
@@ -364,17 +364,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L33581)
+- [`math.linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L33580)
 
-  **Call shape [`mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L33581):**
+  **Call shape [`mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L33580):**
 
   ```lm2
   math.linear\linmath\mat4x4_col(input_r input_M input_i)
   ```
 
-  **Implementation in header:** [linmath.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+  **Implementation in header:** [linmath.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
-  Source: [linmath.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+  Source: [linmath.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_09c54dc7816ec8e4).
 
@@ -382,17 +382,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33169)
+- [`math.linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33168)
 
-  **Call shape [`mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33169):**
+  **Call shape [`mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33168):**
 
   ```lm2
   math.linear\linmath\mat4x4_dup(input_M input_N)
   ```
 
-  **Implementation in header:** [linmath.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+  **Implementation in header:** [linmath.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
-  Source: [linmath.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+  Source: [linmath.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_8dea46093a5fda1a).
 
@@ -400,17 +400,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33343)
+- [`math.linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33342)
 
-  **Call shape [`mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33343):**
+  **Call shape [`mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33342):**
 
   ```lm2
   math.linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
   ```
 
-  **Implementation in header:** [linmath.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33336)
+  **Implementation in header:** [linmath.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33335)
 
-  Source: [linmath.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33336)
+  Source: [linmath.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_9b2da424afddb6fa).
 
@@ -418,17 +418,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33147)
+- [`math.linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33146)
 
-  **Call shape [`mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33147):**
+  **Call shape [`mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33146):**
 
   ```lm2
   math.linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
   ```
 
-  **Implementation in header:** [linmath.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+  **Implementation in header:** [linmath.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
-  Source: [linmath.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+  Source: [linmath.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_c977f362f4cc7b41).
 
@@ -436,17 +436,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33091)
+- [`math.linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33090)
 
-  **Call shape [`mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33091):**
+  **Call shape [`mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33090):**
 
   ```lm2
   math.linear\linmath\mat4x4_identity(input_M)
   ```
 
-  **Implementation in header:** [linmath.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33087)
+  **Implementation in header:** [linmath.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33086)
 
-  Source: [linmath.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33087)
+  Source: [linmath.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_8afa026c8a3953bb).
 
@@ -454,17 +454,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33195)
+- [`math.linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33194)
 
-  **Call shape [`mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33195):**
+  **Call shape [`mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33194):**
 
   ```lm2
   math.linear\linmath\mat4x4_invert(input_T input_M)
   ```
 
-  **Implementation in header:** [linmath.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33189)
+  **Implementation in header:** [linmath.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33188)
 
-  Source: [linmath.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33189)
+  Source: [linmath.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_dd82e666a6bd6b54).
 
@@ -493,15 +493,15 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
           math.linear\mat4x4_mul_vec4(world transform local)
           math.linear\mat4x4_invert(inverse transform)
           math.linear\mat4x4_mul_vec4(restored inverse world)
-          Standard\assert(world[0] = 11.0)
-          Standard\assert(world[1] = 0.0)
-          Standard\assert(world[2] = 8.0)
-          Standard\assert(world[3] = 1.0)
+          standard.assert(world[0] = 11.0)
+          standard.assert(world[1] = 0.0)
+          standard.assert(world[2] = 8.0)
+          standard.assert(world[3] = 1.0)
           i :int 0
           while: i < 4
-              Standard\assert(math.fabs(restored[i] - local[i]) < 1e-6)
+              standard.assert(math.fabs(restored[i] - local[i]) < 1e-6)
               i := i + 1
-          Standard\puts("world = (11, 0, 8); local point restored")
+          standard.puts("world = (11, 0, 8); local point restored")
           return: 0
   ```
 
@@ -509,17 +509,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`math.linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L33356)
+- [`math.linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L33355)
 
-  **Call shape [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L33356):**
+  **Call shape [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L33355):**
 
   ```lm2
   math.linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
   ```
 
-  **Implementation in header:** [linmath.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33348)
+  **Implementation in header:** [linmath.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33347)
 
-  Source: [linmath.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33348)
+  Source: [linmath.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_6ad1151670490ac7).
 
@@ -527,17 +527,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33284)
+- [`math.linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33283)
 
-  **Call shape [`mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33284):**
+  **Call shape [`mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33283):**
 
   ```lm2
   math.linear\linmath\mat4x4_mul(input_M input_a input_b)
   ```
 
-  **Implementation in header:** [linmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  **Implementation in header:** [linmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-  Source: [linmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  Source: [linmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_7597625fb04e8871).
 
@@ -545,17 +545,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L33601)
+- [`math.linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L33600)
 
-  **Call shape [`mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L33601):**
+  **Call shape [`mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L33600):**
 
   ```lm2
   math.linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
   ```
 
-  **Implementation in header:** [linmath.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33593)
+  **Implementation in header:** [linmath.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33592)
 
-  Source: [linmath.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33593)
+  Source: [linmath.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_7b5a96bd2f0100e4).
 
@@ -563,17 +563,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33158)
+- [`math.linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33157)
 
-  **Call shape [`mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33158):**
+  **Call shape [`mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33157):**
 
   ```lm2
   math.linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
   ```
 
-  **Implementation in header:** [linmath.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+  **Implementation in header:** [linmath.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
-  Source: [linmath.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+  Source: [linmath.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_b1084dc8db452964).
 
@@ -581,17 +581,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33185)
+- [`math.linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33184)
 
-  **Call shape [`mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33185):**
+  **Call shape [`mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33184):**
 
   ```lm2
   math.linear\linmath\mat4x4_orthonormalize(input_R input_M)
   ```
 
-  **Implementation in header:** [linmath.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33179)
+  **Implementation in header:** [linmath.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33178)
 
-  Source: [linmath.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33179)
+  Source: [linmath.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_6d4d0c7a2a64debd).
 
@@ -599,17 +599,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33131)
+- [`math.linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33130)
 
-  **Call shape [`mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33131):**
+  **Call shape [`mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33130):**
 
   ```lm2
   math.linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
   ```
 
-  **Implementation in header:** [linmath.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33121)
+  **Implementation in header:** [linmath.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33120)
 
-  Source: [linmath.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33121)
+  Source: [linmath.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_3faf16e0c33c8372).
 
@@ -617,17 +617,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33265)
+- [`math.linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33264)
 
-  **Call shape [`mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33265):**
+  **Call shape [`mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33264):**
 
   ```lm2
   math.linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
   ```
 
-  **Implementation in header:** [linmath.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33254)
+  **Implementation in header:** [linmath.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33253)
 
-  Source: [linmath.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33254)
+  Source: [linmath.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_a590700f113d9380).
 
@@ -635,17 +635,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33220)
+- [`math.linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33219)
 
-  **Call shape [`mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33220):**
+  **Call shape [`mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33219):**
 
   ```lm2
   math.linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
   ```
 
-  **Implementation in header:** [linmath.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  **Implementation in header:** [linmath.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-  Source: [linmath.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  Source: [linmath.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_a778bbc83299b418).
 
@@ -653,17 +653,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33227)
+- [`math.linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33226)
 
-  **Call shape [`mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33227):**
+  **Call shape [`mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33226):**
 
   ```lm2
   math.linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
   ```
 
-  **Implementation in header:** [linmath.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  **Implementation in header:** [linmath.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-  Source: [linmath.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  Source: [linmath.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_9f9f4d15de279a44).
 
@@ -671,17 +671,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33234)
+- [`math.linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33233)
 
-  **Call shape [`mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33234):**
+  **Call shape [`mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33233):**
 
   ```lm2
   math.linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
   ```
 
-  **Implementation in header:** [linmath.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  **Implementation in header:** [linmath.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-  Source: [linmath.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+  Source: [linmath.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_e789b9cc963d2cd5).
 
@@ -689,17 +689,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L33588)
+- [`math.linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L33587)
 
-  **Call shape [`mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L33588):**
+  **Call shape [`mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L33587):**
 
   ```lm2
   math.linear\linmath\mat4x4_row(input_r input_M input_i)
   ```
 
-  **Implementation in header:** [linmath.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+  **Implementation in header:** [linmath.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
-  Source: [linmath.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+  Source: [linmath.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_2a297bc79c9925f4).
 
@@ -707,17 +707,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33208)
+- [`math.linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33207)
 
-  **Call shape [`mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33208):**
+  **Call shape [`mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33207):**
 
   ```lm2
   math.linear\linmath\mat4x4_scale(input_M input_a input_k)
   ```
 
-  **Implementation in header:** [linmath.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33200)
+  **Implementation in header:** [linmath.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33199)
 
-  Source: [linmath.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33200)
+  Source: [linmath.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_e83854fb6389a433).
 
@@ -725,17 +725,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33249)
+- [`math.linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33248)
 
-  **Call shape [`mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33249):**
+  **Call shape [`mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33248):**
 
   ```lm2
   math.linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
   ```
 
-  **Implementation in header:** [linmath.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33239)
+  **Implementation in header:** [linmath.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33238)
 
-  Source: [linmath.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33239)
+  Source: [linmath.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_7dbff20d15e52dc9).
 
@@ -743,17 +743,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33291)
+- [`math.linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33290)
 
-  **Call shape [`mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33291):**
+  **Call shape [`mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33290):**
 
   ```lm2
   math.linear\linmath\mat4x4_sub(input_M input_a input_b)
   ```
 
-  **Implementation in header:** [linmath.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  **Implementation in header:** [linmath.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-  Source: [linmath.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+  Source: [linmath.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_73a57e9e7bcc3072).
 
@@ -761,17 +761,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33116)
+- [`math.linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33115)
 
-  **Call shape [`mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33116):**
+  **Call shape [`mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33115):**
 
   ```lm2
   math.linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
   ```
 
-  **Implementation in header:** [linmath.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33108)
+  **Implementation in header:** [linmath.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33107)
 
-  Source: [linmath.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33108)
+  Source: [linmath.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_6fad30afe3ef34b2).
 
@@ -779,17 +779,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33104)
+- [`math.linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33103)
 
-  **Call shape [`mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33104):**
+  **Call shape [`mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33103):**
 
   ```lm2
   math.linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
   ```
 
-  **Implementation in header:** [linmath.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33096)
+  **Implementation in header:** [linmath.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33095)
 
-  Source: [linmath.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33096)
+  Source: [linmath.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_eb22c9b9f7de5934).
 
@@ -797,17 +797,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33175)
+- [`math.linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33174)
 
-  **Call shape [`mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33175):**
+  **Call shape [`mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33174):**
 
   ```lm2
   math.linear\linmath\mat4x4_transpose(input_M input_N)
   ```
 
-  **Implementation in header:** [linmath.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+  **Implementation in header:** [linmath.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
-  Source: [linmath.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+  Source: [linmath.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_8468552a2a3fa44b).
 
@@ -823,13 +823,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `center`, `size` | Center `[x, y]` and size `[width, height]` of the window picking region. |
 | `vp` | Viewport `[x, y, width, height]`; the result maps the picking region to the entire viewport. |
 
-- [`math.linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20019)
+- [`math.linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20018)
 
   define a picking region
 
   **Result:** projected coordinates
 
-  **Call shape [`glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20019):**
+  **Call shape [`glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20018):**
 
   ```lm2
   math.linear\cglm\glms_pickmatrix(input_center input_size input_vp)
@@ -852,9 +852,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
 
-  **Implementation in header:** [project.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-156) · [LMX adapter: math.lm2:20009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20009)
+  **Implementation in header:** [project.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-156) · [LMX adapter: math.lm2:20008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20008)
 
-  Source: [project.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-146) · [LMX adapter: math.lm2:20009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20009) · [project.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-156) · [LMX adapter: math.lm2:20009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20009)
+  Source: [project.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-146) · [LMX adapter: math.lm2:20008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20008) · [project.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-156) · [LMX adapter: math.lm2:20008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7bc8d4d9d374162).
 
@@ -872,11 +872,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `scalar`, `value` | A Q16.16 scalar for multiplication, division or filling. |
 | `reorthogonalize` | Enables reorthogonalization in QR decomposition. |
 
-- [`math.linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L32517)
+- [`math.linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L32516)
 
   In addition and subtraction, a = dest and b = dest are allowed.
 
-  **Call shape [`mf16_add`](../../docs/core_catalog/bindings/math.lm2#L32517):**
+  **Call shape [`mf16_add`](../../docs/core_catalog/bindings/math.lm2#L32516):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_add(input_dest input_a input_b)
@@ -884,7 +884,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-162)
 
-  Source: [fixmatrix.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-80) · [LMX adapter: math.lm2:32509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32509) · [fixmatrix.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-81) · [LMX adapter: math.lm2:32509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32509)
+  Source: [fixmatrix.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-80) · [LMX adapter: math.lm2:32508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32508) · [fixmatrix.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-81) · [LMX adapter: math.lm2:32508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_9b5f724e8d4e66de).
 
@@ -892,11 +892,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L32467)
+- [`math.linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L32466)
 
   Cholesky decomposition of a symmetric positive-definite matrix (matrix square root)
 
-  **Call shape [`mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L32467):**
+  **Call shape [`mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L32466):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
@@ -926,7 +926,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-410)
 
-  Source: [fixmatrix.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-406) · [fixmatrix.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-125) · [LMX adapter: math.lm2:32458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32458)
+  Source: [fixmatrix.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-406) · [fixmatrix.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-125) · [LMX adapter: math.lm2:32457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_eeddb47ff9c38534).
 
@@ -934,9 +934,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32496)
+- [`math.linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32495)
 
-  **Call shape [`mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32496):**
+  **Call shape [`mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32495):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
@@ -944,7 +944,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-247)
 
-  Source: [fixmatrix.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-91) · [LMX adapter: math.lm2:32488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32488)
+  Source: [fixmatrix.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-91) · [LMX adapter: math.lm2:32487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32487)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_8fe3b7524ccf3b09).
 
@@ -952,11 +952,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L32445)
+- [`math.linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L32444)
 
   Initialization functions. These expect rows and column counts to be set be the caller, everything else is initialized by the functions.
 
-  **Call shape [`mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L32445):**
+  **Call shape [`mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L32444):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_fill(input_dest input_value)
@@ -988,7 +988,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-8)
 
-  Source: [fixmatrix.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-4) · [fixmatrix.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-62) · [LMX adapter: math.lm2:32436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32436)
+  Source: [fixmatrix.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-4) · [fixmatrix.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-62) · [LMX adapter: math.lm2:32435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_d47daf5b099cb261).
 
@@ -996,11 +996,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L32453)
+- [`math.linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L32452)
 
   Fill the diagonal entries with the given value and everything else with zeroes, and clear error status.
 
-  **Call shape [`mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L32453):**
+  **Call shape [`mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L32452):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
@@ -1008,7 +1008,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-22)
 
-  Source: [fixmatrix.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-68) · [LMX adapter: math.lm2:32436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32436) · [fixmatrix.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-69) · [LMX adapter: math.lm2:32436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32436)
+  Source: [fixmatrix.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-68) · [LMX adapter: math.lm2:32435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32435) · [fixmatrix.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-69) · [LMX adapter: math.lm2:32435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_815efb4ef6d87d4e).
 
@@ -1016,11 +1016,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L32476)
+- [`math.linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L32475)
 
   Matrix inversion of a matrix through its lower triangular decomposition.
 
-  **Call shape [`mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L32476):**
+  **Call shape [`mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L32475):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
@@ -1047,7 +1047,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-488)
 
-  Source: [fixmatrix.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-484) · [fixmatrix.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-141) · [LMX adapter: math.lm2:32458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32458)
+  Source: [fixmatrix.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-484) · [fixmatrix.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-141) · [LMX adapter: math.lm2:32457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_dabeddf574585582).
 
@@ -1055,11 +1055,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32525)
+- [`math.linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32524)
 
   Operations between two matrices
 
-  **Call shape [`mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32525):**
+  **Call shape [`mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32524):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
@@ -1076,7 +1076,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-39)
 
-  Source: [fixmatrix.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-35) · [fixmatrix.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-71) · [LMX adapter: math.lm2:32509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32509)
+  Source: [fixmatrix.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-35) · [fixmatrix.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-71) · [LMX adapter: math.lm2:32508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_6cf9b89544559a6a).
 
@@ -1098,21 +1098,21 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
       return: int
       run:
           math.linear\libfixmatrix\mf16: a b out
-          Standard\memset(@a 0 sizeof(a))
-          Standard\memset(@b 0 sizeof(b))
-          Standard\memset(@out 0 sizeof(out))
+          standard.memset(@a 0 sizeof(a))
+          standard.memset(@b 0 sizeof(b))
+          standard.memset(@out 0 sizeof(out))
           a\rows := 2
           a\columns := 2
           b\rows := 2
           b\columns := 1
-          a\data[0][0] := 2 * LibFixMathNative.one()
-          a\data[1][1] := 3 * LibFixMathNative.one()
-          b\data[0][0] := 4 * LibFixMathNative.one()
-          b\data[1][0] := 5 * LibFixMathNative.one()
+          a\data[0][0] := 2 * numeric_extra_libfixmath.one()
+          a\data[1][1] := 3 * numeric_extra_libfixmath.one()
+          b\data[0][0] := 4 * numeric_extra_libfixmath.one()
+          b\data[1][0] := 5 * numeric_extra_libfixmath.one()
           math.linear\mf16_mul(@out @a @b)
-          Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-          Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
-          Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+          standard.assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+          standard.assert(out\data[0][0] = 8 * numeric_extra_libfixmath.one() && out\data[1][0] = 15 * numeric_extra_libfixmath.one())
+          standard.puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
           return: 0
   ```
 
@@ -1120,11 +1120,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en&ref=main#line-1)
 
-- [`math.linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L32556)
+- [`math.linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L32555)
 
   Multiply transpose of at with b
 
-  **Call shape [`mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L32556):**
+  **Call shape [`mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L32555):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
@@ -1132,7 +1132,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-71)
 
-  Source: [fixmatrix.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-70) · [fixmatrix.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-74) · [LMX adapter: math.lm2:32548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32548)
+  Source: [fixmatrix.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-70) · [fixmatrix.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-74) · [LMX adapter: math.lm2:32547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32547)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_1b658dde67f7005f).
 
@@ -1140,11 +1140,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L32544)
+- [`math.linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L32543)
 
   Multiply a with transpose of bt
 
-  **Call shape [`mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L32544):**
+  **Call shape [`mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L32543):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
@@ -1152,7 +1152,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-102)
 
-  Source: [fixmatrix.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-77) · [LMX adapter: math.lm2:32536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32536) · [fixmatrix.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-78) · [LMX adapter: math.lm2:32536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32536)
+  Source: [fixmatrix.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-77) · [LMX adapter: math.lm2:32535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32535) · [fixmatrix.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-78) · [LMX adapter: math.lm2:32535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e750a3b914e05c59).
 
@@ -1160,11 +1160,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32504)
+- [`math.linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32503)
 
   Operations of a matrix and a scalar matrix and dest can alias.
 
-  **Call shape [`mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32504):**
+  **Call shape [`mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32503):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
@@ -1172,7 +1172,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-242)
 
-  Source: [fixmatrix.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-88) · [LMX adapter: math.lm2:32488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32488) · [fixmatrix.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-90) · [LMX adapter: math.lm2:32488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32488)
+  Source: [fixmatrix.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-88) · [LMX adapter: math.lm2:32487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32487) · [fixmatrix.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-90) · [LMX adapter: math.lm2:32487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32487)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_8b99ed3c63cc877c).
 
@@ -1180,11 +1180,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L32600)
+- [`math.linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L32599)
 
   QR-decomposition of a matrix
 
-  **Call shape [`mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L32600):**
+  **Call shape [`mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L32599):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
@@ -1215,7 +1215,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-282)
 
-  Source: [fixmatrix.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-93) · [LMX adapter: math.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32590) · [fixmatrix.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-112) · [LMX adapter: math.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32590)
+  Source: [fixmatrix.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-93) · [LMX adapter: math.lm2:32589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32589) · [fixmatrix.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-112) · [LMX adapter: math.lm2:32589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_430c6b6cd34a0b11).
 
@@ -1223,11 +1223,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L32573)
+- [`math.linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L32572)
 
   Solving a system of linear equations Ax = b, or equivalently, left division A\b, using QR-decomposition. matrix is the b and x is stored to dest. Dest can alias with matrix or q, but not with r. matrix may have multiple columns, which are then solved independently. If you really really want and think that it is a good idea to invert matrices, you can do it by passing identity matrix as 'matrix'.
 
-  **Call shape [`mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L32573):**
+  **Call shape [`mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L32572):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
@@ -1235,7 +1235,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-352)
 
-  Source: [fixmatrix.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-114) · [LMX adapter: math.lm2:32561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32561) · [fixmatrix.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-123) · [LMX adapter: math.lm2:32561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32561)
+  Source: [fixmatrix.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-114) · [LMX adapter: math.lm2:32560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32560) · [fixmatrix.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-123) · [LMX adapter: math.lm2:32560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32560)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_3ad3cbe1f15c479f).
 
@@ -1243,9 +1243,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L32532)
+- [`math.linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L32531)
 
-  **Call shape [`mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L32532):**
+  **Call shape [`mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L32531):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
@@ -1253,7 +1253,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-167)
 
-  Source: [fixmatrix.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-82) · [LMX adapter: math.lm2:32509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32509)
+  Source: [fixmatrix.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-82) · [LMX adapter: math.lm2:32508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_8efd1b3e777d52e6).
 
@@ -1261,11 +1261,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math.linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L32483)
+- [`math.linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L32482)
 
   Operations on a single matrix matrix and dest can alias.
 
-  **Call shape [`mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L32483):**
+  **Call shape [`mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L32482):**
 
   ```lm2
   math.linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
@@ -1282,7 +1282,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **C implementation:** [fixmatrix.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-176)
 
-  Source: [fixmatrix.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-172) · [fixmatrix.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-84) · [LMX adapter: math.lm2:32458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32458)
+  Source: [fixmatrix.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-172) · [fixmatrix.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-84) · [LMX adapter: math.lm2:32457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_19748d40ecea5ec3).
 

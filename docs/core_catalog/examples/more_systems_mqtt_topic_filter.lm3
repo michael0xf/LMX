@@ -6,9 +6,9 @@ MoreSystemsMqttTopicFilter:
     return: int
     run:
         matches :native_bool 0
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative.MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative.MQTTSuccess() && matches = 0)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches = 0)
-        Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+        standard.assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = control_extra_coremqtt.MQTTSuccess() && matches)
+        standard.assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = control_extra_coremqtt.MQTTSuccess() && matches)
+        standard.assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = control_extra_coremqtt.MQTTSuccess() && matches = 0)
+        standard.assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = control_extra_coremqtt.MQTTSuccess() && matches = 0)
+        standard.puts("MQTT filters: 2 matches, 2 nonmatches")
         return: 0

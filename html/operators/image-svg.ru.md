@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76877) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76876) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -26,11 +26,11 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image.svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906)
+- [`image.svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76905)
 
   Создайте новую structure svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906):**
+  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76905):**
 
   ```lm2
   image.svg\libsvgtiny\svgtiny_create()
@@ -50,7 +50,7 @@
 
   **Реализация C:** [svgtiny.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1300)
 
-  Источник: [svgtiny.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1297) · [svgtiny.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-66) · [LMX adapter: image.lm2:76900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76900)
+  Источник: [svgtiny.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1297) · [svgtiny.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-66) · [LMX adapter: image.lm2:76899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_6cf4d2e35be6982c).
 
@@ -58,11 +58,11 @@
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image.svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917)
+- [`image.svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76916)
 
   Освободите всю memory, используемую диаграммой.
 
-  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917):**
+  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76916):**
 
   ```lm2
   image.svg\libsvgtiny\svgtiny_free(input_svg)
@@ -70,7 +70,7 @@
 
   **Реализация C:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1356)
 
-  Источник: [svgtiny.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1353) · [svgtiny.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-70) · [LMX adapter: image.lm2:76911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76911)
+  Источник: [svgtiny.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1353) · [svgtiny.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-70) · [LMX adapter: image.lm2:76910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_352a1c0fb5fe6ac7).
 
@@ -78,11 +78,11 @@
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image.svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896)
+- [`image.svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76895)
 
   Разобрать блок memory на svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896):**
+  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76895):**
 
   ```lm2
   image.svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
@@ -90,7 +90,7 @@
 
   **Реализация C:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313)
 
-  Источник: [svgtiny.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1310) · [svgtiny.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-67) · [LMX adapter: image.lm2:76881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76881)
+  Источник: [svgtiny.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1310) · [svgtiny.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-67) · [LMX adapter: image.lm2:76880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_58bd4a7e8160fa7a).
 
@@ -113,13 +113,13 @@
       run:
           svgSource :[]char "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
           diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
-          Standard\assert(diagram != 0)
-          Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative.svgtiny_OK())
-          Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
-          Standard\assert(diagram\shape[0]\fill = SvgtinyNative.rgb(255, 0, 0))
-          Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative.svgtiny_PATH_MOVE())
+          standard.assert(diagram != 0)
+          standard.assert(image.svg\svgtiny_parse(diagram, @svgSource[0], standard.strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = netsurf_extra_libsvgtiny.svgtiny_OK())
+          standard.assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+          standard.assert(diagram\shape[0]\fill = netsurf_extra_libsvgtiny.rgb(255, 0, 0))
+          standard.assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = netsurf_extra_libsvgtiny.svgtiny_PATH_MOVE())
           image.svg\svgtiny_free(diagram)
-          Standard\puts("SVG 100 x 50: one red rectangle path")
+          standard.puts("SVG 100 x 50: one red rectangle path")
           return: 0
   ```
 

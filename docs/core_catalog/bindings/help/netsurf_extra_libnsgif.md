@@ -53,7 +53,7 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_create`](../image.lm2#L64405):**
+**Call shape [`nsgif_create`](../image.lm2#L64404):**
 
 ```lm2
 image.libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -68,7 +68,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1492)
 
-Source: [gif.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1491) · [nsgif.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-251) · [LMX adapter: image.lm2:64394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64394) · [nsgif.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-260) · [LMX adapter: image.lm2:64394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64394)
+Source: [gif.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1491) · [nsgif.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-251) · [LMX adapter: image.lm2:64393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64393) · [nsgif.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-260) · [LMX adapter: image.lm2:64393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64393)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -90,7 +90,7 @@ void nsgif_data_complete ( nsgif_t * gif )
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_data_complete`](../image.lm2#L64559):**
+**Call shape [`nsgif_data_complete`](../image.lm2#L64558):**
 
 ```lm2
 image.libnsgif\nsgif_data_complete(input_gif)
@@ -115,7 +115,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1767)
 
-Source: [gif.c:1766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1766) · [nsgif.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-306) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64554) · [nsgif.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-321) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64554)
+Source: [gif.c:1766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1766) · [nsgif.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-306) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64553) · [nsgif.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-321) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64553)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -141,7 +141,7 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_data_scan`](../image.lm2#L64484):**
+**Call shape [`nsgif_data_scan`](../image.lm2#L64483):**
 
 ```lm2
 image.libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -176,7 +176,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1612)
 
-Source: [gif.c:1611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1611) · [nsgif.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-272) · [LMX adapter: image.lm2:64473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64473) · [nsgif.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-301) · [LMX adapter: image.lm2:64473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64473)
+Source: [gif.c:1611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1611) · [nsgif.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-272) · [LMX adapter: image.lm2:64472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64472) · [nsgif.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-301) · [LMX adapter: image.lm2:64472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64472)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -198,7 +198,7 @@ void nsgif_destroy ( nsgif_t * gif )
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_destroy`](../image.lm2#L64565):**
+**Call shape [`nsgif_destroy`](../image.lm2#L64564):**
 
 ```lm2
 image.libnsgif\nsgif_destroy(input_gif)
@@ -213,7 +213,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1387)
 
-Source: [gif.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1386) · [nsgif.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-265) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64554) · [nsgif.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-270) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64554)
+Source: [gif.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1386) · [nsgif.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-265) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64553) · [nsgif.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-270) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64553)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -239,7 +239,7 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_frame_decode`](../image.lm2#L64514):**
+**Call shape [`nsgif_frame_decode`](../image.lm2#L64513):**
 
 ```lm2
 image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -254,7 +254,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1951)
 
-Source: [gif.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1950) · [nsgif.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-348) · [LMX adapter: image.lm2:64502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64502) · [nsgif.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-358) · [LMX adapter: image.lm2:64502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64502)
+Source: [gif.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1950) · [nsgif.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-348) · [LMX adapter: image.lm2:64501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64501) · [nsgif.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-358) · [LMX adapter: image.lm2:64501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64501)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -272,19 +272,19 @@ include: "fixtures/more_data_nsgif_frame.lm3"
 NsgifFrame:
     return: int
     run:
-        NsGifNative\BitmapCallbacks: callbacks := NsGifNative.bitmapCallbacks()
+        netsurf_extra_libnsgif.BitmapCallbacks: callbacks := netsurf_extra_libnsgif.bitmapCallbacks()
         decoder :@image.libnsgif\nsgif_t
         bitmap :@image.libnsgif\nsgif_bitmap_t
-        Standard\assert(image.nsgif_create(@callbacks, NsGifNative.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative.NSGIF_OK())
-        Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative.NSGIF_OK())
+        standard.assert(image.nsgif_create(@callbacks, netsurf_extra_libnsgif.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = netsurf_extra_libnsgif.NSGIF_OK())
+        standard.assert(image.nsgif_data_scan(decoder, 35, @(more_data_nsgif_frame.GifFrameFixture\bytes[0])) = netsurf_extra_libnsgif.NSGIF_OK())
         image.nsgif_data_complete(decoder)
         const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
-        Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-        Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative.NSGIF_OK())
-        pixel :@uint8_t NsGifNative.pixelBuffer(bitmap)
-        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        standard.assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+        standard.assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = netsurf_extra_libnsgif.NSGIF_OK())
+        pixel :@uint8_t netsurf_extra_libnsgif.pixelBuffer(bitmap)
+        standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image.nsgif_destroy(decoder)
-        Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+        standard.puts("GIF frame 0: RGBA 255, 0, 0, 255")
         return: 0
 ```
 
@@ -315,7 +315,7 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_frame_prepare`](../image.lm2#L64468):**
+**Call shape [`nsgif_frame_prepare`](../image.lm2#L64467):**
 
 ```lm2
 image.libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -338,7 +338,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1877)
 
-Source: [gif.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1876) · [nsgif.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-324) · [LMX adapter: image.lm2:64456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64456) · [nsgif.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-342) · [LMX adapter: image.lm2:64456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64456)
+Source: [gif.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1876) · [nsgif.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-324) · [LMX adapter: image.lm2:64455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64455) · [nsgif.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-342) · [LMX adapter: image.lm2:64455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64455)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -363,7 +363,7 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 
 **Result:** The gif frame info, or NULL on error.
 
-**Call shape [`nsgif_get_frame_info`](../image.lm2#L64419):**
+**Call shape [`nsgif_get_frame_info`](../image.lm2#L64418):**
 
 ```lm2
 image.libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -378,7 +378,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1994)
 
-Source: [gif.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1993) · [nsgif.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-452) · [LMX adapter: image.lm2:64410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64410) · [nsgif.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-460) · [LMX adapter: image.lm2:64410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64410)
+Source: [gif.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1993) · [nsgif.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-452) · [LMX adapter: image.lm2:64409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64409) · [nsgif.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-460) · [LMX adapter: image.lm2:64409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64409)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -402,7 +402,7 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 
 **Result:** The gif info, or NULL on error.
 
-**Call shape [`nsgif_get_info`](../image.lm2#L64538):**
+**Call shape [`nsgif_get_info`](../image.lm2#L64537):**
 
 ```lm2
 image.libnsgif\nsgif_get_info(input_gif)
@@ -417,7 +417,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1988)
 
-Source: [gif.c:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1987) · [nsgif.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-443) · [LMX adapter: image.lm2:64531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64531) · [nsgif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-450) · [LMX adapter: image.lm2:64531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64531)
+Source: [gif.c:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1987) · [nsgif.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-443) · [LMX adapter: image.lm2:64530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64530) · [nsgif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-450) · [LMX adapter: image.lm2:64530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64530)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -441,7 +441,7 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_global_palette`](../image.lm2#L64433):**
+**Call shape [`nsgif_global_palette`](../image.lm2#L64432):**
 
 ```lm2
 image.libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -461,7 +461,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2006)
 
-Source: [gif.c:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2005) · [nsgif.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-464) · [LMX adapter: image.lm2:64424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64424) · [nsgif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-476) · [LMX adapter: image.lm2:64424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64424)
+Source: [gif.c:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2005) · [nsgif.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-464) · [LMX adapter: image.lm2:64423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64423) · [nsgif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-476) · [LMX adapter: image.lm2:64423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64423)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -488,7 +488,7 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 
 **Result:** true if a palette is returned, false otherwise.
 
-**Call shape [`nsgif_local_palette`](../image.lm2#L64451):**
+**Call shape [`nsgif_local_palette`](../image.lm2#L64450):**
 
 ```lm2
 image.libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -508,7 +508,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018)
 
-Source: [gif.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2017) · [nsgif.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-481) · [LMX adapter: image.lm2:64438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64438) · [nsgif.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-495) · [LMX adapter: image.lm2:64438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64438)
+Source: [gif.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2017) · [nsgif.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-481) · [LMX adapter: image.lm2:64437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64437) · [nsgif.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-495) · [LMX adapter: image.lm2:64437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64437)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -532,7 +532,7 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_reset`](../image.lm2#L64550):**
+**Call shape [`nsgif_reset`](../image.lm2#L64549):**
 
 ```lm2
 image.libnsgif\nsgif_reset(input_gif)
@@ -550,7 +550,7 @@ the `nsgif_t` object and rescanning the raw data.
 
 **C implementation:** [gif.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1867)
 
-Source: [nsgif.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-363) · [LMX adapter: image.lm2:64543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64543) · [nsgif.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-375) · [LMX adapter: image.lm2:64543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64543)
+Source: [nsgif.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-363) · [LMX adapter: image.lm2:64542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64542) · [nsgif.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-375) · [LMX adapter: image.lm2:64542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64542)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -574,7 +574,7 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L64497):**
+**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L64496):**
 
 ```lm2
 image.libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -607,7 +607,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1518)
 
-Source: [gif.c:1517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1517) · [nsgif.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-501) · [LMX adapter: image.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64489) · [nsgif.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-527) · [LMX adapter: image.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64489)
+Source: [gif.c:1517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1517) · [nsgif.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-501) · [LMX adapter: image.lm2:64488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64488) · [nsgif.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-527) · [LMX adapter: image.lm2:64488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64488)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -631,7 +631,7 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 
 **Result:** String representation of given disposal method.
 
-**Call shape [`nsgif_str_disposal`](../image.lm2#L64389):**
+**Call shape [`nsgif_str_disposal`](../image.lm2#L64388):**
 
 ```lm2
 image.libnsgif\nsgif_str_disposal(input_disposal)
@@ -646,7 +646,7 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2065)
 
-Source: [gif.c:2064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2064) · [nsgif.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-414) · [LMX adapter: image.lm2:64382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64382) · [nsgif.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-420) · [LMX adapter: image.lm2:64382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64382)
+Source: [gif.c:2064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2064) · [nsgif.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-414) · [LMX adapter: image.lm2:64381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64381) · [nsgif.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-420) · [LMX adapter: image.lm2:64381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64381)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -670,7 +670,7 @@ const char * nsgif_strerror ( nsgif_error err )
 
 **Result:** String representation of given error code.
 
-**Call shape [`nsgif_strerror`](../image.lm2#L64526):**
+**Call shape [`nsgif_strerror`](../image.lm2#L64525):**
 
 ```lm2
 image.libnsgif\nsgif_strerror(input_err)
@@ -685,6 +685,6 @@ exported function documented in nsgif.h
 
 **C implementation:** [gif.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2043)
 
-Source: [gif.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2042) · [nsgif.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-243) · [LMX adapter: image.lm2:64519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64519) · [nsgif.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-249) · [LMX adapter: image.lm2:64519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64519)
+Source: [gif.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2042) · [nsgif.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-243) · [LMX adapter: image.lm2:64518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64518) · [nsgif.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-249) · [LMX adapter: image.lm2:64518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64518)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)

@@ -13,5 +13,5 @@ XxhashBinaryLength:
             return: 1
         if: hash.XXH32(@bytes[0] 4 42) = whole
             return: 1
-        Standard\puts("xxhash-binary-length: ok")
+        standard.puts("xxhash-binary-length: ok")
         return: 0

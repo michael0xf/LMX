@@ -59,7 +59,7 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lsoda`](../math.lm2#L36409):**
+**Форма вызова [`lsoda`](../math.lm2#L36408):**
 
 ```lm2
 math.ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -79,7 +79,7 @@ int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := s
 
 **Реализация C:** [lsoda.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493)
 
-Источник: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-39) · [LMX adapter: math.lm2:36396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36396)
+Источник: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-39) · [LMX adapter: math.lm2:36395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36395)
 
 [По теме: Как ODE solver вычисляет изменение состояния системы](../../../../html/read.html?doc=html/reading/differential-equations.ru.md&lang=ru)
 
@@ -97,25 +97,25 @@ ExponentialDecay:
     run:
         context :math.ode\liblsoda\struct_lsoda_context_t
         options :math.ode\liblsoda\struct_lsoda_opt_t
-        Standard\memset(@context 0 sizeof(context))
-        Standard\memset(@options 0 sizeof(options))
+        standard.memset(@context 0 sizeof(context))
+        standard.memset(@options 0 sizeof(options))
         [1]double:
             rtol := [1e-9]
             atol := [1e-11]
             state := [1]
         time :double 0
-        context\function := LsodaNative.decayDerivative()
+        context\function := science_extra_liblsoda.decayDerivative()
         context\neq := 1
         context\state := 1
         options\itask := 1
         options\rtol := @rtol[0]
         options\atol := @atol[0]
-        Standard\assert(math.ode\lsoda_prepare(@context @options))
-        Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
-        Standard\assert(context\state = 2 && time = 2)
-        Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+        standard.assert(math.ode\lsoda_prepare(@context @options))
+        standard.assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
+        standard.assert(context\state = 2 && time = 2)
+        standard.assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
         math.ode\lsoda_free(@context)
-        Standard\puts("y(2) = exp(-2) within 2e-9")
+        standard.puts("y(2) = exp(-2) within 2e-9")
         return: 0
 ```
 
@@ -189,7 +189,7 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_free`](../math.lm2#L36436):**
+**Форма вызова [`lsoda_free`](../math.lm2#L36435):**
 
 ```lm2
 math.ode\liblsoda\lsoda_free(input_ctx)
@@ -210,7 +210,7 @@ if: releasePending
 
 **Реализация C:** [lsoda.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-467)
 
-Источник: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-40) · [LMX adapter: math.lm2:36429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
+Источник: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-40) · [LMX adapter: math.lm2:36428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36428)
 
 [По теме: Как ODE solver вычисляет изменение состояния системы](../../../../html/read.html?doc=html/reading/differential-equations.ru.md&lang=ru)
 
@@ -230,7 +230,7 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_free_opt`](../math.lm2#L36453):**
+**Форма вызова [`lsoda_free_opt`](../math.lm2#L36452):**
 
 ```lm2
 math.ode\liblsoda\lsoda_free_opt(input_opt)
@@ -238,7 +238,7 @@ math.ode\liblsoda\lsoda_free_opt(input_opt)
 
 **Реализация C:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
 
-Источник: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-41) · [LMX adapter: math.lm2:36448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36448)
+Источник: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-41) · [LMX adapter: math.lm2:36447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36447)
 
 [По теме: Как ODE solver вычисляет изменение состояния системы](../../../../html/read.html?doc=html/reading/differential-equations.ru.md&lang=ru)
 
@@ -263,7 +263,7 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lsoda_prepare`](../math.lm2#L36424):**
+**Форма вызова [`lsoda_prepare`](../math.lm2#L36423):**
 
 ```lm2
 math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -289,7 +289,7 @@ int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed =
 
 **Реализация C:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-436)
 
-Источник: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-37) · [LMX adapter: math.lm2:36414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36414)
+Источник: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-37) · [LMX adapter: math.lm2:36413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36413)
 
 [По теме: Как ODE solver вычисляет изменение состояния системы](../../../../html/read.html?doc=html/reading/differential-equations.ru.md&lang=ru)
 
@@ -311,7 +311,7 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_reset`](../math.lm2#L36443):**
+**Форма вызова [`lsoda_reset`](../math.lm2#L36442):**
 
 ```lm2
 math.ode\liblsoda\lsoda_reset(input_ctx)
@@ -327,6 +327,6 @@ math.ode\liblsoda\lsoda_reset(input_ctx)
 
 **Реализация C:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-457)
 
-Источник: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-38) · [LMX adapter: math.lm2:36429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
+Источник: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-38) · [LMX adapter: math.lm2:36428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36428)
 
 [По теме: Как ODE solver вычисляет изменение состояния системы](../../../../html/read.html?doc=html/reading/differential-equations.ru.md&lang=ru)

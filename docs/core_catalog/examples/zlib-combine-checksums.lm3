@@ -17,5 +17,5 @@ ZlibCombineChecksums:
             return: 1
         if: archive.crc32_combine(left right 4) = combined
             return: 1
-        Standard\puts("zlib-combine-checksums: ok")
+        standard.puts("zlib-combine-checksums: ok")
         return: 0

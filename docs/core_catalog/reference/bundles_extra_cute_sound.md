@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_sound.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L884).
+Адаптеры: [audio](../bindings/audio.lm2#L883).
 
 Версия: `3.00`.
 Записей: **142**; кандидатов вызова: **54**; scalar prototypes: **0**.

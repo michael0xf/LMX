@@ -61,7 +61,7 @@ unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_itext`](../image.lm2#L69041):**
+**Форма вызова [`lodepng_add_itext`](../image.lm2#L69040):**
 
 ```lm2
 image.lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
@@ -69,7 +69,7 @@ image.lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3293)
 
-Источник: [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [LMX adapter: image.lm2:69030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69030) · [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [LMX adapter: image.lm2:69030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69030)
+Источник: [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [LMX adapter: image.lm2:69029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69029) · [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [LMX adapter: image.lm2:69029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69029)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -95,7 +95,7 @@ unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char *
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_text`](../image.lm2#L69025):**
+**Форма вызова [`lodepng_add_text`](../image.lm2#L69024):**
 
 ```lm2
 image.lodepng\lodepng_add_text(input_info input_key input_str)
@@ -103,7 +103,7 @@ image.lodepng\lodepng_add_text(input_info input_key input_str)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3215)
 
-Источник: [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [LMX adapter: image.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69016) · [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [LMX adapter: image.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69016)
+Источник: [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [LMX adapter: image.lm2:69015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69015) · [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [LMX adapter: image.lm2:69015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69015)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -127,7 +127,7 @@ unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L69652):**
+**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L69651):**
 
 ```lm2
 image.lodepng\lodepng_can_have_alpha(input_info)
@@ -135,7 +135,7 @@ image.lodepng\lodepng_can_have_alpha(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3079)
 
-Источник: [lodepng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-453) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-453) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -159,7 +159,7 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L68807):**
+**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L68806):**
 
 ```lm2
 image.lodepng\lodepng_chunk_ancillary(input_chunk)
@@ -167,7 +167,7 @@ image.lodepng\lodepng_chunk_ancillary(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2755)
 
-Источник: [lodepng.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1057) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801)
+Источник: [lodepng.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1057) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -193,7 +193,7 @@ unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_append`](../image.lm2#L69151):**
+**Форма вызова [`lodepng_chunk_append`](../image.lm2#L69150):**
 
 ```lm2
 image.lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
@@ -201,7 +201,7 @@ image.lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2842)
 
-Источник: [lodepng.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1094) · [LMX adapter: image.lm2:69140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69140) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [LMX adapter: image.lm2:69140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69140) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [LMX adapter: image.lm2:69140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69140)
+Источник: [lodepng.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1094) · [LMX adapter: image.lm2:69139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69139) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [LMX adapter: image.lm2:69139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69139) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [LMX adapter: image.lm2:69139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69139)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -225,7 +225,7 @@ unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L68829):**
+**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L68828):**
 
 ```lm2
 image.lodepng\lodepng_chunk_check_crc(input_chunk)
@@ -233,7 +233,7 @@ image.lodepng\lodepng_chunk_check_crc(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2781)
 
-Источник: [lodepng.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1070) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823)
+Источник: [lodepng.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1070) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -261,7 +261,7 @@ unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_create`](../image.lm2#L69309):**
+**Форма вызова [`lodepng_chunk_create`](../image.lm2#L69308):**
 
 ```lm2
 image.lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
@@ -269,7 +269,7 @@ image.lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2905)
 
-Источник: [lodepng.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1101) · [LMX adapter: image.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69293) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [LMX adapter: image.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69293) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [LMX adapter: image.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69293)
+Источник: [lodepng.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1101) · [LMX adapter: image.lm2:69292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69292) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [LMX adapter: image.lm2:69292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69292) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [LMX adapter: image.lm2:69292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69292)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -293,7 +293,7 @@ unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data`](../image.lm2#L69701):**
+**Форма вызова [`lodepng_chunk_data`](../image.lm2#L69700):**
 
 ```lm2
 image.lodepng\lodepng_chunk_data(input_chunk)
@@ -301,7 +301,7 @@ image.lodepng\lodepng_chunk_data(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2773)
 
-Источник: [lodepng.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1066) · [LMX adapter: image.lm2:69695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69695) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [LMX adapter: image.lm2:69695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69695) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [LMX adapter: image.lm2:69695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69695)
+Источник: [lodepng.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1066) · [LMX adapter: image.lm2:69694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69694) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [LMX adapter: image.lm2:69694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69694) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [LMX adapter: image.lm2:69694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69694)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -323,7 +323,7 @@ const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L68787):**
+**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L68786):**
 
 ```lm2
 image.lodepng\lodepng_chunk_data_const(input_chunk)
@@ -331,7 +331,7 @@ image.lodepng\lodepng_chunk_data_const(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2777)
 
-Источник: [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [LMX adapter: image.lm2:68782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68782) · [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [LMX adapter: image.lm2:68782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68782)
+Источник: [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [LMX adapter: image.lm2:68781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68781) · [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [LMX adapter: image.lm2:68781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68781)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -357,7 +357,7 @@ unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find`](../image.lm2#L69466):**
+**Форма вызова [`lodepng_chunk_find`](../image.lm2#L69465):**
 
 ```lm2
 image.lodepng\lodepng_chunk_find(input_chunk input_end input_type)
@@ -365,7 +365,7 @@ image.lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2826)
 
-Источник: [lodepng.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1090) · [LMX adapter: image.lm2:69457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69457) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [LMX adapter: image.lm2:69457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69457) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [LMX adapter: image.lm2:69457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69457)
+Источник: [lodepng.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1090) · [LMX adapter: image.lm2:69456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69456) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [LMX adapter: image.lm2:69456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69456) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [LMX adapter: image.lm2:69456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69456)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -389,7 +389,7 @@ const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , c
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L68933):**
+**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L68932):**
 
 ```lm2
 image.lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
@@ -397,7 +397,7 @@ image.lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2834)
 
-Источник: [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [LMX adapter: image.lm2:68925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68925) · [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [LMX adapter: image.lm2:68925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68925)
+Источник: [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [LMX adapter: image.lm2:68924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68924) · [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [LMX adapter: image.lm2:68924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68924)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -419,7 +419,7 @@ void lodepng_chunk_generate_crc ( unsigned char * chunk )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L69724):**
+**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L69723):**
 
 ```lm2
 image.lodepng\lodepng_chunk_generate_crc(input_chunk)
@@ -427,7 +427,7 @@ image.lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2790)
 
-Источник: [lodepng.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1073) · [LMX adapter: image.lm2:69719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69719) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [LMX adapter: image.lm2:69719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69719) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [LMX adapter: image.lm2:69719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69719)
+Источник: [lodepng.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1073) · [LMX adapter: image.lm2:69718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69718) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [LMX adapter: image.lm2:69718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69718) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [LMX adapter: image.lm2:69718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69718)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -451,7 +451,7 @@ unsigned lodepng_chunk_length ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_length`](../image.lm2#L68836):**
+**Форма вызова [`lodepng_chunk_length`](../image.lm2#L68835):**
 
 ```lm2
 image.lodepng\lodepng_chunk_length(input_chunk)
@@ -471,7 +471,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2728)
 
-Источник: [lodepng.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1044) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [LMX adapter: image.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68823)
+Источник: [lodepng.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1044) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [LMX adapter: image.lm2:68822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68822)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -496,7 +496,7 @@ unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next`](../image.lm2#L69715):**
+**Форма вызова [`lodepng_chunk_next`](../image.lm2#L69714):**
 
 ```lm2
 image.lodepng\lodepng_chunk_next(input_chunk input_end)
@@ -511,7 +511,7 @@ image.lodepng\lodepng_chunk_next(input_chunk input_end)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2796)
 
-Источник: [lodepng.h:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1076) · [LMX adapter: image.lm2:69705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69705) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [LMX adapter: image.lm2:69705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69705) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [LMX adapter: image.lm2:69705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69705)
+Источник: [lodepng.h:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1076) · [LMX adapter: image.lm2:69704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69704) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [LMX adapter: image.lm2:69704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69704) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [LMX adapter: image.lm2:69704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69704)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -534,7 +534,7 @@ const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , c
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L68797):**
+**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L68796):**
 
 ```lm2
 image.lodepng\lodepng_chunk_next_const(input_chunk input_end)
@@ -542,7 +542,7 @@ image.lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2811)
 
-Источник: [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [LMX adapter: image.lm2:68791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68791) · [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [LMX adapter: image.lm2:68791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68791)
+Источник: [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [LMX adapter: image.lm2:68790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68790) · [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [LMX adapter: image.lm2:68790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68790)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -566,7 +566,7 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_private`](../image.lm2#L68813):**
+**Форма вызова [`lodepng_chunk_private`](../image.lm2#L68812):**
 
 ```lm2
 image.lodepng\lodepng_chunk_private(input_chunk)
@@ -574,7 +574,7 @@ image.lodepng\lodepng_chunk_private(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2759)
 
-Источник: [lodepng.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1060) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801)
+Источник: [lodepng.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1060) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -598,7 +598,7 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L68819):**
+**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L68818):**
 
 ```lm2
 image.lodepng\lodepng_chunk_safetocopy(input_chunk)
@@ -606,7 +606,7 @@ image.lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2769)
 
-Источник: [lodepng.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1063) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [LMX adapter: image.lm2:68801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68801)
+Источник: [lodepng.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1063) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [LMX adapter: image.lm2:68800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68800)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -629,7 +629,7 @@ void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_type`](../image.lm2#L68861):**
+**Форма вызова [`lodepng_chunk_type`](../image.lm2#L68860):**
 
 ```lm2
 image.lodepng\lodepng_chunk_type(input_type input_chunk)
@@ -637,7 +637,7 @@ image.lodepng\lodepng_chunk_type(input_type input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2732)
 
-Источник: [lodepng.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1051) · [LMX adapter: image.lm2:68854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68854) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [LMX adapter: image.lm2:68854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68854) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [LMX adapter: image.lm2:68854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68854)
+Источник: [lodepng.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1051) · [LMX adapter: image.lm2:68853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68853) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [LMX adapter: image.lm2:68853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68853) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [LMX adapter: image.lm2:68853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68853)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -662,7 +662,7 @@ unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const ch
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L68920):**
+**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L68919):**
 
 ```lm2
 image.lodepng\lodepng_chunk_type_equals(input_chunk input_type)
@@ -670,7 +670,7 @@ image.lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2738)
 
-Источник: [lodepng.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1054) · [LMX adapter: image.lm2:68912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68912) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [LMX adapter: image.lm2:68912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68912) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [LMX adapter: image.lm2:68912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68912)
+Источник: [lodepng.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1054) · [LMX adapter: image.lm2:68911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68911) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [LMX adapter: image.lm2:68911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68911) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [LMX adapter: image.lm2:68911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68911)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -692,7 +692,7 @@ void lodepng_clear_exif ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_exif`](../image.lm2#L69592):**
+**Форма вызова [`lodepng_clear_exif`](../image.lm2#L69591):**
 
 ```lm2
 image.lodepng\lodepng_clear_exif(input_info)
@@ -713,7 +713,7 @@ if: settingsChanged
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3351)
 
-Источник: [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -735,7 +735,7 @@ void lodepng_clear_icc ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_icc`](../image.lm2#L69598):**
+**Форма вызова [`lodepng_clear_icc`](../image.lm2#L69597):**
 
 ```lm2
 image.lodepng\lodepng_clear_icc(input_info)
@@ -743,7 +743,7 @@ image.lodepng\lodepng_clear_icc(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3326)
 
-Источник: [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -765,7 +765,7 @@ void lodepng_clear_itext ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_itext`](../image.lm2#L69604):**
+**Форма вызова [`lodepng_clear_itext`](../image.lm2#L69603):**
 
 ```lm2
 image.lodepng\lodepng_clear_itext(input_info)
@@ -773,7 +773,7 @@ image.lodepng\lodepng_clear_itext(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3263)
 
-Источник: [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -795,7 +795,7 @@ void lodepng_clear_text ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_text`](../image.lm2#L69610):**
+**Форма вызова [`lodepng_clear_text`](../image.lm2#L69609):**
 
 ```lm2
 image.lodepng\lodepng_clear_text(input_info)
@@ -803,7 +803,7 @@ image.lodepng\lodepng_clear_text(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3219)
 
-Источник: [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -823,7 +823,7 @@ void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L69526):**
+**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L69525):**
 
 ```lm2
 image.lodepng\lodepng_color_mode_cleanup(input_info)
@@ -831,7 +831,7 @@ image.lodepng\lodepng_color_mode_cleanup(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2979)
 
-Источник: [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522) · [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522)
+Источник: [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521) · [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -856,7 +856,7 @@ unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorM
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L68976):**
+**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L68975):**
 
 ```lm2
 image.lodepng\lodepng_color_mode_copy(input_dest input_source)
@@ -864,7 +864,7 @@ image.lodepng\lodepng_color_mode_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2983)
 
-Источник: [lodepng.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-429) · [LMX adapter: image.lm2:68968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68968) · [lodepng.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-430) · [LMX adapter: image.lm2:68968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68968)
+Источник: [lodepng.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-429) · [LMX adapter: image.lm2:68967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68967) · [lodepng.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-430) · [LMX adapter: image.lm2:68967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68967)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -886,7 +886,7 @@ void lodepng_color_mode_init ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L69532):**
+**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L69531):**
 
 ```lm2
 image.lodepng\lodepng_color_mode_init(input_info)
@@ -894,7 +894,7 @@ image.lodepng\lodepng_color_mode_init(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2952)
 
-Источник: [lodepng.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-426) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522)
+Источник: [lodepng.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-426) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -919,7 +919,7 @@ LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned
 
 **Нативный результат:** `LodePNGColorMode`.
 
-**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L68849):**
+**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L68848):**
 
 ```lm2
 image.lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
@@ -927,7 +927,7 @@ image.lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2994)
 
-Источник: [lodepng.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-431) · [LMX adapter: image.lm2:68841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68841) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [LMX adapter: image.lm2:68841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68841) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [LMX adapter: image.lm2:68841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68841)
+Источник: [lodepng.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-431) · [LMX adapter: image.lm2:68840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68840) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [LMX adapter: image.lm2:68840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68840) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [LMX adapter: image.lm2:68840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68840)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -947,7 +947,7 @@ void lodepng_color_stats_init ( LodePNGColorStats * stats )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L69546):**
+**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L69545):**
 
 ```lm2
 image.lodepng\lodepng_color_stats_init(input_stats)
@@ -955,7 +955,7 @@ image.lodepng\lodepng_color_stats_init(input_stats)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4015)
 
-Источник: [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [LMX adapter: image.lm2:69542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69542) · [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [LMX adapter: image.lm2:69542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69542)
+Источник: [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [LMX adapter: image.lm2:69541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69541) · [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [LMX adapter: image.lm2:69541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69541)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -975,7 +975,7 @@ void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L69555):**
+**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L69554):**
 
 ```lm2
 image.lodepng\lodepng_compress_settings_init(input_settings)
@@ -983,7 +983,7 @@ image.lodepng\lodepng_compress_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2319)
 
-Источник: [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [LMX adapter: image.lm2:69551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69551) · [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [LMX adapter: image.lm2:69551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69551)
+Источник: [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [LMX adapter: image.lm2:69550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69550) · [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [LMX adapter: image.lm2:69550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69550)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1011,7 +1011,7 @@ unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigne
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L69011):**
+**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L69010):**
 
 ```lm2
 image.lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
@@ -1019,7 +1019,7 @@ image.lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4050)
 
-Источник: [lodepng.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-899) · [LMX adapter: image.lm2:68997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68997) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [LMX adapter: image.lm2:68997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68997) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [LMX adapter: image.lm2:68997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68997)
+Источник: [lodepng.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-899) · [LMX adapter: image.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68996) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [LMX adapter: image.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68996) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [LMX adapter: image.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68996)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1048,7 +1048,7 @@ unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , cons
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_convert`](../image.lm2#L69452):**
+**Форма вызова [`lodepng_convert`](../image.lm2#L69451):**
 
 ```lm2
 image.lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
@@ -1065,7 +1065,7 @@ image.lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3882)
 
-Источник: [lodepng.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-796) · [LMX adapter: image.lm2:69435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69435) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [LMX adapter: image.lm2:69435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69435) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [LMX adapter: image.lm2:69435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69435)
+Источник: [lodepng.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-796) · [LMX adapter: image.lm2:69434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69434) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [LMX adapter: image.lm2:69434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69434) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [LMX adapter: image.lm2:69434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69434)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1090,7 +1090,7 @@ unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_crc32`](../image.lm2#L68946):**
+**Форма вызова [`lodepng_crc32`](../image.lm2#L68945):**
 
 ```lm2
 image.lodepng\lodepng_crc32(input_buf input_len)
@@ -1098,7 +1098,7 @@ image.lodepng\lodepng_crc32(input_buf input_len)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2650)
 
-Источник: [lodepng.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1111) · [LMX adapter: image.lm2:68938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68938) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [LMX adapter: image.lm2:68938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68938) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [LMX adapter: image.lm2:68938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68938)
+Источник: [lodepng.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1111) · [LMX adapter: image.lm2:68937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68937) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [LMX adapter: image.lm2:68937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68937) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [LMX adapter: image.lm2:68937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68937)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1147,7 +1147,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode`](../image.lm2#L69430):**
+**Форма вызова [`lodepng_decode`](../image.lm2#L69429):**
 
 ```lm2
 image.lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
@@ -1155,7 +1155,7 @@ image.lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5532)
 
-Источник: [lodepng.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-980) · [LMX adapter: image.lm2:69414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69414) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [LMX adapter: image.lm2:69414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69414) · [example_decode.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-90) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [LMX adapter: image.lm2:69414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69414)
+Источник: [lodepng.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-980) · [LMX adapter: image.lm2:69413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69413) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [LMX adapter: image.lm2:69413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69413) · [example_decode.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-90) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [LMX adapter: image.lm2:69413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69413)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1183,7 +1183,7 @@ unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24`](../image.lm2#L69373):**
+**Форма вызова [`lodepng_decode24`](../image.lm2#L69372):**
 
 ```lm2
 image.lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
@@ -1191,7 +1191,7 @@ image.lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5598)
 
-Источник: [lodepng.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-159) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360)
+Источник: [lodepng.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-159) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1218,7 +1218,7 @@ unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24_file`](../image.lm2#L69325):**
+**Форма вызова [`lodepng_decode24_file`](../image.lm2#L69324):**
 
 ```lm2
 image.lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
@@ -1233,7 +1233,7 @@ image.lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5621)
 
-Источник: [lodepng.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-181) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314)
+Источник: [lodepng.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-181) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1281,7 +1281,7 @@ free(image);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode32`](../image.lm2#L69383):**
+**Форма вызова [`lodepng_decode32`](../image.lm2#L69382):**
 
 ```lm2
 image.lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
@@ -1289,7 +1289,7 @@ image.lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5594)
 
-Источник: [lodepng.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-155) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360) · [example_decode.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-64) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [LMX adapter: image.lm2:69360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69360)
+Источник: [lodepng.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-155) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359) · [example_decode.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-64) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [LMX adapter: image.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69359)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1336,7 +1336,7 @@ void decodeOneStep(const char* filename) {
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode32_file`](../image.lm2#L69334):**
+**Форма вызова [`lodepng_decode32_file`](../image.lm2#L69333):**
 
 ```lm2
 image.lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
@@ -1351,7 +1351,7 @@ image.lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5617)
 
-Источник: [lodepng.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-174) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314) · [example_decode.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-44) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [LMX adapter: image.lm2:69314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69314)
+Источник: [lodepng.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-174) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313) · [example_decode.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-44) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [LMX adapter: image.lm2:69313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69313)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1380,7 +1380,7 @@ unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned *
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode_file`](../image.lm2#L69355):**
+**Форма вызова [`lodepng_decode_file`](../image.lm2#L69354):**
 
 ```lm2
 image.lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
@@ -1395,7 +1395,7 @@ image.lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5603)
 
-Источник: [lodepng.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-164) · [LMX adapter: image.lm2:69339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69339) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [LMX adapter: image.lm2:69339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69339) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [LMX adapter: image.lm2:69339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69339)
+Источник: [lodepng.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-164) · [LMX adapter: image.lm2:69338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69338) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [LMX adapter: image.lm2:69338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69338) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [LMX adapter: image.lm2:69338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69338)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1425,7 +1425,7 @@ unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_decode_memory`](../image.lm2#L69409):**
+**Форма вызова [`lodepng_decode_memory`](../image.lm2#L69408):**
 
 ```lm2
 image.lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
@@ -1433,7 +1433,7 @@ image.lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_ins
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5577)
 
-Источник: [lodepng.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-136) · [LMX adapter: image.lm2:69388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69388) · [lodepng.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-151) · [LMX adapter: image.lm2:69388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69388)
+Источник: [lodepng.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-136) · [LMX adapter: image.lm2:69387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69387) · [lodepng.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-151) · [LMX adapter: image.lm2:69387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69387)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1453,7 +1453,7 @@ void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L69564):**
+**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L69563):**
 
 ```lm2
 image.lodepng\lodepng_decoder_settings_init(input_settings)
@@ -1461,7 +1461,7 @@ image.lodepng\lodepng_decoder_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5626)
 
-Источник: [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [LMX adapter: image.lm2:69560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69560) · [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [LMX adapter: image.lm2:69560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69560)
+Источник: [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [LMX adapter: image.lm2:69559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69559) · [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [LMX adapter: image.lm2:69559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69559)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1481,7 +1481,7 @@ void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L69573):**
+**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L69572):**
 
 ```lm2
 image.lodepng\lodepng_decompress_settings_init(input_settings)
@@ -1489,7 +1489,7 @@ image.lodepng\lodepng_decompress_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2340)
 
-Источник: [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [LMX adapter: image.lm2:69569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69569) · [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [LMX adapter: image.lm2:69569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69569)
+Источник: [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [LMX adapter: image.lm2:69568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69568) · [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [LMX adapter: image.lm2:69568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69568)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1517,7 +1517,7 @@ unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_deflate`](../image.lm2#L69170):**
+**Форма вызова [`lodepng_deflate`](../image.lm2#L69169):**
 
 ```lm2
 image.lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
@@ -1525,7 +1525,7 @@ image.lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2101)
 
-Источник: [lodepng.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1159) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156)
+Источник: [lodepng.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1159) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1574,7 +1574,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode`](../image.lm2#L69288):**
+**Форма вызова [`lodepng_encode`](../image.lm2#L69287):**
 
 ```lm2
 image.lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
@@ -1582,7 +1582,7 @@ image.lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6510)
 
-Источник: [lodepng.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1014) · [LMX adapter: image.lm2:69273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69273) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [LMX adapter: image.lm2:69273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69273) · [example_encode.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-81) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [LMX adapter: image.lm2:69273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69273)
+Источник: [lodepng.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1014) · [LMX adapter: image.lm2:69272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69272) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [LMX adapter: image.lm2:69272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69272) · [example_encode.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-81) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [LMX adapter: image.lm2:69272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69272)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1610,7 +1610,7 @@ unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const uns
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24`](../image.lm2#L69233):**
+**Форма вызова [`lodepng_encode24`](../image.lm2#L69232):**
 
 ```lm2
 image.lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
@@ -1618,7 +1618,7 @@ image.lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6881)
 
-Источник: [lodepng.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-216) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220)
+Источник: [lodepng.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-216) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1645,7 +1645,7 @@ unsigned lodepng_encode24_file ( const char * filename , const unsigned char * i
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24_file`](../image.lm2#L68877):**
+**Форма вызова [`lodepng_encode24_file`](../image.lm2#L68876):**
 
 ```lm2
 image.lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
@@ -1660,7 +1660,7 @@ image.lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6900)
 
-Источник: [lodepng.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-240) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866)
+Источник: [lodepng.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-240) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1708,7 +1708,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode32`](../image.lm2#L69243):**
+**Форма вызова [`lodepng_encode32`](../image.lm2#L69242):**
 
 ```lm2
 image.lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
@@ -1716,7 +1716,7 @@ image.lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6877)
 
-Источник: [lodepng.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-212) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220) · [example_encode.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-58) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [LMX adapter: image.lm2:69220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69220)
+Источник: [lodepng.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-212) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219) · [example_encode.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-58) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [LMX adapter: image.lm2:69219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69219)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1742,18 +1742,18 @@ PngRgbaRoundtrip:
             height := 0
             error := image.lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
-            Standard\free(png)
+            standard.free(png)
             return: 1
         error := image.lodepng_decode32(@restored @width @height png size)
-        Standard\free(png)
+        standard.free(png)
         if: error != 0
-            Standard\free(restored)
+            standard.free(restored)
             return: 1
-        ok :int (width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0)
-        Standard\free(restored)
+        ok :int (width = 2 && height = 2 && standard.memcmp(restored @pixels[0] 16) = 0)
+        standard.free(restored)
         if: ok = 0
             return: 1
-        Standard\puts("png-rgba-roundtrip: ok")
+        standard.puts("png-rgba-roundtrip: ok")
         return: 0
 ```
 
@@ -1804,7 +1804,7 @@ Example 2
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode32_file`](../image.lm2#L68886):**
+**Форма вызова [`lodepng_encode32_file`](../image.lm2#L68885):**
 
 ```lm2
 image.lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
@@ -1819,7 +1819,7 @@ image.lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6896)
 
-Источник: [lodepng.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-233) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866) · [example_encode.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-43) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [LMX adapter: image.lm2:68866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68866)
+Источник: [lodepng.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-233) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865) · [example_encode.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-43) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [LMX adapter: image.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68865)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1848,7 +1848,7 @@ unsigned lodepng_encode_file ( const char * filename , const unsigned char * ima
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode_file`](../image.lm2#L68907):**
+**Форма вызова [`lodepng_encode_file`](../image.lm2#L68906):**
 
 ```lm2
 image.lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
@@ -1865,7 +1865,7 @@ image.lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6886)
 
-Источник: [lodepng.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-221) · [LMX adapter: image.lm2:68891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68891) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [LMX adapter: image.lm2:68891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68891) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [LMX adapter: image.lm2:68891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68891)
+Источник: [lodepng.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-221) · [LMX adapter: image.lm2:68890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68890) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [LMX adapter: image.lm2:68890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68890) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [LMX adapter: image.lm2:68890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68890)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1895,7 +1895,7 @@ unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , cons
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_encode_memory`](../image.lm2#L69268):**
+**Форма вызова [`lodepng_encode_memory`](../image.lm2#L69267):**
 
 ```lm2
 image.lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
@@ -1903,7 +1903,7 @@ image.lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w 
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6863)
 
-Источник: [lodepng.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-192) · [LMX adapter: image.lm2:69248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69248) · [lodepng.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-208) · [LMX adapter: image.lm2:69248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69248)
+Источник: [lodepng.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-192) · [LMX adapter: image.lm2:69247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69247) · [lodepng.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-208) · [LMX adapter: image.lm2:69247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69247)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -1928,21 +1928,21 @@ PngGrayToRgba:
         uint:
             width := 0
             height := 0
-            error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative.LCT_GREY() 8)
+            error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 lodepng.LCT_GREY() 8)
         if: error != 0
-            Standard\free(png)
+            standard.free(png)
             return: 1
         state :image.lodepng\LodePNGState
         image.lodepng_state_init(@state)
         error := image.lodepng_inspect(@width @height @state png size)
         image.lodepng_state_cleanup(@state)
         if: error != 0 || width != 4 || height != 1
-            Standard\free(png)
+            standard.free(png)
             return: 1
         error := image.lodepng_decode32(@rgba @width @height png size)
-        Standard\free(png)
+        standard.free(png)
         if: error != 0
-            Standard\free(rgba)
+            standard.free(rgba)
             return: 1
         ok :int (width = 4 && height = 1)
         i :uint 0
@@ -1950,10 +1950,10 @@ PngGrayToRgba:
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0
             i += 1
-        Standard\free(rgba)
+        standard.free(rgba)
         if: ok = 0
             return: 1
-        Standard\puts("png-gray-to-rgba: ok")
+        standard.puts("png-gray-to-rgba: ok")
         return: 0
 ```
 
@@ -1977,7 +1977,7 @@ void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L69582):**
+**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L69581):**
 
 ```lm2
 image.lodepng\lodepng_encoder_settings_init(input_settings)
@@ -1985,7 +1985,7 @@ image.lodepng\lodepng_encoder_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6905)
 
-Источник: [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [LMX adapter: image.lm2:69578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69578) · [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [LMX adapter: image.lm2:69578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69578)
+Источник: [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [LMX adapter: image.lm2:69577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69577) · [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [LMX adapter: image.lm2:69577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69577)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2029,7 +2029,7 @@ const char * lodepng_error_text ( unsigned code )
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_error_text`](../image.lm2#L69735):**
+**Форма вызова [`lodepng_error_text`](../image.lm2#L69734):**
 
 ```lm2
 image.lodepng\lodepng_error_text(input_code)
@@ -2049,7 +2049,7 @@ hasAddress :int (address != 0)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6926)
 
-Источник: [lodepng.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-307) · [LMX adapter: image.lm2:69729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69729) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [LMX adapter: image.lm2:69729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69729) · [example_decode.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-45) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [LMX adapter: image.lm2:69729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69729)
+Источник: [lodepng.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-307) · [LMX adapter: image.lm2:69728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69728) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [LMX adapter: image.lm2:69728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69728) · [example_decode.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-45) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [LMX adapter: image.lm2:69728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69728)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2073,7 +2073,7 @@ unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_bpp`](../image.lm2#L69658):**
+**Форма вызова [`lodepng_get_bpp`](../image.lm2#L69657):**
 
 ```lm2
 image.lodepng\lodepng_get_bpp(input_info)
@@ -2081,7 +2081,7 @@ image.lodepng\lodepng_get_bpp(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3051)
 
-Источник: [lodepng.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-439) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-439) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2105,7 +2105,7 @@ unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_channels`](../image.lm2#L69665):**
+**Форма вызова [`lodepng_get_channels`](../image.lm2#L69664):**
 
 ```lm2
 image.lodepng\lodepng_get_channels(input_info)
@@ -2113,7 +2113,7 @@ image.lodepng\lodepng_get_channels(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3055)
 
-Источник: [lodepng.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-441) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-441) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2139,7 +2139,7 @@ size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode *
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L69517):**
+**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L69516):**
 
 ```lm2
 image.lodepng\lodepng_get_raw_size(input_w input_h input_color)
@@ -2147,7 +2147,7 @@ image.lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3091)
 
-Источник: [lodepng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-461) · [LMX adapter: image.lm2:69508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69508) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [LMX adapter: image.lm2:69508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69508) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [LMX adapter: image.lm2:69508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69508)
+Источник: [lodepng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-461) · [LMX adapter: image.lm2:69507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69507) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [LMX adapter: image.lm2:69507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69507) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [LMX adapter: image.lm2:69507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69507)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2171,7 +2171,7 @@ unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L69672):**
+**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L69671):**
 
 ```lm2
 image.lodepng\lodepng_has_palette_alpha(input_info)
@@ -2179,7 +2179,7 @@ image.lodepng\lodepng_has_palette_alpha(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3071)
 
-Источник: [lodepng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-450) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-450) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2206,7 +2206,7 @@ unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * fr
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L69484):**
+**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L69483):**
 
 ```lm2
 image.lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
@@ -2229,7 +2229,7 @@ ready :int (status = 0)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-934)
 
-Источник: [lodepng.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1152) · [LMX adapter: image.lm2:69471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69471) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [LMX adapter: image.lm2:69471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69471) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [LMX adapter: image.lm2:69471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69471)
+Источник: [lodepng.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1152) · [LMX adapter: image.lm2:69470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69470) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [LMX adapter: image.lm2:69470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69470) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [LMX adapter: image.lm2:69470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69470)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2257,7 +2257,7 @@ unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inflate`](../image.lm2#L69202):**
+**Форма вызова [`lodepng_inflate`](../image.lm2#L69201):**
 
 ```lm2
 image.lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
@@ -2265,7 +2265,7 @@ image.lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-1399)
 
-Источник: [lodepng.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1124) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187)
+Источник: [lodepng.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1124) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2287,7 +2287,7 @@ void lodepng_info_cleanup ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L69616):**
+**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L69615):**
 
 ```lm2
 image.lodepng\lodepng_info_cleanup(input_info)
@@ -2295,7 +2295,7 @@ image.lodepng\lodepng_info_cleanup(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3404)
 
-Источник: [lodepng.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-774) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-774) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2320,7 +2320,7 @@ unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_info_copy`](../image.lm2#L69086):**
+**Форма вызова [`lodepng_info_copy`](../image.lm2#L69085):**
 
 ```lm2
 image.lodepng\lodepng_info_copy(input_dest input_source)
@@ -2328,7 +2328,7 @@ image.lodepng\lodepng_info_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3417)
 
-Источник: [lodepng.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-776) · [LMX adapter: image.lm2:69078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69078) · [lodepng.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [LMX adapter: image.lm2:69078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69078)
+Источник: [lodepng.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-776) · [LMX adapter: image.lm2:69077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69077) · [lodepng.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [LMX adapter: image.lm2:69077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69077)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2350,7 +2350,7 @@ void lodepng_info_init ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_init`](../image.lm2#L69622):**
+**Форма вызова [`lodepng_info_init`](../image.lm2#L69621):**
 
 ```lm2
 image.lodepng\lodepng_info_init(input_info)
@@ -2358,7 +2358,7 @@ image.lodepng\lodepng_info_init(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3357)
 
-Источник: [lodepng.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-772) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [LMX adapter: image.lm2:69587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69587)
+Источник: [lodepng.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-772) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [LMX adapter: image.lm2:69586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2386,7 +2386,7 @@ unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect`](../image.lm2#L69503):**
+**Форма вызова [`lodepng_inspect`](../image.lm2#L69502):**
 
 ```lm2
 image.lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
@@ -2394,7 +2394,7 @@ image.lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4403)
 
-Источник: [lodepng.h:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-988) · [LMX adapter: image.lm2:69489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69489) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [LMX adapter: image.lm2:69489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69489) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [LMX adapter: image.lm2:69489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69489)
+Источник: [lodepng.h:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-988) · [LMX adapter: image.lm2:69488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69488) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [LMX adapter: image.lm2:69488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69488) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [LMX adapter: image.lm2:69488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69488)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2421,7 +2421,7 @@ unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsig
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L69118):**
+**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L69117):**
 
 ```lm2
 image.lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
@@ -2438,7 +2438,7 @@ image.lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5252)
 
-Источник: [lodepng.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-998) · [LMX adapter: image.lm2:69104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69104) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [LMX adapter: image.lm2:69104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69104) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [LMX adapter: image.lm2:69104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69104)
+Источник: [lodepng.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-998) · [LMX adapter: image.lm2:69103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69103) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [LMX adapter: image.lm2:69103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69103) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [LMX adapter: image.lm2:69103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69103)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2462,7 +2462,7 @@ unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L69678):**
+**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L69677):**
 
 ```lm2
 image.lodepng\lodepng_is_alpha_type(input_info)
@@ -2470,7 +2470,7 @@ image.lodepng\lodepng_is_alpha_type(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3063)
 
-Источник: [lodepng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-446) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-446) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2494,7 +2494,7 @@ unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L69684):**
+**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L69683):**
 
 ```lm2
 image.lodepng\lodepng_is_greyscale_type(input_info)
@@ -2516,7 +2516,7 @@ if: flag
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3059)
 
-Источник: [lodepng.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-444) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-444) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2540,7 +2540,7 @@ unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L69690):**
+**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L69689):**
 
 ```lm2
 image.lodepng\lodepng_is_palette_type(input_info)
@@ -2548,7 +2548,7 @@ image.lodepng\lodepng_is_palette_type(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3067)
 
-Источник: [lodepng.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-448) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [LMX adapter: image.lm2:69643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69643)
+Источник: [lodepng.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-448) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [LMX adapter: image.lm2:69642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69642)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2596,7 +2596,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_load_file`](../image.lm2#L69135):**
+**Форма вызова [`lodepng_load_file`](../image.lm2#L69134):**
 
 ```lm2
 image.lodepng\lodepng_load_file(input_out input_outsize input_filename)
@@ -2604,7 +2604,7 @@ image.lodepng\lodepng_load_file(input_out input_outsize input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-377)
 
-Источник: [lodepng.h:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1168) · [LMX adapter: image.lm2:69123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69123) · [lodepng.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1179) · [LMX adapter: image.lm2:69123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69123) · [example_decode.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-63)
+Источник: [lodepng.h:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1168) · [LMX adapter: image.lm2:69122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69122) · [lodepng.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1179) · [LMX adapter: image.lm2:69122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69122) · [example_decode.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-63)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2632,7 +2632,7 @@ unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsig
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_palette_add`](../image.lm2#L68992):**
+**Форма вызова [`lodepng_palette_add`](../image.lm2#L68991):**
 
 ```lm2
 image.lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
@@ -2640,7 +2640,7 @@ image.lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3033)
 
-Источник: [lodepng.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-435) · [LMX adapter: image.lm2:68981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68981) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [LMX adapter: image.lm2:68981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68981) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [LMX adapter: image.lm2:68981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68981)
+Источник: [lodepng.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-435) · [LMX adapter: image.lm2:68980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68980) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [LMX adapter: image.lm2:68980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68980) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [LMX adapter: image.lm2:68980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68980)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2660,7 +2660,7 @@ void lodepng_palette_clear ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_palette_clear`](../image.lm2#L69537):**
+**Форма вызова [`lodepng_palette_clear`](../image.lm2#L69536):**
 
 ```lm2
 image.lodepng\lodepng_palette_clear(input_info)
@@ -2668,7 +2668,7 @@ image.lodepng\lodepng_palette_clear(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3027)
 
-Источник: [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522) · [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [LMX adapter: image.lm2:69522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69522)
+Источник: [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521) · [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [LMX adapter: image.lm2:69521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69521)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2716,7 +2716,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_save_file`](../image.lm2#L68963):**
+**Форма вызова [`lodepng_save_file`](../image.lm2#L68962):**
 
 ```lm2
 image.lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
@@ -2724,7 +2724,7 @@ image.lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-387)
 
-Источник: [lodepng.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1181) · [LMX adapter: image.lm2:68951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68951) · [lodepng.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1192) · [LMX adapter: image.lm2:68951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68951) · [example_encode.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-59)
+Источник: [lodepng.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1181) · [LMX adapter: image.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68950) · [lodepng.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1192) · [LMX adapter: image.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68950) · [example_encode.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-59)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2750,7 +2750,7 @@ unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , un
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_exif`](../image.lm2#L69073):**
+**Форма вызова [`lodepng_set_exif`](../image.lm2#L69072):**
 
 ```lm2
 image.lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
@@ -2758,7 +2758,7 @@ image.lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3332)
 
-Источник: [lodepng.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-791) · [LMX adapter: image.lm2:69063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69063) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [LMX adapter: image.lm2:69063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69063) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [LMX adapter: image.lm2:69063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69063)
+Источник: [lodepng.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-791) · [LMX adapter: image.lm2:69062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69062) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [LMX adapter: image.lm2:69062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69062) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [LMX adapter: image.lm2:69062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69062)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2785,7 +2785,7 @@ unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsign
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_icc`](../image.lm2#L69058):**
+**Форма вызова [`lodepng_set_icc`](../image.lm2#L69057):**
 
 ```lm2
 image.lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
@@ -2793,7 +2793,7 @@ image.lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3298)
 
-Источник: [lodepng.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-787) · [LMX adapter: image.lm2:69046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69046) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [LMX adapter: image.lm2:69046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69046) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [LMX adapter: image.lm2:69046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69046)
+Источник: [lodepng.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-787) · [LMX adapter: image.lm2:69045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69045) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [LMX adapter: image.lm2:69045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69045) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [LMX adapter: image.lm2:69045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69045)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2835,7 +2835,7 @@ int main(int argc, char *argv[]) {
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L69632):**
+**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L69631):**
 
 ```lm2
 image.lodepng\lodepng_state_cleanup(input_state)
@@ -2843,7 +2843,7 @@ image.lodepng\lodepng_state_cleanup(input_state)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5656)
 
-Источник: [lodepng.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-973) · [LMX adapter: image.lm2:69627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627) · [lodepng.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-974) · [LMX adapter: image.lm2:69627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627) · [example_decode.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-98)
+Источник: [lodepng.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-973) · [LMX adapter: image.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69626) · [lodepng.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-974) · [LMX adapter: image.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69626) · [example_decode.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-98)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2868,7 +2868,7 @@ unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_state_copy`](../image.lm2#L69099):**
+**Форма вызова [`lodepng_state_copy`](../image.lm2#L69098):**
 
 ```lm2
 image.lodepng\lodepng_state_copy(input_dest input_source)
@@ -2876,7 +2876,7 @@ image.lodepng\lodepng_state_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5661)
 
-Источник: [lodepng.h:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-975) · [LMX adapter: image.lm2:69091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69091) · [lodepng.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [LMX adapter: image.lm2:69091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69091)
+Источник: [lodepng.h:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-975) · [LMX adapter: image.lm2:69090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69090) · [lodepng.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [LMX adapter: image.lm2:69090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69090)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2918,7 +2918,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_state_init`](../image.lm2#L69638):**
+**Форма вызова [`lodepng_state_init`](../image.lm2#L69637):**
 
 ```lm2
 image.lodepng\lodepng_state_init(input_state)
@@ -2926,7 +2926,7 @@ image.lodepng\lodepng_state_init(input_state)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5644)
 
-Источник: [lodepng.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-971) · [LMX adapter: image.lm2:69627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627) · [lodepng.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-972) · [LMX adapter: image.lm2:69627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627) · [example_decode.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-86)
+Источник: [lodepng.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-971) · [LMX adapter: image.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69626) · [lodepng.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-972) · [LMX adapter: image.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69626) · [example_decode.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-86)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2954,7 +2954,7 @@ unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , cons
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L69182):**
+**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L69181):**
 
 ```lm2
 image.lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
@@ -2962,7 +2962,7 @@ image.lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2241)
 
-Источник: [lodepng.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1141) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [LMX adapter: image.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69156)
+Источник: [lodepng.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1141) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [LMX adapter: image.lm2:69155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69155)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2990,7 +2990,7 @@ unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , co
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L69215):**
+**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L69214):**
 
 ```lm2
 image.lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
@@ -2998,6 +2998,6 @@ image.lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_ins
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2202)
 
-Источник: [lodepng.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1129) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [LMX adapter: image.lm2:69187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69187)
+Источник: [lodepng.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1129) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [LMX adapter: image.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69186)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)

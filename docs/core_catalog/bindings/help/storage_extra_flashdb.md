@@ -58,7 +58,7 @@ fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf
 
 **Result:** new blob object
 
-**Call shape [`fdb_blob_make`](../db.lm2#L15616):**
+**Call shape [`fdb_blob_make`](../db.lm2#L15615):**
 
 ```lm2
 db.flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
@@ -73,7 +73,7 @@ Make a blob object.
 
 **C implementation:** [fdb_utils.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-221)
 
-Source: [fdb_utils.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-212) · [flashdb.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-44) · [LMX adapter: db.lm2:15605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15605) · [flashdb.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-45) · [LMX adapter: db.lm2:15605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15605)
+Source: [fdb_utils.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-212) · [flashdb.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-44) · [LMX adapter: db.lm2:15604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15604) · [flashdb.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-45) · [LMX adapter: db.lm2:15604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15604)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -98,7 +98,7 @@ size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
 
 **Result:** read length
 
-**Call shape [`fdb_blob_read`](../db.lm2#L15630):**
+**Call shape [`fdb_blob_read`](../db.lm2#L15629):**
 
 ```lm2
 db.flash\flashdb\fdb_blob_read(input_db input_blob)
@@ -106,7 +106,7 @@ db.flash\flashdb\fdb_blob_read(input_db input_blob)
 
 **C implementation:** [fdb_utils.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-237)
 
-Source: [fdb_utils.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-229) · [flashdb.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-46) · [LMX adapter: db.lm2:15621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15621)
+Source: [fdb_utils.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-229) · [flashdb.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-46) · [LMX adapter: db.lm2:15620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15620)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -132,7 +132,7 @@ uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )
 
 **Result:** calculated CRC32 value
 
-**Call shape [`fdb_calc_crc32`](../db.lm2#L15974):**
+**Call shape [`fdb_calc_crc32`](../db.lm2#L15973):**
 
 ```lm2
 db.flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
@@ -147,7 +147,7 @@ Calculate the CRC32 value of a memory buffer.
 
 **C implementation:** [fdb_utils.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77)
 
-Source: [fdb_utils.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-68) · [flashdb.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-73) · [LMX adapter: db.lm2:15963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15963) · [flashdb.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-74) · [LMX adapter: db.lm2:15963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15963)
+Source: [fdb_utils.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-68) · [flashdb.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-73) · [LMX adapter: db.lm2:15962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15962) · [flashdb.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-74) · [LMX adapter: db.lm2:15962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15962)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -172,7 +172,7 @@ fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
 
 **Result:** result
 
-**Call shape [`fdb_kv_del`](../db.lm2#L15671):**
+**Call shape [`fdb_kv_del`](../db.lm2#L15670):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_del(input_db input_key)
@@ -180,7 +180,7 @@ db.flash\flashdb\fdb_kv_del(input_db input_key)
 
 **C implementation:** [fdb_kvdb.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1337)
 
-Source: [fdb_kvdb.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1329) · [flashdb.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-53) · [LMX adapter: db.lm2:15662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15662)
+Source: [fdb_kvdb.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1329) · [flashdb.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-53) · [LMX adapter: db.lm2:15661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15661)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -205,7 +205,7 @@ char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
 
 **Result:** value
 
-**Call shape [`fdb_kv_get`](../db.lm2#L15684):**
+**Call shape [`fdb_kv_get`](../db.lm2#L15683):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_get(input_db input_key)
@@ -221,7 +221,7 @@ note: this function is DEPRECATED
 
 **C implementation:** [fdb_kvdb.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-792)
 
-Source: [fdb_kvdb.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-781) · [flashdb.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-50) · [LMX adapter: db.lm2:15675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15675)
+Source: [fdb_kvdb.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-781) · [flashdb.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-50) · [LMX adapter: db.lm2:15674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15674)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -247,7 +247,7 @@ size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 
 **Result:** the actually get size on successful
 
-**Call shape [`fdb_kv_get_blob`](../db.lm2#L15749):**
+**Call shape [`fdb_kv_get_blob`](../db.lm2#L15748):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
@@ -255,7 +255,7 @@ db.flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
 
 **C implementation:** [fdb_kvdb.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-761)
 
-Source: [fdb_kvdb.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-752) · [flashdb.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-52) · [LMX adapter: db.lm2:15738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15738)
+Source: [fdb_kvdb.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-752) · [flashdb.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-52) · [LMX adapter: db.lm2:15737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15737)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -281,7 +281,7 @@ fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
 
 **Result:** KV object when is not NULL
 
-**Call shape [`fdb_kv_get_obj`](../db.lm2#L15765):**
+**Call shape [`fdb_kv_get_obj`](../db.lm2#L15764):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
@@ -289,7 +289,7 @@ db.flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
 
 **C implementation:** [fdb_kvdb.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-715)
 
-Source: [fdb_kvdb.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-706) · [flashdb.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-54) · [LMX adapter: db.lm2:15754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15754)
+Source: [fdb_kvdb.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-706) · [flashdb.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-54) · [LMX adapter: db.lm2:15753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15753)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -314,7 +314,7 @@ bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 
 **Result:** false if iteration is ended, true if iteration is not ended.
 
-**Call shape [`fdb_kv_iterate`](../db.lm2#L15792):**
+**Call shape [`fdb_kv_iterate`](../db.lm2#L15791):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_iterate(input_db input_itr)
@@ -335,7 +335,7 @@ The function returns false once there are no more entries. For an empty database
 
 **C implementation:** [fdb_kvdb.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1946)
 
-Source: [fdb_kvdb.c:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1938) · [flashdb.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-59) · [LMX adapter: db.lm2:15783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15783)
+Source: [fdb_kvdb.c:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1938) · [flashdb.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-59) · [LMX adapter: db.lm2:15782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15782)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -360,7 +360,7 @@ fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 
 **Result:** pointer to the iterator initialized.
 
-**Call shape [`fdb_kv_iterator_init`](../db.lm2#L15779):**
+**Call shape [`fdb_kv_iterator_init`](../db.lm2#L15778):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
@@ -368,7 +368,7 @@ db.flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
 
 **C implementation:** [fdb_kvdb.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1924)
 
-Source: [fdb_kvdb.c:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1916) · [flashdb.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-58) · [LMX adapter: db.lm2:15770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15770)
+Source: [fdb_kvdb.c:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1916) · [flashdb.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-58) · [LMX adapter: db.lm2:15769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15769)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -390,7 +390,7 @@ void fdb_kv_print ( fdb_kvdb_t db )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_kv_print`](../db.lm2#L15567):**
+**Call shape [`fdb_kv_print`](../db.lm2#L15566):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_print(input_db)
@@ -398,7 +398,7 @@ db.flash\flashdb\fdb_kv_print(input_db)
 
 **C implementation:** [fdb_kvdb.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1553)
 
-Source: [fdb_kvdb.c:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1548) · [flashdb.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-57) · [LMX adapter: db.lm2:15562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15562)
+Source: [fdb_kvdb.c:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1548) · [flashdb.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-57) · [LMX adapter: db.lm2:15561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15561)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -424,7 +424,7 @@ fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
 
 **Result:** result
 
-**Call shape [`fdb_kv_set`](../db.lm2#L15699):**
+**Call shape [`fdb_kv_set`](../db.lm2#L15698):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_set(input_db input_key input_value)
@@ -440,7 +440,7 @@ If not find it in flash, then create it.
 
 **C implementation:** [fdb_kvdb.c:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1431)
 
-Source: [fdb_kvdb.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1421) · [flashdb.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-48) · [LMX adapter: db.lm2:15689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15689) · [flashdb.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-49) · [LMX adapter: db.lm2:15689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15689)
+Source: [fdb_kvdb.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1421) · [flashdb.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-48) · [LMX adapter: db.lm2:15688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15688) · [flashdb.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-49) · [LMX adapter: db.lm2:15688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15688)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -457,35 +457,35 @@ include: "../bindings/extensions/storage_extra_flashdb.lm2"
 FlashdbKey:
     return: int
     run:
-        FlashdbNative.Database: database
+        storage_extra_flashdb.Database: database
         defaults :db.flash\flashdb\struct_fdb_default_kv
-        Standard\memset(@database, 0, sizeof(database))
-        Standard\memset(@defaults, 0, sizeof(defaults))
+        standard.memset(@database, 0, sizeof(database))
+        standard.memset(@defaults, 0, sizeof(defaults))
         uint32_t:
             sectorSize := 4096
             maximumSize := 16384
         fileMode :native_bool true
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-        Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative.FDB_NO_ERR())
-        Standard\assert(db.flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative.FDB_NO_ERR())
-        Standard\assert(db.flash\fdb_kvdb_deinit(@database) = FlashdbNative.FDB_NO_ERR())
-        Standard\memset(@database, 0, sizeof(database))
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-        db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-        Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative.FDB_NO_ERR())
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+        standard.assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = storage_extra_flashdb.FDB_NO_ERR())
+        standard.assert(db.flash\fdb_kv_set(@database, "mode", "auto") = storage_extra_flashdb.FDB_NO_ERR())
+        standard.assert(db.flash\fdb_kvdb_deinit(@database) = storage_extra_flashdb.FDB_NO_ERR())
+        standard.memset(@database, 0, sizeof(database))
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+        db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+        standard.assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = storage_extra_flashdb.FDB_NO_ERR())
         const: value :@char db.flash\fdb_kv_get(@database, "mode")
-        Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
-        Standard\assert(db.flash\fdb_kvdb_check(@database) = FlashdbNative.FDB_NO_ERR() && db.flash\fdb_kvdb_deinit(@database) = FlashdbNative.FDB_NO_ERR())
+        standard.assert(value != 0 && standard.strcmp(value, "auto") = 0)
+        standard.assert(db.flash\fdb_kvdb_check(@database) = storage_extra_flashdb.FDB_NO_ERR() && db.flash\fdb_kvdb_deinit(@database) = storage_extra_flashdb.FDB_NO_ERR())
         path :[32]char
         i :int 0
         while: i < 4
-            Standard\assert(FlashdbNative.storageFileName(path, length(path), i) > 0)
-            Standard\remove(@path[0])
+            standard.assert(storage_extra_flashdb.storageFileName(path, length(path), i) > 0)
+            standard.remove(@path[0])
             i := i + 1
-        Standard\puts("FlashDB after reopen: mode=auto")
+        standard.puts("FlashDB after reopen: mode=auto")
         return: 0
 ```
 
@@ -515,7 +515,7 @@ fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 
 **Result:** result
 
-**Call shape [`fdb_kv_set_blob`](../db.lm2#L15734):**
+**Call shape [`fdb_kv_set_blob`](../db.lm2#L15733):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
@@ -523,7 +523,7 @@ db.flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
 
 **C implementation:** [fdb_kvdb.c:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1401)
 
-Source: [fdb_kvdb.c:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1391) · [flashdb.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-51) · [LMX adapter: db.lm2:15723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15723)
+Source: [fdb_kvdb.c:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1391) · [flashdb.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-51) · [LMX adapter: db.lm2:15722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15722)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -547,7 +547,7 @@ fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
 
 **Result:** result
 
-**Call shape [`fdb_kv_set_default`](../db.lm2#L15544):**
+**Call shape [`fdb_kv_set_default`](../db.lm2#L15543):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_set_default(input_db)
@@ -567,7 +567,7 @@ A zero status confirms that the defaults were restored. The next test can then r
 
 **C implementation:** [fdb_kvdb.c:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1494)
 
-Source: [fdb_kvdb.c:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1488) · [flashdb.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-56) · [LMX adapter: db.lm2:15537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+Source: [fdb_kvdb.c:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1488) · [flashdb.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-56) · [LMX adapter: db.lm2:15536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -592,7 +592,7 @@ fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
 
 **Result:** new blob object
 
-**Call shape [`fdb_kv_to_blob`](../db.lm2#L15657):**
+**Call shape [`fdb_kv_to_blob`](../db.lm2#L15656):**
 
 ```lm2
 db.flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
@@ -600,7 +600,7 @@ db.flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
 
 **C implementation:** [fdb_kvdb.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-743)
 
-Source: [fdb_kvdb.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-735) · [flashdb.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-55) · [LMX adapter: db.lm2:15648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15648)
+Source: [fdb_kvdb.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-735) · [flashdb.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-55) · [LMX adapter: db.lm2:15647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15647)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -624,7 +624,7 @@ fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
 
 **Result:** result, FDB_NO_ERR: check OK
 
-**Call shape [`fdb_kvdb_check`](../db.lm2#L15551):**
+**Call shape [`fdb_kvdb_check`](../db.lm2#L15550):**
 
 ```lm2
 db.flash\flashdb\fdb_kvdb_check(input_db)
@@ -632,7 +632,7 @@ db.flash\flashdb\fdb_kvdb_check(input_db)
 
 **C implementation:** [fdb_kvdb.c:2003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-2003)
 
-Source: [fdb_kvdb.c:1996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1996) · [flashdb.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-37) · [LMX adapter: db.lm2:15537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+Source: [fdb_kvdb.c:1996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1996) · [flashdb.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-37) · [LMX adapter: db.lm2:15536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -656,7 +656,7 @@ void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_kvdb_control`](../db.lm2#L15806):**
+**Call shape [`fdb_kvdb_control`](../db.lm2#L15805):**
 
 ```lm2
 db.flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
@@ -664,7 +664,7 @@ db.flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
 
 **C implementation:** [fdb_kvdb.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1743)
 
-Source: [fdb_kvdb.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1736) · [flashdb.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-36) · [LMX adapter: db.lm2:15797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15797)
+Source: [fdb_kvdb.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1736) · [flashdb.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-36) · [LMX adapter: db.lm2:15796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15796)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -688,7 +688,7 @@ fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
 
 **Result:** result
 
-**Call shape [`fdb_kvdb_deinit`](../db.lm2#L15558):**
+**Call shape [`fdb_kvdb_deinit`](../db.lm2#L15557):**
 
 ```lm2
 db.flash\flashdb\fdb_kvdb_deinit(input_db)
@@ -696,7 +696,7 @@ db.flash\flashdb\fdb_kvdb_deinit(input_db)
 
 **C implementation:** [fdb_kvdb.c:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1906)
 
-Source: [fdb_kvdb.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1899) · [flashdb.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-38) · [LMX adapter: db.lm2:15537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+Source: [fdb_kvdb.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1899) · [flashdb.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-38) · [LMX adapter: db.lm2:15536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -724,7 +724,7 @@ fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path 
 
 **Result:** result
 
-**Call shape [`fdb_kvdb_init`](../db.lm2#L15718):**
+**Call shape [`fdb_kvdb_init`](../db.lm2#L15717):**
 
 ```lm2
 db.flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
@@ -739,7 +739,7 @@ The KV database initialization.
 
 **C implementation:** [fdb_kvdb.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1811)
 
-Source: [fdb_kvdb.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1800) · [flashdb.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-33) · [LMX adapter: db.lm2:15704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15704) · [flashdb.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-34) · [LMX adapter: db.lm2:15704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15704)
+Source: [fdb_kvdb.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1800) · [flashdb.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-33) · [LMX adapter: db.lm2:15703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15703) · [flashdb.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-34) · [LMX adapter: db.lm2:15703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15703)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -763,7 +763,7 @@ void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsdb_control`](../db.lm2#L15944):**
+**Call shape [`fdb_tsdb_control`](../db.lm2#L15943):**
 
 ```lm2
 db.flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
@@ -771,7 +771,7 @@ db.flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
 
 **C implementation:** [fdb_tsdb.c:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-940)
 
-Source: [fdb_tsdb.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-933) · [flashdb.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-41) · [LMX adapter: db.lm2:15935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15935)
+Source: [fdb_tsdb.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-933) · [flashdb.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-41) · [LMX adapter: db.lm2:15934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15934)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -795,7 +795,7 @@ fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
 
 **Result:** result
 
-**Call shape [`fdb_tsdb_deinit`](../db.lm2#L15579):**
+**Call shape [`fdb_tsdb_deinit`](../db.lm2#L15578):**
 
 ```lm2
 db.flash\flashdb\fdb_tsdb_deinit(input_db)
@@ -803,7 +803,7 @@ db.flash\flashdb\fdb_tsdb_deinit(input_db)
 
 **C implementation:** [fdb_tsdb.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1114)
 
-Source: [fdb_tsdb.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1107) · [flashdb.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-42) · [LMX adapter: db.lm2:15572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15572)
+Source: [fdb_tsdb.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1107) · [flashdb.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-42) · [LMX adapter: db.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15571)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -832,7 +832,7 @@ fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path 
 
 **Result:** result
 
-**Call shape [`fdb_tsdb_init`](../db.lm2#L15827):**
+**Call shape [`fdb_tsdb_init`](../db.lm2#L15826):**
 
 ```lm2
 db.flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
@@ -840,7 +840,7 @@ db.flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time inp
 
 **C implementation:** [fdb_tsdb.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1020)
 
-Source: [fdb_tsdb.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1008) · [flashdb.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-39) · [LMX adapter: db.lm2:15811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15811)
+Source: [fdb_tsdb.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1008) · [flashdb.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-39) · [LMX adapter: db.lm2:15810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15810)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -865,7 +865,7 @@ fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
 
 **Result:** result
 
-**Call shape [`fdb_tsl_append`](../db.lm2#L15841):**
+**Call shape [`fdb_tsl_append`](../db.lm2#L15840):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_append(input_db input_blob)
@@ -880,7 +880,7 @@ Append a new log to TSDB.
 
 **C implementation:** [fdb_tsdb.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-509)
 
-Source: [fdb_tsdb.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-501) · [flashdb.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-61) · [LMX adapter: db.lm2:15832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15832) · [flashdb.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-62) · [LMX adapter: db.lm2:15832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15832)
+Source: [fdb_tsdb.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-501) · [flashdb.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-61) · [LMX adapter: db.lm2:15831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15831) · [flashdb.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-62) · [LMX adapter: db.lm2:15831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15831)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -906,7 +906,7 @@ fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t 
 
 **Result:** result
 
-**Call shape [`fdb_tsl_append_with_ts`](../db.lm2#L15858):**
+**Call shape [`fdb_tsl_append_with_ts`](../db.lm2#L15857):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
@@ -914,7 +914,7 @@ db.flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
 
 **C implementation:** [fdb_tsdb.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-533)
 
-Source: [fdb_tsdb.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525) · [flashdb.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-63) · [LMX adapter: db.lm2:15846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15846) · [fdb_tsdb.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525)
+Source: [fdb_tsdb.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525) · [flashdb.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-63) · [LMX adapter: db.lm2:15845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15845) · [fdb_tsdb.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -936,7 +936,7 @@ void fdb_tsl_clean ( fdb_tsdb_t db )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_clean`](../db.lm2#L15600):**
+**Call shape [`fdb_tsl_clean`](../db.lm2#L15599):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_clean(input_db)
@@ -951,7 +951,7 @@ note: It's DANGEROUS. This operation is not reversible.
 
 **C implementation:** [fdb_tsdb.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-926)
 
-Source: [fdb_tsdb.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-919) · [flashdb.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-70) · [LMX adapter: db.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15595)
+Source: [fdb_tsdb.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-919) · [flashdb.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-70) · [LMX adapter: db.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15594)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -975,7 +975,7 @@ void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter`](../db.lm2#L15906):**
+**Call shape [`fdb_tsl_iter`](../db.lm2#L15905):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
@@ -983,7 +983,7 @@ db.flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
 
 **C implementation:** [fdb_tsdb.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-556)
 
-Source: [fdb_tsdb.c:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-549) · [flashdb.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-64) · [LMX adapter: db.lm2:15897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897)
+Source: [fdb_tsdb.c:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-549) · [flashdb.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-64) · [LMX adapter: db.lm2:15896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15896)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1009,7 +1009,7 @@ void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fd
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter_by_time`](../db.lm2#L15876):**
+**Call shape [`fdb_tsl_iter_by_time`](../db.lm2#L15875):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
@@ -1017,7 +1017,7 @@ db.flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb inpu
 
 **C implementation:** [fdb_tsdb.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-691)
 
-Source: [fdb_tsdb.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682) · [flashdb.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-66) · [LMX adapter: db.lm2:15863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15863) · [fdb_tsdb.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682)
+Source: [fdb_tsdb.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682) · [flashdb.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-66) · [LMX adapter: db.lm2:15862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15862) · [fdb_tsdb.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1041,7 +1041,7 @@ void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter_reverse`](../db.lm2#L15914):**
+**Call shape [`fdb_tsl_iter_reverse`](../db.lm2#L15913):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
@@ -1049,7 +1049,7 @@ db.flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
 
 **C implementation:** [fdb_tsdb.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-606)
 
-Source: [fdb_tsdb.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599) · [flashdb.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-65) · [LMX adapter: db.lm2:15897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897) · [fdb_tsdb.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599)
+Source: [fdb_tsdb.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599) · [flashdb.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-65) · [LMX adapter: db.lm2:15896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15896) · [fdb_tsdb.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1073,7 +1073,7 @@ size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
 
 **Result:** the database capacity
 
-**Call shape [`fdb_tsl_max_blob_count`](../db.lm2#L15591):**
+**Call shape [`fdb_tsl_max_blob_count`](../db.lm2#L15590):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_max_blob_count(input_db)
@@ -1093,7 +1093,7 @@ One day requires 1,440 entries. The capacity estimate covers the entire log, inc
 
 **C implementation:** [fdb_tsdb.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-814)
 
-Source: [fdb_tsdb.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-807) · [flashdb.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-68) · [LMX adapter: db.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15583)
+Source: [fdb_tsdb.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-807) · [flashdb.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-68) · [LMX adapter: db.lm2:15582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15582)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1120,7 +1120,7 @@ size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , f
 
 **Native result:** `size_t`.
 
-**Call shape [`fdb_tsl_query_count`](../db.lm2#L15892):**
+**Call shape [`fdb_tsl_query_count`](../db.lm2#L15891):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
@@ -1128,7 +1128,7 @@ db.flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
 
 **C implementation:** [fdb_tsdb.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-790)
 
-Source: [fdb_tsdb.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-782) · [flashdb.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-67) · [LMX adapter: db.lm2:15881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15881)
+Source: [fdb_tsdb.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-782) · [flashdb.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-67) · [LMX adapter: db.lm2:15880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15880)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1154,7 +1154,7 @@ fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t 
 
 **Result:** result
 
-**Call shape [`fdb_tsl_set_status`](../db.lm2#L15930):**
+**Call shape [`fdb_tsl_set_status`](../db.lm2#L15929):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
@@ -1162,7 +1162,7 @@ db.flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
 
 **C implementation:** [fdb_tsdb.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-838)
 
-Source: [fdb_tsdb.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-829) · [flashdb.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-69) · [LMX adapter: db.lm2:15919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15919)
+Source: [fdb_tsdb.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-829) · [flashdb.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-69) · [LMX adapter: db.lm2:15918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15918)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1187,7 +1187,7 @@ fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
 
 **Result:** new blob object
 
-**Call shape [`fdb_tsl_to_blob`](../db.lm2#L15958):**
+**Call shape [`fdb_tsl_to_blob`](../db.lm2#L15957):**
 
 ```lm2
 db.flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
@@ -1195,7 +1195,7 @@ db.flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
 
 **C implementation:** [fdb_tsdb.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-857)
 
-Source: [fdb_tsdb.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-849) · [flashdb.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-71) · [LMX adapter: db.lm2:15949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15949)
+Source: [fdb_tsdb.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-849) · [flashdb.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-71) · [LMX adapter: db.lm2:15948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15948)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1219,14 +1219,14 @@ static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock ,
 
 **Native result:** `void`.
 
-**Call shape [`lmx_fdb_set_callbacks`](../db.lm2#L15643):**
+**Call shape [`lmx_fdb_set_callbacks`](../db.lm2#L15642):**
 
 ```lm2
 db.flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
 ```
 
-**Implementation in header:** [lmx_flashdb_callbacks.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635)
+**Implementation in header:** [lmx_flashdb_callbacks.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634)
 
-Source: [lmx_flashdb_callbacks.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-6) · [LMX adapter: db.lm2:15635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635) · [lmx_flashdb_callbacks.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635)
+Source: [lmx_flashdb_callbacks.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-6) · [LMX adapter: db.lm2:15634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634) · [lmx_flashdb_callbacks.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)

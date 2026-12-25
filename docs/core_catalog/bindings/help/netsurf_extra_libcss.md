@@ -55,15 +55,15 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_add_fixed`](../document.lm2#L24365):**
+**Call shape [`css_add_fixed`](../document.lm2#L24364):**
 
 ```lm2
 document.css\libcss\css_add_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
-Source: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+Source: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -85,7 +85,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_content`](../document.lm2#L25497):**
+**Call shape [`css_computed_align_content`](../document.lm2#L25496):**
 
 ```lm2
 document.css\libcss\css_computed_align_content(input_style)
@@ -93,7 +93,7 @@ document.css\libcss\css_computed_align_content(input_style)
 
 **C implementation:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1200)
 
-Source: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -115,7 +115,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_items`](../document.lm2#L25502):**
+**Call shape [`css_computed_align_items`](../document.lm2#L25501):**
 
 ```lm2
 document.css\libcss\css_computed_align_items(input_style)
@@ -123,7 +123,7 @@ document.css\libcss\css_computed_align_items(input_style)
 
 **C implementation:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1205)
 
-Source: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -145,7 +145,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_self`](../document.lm2#L25507):**
+**Call shape [`css_computed_align_self`](../document.lm2#L25506):**
 
 ```lm2
 document.css\libcss\css_computed_align_self(input_style)
@@ -153,7 +153,7 @@ document.css\libcss\css_computed_align_self(input_style)
 
 **C implementation:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1210)
 
-Source: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -175,7 +175,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_attachment`](../document.lm2#L25512):**
+**Call shape [`css_computed_background_attachment`](../document.lm2#L25511):**
 
 ```lm2
 document.css\libcss\css_computed_background_attachment(input_style)
@@ -183,7 +183,7 @@ document.css\libcss\css_computed_background_attachment(input_style)
 
 **C implementation:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-724)
 
-Source: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -206,7 +206,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_color`](../document.lm2#L24546):**
+**Call shape [`css_computed_background_color`](../document.lm2#L24545):**
 
 ```lm2
 document.css\libcss\css_computed_background_color(input_style input_color)
@@ -214,7 +214,7 @@ document.css\libcss\css_computed_background_color(input_style input_color)
 
 **C implementation:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-688)
 
-Source: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -237,7 +237,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_image`](../document.lm2#L25057):**
+**Call shape [`css_computed_background_image`](../document.lm2#L25056):**
 
 ```lm2
 document.css\libcss\css_computed_background_image(input_style input_url)
@@ -245,7 +245,7 @@ document.css\libcss\css_computed_background_image(input_style input_url)
 
 **C implementation:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-448)
 
-Source: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25050)
+Source: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25049)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -271,7 +271,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_position`](../document.lm2#L24945):**
+**Call shape [`css_computed_background_position`](../document.lm2#L24944):**
 
 ```lm2
 document.css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -279,7 +279,7 @@ document.css\libcss\css_computed_background_position(input_style input_hlength i
 
 **C implementation:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-965)
 
-Source: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:24930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24930)
+Source: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:24929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24929)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -301,7 +301,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_repeat`](../document.lm2#L25517):**
+**Call shape [`css_computed_background_repeat`](../document.lm2#L25516):**
 
 ```lm2
 document.css\libcss\css_computed_background_repeat(input_style)
@@ -309,7 +309,7 @@ document.css\libcss\css_computed_background_repeat(input_style)
 
 **C implementation:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-882)
 
-Source: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -332,7 +332,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24552):**
+**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24551):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -340,7 +340,7 @@ document.css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 **C implementation:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-659)
 
-Source: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -362,7 +362,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25522):**
+**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25521):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_style(input_style)
@@ -370,7 +370,7 @@ document.css\libcss\css_computed_border_bottom_style(input_style)
 
 **C implementation:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1123)
 
-Source: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -394,7 +394,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24666):**
+**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24665):**
 
 ```lm2
 document.css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -402,7 +402,7 @@ document.css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 **C implementation:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-436)
 
-Source: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -424,7 +424,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_collapse`](../document.lm2#L25527):**
+**Call shape [`css_computed_border_collapse`](../document.lm2#L25526):**
 
 ```lm2
 document.css\libcss\css_computed_border_collapse(input_style)
@@ -432,7 +432,7 @@ document.css\libcss\css_computed_border_collapse(input_style)
 
 **C implementation:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-729)
 
-Source: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -455,7 +455,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_color`](../document.lm2#L24558):**
+**Call shape [`css_computed_border_left_color`](../document.lm2#L24557):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_color(input_style input_color)
@@ -463,7 +463,7 @@ document.css\libcss\css_computed_border_left_color(input_style input_color)
 
 **C implementation:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-665)
 
-Source: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -485,7 +485,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_style`](../document.lm2#L25532):**
+**Call shape [`css_computed_border_left_style`](../document.lm2#L25531):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_style(input_style)
@@ -493,7 +493,7 @@ document.css\libcss\css_computed_border_left_style(input_style)
 
 **C implementation:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1128)
 
-Source: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -517,7 +517,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_width`](../document.lm2#L24674):**
+**Call shape [`css_computed_border_left_width`](../document.lm2#L24673):**
 
 ```lm2
 document.css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -525,7 +525,7 @@ document.css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 **C implementation:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-442)
 
-Source: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -548,7 +548,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_color`](../document.lm2#L24564):**
+**Call shape [`css_computed_border_right_color`](../document.lm2#L24563):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_color(input_style input_color)
@@ -556,7 +556,7 @@ document.css\libcss\css_computed_border_right_color(input_style input_color)
 
 **C implementation:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-653)
 
-Source: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -578,7 +578,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_style`](../document.lm2#L25537):**
+**Call shape [`css_computed_border_right_style`](../document.lm2#L25536):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_style(input_style)
@@ -586,7 +586,7 @@ document.css\libcss\css_computed_border_right_style(input_style)
 
 **C implementation:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1118)
 
-Source: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -610,7 +610,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_width`](../document.lm2#L24682):**
+**Call shape [`css_computed_border_right_width`](../document.lm2#L24681):**
 
 ```lm2
 document.css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -618,7 +618,7 @@ document.css\libcss\css_computed_border_right_width(input_style input_length inp
 
 **C implementation:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-430)
 
-Source: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -644,7 +644,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_spacing`](../document.lm2#L24956):**
+**Call shape [`css_computed_border_spacing`](../document.lm2#L24955):**
 
 ```lm2
 document.css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -652,7 +652,7 @@ document.css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 **C implementation:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-364)
 
-Source: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:24930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24930)
+Source: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:24929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24929)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -675,7 +675,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_color`](../document.lm2#L24570):**
+**Call shape [`css_computed_border_top_color`](../document.lm2#L24569):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_color(input_style input_color)
@@ -683,7 +683,7 @@ document.css\libcss\css_computed_border_top_color(input_style input_color)
 
 **C implementation:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-647)
 
-Source: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -705,7 +705,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_style`](../document.lm2#L25542):**
+**Call shape [`css_computed_border_top_style`](../document.lm2#L25541):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_style(input_style)
@@ -713,7 +713,7 @@ document.css\libcss\css_computed_border_top_style(input_style)
 
 **C implementation:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1113)
 
-Source: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -737,7 +737,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_width`](../document.lm2#L24690):**
+**Call shape [`css_computed_border_top_width`](../document.lm2#L24689):**
 
 ```lm2
 document.css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -745,7 +745,7 @@ document.css\libcss\css_computed_border_top_width(input_style input_length input
 
 **C implementation:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-424)
 
-Source: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -769,7 +769,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_bottom`](../document.lm2#L24697):**
+**Call shape [`css_computed_bottom`](../document.lm2#L24696):**
 
 ```lm2
 document.css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -777,7 +777,7 @@ document.css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 **C implementation:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-560)
 
-Source: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -799,7 +799,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_box_sizing`](../document.lm2#L25547):**
+**Call shape [`css_computed_box_sizing`](../document.lm2#L25546):**
 
 ```lm2
 document.css\libcss\css_computed_box_sizing(input_style)
@@ -807,7 +807,7 @@ document.css\libcss\css_computed_box_sizing(input_style)
 
 **C implementation:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-671)
 
-Source: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -829,7 +829,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_after`](../document.lm2#L25552):**
+**Call shape [`css_computed_break_after`](../document.lm2#L25551):**
 
 ```lm2
 document.css\libcss\css_computed_break_after(input_style)
@@ -837,7 +837,7 @@ document.css\libcss\css_computed_break_after(input_style)
 
 **C implementation:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-972)
 
-Source: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -859,7 +859,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_before`](../document.lm2#L25557):**
+**Call shape [`css_computed_break_before`](../document.lm2#L25556):**
 
 ```lm2
 document.css\libcss\css_computed_break_before(input_style)
@@ -867,7 +867,7 @@ document.css\libcss\css_computed_break_before(input_style)
 
 **C implementation:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-977)
 
-Source: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -889,7 +889,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_inside`](../document.lm2#L25562):**
+**Call shape [`css_computed_break_inside`](../document.lm2#L25561):**
 
 ```lm2
 document.css\libcss\css_computed_break_inside(input_style)
@@ -897,7 +897,7 @@ document.css\libcss\css_computed_break_inside(input_style)
 
 **C implementation:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-982)
 
-Source: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -919,7 +919,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_caption_side`](../document.lm2#L25567):**
+**Call shape [`css_computed_caption_side`](../document.lm2#L25566):**
 
 ```lm2
 document.css\libcss\css_computed_caption_side(input_style)
@@ -927,7 +927,7 @@ document.css\libcss\css_computed_caption_side(input_style)
 
 **C implementation:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-734)
 
-Source: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -949,7 +949,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clear`](../document.lm2#L25572):**
+**Call shape [`css_computed_clear`](../document.lm2#L25571):**
 
 ```lm2
 document.css\libcss\css_computed_clear(input_style)
@@ -957,7 +957,7 @@ document.css\libcss\css_computed_clear(input_style)
 
 **C implementation:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-887)
 
-Source: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -980,7 +980,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clip`](../document.lm2#L24600):**
+**Call shape [`css_computed_clip`](../document.lm2#L24599):**
 
 ```lm2
 document.css\libcss\css_computed_clip(input_style input_rect)
@@ -988,7 +988,7 @@ document.css\libcss\css_computed_clip(input_style input_rect)
 
 **C implementation:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-400)
 
-Source: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24593)
+Source: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24592)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1011,7 +1011,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_color`](../document.lm2#L24576):**
+**Call shape [`css_computed_color`](../document.lm2#L24575):**
 
 ```lm2
 document.css\libcss\css_computed_color(input_style input_color)
@@ -1019,7 +1019,7 @@ document.css\libcss\css_computed_color(input_style input_color)
 
 **C implementation:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-454)
 
-Source: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1042,7 +1042,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_count`](../document.lm2#L24968):**
+**Call shape [`css_computed_column_count`](../document.lm2#L24967):**
 
 ```lm2
 document.css\libcss\css_computed_column_count(input_style input_column_count)
@@ -1050,7 +1050,7 @@ document.css\libcss\css_computed_column_count(input_style input_column_count)
 
 **C implementation:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-987)
 
-Source: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:24961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24961)
+Source: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:24960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24960)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1072,7 +1072,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_fill`](../document.lm2#L25577):**
+**Call shape [`css_computed_column_fill`](../document.lm2#L25576):**
 
 ```lm2
 document.css\libcss\css_computed_column_fill(input_style)
@@ -1080,7 +1080,7 @@ document.css\libcss\css_computed_column_fill(input_style)
 
 **C implementation:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-993)
 
-Source: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1104,7 +1104,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_gap`](../document.lm2#L24705):**
+**Call shape [`css_computed_column_gap`](../document.lm2#L24704):**
 
 ```lm2
 document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1112,7 +1112,7 @@ document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-998)
 
-Source: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1135,7 +1135,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_color`](../document.lm2#L24582):**
+**Call shape [`css_computed_column_rule_color`](../document.lm2#L24581):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1143,7 +1143,7 @@ document.css\libcss\css_computed_column_rule_color(input_style input_color)
 
 **C implementation:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1010)
 
-Source: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1165,7 +1165,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_style`](../document.lm2#L25582):**
+**Call shape [`css_computed_column_rule_style`](../document.lm2#L25581):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_style(input_style)
@@ -1173,7 +1173,7 @@ document.css\libcss\css_computed_column_rule_style(input_style)
 
 **C implementation:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1022)
 
-Source: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1197,7 +1197,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_width`](../document.lm2#L24713):**
+**Call shape [`css_computed_column_rule_width`](../document.lm2#L24712):**
 
 ```lm2
 document.css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1205,7 +1205,7 @@ document.css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 **C implementation:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1027)
 
-Source: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1227,7 +1227,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_span`](../document.lm2#L25587):**
+**Call shape [`css_computed_column_span`](../document.lm2#L25586):**
 
 ```lm2
 document.css\libcss\css_computed_column_span(input_style)
@@ -1235,7 +1235,7 @@ document.css\libcss\css_computed_column_span(input_style)
 
 **C implementation:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1041)
 
-Source: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1259,7 +1259,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_width`](../document.lm2#L24721):**
+**Call shape [`css_computed_column_width`](../document.lm2#L24720):**
 
 ```lm2
 document.css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1267,7 +1267,7 @@ document.css\libcss\css_computed_column_width(input_style input_length input_uni
 
 **C implementation:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1046)
 
-Source: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1290,7 +1290,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_content`](../document.lm2#L25025):**
+**Call shape [`css_computed_content`](../document.lm2#L25024):**
 
 ```lm2
 document.css\libcss\css_computed_content(input_style input_content)
@@ -1298,7 +1298,7 @@ document.css\libcss\css_computed_content(input_style input_content)
 
 **C implementation:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-406)
 
-Source: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25017)
+Source: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25016)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1321,7 +1321,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_increment`](../document.lm2#L25038):**
+**Call shape [`css_computed_counter_increment`](../document.lm2#L25037):**
 
 ```lm2
 document.css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1329,7 +1329,7 @@ document.css\libcss\css_computed_counter_increment(input_style input_counters)
 
 **C implementation:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-382)
 
-Source: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25030)
+Source: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25029)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1352,7 +1352,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_reset`](../document.lm2#L25045):**
+**Call shape [`css_computed_counter_reset`](../document.lm2#L25044):**
 
 ```lm2
 document.css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1360,7 +1360,7 @@ document.css\libcss\css_computed_counter_reset(input_style input_counters)
 
 **C implementation:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-388)
 
-Source: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25030)
+Source: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25029)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1383,7 +1383,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_cursor`](../document.lm2#L25098):**
+**Call shape [`css_computed_cursor`](../document.lm2#L25097):**
 
 ```lm2
 document.css\libcss\css_computed_cursor(input_style input_urls)
@@ -1391,7 +1391,7 @@ document.css\libcss\css_computed_cursor(input_style input_urls)
 
 **C implementation:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-394)
 
-Source: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25091)
+Source: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25090)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1413,7 +1413,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_direction`](../document.lm2#L25592):**
+**Call shape [`css_computed_direction`](../document.lm2#L25591):**
 
 ```lm2
 document.css\libcss\css_computed_direction(input_style)
@@ -1421,7 +1421,7 @@ document.css\libcss\css_computed_direction(input_style)
 
 **C implementation:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-739)
 
-Source: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1444,7 +1444,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display`](../document.lm2#L24478):**
+**Call shape [`css_computed_display`](../document.lm2#L24477):**
 
 ```lm2
 document.css\libcss\css_computed_display(input_style input_root)
@@ -1452,7 +1452,7 @@ document.css\libcss\css_computed_display(input_style input_root)
 
 **C implementation:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1052)
 
-Source: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24471)
+Source: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24470)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1474,7 +1474,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display_static`](../document.lm2#L25597):**
+**Call shape [`css_computed_display_static`](../document.lm2#L25596):**
 
 ```lm2
 document.css\libcss\css_computed_display_static(input_style)
@@ -1482,7 +1482,7 @@ document.css\libcss\css_computed_display_static(input_style)
 
 **C implementation:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1092)
 
-Source: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1504,7 +1504,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_empty_cells`](../document.lm2#L25602):**
+**Call shape [`css_computed_empty_cells`](../document.lm2#L25601):**
 
 ```lm2
 document.css\libcss\css_computed_empty_cells(input_style)
@@ -1512,7 +1512,7 @@ document.css\libcss\css_computed_empty_cells(input_style)
 
 **C implementation:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-821)
 
-Source: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1535,7 +1535,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_fill_opacity`](../document.lm2#L24612):**
+**Call shape [`css_computed_fill_opacity`](../document.lm2#L24611):**
 
 ```lm2
 document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1543,7 +1543,7 @@ document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 **C implementation:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-937)
 
-Source: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24605)
+Source: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24604)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1567,7 +1567,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_basis`](../document.lm2#L24729):**
+**Call shape [`css_computed_flex_basis`](../document.lm2#L24728):**
 
 ```lm2
 document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1575,7 +1575,7 @@ document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1215)
 
-Source: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1597,7 +1597,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_direction`](../document.lm2#L25607):**
+**Call shape [`css_computed_flex_direction`](../document.lm2#L25606):**
 
 ```lm2
 document.css\libcss\css_computed_flex_direction(input_style)
@@ -1605,7 +1605,7 @@ document.css\libcss\css_computed_flex_direction(input_style)
 
 **C implementation:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1221)
 
-Source: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1628,7 +1628,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_grow`](../document.lm2#L24623):**
+**Call shape [`css_computed_flex_grow`](../document.lm2#L24622):**
 
 ```lm2
 document.css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1636,7 +1636,7 @@ document.css\libcss\css_computed_flex_grow(input_style input_number)
 
 **C implementation:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1226)
 
-Source: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24616)
+Source: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24615)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1659,7 +1659,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_shrink`](../document.lm2#L24629):**
+**Call shape [`css_computed_flex_shrink`](../document.lm2#L24628):**
 
 ```lm2
 document.css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1667,7 +1667,7 @@ document.css\libcss\css_computed_flex_shrink(input_style input_number)
 
 **C implementation:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1232)
 
-Source: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24616)
+Source: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24615)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1689,7 +1689,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_wrap`](../document.lm2#L25612):**
+**Call shape [`css_computed_flex_wrap`](../document.lm2#L25611):**
 
 ```lm2
 document.css\libcss\css_computed_flex_wrap(input_style)
@@ -1697,7 +1697,7 @@ document.css\libcss\css_computed_flex_wrap(input_style)
 
 **C implementation:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1238)
 
-Source: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1719,7 +1719,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_float`](../document.lm2#L25617):**
+**Call shape [`css_computed_float`](../document.lm2#L25616):**
 
 ```lm2
 document.css\libcss\css_computed_float(input_style)
@@ -1727,7 +1727,7 @@ document.css\libcss\css_computed_float(input_style)
 
 **C implementation:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-826)
 
-Source: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1750,7 +1750,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_family`](../document.lm2#L25075):**
+**Call shape [`css_computed_font_family`](../document.lm2#L25074):**
 
 ```lm2
 document.css\libcss\css_computed_font_family(input_style input_names)
@@ -1758,7 +1758,7 @@ document.css\libcss\css_computed_font_family(input_style input_names)
 
 **C implementation:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1107)
 
-Source: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25068)
+Source: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25067)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1782,7 +1782,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_size`](../document.lm2#L24737):**
+**Call shape [`css_computed_font_size`](../document.lm2#L24736):**
 
 ```lm2
 document.css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1790,7 +1790,7 @@ document.css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 **C implementation:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-418)
 
-Source: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1812,7 +1812,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_style`](../document.lm2#L25622):**
+**Call shape [`css_computed_font_style`](../document.lm2#L25621):**
 
 ```lm2
 document.css\libcss\css_computed_font_style(input_style)
@@ -1820,7 +1820,7 @@ document.css\libcss\css_computed_font_style(input_style)
 
 **C implementation:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-839)
 
-Source: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1842,7 +1842,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_variant`](../document.lm2#L25627):**
+**Call shape [`css_computed_font_variant`](../document.lm2#L25626):**
 
 ```lm2
 document.css\libcss\css_computed_font_variant(input_style)
@@ -1850,7 +1850,7 @@ document.css\libcss\css_computed_font_variant(input_style)
 
 **C implementation:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1097)
 
-Source: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1872,7 +1872,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_weight`](../document.lm2#L25632):**
+**Call shape [`css_computed_font_weight`](../document.lm2#L25631):**
 
 ```lm2
 document.css\libcss\css_computed_font_weight(input_style)
@@ -1880,7 +1880,7 @@ document.css\libcss\css_computed_font_weight(input_style)
 
 **C implementation:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1133)
 
-Source: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1908,7 +1908,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Result:** CSS_OK on success and the buffer and format_length updated
 
-**Call shape [`css_computed_format_list_style`](../document.lm2#L24466):**
+**Call shape [`css_computed_format_list_style`](../document.lm2#L24465):**
 
 ```lm2
 document.css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1923,7 +1923,7 @@ exported interface defined in select.h
 
 **C implementation:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1192)
 
-Source: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-92) · [LMX adapter: document.lm2:24450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24450) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24450)
+Source: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-92) · [LMX adapter: document.lm2:24449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24449) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24449)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1947,7 +1947,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_height`](../document.lm2#L24744):**
+**Call shape [`css_computed_height`](../document.lm2#L24743):**
 
 ```lm2
 document.css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1955,7 +1955,7 @@ document.css\libcss\css_computed_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-676)
 
-Source: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -1977,7 +1977,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_justify_content`](../document.lm2#L25637):**
+**Call shape [`css_computed_justify_content`](../document.lm2#L25636):**
 
 ```lm2
 document.css\libcss\css_computed_justify_content(input_style)
@@ -1985,7 +1985,7 @@ document.css\libcss\css_computed_justify_content(input_style)
 
 **C implementation:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1243)
 
-Source: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2009,7 +2009,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_left`](../document.lm2#L24751):**
+**Call shape [`css_computed_left`](../document.lm2#L24750):**
 
 ```lm2
 document.css\libcss\css_computed_left(input_style input_length input_unit)
@@ -2017,7 +2017,7 @@ document.css\libcss\css_computed_left(input_style input_length input_unit)
 
 **C implementation:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-598)
 
-Source: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2043,7 +2043,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_letter_spacing`](../document.lm2#L24761):**
+**Call shape [`css_computed_letter_spacing`](../document.lm2#L24760):**
 
 ```lm2
 document.css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -2051,7 +2051,7 @@ document.css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 **C implementation:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-339)
 
-Source: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2075,7 +2075,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_line_height`](../document.lm2#L24769):**
+**Call shape [`css_computed_line_height`](../document.lm2#L24768):**
 
 ```lm2
 document.css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -2083,7 +2083,7 @@ document.css\libcss\css_computed_line_height(input_style input_length input_unit
 
 **C implementation:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-682)
 
-Source: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2106,7 +2106,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_image`](../document.lm2#L25063):**
+**Call shape [`css_computed_list_style_image`](../document.lm2#L25062):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_image(input_style input_url)
@@ -2114,7 +2114,7 @@ document.css\libcss\css_computed_list_style_image(input_style input_url)
 
 **C implementation:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-460)
 
-Source: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25050)
+Source: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25049)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2136,7 +2136,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_position`](../document.lm2#L25642):**
+**Call shape [`css_computed_list_style_position`](../document.lm2#L25641):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_position(input_style)
@@ -2144,7 +2144,7 @@ document.css\libcss\css_computed_list_style_position(input_style)
 
 **C implementation:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1163)
 
-Source: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2166,7 +2166,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_type`](../document.lm2#L25647):**
+**Call shape [`css_computed_list_style_type`](../document.lm2#L25646):**
 
 ```lm2
 document.css\libcss\css_computed_list_style_type(input_style)
@@ -2174,7 +2174,7 @@ document.css\libcss\css_computed_list_style_type(input_style)
 
 **C implementation:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1138)
 
-Source: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2198,7 +2198,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_bottom`](../document.lm2#L24777):**
+**Call shape [`css_computed_margin_bottom`](../document.lm2#L24776):**
 
 ```lm2
 document.css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2206,7 +2206,7 @@ document.css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 **C implementation:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-712)
 
-Source: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2230,7 +2230,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_left`](../document.lm2#L24785):**
+**Call shape [`css_computed_margin_left`](../document.lm2#L24784):**
 
 ```lm2
 document.css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2238,7 +2238,7 @@ document.css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 **C implementation:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-718)
 
-Source: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2262,7 +2262,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_right`](../document.lm2#L24793):**
+**Call shape [`css_computed_margin_right`](../document.lm2#L24792):**
 
 ```lm2
 document.css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2270,7 +2270,7 @@ document.css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 **C implementation:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-706)
 
-Source: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2294,7 +2294,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_top`](../document.lm2#L24801):**
+**Call shape [`css_computed_margin_top`](../document.lm2#L24800):**
 
 ```lm2
 document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2302,7 +2302,7 @@ document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-700)
 
-Source: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2326,7 +2326,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_height`](../document.lm2#L24809):**
+**Call shape [`css_computed_max_height`](../document.lm2#L24808):**
 
 ```lm2
 document.css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2334,7 +2334,7 @@ document.css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-744)
 
-Source: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2358,7 +2358,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_width`](../document.lm2#L24817):**
+**Call shape [`css_computed_max_width`](../document.lm2#L24816):**
 
 ```lm2
 document.css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2366,7 +2366,7 @@ document.css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-750)
 
-Source: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2390,7 +2390,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_height`](../document.lm2#L24825):**
+**Call shape [`css_computed_min_height`](../document.lm2#L24824):**
 
 ```lm2
 document.css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2398,7 +2398,7 @@ document.css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-844)
 
-Source: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2422,7 +2422,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_width`](../document.lm2#L24833):**
+**Call shape [`css_computed_min_width`](../document.lm2#L24832):**
 
 ```lm2
 document.css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2430,7 +2430,7 @@ document.css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-863)
 
-Source: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2453,7 +2453,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_opacity`](../document.lm2#L24640):**
+**Call shape [`css_computed_opacity`](../document.lm2#L24639):**
 
 ```lm2
 document.css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2461,7 +2461,7 @@ document.css\libcss\css_computed_opacity(input_style input_opacity)
 
 **C implementation:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-931)
 
-Source: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24633)
+Source: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24632)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2484,7 +2484,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_order`](../document.lm2#L24979):**
+**Call shape [`css_computed_order`](../document.lm2#L24978):**
 
 ```lm2
 document.css\libcss\css_computed_order(input_style input_order)
@@ -2492,7 +2492,7 @@ document.css\libcss\css_computed_order(input_style input_order)
 
 **C implementation:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1248)
 
-Source: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:24972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24972)
+Source: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:24971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24971)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2515,7 +2515,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_orphans`](../document.lm2#L24990):**
+**Call shape [`css_computed_orphans`](../document.lm2#L24989):**
 
 ```lm2
 document.css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2523,7 +2523,7 @@ document.css\libcss\css_computed_orphans(input_style input_orphans)
 
 **C implementation:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1188)
 
-Source: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:24983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24983)
+Source: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:24982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24982)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2546,7 +2546,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_color`](../document.lm2#L24588):**
+**Call shape [`css_computed_outline_color`](../document.lm2#L24587):**
 
 ```lm2
 document.css\libcss\css_computed_outline_color(input_style input_color)
@@ -2554,7 +2554,7 @@ document.css\libcss\css_computed_outline_color(input_style input_color)
 
 **C implementation:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-345)
 
-Source: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24539)
+Source: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24538)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2576,7 +2576,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_style`](../document.lm2#L25652):**
+**Call shape [`css_computed_outline_style`](../document.lm2#L25651):**
 
 ```lm2
 document.css\libcss\css_computed_outline_style(input_style)
@@ -2584,7 +2584,7 @@ document.css\libcss\css_computed_outline_style(input_style)
 
 **C implementation:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1143)
 
-Source: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2608,7 +2608,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_width`](../document.lm2#L24841):**
+**Call shape [`css_computed_outline_width`](../document.lm2#L24840):**
 
 ```lm2
 document.css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2616,7 +2616,7 @@ document.css\libcss\css_computed_outline_width(input_style input_length input_un
 
 **C implementation:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-351)
 
-Source: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2638,7 +2638,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_x`](../document.lm2#L25657):**
+**Call shape [`css_computed_overflow_x`](../document.lm2#L25656):**
 
 ```lm2
 document.css\libcss\css_computed_overflow_x(input_style)
@@ -2646,7 +2646,7 @@ document.css\libcss\css_computed_overflow_x(input_style)
 
 **C implementation:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-916)
 
-Source: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2668,7 +2668,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_y`](../document.lm2#L25662):**
+**Call shape [`css_computed_overflow_y`](../document.lm2#L25661):**
 
 ```lm2
 document.css\libcss\css_computed_overflow_y(input_style)
@@ -2676,7 +2676,7 @@ document.css\libcss\css_computed_overflow_y(input_style)
 
 **C implementation:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-921)
 
-Source: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2700,7 +2700,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_bottom`](../document.lm2#L24849):**
+**Call shape [`css_computed_padding_bottom`](../document.lm2#L24848):**
 
 ```lm2
 document.css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2708,7 +2708,7 @@ document.css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 **C implementation:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-904)
 
-Source: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2732,7 +2732,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_left`](../document.lm2#L24857):**
+**Call shape [`css_computed_padding_left`](../document.lm2#L24856):**
 
 ```lm2
 document.css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2740,7 +2740,7 @@ document.css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 **C implementation:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-910)
 
-Source: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2764,7 +2764,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_right`](../document.lm2#L24865):**
+**Call shape [`css_computed_padding_right`](../document.lm2#L24864):**
 
 ```lm2
 document.css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2772,7 +2772,7 @@ document.css\libcss\css_computed_padding_right(input_style input_length input_un
 
 **C implementation:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-898)
 
-Source: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2796,7 +2796,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_top`](../document.lm2#L24873):**
+**Call shape [`css_computed_padding_top`](../document.lm2#L24872):**
 
 ```lm2
 document.css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2804,7 +2804,7 @@ document.css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 **C implementation:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-892)
 
-Source: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2826,7 +2826,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_after`](../document.lm2#L25667):**
+**Call shape [`css_computed_page_break_after`](../document.lm2#L25666):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_after(input_style)
@@ -2834,7 +2834,7 @@ document.css\libcss\css_computed_page_break_after(input_style)
 
 **C implementation:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1173)
 
-Source: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2856,7 +2856,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_before`](../document.lm2#L25672):**
+**Call shape [`css_computed_page_break_before`](../document.lm2#L25671):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_before(input_style)
@@ -2864,7 +2864,7 @@ document.css\libcss\css_computed_page_break_before(input_style)
 
 **C implementation:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1178)
 
-Source: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2886,7 +2886,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_inside`](../document.lm2#L25677):**
+**Call shape [`css_computed_page_break_inside`](../document.lm2#L25676):**
 
 ```lm2
 document.css\libcss\css_computed_page_break_inside(input_style)
@@ -2894,7 +2894,7 @@ document.css\libcss\css_computed_page_break_inside(input_style)
 
 **C implementation:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1183)
 
-Source: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2916,7 +2916,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_position`](../document.lm2#L25682):**
+**Call shape [`css_computed_position`](../document.lm2#L25681):**
 
 ```lm2
 document.css\libcss\css_computed_position(input_style)
@@ -2924,7 +2924,7 @@ document.css\libcss\css_computed_position(input_style)
 
 **C implementation:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-926)
 
-Source: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2947,7 +2947,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_quotes`](../document.lm2#L25087):**
+**Call shape [`css_computed_quotes`](../document.lm2#L25086):**
 
 ```lm2
 document.css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2955,7 +2955,7 @@ document.css\libcss\css_computed_quotes(input_style input_quotes)
 
 **C implementation:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-466)
 
-Source: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25079)
+Source: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25078)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -2979,7 +2979,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_right`](../document.lm2#L24880):**
+**Call shape [`css_computed_right`](../document.lm2#L24879):**
 
 ```lm2
 document.css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2987,7 +2987,7 @@ document.css\libcss\css_computed_right(input_style input_length input_unit)
 
 **C implementation:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-511)
 
-Source: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3011,7 +3011,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_row_gap`](../document.lm2#L24887):**
+**Call shape [`css_computed_row_gap`](../document.lm2#L24886):**
 
 ```lm2
 document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -3019,7 +3019,7 @@ document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1004)
 
-Source: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3042,7 +3042,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24651):**
+**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24650):**
 
 ```lm2
 document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -3050,7 +3050,7 @@ document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 **C implementation:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-943)
 
-Source: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24644)
+Source: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24643)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3077,7 +3077,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_computed_style_compose`](../document.lm2#L24445):**
+**Call shape [`css_computed_style_compose`](../document.lm2#L24444):**
 
 ```lm2
 document.css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -3092,7 +3092,7 @@ pre: `parent` is a fully composed style (thus has no inherited properties)
 
 **C implementation:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-296)
 
-Source: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24432) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283)
+Source: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24431) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3116,7 +3116,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_computed_style_destroy`](../document.lm2#L25778):**
+**Call shape [`css_computed_style_destroy`](../document.lm2#L25777):**
 
 ```lm2
 document.css\libcss\css_computed_style_destroy(input_style)
@@ -3124,7 +3124,7 @@ document.css\libcss\css_computed_style_destroy(input_style)
 
 **C implementation:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-107)
 
-Source: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:25771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25771)
+Source: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:25770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25770)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3146,7 +3146,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_table_layout`](../document.lm2#L25687):**
+**Call shape [`css_computed_table_layout`](../document.lm2#L25686):**
 
 ```lm2
 document.css\libcss\css_computed_table_layout(input_style)
@@ -3154,7 +3154,7 @@ document.css\libcss\css_computed_table_layout(input_style)
 
 **C implementation:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1148)
 
-Source: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3176,7 +3176,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_align`](../document.lm2#L25692):**
+**Call shape [`css_computed_text_align`](../document.lm2#L25691):**
 
 ```lm2
 document.css\libcss\css_computed_text_align(input_style)
@@ -3184,7 +3184,7 @@ document.css\libcss\css_computed_text_align(input_style)
 
 **C implementation:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1168)
 
-Source: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3206,7 +3206,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_decoration`](../document.lm2#L25697):**
+**Call shape [`css_computed_text_decoration`](../document.lm2#L25696):**
 
 ```lm2
 document.css\libcss\css_computed_text_decoration(input_style)
@@ -3214,7 +3214,7 @@ document.css\libcss\css_computed_text_decoration(input_style)
 
 **C implementation:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1102)
 
-Source: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3238,7 +3238,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_indent`](../document.lm2#L24895):**
+**Call shape [`css_computed_text_indent`](../document.lm2#L24894):**
 
 ```lm2
 document.css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3246,7 +3246,7 @@ document.css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 **C implementation:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-954)
 
-Source: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3268,7 +3268,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_transform`](../document.lm2#L25702):**
+**Call shape [`css_computed_text_transform`](../document.lm2#L25701):**
 
 ```lm2
 document.css\libcss\css_computed_text_transform(input_style)
@@ -3276,7 +3276,7 @@ document.css\libcss\css_computed_text_transform(input_style)
 
 **C implementation:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-949)
 
-Source: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3300,7 +3300,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_top`](../document.lm2#L24902):**
+**Call shape [`css_computed_top`](../document.lm2#L24901):**
 
 ```lm2
 document.css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3308,7 +3308,7 @@ document.css\libcss\css_computed_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-472)
 
-Source: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3330,7 +3330,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_unicode_bidi`](../document.lm2#L25707):**
+**Call shape [`css_computed_unicode_bidi`](../document.lm2#L25706):**
 
 ```lm2
 document.css\libcss\css_computed_unicode_bidi(input_style)
@@ -3338,7 +3338,7 @@ document.css\libcss\css_computed_unicode_bidi(input_style)
 
 **C implementation:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1153)
 
-Source: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3362,7 +3362,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_vertical_align`](../document.lm2#L24910):**
+**Call shape [`css_computed_vertical_align`](../document.lm2#L24909):**
 
 ```lm2
 document.css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3370,7 +3370,7 @@ document.css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 **C implementation:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-412)
 
-Source: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3392,7 +3392,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_visibility`](../document.lm2#L25712):**
+**Call shape [`css_computed_visibility`](../document.lm2#L25711):**
 
 ```lm2
 document.css\libcss\css_computed_visibility(input_style)
@@ -3412,7 +3412,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [computed.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1158)
 
-Source: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3434,7 +3434,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_white_space`](../document.lm2#L25717):**
+**Call shape [`css_computed_white_space`](../document.lm2#L25716):**
 
 ```lm2
 document.css\libcss\css_computed_white_space(input_style)
@@ -3442,7 +3442,7 @@ document.css\libcss\css_computed_white_space(input_style)
 
 **C implementation:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-960)
 
-Source: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3465,7 +3465,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_widows`](../document.lm2#L25001):**
+**Call shape [`css_computed_widows`](../document.lm2#L25000):**
 
 ```lm2
 document.css\libcss\css_computed_widows(input_style input_widows)
@@ -3473,7 +3473,7 @@ document.css\libcss\css_computed_widows(input_style input_widows)
 
 **C implementation:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1194)
 
-Source: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:24994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24994)
+Source: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:24993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24993)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3497,7 +3497,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_width`](../document.lm2#L24917):**
+**Call shape [`css_computed_width`](../document.lm2#L24916):**
 
 ```lm2
 document.css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3505,7 +3505,7 @@ document.css\libcss\css_computed_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-807)
 
-Source: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3532,7 +3532,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 **Result:** CSS_WIDTH_SET or CSS_WIDTH_AUTO.
 
-**Call shape [`css_computed_width_px`](../document.lm2#L24534):**
+**Call shape [`css_computed_width_px`](../document.lm2#L24533):**
 
 ```lm2
 document.css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3563,7 +3563,7 @@ This will resolve `calc()` expressions to used values.
 
 **C implementation:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-756)
 
-Source: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-282) · [LMX adapter: document.lm2:24521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24521) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24521)
+Source: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-282) · [LMX adapter: document.lm2:24520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24520) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24520)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3587,7 +3587,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_word_spacing`](../document.lm2#L24925):**
+**Call shape [`css_computed_word_spacing`](../document.lm2#L24924):**
 
 ```lm2
 document.css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3595,7 +3595,7 @@ document.css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 **C implementation:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-371)
 
-Source: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24656)
+Source: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24655)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3617,7 +3617,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_writing_mode`](../document.lm2#L25722):**
+**Call shape [`css_computed_writing_mode`](../document.lm2#L25721):**
 
 ```lm2
 document.css\libcss\css_computed_writing_mode(input_style)
@@ -3625,7 +3625,7 @@ document.css\libcss\css_computed_writing_mode(input_style)
 
 **C implementation:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-377)
 
-Source: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25492)
+Source: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25491)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3648,7 +3648,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_z_index`](../document.lm2#L25012):**
+**Call shape [`css_computed_z_index`](../document.lm2#L25011):**
 
 ```lm2
 document.css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3656,7 +3656,7 @@ document.css\libcss\css_computed_z_index(input_style input_z_index)
 
 **C implementation:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-694)
 
-Source: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25005)
+Source: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25004)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3679,15 +3679,15 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_divide_fixed`](../document.lm2#L24371):**
+**Call shape [`css_divide_fixed`](../document.lm2#L24370):**
 
 ```lm2
 document.css\libcss\css_divide_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
-Source: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+Source: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3711,7 +3711,7 @@ const char * css_error_to_string ( css_error error )
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`css_error_to_string`](../document.lm2#L24415):**
+**Call shape [`css_error_to_string`](../document.lm2#L24414):**
 
 ```lm2
 document.css\libcss\css_error_to_string(input_error)
@@ -3726,7 +3726,7 @@ Convert a LibCSS error code to a string
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-32) · [LMX adapter: document.lm2:24408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24408) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-33) · [LMX adapter: document.lm2:24408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24408)
+Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-32) · [LMX adapter: document.lm2:24407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24407) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-33) · [LMX adapter: document.lm2:24407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24407)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3748,15 +3748,15 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_float_to_fixed`](../document.lm2#L24393):**
+**Call shape [`css_float_to_fixed`](../document.lm2#L24392):**
 
 ```lm2
 document.css\libcss\css_float_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24388)
+**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24387)
 
-Source: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24388)
+Source: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24387)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3782,7 +3782,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_count_srcs`](../document.lm2#L25126):**
+**Call shape [`css_font_face_count_srcs`](../document.lm2#L25125):**
 
 ```lm2
 document.css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3802,7 +3802,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [font_face.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-152)
 
-Source: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-60) · [LMX adapter: document.lm2:25117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25117)
+Source: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-60) · [LMX adapter: document.lm2:25116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25116)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3826,7 +3826,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_style_e
 
-**Call shape [`css_font_face_font_style`](../document.lm2#L25735):**
+**Call shape [`css_font_face_font_style`](../document.lm2#L25734):**
 
 ```lm2
 document.css\libcss\css_font_face_font_style(input_font_face)
@@ -3834,7 +3834,7 @@ document.css\libcss\css_font_face_font_style(input_font_face)
 
 **C implementation:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-128)
 
-Source: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-72) · [LMX adapter: document.lm2:25727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25727) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122)
+Source: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-72) · [LMX adapter: document.lm2:25726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25726) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3858,7 +3858,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_weight_e
 
-**Call shape [`css_font_face_font_weight`](../document.lm2#L25743):**
+**Call shape [`css_font_face_font_weight`](../document.lm2#L25742):**
 
 ```lm2
 document.css\libcss\css_font_face_font_weight(input_font_face)
@@ -3866,7 +3866,7 @@ document.css\libcss\css_font_face_font_weight(input_font_face)
 
 **C implementation:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-139)
 
-Source: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-73) · [LMX adapter: document.lm2:25727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25727) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133)
+Source: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-73) · [LMX adapter: document.lm2:25726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25726) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3892,7 +3892,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_font_family`](../document.lm2#L25112):**
+**Call shape [`css_font_face_get_font_family`](../document.lm2#L25111):**
 
 ```lm2
 document.css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3900,7 +3900,7 @@ document.css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 **C implementation:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-111)
 
-Source: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-56) · [LMX adapter: document.lm2:25103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25103) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103)
+Source: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-56) · [LMX adapter: document.lm2:25102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25102) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3927,7 +3927,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_src`](../document.lm2#L25158):**
+**Call shape [`css_font_face_get_src`](../document.lm2#L25157):**
 
 ```lm2
 document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3935,7 +3935,7 @@ document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 **C implementation:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-171)
 
-Source: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-62) · [LMX adapter: document.lm2:25147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25147) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-177)
+Source: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-62) · [LMX adapter: document.lm2:25146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25146) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-177)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3959,7 +3959,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Result:** The format, if specified
 
-**Call shape [`css_font_face_src_format`](../document.lm2#L25755):**
+**Call shape [`css_font_face_src_format`](../document.lm2#L25754):**
 
 ```lm2
 document.css\libcss\css_font_face_src_format(input_src)
@@ -3967,7 +3967,7 @@ document.css\libcss\css_font_face_src_format(input_src)
 
 **C implementation:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-223)
 
-Source: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-70) · [LMX adapter: document.lm2:25748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25748)
+Source: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-70) · [LMX adapter: document.lm2:25747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25747)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -3993,7 +3993,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_src_get_location`](../document.lm2#L25142):**
+**Call shape [`css_font_face_src_get_location`](../document.lm2#L25141):**
 
 ```lm2
 document.css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -4010,7 +4010,7 @@ from css_font_face_src_format.
 
 **C implementation:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-194)
 
-Source: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-65) · [LMX adapter: document.lm2:25131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25131) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182)
+Source: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-65) · [LMX adapter: document.lm2:25130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25130) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4034,7 +4034,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Result:** The location type
 
-**Call shape [`css_font_face_src_location_type`](../document.lm2#L25766):**
+**Call shape [`css_font_face_src_location_type`](../document.lm2#L25765):**
 
 ```lm2
 document.css\libcss\css_font_face_src_location_type(input_src)
@@ -4042,7 +4042,7 @@ document.css\libcss\css_font_face_src_location_type(input_src)
 
 **C implementation:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-211)
 
-Source: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-68) · [LMX adapter: document.lm2:25759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25759)
+Source: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-68) · [LMX adapter: document.lm2:25758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25758)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4064,15 +4064,15 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_int_to_fixed`](../document.lm2#L24403):**
+**Call shape [`css_int_to_fixed`](../document.lm2#L24402):**
 
 ```lm2
 document.css\libcss\css_int_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24398)
+**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24397)
 
-Source: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24398)
+Source: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24397)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4101,7 +4101,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Result:** CSS_OK on success, or appropriate error otherwise
 
-**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25341):**
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25340):**
 
 ```lm2
 document.css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -4132,7 +4132,7 @@ Exported function documented in public select.h header.
 
 **C implementation:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-184)
 
-Source: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-171) · [LMX adapter: document.lm2:25327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25327) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25327)
+Source: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-171) · [LMX adapter: document.lm2:25326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25326) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25326)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4155,15 +4155,15 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_multiply_fixed`](../document.lm2#L24377):**
+**Call shape [`css_multiply_fixed`](../document.lm2#L24376):**
 
 ```lm2
 document.css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
-Source: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+Source: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4187,7 +4187,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Result:** The value rounded to a whole number.
 
-**Call shape [`css_round_fixed`](../document.lm2#L24427):**
+**Call shape [`css_round_fixed`](../document.lm2#L24426):**
 
 ```lm2
 document.css\libcss\css_round_fixed(input_value)
@@ -4215,9 +4215,9 @@ Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 </details>
 
-**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24420)
+**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24419)
 
-Source: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-157) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24420) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24420)
+Source: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-157) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24419) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24419)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4244,7 +4244,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25254):**
+**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25253):**
 
 ```lm2
 document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -4252,7 +4252,7 @@ document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 **C implementation:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-309)
 
-Source: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25241)
+Source: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25240)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4277,7 +4277,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25306):**
+**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25305):**
 
 ```lm2
 document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -4285,7 +4285,7 @@ document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 **C implementation:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-428)
 
-Source: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25297)
+Source: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25296)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4309,7 +4309,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_ctx_create`](../document.lm2#L25858):**
+**Call shape [`css_select_ctx_create`](../document.lm2#L25857):**
 
 ```lm2
 document.css\libcss\css_select_ctx_create(input_result)
@@ -4329,7 +4329,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-240)
 
-Source: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:25851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25851)
+Source: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:25850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25850)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4353,7 +4353,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_destroy`](../document.lm2#L25790):**
+**Call shape [`css_select_ctx_destroy`](../document.lm2#L25789):**
 
 ```lm2
 document.css\libcss\css_select_ctx_destroy(input_ctx)
@@ -4361,7 +4361,7 @@ document.css\libcss\css_select_ctx_destroy(input_ctx)
 
 **C implementation:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-276)
 
-Source: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:25783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25783)
+Source: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:25782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25782)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4387,7 +4387,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25322):**
+**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25321):**
 
 ```lm2
 document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -4395,7 +4395,7 @@ document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 **C implementation:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-446)
 
-Source: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25311)
+Source: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25310)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4423,7 +4423,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25274):**
+**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25273):**
 
 ```lm2
 document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -4431,7 +4431,7 @@ document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 **C implementation:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-330)
 
-Source: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259)
+Source: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25258)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4456,7 +4456,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25236):**
+**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25235):**
 
 ```lm2
 document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4464,7 +4464,7 @@ document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 **C implementation:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-394)
 
-Source: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25227)
+Source: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25226)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4491,7 +4491,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_default_style`](../document.lm2#L25292):**
+**Call shape [`css_select_default_style`](../document.lm2#L25291):**
 
 ```lm2
 document.css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4499,7 +4499,7 @@ document.css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 **C implementation:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-507)
 
-Source: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25279)
+Source: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25278)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4527,7 +4527,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_font_faces`](../document.lm2#L25222):**
+**Call shape [`css_select_font_faces`](../document.lm2#L25221):**
 
 ```lm2
 document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4535,7 +4535,7 @@ document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 **C implementation:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1567)
 
-Source: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25207)
+Source: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25206)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4559,7 +4559,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L25802):**
+**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L25801):**
 
 ```lm2
 document.css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4579,7 +4579,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1676)
 
-Source: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:25795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25795)
+Source: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:25794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25794)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4603,7 +4603,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_results_destroy`](../document.lm2#L25814):**
+**Call shape [`css_select_results_destroy`](../document.lm2#L25813):**
 
 ```lm2
 document.css\libcss\css_select_results_destroy(input_results)
@@ -4611,7 +4611,7 @@ document.css\libcss\css_select_results_destroy(input_results)
 
 **C implementation:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1540)
 
-Source: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:25807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25807)
+Source: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25806)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4651,7 +4651,7 @@ This two-step approach to style computation is designed to allow
 the client to store the partially computed style and efficiently
 update the fully computed style for a node when layout changes.
 
-**Call shape [`css_select_style`](../document.lm2#L25202):**
+**Call shape [`css_select_style`](../document.lm2#L25201):**
 
 ```lm2
 document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4659,7 +4659,7 @@ document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 **C implementation:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1255)
 
-Source: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25177)
+Source: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25176)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4685,7 +4685,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_append_data`](../document.lm2#L25384):**
+**Call shape [`css_stylesheet_append_data`](../document.lm2#L25383):**
 
 ```lm2
 document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4693,7 +4693,7 @@ document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 **C implementation:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-314)
 
-Source: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25373)
+Source: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25372)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4711,31 +4711,31 @@ CssStylesheet:
     return: int
     run:
         text :[]char "h1 { color: red; font-size: 20px; }\0"
-        CssNative.Parameters: options
-        Standard\memset(@options, 0, sizeof(options))
+        netsurf_extra_libcss.Parameters: options
+        standard.memset(@options, 0, sizeof(options))
         sheet :@document.css\libcss\css_stylesheet
         context :@document.css\libcss\css_select_ctx
         size_t: before after
         count :uint32_t
-        options\params_version := CssNative.CSS_STYLESHEET_PARAMS_VERSION_1()
-        options\level := CssNative.CSS_LEVEL_21()
+        options\params_version := netsurf_extra_libcss.CSS_STYLESHEET_PARAMS_VERSION_1()
+        options\level := netsurf_extra_libcss.CSS_LEVEL_21()
         options\charset := "UTF-8"
         options\url := "fixture.css"
-        options\resolve := CssNative.resolveUrlCallback()
-        Standard\assert(document.css\css_stylesheet_create(@options, @sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_size(sheet, @before) = CssNative.CSS_OK())
-        status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
-        Standard\assert(status = CssNative.CSS_OK() || status = CssNative.CSS_NEEDDATA())
-        Standard\assert(document.css\css_stylesheet_data_done(sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_size(sheet, @after) = CssNative.CSS_OK() && after > before)
-        Standard\assert(document.css\css_select_ctx_create(@context) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_append_sheet(context, sheet, CssNative.CSS_ORIGIN_AUTHOR(), 0) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative.CSS_OK() && count = 1)
-        Standard\assert(document.css\css_select_ctx_remove_sheet(context, sheet) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative.CSS_OK() && count = 0)
-        Standard\assert(document.css\css_select_ctx_destroy(context) = CssNative.CSS_OK())
-        Standard\assert(document.css\css_stylesheet_destroy(sheet) = CssNative.CSS_OK())
-        Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
+        options\resolve := netsurf_extra_libcss.resolveUrlCallback()
+        standard.assert(document.css\css_stylesheet_create(@options, @sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_size(sheet, @before) = netsurf_extra_libcss.CSS_OK())
+        status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), standard.strlen(@text[0]))
+        standard.assert(status = netsurf_extra_libcss.CSS_OK() || status = netsurf_extra_libcss.CSS_NEEDDATA())
+        standard.assert(document.css\css_stylesheet_data_done(sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_size(sheet, @after) = netsurf_extra_libcss.CSS_OK() && after > before)
+        standard.assert(document.css\css_select_ctx_create(@context) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_append_sheet(context, sheet, netsurf_extra_libcss.CSS_ORIGIN_AUTHOR(), 0) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_count_sheets(context, @count) = netsurf_extra_libcss.CSS_OK() && count = 1)
+        standard.assert(document.css\css_select_ctx_remove_sheet(context, sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_select_ctx_count_sheets(context, @count) = netsurf_extra_libcss.CSS_OK() && count = 0)
+        standard.assert(document.css\css_select_ctx_destroy(context) = netsurf_extra_libcss.CSS_OK())
+        standard.assert(document.css\css_stylesheet_destroy(sheet) = netsurf_extra_libcss.CSS_OK())
+        standard.puts("CSS rule parsed; cascade sheet count: 1 -> 0")
         return: 0
 ```
 
@@ -4766,7 +4766,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 CSS_BADPARM on bad parameters,
 CSS_NOMEM on memory exhaustion
 
-**Call shape [`css_stylesheet_create`](../document.lm2#L25172):**
+**Call shape [`css_stylesheet_create`](../document.lm2#L25171):**
 
 ```lm2
 document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4774,7 +4774,7 @@ document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 **C implementation:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-128)
 
-Source: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25163)
+Source: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25162)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4800,7 +4800,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 CSS_IMPORTS_PENDING if there are imports pending,
 appropriate error otherwise
 
-**Call shape [`css_stylesheet_data_done`](../document.lm2#L25839):**
+**Call shape [`css_stylesheet_data_done`](../document.lm2#L25838):**
 
 ```lm2
 document.css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4808,7 +4808,7 @@ document.css\libcss\css_stylesheet_data_done(input_sheet)
 
 **C implementation:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-334)
 
-Source: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:25832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25832)
+Source: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:25831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25831)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4832,7 +4832,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_destroy`](../document.lm2#L25846):**
+**Call shape [`css_stylesheet_destroy`](../document.lm2#L25845):**
 
 ```lm2
 document.css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4840,7 +4840,7 @@ document.css\libcss\css_stylesheet_destroy(input_sheet)
 
 **C implementation:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-255)
 
-Source: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:25832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25832)
+Source: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:25831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25831)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4865,7 +4865,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25439):**
+**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25438):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4873,7 +4873,7 @@ document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-557)
 
-Source: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25430)
+Source: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25429)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4898,7 +4898,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25412):**
+**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25411):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4906,7 +4906,7 @@ document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 **C implementation:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-470)
 
-Source: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25403)
+Source: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25402)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4931,7 +4931,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_title`](../document.lm2#L25355):**
+**Call shape [`css_stylesheet_get_title`](../document.lm2#L25354):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4939,7 +4939,7 @@ document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 **C implementation:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-505)
 
-Source: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25346)
+Source: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25345)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -4964,7 +4964,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_url`](../document.lm2#L25368):**
+**Call shape [`css_stylesheet_get_url`](../document.lm2#L25367):**
 
 ```lm2
 document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4972,7 +4972,7 @@ document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 **C implementation:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-488)
 
-Source: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25359)
+Source: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25358)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5011,7 +5011,7 @@ process them as described above.
 If the client is unable to fetch an imported stylesheet, it must
 register an empty stylesheet with the parent in its place.
 
-**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25473):**
+**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25472):**
 
 ```lm2
 document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -5019,7 +5019,7 @@ document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 **C implementation:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-400)
 
-Source: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25457)
+Source: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25456)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5044,7 +5044,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25426):**
+**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25425):**
 
 ```lm2
 document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -5052,7 +5052,7 @@ document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 **C implementation:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-522)
 
-Source: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25417) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515)
+Source: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25416) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5081,7 +5081,7 @@ appropriate error otherwise.
 
 Ownership of the imported stylesheet is retained by the client.
 
-**Call shape [`css_stylesheet_register_import`](../document.lm2#L25828):**
+**Call shape [`css_stylesheet_register_import`](../document.lm2#L25827):**
 
 ```lm2
 document.css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -5089,7 +5089,7 @@ document.css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 **C implementation:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-437)
 
-Source: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:25819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25819)
+Source: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:25818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25818)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5114,7 +5114,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25398):**
+**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25397):**
 
 ```lm2
 document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -5122,7 +5122,7 @@ document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-574)
 
-Source: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25389)
+Source: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25388)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5147,7 +5147,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 **Result:** CSS_OK on success.
 
-**Call shape [`css_stylesheet_size`](../document.lm2#L25487):**
+**Call shape [`css_stylesheet_size`](../document.lm2#L25486):**
 
 ```lm2
 document.css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -5175,7 +5175,7 @@ or imported stylesheets.
 
 **C implementation:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-596)
 
-Source: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25478)
+Source: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25477)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5200,7 +5200,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25452):**
+**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25451):**
 
 ```lm2
 document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -5208,7 +5208,7 @@ document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 **C implementation:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-540)
 
-Source: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25443)
+Source: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25442)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5231,15 +5231,15 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_subtract_fixed`](../document.lm2#L24383):**
+**Call shape [`css_subtract_fixed`](../document.lm2#L24382):**
 
 ```lm2
 document.css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
-Source: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
+Source: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24358)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5264,15 +5264,15 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Result:** Length in device pixels.
 
-**Call shape [`css_unit_css2device_px`](../document.lm2#L24343):**
+**Call shape [`css_unit_css2device_px`](../document.lm2#L24342):**
 
 ```lm2
 document.css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24335)
+**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24334)
 
-Source: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-78) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24335) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24335)
+Source: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-78) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24334) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24334)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5297,15 +5297,15 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Result:** Length in css pixels.
 
-**Call shape [`css_unit_device2css_px`](../document.lm2#L24355):**
+**Call shape [`css_unit_device2css_px`](../document.lm2#L24354):**
 
 ```lm2
 document.css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24347)
+**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24346)
 
-Source: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-92) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24347) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24347)
+Source: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-92) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24346) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24346)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5332,7 +5332,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Result:** A length in points.
 
-**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24496):**
+**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24495):**
 
 ```lm2
 document.css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -5347,7 +5347,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-119)
 
-Source: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-106) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-115) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483)
+Source: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-106) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-115) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5374,7 +5374,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Result:** A length in CSS pixels.
 
-**Call shape [`css_unit_len2css_px`](../document.lm2#L24506):**
+**Call shape [`css_unit_len2css_px`](../document.lm2#L24505):**
 
 ```lm2
 document.css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -5389,7 +5389,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-338)
 
-Source: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-121) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-130) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483)
+Source: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-121) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-130) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -5416,7 +5416,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Result:** A length in device pixels.
 
-**Call shape [`css_unit_len2device_px`](../document.lm2#L24516):**
+**Call shape [`css_unit_len2device_px`](../document.lm2#L24515):**
 
 ```lm2
 document.css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -5431,6 +5431,6 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-358)
 
-Source: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-136) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-145) · [LMX adapter: document.lm2:24483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24483)
+Source: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-136) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-145) · [LMX adapter: document.lm2:24482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24482)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)

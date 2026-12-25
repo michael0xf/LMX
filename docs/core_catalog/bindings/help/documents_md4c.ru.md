@@ -82,7 +82,7 @@ if(ret != 0) {
 
 Текст Markdown поступает из указанного файла или со стандартного ввода. Лицензия примера — MIT.
 
-**Форма вызова [`md_html`](../document.lm2#L68106):**
+**Форма вызова [`md_html`](../document.lm2#L68105):**
 
 ```lm2
 document.markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -106,7 +106,7 @@ callback process_output() вызывается с фрагментами выв�
 
 **Реализация C:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
-Источник: [md4c-html.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [LMX adapter: document.lm2:68090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md4c-html.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [LMX adapter: document.lm2:68090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md2html.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmd4c%2Fmd2html%2Fmd2html.c&lang=ru#line-178)
+Источник: [md4c-html.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [LMX adapter: document.lm2:68089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68089) · [md4c-html.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [LMX adapter: document.lm2:68089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68089) · [md2html.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmd4c%2Fmd2html%2Fmd2html.c&lang=ru#line-178)
 
 [По теме: Как Markdown помогает писать связные документы](../../../../html/read.html?doc=html/reading/markdown.ru.md&lang=ru)
 
@@ -124,11 +124,11 @@ Md4CHtml:
     return: int
     run:
         markdown :[]char "Hello **world** & friends.\n\0"
-        Md4cNative.OutputBuffer: output
-        Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative.outputCallback(), @output, 0, 0) = 0)
-        Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
-        Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
+        documents_md4c.OutputBuffer: output
+        standard.memset(@output, 0, sizeof(output))
+        standard.assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) standard.strlen(@markdown[0])), documents_md4c.outputCallback(), @output, 0, 0) = 0)
+        standard.assert(standard.strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
+        standard.puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
         return: 0
 ```
 
@@ -159,7 +159,7 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`md_parse`](../document.lm2#L68126):**
+**Форма вызова [`md_parse`](../document.lm2#L68125):**
 
 ```lm2
 document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
@@ -191,6 +191,6 @@ document.markup\md4c\md_parse(@source[0] 6 @parser 0)
 
 **Реализация C:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 
-Источник: [md4c.c:7334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [LMX adapter: document.lm2:68111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111) · [md4c.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [LMX adapter: document.lm2:68111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
+Источник: [md4c.c:7334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [LMX adapter: document.lm2:68110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68110) · [md4c.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [LMX adapter: document.lm2:68110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68110)
 
 [По теме: Как Markdown помогает писать связные документы](../../../../html/read.html?doc=html/reading/markdown.ru.md&lang=ru)

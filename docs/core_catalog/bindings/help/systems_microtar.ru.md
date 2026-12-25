@@ -49,7 +49,7 @@ int mtar_close ( mtar_t * tar )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_close`](../archive.lm2#L8196):**
+**Форма вызова [`mtar_close`](../archive.lm2#L8195):**
 
 ```lm2
 archive.microtar\mtar_close(input_tar)
@@ -57,7 +57,7 @@ archive.microtar\mtar_close(input_tar)
 
 **Реализация C:** [microtar.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-211)
 
-Источник: [microtar.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-66) · [LMX adapter: archive.lm2:8191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8191)
+Источник: [microtar.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-66) · [LMX adapter: archive.lm2:8190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8190)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -79,7 +79,7 @@ int mtar_finalize ( mtar_t * tar )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_finalize`](../archive.lm2#L8201):**
+**Форма вызова [`mtar_finalize`](../archive.lm2#L8200):**
 
 ```lm2
 archive.microtar\mtar_finalize(input_tar)
@@ -87,7 +87,7 @@ archive.microtar\mtar_finalize(input_tar)
 
 **Реализация C:** [microtar.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-373)
 
-Источник: [microtar.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-79) · [LMX adapter: archive.lm2:8191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8191)
+Источник: [microtar.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-79) · [LMX adapter: archive.lm2:8190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8190)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -111,7 +111,7 @@ int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_find`](../archive.lm2#L8108):**
+**Форма вызова [`mtar_find`](../archive.lm2#L8107):**
 
 ```lm2
 archive.microtar\mtar_find(input_tar input_name input_h)
@@ -119,7 +119,7 @@ archive.microtar\mtar_find(input_tar input_name input_h)
 
 **Реализация C:** [microtar.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-244)
 
-Источник: [microtar.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-71) · [LMX adapter: archive.lm2:8099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8099)
+Источник: [microtar.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-71) · [LMX adapter: archive.lm2:8098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8098)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -141,7 +141,7 @@ int mtar_next ( mtar_t * tar )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_next`](../archive.lm2#L8206):**
+**Форма вызова [`mtar_next`](../archive.lm2#L8205):**
 
 ```lm2
 archive.microtar\mtar_next(input_tar)
@@ -149,7 +149,7 @@ archive.microtar\mtar_next(input_tar)
 
 **Реализация C:** [microtar.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-230)
 
-Источник: [microtar.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-70) · [LMX adapter: archive.lm2:8191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8191)
+Источник: [microtar.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-70) · [LMX adapter: archive.lm2:8190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8190)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -173,7 +173,7 @@ int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_open`](../archive.lm2#L8094):**
+**Форма вызова [`mtar_open`](../archive.lm2#L8093):**
 
 ```lm2
 archive.microtar\mtar_open(input_tar input_filename input_mode)
@@ -181,7 +181,7 @@ archive.microtar\mtar_open(input_tar input_filename input_mode)
 
 **Реализация C:** [microtar.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-177)
 
-Источник: [microtar.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-65) · [LMX adapter: archive.lm2:8086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8086)
+Источник: [microtar.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-65) · [LMX adapter: archive.lm2:8085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8085)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -202,20 +202,20 @@ MoreSystemsTarMember:
         header :archive.microtar\mtar_header_t
         text :[]char "milk, bread"
         restored :[12]char
-        Standard\memset(@restored[0] 0 12)
-        Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(header\size = 11)
-        Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
-        Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative.MTAR_ESUCCESS())
-        Standard\assert(Standard\remove("notes.tar") = 0)
-        Standard\puts("TAR: notes.txt contains 11 bytes")
+        standard.memset(@restored[0] 0 12)
+        standard.assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_finalize(@tar) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_close(@tar) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(header\size = 11)
+        standard.assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(standard.strcmp(@restored[0] @text[0]) = 0)
+        standard.assert(archive.microtar\mtar_close(@tar) = systems_microtar.MTAR_ESUCCESS())
+        standard.assert(standard.remove("notes.tar") = 0)
+        standard.puts("TAR: notes.txt contains 11 bytes")
         return: 0
 ```
 
@@ -243,7 +243,7 @@ int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_read_data`](../archive.lm2#L8150):**
+**Форма вызова [`mtar_read_data`](../archive.lm2#L8149):**
 
 ```lm2
 archive.microtar\mtar_read_data(input_tar input_ptr input_size)
@@ -251,7 +251,7 @@ archive.microtar\mtar_read_data(input_tar input_ptr input_size)
 
 **Реализация C:** [microtar.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-290)
 
-Источник: [microtar.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-73) · [LMX adapter: archive.lm2:8141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8141)
+Источник: [microtar.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-73) · [LMX adapter: archive.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8140)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_read_header`](../archive.lm2#L8174):**
+**Форма вызова [`mtar_read_header`](../archive.lm2#L8173):**
 
 ```lm2
 archive.microtar\mtar_read_header(input_tar input_h)
@@ -282,7 +282,7 @@ archive.microtar\mtar_read_header(input_tar input_h)
 
 **Реализация C:** [microtar.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-270)
 
-Источник: [microtar.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-72) · [LMX adapter: archive.lm2:8167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8167)
+Источник: [microtar.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-72) · [LMX adapter: archive.lm2:8166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8166)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -304,7 +304,7 @@ int mtar_rewind ( mtar_t * tar )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_rewind`](../archive.lm2#L8211):**
+**Форма вызова [`mtar_rewind`](../archive.lm2#L8210):**
 
 ```lm2
 archive.microtar\mtar_rewind(input_tar)
@@ -312,7 +312,7 @@ archive.microtar\mtar_rewind(input_tar)
 
 **Реализация C:** [microtar.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-223)
 
-Источник: [microtar.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-69) · [LMX adapter: archive.lm2:8191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8191)
+Источник: [microtar.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-69) · [LMX adapter: archive.lm2:8190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8190)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -335,7 +335,7 @@ int mtar_seek ( mtar_t * tar , unsigned pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_seek`](../archive.lm2#L8186):**
+**Форма вызова [`mtar_seek`](../archive.lm2#L8185):**
 
 ```lm2
 archive.microtar\mtar_seek(input_tar input_pos)
@@ -343,7 +343,7 @@ archive.microtar\mtar_seek(input_tar input_pos)
 
 **Реализация C:** [microtar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-216)
 
-Источник: [microtar.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-68) · [LMX adapter: archive.lm2:8179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8179)
+Источник: [microtar.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-68) · [LMX adapter: archive.lm2:8178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8178)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -365,7 +365,7 @@ const char * mtar_strerror ( int err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`mtar_strerror`](../archive.lm2#L8069):**
+**Форма вызова [`mtar_strerror`](../archive.lm2#L8068):**
 
 ```lm2
 archive.microtar\mtar_strerror(input_err)
@@ -373,7 +373,7 @@ archive.microtar\mtar_strerror(input_err)
 
 **Реализация C:** [microtar.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-140)
 
-Источник: [microtar.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-63) · [LMX adapter: archive.lm2:8064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8064)
+Источник: [microtar.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-63) · [LMX adapter: archive.lm2:8063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8063)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -397,7 +397,7 @@ int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_write_data`](../archive.lm2#L8136):**
+**Форма вызова [`mtar_write_data`](../archive.lm2#L8135):**
 
 ```lm2
 archive.microtar\mtar_write_data(input_tar input_data input_size)
@@ -405,7 +405,7 @@ archive.microtar\mtar_write_data(input_tar input_data input_size)
 
 **Реализация C:** [microtar.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-357)
 
-Источник: [microtar.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-78) · [LMX adapter: archive.lm2:8127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8127)
+Источник: [microtar.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-78) · [LMX adapter: archive.lm2:8126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8126)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -428,7 +428,7 @@ int mtar_write_dir_header ( mtar_t * tar , const char * name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_write_dir_header`](../archive.lm2#L8081):**
+**Форма вызова [`mtar_write_dir_header`](../archive.lm2#L8080):**
 
 ```lm2
 archive.microtar\mtar_write_dir_header(input_tar input_name)
@@ -436,7 +436,7 @@ archive.microtar\mtar_write_dir_header(input_tar input_name)
 
 **Реализация C:** [microtar.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-345)
 
-Источник: [microtar.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-77) · [LMX adapter: archive.lm2:8074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8074)
+Источник: [microtar.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-77) · [LMX adapter: archive.lm2:8073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8073)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -460,7 +460,7 @@ int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_write_file_header`](../archive.lm2#L8122):**
+**Форма вызова [`mtar_write_file_header`](../archive.lm2#L8121):**
 
 ```lm2
 archive.microtar\mtar_write_file_header(input_tar input_name input_size)
@@ -468,7 +468,7 @@ archive.microtar\mtar_write_file_header(input_tar input_name input_size)
 
 **Реализация C:** [microtar.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-332)
 
-Источник: [microtar.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-76) · [LMX adapter: archive.lm2:8113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8113)
+Источник: [microtar.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-76) · [LMX adapter: archive.lm2:8112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8112)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -491,7 +491,7 @@ int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mtar_write_header`](../archive.lm2#L8162):**
+**Форма вызова [`mtar_write_header`](../archive.lm2#L8161):**
 
 ```lm2
 archive.microtar\mtar_write_header(input_tar input_h)
@@ -499,6 +499,6 @@ archive.microtar\mtar_write_header(input_tar input_h)
 
 **Реализация C:** [microtar.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-323)
 
-Источник: [microtar.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-75) · [LMX adapter: archive.lm2:8155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8155)
+Источник: [microtar.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.h&lang=ru#line-75) · [LMX adapter: archive.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8154)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)

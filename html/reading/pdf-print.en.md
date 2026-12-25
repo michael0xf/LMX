@@ -548,7 +548,7 @@ pdf and page are an initialized PDFGen document and page; label is the C string 
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdf)
 label :[]char "Moon\0"
-document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 documents_pdfgen.PDF_BLACK())
 ```
 
 Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream.
@@ -568,7 +568,7 @@ The fragment creates a 200×100 page and draws the line in PDF_BLACK.
 ```lmx
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())
 ```
 
 Both ends have `y = 40`, so the [line segment](../read.html?doc=html/operators/document-pdf.en.md&lang=en#purpose-drawing) is horizontal. Its length is `150 − 50 = 100` points, exactly half the page width. Each endpoint is 50 points from the nearer side of the page. The `2.0` argument sets the line thickness.

@@ -12,7 +12,7 @@ Streaming processing operates on a sequence of samples. A filter, synchronizer o
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4720) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4719) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 ## Operations by purpose
 
@@ -54,11 +54,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 | `_rxx` | Destination for the computed autocorrelation value. |
 | `_i`, `_v`, `_bit`, `num_bits` | Bit index, value to write or number of bits generated per step. |
 
-- [`audio.dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31240)
+- [`audio.dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31239)
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31240):**
+  **Call shape [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31239):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_create(input__window_size input__delay)
@@ -66,7 +66,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-56)
 
-  Source: [liquid.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3226) · [LMX adapter: audio.lm2:31233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31233) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:31233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31233)
+  Source: [liquid.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3226) · [LMX adapter: audio.lm2:31232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31232) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:31232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d55af417e4557818).
 
@@ -74,11 +74,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5317)
+- [`audio.dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5316)
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5317):**
+  **Call shape [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5316):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_destroy(input__q)
@@ -86,7 +86,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-81)
 
-  Source: [liquid.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3233) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311)
+  Source: [liquid.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3233) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b120c337118e6120).
 
@@ -94,11 +94,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10179)
+- [`audio.dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10178)
 
   Compute single auto-correlation output
 
-  **Call shape [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10179):**
+  **Call shape [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10178):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_execute(input__q input__rxx)
@@ -106,7 +106,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-149)
 
-  Source: [liquid.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3256) · [LMX adapter: audio.lm2:10171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10171) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10171)
+  Source: [liquid.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3256) · [LMX adapter: audio.lm2:10170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10170) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6524f7186e3b7eef).
 
@@ -114,11 +114,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10211)
+- [`audio.dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10210)
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10211):**
+  **Call shape [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10210):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_execute_block(input__q input__x input__n input__rxx)
@@ -126,7 +126,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-170)
 
-  Source: [liquid.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3262) · [LMX adapter: audio.lm2:10199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10199) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10199)
+  Source: [liquid.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3262) · [LMX adapter: audio.lm2:10198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10198) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_234b03e7d24bdb49).
 
@@ -134,11 +134,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5307)
+- [`audio.dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5306)
 
   return sum of squares of buffered samples
 
-  **Call shape [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5307):**
+  **Call shape [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5306):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_get_energy(input__q)
@@ -146,7 +146,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-187)
 
-  Source: [liquid.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3273) · [LMX adapter: audio.lm2:5301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5301) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5301)
+  Source: [liquid.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3273) · [LMX adapter: audio.lm2:5300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5300) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7067d3fce0a8a074).
 
@@ -154,11 +154,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5323)
+- [`audio.dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5322)
 
   Print auto-correlator parameters to stdout
 
-  **Call shape [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5323):**
+  **Call shape [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5322):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_print(input__q)
@@ -166,7 +166,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-112)
 
-  Source: [liquid.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3239) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311)
+  Source: [liquid.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3239) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c23cf02aca7f329d).
 
@@ -174,11 +174,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10166)
+- [`audio.dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10165)
 
   Push sample into auto-correlator object
 
-  **Call shape [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10166):**
+  **Call shape [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10165):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_push(input__q input__x)
@@ -186,7 +186,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-119)
 
-  Source: [liquid.h:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3242) · [LMX adapter: audio.lm2:10158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10158) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10158)
+  Source: [liquid.h:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3242) · [LMX adapter: audio.lm2:10157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10157) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed4bfcc20f5648b).
 
@@ -194,11 +194,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5329)
+- [`audio.dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5328)
 
   Reset auto-correlator object's internals
 
-  **Call shape [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5329):**
+  **Call shape [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5328):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_reset(input__q)
@@ -206,7 +206,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-96)
 
-  Source: [liquid.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3236) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5311)
+  Source: [liquid.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3236) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:5310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e5c39def9669700).
 
@@ -214,11 +214,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10194)
+- [`audio.dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10193)
 
   Write block of samples to auto-correlator object
 
-  **Call shape [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10194):**
+  **Call shape [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10193):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_cccf_write(input__q input__x input__n)
@@ -226,7 +226,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-138)
 
-  Source: [liquid.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3248) · [LMX adapter: audio.lm2:10184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10184) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10184)
+  Source: [liquid.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3248) · [LMX adapter: audio.lm2:10183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10183) · [liquid.h:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3276) · [LMX adapter: audio.lm2:10183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27b8b85d9de0d87c).
 
@@ -234,11 +234,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31251)
+- [`audio.dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31250)
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31251):**
+  **Call shape [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31250):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_create(input__window_size input__delay)
@@ -246,7 +246,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-56)
 
-  Source: [liquid.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3226) · [LMX adapter: audio.lm2:31244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31244) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:31244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31244)
+  Source: [liquid.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3226) · [LMX adapter: audio.lm2:31243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31243) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:31243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_00b0cd878bb9aab1).
 
@@ -254,11 +254,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5350)
+- [`audio.dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5349)
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5350):**
+  **Call shape [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5349):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_destroy(input__q)
@@ -266,7 +266,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-81)
 
-  Source: [liquid.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3233) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344)
+  Source: [liquid.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3233) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed3c43798e7a742).
 
@@ -274,11 +274,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10237)
+- [`audio.dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10236)
 
   Compute single auto-correlation output
 
-  **Call shape [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10237):**
+  **Call shape [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10236):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_execute(input__q input__rxx)
@@ -286,7 +286,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-149)
 
-  Source: [liquid.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3256) · [LMX adapter: audio.lm2:10229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10229) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10229)
+  Source: [liquid.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3256) · [LMX adapter: audio.lm2:10228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10228) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33eaee734354cb88).
 
@@ -294,11 +294,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10269)
+- [`audio.dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10268)
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10269):**
+  **Call shape [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10268):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_execute_block(input__q input__x input__n input__rxx)
@@ -306,7 +306,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-170)
 
-  Source: [liquid.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3262) · [LMX adapter: audio.lm2:10257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10257) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10257)
+  Source: [liquid.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3262) · [LMX adapter: audio.lm2:10256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10256) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0b72bf5697079140).
 
@@ -314,11 +314,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5340)
+- [`audio.dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5339)
 
   return sum of squares of buffered samples
 
-  **Call shape [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5340):**
+  **Call shape [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5339):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_get_energy(input__q)
@@ -326,7 +326,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-187)
 
-  Source: [liquid.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3273) · [LMX adapter: audio.lm2:5334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5334) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5334)
+  Source: [liquid.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3273) · [LMX adapter: audio.lm2:5333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5333) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bc5fc55847bba6e).
 
@@ -334,11 +334,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5356)
+- [`audio.dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5355)
 
   Print auto-correlator parameters to stdout
 
-  **Call shape [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5356):**
+  **Call shape [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5355):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_print(input__q)
@@ -346,7 +346,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-112)
 
-  Source: [liquid.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3239) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344)
+  Source: [liquid.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3239) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e44e108269145a5).
 
@@ -354,11 +354,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10224)
+- [`audio.dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10223)
 
   Push sample into auto-correlator object
 
-  **Call shape [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10224):**
+  **Call shape [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10223):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_push(input__q input__x)
@@ -366,7 +366,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-119)
 
-  Source: [liquid.h:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3242) · [LMX adapter: audio.lm2:10216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10216) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10216)
+  Source: [liquid.h:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3242) · [LMX adapter: audio.lm2:10215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10215) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3a5b9737394cfe9d).
 
@@ -374,11 +374,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5362)
+- [`audio.dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5361)
 
   Reset auto-correlator object's internals
 
-  **Call shape [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5362):**
+  **Call shape [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5361):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_reset(input__q)
@@ -386,7 +386,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-96)
 
-  Source: [liquid.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3236) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5344)
+  Source: [liquid.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3236) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:5343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9df71cbca23bbdac).
 
@@ -394,11 +394,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10252)
+- [`audio.dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10251)
 
   Write block of samples to auto-correlator object
 
-  **Call shape [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10252):**
+  **Call shape [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10251):**
 
   ```lm2
   audio.dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
@@ -406,7 +406,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [autocorr.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=en#line-138)
 
-  Source: [liquid.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3248) · [LMX adapter: audio.lm2:10242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10242) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10242)
+  Source: [liquid.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3248) · [LMX adapter: audio.lm2:10241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10241) · [liquid.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-3281) · [LMX adapter: audio.lm2:10241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83ac4a5f7a8d6fc4).
 
@@ -414,11 +414,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5528)
+- [`audio.dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5527)
 
   accumulate the 1's in a binary sequence
 
-  **Call shape [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5528):**
+  **Call shape [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5527):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_accumulate(input__bs)
@@ -426,7 +426,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-257)
 
-  Source: [bsequence.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-256) · [liquid.h:10609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10609) · [LMX adapter: audio.lm2:5521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5521)
+  Source: [bsequence.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-256) · [liquid.h:10609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10609) · [LMX adapter: audio.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1c554187fecd9f2).
 
@@ -434,11 +434,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5461)
+- [`audio.dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5460)
 
   compute the binary addition of two bit sequences
 
-  **Call shape [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5461):**
+  **Call shape [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5460):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_add(input__bs1 input__bs2 input__bs3)
@@ -446,7 +446,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-213)
 
-  Source: [bsequence.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-212) · [liquid.h:10603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10603) · [LMX adapter: audio.lm2:5450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5450)
+  Source: [bsequence.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-212) · [liquid.h:10603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10603) · [LMX adapter: audio.lm2:5449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4cfb909ca1d41ea).
 
@@ -454,11 +454,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5496)
+- [`audio.dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5495)
 
   circular shift (left)
 
-  **Call shape [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5496):**
+  **Call shape [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5495):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_circshift(input__bs)
@@ -466,7 +466,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-175)
 
-  Source: [bsequence.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-174) · [liquid.h:10597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10597) · [LMX adapter: audio.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5489)
+  Source: [bsequence.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-174) · [liquid.h:10597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10597) · [LMX adapter: audio.lm2:5488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d9c4bd6555d4662).
 
@@ -474,11 +474,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5485)
+- [`audio.dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5484)
 
   Correlate two binary sequences together
 
-  **Call shape [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5485):**
+  **Call shape [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5484):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
@@ -486,7 +486,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-186)
 
-  Source: [bsequence.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-185) · [liquid.h:10600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10600) · [LMX adapter: audio.lm2:5476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5476)
+  Source: [bsequence.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-185) · [liquid.h:10600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10600) · [LMX adapter: audio.lm2:5475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1cf2ae0af5169bd1).
 
@@ -494,11 +494,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31336)
+- [`audio.dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31335)
 
   Create a binary sequence of a specific length (number of bits)
 
-  **Call shape [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31336):**
+  **Call shape [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31335):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_create(input_num_bits)
@@ -513,7 +513,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-46)
 
-  Source: [bsequence.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-45) · [liquid.h:10577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10577) · [LMX adapter: audio.lm2:31330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31330)
+  Source: [bsequence.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-45) · [liquid.h:10577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10577) · [LMX adapter: audio.lm2:31329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2aca2d24ad77ce1).
 
@@ -521,11 +521,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5446)
+- [`audio.dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5445)
 
   Complementary codes
 
-  **Call shape [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5446):**
+  **Call shape [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5445):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
@@ -544,7 +544,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-293)
 
-  Source: [bsequence.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-291) · [liquid.h:10618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10618) · [LMX adapter: audio.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5439)
+  Source: [bsequence.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-291) · [liquid.h:10618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10618) · [LMX adapter: audio.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be62df859125b8d3).
 
@@ -552,11 +552,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5503)
+- [`audio.dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5502)
 
   Free memory in a binary sequence
 
-  **Call shape [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5503):**
+  **Call shape [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5502):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_destroy(input__bs)
@@ -564,7 +564,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-82)
 
-  Source: [bsequence.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-81) · [liquid.h:10580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10580) · [LMX adapter: audio.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5489)
+  Source: [bsequence.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-81) · [liquid.h:10580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10580) · [LMX adapter: audio.lm2:5488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4da9587544a653fa).
 
@@ -572,11 +572,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5535)
+- [`audio.dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5534)
 
   Gen length of binary sequence object (number of bits)
 
-  **Call shape [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5535):**
+  **Call shape [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5534):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_get_length(input__bs)
@@ -603,7 +603,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-269)
 
-  Source: [bsequence.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-268) · [liquid.h:10612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10612) · [LMX adapter: audio.lm2:5521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5521)
+  Source: [bsequence.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-268) · [liquid.h:10612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10612) · [LMX adapter: audio.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4c69b4b0a0cd079b).
 
@@ -611,11 +611,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10437)
+- [`audio.dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10436)
 
   Gen bit value of binary sequence indexed a particular bit
 
-  **Call shape [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10437):**
+  **Call shape [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10436):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_index(input__bs input__i)
@@ -630,7 +630,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-275)
 
-  Source: [bsequence.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-274) · [liquid.h:10615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10615) · [LMX adapter: audio.lm2:10428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10428)
+  Source: [bsequence.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-274) · [liquid.h:10615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10615) · [LMX adapter: audio.lm2:10427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2418e77c616362a1).
 
@@ -638,11 +638,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10410)
+- [`audio.dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10409)
 
   initialize sequence on external array
 
-  **Call shape [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10410):**
+  **Call shape [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10409):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_init(input__bs input__v)
@@ -650,7 +650,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-96)
 
-  Source: [bsequence.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-95) · [liquid.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10586) · [LMX adapter: audio.lm2:10401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10401)
+  Source: [bsequence.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-95) · [liquid.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10586) · [LMX adapter: audio.lm2:10400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_345b1fcda6e4e9b5).
 
@@ -658,11 +658,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10396)
+- [`audio.dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10395)
 
   Initialize a bsequence object on an msequence object
 
-  **Call shape [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10396):**
+  **Call shape [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10395):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
@@ -677,7 +677,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-201)
 
-  Source: [msequence.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-198) · [liquid.h:10701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10701) · [LMX adapter: audio.lm2:10388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10388)
+  Source: [msequence.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-198) · [liquid.h:10701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10701) · [LMX adapter: audio.lm2:10387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae8a9119ba2c2c25).
 
@@ -685,11 +685,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5472)
+- [`audio.dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5471)
 
   compute the binary multiplication of two bit sequences
 
-  **Call shape [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5472):**
+  **Call shape [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5471):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_mul(input__bs1 input__bs2 input__bs3)
@@ -697,7 +697,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-235)
 
-  Source: [bsequence.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-234) · [liquid.h:10606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10606) · [LMX adapter: audio.lm2:5450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5450)
+  Source: [bsequence.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-234) · [liquid.h:10606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10606) · [LMX adapter: audio.lm2:5449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb80916913c4eecd).
 
@@ -705,11 +705,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5510)
+- [`audio.dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5509)
 
   Print sequence to the screen
 
-  **Call shape [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5510):**
+  **Call shape [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5509):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_print(input__bs)
@@ -717,7 +717,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-117)
 
-  Source: [bsequence.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-116) · [liquid.h:10590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10590) · [LMX adapter: audio.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5489)
+  Source: [bsequence.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-116) · [liquid.h:10590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10590) · [LMX adapter: audio.lm2:5488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a942f614e417184).
 
@@ -725,11 +725,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10424)
+- [`audio.dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10423)
 
   Push bit into to back of a binary sequence
 
-  **Call shape [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10424):**
+  **Call shape [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10423):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_push(input__bs input__bit)
@@ -744,7 +744,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-147)
 
-  Source: [bsequence.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-146) · [liquid.h:10593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10593) · [LMX adapter: audio.lm2:10415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10415)
+  Source: [bsequence.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-146) · [liquid.h:10593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10593) · [LMX adapter: audio.lm2:10414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_872e375916b77270).
 
@@ -752,11 +752,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5517)
+- [`audio.dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5516)
 
   Clear binary sequence (set to 0's)
 
-  **Call shape [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5517):**
+  **Call shape [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5516):**
 
   ```lm2
   audio.dsp\liquid_dsp\bsequence_reset(input__bs)
@@ -764,7 +764,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [bsequence.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-89)
 
-  Source: [liquid.h:10583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10583) · [LMX adapter: audio.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5489) · [liquid.h:10584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10584) · [LMX adapter: audio.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5489)
+  Source: [liquid.h:10583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10583) · [LMX adapter: audio.lm2:5488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5488) · [liquid.h:10584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10584) · [LMX adapter: audio.lm2:5488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a50047106dfe1819).
 
@@ -772,11 +772,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26905)
+- [`audio.dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26904)
 
   Advance msequence on shift register, returning output bit
 
-  **Call shape [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26905):**
+  **Call shape [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26904):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_advance(input__ms)
@@ -791,7 +791,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-163)
 
-  Source: [msequence.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-162) · [liquid.h:10688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10688) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-162) · [liquid.h:10688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10688) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8d9f9b25fed9cc90).
 
@@ -799,11 +799,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26945)
+- [`audio.dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26944)
 
   Copy maximal-length sequence (m-sequence) object
 
-  **Call shape [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26945):**
+  **Call shape [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26944):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_copy(input_q_orig)
@@ -811,7 +811,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-75)
 
-  Source: [msequence.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-74) · [liquid.h:10673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10673) · [LMX adapter: audio.lm2:26939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26939)
+  Source: [msequence.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-74) · [liquid.h:10673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10673) · [LMX adapter: audio.lm2:26938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb072beb04219c47).
 
@@ -819,11 +819,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30748)
+- [`audio.dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30747)
 
   Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
 
-  **Call shape [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30748):**
+  **Call shape [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30747):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_create(input__m input__g input__a)
@@ -839,7 +839,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-51)
 
-  Source: [msequence.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-46) · [liquid.h:10664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10664) · [LMX adapter: audio.lm2:30740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30740)
+  Source: [msequence.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-46) · [liquid.h:10664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10664) · [LMX adapter: audio.lm2:30739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_edd1ed5da4836521).
 
@@ -847,11 +847,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30792)
+- [`audio.dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30791)
 
   Creates a default maximal-length sequence
 
-  **Call shape [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30792):**
+  **Call shape [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30791):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_create_default(input__m)
@@ -866,7 +866,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-105)
 
-  Source: [msequence.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-104) · [liquid.h:10679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10679) · [LMX adapter: audio.lm2:30785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30785)
+  Source: [msequence.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-104) · [liquid.h:10679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10679) · [LMX adapter: audio.lm2:30784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b96ab5786b33c45).
 
@@ -874,11 +874,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30504)
+- [`audio.dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30503)
 
   create a maximal-length sequence (m-sequence) object from a generator polynomial
 
-  **Call shape [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30504):**
+  **Call shape [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30503):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_create_genpoly(input__g)
@@ -886,7 +886,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-88)
 
-  Source: [msequence.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-87) · [liquid.h:10676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10676) · [LMX adapter: audio.lm2:30498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30498)
+  Source: [msequence.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-87) · [liquid.h:10676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10676) · [LMX adapter: audio.lm2:30497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ca85b03af5b2cc32).
 
@@ -894,11 +894,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26879)
+- [`audio.dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26878)
 
   Destroy an msequence object, freeing all internal memory
 
-  **Call shape [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26879):**
+  **Call shape [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26878):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_destroy(input__m)
@@ -913,7 +913,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-148)
 
-  Source: [msequence.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-147) · [liquid.h:10682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10682) · [LMX adapter: audio.lm2:26873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26873)
+  Source: [msequence.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-147) · [liquid.h:10682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10682) · [LMX adapter: audio.lm2:26872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8903546f590f25e0).
 
@@ -921,11 +921,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16855)
+- [`audio.dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16854)
 
   Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
 
-  **Call shape [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16855):**
+  **Call shape [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16854):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
@@ -940,7 +940,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-179)
 
-  Source: [msequence.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-176) · [liquid.h:10691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10691) · [LMX adapter: audio.lm2:16847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16847)
+  Source: [msequence.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-176) · [liquid.h:10691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10691) · [LMX adapter: audio.lm2:16846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16846)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60a99df51a6d3bcc).
 
@@ -948,11 +948,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30461)
+- [`audio.dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30460)
 
   Measure the period of a generator polynomial
 
-  **Call shape [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30461):**
+  **Call shape [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30460):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_genpoly_period(input__g)
@@ -967,7 +967,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-268)
 
-  Source: [msequence.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-267) · [liquid.h:10726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10726) · [LMX adapter: audio.lm2:30455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30455)
+  Source: [msequence.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-267) · [liquid.h:10726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10726) · [LMX adapter: audio.lm2:30454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5fccf46c449a3b08).
 
@@ -975,11 +975,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26911)
+- [`audio.dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26910)
 
   Get the generator polynomial, g
 
-  **Call shape [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26911):**
+  **Call shape [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26910):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_get_genpoly(input__ms)
@@ -994,7 +994,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-226)
 
-  Source: [msequence.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-225) · [liquid.h:10713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10713) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-225) · [liquid.h:10713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10713) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_570c540fcc44253b).
 
@@ -1002,11 +1002,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26917)
+- [`audio.dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26916)
 
   Get the length of the generator polynomial, g (m)
 
-  **Call shape [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26917):**
+  **Call shape [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26916):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
@@ -1021,7 +1021,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-214)
 
-  Source: [msequence.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-213) · [liquid.h:10707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10707) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-213) · [liquid.h:10707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10707) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4329d30780ada9e5).
 
@@ -1029,11 +1029,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26923)
+- [`audio.dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26922)
 
   Get the length of the sequence (n=2^m-1)
 
-  **Call shape [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26923):**
+  **Call shape [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26922):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_get_length(input__ms)
@@ -1048,7 +1048,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-220)
 
-  Source: [msequence.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-219) · [liquid.h:10710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10710) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-219) · [liquid.h:10710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10710) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f524f7873d76bcd2).
 
@@ -1056,11 +1056,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26929)
+- [`audio.dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26928)
 
   Get the internal state of the sequence
 
-  **Call shape [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26929):**
+  **Call shape [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26928):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_get_state(input__ms)
@@ -1075,7 +1075,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-232)
 
-  Source: [msequence.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-231) · [liquid.h:10716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10716) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-231) · [liquid.h:10716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10716) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2dd82ce96e4b584).
 
@@ -1083,11 +1083,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26935)
+- [`audio.dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26934)
 
   Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
 
-  **Call shape [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26935):**
+  **Call shape [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26934):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_measure_period(input__ms)
@@ -1102,7 +1102,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-249)
 
-  Source: [msequence.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-248) · [liquid.h:10723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10723) · [LMX adapter: audio.lm2:26899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26899)
+  Source: [msequence.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-248) · [liquid.h:10723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10723) · [LMX adapter: audio.lm2:26898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e96d58c59441ebd2).
 
@@ -1110,11 +1110,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26885)
+- [`audio.dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26884)
 
   Prints the sequence's internal state to the screen
 
-  **Call shape [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26885):**
+  **Call shape [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26884):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_print(input__m)
@@ -1129,7 +1129,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-155)
 
-  Source: [msequence.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-154) · [liquid.h:10685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10685) · [LMX adapter: audio.lm2:26873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26873)
+  Source: [msequence.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-154) · [liquid.h:10685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10685) · [LMX adapter: audio.lm2:26872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98f515fdcce012d6).
 
@@ -1137,11 +1137,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26895)
+- [`audio.dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26894)
 
   Reset msequence shift register to original state, typically '1'
 
-  **Call shape [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26895):**
+  **Call shape [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26894):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_reset(input__ms)
@@ -1156,7 +1156,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-192)
 
-  Source: [msequence.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-191) · [liquid.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10698) · [LMX adapter: audio.lm2:26889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26889)
+  Source: [msequence.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-191) · [liquid.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10698) · [LMX adapter: audio.lm2:26888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b415475fe461694).
 
@@ -1164,11 +1164,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16843)
+- [`audio.dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16842)
 
   Set the internal state of the sequence
 
-  **Call shape [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16843):**
+  **Call shape [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16842):**
 
   ```lm2
   audio.dsp\liquid_dsp\msequence_set_state(input__ms input__a)
@@ -1183,7 +1183,7 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   **C implementation:** [msequence.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-238)
 
-  Source: [msequence.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-237) · [liquid.h:10719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10719) · [LMX adapter: audio.lm2:16835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16835)
+  Source: [msequence.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-237) · [liquid.h:10719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10719) · [LMX adapter: audio.lm2:16834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16834)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f7936029a06b6e5).
 
@@ -1203,9 +1203,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_beta`, `_as`, `_t`, `_dt`, `_arg`, `_type` | Selected window parameters: shape, attenuation in dB or fractional offset; `_type` selects the window family. |
 | `_v`, `_n` | For a `window` object, samples being appended and their count; reading returns the current contiguous window region. |
 
-- [`audio.dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30552)
+- [`audio.dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30551)
 
-  **Call shape [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30552):**
+  **Call shape [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30551):**
 
   ```lm2
   audio.dsp\liquid_dsp\blackmanharris(input__i input__wlen)
@@ -1213,7 +1213,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-383)
 
-  Source: [liquid.h:7979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7979) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546) · [windows.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-383)
+  Source: [liquid.h:7979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7979) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545) · [windows.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb3a8fb5c02aba7f).
 
@@ -1221,9 +1221,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30558)
+- [`audio.dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30557)
 
-  **Call shape [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30558):**
+  **Call shape [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30557):**
 
   ```lm2
   audio.dsp\liquid_dsp\blackmanharris7(input__i input__wlen)
@@ -1231,7 +1231,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-386)
 
-  Source: [liquid.h:7980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7980) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546) · [windows.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-386)
+  Source: [liquid.h:7980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7980) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545) · [windows.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bf9eb5810615c0d).
 
@@ -1239,9 +1239,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30564)
+- [`audio.dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30563)
 
-  **Call shape [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L30564):**
+  **Call shape [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L30563):**
 
   ```lm2
   audio.dsp\liquid_dsp\flattop(input__i input__wlen)
@@ -1249,7 +1249,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-389)
 
-  Source: [liquid.h:7981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7981) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546) · [windows.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-389)
+  Source: [liquid.h:7981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7981) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545) · [windows.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d69d076b56c60874).
 
@@ -1257,9 +1257,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30576)
+- [`audio.dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30575)
 
-  **Call shape [`hann`](../../docs/core_catalog/bindings/audio.lm2#L30576):**
+  **Call shape [`hann`](../../docs/core_catalog/bindings/audio.lm2#L30575):**
 
   ```lm2
   audio.dsp\liquid_dsp\hann(input__i input__wlen)
@@ -1267,7 +1267,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-380)
 
-  Source: [liquid.h:7978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7978) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546) · [windows.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-380)
+  Source: [liquid.h:7978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7978) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545) · [windows.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8311e57dfc27fa6a).
 
@@ -1275,11 +1275,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25820)
+- [`audio.dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25819)
 
   shim to support legacy APIs (backwards compatible with 1.3.2)
 
-  **Call shape [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25820):**
+  **Call shape [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25819):**
 
   ```lm2
   audio.dsp\liquid_dsp\kaiser(input__i input__wlen input__beta input__dt)
@@ -1287,7 +1287,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-374)
 
-  Source: [windows.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-372) · [liquid.h:7975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7975) · [LMX adapter: audio.lm2:25809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25809)
+  Source: [windows.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-372) · [liquid.h:7975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7975) · [LMX adapter: audio.lm2:25808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e41c2983bac8fae).
 
@@ -1295,11 +1295,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8015)
+- [`audio.dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8014)
 
   returns the Kaiser window beta factor give the filter's target stop-band attenuation (As) [Vaidyanathan:1993]
 
-  **Call shape [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8015):**
+  **Call shape [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8014):**
 
   ```lm2
   audio.dsp\liquid_dsp\kaiser_beta_As(input__as)
@@ -1328,7 +1328,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [firdes.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-248)
 
-  Source: [firdes.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-245) · [liquid.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-2646) · [LMX adapter: audio.lm2:8009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8009)
+  Source: [firdes.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-245) · [liquid.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-2646) · [LMX adapter: audio.lm2:8008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_313e5472dee0cf67).
 
@@ -1336,9 +1336,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L25630)
+- [`audio.dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L25629)
 
-  **Call shape [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L25630):**
+  **Call shape [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L25629):**
 
   ```lm2
   audio.dsp\liquid_dsp\kbd(input__i input__wlen input__beta)
@@ -1346,7 +1346,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-398)
 
-  Source: [liquid.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7984) · [LMX adapter: audio.lm2:25622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25622) · [windows.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-398)
+  Source: [liquid.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7984) · [LMX adapter: audio.lm2:25621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25621) · [windows.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3dce0343f807f168).
 
@@ -1354,9 +1354,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24713)
+- [`audio.dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24712)
 
-  **Call shape [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24713):**
+  **Call shape [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24712):**
 
   ```lm2
   audio.dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
@@ -1364,7 +1364,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-401)
 
-  Source: [liquid.h:7985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7985) · [LMX adapter: audio.lm2:24704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24704) · [windows.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-401)
+  Source: [liquid.h:7985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7985) · [LMX adapter: audio.lm2:24703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24703) · [windows.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_005937bc3daca490).
 
@@ -1372,11 +1372,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30583)
+- [`audio.dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30582)
 
   Blackman-harris window
 
-  **Call shape [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30583):**
+  **Call shape [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30582):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
@@ -1391,7 +1391,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-262)
 
-  Source: [windows.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-261) · [liquid.h:7925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7925) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546)
+  Source: [windows.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-261) · [liquid.h:7925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7925) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7b89ee57c14b8326).
 
@@ -1399,11 +1399,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30590)
+- [`audio.dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30589)
 
   7th order Blackman-harris window
 
-  **Call shape [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30590):**
+  **Call shape [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30589):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
@@ -1418,7 +1418,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-283)
 
-  Source: [windows.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-282) · [liquid.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7931) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546)
+  Source: [windows.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-282) · [liquid.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7931) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e3018c00f2f56e4).
 
@@ -1426,11 +1426,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30597)
+- [`audio.dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30596)
 
   Flat-top window
 
-  **Call shape [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30597):**
+  **Call shape [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30596):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
@@ -1445,7 +1445,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-306)
 
-  Source: [windows.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-305) · [liquid.h:7937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7937) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546)
+  Source: [windows.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-305) · [liquid.h:7937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7937) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3ac2f5c0bd0fdbfa).
 
@@ -1453,11 +1453,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30611)
+- [`audio.dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30610)
 
   Hann window
 
-  **Call shape [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30611):**
+  **Call shape [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30610):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_hann(input__i input__wlen)
@@ -1472,7 +1472,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-247)
 
-  Source: [windows.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-246) · [liquid.h:7919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7919) · [LMX adapter: audio.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30546)
+  Source: [windows.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-246) · [liquid.h:7919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7919) · [LMX adapter: audio.lm2:30545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66ff91e28b43f5fa).
 
@@ -1480,11 +1480,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25638)
+- [`audio.dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25637)
 
   Kaiser window
 
-  **Call shape [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25638):**
+  **Call shape [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25637):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
@@ -1499,7 +1499,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-212)
 
-  Source: [windows.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-208) · [liquid.h:7905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7905) · [LMX adapter: audio.lm2:25622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25622)
+  Source: [windows.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-208) · [liquid.h:7905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7905) · [LMX adapter: audio.lm2:25621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_28ed69cd01c37fa4).
 
@@ -1507,11 +1507,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25646)
+- [`audio.dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25645)
 
   Kaiser-Bessel derived window (single sample)
 
-  **Call shape [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25646):**
+  **Call shape [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25645):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
@@ -1527,7 +1527,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-128)
 
-  Source: [windows.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-126) · [liquid.h:7959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7959) · [LMX adapter: audio.lm2:25622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25622)
+  Source: [windows.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-126) · [liquid.h:7959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7959) · [LMX adapter: audio.lm2:25621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ea969a4b633a897a).
 
@@ -1535,11 +1535,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24721)
+- [`audio.dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24720)
 
   Kaiser-Bessel derived window (full window)
 
-  **Call shape [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24721):**
+  **Call shape [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24720):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
@@ -1555,7 +1555,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-168)
 
-  Source: [windows.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-166) · [liquid.h:7967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7967) · [LMX adapter: audio.lm2:24704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24704)
+  Source: [windows.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-166) · [liquid.h:7967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7967) · [LMX adapter: audio.lm2:24703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce3d526a88122cc1).
 
@@ -1563,11 +1563,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30535)
+- [`audio.dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30534)
 
   raised-cosine tapering window
 
-  **Call shape [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30535):**
+  **Call shape [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30534):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
@@ -1582,7 +1582,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-351)
 
-  Source: [windows.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-347) · [liquid.h:7951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7951) · [LMX adapter: audio.lm2:30527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30527)
+  Source: [windows.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-347) · [liquid.h:7951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7951) · [LMX adapter: audio.lm2:30526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fe5ac896236178b).
 
@@ -1590,9 +1590,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30542)
+- [`audio.dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30541)
 
-  **Call shape [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30542):**
+  **Call shape [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30541):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_rcostaper_windowf(input__i input__wlen input__t)
@@ -1600,7 +1600,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-395)
 
-  Source: [liquid.h:7983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7983) · [LMX adapter: audio.lm2:30527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30527) · [windows.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-395)
+  Source: [liquid.h:7983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7983) · [LMX adapter: audio.lm2:30526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30526) · [windows.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a73a7a2079c2249d).
 
@@ -1608,11 +1608,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16674)
+- [`audio.dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16673)
 
   generic window function given type
 
-  **Call shape [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16674):**
+  **Call shape [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16673):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_windowf(input__type input__i input__wlen input__arg)
@@ -1620,7 +1620,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-104)
 
-  Source: [windows.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-99) · [liquid.h:7895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7895) · [LMX adapter: audio.lm2:16663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16663)
+  Source: [windows.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-99) · [liquid.h:7895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7895) · [LMX adapter: audio.lm2:16662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c16c9b23c32b919b).
 
@@ -1628,11 +1628,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31497)
+- [`audio.dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31496)
 
   Copy object including all internal objects and state
 
-  **Call shape [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31497):**
+  **Call shape [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31496):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_copy(input__q)
@@ -1640,7 +1640,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-111)
 
-  Source: [liquid.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1016) · [LMX adapter: audio.lm2:31491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31491) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31491)
+  Source: [liquid.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1016) · [LMX adapter: audio.lm2:31490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31490) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_465eb8ef106cadda).
 
@@ -1648,11 +1648,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30984)
+- [`audio.dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30983)
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30984):**
+  **Call shape [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30983):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_create(input__n)
@@ -1660,7 +1660,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-45)
 
-  Source: [liquid.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1000) · [LMX adapter: audio.lm2:30977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30977) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:30977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30977)
+  Source: [liquid.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1000) · [LMX adapter: audio.lm2:30976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30976) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:30976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d4c55e1092d3d54).
 
@@ -1668,11 +1668,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31507)
+- [`audio.dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31506)
 
   Print window object to stdout (with extra information)
 
-  **Call shape [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31507):**
+  **Call shape [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31506):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_debug_print(input__q)
@@ -1680,7 +1680,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-155)
 
-  Source: [liquid.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1025) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501)
+  Source: [liquid.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1025) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0f654a821973ae2).
 
@@ -1688,11 +1688,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31513)
+- [`audio.dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31512)
 
   Destroy window object, freeing all internally memory
 
-  **Call shape [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31513):**
+  **Call shape [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31512):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_destroy(input__q)
@@ -1700,7 +1700,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-129)
 
-  Source: [liquid.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1019) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501)
+  Source: [liquid.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1019) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5c9844e148632a8).
 
@@ -1708,11 +1708,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26593)
+- [`audio.dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26592)
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26593):**
+  **Call shape [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26592):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_index(input__q input__i input__v)
@@ -1720,7 +1720,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-203)
 
-  Source: [liquid.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1042) · [LMX adapter: audio.lm2:26581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26581) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26581)
+  Source: [liquid.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1042) · [LMX adapter: audio.lm2:26580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26580) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_107158e809a9f75b).
 
@@ -1728,11 +1728,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31519)
+- [`audio.dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31518)
 
   Print window object to stdout
 
-  **Call shape [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31519):**
+  **Call shape [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31518):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_print(input__q)
@@ -1740,7 +1740,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-140)
 
-  Source: [liquid.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1022) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501)
+  Source: [liquid.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1022) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59cb0ce8ea06dd1b).
 
@@ -1748,11 +1748,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26528)
+- [`audio.dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26527)
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26528):**
+  **Call shape [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26527):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_push(input__q input__v)
@@ -1760,7 +1760,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-219)
 
-  Source: [liquid.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1056) · [LMX adapter: audio.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26518) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26518)
+  Source: [liquid.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1056) · [LMX adapter: audio.lm2:26517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26517) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26517)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6f3374e4880e8eb).
 
@@ -1768,11 +1768,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26560)
+- [`audio.dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26559)
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26560):**
+  **Call shape [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26559):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_read(input__q input__v)
@@ -1780,7 +1780,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-192)
 
-  Source: [liquid.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1031) · [LMX adapter: audio.lm2:26549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26549) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26549)
+  Source: [liquid.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1031) · [LMX adapter: audio.lm2:26548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26548) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd69544e334406be).
 
@@ -1788,11 +1788,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26576)
+- [`audio.dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26575)
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26576):**
+  **Call shape [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26575):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_recreate(input__q input__n)
@@ -1800,7 +1800,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-77)
 
-  Source: [liquid.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1005) · [LMX adapter: audio.lm2:26565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26565) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26565)
+  Source: [liquid.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1005) · [LMX adapter: audio.lm2:26564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26564) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe0d37441b360750).
 
@@ -1808,11 +1808,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31525)
+- [`audio.dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31524)
 
   Reset window object (initialize to zeros)
 
-  **Call shape [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31525):**
+  **Call shape [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31524):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_reset(input__q)
@@ -1820,7 +1820,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-179)
 
-  Source: [liquid.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1028) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31501)
+  Source: [liquid.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1028) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb6c9513d35cef7a).
 
@@ -1828,11 +1828,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26544)
+- [`audio.dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26543)
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26544):**
+  **Call shape [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26543):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowcf_write(input__q input__v input__n)
@@ -1840,7 +1840,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-240)
 
-  Source: [liquid.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1065) · [LMX adapter: audio.lm2:26533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26533) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26533)
+  Source: [liquid.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1065) · [LMX adapter: audio.lm2:26532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26532) · [liquid.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1077) · [LMX adapter: audio.lm2:26532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7e1592a8081c4ce).
 
@@ -1848,11 +1848,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31536)
+- [`audio.dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31535)
 
   Copy object including all internal objects and state
 
-  **Call shape [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31536):**
+  **Call shape [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31535):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_copy(input__q)
@@ -1860,7 +1860,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-111)
 
-  Source: [liquid.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1016) · [LMX adapter: audio.lm2:31530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31530) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31530)
+  Source: [liquid.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1016) · [LMX adapter: audio.lm2:31529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31529) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f7307e5747981c38).
 
@@ -1868,11 +1868,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30995)
+- [`audio.dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30994)
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30995):**
+  **Call shape [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30994):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_create(input__n)
@@ -1880,7 +1880,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-45)
 
-  Source: [liquid.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1000) · [LMX adapter: audio.lm2:30988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30988) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:30988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30988)
+  Source: [liquid.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1000) · [LMX adapter: audio.lm2:30987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30987) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:30987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c253cdcfb146c30).
 
@@ -1888,11 +1888,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31546)
+- [`audio.dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31545)
 
   Print window object to stdout (with extra information)
 
-  **Call shape [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31546):**
+  **Call shape [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31545):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_debug_print(input__q)
@@ -1900,7 +1900,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-155)
 
-  Source: [liquid.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1025) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540)
+  Source: [liquid.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1025) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ada47e1d15eec0a1).
 
@@ -1908,11 +1908,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31552)
+- [`audio.dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31551)
 
   Destroy window object, freeing all internally memory
 
-  **Call shape [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31552):**
+  **Call shape [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31551):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_destroy(input__q)
@@ -1920,7 +1920,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-129)
 
-  Source: [liquid.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1019) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540)
+  Source: [liquid.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1019) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6390e58f362d99a1).
 
@@ -1928,11 +1928,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26673)
+- [`audio.dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26672)
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26673):**
+  **Call shape [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26672):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_index(input__q input__i input__v)
@@ -1940,7 +1940,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-203)
 
-  Source: [liquid.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1042) · [LMX adapter: audio.lm2:26661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26661) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26661)
+  Source: [liquid.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1042) · [LMX adapter: audio.lm2:26660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26660) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_493792db2ce4af84).
 
@@ -1948,11 +1948,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31558)
+- [`audio.dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31557)
 
   Print window object to stdout
 
-  **Call shape [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31558):**
+  **Call shape [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31557):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_print(input__q)
@@ -1960,7 +1960,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-140)
 
-  Source: [liquid.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1022) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540)
+  Source: [liquid.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1022) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a55d5aa1f273a090).
 
@@ -1968,11 +1968,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26608)
+- [`audio.dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26607)
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26608):**
+  **Call shape [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26607):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_push(input__q input__v)
@@ -1980,7 +1980,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-219)
 
-  Source: [liquid.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1056) · [LMX adapter: audio.lm2:26598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26598) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26598)
+  Source: [liquid.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1056) · [LMX adapter: audio.lm2:26597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26597) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_34b07a4ff4ddc440).
 
@@ -1988,11 +1988,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26640)
+- [`audio.dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26639)
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26640):**
+  **Call shape [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26639):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_read(input__q input__v)
@@ -2000,7 +2000,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-192)
 
-  Source: [liquid.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1031) · [LMX adapter: audio.lm2:26629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26629) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26629)
+  Source: [liquid.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1031) · [LMX adapter: audio.lm2:26628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26628) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_132c602f7695bac3).
 
@@ -2008,11 +2008,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26656)
+- [`audio.dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26655)
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26656):**
+  **Call shape [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26655):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_recreate(input__q input__n)
@@ -2020,7 +2020,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-77)
 
-  Source: [liquid.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1005) · [LMX adapter: audio.lm2:26645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26645) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26645)
+  Source: [liquid.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1005) · [LMX adapter: audio.lm2:26644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26644) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aeac64505bcaefac).
 
@@ -2028,11 +2028,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31564)
+- [`audio.dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31563)
 
   Reset window object (initialize to zeros)
 
-  **Call shape [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31564):**
+  **Call shape [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31563):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_reset(input__q)
@@ -2040,7 +2040,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-179)
 
-  Source: [liquid.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1028) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31540)
+  Source: [liquid.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1028) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:31539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94b8a8c999e12f17).
 
@@ -2048,11 +2048,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26624)
+- [`audio.dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26623)
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26624):**
+  **Call shape [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26623):**
 
   ```lm2
   audio.dsp\liquid_dsp\windowf_write(input__q input__v input__n)
@@ -2060,7 +2060,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [window.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=en#line-240)
 
-  Source: [liquid.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1065) · [LMX adapter: audio.lm2:26613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26613) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26613)
+  Source: [liquid.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1065) · [LMX adapter: audio.lm2:26612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26612) · [liquid.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1076) · [LMX adapter: audio.lm2:26612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8898e9e6d7be45d).
 
@@ -2078,11 +2078,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_x`, `_s` | In `execute_adc`, `_x` is the input sample and `_s` the output code; `execute_dac` reverses their roles. |
 | `_data`, `_audio`, `_audio_sample`, `_bit` | Data/audio sample or bit for the selected quantized-signal conversion. |
 
-- [`audio.dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24522)
+- [`audio.dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24521)
 
   Create cvsd object for encoding/decoding audio signal NOTE: _alpha must be in [0,1]
 
-  **Call shape [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24522):**
+  **Call shape [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24521):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
@@ -2098,7 +2098,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-59)
 
-  Source: [cvsd.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-54) · [liquid.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-846) · [LMX adapter: audio.lm2:24513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24513)
+  Source: [cvsd.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-54) · [liquid.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-846) · [LMX adapter: audio.lm2:24512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b44d065e87b4a16e).
 
@@ -2106,11 +2106,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10915)
+- [`audio.dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10914)
 
   Decode a single sample from input bit, returning the output sample value
 
-  **Call shape [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10915):**
+  **Call shape [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10914):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_decode(input__q input__bit)
@@ -2125,7 +2125,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-164)
 
-  Source: [cvsd.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-163) · [liquid.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-864) · [LMX adapter: audio.lm2:10907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10907)
+  Source: [cvsd.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-163) · [liquid.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-864) · [LMX adapter: audio.lm2:10906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10906)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a785fd842ae5a578).
 
@@ -2133,11 +2133,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10930)
+- [`audio.dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10929)
 
   Decode eight samples at a time
 
-  **Call shape [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10930):**
+  **Call shape [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10929):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
@@ -2152,7 +2152,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-218)
 
-  Source: [cvsd.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-217) · [liquid.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-875) · [LMX adapter: audio.lm2:10920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10920)
+  Source: [cvsd.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-217) · [liquid.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-875) · [LMX adapter: audio.lm2:10919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64b630ffb16e784b).
 
@@ -2160,11 +2160,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6083)
+- [`audio.dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6082)
 
   Destroy cvsd object, freeing all internal memory
 
-  **Call shape [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6083):**
+  **Call shape [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6082):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_destroy(input__q)
@@ -2179,7 +2179,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-99)
 
-  Source: [cvsd.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-98) · [liquid.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-855) · [LMX adapter: audio.lm2:6077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6077)
+  Source: [cvsd.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-98) · [liquid.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-855) · [LMX adapter: audio.lm2:6076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b0c728c7b968a08).
 
@@ -2187,11 +2187,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10887)
+- [`audio.dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10886)
 
   Encode a single sample, returning a single bit for encoding
 
-  **Call shape [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10887):**
+  **Call shape [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10886):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
@@ -2206,7 +2206,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-124)
 
-  Source: [cvsd.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-123) · [liquid.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-861) · [LMX adapter: audio.lm2:10879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10879)
+  Source: [cvsd.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-123) · [liquid.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-861) · [LMX adapter: audio.lm2:10878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aff1a61fdb8195de).
 
@@ -2214,11 +2214,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10902)
+- [`audio.dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10901)
 
   Encode eight samples at a time
 
-  **Call shape [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10902):**
+  **Call shape [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10901):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
@@ -2233,7 +2233,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-201)
 
-  Source: [cvsd.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-200) · [liquid.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-867) · [LMX adapter: audio.lm2:10892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10892)
+  Source: [cvsd.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-200) · [liquid.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-867) · [LMX adapter: audio.lm2:10891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae2e097d106efa5f).
 
@@ -2241,11 +2241,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6089)
+- [`audio.dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6088)
 
   Print cvsd object parameters to stdout
 
-  **Call shape [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6089):**
+  **Call shape [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6088):**
 
   ```lm2
   audio.dsp\liquid_dsp\cvsd_print(input__q)
@@ -2271,7 +2271,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [cvsd.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-113)
 
-  Source: [cvsd.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-112) · [liquid.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-858) · [LMX adapter: audio.lm2:6077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6077)
+  Source: [cvsd.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-112) · [liquid.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-858) · [LMX adapter: audio.lm2:6076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5138e99ac123546b).
 
@@ -2279,11 +2279,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14135)
+- [`audio.dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14134)
 
   float compress_alaw(float _x, float _a); float expand_alaw(float _x, float _a);
 
-  **Call shape [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14135):**
+  **Call shape [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14134):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
@@ -2300,7 +2300,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.inline.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=en#line-38)
 
-  Source: [quantizer.inline.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=en#line-36) · [liquid.h:10411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10411) · [LMX adapter: audio.lm2:14127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14127)
+  Source: [quantizer.inline.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=en#line-36) · [liquid.h:10411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10411) · [LMX adapter: audio.lm2:14126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_792b1eb71ed21003).
 
@@ -2308,9 +2308,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31229)
+- [`audio.dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31228)
 
-  **Call shape [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31229):**
+  **Call shape [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31228):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
@@ -2318,7 +2318,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.inline.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=en#line-68)
 
-  Source: [liquid.h:10416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10416) · [LMX adapter: audio.lm2:31223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31223)
+  Source: [liquid.h:10416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10416) · [LMX adapter: audio.lm2:31222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_78a28ca27cfd2593).
 
@@ -2326,11 +2326,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16324)
+- [`audio.dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16323)
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16324):**
+  **Call shape [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16323):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizercf_create(input__ctype input__range input__num_bits)
@@ -2338,7 +2338,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-40)
 
-  Source: [liquid.h:10438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10438) · [LMX adapter: audio.lm2:16314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16314) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:16314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16314)
+  Source: [liquid.h:10438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10438) · [LMX adapter: audio.lm2:16313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16313) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:16313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2bb665c353985e5).
 
@@ -2346,11 +2346,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28414)
+- [`audio.dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28413)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28414):**
+  **Call shape [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28413):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizercf_destroy(input__q)
@@ -2358,7 +2358,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-59)
 
-  Source: [liquid.h:10447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10447) · [LMX adapter: audio.lm2:28408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28408) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:28408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28408)
+  Source: [liquid.h:10447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10447) · [LMX adapter: audio.lm2:28407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28407) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:28407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad196a9c5e68be53).
 
@@ -2366,11 +2366,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18248)
+- [`audio.dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18247)
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18248):**
+  **Call shape [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18247):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizercf_execute_adc(input__q input__x input__s)
@@ -2378,7 +2378,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-82)
 
-  Source: [liquid.h:10454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10454) · [LMX adapter: audio.lm2:18238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18238) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:18238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18238)
+  Source: [liquid.h:10454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10454) · [LMX adapter: audio.lm2:18237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18237) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:18237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d8e4c27b4efff8e5).
 
@@ -2386,11 +2386,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18264)
+- [`audio.dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18263)
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18264):**
+  **Call shape [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18263):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizercf_execute_dac(input__q input__s input__x)
@@ -2398,7 +2398,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-93)
 
-  Source: [liquid.h:10463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10463) · [LMX adapter: audio.lm2:18253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18253) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:18253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18253)
+  Source: [liquid.h:10463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10463) · [LMX adapter: audio.lm2:18252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18252) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:18252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40b04d00627a0058).
 
@@ -2406,11 +2406,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28420)
+- [`audio.dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28419)
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28420):**
+  **Call shape [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28419):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizercf_print(input__q)
@@ -2418,7 +2418,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-66)
 
-  Source: [liquid.h:10450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10450) · [LMX adapter: audio.lm2:28408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28408) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:28408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28408)
+  Source: [liquid.h:10450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10450) · [LMX adapter: audio.lm2:28407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28407) · [liquid.h:10473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10473) · [LMX adapter: audio.lm2:28407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cf6c0486f243a75).
 
@@ -2426,11 +2426,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16338)
+- [`audio.dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16337)
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16338):**
+  **Call shape [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16337):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizerf_create(input__ctype input__range input__num_bits)
@@ -2438,7 +2438,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-40)
 
-  Source: [liquid.h:10438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10438) · [LMX adapter: audio.lm2:16328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16328) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:16328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16328)
+  Source: [liquid.h:10438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10438) · [LMX adapter: audio.lm2:16327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16327) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:16327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a7c180848f4fb88d).
 
@@ -2446,11 +2446,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28431)
+- [`audio.dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28430)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28431):**
+  **Call shape [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28430):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizerf_destroy(input__q)
@@ -2458,7 +2458,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-59)
 
-  Source: [liquid.h:10447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10447) · [LMX adapter: audio.lm2:28425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28425) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:28425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28425)
+  Source: [liquid.h:10447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10447) · [LMX adapter: audio.lm2:28424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28424) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:28424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dab0ec4179bf2509).
 
@@ -2466,11 +2466,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18279)
+- [`audio.dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18278)
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18279):**
+  **Call shape [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18278):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizerf_execute_adc(input__q input__x input__s)
@@ -2478,7 +2478,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-82)
 
-  Source: [liquid.h:10454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10454) · [LMX adapter: audio.lm2:18269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18269) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:18269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18269)
+  Source: [liquid.h:10454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10454) · [LMX adapter: audio.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18268) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ca7d321d948976e).
 
@@ -2486,11 +2486,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18295)
+- [`audio.dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18294)
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18295):**
+  **Call shape [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18294):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizerf_execute_dac(input__q input__s input__x)
@@ -2498,7 +2498,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-93)
 
-  Source: [liquid.h:10463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10463) · [LMX adapter: audio.lm2:18284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18284) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:18284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18284)
+  Source: [liquid.h:10463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10463) · [LMX adapter: audio.lm2:18283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18283) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:18283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9df16c71d21087d).
 
@@ -2506,11 +2506,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28437)
+- [`audio.dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28436)
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28437):**
+  **Call shape [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28436):**
 
   ```lm2
   audio.dsp\liquid_dsp\quantizerf_print(input__q)
@@ -2518,7 +2518,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [quantizer.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=en#line-66)
 
-  Source: [liquid.h:10450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10450) · [LMX adapter: audio.lm2:28425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28425) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:28425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28425)
+  Source: [liquid.h:10450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10450) · [LMX adapter: audio.lm2:28424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28424) · [liquid.h:10472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10472) · [LMX adapter: audio.lm2:28424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa0bcb9aaef519e5).
 
@@ -2536,11 +2536,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_size`, `_alignment`, `_p` | Allocation byte size, alignment and pointer being freed. |
 | `_code`, `_file`, `_line`, `_format`, `varargs` | Diagnostic code, source location and message format/arguments. |
 
-- [`audio.dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29206)
+- [`audio.dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29205)
 
   portable aligned memory allocation
 
-  **Call shape [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29206):**
+  **Call shape [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29205):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
@@ -2548,7 +2548,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [memory.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-43)
 
-  Source: [memory.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-40) · [liquid.h:10740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10740) · [LMX adapter: audio.lm2:29199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29199)
+  Source: [memory.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-40) · [liquid.h:10740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10740) · [LMX adapter: audio.lm2:29198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29fd1e2eec982197).
 
@@ -2556,11 +2556,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28448)
+- [`audio.dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28447)
 
   portable aligned free
 
-  **Call shape [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28448):**
+  **Call shape [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28447):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_aligned_free(input__p)
@@ -2568,7 +2568,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [memory.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-56)
 
-  Source: [memory.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-55) · [liquid.h:10745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10745) · [LMX adapter: audio.lm2:28442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28442)
+  Source: [memory.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-55) · [liquid.h:10745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10745) · [LMX adapter: audio.lm2:28441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04aa5d8e0cf8611b).
 
@@ -2576,11 +2576,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27496)
+- [`audio.dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27495)
 
   print build information
 
-  **Call shape [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27496):**
+  **Call shape [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27495):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_build_info_print()
@@ -2588,7 +2588,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [libliquid.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=en#line-99)
 
-  Source: [liquid.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-181) · [LMX adapter: audio.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27490) · [liquid.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-182) · [LMX adapter: audio.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27490)
+  Source: [liquid.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-181) · [LMX adapter: audio.lm2:27489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27489) · [liquid.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-182) · [LMX adapter: audio.lm2:27489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f548c4c9e6f2b416).
 
@@ -2628,11 +2628,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9525)
+- [`audio.dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9524)
 
   get error string given code
 
-  **Call shape [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9525):**
+  **Call shape [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9524):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_error_info(input__code)
@@ -2640,7 +2640,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [error.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ferror.c&lang=en#line-111)
 
-  Source: [error.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ferror.c&lang=en#line-110) · [liquid.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-304) · [LMX adapter: audio.lm2:9519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9519)
+  Source: [error.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ferror.c&lang=en#line-110) · [liquid.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-304) · [LMX adapter: audio.lm2:9518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5176a04e68d7e141).
 
@@ -2648,11 +2648,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9514)
+- [`audio.dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9513)
 
   check which instruction extensions are supported on this system
 
-  **Call shape [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9514):**
+  **Call shape [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9513):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_get_cpuinfo(input__cpu)
@@ -2660,7 +2660,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [runtime.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-173)
 
-  Source: [runtime.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-172) · [liquid.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-126) · [LMX adapter: audio.lm2:9508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9508)
+  Source: [runtime.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-172) · [liquid.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-126) · [LMX adapter: audio.lm2:9507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6fd8e4f83909686).
 
@@ -2668,11 +2668,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5849)
+- [`audio.dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5848)
 
   returns crc_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5849):**
+  **Call shape [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5848):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_getopt_str2crc(input__str)
@@ -2680,7 +2680,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [crc.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-82)
 
-  Source: [liquid.h:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1714) · [LMX adapter: audio.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5843) · [liquid.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1715) · [LMX adapter: audio.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5843)
+  Source: [liquid.h:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1714) · [LMX adapter: audio.lm2:5842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5842) · [liquid.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1715) · [LMX adapter: audio.lm2:5842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06f6879c86d27293).
 
@@ -2688,11 +2688,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio.dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5859)
+- [`audio.dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5858)
 
   returns fec_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5859):**
+  **Call shape [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5858):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_getopt_str2fec(input__str)
@@ -2700,7 +2700,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [fec.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-96)
 
-  Source: [liquid.h:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1805) · [LMX adapter: audio.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5853) · [liquid.h:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1806) · [LMX adapter: audio.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5853)
+  Source: [liquid.h:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1805) · [LMX adapter: audio.lm2:5852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5852) · [liquid.h:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-1806) · [LMX adapter: audio.lm2:5852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_374a0fbe4225cd5f).
 
@@ -2708,11 +2708,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio.dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5869)
+- [`audio.dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5868)
 
   returns filter type based on input string
 
-  **Call shape [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5869):**
+  **Call shape [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5868):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_getopt_str2firfilt(input__str)
@@ -2720,7 +2720,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [firdes.c:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-719)
 
-  Source: [firdes.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-718) · [liquid.h:2624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-2624) · [LMX adapter: audio.lm2:5863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5863)
+  Source: [firdes.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-718) · [liquid.h:2624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-2624) · [LMX adapter: audio.lm2:5862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93ff9a21a6c7f69b).
 
@@ -2728,11 +2728,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio.dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5889)
+- [`audio.dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5888)
 
   returns modulation_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5889):**
+  **Call shape [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5888):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_getopt_str2mod(input__str)
@@ -2740,7 +2740,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [modem_utilities.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-109)
 
-  Source: [liquid.h:8804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-8804) · [LMX adapter: audio.lm2:5883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5883) · [liquid.h:8805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-8805) · [LMX adapter: audio.lm2:5883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5883)
+  Source: [liquid.h:8804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-8804) · [LMX adapter: audio.lm2:5882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5882) · [liquid.h:8805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-8805) · [LMX adapter: audio.lm2:5882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0ffe68b567a356).
 
@@ -2748,11 +2748,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5879)
+- [`audio.dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5878)
 
   returns window type based on input string
 
-  **Call shape [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5879):**
+  **Call shape [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5878):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_getopt_str2window(input__str)
@@ -2767,7 +2767,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [windows.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-85)
 
-  Source: [windows.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-84) · [liquid.h:7892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7892) · [LMX adapter: audio.lm2:5873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5873)
+  Source: [windows.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-84) · [liquid.h:7892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-7892) · [LMX adapter: audio.lm2:5872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab01adc107849e19).
 
@@ -2775,11 +2775,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5839)
+- [`audio.dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5838)
 
   determine if all requested keywords are present in the existing keywords returns true if every non-empty keyword in _requested also appears in _existing as an exact, comma-delimited token match; an empty _requested is considered a subset of any _existing (returns true)
 
-  **Call shape [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5839):**
+  **Call shape [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5838):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_keywords_subset(input__existing input__requested)
@@ -2787,7 +2787,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [utility.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=en#line-81)
 
-  Source: [utility.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=en#line-75) · [liquid.h:11008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-11008) · [LMX adapter: audio.lm2:5830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5830)
+  Source: [utility.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=en#line-75) · [liquid.h:11008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-11008) · [LMX adapter: audio.lm2:5829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_144760aa3d4c9f93).
 
@@ -2795,9 +2795,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27442)
+- [`audio.dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27441)
 
-  **Call shape [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27442):**
+  **Call shape [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27441):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_libversion()
@@ -2817,7 +2817,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [libliquid.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=en#line-37)
 
-  Source: [liquid.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-86) · [LMX adapter: audio.lm2:27437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27437)
+  Source: [liquid.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-86) · [LMX adapter: audio.lm2:27436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fc631ae4c8fdf35).
 
@@ -2825,9 +2825,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27509)
+- [`audio.dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27508)
 
-  **Call shape [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27509):**
+  **Call shape [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27508):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_libversion_number()
@@ -2835,7 +2835,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [libliquid.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=en#line-42)
 
-  Source: [liquid.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-87) · [LMX adapter: audio.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27490)
+  Source: [liquid.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-87) · [LMX adapter: audio.lm2:27489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327).
 
@@ -2843,11 +2843,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18387)
+- [`audio.dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18386)
 
   MODULE : utility
 
-  **Call shape [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18387):**
+  **Call shape [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18386):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
@@ -2864,7 +2864,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [memory.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-31)
 
-  Source: [memory.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-27) · [liquid.h:10730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10730) · [LMX adapter: audio.lm2:18378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18378)
+  Source: [memory.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-27) · [liquid.h:10730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10730) · [LMX adapter: audio.lm2:18377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_920efc106c646f53).
 
@@ -2872,11 +2872,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31315)
+- [`audio.dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31314)
 
   Print string of bits to stdout
 
-  **Call shape [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31315):**
+  **Call shape [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31314):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
@@ -2891,7 +2891,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [byte_utilities.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-151)
 
-  Source: [byte_utilities.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-150) · [liquid.h:10981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10981) · [LMX adapter: audio.lm2:31308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31308)
+  Source: [byte_utilities.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-150) · [liquid.h:10981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10981) · [LMX adapter: audio.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d8fc3344c86ae3e).
 
@@ -2963,11 +2963,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28603)
+- [`audio.dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28602)
 
   detect best runtime hardware acceleration mode to NULL for generic build-time version. For example, the CPU might support AVX2, but the algorithm might not have an implementation for AVX2 in which case liquid_runtime_detect() would return the next best option.
 
-  **Call shape [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28603):**
+  **Call shape [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28602):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_runtime_detect(input__impl)
@@ -2982,7 +2982,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [runtime.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-221)
 
-  Source: [runtime.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-220) · [liquid.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-217) · [LMX adapter: audio.lm2:28593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28593)
+  Source: [runtime.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-220) · [liquid.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-217) · [LMX adapter: audio.lm2:28592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0e9746d1f39795c).
 
@@ -2990,11 +2990,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9638)
+- [`audio.dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9637)
 
   check which instruction extensions are supported on this system
 
-  **Call shape [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9638):**
+  **Call shape [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9637):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_runtime_supported(input__q)
@@ -3002,7 +3002,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [runtime.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-209)
 
-  Source: [runtime.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-208) · [liquid.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-141) · [LMX adapter: audio.lm2:9632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9632)
+  Source: [runtime.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-208) · [liquid.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-141) · [LMX adapter: audio.lm2:9631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e358a2814e932dc).
 
@@ -3010,11 +3010,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27518)
+- [`audio.dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27517)
 
   compact: create and start timer
 
-  **Call shape [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27518):**
+  **Call shape [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27517):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_tic()
@@ -3022,7 +3022,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-118)
 
-  Source: [liquid.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-615) · [LMX adapter: audio.lm2:27512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27512) · [liquid.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-616) · [LMX adapter: audio.lm2:27512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27512)
+  Source: [liquid.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-615) · [LMX adapter: audio.lm2:27511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27511) · [liquid.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-616) · [LMX adapter: audio.lm2:27511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb045e148ee9af88).
 
@@ -3030,11 +3030,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9476)
+- [`audio.dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9475)
 
   create and start timer
 
-  **Call shape [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9476):**
+  **Call shape [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9475):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_timer_create(input__type)
@@ -3049,7 +3049,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-45)
 
-  Source: [timer.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-44) · [liquid.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-602) · [LMX adapter: audio.lm2:9469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9469)
+  Source: [timer.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-44) · [liquid.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-602) · [LMX adapter: audio.lm2:9468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ac6bae01b813280).
 
@@ -3057,11 +3057,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9665)
+- [`audio.dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9664)
 
   destroy timer
 
-  **Call shape [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9665):**
+  **Call shape [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9664):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_timer_destroy(input__q)
@@ -3076,7 +3076,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-68)
 
-  Source: [timer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-67) · [liquid.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-605) · [LMX adapter: audio.lm2:9659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9659)
+  Source: [timer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-67) · [liquid.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-605) · [LMX adapter: audio.lm2:9658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b14c62558156b08).
 
@@ -3084,11 +3084,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9671)
+- [`audio.dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9670)
 
   reset timer
 
-  **Call shape [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9671):**
+  **Call shape [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9670):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_timer_tic(input__q)
@@ -3103,7 +3103,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-75)
 
-  Source: [timer.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-74) · [liquid.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-608) · [LMX adapter: audio.lm2:9659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9659)
+  Source: [timer.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-74) · [liquid.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-608) · [LMX adapter: audio.lm2:9658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_efa312288cbc95f5).
 
@@ -3111,11 +3111,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9649)
+- [`audio.dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9648)
 
   retrieve runtime in seconds since last tic
 
-  **Call shape [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9649):**
+  **Call shape [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9648):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_timer_toc(input__q)
@@ -3130,7 +3130,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-89)
 
-  Source: [timer.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-88) · [liquid.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-611) · [LMX adapter: audio.lm2:9643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9643)
+  Source: [timer.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-88) · [liquid.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-611) · [LMX adapter: audio.lm2:9642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e9ba38850d22c294).
 
@@ -3138,11 +3138,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio.dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9655)
+- [`audio.dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9654)
 
   compact: destroy timer and retrieve runtime in seconds
 
-  **Call shape [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9655):**
+  **Call shape [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9654):**
 
   ```lm2
   audio.dsp\liquid_dsp\liquid_toc(input__q)
@@ -3150,7 +3150,7 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   **C implementation:** [timer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-124)
 
-  Source: [timer.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-123) · [liquid.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-618) · [LMX adapter: audio.lm2:9643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9643)
+  Source: [timer.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-123) · [liquid.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-618) · [LMX adapter: audio.lm2:9642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1c6b3882aa7736e0).
 

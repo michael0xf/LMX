@@ -60,7 +60,7 @@ math.ea_libc\lmx_ea_abs(-17)
 
 Ожидаемый результат — `17`.
 
-**Форма вызова [`lmx_ea_abs`](../math.lm2#L1296):**
+**Форма вызова [`lmx_ea_abs`](../math.lm2#L1295):**
 
 ```lm2
 math.ea_libc\lmx_ea_abs(input_value)
@@ -68,7 +68,7 @@ math.ea_libc\lmx_ea_abs(input_value)
 
 **Реализация C:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
 
-Источник: [lmx_ea_libc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-64) · [LMX adapter: math.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1291)
+Источник: [lmx_ea_libc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-64) · [LMX adapter: math.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1290)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -94,7 +94,7 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L2259):**
+**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L2258):**
 
 ```lm2
 seq.ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -102,7 +102,7 @@ seq.ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 **Реализация C:** [bsearch.c:49 (bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=ru#line-49)
 
-Источник: [lmx_ea_libc.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-59) · [LMX adapter: seq.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2247)
+Источник: [lmx_ea_libc.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-59) · [LMX adapter: seq.lm2:2246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2246)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -125,7 +125,7 @@ void * lmx_ea_calloc ( size_t count , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_calloc`](../os.lm2#L4612):**
+**Форма вызова [`lmx_ea_calloc`](../os.lm2#L4611):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -133,7 +133,7 @@ os.memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 **Реализация C:** [calloc.c:11 (calloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=ru#line-11)
 
-Источник: [lmx_ea_libc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-58) · [LMX adapter: os.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4606)
+Источник: [lmx_ea_libc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-58) · [LMX adapter: os.lm2:4605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4605)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -156,7 +156,7 @@ div_t lmx_ea_div ( int a , int b )
 
 **Нативный результат:** `div_t`.
 
-**Форма вызова [`lmx_ea_div`](../math.lm2#L1287):**
+**Форма вызова [`lmx_ea_div`](../math.lm2#L1286):**
 
 ```lm2
 math.ea_libc\lmx_ea_div(input_a input_b)
@@ -164,7 +164,7 @@ math.ea_libc\lmx_ea_div(input_a input_b)
 
 **Реализация C:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
 
-Источник: [lmx_ea_libc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-68) · [LMX adapter: math.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1281)
+Источник: [lmx_ea_libc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-68) · [LMX adapter: math.lm2:1280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1280)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -186,7 +186,7 @@ double lmx_ea_fabs ( double value )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1266):**
+**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1265):**
 
 ```lm2
 math.ea_libc\lmx_ea_fabs(input_value)
@@ -194,7 +194,7 @@ math.ea_libc\lmx_ea_fabs(input_value)
 
 **Реализация C:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-81) · [LMX adapter: math.lm2:1261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1261)
+Источник: [lmx_ea_libc.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-81) · [LMX adapter: math.lm2:1260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1260)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -216,7 +216,7 @@ float lmx_ea_fabsf ( float value )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1276):**
+**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1275):**
 
 ```lm2
 math.ea_libc\lmx_ea_fabsf(input_value)
@@ -224,7 +224,7 @@ math.ea_libc\lmx_ea_fabsf(input_value)
 
 **Реализация C:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-80) · [LMX adapter: math.lm2:1271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1271)
+Источник: [lmx_ea_libc.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-80) · [LMX adapter: math.lm2:1270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1270)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -246,7 +246,7 @@ int lmx_ea_fls ( int value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_fls`](../math.lm2#L1301):**
+**Форма вызова [`lmx_ea_fls`](../math.lm2#L1300):**
 
 ```lm2
 math.ea_libc\lmx_ea_fls(input_value)
@@ -254,7 +254,7 @@ math.ea_libc\lmx_ea_fls(input_value)
 
 **Реализация C — варианты исходников:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-77) · [LMX adapter: math.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1291)
+Источник: [lmx_ea_libc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-77) · [LMX adapter: math.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1290)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -276,7 +276,7 @@ int lmx_ea_flsl ( long value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1350):**
+**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1349):**
 
 ```lm2
 math.ea_libc\lmx_ea_flsl(input_value)
@@ -284,7 +284,7 @@ math.ea_libc\lmx_ea_flsl(input_value)
 
 **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-78) · [LMX adapter: math.lm2:1345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1345)
+Источник: [lmx_ea_libc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-78) · [LMX adapter: math.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1344)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -306,7 +306,7 @@ int lmx_ea_flsll ( long long value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1379):**
+**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1378):**
 
 ```lm2
 math.ea_libc\lmx_ea_flsll(input_value)
@@ -314,7 +314,7 @@ math.ea_libc\lmx_ea_flsll(input_value)
 
 **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-79) · [LMX adapter: math.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1374)
+Источник: [lmx_ea_libc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-79) · [LMX adapter: math.lm2:1373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1373)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -339,7 +339,7 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L2275):**
+**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L2274):**
 
 ```lm2
 seq.ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -347,7 +347,7 @@ seq.ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 **Реализация C:** [heapsort.c:142 (heapsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=ru#line-142)
 
-Источник: [lmx_ea_libc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-62) · [LMX adapter: seq.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2264)
+Источник: [lmx_ea_libc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-62) · [LMX adapter: seq.lm2:2263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2263)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -373,7 +373,7 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L2307):**
+**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L2306):**
 
 ```lm2
 seq.ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -381,7 +381,7 @@ seq.ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 **Реализация C:** [heapsort_r.c:142 (heapsort_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=ru#line-142)
 
-Источник: [lmx_ea_libc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-63) · [LMX adapter: seq.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2294)
+Источник: [lmx_ea_libc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-63) · [LMX adapter: seq.lm2:2293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2293)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -403,7 +403,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 
 **Нативный результат:** `intmax_t`.
 
-**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1321):**
+**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1320):**
 
 ```lm2
 math.ea_libc\lmx_ea_imaxabs(input_value)
@@ -411,7 +411,7 @@ math.ea_libc\lmx_ea_imaxabs(input_value)
 
 **Реализация C:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
 
-Источник: [lmx_ea_libc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-67) · [LMX adapter: math.lm2:1316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1316)
+Источник: [lmx_ea_libc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-67) · [LMX adapter: math.lm2:1315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1315)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -434,7 +434,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 
 **Нативный результат:** `imaxdiv_t`.
 
-**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1312):**
+**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1311):**
 
 ```lm2
 math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -442,7 +442,7 @@ math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
 
-Источник: [lmx_ea_libc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-71) · [LMX adapter: math.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1306)
+Источник: [lmx_ea_libc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-71) · [LMX adapter: math.lm2:1305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1305)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -464,7 +464,7 @@ int lmx_ea_isalnum ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1423):**
+**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1422):**
 
 ```lm2
 text.ea_libc\lmx_ea_isalnum(input_ch)
@@ -472,7 +472,7 @@ text.ea_libc\lmx_ea_isalnum(input_ch)
 
 **Реализация C:** [isalnum.c:5 (isalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-18) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-18) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -494,7 +494,7 @@ int lmx_ea_isalpha ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1428):**
+**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1427):**
 
 ```lm2
 text.ea_libc\lmx_ea_isalpha(input_ch)
@@ -502,7 +502,7 @@ text.ea_libc\lmx_ea_isalpha(input_ch)
 
 **Реализация C:** [isalpha.c:5 (isalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-19) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-19) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -524,7 +524,7 @@ int lmx_ea_isascii ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1433):**
+**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1432):**
 
 ```lm2
 text.ea_libc\lmx_ea_isascii(input_ch)
@@ -532,7 +532,7 @@ text.ea_libc\lmx_ea_isascii(input_ch)
 
 **Реализация C:** [isascii.c:5 (isascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-20) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-20) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -554,7 +554,7 @@ int lmx_ea_isblank ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1438):**
+**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1437):**
 
 ```lm2
 text.ea_libc\lmx_ea_isblank(input_ch)
@@ -562,7 +562,7 @@ text.ea_libc\lmx_ea_isblank(input_ch)
 
 **Реализация C:** [isblank.c:5 (isblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-21) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-21) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -584,7 +584,7 @@ int lmx_ea_iscntrl ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1443):**
+**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1442):**
 
 ```lm2
 text.ea_libc\lmx_ea_iscntrl(input_ch)
@@ -592,7 +592,7 @@ text.ea_libc\lmx_ea_iscntrl(input_ch)
 
 **Реализация C:** [iscntrl.c:5 (iscntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-22) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-22) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -614,7 +614,7 @@ int lmx_ea_isdigit ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1448):**
+**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1447):**
 
 ```lm2
 text.ea_libc\lmx_ea_isdigit(input_ch)
@@ -622,7 +622,7 @@ text.ea_libc\lmx_ea_isdigit(input_ch)
 
 **Реализация C:** [isdigit.c:5 (isdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-23) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-23) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -644,7 +644,7 @@ int lmx_ea_isgraph ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1453):**
+**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1452):**
 
 ```lm2
 text.ea_libc\lmx_ea_isgraph(input_ch)
@@ -652,7 +652,7 @@ text.ea_libc\lmx_ea_isgraph(input_ch)
 
 **Реализация C:** [isgraph.c:5 (isgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-24) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-24) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -674,7 +674,7 @@ int lmx_ea_islower ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_islower`](../text.lm2#L1458):**
+**Форма вызова [`lmx_ea_islower`](../text.lm2#L1457):**
 
 ```lm2
 text.ea_libc\lmx_ea_islower(input_ch)
@@ -682,7 +682,7 @@ text.ea_libc\lmx_ea_islower(input_ch)
 
 **Реализация C:** [islower.c:5 (islower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-25) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-25) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -704,7 +704,7 @@ int lmx_ea_isprint ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1463):**
+**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1462):**
 
 ```lm2
 text.ea_libc\lmx_ea_isprint(input_ch)
@@ -712,7 +712,7 @@ text.ea_libc\lmx_ea_isprint(input_ch)
 
 **Реализация C:** [isprint.c:5 (isprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-26) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-26) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -734,7 +734,7 @@ int lmx_ea_ispunct ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1468):**
+**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1467):**
 
 ```lm2
 text.ea_libc\lmx_ea_ispunct(input_ch)
@@ -742,7 +742,7 @@ text.ea_libc\lmx_ea_ispunct(input_ch)
 
 **Реализация C:** [ispunct.c:5 (ispunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-27) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-27) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -764,7 +764,7 @@ int lmx_ea_isspace ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1473):**
+**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1472):**
 
 ```lm2
 text.ea_libc\lmx_ea_isspace(input_ch)
@@ -772,7 +772,7 @@ text.ea_libc\lmx_ea_isspace(input_ch)
 
 **Реализация C:** [isspace.c:5 (isspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-28) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-28) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -794,7 +794,7 @@ int lmx_ea_isupper ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1478):**
+**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1477):**
 
 ```lm2
 text.ea_libc\lmx_ea_isupper(input_ch)
@@ -802,7 +802,7 @@ text.ea_libc\lmx_ea_isupper(input_ch)
 
 **Реализация C:** [isupper.c:5 (isupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-29) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-29) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -824,7 +824,7 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L9578):**
+**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L9577):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -846,7 +846,7 @@ int:
 
 **Реализация C:** [iswalnum.c:3 (iswalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalnum.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-82) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-82) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -868,7 +868,7 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L9584):**
+**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L9583):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -876,7 +876,7 @@ text.unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 **Реализация C:** [iswalpha.c:7 (iswalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-83) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-83) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -898,7 +898,7 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L9590):**
+**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L9589):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -906,7 +906,7 @@ text.unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 **Реализация C:** [iswblank.c:4 (iswblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-84) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-84) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -928,7 +928,7 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L9596):**
+**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L9595):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -936,7 +936,7 @@ text.unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 **Реализация C:** [iswcntrl.c:3 (iswcntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-85) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-85) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -958,7 +958,7 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L9602):**
+**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L9601):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -966,7 +966,7 @@ text.unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 **Реализация C:** [iswdigit.c:3 (iswdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-86) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-86) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -988,7 +988,7 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L9608):**
+**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L9607):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -996,7 +996,7 @@ text.unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 **Реализация C:** [iswgraph.c:3 (iswgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-87) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-87) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1018,7 +1018,7 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L9614):**
+**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L9613):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -1026,7 +1026,7 @@ text.unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 **Реализация C:** [iswlower.c:3 (iswlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-88) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-88) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1048,7 +1048,7 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L9620):**
+**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L9619):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -1056,7 +1056,7 @@ text.unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 **Реализация C:** [iswprint.c:10 (iswprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=ru#line-10)
 
-Источник: [lmx_ea_libc.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-89) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-89) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1078,7 +1078,7 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L9626):**
+**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L9625):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -1086,7 +1086,7 @@ text.unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 **Реализация C:** [iswpunct.c:7 (iswpunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-90) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-90) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1108,7 +1108,7 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L9632):**
+**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L9631):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -1116,7 +1116,7 @@ text.unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 **Реализация C:** [iswspace.c:8 (iswspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=ru#line-8)
 
-Источник: [lmx_ea_libc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-91) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-91) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1138,7 +1138,7 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L9638):**
+**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L9637):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -1146,7 +1146,7 @@ text.unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 **Реализация C:** [iswupper.c:3 (iswupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-92) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-92) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1168,7 +1168,7 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L9644):**
+**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L9643):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -1176,7 +1176,7 @@ text.unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 **Реализация C:** [iswxdigit.c:3 (iswxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-93) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9572)
+Источник: [lmx_ea_libc.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-93) · [LMX adapter: text.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1198,7 +1198,7 @@ int lmx_ea_isxdigit ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1483):**
+**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1482):**
 
 ```lm2
 text.ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1206,7 +1206,7 @@ text.ea_libc\lmx_ea_isxdigit(input_ch)
 
 **Реализация C:** [isxdigit.c:5 (isxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-30) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-30) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1228,7 +1228,7 @@ long lmx_ea_labs ( long value )
 
 **Нативный результат:** `long`.
 
-**Форма вызова [`lmx_ea_labs`](../math.lm2#L1341):**
+**Форма вызова [`lmx_ea_labs`](../math.lm2#L1340):**
 
 ```lm2
 math.ea_libc\lmx_ea_labs(input_value)
@@ -1236,7 +1236,7 @@ math.ea_libc\lmx_ea_labs(input_value)
 
 **Реализация C:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
 
-Источник: [lmx_ea_libc.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-65) · [LMX adapter: math.lm2:1336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1336)
+Источник: [lmx_ea_libc.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-65) · [LMX adapter: math.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1335)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1259,7 +1259,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 
 **Нативный результат:** `ldiv_t`.
 
-**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1332):**
+**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1331):**
 
 ```lm2
 math.ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -1267,7 +1267,7 @@ math.ea_libc\lmx_ea_ldiv(input_a input_b)
 
 **Реализация C:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
 
-Источник: [lmx_ea_libc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-69) · [LMX adapter: math.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1326)
+Источник: [lmx_ea_libc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-69) · [LMX adapter: math.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1325)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1289,7 +1289,7 @@ long long lmx_ea_llabs ( long long value )
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1370):**
+**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1369):**
 
 ```lm2
 math.ea_libc\lmx_ea_llabs(input_value)
@@ -1297,7 +1297,7 @@ math.ea_libc\lmx_ea_llabs(input_value)
 
 **Реализация C:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
 
-Источник: [lmx_ea_libc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-66) · [LMX adapter: math.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1365)
+Источник: [lmx_ea_libc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-66) · [LMX adapter: math.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1364)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1320,7 +1320,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 
 **Нативный результат:** `lldiv_t`.
 
-**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1361):**
+**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1360):**
 
 ```lm2
 math.ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1328,7 +1328,7 @@ math.ea_libc\lmx_ea_lldiv(input_a input_b)
 
 **Реализация C:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)
 
-Источник: [lmx_ea_libc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-70) · [LMX adapter: math.lm2:1355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1355)
+Источник: [lmx_ea_libc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-70) · [LMX adapter: math.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1354)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1352,7 +1352,7 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memchr`](../os.lm2#L4543):**
+**Форма вызова [`lmx_ea_memchr`](../os.lm2#L4542):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -1360,7 +1360,7 @@ os.memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 **Реализация C:** [memchr.c:13 (memchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=ru#line-13)
 
-Источник: [lmx_ea_libc.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-38) · [LMX adapter: os.lm2:4534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4534)
+Источник: [lmx_ea_libc.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-38) · [LMX adapter: os.lm2:4533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4533)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1384,7 +1384,7 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L4529):**
+**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L4528):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -1392,7 +1392,7 @@ os.memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 
 **Реализация C:** [memcmp.c:3 (memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-37) · [LMX adapter: os.lm2:4521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4521)
+Источник: [lmx_ea_libc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-37) · [LMX adapter: os.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4520)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1416,7 +1416,7 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L4580):**
+**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L4579):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -1424,7 +1424,7 @@ os.memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 **Реализация C:** [memcpy.c:49 (memcpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=ru#line-49)
 
-Источник: [lmx_ea_libc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-34) · [LMX adapter: os.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4571)
+Источник: [lmx_ea_libc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-34) · [LMX adapter: os.lm2:4570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4570)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1449,7 +1449,7 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmem`](../os.lm2#L4566):**
+**Форма вызова [`lmx_ea_memmem`](../os.lm2#L4565):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -1457,7 +1457,7 @@ os.memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 
 **Реализация C:** [memmem.c:34 (memmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=ru#line-34)
 
-Источник: [lmx_ea_libc.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-40) · [LMX adapter: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4555)
+Источник: [lmx_ea_libc.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-40) · [LMX adapter: os.lm2:4554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4554)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1481,7 +1481,7 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmove`](../os.lm2#L4587):**
+**Форма вызова [`lmx_ea_memmove`](../os.lm2#L4586):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -1489,7 +1489,7 @@ os.memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 **Реализация C:** [memmove.c:3 (memmove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-35) · [LMX adapter: os.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4571)
+Источник: [lmx_ea_libc.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-35) · [LMX adapter: os.lm2:4570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4570)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1513,7 +1513,7 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L4550):**
+**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L4549):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -1521,7 +1521,7 @@ os.memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 **Реализация C:** [memrchr.c:7 (__memrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-39) · [LMX adapter: os.lm2:4534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4534)
+Источник: [lmx_ea_libc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-39) · [LMX adapter: os.lm2:4533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4533)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1545,7 +1545,7 @@ void * lmx_ea_memset ( void * dst , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memset`](../os.lm2#L4601):**
+**Форма вызова [`lmx_ea_memset`](../os.lm2#L4600):**
 
 ```lm2
 os.memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -1553,7 +1553,7 @@ os.memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 **Реализация C:** [memset.c:7 (memset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-36) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4592)
+Источник: [lmx_ea_libc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-36) · [LMX adapter: os.lm2:4591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4591)
 
 [По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
@@ -1576,7 +1576,7 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L2289):**
+**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L2288):**
 
 ```lm2
 seq.ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -1584,7 +1584,7 @@ seq.ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 **Реализация C:** [qsort.c:255 (qsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=ru#line-255)
 
-Источник: [lmx_ea_libc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-60) · [LMX adapter: seq.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2279)
+Источник: [lmx_ea_libc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-60) · [LMX adapter: seq.lm2:2278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2278)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1608,13 +1608,13 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2323):**
+**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2322):**
 
 ```lm2
 seq.ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
 ```
 
-Источник: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-61) · [LMX adapter: seq.lm2:2311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2311)
+Источник: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-61) · [LMX adapter: seq.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2310)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1634,7 +1634,7 @@ int lmx_ea_rand ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand`](../random.lm2#L278):**
+**Форма вызова [`lmx_ea_rand`](../random.lm2#L277):**
 
 ```lm2
 random.ea_libc\lmx_ea_rand()
@@ -1642,7 +1642,7 @@ random.ea_libc\lmx_ea_rand()
 
 **Реализация C:** [rand.c:85 (rand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-85)
 
-Источник: [lmx_ea_libc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-74) · [LMX adapter: random.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-273)
+Источник: [lmx_ea_libc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-74) · [LMX adapter: random.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-272)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1664,7 +1664,7 @@ int lmx_ea_rand_r ( unsigned int * state )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L288):**
+**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L287):**
 
 ```lm2
 random.ea_libc\lmx_ea_rand_r(input_state)
@@ -1672,7 +1672,7 @@ random.ea_libc\lmx_ea_rand_r(input_state)
 
 **Реализация C:** [rand.c:76 (rand_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-76)
 
-Источник: [lmx_ea_libc.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-75) · [LMX adapter: random.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-283)
+Источник: [lmx_ea_libc.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-75) · [LMX adapter: random.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-282)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1692,7 +1692,7 @@ void lmx_ea_srand ( unsigned int seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_srand`](../random.lm2#L297):**
+**Форма вызова [`lmx_ea_srand`](../random.lm2#L296):**
 
 ```lm2
 random.ea_libc\lmx_ea_srand(input_seed)
@@ -1700,7 +1700,7 @@ random.ea_libc\lmx_ea_srand(input_seed)
 
 **Реализация C:** [rand.c:90 (srand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-90)
 
-Источник: [lmx_ea_libc.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-76) · [LMX adapter: random.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-293)
+Источник: [lmx_ea_libc.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-76) · [LMX adapter: random.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-292)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1723,7 +1723,7 @@ char * lmx_ea_strchr ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1535):**
+**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1534):**
 
 ```lm2
 text.ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1731,7 +1731,7 @@ text.ea_libc\lmx_ea_strchr(input_s input_c)
 
 **Реализация C:** [strchr.c:7 (strchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-46) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+Источник: [lmx_ea_libc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-46) · [LMX adapter: text.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1754,7 +1754,7 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1541):**
+**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1540):**
 
 ```lm2
 text.ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1762,7 +1762,7 @@ text.ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 **Реализация C:** [strchrnul.c:13 (__strchrnul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=ru#line-13)
 
-Источник: [lmx_ea_libc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-47) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+Источник: [lmx_ea_libc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-47) · [LMX adapter: text.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1785,7 +1785,7 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1349):**
+**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1348):**
 
 ```lm2
 text.ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1793,7 +1793,7 @@ text.ea_libc\lmx_ea_strcmp(input_a input_b)
 
 **Реализация C:** [strcmp.c:12 (strcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=ru#line-12)
 
-Источник: [lmx_ea_libc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-43) · [LMX adapter: text.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1343)
+Источник: [lmx_ea_libc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-43) · [LMX adapter: text.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1342)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1816,7 +1816,7 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1355):**
+**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1354):**
 
 ```lm2
 text.ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -1824,7 +1824,7 @@ text.ea_libc\lmx_ea_strcoll(input_a input_b)
 
 **Реализация C:** [strcoll.c:3 (strcoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-45) · [LMX adapter: text.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1343)
+Источник: [lmx_ea_libc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-45) · [LMX adapter: text.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1342)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1847,7 +1847,7 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1395):**
+**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1394):**
 
 ```lm2
 text.ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1855,7 +1855,7 @@ text.ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 **Реализация C:** [strcspn.c:8 (strcspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=ru#line-8)
 
-Источник: [lmx_ea_libc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-52) · [LMX adapter: text.lm2:1389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1389)
+Источник: [lmx_ea_libc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-52) · [LMX adapter: text.lm2:1388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1388)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1874,11 +1874,11 @@ MoreSystemsEaOverlapMove:
     run:
         buffer :[]char "prefix:value"
         prefix :size_t text.ea_libc\lmx_ea_strcspn(@buffer[0] ":")
-        Standard\assert(prefix = 6)
+        standard.assert(prefix = 6)
         remaining :size_t (text.ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
-        Standard\assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
-        Standard\assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
-        Standard\puts("overlapping move: prefix:value -> value")
+        standard.assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+        standard.assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && standard.strcmp(@buffer[0] "value") = 0)
+        standard.puts("overlapping move: prefix:value -> value")
         return: 0
 ```
 
@@ -1904,7 +1904,7 @@ char * lmx_ea_strdup ( const char * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1404):**
+**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1403):**
 
 ```lm2
 text.ea_libc\lmx_ea_strdup(input_s)
@@ -1912,7 +1912,7 @@ text.ea_libc\lmx_ea_strdup(input_s)
 
 **Реализация C:** [strdup.c:42 (strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=ru#line-42)
 
-Источник: [lmx_ea_libc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-56) · [LMX adapter: text.lm2:1399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1399)
+Источник: [lmx_ea_libc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-56) · [LMX adapter: text.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1398)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1934,7 +1934,7 @@ size_t lmx_ea_strlen ( const char * s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1413):**
+**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1412):**
 
 ```lm2
 text.ea_libc\lmx_ea_strlen(input_s)
@@ -1942,7 +1942,7 @@ text.ea_libc\lmx_ea_strlen(input_s)
 
 **Реализация C:** [strlen.c:77 (strlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=ru#line-77)
 
-Источник: [lmx_ea_libc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-41) · [LMX adapter: text.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1408)
+Источник: [lmx_ea_libc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-41) · [LMX adapter: text.lm2:1407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1407)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1966,7 +1966,7 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1511):**
+**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1510):**
 
 ```lm2
 text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1987,7 +1987,7 @@ text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 
 **Реализация C:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=ru#line-12)
 
-Источник: [lmx_ea_libc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [LMX adapter: text.lm2:1503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1503)
+Источник: [lmx_ea_libc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [LMX adapter: text.lm2:1502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1502)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2010,7 +2010,7 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1597):**
+**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1596):**
 
 ```lm2
 text.ea_libc\lmx_ea_strndup(input_s input_n)
@@ -2018,7 +2018,7 @@ text.ea_libc\lmx_ea_strndup(input_s input_n)
 
 **Реализация C:** [strndup.c:41 (strndup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=ru#line-41)
 
-Источник: [lmx_ea_libc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-57) · [LMX adapter: text.lm2:1590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1590)
+Источник: [lmx_ea_libc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-57) · [LMX adapter: text.lm2:1589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1589)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2041,7 +2041,7 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1586):**
+**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1585):**
 
 ```lm2
 text.ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -2049,7 +2049,7 @@ text.ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 **Реализация C:** [strnlen.c:21 (strnlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=ru#line-21)
 
-Источник: [lmx_ea_libc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-42) · [LMX adapter: text.lm2:1579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1579)
+Источник: [lmx_ea_libc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-42) · [LMX adapter: text.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1578)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2073,7 +2073,7 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1523):**
+**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1522):**
 
 ```lm2
 text.ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -2081,7 +2081,7 @@ text.ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 **Реализация C:** [strnstr.c:48 (strnstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=ru#line-48)
 
-Источник: [lmx_ea_libc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-50) · [LMX adapter: text.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1515)
+Источник: [lmx_ea_libc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-50) · [LMX adapter: text.lm2:1514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1514)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2104,7 +2104,7 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1365):**
+**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1364):**
 
 ```lm2
 text.ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -2112,7 +2112,7 @@ text.ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 **Реализация C:** [strpbrk.c:3 (strpbrk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-53) · [LMX adapter: text.lm2:1359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1359)
+Источник: [lmx_ea_libc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-53) · [LMX adapter: text.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1358)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2135,7 +2135,7 @@ char * lmx_ea_strrchr ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1547):**
+**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1546):**
 
 ```lm2
 text.ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -2143,7 +2143,7 @@ text.ea_libc\lmx_ea_strrchr(input_s input_c)
 
 **Реализация C:** [strrchr.c:7 (strrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-48) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+Источник: [lmx_ea_libc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-48) · [LMX adapter: text.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2166,7 +2166,7 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1375):**
+**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1374):**
 
 ```lm2
 text.ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -2174,7 +2174,7 @@ text.ea_libc\lmx_ea_strspn(input_s input_accept)
 
 **Реализация C:** [strspn.c:7 (strspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-51) · [LMX adapter: text.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1369)
+Источник: [lmx_ea_libc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-51) · [LMX adapter: text.lm2:1368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1368)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2197,7 +2197,7 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1385):**
+**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1384):**
 
 ```lm2
 text.ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -2205,7 +2205,7 @@ text.ea_libc\lmx_ea_strstr(input_s input_needle)
 
 **Реализация C:** [strstr.c:38 (strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=ru#line-38)
 
-Источник: [lmx_ea_libc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-49) · [LMX adapter: text.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1379)
+Источник: [lmx_ea_libc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-49) · [LMX adapter: text.lm2:1378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1378)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2228,7 +2228,7 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1609):**
+**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1608):**
 
 ```lm2
 text.ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -2236,7 +2236,7 @@ text.ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 **Реализация C:** [strtok.c:103 (strtok)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-103)
 
-Источник: [lmx_ea_libc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-54) · [LMX adapter: text.lm2:1602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1602)
+Источник: [lmx_ea_libc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-54) · [LMX adapter: text.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1601)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2260,7 +2260,7 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1623):**
+**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1622):**
 
 ```lm2
 text.ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -2268,7 +2268,7 @@ text.ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 **Реализация C:** [strtok.c:43 (__strtok_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-43)
 
-Источник: [lmx_ea_libc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-55) · [LMX adapter: text.lm2:1614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1614)
+Источник: [lmx_ea_libc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-55) · [LMX adapter: text.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1613)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2292,7 +2292,7 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1561):**
+**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1560):**
 
 ```lm2
 text.ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -2300,7 +2300,7 @@ text.ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 **Реализация C:** [strtoll.c:43 (strtoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=ru#line-43)
 
-Источник: [lmx_ea_libc.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-72) · [LMX adapter: text.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1552)
+Источник: [lmx_ea_libc.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-72) · [LMX adapter: text.lm2:1551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1551)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2324,7 +2324,7 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 
 **Нативный результат:** `unsigned long long`.
 
-**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1574):**
+**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1573):**
 
 ```lm2
 text.ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -2332,7 +2332,7 @@ text.ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 **Реализация C:** [strtoull.c:44 (strtoull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=ru#line-44)
 
-Источник: [lmx_ea_libc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-73) · [LMX adapter: text.lm2:1565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1565)
+Источник: [lmx_ea_libc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-73) · [LMX adapter: text.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1564)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -2354,7 +2354,7 @@ int lmx_ea_toascii ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1488):**
+**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1487):**
 
 ```lm2
 text.ea_libc\lmx_ea_toascii(input_ch)
@@ -2362,7 +2362,7 @@ text.ea_libc\lmx_ea_toascii(input_ch)
 
 **Реализация C:** [toascii.c:5 (toascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-31) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-31) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2384,7 +2384,7 @@ int lmx_ea_tolower ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1493):**
+**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1492):**
 
 ```lm2
 text.ea_libc\lmx_ea_tolower(input_ch)
@@ -2392,7 +2392,7 @@ text.ea_libc\lmx_ea_tolower(input_ch)
 
 **Реализация C:** [tolower.c:5 (tolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-32) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-32) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2414,7 +2414,7 @@ int lmx_ea_toupper ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1498):**
+**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1497):**
 
 ```lm2
 text.ea_libc\lmx_ea_toupper(input_ch)
@@ -2422,7 +2422,7 @@ text.ea_libc\lmx_ea_toupper(input_ch)
 
 **Реализация C:** [toupper.c:5 (toupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-33) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+Источник: [lmx_ea_libc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-33) · [LMX adapter: text.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2444,7 +2444,7 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towlower`](../text.lm2#L9562):**
+**Форма вызова [`lmx_ea_towlower`](../text.lm2#L9561):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -2452,7 +2452,7 @@ text.unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 **Реализация C:** [towlower.c:4 (towlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-94) · [LMX adapter: text.lm2:9556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9556)
+Источник: [lmx_ea_libc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-94) · [LMX adapter: text.lm2:9555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9555)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2474,7 +2474,7 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towupper`](../text.lm2#L9568):**
+**Форма вызова [`lmx_ea_towupper`](../text.lm2#L9567):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -2482,7 +2482,7 @@ text.unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 **Реализация C:** [towupper.c:4 (towupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-95) · [LMX adapter: text.lm2:9556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9556)
+Источник: [lmx_ea_libc.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-95) · [LMX adapter: text.lm2:9555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9555)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2505,7 +2505,7 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L9656):**
+**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L9655):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -2513,7 +2513,7 @@ text.unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 **Реализация C:** [wcswidth.c:3 (wcswidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-97) · [LMX adapter: text.lm2:9649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9649)
+Источник: [lmx_ea_libc.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-97) · [LMX adapter: text.lm2:9648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9648)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2535,7 +2535,7 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L9551):**
+**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L9550):**
 
 ```lm2
 text.unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -2543,6 +2543,6 @@ text.unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 
 **Реализация C:** [wcwidth.c:14 (wcwidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=ru#line-14)
 
-Источник: [lmx_ea_libc.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-96) · [LMX adapter: text.lm2:9545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9545)
+Источник: [lmx_ea_libc.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-96) · [LMX adapter: text.lm2:9544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9544)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)

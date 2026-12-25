@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3151) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13475) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11900) | DEFLATE/zlib compression with checksums and streaming state. |
-| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L966) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8259) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3150) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13474) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11899) | DEFLATE/zlib compression with checksums and streaming state. |
+| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L965) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8258) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-decompression"></a>
 ## Decompression
@@ -32,15 +32,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive.AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6200)
+- [`archive.AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6199)
 
-  **Call shape [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6200):**
+  **Call shape [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6199):**
 
   ```lm2
   archive.lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-48) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+  Source: [Aes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-48) · [LMX adapter: archive.lm2:6189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2ad73c6d2b3f9ad9).
 
@@ -48,15 +48,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6208)
+- [`archive.AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6207)
 
-  **Call shape [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6208):**
+  **Call shape [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6207):**
 
   ```lm2
   archive.lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-52) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+  Source: [Aes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-52) · [LMX adapter: archive.lm2:6189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_942b95dff400e6b2).
 
@@ -64,15 +64,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6216)
+- [`archive.AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6215)
 
-  **Call shape [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6216):**
+  **Call shape [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6215):**
 
   ```lm2
   archive.lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-55) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+  Source: [Aes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-55) · [LMX adapter: archive.lm2:6189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7a269f099b0dce42).
 
@@ -80,12 +80,12 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6748)
+- [`archive.Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6747)
 
   **Result:** SZ_OK
   SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-  **Call shape [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6748):**
+  **Call shape [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6747):**
 
   ```lm2
   archive.lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -108,7 +108,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Bcj2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-28)
 
-  Source: [Bcj2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-117) · [LMX adapter: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6741) · [Bcj2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-122) · [LMX adapter: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6741)
+  Source: [Bcj2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-117) · [LMX adapter: archive.lm2:6740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6740) · [Bcj2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-122) · [LMX adapter: archive.lm2:6740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a7fbb0305abbd0f6).
 
@@ -116,11 +116,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6759)
+- [`archive.Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6758)
 
   Note: Bcj2Dec_Init() sets (CBcj2Dec::ip = 0) if (ip != 0) property is required, the caller must set CBcj2Dec::ip after Bcj2Dec_Init()
 
-  **Call shape [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6759):**
+  **Call shape [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6758):**
 
   ```lm2
   archive.lzma_sdk\Bcj2Dec_Init(input_p)
@@ -135,7 +135,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Bcj2.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-16)
 
-  Source: [Bcj2.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-14) · [Bcj2.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-110) · [LMX adapter: archive.lm2:6752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6752)
+  Source: [Bcj2.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-14) · [Bcj2.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-110) · [LMX adapter: archive.lm2:6751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3e211903061412d0).
 
@@ -143,9 +143,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5116)
+- [`archive.Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5115)
 
-  **Call shape [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5116):**
+  **Call shape [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5115):**
 
   ```lm2
   archive.lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -153,7 +153,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Delta.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-89)
 
-  Source: [Delta.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-15) · [LMX adapter: archive.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5105)
+  Source: [Delta.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-15) · [LMX adapter: archive.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_144eadfc0744a1b0).
 
@@ -170,14 +170,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` writes the decompressed byte size to `unpackSize`. `folderIndex` selects the 7z archive folder whose size is requested. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Maximum LZ4 block size, Zstandard window size and decompressed frame size, in bytes. They determine the required decoding-buffer capacity. |
 
-- [`archive.decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1257)
+- [`archive.decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1256)
 
   v1.8.2+ Note : in a ring buffer scenario (optional), blocks are presumed decompressed next to each other up to the moment there is not enough remaining space for next block (remainingSize < maxBlockSize), at which stage it resumes from beginning of ring buffer. When setting such a ring buffer for streaming decompression, provides the minimum size of this ring buffer to be compatible with any source respecting maxBlockSize condition.
 
   **Result:** : minimum ring buffer size,
   or 0 if there is an error (invalid maxBlockSize).
 
-  **Call shape [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1257):**
+  **Call shape [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1256):**
 
   ```lm2
   archive.lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -213,7 +213,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2734)
 
-  Source: [lz4.c:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2723) · [lz4.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-488) · [LMX adapter: archive.lm2:1247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1247)
+  Source: [lz4.c:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2723) · [lz4.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-488) · [LMX adapter: archive.lm2:1246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f34b805dd3ae6eeb).
 
@@ -221,17 +221,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906)
+- [`archive.Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6905)
 
   init to single-thread mode
 
-  **Call shape [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906):**
+  **Call shape [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6905):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMtProps_Init(input_p)
   ```
 
-  Source: [Lzma2DecMt.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-24) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6900) · [Lzma2DecMt.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-25) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6900)
+  Source: [Lzma2DecMt.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-24) · [LMX adapter: archive.lm2:6899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6899) · [Lzma2DecMt.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-25) · [LMX adapter: archive.lm2:6899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2564707aa1fc50d4).
 
@@ -239,17 +239,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6340)
+- [`archive.Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6339)
 
   Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
 
-  **Call shape [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6340):**
+  **Call shape [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6339):**
 
   ```lm2
   archive.lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
   ```
 
-  Source: [Lzma86.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-75) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329) · [Lzma86.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-87) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329)
+  Source: [Lzma86.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-75) · [LMX adapter: archive.lm2:6328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328) · [Lzma86.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-87) · [LMX adapter: archive.lm2:6328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_41feba63899392cc).
 
@@ -257,14 +257,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5403)
+- [`archive.LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5402)
 
   LzmaProps_Decode - decodes properties
 
   **Result:** SZ_OK
   SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-  **Call shape [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5403):**
+  **Call shape [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5402):**
 
   ```lm2
   archive.lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -272,7 +272,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1262)
 
-  Source: [LzmaDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5392) · [LzmaDec.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-43) · [LMX adapter: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5392)
+  Source: [LzmaDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5391) · [LzmaDec.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-43) · [LMX adapter: archive.lm2:5391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cba760168e78c782).
 
@@ -280,9 +280,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6412)
+- [`archive.SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6411)
 
-  **Call shape [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6412):**
+  **Call shape [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6411):**
 
   ```lm2
   archive.lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -290,7 +290,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [7zArcIn.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-816)
 
-  Source: [7z.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-98) · [LMX adapter: archive.lm2:6404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6404)
+  Source: [7z.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-98) · [LMX adapter: archive.lm2:6403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_67e42cf1bc4e0005).
 
@@ -298,15 +298,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7319)
+- [`archive.XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7318)
 
-  **Call shape [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7319):**
+  **Call shape [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7318):**
 
   ```lm2
   archive.lzma_sdk\XzDecMtProps_Init(input_p)
   ```
 
-  Source: [Xz.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-457) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7314) · [Xz.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7314)
+  Source: [Xz.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-457) · [LMX adapter: archive.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7313) · [Xz.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_71aa1a68b1dac5df).
 
@@ -314,11 +314,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7472)
+- [`archive.XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7471)
 
   XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state. These bytes can be some data after xz archive, or it can be start of new xz stream.
 
-  **Call shape [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7472):**
+  **Call shape [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7471):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -334,7 +334,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   </details>
 
-  Source: [Xz.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-380) · [LMX adapter: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7464) · [Xz.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-392) · [LMX adapter: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7464)
+  Source: [Xz.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-380) · [LMX adapter: archive.lm2:7463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7463) · [Xz.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-392) · [LMX adapter: archive.lm2:7463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cb841abc19aaeba2).
 
@@ -342,15 +342,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7443)
+- [`archive.Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7442)
 
-  **Call shape [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7443):**
+  **Call shape [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7442):**
 
   ```lm2
   archive.lzma_sdk\Xz_GetUnpackSize(input_p)
   ```
 
-  Source: [Xz.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-130) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431)
+  Source: [Xz.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-130) · [LMX adapter: archive.lm2:7430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9c9a3171f7884100).
 
@@ -358,15 +358,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7489)
+- [`archive.Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7488)
 
-  **Call shape [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7489):**
+  **Call shape [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7488):**
 
   ```lm2
   archive.lzma_sdk\Xzs_GetUnpackSize(input_p)
   ```
 
-  Source: [Xz.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-150) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477)
+  Source: [Xz.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-150) · [LMX adapter: archive.lm2:7476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a4f6d97e7e1ed5b9).
 
@@ -374,11 +374,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16140)
+- [`archive.decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16139)
 
   < when frame content size is not known, pass in frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
-  **Call shape [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16140):**
+  **Call shape [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16139):**
 
   ```lm2
   archive.zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -386,7 +386,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:45195](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45195)
 
-  Source: [zstd.h:3197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
+  Source: [zstd.h:3197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2cf106090bb714d1).
 
@@ -394,7 +394,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14094)
+- [`archive.decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14093)
 
   `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
 
@@ -408,7 +408,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
   upper-bound = # blocks * min(128 KB, Window_Size)
 
-  **Call shape [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14094):**
+  **Call shape [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14093):**
 
   ```lm2
   archive.zstd\decompressBound(input_src input_srcSize)
@@ -416,7 +416,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:43957](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43957)
 
-  Source: [zstd.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1578) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+  Source: [zstd.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1578) · [LMX adapter: archive.lm2:14077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14077) · [zstd.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1f25ccb11bc703ff).
 
@@ -424,7 +424,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14114)
+- [`archive.findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14113)
 
   `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
 
@@ -445,7 +445,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   This is fast as most of the data is skipped,
   however it does mean that all frame data must be present and valid.
 
-  **Call shape [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14114):**
+  **Call shape [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14113):**
 
   ```lm2
   archive.zstd\findDecompressedSize(input_src input_srcSize)
@@ -453,7 +453,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:43786](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43786)
 
-  Source: [zstd.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1555) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+  Source: [zstd.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1555) · [LMX adapter: archive.lm2:14077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14077) · [zstd.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b20cfa599edf96bd).
 
@@ -475,9 +475,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15889)
+- [`archive.nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15888)
 
-  **Call shape [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15889):**
+  **Call shape [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15888):**
 
   ```lm2
   archive.zstd\nextSrcSizeToDecompress(input_dctx)
@@ -485,7 +485,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44394](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44394)
 
-  Source: [zstd.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+  Source: [zstd.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4704d1af4174d333).
 
@@ -506,13 +506,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is `ZLIB_VERSION`, `stream_size` is the size of `z_stream`, and `inflateBackInit_` takes supplied window storage in `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | LZMA2 state, an LZMA worker, an LZ4 stream and miniz state, respectively; pass an object created for that method family. |
 
-- [`archive.LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2499)
+- [`archive.LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2498)
 
   Create an LZ4F_dctx object, to track all decompression operations. provided MUST be LZ4F_VERSION. MUST be valid. The function fills @dctxPtr with the value of a pointer to an allocated and initialized LZ4F_dctx object. The @return is an errorCode, which can be tested using LZ4F_isError(). dctx memory can be released using LZ4F_freeDecompressionContext(); Result of LZ4F_freeDecompressionContext() indicates current state of decompressionContext when being released. That is, it should be == 0 if decompression has been completed fully and correctly.
 
   **Result:** : if != 0, there was an error during context creation.
 
-  **Call shape [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2499):**
+  **Call shape [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2498):**
 
   ```lm2
   archive.lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -530,7 +530,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2771)
 
-  Source: [lz4frame.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2764) · [lz4frame.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-490) · [LMX adapter: archive.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2488)
+  Source: [lz4frame.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2764) · [lz4frame.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-490) · [LMX adapter: archive.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2487)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8b2d0118f6b5ca8a).
 
@@ -538,9 +538,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1300)
+- [`archive.LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1299)
 
-  **Call shape [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1300):**
+  **Call shape [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1299):**
 
   ```lm2
   archive.lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -548,7 +548,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:2754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2754)
 
-  Source: [lz4frame.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-899) · [LMX adapter: archive.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1292)
+  Source: [lz4frame.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-899) · [LMX adapter: archive.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1576e5d628e1ea65).
 
@@ -556,9 +556,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2755)
+- [`archive.LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2754)
 
-  **Call shape [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2755):**
+  **Call shape [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2754):**
 
   ```lm2
   archive.lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -566,7 +566,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2783)
 
-  Source: [lz4frame.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-501) · [LMX adapter: archive.lm2:2749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2749)
+  Source: [lz4frame.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-501) · [LMX adapter: archive.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_350600653c9f475d).
 
@@ -574,11 +574,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2767)
+- [`archive.LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2766)
 
   added in v1.8.0 In case of an error, the context is left in "undefined" state. In which case, it's necessary to reset it, before re-using it. This method can also be used to abruptly stop any unfinished decompression, and start a new one using same context resources.
 
-  **Call shape [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2767):**
+  **Call shape [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2766):**
 
   ```lm2
   archive.lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -593,7 +593,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2804)
 
-  Source: [lz4frame.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2803) · [lz4frame.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-631) · [LMX adapter: archive.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2759)
+  Source: [lz4frame.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2803) · [lz4frame.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-631) · [LMX adapter: archive.lm2:2758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_832e0ca9a0a112cb).
 
@@ -601,11 +601,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2663)
+- [`archive.createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2662)
 
   ===== streaming decompression functions =====
 
-  **Call shape [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2663):**
+  **Call shape [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2662):**
 
   ```lm2
   archive.lz4\createStreamDecode()
@@ -625,7 +625,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2687)
 
-  Source: [lz4.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2684) · [lz4.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-474) · [LMX adapter: archive.lm2:2657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2657)
+  Source: [lz4.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2684) · [lz4.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-474) · [LMX adapter: archive.lm2:2656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_439c57dd8c21b6ec).
 
@@ -633,9 +633,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2789)
+- [`archive.freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2788)
 
-  **Call shape [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2789):**
+  **Call shape [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2788):**
 
   ```lm2
   archive.lz4\freeStreamDecode(input_LZ4_stream)
@@ -643,7 +643,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2693)
 
-  Source: [lz4.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-475) · [LMX adapter: archive.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2783)
+  Source: [lz4.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-475) · [LMX adapter: archive.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d91a69eb6b9cacf).
 
@@ -651,17 +651,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4230)
+- [`archive.Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4229)
 
   Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
-  **Call shape [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4230):**
+  **Call shape [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4229):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
   ```
 
-  Source: [Lzma2DecMt.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-43) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4223) · [Lzma2DecMt.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-45) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4223)
+  Source: [Lzma2DecMt.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-43) · [LMX adapter: archive.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4222) · [Lzma2DecMt.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-45) · [LMX adapter: archive.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_74f1966981851baf).
 
@@ -669,15 +669,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4120)
+- [`archive.Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4119)
 
-  **Call shape [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4120):**
+  **Call shape [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4119):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMt_Destroy(input_p)
   ```
 
-  Source: [Lzma2DecMt.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-46) · [LMX adapter: archive.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4115)
+  Source: [Lzma2DecMt.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-46) · [LMX adapter: archive.lm2:4114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c6cceee999a5a539).
 
@@ -685,15 +685,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4302)
+- [`archive.Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4301)
 
-  **Call shape [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4302):**
+  **Call shape [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4301):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
   ```
 
-  Source: [Lzma2DecMt.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-68) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4285) · [Lzma2DecMt.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4285)
+  Source: [Lzma2DecMt.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-68) · [LMX adapter: archive.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4284) · [Lzma2DecMt.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c7421b40f79c0dbc).
 
@@ -701,9 +701,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5215)
+- [`archive.Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5214)
 
-  **Call shape [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5215):**
+  **Call shape [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5214):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -711,7 +711,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Lzma2Dec.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-78)
 
-  Source: [Lzma2Dec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5206)
+  Source: [Lzma2Dec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4215bfaa6c8fa089).
 
@@ -719,9 +719,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5222)
+- [`archive.Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5221)
 
-  **Call shape [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5222):**
+  **Call shape [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5221):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -729,7 +729,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Lzma2Dec.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-71)
 
-  Source: [Lzma2Dec.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-30) · [LMX adapter: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5206)
+  Source: [Lzma2Dec.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-30) · [LMX adapter: archive.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8e732bab9cfc1b56).
 
@@ -737,9 +737,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6895)
+- [`archive.Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6894)
 
-  **Call shape [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6895):**
+  **Call shape [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6894):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_Init(input_p)
@@ -747,7 +747,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Lzma2Dec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-85)
 
-  Source: [Lzma2Dec.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-32) · [LMX adapter: archive.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6891)
+  Source: [Lzma2Dec.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-32) · [LMX adapter: archive.lm2:6890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4454b1bca4fa2361).
 
@@ -755,9 +755,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5376)
+- [`archive.LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5375)
 
-  **Call shape [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5376):**
+  **Call shape [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5375):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -765,7 +765,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1312)
 
-  Source: [LzmaDec.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-143) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365)
+  Source: [LzmaDec.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-143) · [LMX adapter: archive.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_38050a1c80788e0f).
 
@@ -773,11 +773,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5387)
+- [`archive.LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5386)
 
   There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs You can use variant 2, if you set dictionary buffer manually. For Buffer Interface you must always use variant 1.
 
-  **Call shape [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5387):**
+  **Call shape [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5386):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -795,7 +795,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1303)
 
-  Source: [LzmaDec.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-128) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365) · [LzmaDec.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-140) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365)
+  Source: [LzmaDec.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-128) · [LMX adapter: archive.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364) · [LzmaDec.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-140) · [LMX adapter: archive.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bfa5133ef6dbb568).
 
@@ -803,9 +803,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
+- [`archive.LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5300)
 
-  **Call shape [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301):**
+  **Call shape [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5300):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -813,7 +813,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1256)
 
-  Source: [LzmaDec.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-144) · [LMX adapter: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5295)
+  Source: [LzmaDec.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-144) · [LMX adapter: archive.lm2:5294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5a1efea6cb596ca7).
 
@@ -821,9 +821,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5307)
+- [`archive.LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5306)
 
-  **Call shape [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5307):**
+  **Call shape [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5306):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -831,7 +831,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1244)
 
-  Source: [LzmaDec.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-141) · [LMX adapter: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5295)
+  Source: [LzmaDec.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-141) · [LMX adapter: archive.lm2:5294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0d7cab883232dacf).
 
@@ -839,9 +839,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6931)
+- [`archive.LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6930)
 
-  **Call shape [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6931):**
+  **Call shape [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6930):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_Init(input_p)
@@ -849,7 +849,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [LzmaDec.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-926)
 
-  Source: [LzmaDec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-79) · [LMX adapter: archive.lm2:6927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6927)
+  Source: [LzmaDec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-79) · [LMX adapter: archive.lm2:6926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f0a58eb6bf2125ca).
 
@@ -857,15 +857,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7104)
+- [`archive.MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7103)
 
-  **Call shape [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7104):**
+  **Call shape [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7103):**
 
   ```lm2
   archive.lzma_sdk\MtDecThread_FreeInBufs(input_t)
   ```
 
-  Source: [MtDec.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-56) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7099) · [MtDec.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-54) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7099)
+  Source: [MtDec.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-56) · [LMX adapter: archive.lm2:7098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7098) · [MtDec.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-54) · [LMX adapter: archive.lm2:7098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a1105c1c6b05ecb5).
 
@@ -873,17 +873,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7194)
+- [`archive.Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7193)
 
   Ppmd7a_* : original PPMdH
 
-  **Call shape [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7194):**
+  **Call shape [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7193):**
 
   ```lm2
   archive.lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
   ```
 
-  Source: [Ppmd7.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-160) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187) · [Ppmd7.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-161) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187)
+  Source: [Ppmd7.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-160) · [LMX adapter: archive.lm2:7186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186) · [Ppmd7.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-161) · [LMX adapter: archive.lm2:7186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8db2325d20765e99).
 
@@ -891,11 +891,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7201)
+- [`archive.Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7200)
 
   Ppmd7z_* : modified PPMdH with 7z Range Coder
 
-  **Call shape [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
+  **Call shape [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7200):**
 
   ```lm2
   archive.lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -913,7 +913,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Ppmd7Dec.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-16)
 
-  Source: [Ppmd7Dec.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-1) · [Ppmd7.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-165) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187)
+  Source: [Ppmd7Dec.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-1) · [Ppmd7.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-165) · [LMX adapter: archive.lm2:7186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_95482de3e29f1f83).
 
@@ -921,15 +921,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4240)
+- [`archive.XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4239)
 
-  **Call shape [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4240):**
+  **Call shape [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4239):**
 
   ```lm2
   archive.lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
   ```
 
-  Source: [Xz.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-463) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4234) · [Xz.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-468) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4234)
+  Source: [Xz.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-463) · [LMX adapter: archive.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4233) · [Xz.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-468) · [LMX adapter: archive.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7670cfae59085ab3).
 
@@ -937,15 +937,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4157)
+- [`archive.XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4156)
 
-  **Call shape [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4157):**
+  **Call shape [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4156):**
 
   ```lm2
   archive.lzma_sdk\XzDecMt_Destroy(input_p)
   ```
 
-  Source: [Xz.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-469) · [LMX adapter: archive.lm2:4153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4153)
+  Source: [Xz.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-469) · [LMX adapter: archive.lm2:4152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4152)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a231f06416bea8dc).
 
@@ -953,15 +953,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7367)
+- [`archive.XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7366)
 
-  **Call shape [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
+  **Call shape [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7366):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_Free(input_p)
   ```
 
-  Source: [Xz.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-285) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+  Source: [Xz.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-285) · [LMX adapter: archive.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_98d916c80bdb3d6b).
 
@@ -969,15 +969,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7372)
+- [`archive.XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7371)
 
-  **Call shape [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7372):**
+  **Call shape [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7371):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_Init(input_p)
   ```
 
-  Source: [Xz.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-283) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+  Source: [Xz.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-283) · [LMX adapter: archive.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6571961d03f23f20).
 
@@ -985,11 +985,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L161)
+- [`archive.heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L160)
 
   Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion buffer size of 2^WINDOW_SZ2, and a lookahead size of 2^lookahead_sz2. (The window buffer and lookahead sizes must match the settings used when the data was compressed.) Returns NULL on error.
 
-  **Call shape [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L161):**
+  **Call shape [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L160):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
@@ -997,7 +997,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-49)
 
-  Source: [heatshrink_decoder.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-70) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-150) · [heatshrink_decoder.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-75) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-150)
+  Source: [heatshrink_decoder.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-70) · [LMX adapter: archive.lm2:149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-149) · [heatshrink_decoder.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-75) · [LMX adapter: archive.lm2:149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_480f41f89effe56e).
 
@@ -1005,11 +1005,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L184)
+- [`archive.heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L183)
 
   Free a decoder.
 
-  **Call shape [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L184):**
+  **Call shape [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L183):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_free(input_hsd)
@@ -1017,7 +1017,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-72)
 
-  Source: [heatshrink_decoder.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-78) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-178) · [heatshrink_decoder.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-79) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-178)
+  Source: [heatshrink_decoder.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-78) · [LMX adapter: archive.lm2:177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-177) · [heatshrink_decoder.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-79) · [LMX adapter: archive.lm2:177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_2da6e039ce6421d0).
 
@@ -1025,11 +1025,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L191)
+- [`archive.heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L190)
 
   Reset a decoder.
 
-  **Call shape [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L191):**
+  **Call shape [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L190):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_reset(input_hsd)
@@ -1037,7 +1037,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-80)
 
-  Source: [heatshrink_decoder.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-82) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-178) · [heatshrink_decoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-178)
+  Source: [heatshrink_decoder.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-82) · [LMX adapter: archive.lm2:177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-177) · [heatshrink_decoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b285215ebad18dbd).
 
@@ -1045,11 +1045,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12826)
+- [`archive.inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12825)
 
   strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use the library memory allocation functions.
 
-  **Call shape [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12826):**
+  **Call shape [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12825):**
 
   ```lm2
   archive.zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -1065,7 +1065,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [infback.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-25)
 
-  Source: [infback.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-18) · [zlib.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1923) · [LMX adapter: archive.lm2:12810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12810)
+  Source: [infback.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-18) · [zlib.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1923) · [LMX adapter: archive.lm2:12809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9953739ba03a2b26).
 
@@ -1073,19 +1073,19 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9862)
+- [`archive.inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9861)
 
   Compatiblity with zlib API. See called functions for documentation
 
-  **Call shape [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9862):**
+  **Call shape [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9861):**
 
   ```lm2
   archive.miniz\inflateInit(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  **Implementation in header:** [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
-  Source: [miniz.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-541) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-541) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3cf9c1a34b51209b).
 
@@ -1093,17 +1093,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8625)
+- [`archive.inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8624)
 
-  **Call shape [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8625):**
+  **Call shape [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8624):**
 
   ```lm2
   archive.miniz\inflateInit2(input_pStream input_window_bits)
   ```
 
-  **Implementation in header:** [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8618)
+  **Implementation in header:** [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8617)
 
-  Source: [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8618)
+  Source: [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5b4ec32cbf080efb).
 
@@ -1111,9 +1111,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12722)
+- [`archive.inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12721)
 
-  **Call shape [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12722):**
+  **Call shape [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12721):**
 
   ```lm2
   archive.zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -1121,7 +1121,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-181)
 
-  Source: [zlib.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1921) · [LMX adapter: archive.lm2:12711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12711)
+  Source: [zlib.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1921) · [LMX adapter: archive.lm2:12710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_16a6e3d99ab36f24).
 
@@ -1129,9 +1129,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12573)
+- [`archive.inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12572)
 
-  **Call shape [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12573):**
+  **Call shape [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12572):**
 
   ```lm2
   archive.zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -1139,7 +1139,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-222)
 
-  Source: [zlib.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1915) · [LMX adapter: archive.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12564)
+  Source: [zlib.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1915) · [LMX adapter: archive.lm2:12563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_621ee93a0b2addcd).
 
@@ -1147,11 +1147,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12689)
+- [`archive.inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12688)
 
   This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state. The stream will keep attributes that may have been set by inflateInit2. total_in, total_out, adler, and msg are initialized.
 
-  **Call shape [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12689):**
+  **Call shape [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12688):**
 
   ```lm2
   archive.zlib\inflateReset2(input_strm input_windowBits)
@@ -1167,7 +1167,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-144)
 
-  Source: [zlib.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-990) · [LMX adapter: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12679) · [zlib.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1000) · [LMX adapter: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12679)
+  Source: [zlib.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-990) · [LMX adapter: archive.lm2:12678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12678) · [zlib.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1000) · [LMX adapter: archive.lm2:12678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12678)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b46cc13a6d16ac72).
 
@@ -1175,9 +1175,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13047)
+- [`archive.inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13046)
 
-  **Call shape [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13047):**
+  **Call shape [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13046):**
 
   ```lm2
   archive.zlib\inflateResetKeep(input_arg1)
@@ -1185,7 +1185,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
-  Source: [zlib.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2050) · [LMX adapter: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037) · [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
+  Source: [zlib.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2050) · [LMX adapter: archive.lm2:13036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13036) · [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8e2859bd4f74975b).
 
@@ -1193,17 +1193,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9867)
+- [`archive.inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9866)
 
-  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9867):**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9866):**
 
   ```lm2
   archive.miniz\inflateReset(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  **Implementation in header:** [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
-  Source: [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c59fc88027dc901d).
 
@@ -1211,11 +1211,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9892)
+- [`archive.mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9891)
 
   Initializes a decompressor.
 
-  **Call shape [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9892):**
+  **Call shape [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9891):**
 
   ```lm2
   archive.miniz\mz_inflateInit(input_pStream)
@@ -1223,7 +1223,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-407)
 
-  Source: [miniz.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-412) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-413) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-412) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-413) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_213613305d65ad73).
 
@@ -1231,11 +1231,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8633)
+- [`archive.mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8632)
 
   window_bits must be MZ_DEFAULT_WINDOW_BITS (to parse zlib header/footer) or -MZ_DEFAULT_WINDOW_BITS (raw deflate).
 
-  **Call shape [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8633):**
+  **Call shape [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8632):**
 
   ```lm2
   archive.miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -1243,7 +1243,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-371)
 
-  Source: [miniz.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-416) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8618) · [miniz.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-417) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8618)
+  Source: [miniz.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-416) · [LMX adapter: archive.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8617) · [miniz.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-417) · [LMX adapter: archive.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fbbab96256893106).
 
@@ -1251,11 +1251,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9899)
+- [`archive.mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9898)
 
   Quickly resets a compressor without having to reallocate anything. Same as calling mz_inflateEnd() followed by mz_inflateInit()/mz_inflateInit2().
 
-  **Call shape [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9899):**
+  **Call shape [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9898):**
 
   ```lm2
   archive.miniz\mz_inflateReset(input_pStream)
@@ -1263,7 +1263,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-412)
 
-  Source: [miniz.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-419) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-420) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-419) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-420) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6fd6c34ea861706f).
 
@@ -1271,11 +1271,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9954)
+- [`archive.tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9953)
 
   structure size and allocation mechanism.
 
-  **Call shape [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9954):**
+  **Call shape [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9953):**
 
   ```lm2
   archive.miniz\tinfl_decompressor_alloc()
@@ -1283,7 +1283,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz_tinfl.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-760)
 
-  Source: [miniz_tinfl.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-50) · [LMX adapter: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9948) · [miniz_tinfl.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-51) · [LMX adapter: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9948)
+  Source: [miniz_tinfl.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-50) · [LMX adapter: archive.lm2:9947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9947) · [miniz_tinfl.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-51) · [LMX adapter: archive.lm2:9947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1e8a58f36d12c21b).
 
@@ -1291,9 +1291,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10154)
+- [`archive.tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10153)
 
-  **Call shape [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10154):**
+  **Call shape [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10153):**
 
   ```lm2
   archive.miniz\tinfl_decompressor_free(input_pDecomp)
@@ -1301,7 +1301,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz_tinfl.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-768)
 
-  Source: [miniz_tinfl.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-52) · [LMX adapter: archive.lm2:10149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10149)
+  Source: [miniz_tinfl.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-52) · [LMX adapter: archive.lm2:10148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c8dfb5b4d6412cfc).
 
@@ -1309,11 +1309,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13128)
+- [`archive.zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13127)
 
   Sets the destination stream as a complete copy of the source stream.
 
-  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13128):**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13127):**
 
   ```lm2
   archive.zlib\inflateReset(input_strm)
@@ -1338,7 +1338,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-125)
 
-  Source: [zlib.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-973) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-989) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-973) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-989) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b378aa4274160a42).
 
@@ -1358,11 +1358,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | In LZ4, `originalSize` is the exact decompressed size and `compressedSize` the compressed input size. Partial forms separately take desired output `targetOutputSize` and its limit `maxOutputSize`. All sizes are in bytes. |
 | `decompressOptionsPtr` | Options for this LZ4F call, including the promise to keep output storage stable between calls when `stableDst` is set. |
 
-- [`archive.LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1800)
+- [`archive.LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1799)
 
   stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dictionary is used "in place", without any preprocessing. * It must remain accessible throughout the entire frame decoding.
 
-  **Call shape [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1800):**
+  **Call shape [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1799):**
 
   ```lm2
   archive.lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -1380,7 +1380,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3583)
 
-  Source: [lz4frame.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3578) · [lz4frame.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-677) · [LMX adapter: archive.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1777)
+  Source: [lz4frame.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3578) · [lz4frame.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-677) · [LMX adapter: archive.lm2:1776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1776)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_06a5c94488ccffbb).
 
@@ -1402,11 +1402,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1463)
+- [`archive.decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1462)
 
   Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1463):**
+  **Call shape [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1462):**
 
   ```lm2
   archive.lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -1414,7 +1414,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2858)
 
-  Source: [lz4.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-559) · [LMX adapter: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1446) · [lz4.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-566) · [LMX adapter: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1446)
+  Source: [lz4.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-559) · [LMX adapter: archive.lm2:1445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1445) · [lz4.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-566) · [LMX adapter: archive.lm2:1445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_fdb66a6865f2b666).
 
@@ -1422,11 +1422,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1372)
+- [`archive.decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1371)
 
   Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state. Dictionary is presumed stable : it must remain accessible and unmodified during decompression. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1372):**
+  **Call shape [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1371):**
 
   ```lm2
   archive.lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -1444,7 +1444,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2842)
 
-  Source: [lz4.c:2835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2835) · [lz4.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-546) · [LMX adapter: archive.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1354)
+  Source: [lz4.c:2835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2835) · [lz4.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-546) · [LMX adapter: archive.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_be7ef5ae67e767e7).
 
@@ -1452,9 +1452,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15121)
+- [`archive.decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15120)
 
-  **Call shape [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15121):**
+  **Call shape [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15120):**
 
   ```lm2
   archive.zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -1462,7 +1462,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44792](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44792)
 
-  Source: [zstd.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
+  Source: [zstd.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3820e06f91e5ef2a).
 
@@ -1470,9 +1470,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14926)
+- [`archive.decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14925)
 
-  **Call shape [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14926):**
+  **Call shape [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14925):**
 
   ```lm2
   archive.zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -1480,7 +1480,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44776](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44776)
 
-  Source: [zstd.h:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+  Source: [zstd.h:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a3ef8128b5314c9a).
 
@@ -1488,7 +1488,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15074)
+- [`archive.decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15073)
 
   Decompression using a digested Dictionary. Recommended when same dictionary is used multiple times. Uses the supplied DDict, regardless of dictionaries referenced in dctx. The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
@@ -1512,7 +1512,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15074):**
+  **Call shape [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15073):**
 
   ```lm2
   archive.zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -1520,7 +1520,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44851](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44851)
 
-  Source: [zstd.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1072) · [LMX adapter: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056) · [zstd.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056)
+  Source: [zstd.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1072) · [LMX adapter: archive.lm2:15055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15055) · [zstd.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9300c14320bcd1df).
 
@@ -1528,11 +1528,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15051)
+- [`archive.decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15050)
 
   Decompression using a known Dictionary. Dictionary must be identical to the one used during compression. Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note : When `dict == NULL || dictSize < 8` no dictionary is used. Note : The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-  **Call shape [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15051):**
+  **Call shape [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15050):**
 
   ```lm2
   archive.zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -1540,7 +1540,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44330](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44330)
 
-  Source: [zstd.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1003) · [LMX adapter: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031) · [zstd.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031)
+  Source: [zstd.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1003) · [LMX adapter: archive.lm2:15030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15030) · [zstd.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15030)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b3552a02896e9e53).
 
@@ -1548,11 +1548,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12854)
+- [`archive.inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12853)
 
   Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate.
 
-  **Call shape [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12854):**
+  **Call shape [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12853):**
 
   ```lm2
   archive.zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1578,7 +1578,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1176)
 
-  Source: [zlib.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-917) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831) · [zlib.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-937) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831)
+  Source: [zlib.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-917) · [LMX adapter: archive.lm2:12830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12830) · [zlib.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-937) · [LMX adapter: archive.lm2:12830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0d3f0be93261f3f3).
 
@@ -1586,11 +1586,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12880)
+- [`archive.inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12879)
 
   ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
 
-  **Call shape [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12880):**
+  **Call shape [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12879):**
 
   ```lm2
   archive.zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1671,7 +1671,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1196)
 
-  Source: [zlib.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-860) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-914) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
+  Source: [zlib.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-860) · [LMX adapter: archive.lm2:12858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12858) · [zlib.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-914) · [LMX adapter: archive.lm2:12858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_145ab89df2254791).
 
@@ -1707,7 +1707,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1957)
+- [`archive.decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1956)
 
   This decoding function allows decompression of consecutive blocks in "streaming" mode. The difference with the usual independent blocks is that new blocks are allowed to find references into former blocks. A block is an unsplittable entity, and must be presented entirely to the decompression function. LZ4_decompress_safe_continue() only accepts one block at a time. It's modeled after `LZ4_decompress_safe()` and behaves similarly.
 
@@ -1737,7 +1737,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
   then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-  **Call shape [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1957):**
+  **Call shape [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1956):**
 
   ```lm2
   archive.lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -1761,7 +1761,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2754)
 
-  Source: [lz4.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2746) · [lz4.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-502) · [LMX adapter: archive.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1924)
+  Source: [lz4.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2746) · [lz4.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-502) · [LMX adapter: archive.lm2:1923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b7771acf889e315b).
 
@@ -1769,13 +1769,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1919)
+- [`archive.setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1918)
 
   An LZ4_streamDecode_t context can be allocated once and re-used multiple times. Use this function to start decompression of a new stream of blocks. A dictionary can optionally be set. Use NULL or size 0 for a reset order. Dictionary is presumed stable : it must remain accessible and unmodified during next decompression.
 
   **Result:** : 1 if OK, 0 if error
 
-  **Call shape [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1919):**
+  **Call shape [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1918):**
 
   ```lm2
   archive.lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -1793,7 +1793,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2707)
 
-  Source: [lz4.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2701) · [lz4.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-479) · [LMX adapter: archive.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1905)
+  Source: [lz4.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2701) · [lz4.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-479) · [LMX adapter: archive.lm2:1904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_33fee554de88eff4).
 
@@ -1801,7 +1801,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6107)
+- [`archive.XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6106)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding
 
@@ -1828,13 +1828,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   contains some another data. In that case you can call XzUnpacker_GetExtraSize()
   function to get real size of xz stream.
 
-  **Call shape [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6107):**
+  **Call shape [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6106):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
   ```
 
-  Source: [Xz.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-333) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071) · [Xz.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-365) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071)
+  Source: [Xz.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-333) · [LMX adapter: archive.lm2:6070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070) · [Xz.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-365) · [LMX adapter: archive.lm2:6070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ac9a919122bc76ea).
 
@@ -1842,15 +1842,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6066)
+- [`archive.XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6065)
 
-  **Call shape [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6066):**
+  **Call shape [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6065):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
-  Source: [Xz.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-369) · [LMX adapter: archive.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6047)
+  Source: [Xz.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-369) · [LMX adapter: archive.lm2:6046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9ed6eba5267164cc).
 
@@ -1858,15 +1858,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6042)
+- [`archive.XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6041)
 
-  **Call shape [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6042):**
+  **Call shape [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6041):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
   ```
 
-  Source: [Xz.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-281) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6036) · [Xz.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-282) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6036)
+  Source: [Xz.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-281) · [LMX adapter: archive.lm2:6035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035) · [Xz.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-282) · [LMX adapter: archive.lm2:6035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_adaa4ce9b72ea487).
 
@@ -1874,15 +1874,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7453)
+- [`archive.XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7452)
 
-  **Call shape [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7453):**
+  **Call shape [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7452):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
   ```
 
-  Source: [Xz.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-408) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448)
+  Source: [Xz.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-408) · [LMX adapter: archive.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8d2bb4d4b69f56ca).
 
@@ -1890,17 +1890,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7460)
+- [`archive.XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7459)
 
   If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinished() after successful XzUnpacker_CodeFull() or after last call of XzUnpacker_Code().
 
-  **Call shape [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7460):**
+  **Call shape [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7459):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
   ```
 
-  Source: [Xz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-373) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448) · [Xz.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-378) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448)
+  Source: [Xz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-373) · [LMX adapter: archive.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447) · [Xz.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-378) · [LMX adapter: archive.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_623bf777b5095345).
 
@@ -1908,17 +1908,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7379)
+- [`archive.XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7378)
 
   for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
-  **Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7379):**
+  **Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7378):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
   ```
 
-  Source: [Xz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-395) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363) · [Xz.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-407) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+  Source: [Xz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-395) · [LMX adapter: archive.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362) · [Xz.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-407) · [LMX adapter: archive.lm2:7362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d97732b5346d8643).
 
@@ -1926,15 +1926,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6121)
+- [`archive.XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6120)
 
-  **Call shape [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6121):**
+  **Call shape [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6120):**
 
   ```lm2
   archive.lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
   ```
 
-  Source: [Xz.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-284) · [LMX adapter: archive.lm2:6112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6112)
+  Source: [Xz.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-284) · [LMX adapter: archive.lm2:6111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_36030e45b47d0a6a).
 
@@ -1942,11 +1942,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15878)
+- [`archive.decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15877)
 
   Initialize the bufferless decoder to start a new frame without a dictionary. Decompression parameters must be configured before calling this function. Call this function, ZSTD_decompressBegin_usingDict(), or ZSTD_decompressBegin_usingDDict() before the first ZSTD_decompressContinue() call for each frame, including after ZSTD_DCtx_reset(). Use the dictionary-taking variants when the frame requires a dictionary.
 
-  **Call shape [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15878):**
+  **Call shape [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15877):**
 
   ```lm2
   archive.zstd\decompressBegin(input_dctx)
@@ -1954,7 +1954,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44747](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44747)
 
-  Source: [zstd.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3199) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [zstd.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+  Source: [zstd.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3199) · [LMX adapter: archive.lm2:15868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15868) · [zstd.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5274d213365784b7).
 
@@ -1962,11 +1962,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15014)
+- [`archive.decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15013)
 
   Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants. This function does not initialize the decoder. After finishing a frame or resetting the session, initialize the decoder again before calling this function for a new frame.
 
-  **Call shape [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15014):**
+  **Call shape [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15013):**
 
   ```lm2
   archive.zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -1974,7 +1974,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:44447](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44447)
 
-  Source: [zstd.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3212) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
+  Source: [zstd.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3212) · [LMX adapter: archive.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14997) · [zstd.h:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9c211fad7df28e49).
 
@@ -1982,7 +1982,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15163)
+- [`archive.decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15162)
 
   Streaming decompression function.
 
@@ -2019,7 +2019,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15163):**
+  **Call shape [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15162):**
 
   ```lm2
   archive.zstd\decompressStream(input_zds input_output input_input)
@@ -2034,7 +2034,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:45293](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45293)
 
-  Source: [zstd.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-956) · [LMX adapter: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142) · [zstd.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142)
+  Source: [zstd.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-956) · [LMX adapter: archive.lm2:15141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15141) · [zstd.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_679d14c1ce5224b2).
 
@@ -2042,11 +2042,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15098)
+- [`archive.decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15097)
 
   Same as ZSTD_decompressStream(), but using only integral types as arguments. This can be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
-  **Call shape [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15098):**
+  **Call shape [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15097):**
 
   ```lm2
   archive.zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -2054,7 +2054,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:45621](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45621)
 
-  Source: [zstd.h:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2679) · [LMX adapter: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079) · [zstd.h:2685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079)
+  Source: [zstd.h:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2679) · [LMX adapter: archive.lm2:15078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15078) · [zstd.h:2685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de82321fd284fd28).
 
@@ -2062,11 +2062,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L174)
+- [`archive.heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L173)
 
   Notify the dencoder that the input stream is finished. If the return value is HSDR_FINISH_MORE, there is still more output, so call heatshrink_decoder_poll and repeat.
 
-  **Call shape [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L174):**
+  **Call shape [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L173):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_finish(input_hsd)
@@ -2074,7 +2074,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-337)
 
-  Source: [heatshrink_decoder.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-95) · [LMX adapter: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-166) · [heatshrink_decoder.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-98) · [LMX adapter: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-166)
+  Source: [heatshrink_decoder.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-95) · [LMX adapter: archive.lm2:165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-165) · [heatshrink_decoder.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-98) · [LMX adapter: archive.lm2:165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_0789c79a656d9661).
 
@@ -2082,11 +2082,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L108)
+- [`archive.heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L107)
 
   Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
-  **Call shape [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L108):**
+  **Call shape [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L107):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
@@ -2094,7 +2094,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-135)
 
-  Source: [heatshrink_decoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-90) · [LMX adapter: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-94) · [heatshrink_decoder.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-92) · [LMX adapter: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-94)
+  Source: [heatshrink_decoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-90) · [LMX adapter: archive.lm2:93](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-93) · [heatshrink_decoder.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-92) · [LMX adapter: archive.lm2:93](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-93)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_e0f2a470998dfc9c).
 
@@ -2102,11 +2102,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L90)
+- [`archive.heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L89)
 
   Sink at most SIZE bytes from IN_BUF into the decoder. *INPUT_SIZE is set to indicate how many bytes were actually sunk (in case a buffer was filled).
 
-  **Call shape [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L90):**
+  **Call shape [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L89):**
 
   ```lm2
   archive.heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
@@ -2121,7 +2121,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [heatshrink_decoder.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-95)
 
-  Source: [heatshrink_decoder.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-94) · [heatshrink_decoder.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-85) · [LMX adapter: archive.lm2:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-76)
+  Source: [heatshrink_decoder.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-94) · [heatshrink_decoder.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=en#line-85) · [LMX adapter: archive.lm2:75](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_91ccb88d82ec9ee1).
 
@@ -2129,11 +2129,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13114)
+- [`archive.inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13113)
 
   inflateBack() does a raw inflate with a single call using a call-back interface for input and output. This is potentially more efficient than inflate() for file i/o applications, in that it avoids copying between the output and the sliding window by simply making the window itself the output buffer. inflate() can be faster on modern CPUs when used with large buffers. inflateBack() trusts the application to not change the output buffer passed by the output function, at least until inflateBack() returns.
 
-  **Call shape [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13114):**
+  **Call shape [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13113):**
 
   ```lm2
   archive.zlib\inflateBackEnd(input_strm)
@@ -2207,7 +2207,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [infback.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-572)
 
-  Source: [zlib.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1145) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1212) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1145) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1212) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_4a01498f10b76792).
 
@@ -2215,9 +2215,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13065)
+- [`archive.inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13064)
 
-  **Call shape [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13065):**
+  **Call shape [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13064):**
 
   ```lm2
   archive.zlib\inflateCodesUsed(input_arg1)
@@ -2225,7 +2225,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
-  Source: [zlib.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2049) · [LMX adapter: archive.lm2:13060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13060) · [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
+  Source: [zlib.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2049) · [LMX adapter: archive.lm2:13059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13059) · [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d23ff18223153a5e).
 
@@ -2233,11 +2233,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13087)
+- [`archive.inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13086)
 
   Skips invalid compressed data until a possible full flush point (see above for the description of deflate with Z_FULL_FLUSH) can be found, or until all available input is skipped. No output is provided.
 
-  **Call shape [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13087):**
+  **Call shape [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13086):**
 
   ```lm2
   archive.zlib\inflateCopy(input_dest input_source)
@@ -2262,7 +2262,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1346)
 
-  Source: [zlib.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-953) · [LMX adapter: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069) · [zlib.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-971) · [LMX adapter: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069)
+  Source: [zlib.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-953) · [LMX adapter: archive.lm2:13068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13068) · [zlib.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-971) · [LMX adapter: archive.lm2:13068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_664606b37b67bffc).
 
@@ -2270,11 +2270,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12749)
+- [`archive.inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12748)
 
   This function is the same as inflateReset, but it also permits changing the wrap and window size requests. The windowBits parameter is interpreted the same as it is for inflateInit2. If the window size is changed, then the memory allocated for the window is freed, and the window will be reallocated by inflate() if needed.
 
-  **Call shape [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12749):**
+  **Call shape [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12748):**
 
   ```lm2
   archive.zlib\inflatePrime(input_strm input_bits input_value)
@@ -2291,7 +2291,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-227)
 
-  Source: [zlib.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1002) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727) · [zlib.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1014) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727)
+  Source: [zlib.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1002) · [LMX adapter: archive.lm2:12726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12726) · [zlib.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1014) · [LMX adapter: archive.lm2:12726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_cf96981af11e46b2).
 
@@ -2299,17 +2299,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9856)
+- [`archive.inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9855)
 
-  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9856):**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9855):**
 
   ```lm2
   archive.miniz\inflateEnd(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  **Implementation in header:** [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
-  Source: [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_623881289b95a8ec).
 
@@ -2317,11 +2317,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9886)
+- [`archive.mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9885)
 
   Deinitializes a decompressor.
 
-  **Call shape [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9886):**
+  **Call shape [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9885):**
 
   ```lm2
   archive.miniz\mz_inflateEnd(input_pStream)
@@ -2340,7 +2340,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-550)
 
-  Source: [miniz.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-438) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-439) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-438) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-439) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9709811cc931661c).
 
@@ -2348,11 +2348,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13122)
+- [`archive.zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13121)
 
   inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
-  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13122):**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13121):**
 
   ```lm2
   archive.zlib\inflateEnd(input_strm)
@@ -2481,7 +2481,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [inflate.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1164)
 
-  Source: [zlib.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-406) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-525) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-406) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-525) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2607f21c261c4951).
 
@@ -2521,7 +2521,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Size pointers initially supply available input and output capacity, then receive consumed and written bytes. `finishMode` selects the LZMA completion requirement; `status` receives decoder state, and `flush` selects the zlib/miniz processing mode. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Allocators, a progress handler or a data-transfer callback. Supply callback state together with its handler. |
 
-- [`archive.LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1835)
+- [`archive.LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1834)
 
   Incrementally decompresses an LZ4 frame into user-provided buffers.
 
@@ -2540,7 +2540,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   The size pointers still report
   the bytes consumed and produced before the error, but produced bytes may be invalid. After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
 
-  **Call shape [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1835):**
+  **Call shape [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1834):**
 
   ```lm2
   archive.lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -2599,7 +2599,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [lz4frame.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3170)
 
-  Source: [lz4frame.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3152) · [lz4frame.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-571) · [LMX adapter: archive.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1805)
+  Source: [lz4frame.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3152) · [lz4frame.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-571) · [LMX adapter: archive.lm2:1804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_682724a25a80e59f).
 
@@ -2621,7 +2621,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1328)
+- [`archive.decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1327)
 
   : is the exact complete size of the compressed block. : is the size of destination buffer (which must be already allocated), presumed an upper bound of decompressed size.
 
@@ -2638,7 +2638,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   The implementation is free to send / store / derive this information in whichever way is most beneficial. If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-  **Call shape [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1328):**
+  **Call shape [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1327):**
 
   ```lm2
   archive.lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -2653,7 +2653,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [lz4.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2569)
 
-  Source: [lz4.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2566) · [lz4.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-197) · [LMX adapter: archive.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1305)
+  Source: [lz4.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2566) · [lz4.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-197) · [LMX adapter: archive.lm2:1304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2624c67b655554ba).
 
@@ -2661,7 +2661,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1441)
+- [`archive.decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1440)
 
   Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'. Up to 'targetOutputSize' bytes will be decoded. The function stops decoding on reaching this objective. This can be useful to boost performance whenever only the beginning of a block is required.
 
@@ -2691,7 +2691,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   then targetOutputSize **MUST** be <= block's decompressed size.
   Otherwise, *silent corruption will occur*.
 
-  **Call shape [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1441):**
+  **Call shape [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1440):**
 
   ```lm2
   archive.lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -2699,7 +2699,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [lz4.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2577)
 
-  Source: [lz4.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-283) · [LMX adapter: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1415) · [lz4.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-317) · [LMX adapter: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1415)
+  Source: [lz4.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-283) · [LMX adapter: archive.lm2:1414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1414) · [lz4.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-317) · [LMX adapter: archive.lm2:1414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_7805f144f9e885f8).
 
@@ -2707,11 +2707,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2045)
+- [`archive.favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2044)
 
   v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compression ratio. Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN. The setting is preserved by LZ4_resetStreamHC_fast() and LZ4_loadDictHC(), it is reset by LZ4_initStreamHC().
 
-  **Call shape [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2045):**
+  **Call shape [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2044):**
 
   ```lm2
   archive.lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -2719,7 +2719,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [lz4hc.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1725)
 
-  Source: [lz4hc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-341) · [LMX adapter: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2034) · [lz4hc.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-347) · [LMX adapter: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2034)
+  Source: [lz4hc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-341) · [LMX adapter: archive.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2033) · [lz4hc.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-347) · [LMX adapter: archive.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_191e3f77f1311bfb).
 
@@ -2727,15 +2727,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4280)
+- [`archive.Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4279)
 
-  **Call shape [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4280):**
+  **Call shape [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4279):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
   ```
 
-  Source: [Lzma2DecMt.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-48) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255) · [Lzma2DecMt.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-53) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255)
+  Source: [Lzma2DecMt.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-48) · [LMX adapter: archive.lm2:4254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254) · [Lzma2DecMt.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-53) · [LMX adapter: archive.lm2:4254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_69d76e2ac2570be0).
 
@@ -2743,15 +2743,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4320)
+- [`archive.Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4319)
 
-  **Call shape [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4320):**
+  **Call shape [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4319):**
 
   ```lm2
   archive.lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
   ```
 
-  Source: [Lzma2DecMt.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-74) · [LMX adapter: archive.lm2:4307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4307)
+  Source: [Lzma2DecMt.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-74) · [LMX adapter: archive.lm2:4306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f776b3e127290b3f).
 
@@ -2759,9 +2759,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5290)
+- [`archive.Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5289)
 
-  **Call shape [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5290):**
+  **Call shape [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5289):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -2769,7 +2769,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [Lzma2Dec.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-430)
 
-  Source: [Lzma2Dec.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-52) · [LMX adapter: archive.lm2:5271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5271)
+  Source: [Lzma2Dec.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-52) · [LMX adapter: archive.lm2:5270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ad8be639ead7ed24).
 
@@ -2777,7 +2777,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5247)
+- [`archive.Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5246)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
@@ -2788,7 +2788,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   LZMA_STATUS_NEEDS_MORE_INPUT
   SZ_ERROR_DATA - Data error
 
-  **Call shape [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5247):**
+  **Call shape [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5246):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -2796,7 +2796,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [Lzma2Dec.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-178)
 
-  Source: [Lzma2Dec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-34) · [LMX adapter: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227) · [Lzma2Dec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-49) · [LMX adapter: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227)
+  Source: [Lzma2Dec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-34) · [LMX adapter: archive.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226) · [Lzma2Dec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-49) · [LMX adapter: archive.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_33284b84197f5bcf).
 
@@ -2804,9 +2804,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5266)
+- [`archive.Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5265)
 
-  **Call shape [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5266):**
+  **Call shape [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5265):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -2814,7 +2814,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [Lzma2Dec.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-309)
 
-  Source: [Lzma2Dec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-79) · [LMX adapter: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5252) · [Lzma2Dec.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-82) · [LMX adapter: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5252)
+  Source: [Lzma2Dec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-79) · [LMX adapter: archive.lm2:5251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5251) · [Lzma2Dec.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-82) · [LMX adapter: archive.lm2:5251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_af80a79fc8a3bcc2).
 
@@ -2822,7 +2822,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5045)
+- [`archive.Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5044)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
@@ -2835,7 +2835,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-  **Call shape [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5045):**
+  **Call shape [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5044):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -2843,7 +2843,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [Lzma2Dec.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-471)
 
-  Source: [Lzma2Dec.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-99) · [LMX adapter: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020) · [Lzma2Dec.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-116) · [LMX adapter: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020)
+  Source: [Lzma2Dec.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-99) · [LMX adapter: archive.lm2:5019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019) · [Lzma2Dec.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-116) · [LMX adapter: archive.lm2:5019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b8abfc8ac2ef4898).
 
@@ -2851,17 +2851,17 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5015)
+- [`archive.Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5014)
 
   Lzma86_Decode: In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
 
-  **Call shape [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5015):**
+  **Call shape [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5014):**
 
   ```lm2
   archive.lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
   ```
 
-  Source: [Lzma86.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-89) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-107) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001)
+  Source: [Lzma86.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-89) · [LMX adapter: archive.lm2:5000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-107) · [LMX adapter: archive.lm2:5000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b1342c6a681d7eaa).
 
@@ -2869,11 +2869,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5360)
+- [`archive.LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5359)
 
   It's zlib-like interface. See LzmaDec_DecodeToDic description for information about STEPS and return results, but you must use LzmaDec_DecodeToBuf instead of LzmaDec_DecodeToDic and you don't need to work with CLzmaDec variables manually.
 
-  **Call shape [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5360):**
+  **Call shape [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5359):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -2891,7 +2891,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [LzmaDec.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1204)
 
-  Source: [LzmaDec.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-194) · [LMX adapter: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5338) · [LzmaDec.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-205) · [LMX adapter: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5338)
+  Source: [LzmaDec.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-194) · [LMX adapter: archive.lm2:5337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5337) · [LzmaDec.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-205) · [LMX adapter: archive.lm2:5337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ee6c3eba5faf4fa7).
 
@@ -2899,7 +2899,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5333)
+- [`archive.LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5332)
 
   LzmaDec_DecodeToDic
 
@@ -2912,7 +2912,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   SZ_ERROR_DATA - Data error
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5333):**
+  **Call shape [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5332):**
 
   ```lm2
   archive.lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -2933,7 +2933,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [LzmaDec.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-956)
 
-  Source: [LzmaDec.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-167) · [LMX adapter: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312) · [LzmaDec.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-188) · [LMX adapter: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312)
+  Source: [LzmaDec.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-167) · [LMX adapter: archive.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311) · [LzmaDec.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-188) · [LMX adapter: archive.lm2:5311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ab84a067825a1aa5).
 
@@ -2941,7 +2941,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5078)
+- [`archive.LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5077)
 
   LzmaDecode
 
@@ -2956,7 +2956,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5078):**
+  **Call shape [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5077):**
 
   ```lm2
   archive.lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -2974,7 +2974,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [LzmaDec.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1344)
 
-  Source: [LzmaDec.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-211) · [LMX adapter: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050) · [LzmaDec.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-231) · [LMX adapter: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050)
+  Source: [LzmaDec.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-211) · [LMX adapter: archive.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049) · [LzmaDec.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-231) · [LMX adapter: archive.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10053ab7084b6456).
 
@@ -2982,17 +2982,17 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7063)
+- [`archive.MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7062)
 
   MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
 
-  **Call shape [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7063):**
+  **Call shape [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
 
   ```lm2
   archive.lzma_sdk\MtDec_Code(input_p)
   ```
 
-  Source: [MtDec.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-186) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7056) · [MtDec.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-192) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7056)
+  Source: [MtDec.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-186) · [LMX adapter: archive.lm2:7055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7055) · [MtDec.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-192) · [LMX adapter: archive.lm2:7055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_53230e60128dc070).
 
@@ -3000,15 +3000,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7089)
+- [`archive.MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7088)
 
-  **Call shape [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7089):**
+  **Call shape [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7088):**
 
   ```lm2
   archive.lzma_sdk\MtDec_Construct(input_p)
   ```
 
-  Source: [MtDec.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-183) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7085)
+  Source: [MtDec.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-183) · [LMX adapter: archive.lm2:7084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_721336b99185d769).
 
@@ -3016,15 +3016,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7094)
+- [`archive.MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7093)
 
-  **Call shape [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7094):**
+  **Call shape [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7093):**
 
   ```lm2
   archive.lzma_sdk\MtDec_Destruct(input_p)
   ```
 
-  Source: [MtDec.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-184) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7085)
+  Source: [MtDec.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-184) · [LMX adapter: archive.lm2:7084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_75ecb90ac962c66b).
 
@@ -3032,15 +3032,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7081)
+- [`archive.MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7080)
 
-  **Call shape [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7081):**
+  **Call shape [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7080):**
 
   ```lm2
   archive.lzma_sdk\MtDec_GetCrossBuff(input_p)
   ```
 
-  Source: [MtDec.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-193) · [LMX adapter: archive.lm2:7076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7076)
+  Source: [MtDec.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-193) · [LMX adapter: archive.lm2:7075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756fca6f956a5b3c).
 
@@ -3048,15 +3048,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7072)
+- [`archive.MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7071)
 
-  **Call shape [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7072):**
+  **Call shape [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7071):**
 
   ```lm2
   archive.lzma_sdk\MtDec_PrepareRead(input_p)
   ```
 
-  Source: [MtDec.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-195) · [LMX adapter: archive.lm2:7067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7067)
+  Source: [MtDec.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-195) · [LMX adapter: archive.lm2:7066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bf4c6e3472bfa8b7).
 
@@ -3064,15 +3064,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5546)
+- [`archive.MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5545)
 
-  **Call shape [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5546):**
+  **Call shape [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5545):**
 
   ```lm2
   archive.lzma_sdk\MtDec_Read(input_p input_inLim)
   ```
 
-  Source: [MtDec.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-196) · [LMX adapter: archive.lm2:5539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5539)
+  Source: [MtDec.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-196) · [LMX adapter: archive.lm2:5538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_288615ba6cf109fe).
 
@@ -3080,15 +3080,15 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7141)
+- [`archive.Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7140)
 
-  **Call shape [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7141):**
+  **Call shape [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7140):**
 
   ```lm2
   archive.lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
   ```
 
-  Source: [Ppmd7.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-163) · [LMX adapter: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7136)
+  Source: [Ppmd7.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-163) · [LMX adapter: archive.lm2:7135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_245f2256db21757c).
 
@@ -3096,11 +3096,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7147)
+- [`archive.Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7146)
 
   Z7_FORCE_INLINE static
 
-  **Call shape [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7147):**
+  **Call shape [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7146):**
 
   ```lm2
   archive.lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -3108,7 +3108,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [Ppmd7Dec.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-64)
 
-  Source: [Ppmd7Dec.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-62) · [Ppmd7.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-168) · [LMX adapter: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7136)
+  Source: [Ppmd7Dec.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-62) · [Ppmd7.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-168) · [LMX adapter: archive.lm2:7135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85c270961063ece7).
 
@@ -3116,9 +3116,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6435)
+- [`archive.SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6434)
 
-  **Call shape [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6435):**
+  **Call shape [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6434):**
 
   ```lm2
   archive.lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -3126,7 +3126,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [7zDec.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=en#line-630)
 
-  Source: [7z.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-100) · [LMX adapter: archive.lm2:6417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6417)
+  Source: [7z.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-100) · [LMX adapter: archive.lm2:6416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_370a7833effae010).
 
@@ -3134,11 +3134,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4491)
+- [`archive.XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4490)
 
   XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->CombinedRes.
 
-  **Call shape [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4491):**
+  **Call shape [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4490):**
 
   ```lm2
   archive.lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -3166,7 +3166,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   </details>
 
-  Source: [Xz.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-504) · [LMX adapter: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-527) · [LMX adapter: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467)
+  Source: [Xz.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-504) · [LMX adapter: archive.lm2:4466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-527) · [LMX adapter: archive.lm2:4466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_299ee1d125f40022).
 
@@ -3174,7 +3174,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompress`](../../docs/core_catalog/bindings/archive.lm2#L15446)
+- [`archive.decompress`](../../docs/core_catalog/bindings/archive.lm2#L15445)
 
   `compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames. Multiple compressed frames can be decompressed at once with this method. The result will be the concatenation of all decompressed frames, back to back. `dstCapacity` is an upper bound of originalSize to regenerate. First frame's decompressed size can be extracted using ZSTD_getFrameContentSize(). If maximum upper bound isn't known, prefer using streaming mode to decompress data.
 
@@ -3201,7 +3201,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L15446):**
+  **Call shape [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L15445):**
 
   ```lm2
   archive.zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3209,7 +3209,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [zstd.c:44373](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44373)
 
-  Source: [zstd.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-164) · [LMX adapter: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429) · [zstd.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429)
+  Source: [zstd.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-164) · [LMX adapter: archive.lm2:15428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15428) · [zstd.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ad16ae631e328c4a).
 
@@ -3231,11 +3231,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15026)
+- [`archive.decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15025)
 
   Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with sticky parameters (see below). The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). See ZSTD_DCtx_refPrefix() for the effect on a referenced prefix.
 
-  **Call shape [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15026):**
+  **Call shape [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15025):**
 
   ```lm2
   archive.zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3243,7 +3243,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [zstd.c:44358](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44358)
 
-  Source: [zstd.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-329) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
+  Source: [zstd.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-329) · [LMX adapter: archive.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14997) · [zstd.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bfaccc708e5dbecf).
 
@@ -3251,13 +3251,13 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14032)
+- [`archive.decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14031)
 
   Zstd supports in-place decompression, where the input and output buffers overlap. In this case, the output buffer must be at least (Margin + Output_Size) bytes large, and the input buffer must be at the end of the output buffer.
 
   **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-  **Call shape [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14032):**
+  **Call shape [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14031):**
 
   ```lm2
   archive.zstd\decompressionMargin(input_src input_srcSize)
@@ -3282,7 +3282,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   </details>
 
-  Source: [zstd.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1605) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+  Source: [zstd.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1605) · [LMX adapter: archive.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14020) · [zstd.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e6c5d428dab7e149).
 
@@ -3290,11 +3290,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12620)
+- [`archive.inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12619)
 
   strm provides the memory allocation functions and window buffer on input, and provides information on the unused input on return. For Z_DATA_ERROR returns, strm will also provide an error message.
 
-  **Call shape [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12620):**
+  **Call shape [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12619):**
 
   ```lm2
   archive.zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -3329,7 +3329,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [infback.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-191)
 
-  Source: [infback.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-164) · [zlib.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1142) · [LMX adapter: archive.lm2:12605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12605)
+  Source: [infback.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-164) · [zlib.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1142) · [LMX adapter: archive.lm2:12604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_57021f75b7730042).
 
@@ -3337,11 +3337,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12600)
+- [`archive.inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12599)
 
   This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy.
 
-  **Call shape [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12600):**
+  **Call shape [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12599):**
 
   ```lm2
   archive.zlib\inflateGetHeader(input_strm input_head)
@@ -3371,7 +3371,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1229)
 
-  Source: [zlib.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1046) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578) · [zlib.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1073) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578)
+  Source: [zlib.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1046) · [LMX adapter: archive.lm2:12577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12577) · [zlib.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1073) · [LMX adapter: archive.lm2:12577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_05da648a2748092c).
 
@@ -3379,11 +3379,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13150)
+- [`archive.inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13149)
 
   This function inserts bits in the inflate input stream.
 
-  **Call shape [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13150):**
+  **Call shape [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13149):**
 
   ```lm2
   archive.zlib\inflateMark(input_strm)
@@ -3415,7 +3415,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1427)
 
-  Source: [zlib.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1017) · [LMX adapter: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13141) · [zlib.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1045) · [LMX adapter: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13141)
+  Source: [zlib.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1017) · [LMX adapter: archive.lm2:13140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13140) · [zlib.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1045) · [LMX adapter: archive.lm2:13140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b68b4064ff145a96).
 
@@ -3423,11 +3423,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13137)
+- [`archive.inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13136)
 
   Returns the sliding dictionary being maintained by inflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If inflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
-  **Call shape [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13137):**
+  **Call shape [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13136):**
 
   ```lm2
   archive.zlib\inflateSync(input_strm)
@@ -3443,7 +3443,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1274)
 
-  Source: [zlib.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-940) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-952) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-940) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-952) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_ee375976dbb4d324).
 
@@ -3451,11 +3451,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13056)
+- [`archive.inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13055)
 
   Returns true if inflate is currently at the end of a block generated by Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP implementation to provide an additional safety check. PPP uses Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored block. When decompressing, PPP checks that at the end of input packet, inflate is waiting for these length bytes.
 
-  **Call shape [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13056):**
+  **Call shape [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13055):**
 
   ```lm2
   archive.zlib\inflateSyncPoint(input_arg1)
@@ -3463,7 +3463,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
 
-  Source: [inflate.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1330) · [zlib.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2045) · [LMX adapter: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037)
+  Source: [inflate.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1330) · [zlib.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2045) · [LMX adapter: archive.lm2:13036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_3278cf11cf1a5cda).
 
@@ -3471,9 +3471,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12633)
+- [`archive.inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12632)
 
-  **Call shape [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12633):**
+  **Call shape [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12632):**
 
   ```lm2
   archive.zlib\inflateUndermine(input_arg1 input_arg2)
@@ -3481,7 +3481,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
-  Source: [zlib.h:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2047) · [LMX adapter: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12625) · [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
+  Source: [zlib.h:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2047) · [LMX adapter: archive.lm2:12624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12624) · [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9bb0967a4b8064e8).
 
@@ -3489,9 +3489,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12639)
+- [`archive.inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12638)
 
-  **Call shape [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12639):**
+  **Call shape [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12638):**
 
   ```lm2
   archive.zlib\inflateValidate(input_arg1 input_arg2)
@@ -3499,7 +3499,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
-  Source: [zlib.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2048) · [LMX adapter: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12625) · [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
+  Source: [zlib.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2048) · [LMX adapter: archive.lm2:12624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12624) · [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_473ff69ba9e1e63f).
 
@@ -3507,17 +3507,17 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.inflate`](../../docs/core_catalog/bindings/archive.lm2#L8567)
+- [`archive.inflate`](../../docs/core_catalog/bindings/archive.lm2#L8566)
 
-  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L8567):**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L8566):**
 
   ```lm2
   archive.miniz\inflate(input_pStream input_flush)
   ```
 
-  **Implementation in header:** [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  **Implementation in header:** [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
-  Source: [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546) · [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  Source: [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545) · [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cd94906b923cea9d).
 
@@ -3525,11 +3525,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8591)
+- [`archive.mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8590)
 
   with more input data, or with more room in the output buffer (except when using single call decompression, described above).
 
-  **Call shape [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8591):**
+  **Call shape [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8590):**
 
   ```lm2
   archive.miniz\mz_inflate(input_pStream input_flush)
@@ -3537,7 +3537,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [miniz.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-438)
 
-  Source: [miniz.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-435) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546) · [miniz.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-436) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  Source: [miniz.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-435) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545) · [miniz.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-436) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0a7f37cc739377f8).
 
@@ -3545,11 +3545,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9741)
+- [`archive.tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9740)
 
   This is a universal API, i.e. it can be used as a building block to build any desired higher level decompression API. In the limit case, it can be called once per every byte input or output.
 
-  **Call shape [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9741):**
+  **Call shape [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9740):**
 
   ```lm2
   archive.miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -3557,7 +3557,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [miniz_tinfl.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-187)
 
-  Source: [miniz_tinfl.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-103) · [LMX adapter: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9720) · [miniz_tinfl.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-104) · [LMX adapter: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9720)
+  Source: [miniz_tinfl.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-103) · [LMX adapter: archive.lm2:9719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9719) · [miniz_tinfl.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-104) · [LMX adapter: archive.lm2:9719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_226335b40e2a1184).
 
@@ -3565,9 +3565,9 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8469)
+- [`archive.tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8468)
 
-  **Call shape [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8469):**
+  **Call shape [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8468):**
 
   ```lm2
   archive.miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3575,7 +3575,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [miniz_tinfl.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-729)
 
-  Source: [miniz_tinfl.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-42) · [LMX adapter: archive.lm2:8454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8454)
+  Source: [miniz_tinfl.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-42) · [LMX adapter: archive.lm2:8453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b0f0f190f13e9c21).
 
@@ -3583,11 +3583,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8519)
+- [`archive.tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8518)
 
   The caller must call mz_free() on the returned block when it's no longer needed.
 
-  **Call shape [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8519):**
+  **Call shape [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8518):**
 
   ```lm2
   archive.miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3602,7 +3602,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [miniz_tinfl.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-682)
 
-  Source: [miniz_tinfl.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-681) · [miniz_tinfl.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-31) · [LMX adapter: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8492)
+  Source: [miniz_tinfl.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-681) · [miniz_tinfl.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-31) · [LMX adapter: archive.lm2:8491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09ce39c7fe43d743).
 
@@ -3610,11 +3610,11 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8778)
+- [`archive.tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8777)
 
   Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes written on success.
 
-  **Call shape [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8778):**
+  **Call shape [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8777):**
 
   ```lm2
   archive.miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3622,7 +3622,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [miniz_tinfl.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-720)
 
-  Source: [miniz_tinfl.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-35) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8752) · [miniz_tinfl.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-37) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8752)
+  Source: [miniz_tinfl.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-35) · [LMX adapter: archive.lm2:8751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8751) · [miniz_tinfl.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-37) · [LMX adapter: archive.lm2:8751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5dc36e2519671f9d).
 
@@ -3630,7 +3630,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12675)
+- [`archive.zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12674)
 
   ZEXTERN int ZEXPORT inflateInit(z_streamp strm);
 
@@ -3669,7 +3669,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
   will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L12675):**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L12674):**
 
   ```lm2
   archive.zlib\inflate(input_strm input_flush)
@@ -3756,7 +3756,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   **C implementation:** [inflate.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-482)
 
-  Source: [inflate.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-400) · [zlib.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-381) · [LMX adapter: archive.lm2:12643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643)
+  Source: [inflate.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-400) · [zlib.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-381) · [LMX adapter: archive.lm2:12642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a554bff72fc1c357).
 
@@ -3764,7 +3764,7 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6459)
+- [`archive.LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6458)
 
   LzmaUncompress -------------- In: dest - output data buffer destLen - output data buffer size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size
 
@@ -3774,13 +3774,13 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-  **Call shape [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6459):**
+  **Call shape [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6458):**
 
   ```lm2
   archive.lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
   ```
 
-  Source: [LzmaLib.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-114) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-133) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440)
+  Source: [LzmaLib.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-114) · [LMX adapter: archive.lm2:6439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-133) · [LMX adapter: archive.lm2:6439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2c17b07ecf284df4).
 

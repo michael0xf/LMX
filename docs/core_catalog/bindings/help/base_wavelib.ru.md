@@ -53,7 +53,7 @@ conv_object conv_init ( int N , int L )
 
 **Нативный результат:** `conv_object`.
 
-**Форма вызова [`conv_init`](../math.lm2#L40078):**
+**Форма вызова [`conv_init`](../math.lm2#L40077):**
 
 ```lm2
 math.transform\wavelib\conv_init(input_N input_L)
@@ -61,7 +61,7 @@ math.transform\wavelib\conv_init(input_N input_L)
 
 **Реализация C:** [conv.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fconv.c&lang=ru#line-55)
 
-Источник: [wavelib.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [LMX adapter: math.lm2:40072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40072)
+Источник: [wavelib.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [LMX adapter: math.lm2:40071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40071)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -82,7 +82,7 @@ void cwt ( cwt_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cwt`](../math.lm2#L40131):**
+**Форма вызова [`cwt`](../math.lm2#L40130):**
 
 ```lm2
 math.transform\wavelib\cwt(input_wt input_inp)
@@ -90,7 +90,7 @@ math.transform\wavelib\cwt(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1569)
 
-Источник: [wavelib.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [LMX adapter: math.lm2:40124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40124)
+Источник: [wavelib.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [LMX adapter: math.lm2:40123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40123)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -110,7 +110,7 @@ void cwt_free ( cwt_object object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cwt_free`](../math.lm2#L40049):**
+**Форма вызова [`cwt_free`](../math.lm2#L40048):**
 
 ```lm2
 math.transform\wavelib\cwt_free(input_object)
@@ -131,7 +131,7 @@ if: releasePending
 
 **Реализация C:** [wavelib.c:4280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4280)
 
-Источник: [wavelib.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [LMX adapter: math.lm2:40044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40044)
+Источник: [wavelib.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [LMX adapter: math.lm2:40043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40043)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -157,7 +157,7 @@ cwt_object cwt_init ( const char * wave , double param , int siglength , double 
 
 **Нативный результат:** `cwt_object`.
 
-**Форма вызова [`cwt_init`](../math.lm2#L40119):**
+**Форма вызова [`cwt_init`](../math.lm2#L40118):**
 
 ```lm2
 math.transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -165,7 +165,7 @@ math.transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt 
 
 **Реализация C:** [wavelib.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-274)
 
-Источник: [wavelib.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [LMX adapter: math.lm2:40105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40105)
+Источник: [wavelib.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [LMX adapter: math.lm2:40104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40104)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -185,7 +185,7 @@ void cwt_summary ( cwt_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cwt_summary`](../math.lm2#L40058):**
+**Форма вызова [`cwt_summary`](../math.lm2#L40057):**
 
 ```lm2
 math.transform\wavelib\cwt_summary(input_wt)
@@ -193,7 +193,7 @@ math.transform\wavelib\cwt_summary(input_wt)
 
 **Реализация C:** [wavelib.c:4199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4199)
 
-Источник: [wavelib.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [LMX adapter: math.lm2:40053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40053)
+Источник: [wavelib.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [LMX adapter: math.lm2:40052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40052)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -287,7 +287,7 @@ void dispWT2Coeffs ( double * A , int row , int col )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dispWT2Coeffs`](../math.lm2#L40201):**
+**Форма вызова [`dispWT2Coeffs`](../math.lm2#L40200):**
 
 ```lm2
 math.transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -295,7 +295,7 @@ math.transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 
 **Реализация C:** [wavelib.c:4047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4047)
 
-Источник: [wavelib.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [LMX adapter: math.lm2:40194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40194)
+Источник: [wavelib.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [LMX adapter: math.lm2:40193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40193)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -316,7 +316,7 @@ void dwpt ( wpt_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dwpt`](../math.lm2#L40300):**
+**Форма вызова [`dwpt`](../math.lm2#L40299):**
 
 ```lm2
 math.transform\wavelib\dwpt(input_wt input_inp)
@@ -324,7 +324,7 @@ math.transform\wavelib\dwpt(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1150)
 
-Источник: [wavelib.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [LMX adapter: math.lm2:40293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40293)
+Источник: [wavelib.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [LMX adapter: math.lm2:40292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40292)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -345,7 +345,7 @@ void dwt ( wt_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dwt`](../math.lm2#L40469):**
+**Форма вызова [`dwt`](../math.lm2#L40468):**
 
 ```lm2
 math.transform\wavelib\dwt(input_wt input_inp)
@@ -353,7 +353,7 @@ math.transform\wavelib\dwt(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-728)
 
-Источник: [wavelib.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [LMX adapter: math.lm2:40462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40462)
+Источник: [wavelib.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [LMX adapter: math.lm2:40461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40461)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -373,18 +373,18 @@ HaarReconstruction:
             input := [1, 2, 3, 4, 5, 6, 7, 8]
             output
         wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
-        Standard\assert(wave != 0)
+        standard.assert(wave != 0)
         transform :math.transform\wavelib\wt_object math.transform\wt_init(wave "dwt" 8 1)
-        Standard\assert(transform != 0)
+        standard.assert(transform != 0)
         math.transform\dwt(transform @input[0])
         math.transform\idwt(transform @output[0])
         i :int 0
         while: i < 8
-            Standard\assert(math.fabs(output[i] - input[i]) < 1e-12)
+            standard.assert(math.fabs(output[i] - input[i]) < 1e-12)
             i := i + 1
         math.transform\wt_free(transform)
         math.transform\wave_free(wave)
-        Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
+        standard.puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
         return: 0
 ```
 
@@ -411,7 +411,7 @@ double * dwt2 ( wt2_object wt , double * inp )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`dwt2`](../math.lm2#L40367):**
+**Форма вызова [`dwt2`](../math.lm2#L40366):**
 
 ```lm2
 math.transform\wavelib\dwt2(input_wt input_inp)
@@ -419,7 +419,7 @@ math.transform\wavelib\dwt2(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:3362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3362)
 
-Источник: [wavelib.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [LMX adapter: math.lm2:40359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40359)
+Источник: [wavelib.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [LMX adapter: math.lm2:40358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40358)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -444,7 +444,7 @@ fft_object fft_init ( int N , int sgn )
 
 **Нативный результат:** `fft_object`.
 
-**Форма вызова [`fft_init`](../math.lm2#L40089):**
+**Форма вызова [`fft_init`](../math.lm2#L40088):**
 
 ```lm2
 math.transform\wavelib\fft_init(input_N input_sgn)
@@ -460,7 +460,7 @@ math.transform\wavelib\fft_init(input_N input_sgn)
 
 **Реализация C:** [hsfft.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-11)
 
-Источник: [hsfft.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-1) · [wavelib.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [LMX adapter: math.lm2:40082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40082)
+Источник: [hsfft.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-1) · [wavelib.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [LMX adapter: math.lm2:40081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40081)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -485,7 +485,7 @@ fft_real_object fft_real_init ( int N , int sgn )
 
 **Нативный результат:** `fft_real_object`.
 
-**Форма вызова [`fft_real_init`](../math.lm2#L40100):**
+**Форма вызова [`fft_real_init`](../math.lm2#L40099):**
 
 ```lm2
 math.transform\wavelib\fft_real_init(input_N input_sgn)
@@ -501,7 +501,7 @@ math.transform\wavelib\fft_real_init(input_N input_sgn)
 
 **Реализация C:** [real.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-10)
 
-Источник: [real.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-1) · [wavelib.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [LMX adapter: math.lm2:40093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40093)
+Источник: [real.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-1) · [wavelib.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [LMX adapter: math.lm2:40092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40092)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -531,7 +531,7 @@ math.transform\wavelib\getCWTScaleLength(8)
 
 Ожидаемый результат — `4`.
 
-**Форма вызова [`getCWTScaleLength`](../math.lm2#L40068):**
+**Форма вызова [`getCWTScaleLength`](../math.lm2#L40067):**
 
 ```lm2
 math.transform\wavelib\getCWTScaleLength(input_N)
@@ -539,7 +539,7 @@ math.transform\wavelib\getCWTScaleLength(input_N)
 
 **Реализация C:** [wavelib.c:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1506)
 
-Источник: [wavelib.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [LMX adapter: math.lm2:40063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40063)
+Источник: [wavelib.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [LMX adapter: math.lm2:40062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40062)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -563,7 +563,7 @@ void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`getDWPTCoeffs`](../math.lm2#L40330):**
+**Форма вызова [`getDWPTCoeffs`](../math.lm2#L40329):**
 
 ```lm2
 math.transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -571,7 +571,7 @@ math.transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input
 
 **Реализация C:** [wavelib.c:1455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1455)
 
-Источник: [wavelib.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [LMX adapter: math.lm2:40318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40318)
+Источник: [wavelib.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [LMX adapter: math.lm2:40317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40317)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -594,7 +594,7 @@ int getDWPTNodelength ( wpt_object wt , int X )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`getDWPTNodelength`](../math.lm2#L40313):**
+**Форма вызова [`getDWPTNodelength`](../math.lm2#L40312):**
 
 ```lm2
 math.transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -615,7 +615,7 @@ int:
 
 **Реализация C:** [wavelib.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1400)
 
-Источник: [wavelib.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [LMX adapter: math.lm2:40305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40305)
+Источник: [wavelib.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [LMX adapter: math.lm2:40304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40304)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -670,7 +670,7 @@ double * getDWTmra ( wt_object wt , double * wavecoeffs )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`getDWTmra`](../math.lm2#L40526):**
+**Форма вызова [`getDWTmra`](../math.lm2#L40525):**
 
 ```lm2
 math.transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -678,7 +678,7 @@ math.transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 
 **Реализация C:** [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
 
-Источник: [wavelib.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [LMX adapter: math.lm2:40517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40517) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
+Источник: [wavelib.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [LMX adapter: math.lm2:40516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40516) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -701,7 +701,7 @@ double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`getMODWTmra`](../math.lm2#L40534):**
+**Форма вызова [`getMODWTmra`](../math.lm2#L40533):**
 
 ```lm2
 math.transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -709,7 +709,7 @@ math.transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 
 **Реализация C:** [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
 
-Источник: [wavelib.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [LMX adapter: math.lm2:40517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40517) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
+Источник: [wavelib.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [LMX adapter: math.lm2:40516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40516) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -732,7 +732,7 @@ double * getSWTmra ( wt_object wt , double * wavecoeffs )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`getSWTmra`](../math.lm2#L40542):**
+**Форма вызова [`getSWTmra`](../math.lm2#L40541):**
 
 ```lm2
 math.transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -740,7 +740,7 @@ math.transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 
 **Реализация C:** [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468)
 
-Источник: [wavelib.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [LMX adapter: math.lm2:40517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40517) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
+Источник: [wavelib.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [LMX adapter: math.lm2:40516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40516) · [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986) · [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468) · [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -767,7 +767,7 @@ double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * ty
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`getWT2Coeffs`](../math.lm2#L40401):**
+**Форма вызова [`getWT2Coeffs`](../math.lm2#L40400):**
 
 ```lm2
 math.transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -775,7 +775,7 @@ math.transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_typ
 
 **Реализация C:** [wavelib.c:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4001)
 
-Источник: [wavelib.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [LMX adapter: math.lm2:40386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40386)
+Источник: [wavelib.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [LMX adapter: math.lm2:40385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40385)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -799,7 +799,7 @@ void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`getWTREECoeffs`](../math.lm2#L40596):**
+**Форма вызова [`getWTREECoeffs`](../math.lm2#L40595):**
 
 ```lm2
 math.transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -807,7 +807,7 @@ math.transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs inpu
 
 **Реализация C:** [wavelib.c:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1416)
 
-Источник: [wavelib.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [LMX adapter: math.lm2:40584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40584)
+Источник: [wavelib.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [LMX adapter: math.lm2:40583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40583)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -830,7 +830,7 @@ int getWTREENodelength ( wtree_object wt , int X )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`getWTREENodelength`](../math.lm2#L40579):**
+**Форма вызова [`getWTREENodelength`](../math.lm2#L40578):**
 
 ```lm2
 math.transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -838,7 +838,7 @@ math.transform\wavelib\getWTREENodelength(input_wt input_X)
 
 **Реализация C:** [wavelib.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1384)
 
-Источник: [wavelib.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [LMX adapter: math.lm2:40571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40571)
+Источник: [wavelib.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [LMX adapter: math.lm2:40570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40570)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -859,7 +859,7 @@ void icwt ( cwt_object wt , double * cwtop )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`icwt`](../math.lm2#L40189):**
+**Форма вызова [`icwt`](../math.lm2#L40188):**
 
 ```lm2
 math.transform\wavelib\icwt(input_wt input_cwtop)
@@ -867,7 +867,7 @@ math.transform\wavelib\icwt(input_wt input_cwtop)
 
 **Реализация C:** [wavelib.c:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1601)
 
-Источник: [wavelib.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [LMX adapter: math.lm2:40182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40182)
+Источник: [wavelib.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [LMX adapter: math.lm2:40181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40181)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -888,7 +888,7 @@ void idwpt ( wpt_object wt , double * dwtop )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`idwpt`](../math.lm2#L40342):**
+**Форма вызова [`idwpt`](../math.lm2#L40341):**
 
 ```lm2
 math.transform\wavelib\idwpt(input_wt input_dwtop)
@@ -896,7 +896,7 @@ math.transform\wavelib\idwpt(input_wt input_dwtop)
 
 **Реализация C:** [wavelib.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1894)
 
-Источник: [wavelib.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [LMX adapter: math.lm2:40335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40335)
+Источник: [wavelib.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [LMX adapter: math.lm2:40334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40334)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -917,7 +917,7 @@ void idwt ( wt_object wt , double * dwtop )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`idwt`](../math.lm2#L40495):**
+**Форма вызова [`idwt`](../math.lm2#L40494):**
 
 ```lm2
 math.transform\wavelib\idwt(input_wt input_dwtop)
@@ -925,7 +925,7 @@ math.transform\wavelib\idwt(input_wt input_dwtop)
 
 **Реализация C:** [wavelib.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1677)
 
-Источник: [wavelib.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [LMX adapter: math.lm2:40488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40488)
+Источник: [wavelib.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [LMX adapter: math.lm2:40487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40487)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -947,7 +947,7 @@ void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`idwt2`](../math.lm2#L40414):**
+**Форма вызова [`idwt2`](../math.lm2#L40413):**
 
 ```lm2
 math.transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -955,7 +955,7 @@ math.transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 
 **Реализация C:** [wavelib.c:3509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3509)
 
-Источник: [wavelib.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [LMX adapter: math.lm2:40406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40406)
+Источник: [wavelib.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [LMX adapter: math.lm2:40405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40405)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -976,7 +976,7 @@ void imodwt ( wt_object wt , double * dwtop )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`imodwt`](../math.lm2#L40502):**
+**Форма вызова [`imodwt`](../math.lm2#L40501):**
 
 ```lm2
 math.transform\wavelib\imodwt(input_wt input_dwtop)
@@ -984,7 +984,7 @@ math.transform\wavelib\imodwt(input_wt input_dwtop)
 
 **Реализация C:** [wavelib.c:3250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3250)
 
-Источник: [wavelib.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [LMX adapter: math.lm2:40488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40488)
+Источник: [wavelib.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [LMX adapter: math.lm2:40487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40487)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1006,7 +1006,7 @@ void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`imodwt2`](../math.lm2#L40422):**
+**Форма вызова [`imodwt2`](../math.lm2#L40421):**
 
 ```lm2
 math.transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -1014,7 +1014,7 @@ math.transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 
 **Реализация C:** [wavelib.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3940)
 
-Источник: [wavelib.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [LMX adapter: math.lm2:40406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40406)
+Источник: [wavelib.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [LMX adapter: math.lm2:40405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40405)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1035,7 +1035,7 @@ void iswt ( wt_object wt , double * swtop )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`iswt`](../math.lm2#L40513):**
+**Форма вызова [`iswt`](../math.lm2#L40512):**
 
 ```lm2
 math.transform\wavelib\iswt(input_wt input_swtop)
@@ -1043,7 +1043,7 @@ math.transform\wavelib\iswt(input_wt input_swtop)
 
 **Реализация C:** [wavelib.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2490)
 
-Источник: [wavelib.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [LMX adapter: math.lm2:40506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40506)
+Источник: [wavelib.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [LMX adapter: math.lm2:40505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40505)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1065,7 +1065,7 @@ void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`iswt2`](../math.lm2#L40434):**
+**Форма вызова [`iswt2`](../math.lm2#L40433):**
 
 ```lm2
 math.transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -1073,7 +1073,7 @@ math.transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 
 **Реализация C:** [wavelib.c:3764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3764)
 
-Источник: [wavelib.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [LMX adapter: math.lm2:40426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40426)
+Источник: [wavelib.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [LMX adapter: math.lm2:40425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40425)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1119,7 +1119,7 @@ void modwt ( wt_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`modwt`](../math.lm2#L40476):**
+**Форма вызова [`modwt`](../math.lm2#L40475):**
 
 ```lm2
 math.transform\wavelib\modwt(input_wt input_inp)
@@ -1127,7 +1127,7 @@ math.transform\wavelib\modwt(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2852)
 
-Источник: [wavelib.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [LMX adapter: math.lm2:40462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40462)
+Источник: [wavelib.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [LMX adapter: math.lm2:40461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40461)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1150,7 +1150,7 @@ double * modwt2 ( wt2_object wt , double * inp )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`modwt2`](../math.lm2#L40374):**
+**Форма вызова [`modwt2`](../math.lm2#L40373):**
 
 ```lm2
 math.transform\wavelib\modwt2(input_wt input_inp)
@@ -1158,7 +1158,7 @@ math.transform\wavelib\modwt2(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:3852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3852)
 
-Источник: [wavelib.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [LMX adapter: math.lm2:40359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40359)
+Источник: [wavelib.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [LMX adapter: math.lm2:40358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40358)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1208,7 +1208,7 @@ void setCWTPadding ( cwt_object wt , int pad )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setCWTPadding`](../math.lm2#L40177):**
+**Форма вызова [`setCWTPadding`](../math.lm2#L40176):**
 
 ```lm2
 math.transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -1216,7 +1216,7 @@ math.transform\wavelib\setCWTPadding(input_wt input_pad)
 
 **Реализация C:** [wavelib.c:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1560)
 
-Источник: [wavelib.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [LMX adapter: math.lm2:40170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40170)
+Источник: [wavelib.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [LMX adapter: math.lm2:40169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40169)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1240,7 +1240,7 @@ void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setCWTScaleVector`](../math.lm2#L40148):**
+**Форма вызова [`setCWTScaleVector`](../math.lm2#L40147):**
 
 ```lm2
 math.transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -1248,7 +1248,7 @@ math.transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 i
 
 **Реализация C:** [wavelib.c:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1544)
 
-Источник: [wavelib.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [LMX adapter: math.lm2:40136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40136)
+Источник: [wavelib.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [LMX adapter: math.lm2:40135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40135)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1272,7 +1272,7 @@ void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setCWTScales`](../math.lm2#L40165):**
+**Форма вызова [`setCWTScales`](../math.lm2#L40164):**
 
 ```lm2
 math.transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -1280,7 +1280,7 @@ math.transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_
 
 **Реализация C:** [wavelib.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1518)
 
-Источник: [wavelib.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [LMX adapter: math.lm2:40153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40153)
+Источник: [wavelib.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [LMX adapter: math.lm2:40152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1302,7 +1302,7 @@ void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setDWPTEntropy`](../math.lm2#L40288):**
+**Форма вызова [`setDWPTEntropy`](../math.lm2#L40287):**
 
 ```lm2
 math.transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -1310,7 +1310,7 @@ math.transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 
 **Реализация C:** [wavelib.c:3328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3328)
 
-Источник: [wavelib.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [LMX adapter: math.lm2:40278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40278)
+Источник: [wavelib.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [LMX adapter: math.lm2:40277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40277)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1331,7 +1331,7 @@ void setDWPTExtension ( wpt_object wt , const char * extension )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setDWPTExtension`](../math.lm2#L40273):**
+**Форма вызова [`setDWPTExtension`](../math.lm2#L40272):**
 
 ```lm2
 math.transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -1339,7 +1339,7 @@ math.transform\wavelib\setDWPTExtension(input_wt input_extension)
 
 **Реализация C:** [wavelib.c:3290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3290)
 
-Источник: [wavelib.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [LMX adapter: math.lm2:40266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40266)
+Источник: [wavelib.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [LMX adapter: math.lm2:40265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40265)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1360,7 +1360,7 @@ void setDWT2Extension ( wt2_object wt , const char * extension )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setDWT2Extension`](../math.lm2#L40354):**
+**Форма вызова [`setDWT2Extension`](../math.lm2#L40353):**
 
 ```lm2
 math.transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -1368,7 +1368,7 @@ math.transform\wavelib\setDWT2Extension(input_wt input_extension)
 
 **Реализация C:** [wavelib.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3303)
 
-Источник: [wavelib.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [LMX adapter: math.lm2:40347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40347)
+Источник: [wavelib.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [LMX adapter: math.lm2:40346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40346)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1389,7 +1389,7 @@ void setDWTExtension ( wt_object wt , const char * extension )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setDWTExtension`](../math.lm2#L40457):**
+**Форма вызова [`setDWTExtension`](../math.lm2#L40456):**
 
 ```lm2
 math.transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -1397,7 +1397,7 @@ math.transform\wavelib\setDWTExtension(input_wt input_extension)
 
 **Реализация C:** [wavelib.c:3264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3264)
 
-Источник: [wavelib.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [LMX adapter: math.lm2:40450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40450)
+Источник: [wavelib.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [LMX adapter: math.lm2:40449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40449)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1511,7 +1511,7 @@ void setWTConv ( wt_object wt , const char * cmethod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setWTConv`](../math.lm2#L40446):**
+**Форма вызова [`setWTConv`](../math.lm2#L40445):**
 
 ```lm2
 math.transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -1519,7 +1519,7 @@ math.transform\wavelib\setWTConv(input_wt input_cmethod)
 
 **Реализация C:** [wavelib.c:3349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3349)
 
-Источник: [wavelib.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [LMX adapter: math.lm2:40439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40439)
+Источник: [wavelib.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [LMX adapter: math.lm2:40438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40438)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1540,7 +1540,7 @@ void setWTREEExtension ( wtree_object wt , const char * extension )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`setWTREEExtension`](../math.lm2#L40554):**
+**Форма вызова [`setWTREEExtension`](../math.lm2#L40553):**
 
 ```lm2
 math.transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -1548,7 +1548,7 @@ math.transform\wavelib\setWTREEExtension(input_wt input_extension)
 
 **Реализация C:** [wavelib.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3277)
 
-Источник: [wavelib.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [LMX adapter: math.lm2:40547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
+Источник: [wavelib.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [LMX adapter: math.lm2:40546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40546)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1599,7 +1599,7 @@ void swt ( wt_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`swt`](../math.lm2#L40483):**
+**Форма вызова [`swt`](../math.lm2#L40482):**
 
 ```lm2
 math.transform\wavelib\swt(input_wt input_inp)
@@ -1607,7 +1607,7 @@ math.transform\wavelib\swt(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2311)
 
-Источник: [wavelib.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [LMX adapter: math.lm2:40462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40462)
+Источник: [wavelib.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [LMX adapter: math.lm2:40461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40461)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1630,7 +1630,7 @@ double * swt2 ( wt2_object wt , double * inp )
 
 **Нативный результат:** `double *`.
 
-**Форма вызова [`swt2`](../math.lm2#L40381):**
+**Форма вызова [`swt2`](../math.lm2#L40380):**
 
 ```lm2
 math.transform\wavelib\swt2(input_wt input_inp)
@@ -1638,7 +1638,7 @@ math.transform\wavelib\swt2(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:3684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3684)
 
-Источник: [wavelib.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [LMX adapter: math.lm2:40359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40359)
+Источник: [wavelib.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [LMX adapter: math.lm2:40358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40358)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1688,7 +1688,7 @@ void wave_free ( wave_object object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wave_free`](../math.lm2#L40615):**
+**Форма вызова [`wave_free`](../math.lm2#L40614):**
 
 ```lm2
 math.transform\wavelib\wave_free(input_object)
@@ -1696,7 +1696,7 @@ math.transform\wavelib\wave_free(input_object)
 
 **Реализация C:** [wavelib.c:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4264)
 
-Источник: [wavelib.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [LMX adapter: math.lm2:40610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40610)
+Источник: [wavelib.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [LMX adapter: math.lm2:40609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40609)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1718,7 +1718,7 @@ wave_object wave_init ( const char * wname )
 
 **Нативный результат:** `wave_object`.
 
-**Форма вызова [`wave_init`](../math.lm2#L40039):**
+**Форма вызова [`wave_init`](../math.lm2#L40038):**
 
 ```lm2
 math.transform\wavelib\wave_init(input_wname)
@@ -1726,7 +1726,7 @@ math.transform\wavelib\wave_init(input_wname)
 
 **Реализация C:** [wavelib.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-14)
 
-Источник: [wavelib.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [LMX adapter: math.lm2:40034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40034)
+Источник: [wavelib.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [LMX adapter: math.lm2:40033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40033)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1746,7 +1746,7 @@ void wave_summary ( wave_object obj )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wave_summary`](../math.lm2#L40606):**
+**Форма вызова [`wave_summary`](../math.lm2#L40605):**
 
 ```lm2
 math.transform\wavelib\wave_summary(input_obj)
@@ -1754,7 +1754,7 @@ math.transform\wavelib\wave_summary(input_obj)
 
 **Реализация C:** [wavelib.c:4060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4060)
 
-Источник: [wavelib.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [LMX adapter: math.lm2:40601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40601)
+Источник: [wavelib.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [LMX adapter: math.lm2:40600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40600)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1774,7 +1774,7 @@ void wpt_free ( wpt_object object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wpt_free`](../math.lm2#L40625):**
+**Форма вызова [`wpt_free`](../math.lm2#L40624):**
 
 ```lm2
 math.transform\wavelib\wpt_free(input_object)
@@ -1782,7 +1782,7 @@ math.transform\wavelib\wpt_free(input_object)
 
 **Реализация C:** [wavelib.c:4276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4276)
 
-Источник: [wavelib.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [LMX adapter: math.lm2:40620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40620)
+Источник: [wavelib.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [LMX adapter: math.lm2:40619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40619)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1806,7 +1806,7 @@ wpt_object wpt_init ( wave_object wave , int siglength , int J )
 
 **Нативный результат:** `wpt_object`.
 
-**Форма вызова [`wpt_init`](../math.lm2#L40248):**
+**Форма вызова [`wpt_init`](../math.lm2#L40247):**
 
 ```lm2
 math.transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -1814,7 +1814,7 @@ math.transform\wavelib\wpt_init(input_wave input_siglength input_J)
 
 **Реализация C:** [wavelib.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-198)
 
-Источник: [wavelib.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [LMX adapter: math.lm2:40239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40239)
+Источник: [wavelib.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [LMX adapter: math.lm2:40238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40238)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1834,7 +1834,7 @@ void wpt_summary ( wpt_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wpt_summary`](../math.lm2#L40634):**
+**Форма вызова [`wpt_summary`](../math.lm2#L40633):**
 
 ```lm2
 math.transform\wavelib\wpt_summary(input_wt)
@@ -1842,7 +1842,7 @@ math.transform\wavelib\wpt_summary(input_wt)
 
 **Реализация C:** [wavelib.c:4158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4158)
 
-Источник: [wavelib.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [LMX adapter: math.lm2:40629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40629)
+Источник: [wavelib.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [LMX adapter: math.lm2:40628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40628)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1862,7 +1862,7 @@ void wt2_free ( wt2_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wt2_free`](../math.lm2#L40644):**
+**Форма вызова [`wt2_free`](../math.lm2#L40643):**
 
 ```lm2
 math.transform\wavelib\wt2_free(input_wt)
@@ -1870,7 +1870,7 @@ math.transform\wavelib\wt2_free(input_wt)
 
 **Реализация C:** [wavelib.c:4284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4284)
 
-Источник: [wavelib.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [LMX adapter: math.lm2:40639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40639)
+Источник: [wavelib.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [LMX adapter: math.lm2:40638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40638)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1896,7 +1896,7 @@ wt2_object wt2_init ( wave_object wave , const char * method , int rows , int co
 
 **Нативный результат:** `wt2_object`.
 
-**Форма вызова [`wt2_init`](../math.lm2#L40234):**
+**Форма вызова [`wt2_init`](../math.lm2#L40233):**
 
 ```lm2
 math.transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -1904,7 +1904,7 @@ math.transform\wavelib\wt2_init(input_wave input_method input_rows input_cols in
 
 **Реализация C:** [wavelib.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-369)
 
-Источник: [wavelib.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [LMX adapter: math.lm2:40222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40222)
+Источник: [wavelib.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [LMX adapter: math.lm2:40221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40221)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1924,7 +1924,7 @@ void wt2_summary ( wt2_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wt2_summary`](../math.lm2#L40650):**
+**Форма вызова [`wt2_summary`](../math.lm2#L40649):**
 
 ```lm2
 math.transform\wavelib\wt2_summary(input_wt)
@@ -1932,7 +1932,7 @@ math.transform\wavelib\wt2_summary(input_wt)
 
 **Реализация C:** [wavelib.c:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4223)
 
-Источник: [wavelib.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [LMX adapter: math.lm2:40639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40639)
+Источник: [wavelib.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [LMX adapter: math.lm2:40638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40638)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1952,7 +1952,7 @@ void wt_free ( wt_object object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wt_free`](../math.lm2#L40660):**
+**Форма вызова [`wt_free`](../math.lm2#L40659):**
 
 ```lm2
 math.transform\wavelib\wt_free(input_object)
@@ -1960,7 +1960,7 @@ math.transform\wavelib\wt_free(input_object)
 
 **Реализация C:** [wavelib.c:4268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4268)
 
-Источник: [wavelib.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [LMX adapter: math.lm2:40655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40655)
+Источник: [wavelib.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [LMX adapter: math.lm2:40654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40654)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1985,7 +1985,7 @@ wt_object wt_init ( wave_object wave , const char * method , int siglength , int
 
 **Нативный результат:** `wt_object`.
 
-**Форма вызова [`wt_init`](../math.lm2#L40217):**
+**Форма вызова [`wt_init`](../math.lm2#L40216):**
 
 ```lm2
 math.transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -1993,7 +1993,7 @@ math.transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 
 **Реализация C:** [wavelib.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-40)
 
-Источник: [wavelib.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [LMX adapter: math.lm2:40206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40206)
+Источник: [wavelib.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [LMX adapter: math.lm2:40205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40205)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -2013,7 +2013,7 @@ void wt_summary ( wt_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wt_summary`](../math.lm2#L40669):**
+**Форма вызова [`wt_summary`](../math.lm2#L40668):**
 
 ```lm2
 math.transform\wavelib\wt_summary(input_wt)
@@ -2021,7 +2021,7 @@ math.transform\wavelib\wt_summary(input_wt)
 
 **Реализация C:** [wavelib.c:4093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4093)
 
-Источник: [wavelib.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [LMX adapter: math.lm2:40664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40664)
+Источник: [wavelib.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [LMX adapter: math.lm2:40663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40663)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -2042,7 +2042,7 @@ void wtree ( wtree_object wt , const double * inp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wtree`](../math.lm2#L40566):**
+**Форма вызова [`wtree`](../math.lm2#L40565):**
 
 ```lm2
 math.transform\wavelib\wtree(input_wt input_inp)
@@ -2050,7 +2050,7 @@ math.transform\wavelib\wtree(input_wt input_inp)
 
 **Реализация C:** [wavelib.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1008)
 
-Источник: [wavelib.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [LMX adapter: math.lm2:40559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40559)
+Источник: [wavelib.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [LMX adapter: math.lm2:40558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40558)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -2070,7 +2070,7 @@ void wtree_free ( wtree_object object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wtree_free`](../math.lm2#L40679):**
+**Форма вызова [`wtree_free`](../math.lm2#L40678):**
 
 ```lm2
 math.transform\wavelib\wtree_free(input_object)
@@ -2078,7 +2078,7 @@ math.transform\wavelib\wtree_free(input_object)
 
 **Реализация C:** [wavelib.c:4272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4272)
 
-Источник: [wavelib.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [LMX adapter: math.lm2:40674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40674)
+Источник: [wavelib.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [LMX adapter: math.lm2:40673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40673)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -2102,7 +2102,7 @@ wtree_object wtree_init ( wave_object wave , int siglength , int J )
 
 **Нативный результат:** `wtree_object`.
 
-**Форма вызова [`wtree_init`](../math.lm2#L40261):**
+**Форма вызова [`wtree_init`](../math.lm2#L40260):**
 
 ```lm2
 math.transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -2110,7 +2110,7 @@ math.transform\wavelib\wtree_init(input_wave input_siglength input_J)
 
 **Реализация C:** [wavelib.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-136)
 
-Источник: [wavelib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [LMX adapter: math.lm2:40252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40252)
+Источник: [wavelib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [LMX adapter: math.lm2:40251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40251)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -2130,7 +2130,7 @@ void wtree_summary ( wtree_object wt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`wtree_summary`](../math.lm2#L40688):**
+**Форма вызова [`wtree_summary`](../math.lm2#L40687):**
 
 ```lm2
 math.transform\wavelib\wtree_summary(input_wt)
@@ -2138,6 +2138,6 @@ math.transform\wavelib\wtree_summary(input_wt)
 
 **Реализация C:** [wavelib.c:4126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4126)
 
-Источник: [wavelib.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [LMX adapter: math.lm2:40683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40683)
+Источник: [wavelib.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [LMX adapter: math.lm2:40682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40682)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)

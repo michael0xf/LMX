@@ -9,6 +9,6 @@ FixedPointDistance:
             y := number.fixed\fix16_from_int(4)
             squared := number.fixed\fix16_add(number.fixed\fix16_mul(x x) number.fixed\fix16_mul(y y))
             length := number.fixed\fix16_sqrt(squared)
-        Standard\assert(number.fixed\fix16_to_float(length) = 5.0)
-        Standard\puts("Q16.16 vector length = 5")
+        standard.assert(number.fixed\fix16_to_float(length) = 5.0)
+        standard.puts("Q16.16 vector length = 5")
         return: 0

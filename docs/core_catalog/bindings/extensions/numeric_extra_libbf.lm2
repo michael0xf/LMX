@@ -2,18 +2,17 @@
 include: "../number.lm2"
 include: "../../examples/more_science_real_allocator.h"
 
-LibBfNative:
-    RoundToNearestCall:
-        return: number\real\libbf\bf_flags_t
-        run:
-            return: c.BF_RNDN
-    ---
-    RoundToNearestCallSignature :: RoundToNearestCall
-    roundToNearest :@RoundToNearestCallSignature @(RoundToNearestCall\run)
-    ReallocatorCall:
-        return: number\real\libbf\bf_realloc_func_t
-        run:
-            return: c.more_science_real_allocator
-    ---
-    ReallocatorCallSignature :: ReallocatorCall
-    reallocator :@ReallocatorCallSignature @(ReallocatorCall\run)
+RoundToNearestCall:
+    return: number.real\libbf\bf_flags_t
+    run:
+        return: c.BF_RNDN
+---
+RoundToNearestCallSignature :: RoundToNearestCall
+roundToNearest :@RoundToNearestCallSignature @(RoundToNearestCall\run)
+ReallocatorCall:
+    return: number.real\libbf\bf_realloc_func_t
+    run:
+        return: c.more_science_real_allocator
+---
+ReallocatorCallSignature :: ReallocatorCall
+reallocator :@ReallocatorCallSignature @(ReallocatorCall\run)

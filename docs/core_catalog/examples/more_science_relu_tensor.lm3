@@ -10,35 +10,35 @@ ReluTensor:
             result := [0, 0, 0, 0]
             expected := [0, 0, 3, 0]
         # Tensor descriptors connect the shapes and storage to this operation.
-        NnablaNative.Variable: input output
-        Standard\memset(@input 0 sizeof(input))
-        Standard\memset(@output 0 sizeof(output))
+        nnabla_c_runtime_nnabla_c_runtime.Variable: input output
+        standard.memset(@input 0 sizeof(input))
+        standard.memset(@output 0 sizeof(output))
         input\shape\size := 1
         input\shape\data := @shape[0]
-        input\type := NnablaNative.floatData()
+        input\type := nnabla_c_runtime_nnabla_c_runtime.floatData()
         input\data := @values[0]
         output\shape\size := 1
         output\shape\data := @shape[0]
-        output\type := NnablaNative.floatData()
+        output\type := nnabla_c_runtime_nnabla_c_runtime.floatData()
         output\data := @result[0]
-        [1]@NnablaNative.Variable:
+        [1]@nnabla_c_runtime_nnabla_c_runtime.Variable:
             inputs := [@input]
             outputs := [@output]
-        NnablaNative.ReluContext: local
+        nnabla_c_runtime_nnabla_c_runtime.ReluContext: local
         operation :ml.nnabla\nnabla_c_runtime\rt_function_t
-        Standard\memset(@local 0 sizeof(local))
-        Standard\memset(@operation 0 sizeof(operation))
+        standard.memset(@local 0 sizeof(local))
+        standard.memset(@operation 0 sizeof(operation))
         operation\num_of_inputs := 1
         operation\inputs := @inputs[0]
         operation\num_of_outputs := 1
         operation\outputs := @outputs[0]
         operation\local_context := @local
-        Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
-        Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative.success())
+        standard.assert(ml.nnabla\allocate_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
+        standard.assert(ml.nnabla\exec_relu(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
         i :int 0
         while: i < 4
-            Standard\assert(result[i] = expected[i])
+            standard.assert(result[i] = expected[i])
             i := i + 1
-        Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
-        Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
+        standard.assert(ml.nnabla\free_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
+        standard.puts("NNabla ReLU = [0, 0, 3, 0]")
         return: 0

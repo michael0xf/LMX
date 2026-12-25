@@ -495,9 +495,9 @@ SoftFloat выполняет floating-point операции программн�
 a\v := 0x3ff0000000000000
 b\v := 0x3ca0000000000000
 sum := number.float\f64_add(a b)
-Standard\assert(sum\v = a\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())
-SoftFloatNative.setRoundingMode(old_mode)
-SoftFloatNative.setExceptionFlags(old_flags)
+standard.assert(sum\v = a\v && numeric_extra_softfloat.exceptionFlags() = numeric_extra_softfloat.inexactFlag())
+numeric_extra_softfloat.setRoundingMode(old_mode)
+numeric_extra_softfloat.setExceptionFlags(old_flags)
 ```
 
 Прибавка в половину ULP округляется к 1; Inexact позволяет отличить округлённый ответ от точно представимого.
@@ -533,8 +533,8 @@ Binary16, или half precision, занимает 16 bits — двоичных �
 ```lmx
 stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
 restored :float number.float\fp16_ieee_to_fp32_value(stored)
-Standard\assert(stored = 0x3E00)
-Standard\assert(restored = 1.5)
+standard.assert(stored = 0x3E00)
+standard.assert(restored = 1.5)
 ```
 
 Для 1.5 обе операции точны. Другие входные значения могут округлиться или выйти за диапазон binary16.
@@ -574,13 +574,13 @@ Hex 0x3E00 представляет 1.5; не все float values пережив
 Настройки ctx и значения decDouble a, b, total подготовлены; text — buffer, область для 25 bytes выходного текста.
 
 ```lmx
-number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
+number.decimal\decContextDefault(@ctx base_decnumber.decimal64Context())
 number.decimal\decDoubleFromString(@a "0.10" @ctx)
 number.decimal\decDoubleFromString(@b "0.20" @ctx)
 number.decimal\decDoubleAdd(@total @a @b @ctx)
 number.decimal\decDoubleToString(@total @text[0])
-Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
-Standard\assert(ctx\status = 0)
+standard.assert(standard.strcmp(@text[0] "0.30") = 0)
+standard.assert(ctx\status = 0)
 ```
 
 В выбранном decimal context сумма выводится как 0.30; текстовая запись и внутреннее число выполняют разные роли.

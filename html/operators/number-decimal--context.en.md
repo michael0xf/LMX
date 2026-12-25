@@ -12,8 +12,8 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_decnumber.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L3613) | Decimal arithmetic with explicit precision, rounding and status contexts. |
-| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mpdecimal.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L6861) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
+| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_decnumber.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L3612) | Decimal arithmetic with explicit precision, rounding and status contexts. |
+| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mpdecimal.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L6860) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -27,9 +27,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 | `arg1` | For `decContext*`, the context being modified/read. In `TestSavedStatus`, previously saved flags. |
 | `arg2`, `arg3` | Mask/saved flags; `RestoreStatus` takes the value in `arg2` and mask in `arg3`. For `Default`, `arg2` selects a standard settings set. |
 
-- [`number.decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6277)
+- [`number.decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6276)
 
-  **Call shape [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6277):**
+  **Call shape [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6276):**
 
   ```lm2
   number.decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -37,7 +37,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-433)
 
-  Source: [decContext.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-252) · [LMX adapter: number.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6272) · [decContext.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-428)
+  Source: [decContext.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-252) · [LMX adapter: number.lm2:6271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6271) · [decContext.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8f521121c6d065f1).
 
@@ -45,11 +45,11 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4214)
+- [`number.decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4213)
 
   decContext routines
 
-  **Call shape [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4214):**
+  **Call shape [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4213):**
 
   ```lm2
   number.decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -57,7 +57,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-54)
 
-  Source: [decContext.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-236) · [LMX adapter: number.lm2:4205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4205) · [decContext.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-237) · [LMX adapter: number.lm2:4205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4205)
+  Source: [decContext.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-236) · [LMX adapter: number.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4204) · [decContext.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-237) · [LMX adapter: number.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e168a2c7676bcdcf).
 
@@ -65,9 +65,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200)
+- [`number.decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4199)
 
-  **Call shape [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200):**
+  **Call shape [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4199):**
 
   ```lm2
   number.decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -75,7 +75,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72)
 
-  Source: [decContext.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-238) · [LMX adapter: number.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4192) · [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72)
+  Source: [decContext.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-238) · [LMX adapter: number.lm2:4191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4191) · [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25d302a4f4d2d32).
 
@@ -83,9 +83,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4263)
+- [`number.decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4262)
 
-  **Call shape [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4263):**
+  **Call shape [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4262):**
 
   ```lm2
   number.decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -93,7 +93,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165)
 
-  Source: [decContext.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-241) · [LMX adapter: number.lm2:4254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4254) · [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165)
+  Source: [decContext.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-241) · [LMX adapter: number.lm2:4253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4253) · [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59fc33ed9502cdf6).
 
@@ -101,9 +101,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4242)
+- [`number.decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4241)
 
-  **Call shape [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4242):**
+  **Call shape [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4241):**
 
   ```lm2
   number.decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -111,7 +111,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182)
 
-  Source: [decContext.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-242) · [LMX adapter: number.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4234) · [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182)
+  Source: [decContext.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-242) · [LMX adapter: number.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4233) · [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064ff5fc33edb5ac).
 
@@ -119,9 +119,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6352)
+- [`number.decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6351)
 
-  **Call shape [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6352):**
+  **Call shape [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6351):**
 
   ```lm2
   number.decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -129,7 +129,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407)
 
-  Source: [decContext.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-250) · [LMX adapter: number.lm2:6346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6346) · [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407)
+  Source: [decContext.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-250) · [LMX adapter: number.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6345) · [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29b390a260c00729).
 
@@ -137,9 +137,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4249)
+- [`number.decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4248)
 
-  **Call shape [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4249):**
+  **Call shape [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4248):**
 
   ```lm2
   number.decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -159,7 +159,7 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   **C implementation:** [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-421)
 
-  Source: [decContext.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-251) · [LMX adapter: number.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4234) · [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-421)
+  Source: [decContext.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-251) · [LMX adapter: number.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4233) · [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fe75137035c1e9cb).
 
@@ -193,9 +193,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
 **Arguments:** `arg1`, `arg2` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number.decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4372)
+- [`number.decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4371)
 
-  **Call shape [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4372):**
+  **Call shape [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4371):**
 
   ```lm2
   number.decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -203,7 +203,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decBasic.c:1817 (decFloatCopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
 
-  Source: [decDouble.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-122) · [LMX adapter: number.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4358) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811)
+  Source: [decDouble.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-122) · [LMX adapter: number.lm2:4357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4357) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_62b186fcc3abcae4).
 
@@ -211,9 +211,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4378)
+- [`number.decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4377)
 
-  **Call shape [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4378):**
+  **Call shape [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4377):**
 
   ```lm2
   number.decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -221,7 +221,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
 
-  Source: [decDouble.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-123) · [LMX adapter: number.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4358) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825)
+  Source: [decDouble.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-123) · [LMX adapter: number.lm2:4357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4357) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29bc7fb87f8142ad).
 
@@ -229,9 +229,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4384)
+- [`number.decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4383)
 
-  **Call shape [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4384):**
+  **Call shape [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4383):**
 
   ```lm2
   number.decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -239,7 +239,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
 
-  Source: [decDouble.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-124) · [LMX adapter: number.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4358) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840)
+  Source: [decDouble.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-124) · [LMX adapter: number.lm2:4357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4357) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7bf8ed02a46de527).
 
@@ -247,9 +247,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6014)
+- [`number.decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6013)
 
-  **Call shape [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6014):**
+  **Call shape [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6013):**
 
   ```lm2
   number.decimal\decnumber\decDoubleDigits(input_arg1)
@@ -257,7 +257,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decBasic.c:1891 (decFloatDigits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
-  Source: [decDouble.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-130) · [LMX adapter: number.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6009) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
+  Source: [decDouble.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-130) · [LMX adapter: number.lm2:6008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6008) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7d69e9d849e87b9c).
 
@@ -265,9 +265,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6090)
+- [`number.decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6089)
 
-  **Call shape [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6090):**
+  **Call shape [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6089):**
 
   ```lm2
   number.decimal\decnumber\decDoubleRadix(input_arg1)
@@ -275,7 +275,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-  Source: [decDouble.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-145) · [LMX adapter: number.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6009) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140)
+  Source: [decDouble.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-145) · [LMX adapter: number.lm2:6008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6008) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_20fbfc867f74baea).
 
@@ -283,9 +283,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5941)
+- [`number.decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5940)
 
-  **Call shape [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5941):**
+  **Call shape [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5940):**
 
   ```lm2
   number.decimal\decnumber\decDoubleVersion()
@@ -305,7 +305,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-  Source: [decDouble.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-147) · [LMX adapter: number.lm2:5936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5936)
+  Source: [decDouble.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-147) · [LMX adapter: number.lm2:5935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4f60a11ef1901a7d).
 
@@ -324,9 +324,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 | `prec`, `ctx` | Precision in decimal digits and context holding rounding, exponent limits and status flags. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number.decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4792)
+- [`number.decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4791)
 
-  **Call shape [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4792):**
+  **Call shape [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4791):**
 
   ```lm2
   number.decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -334,7 +334,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decNumber.c:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3350)
 
-  Source: [decNumber.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-153) · [LMX adapter: number.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4785) · [decNumber.c:3342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3342)
+  Source: [decNumber.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-153) · [LMX adapter: number.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4784) · [decNumber.c:3342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_567ad1de010d57de).
 
@@ -342,9 +342,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4798)
+- [`number.decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4797)
 
-  **Call shape [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4798):**
+  **Call shape [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4797):**
 
   ```lm2
   number.decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -352,7 +352,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decNumber.c:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3390)
 
-  Source: [decNumber.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-154) · [LMX adapter: number.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4785) · [decNumber.c:3383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3383)
+  Source: [decNumber.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-154) · [LMX adapter: number.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4784) · [decNumber.c:3383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a86896751c0e88c).
 
@@ -360,9 +360,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4804)
+- [`number.decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4803)
 
-  **Call shape [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4804):**
+  **Call shape [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4803):**
 
   ```lm2
   number.decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -370,7 +370,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decNumber.c:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3411)
 
-  Source: [decNumber.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-155) · [LMX adapter: number.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4785) · [decNumber.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3404)
+  Source: [decNumber.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-155) · [LMX adapter: number.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4784) · [decNumber.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3b45f7cde7459643).
 
@@ -378,9 +378,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5946)
+- [`number.decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5945)
 
-  **Call shape [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5946):**
+  **Call shape [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5945):**
 
   ```lm2
   number.decimal\decnumber\decNumberVersion()
@@ -388,7 +388,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [decNumber.c:3573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3573)
 
-  Source: [decNumber.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-161) · [LMX adapter: number.lm2:5936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5936)
+  Source: [decNumber.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-161) · [LMX adapter: number.lm2:5935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3ce24317240c3f25).
 
@@ -396,11 +396,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10497)
+- [`number.decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10496)
 
   malloc with overflow checking
 
-  **Call shape [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L10497):**
+  **Call shape [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L10496):**
 
   ```lm2
   number.decimal\mpdecimal\alloc(input_nmemb input_size)
@@ -408,7 +408,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-81)
 
-  Source: [mpalloc.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-79) · [mpdecimal.h.in:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-780) · [LMX adapter: number.lm2:10490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10490)
+  Source: [mpalloc.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-79) · [mpdecimal.h.in:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-780) · [LMX adapter: number.lm2:10489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b44749eaae8e04f).
 
@@ -416,9 +416,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10994)
+- [`number.decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10993)
 
-  **Call shape [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10994):**
+  **Call shape [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10993):**
 
   ```lm2
   number.decimal\mpdecimal\basiccontext(input_ctx)
@@ -426,7 +426,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [context.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-114)
 
-  Source: [mpdecimal.h.in:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-273) · [LMX adapter: number.lm2:10989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10989) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10989)
+  Source: [mpdecimal.h.in:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-273) · [LMX adapter: number.lm2:10988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10988) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1fa56f95eb64471d).
 
@@ -434,11 +434,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10504)
+- [`number.decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10503)
 
   calloc with overflow checking
 
-  **Call shape [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L10504):**
+  **Call shape [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L10503):**
 
   ```lm2
   number.decimal\mpdecimal\calloc(input_nmemb input_size)
@@ -446,7 +446,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-95)
 
-  Source: [mpalloc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-93) · [mpdecimal.h.in:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-781) · [LMX adapter: number.lm2:10490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10490)
+  Source: [mpalloc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-93) · [mpdecimal.h.in:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-781) · [LMX adapter: number.lm2:10489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c6b7d5595383d43f).
 
@@ -454,11 +454,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11150)
+- [`number.decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11149)
 
   emulate calloc if it is not available
 
-  **Call shape [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11150):**
+  **Call shape [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11149):**
 
   ```lm2
   number.decimal\mpdecimal\callocfunc_em(input_nmemb input_size)
@@ -466,7 +466,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-56)
 
-  Source: [mpalloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-54) · [mpdecimal.h.in:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-778) · [LMX adapter: number.lm2:11143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11143)
+  Source: [mpalloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-54) · [mpdecimal.h.in:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-778) · [LMX adapter: number.lm2:11142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bedc06eac1fdc8ca).
 
@@ -474,11 +474,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11038)
+- [`number.decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11037)
 
   Clear flags, preserving memory attributes.
 
-  **Call shape [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11038):**
+  **Call shape [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11037):**
 
   ```lm2
   number.decimal\mpdecimal\clear_flags(input_result)
@@ -486,7 +486,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-725)
 
-  Source: [mpdecimal.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-723) · [mpdecimal.h.in:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-749) · [LMX adapter: number.lm2:11032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11032)
+  Source: [mpdecimal.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-723) · [mpdecimal.h.in:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-749) · [LMX adapter: number.lm2:11031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3ab4989bee4c367e).
 
@@ -494,9 +494,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9669)
+- [`number.decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9668)
 
-  **Call shape [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L9669):**
+  **Call shape [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L9668):**
 
   ```lm2
   number.decimal\mpdecimal\copy(input_result input_a input_ctx)
@@ -504,7 +504,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-332)
 
-  Source: [mpdecimal.h.in:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-582) · [LMX adapter: number.lm2:9631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9631) · [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-332)
+  Source: [mpdecimal.h.in:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-582) · [LMX adapter: number.lm2:9630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9630) · [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b98bc7f7cfa2925c).
 
@@ -512,9 +512,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9678)
+- [`number.decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9677)
 
-  **Call shape [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9678):**
+  **Call shape [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9677):**
 
   ```lm2
   number.decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
@@ -522,7 +522,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-347)
 
-  Source: [mpdecimal.h.in:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-584) · [LMX adapter: number.lm2:9631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9631) · [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-347)
+  Source: [mpdecimal.h.in:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-584) · [LMX adapter: number.lm2:9630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9630) · [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c9321b91f625da4d).
 
@@ -530,11 +530,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7956)
+- [`number.decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7955)
 
   Copy flags, preserving memory attributes of result.
 
-  **Call shape [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7956):**
+  **Call shape [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7955):**
 
   ```lm2
   number.decimal\mpdecimal\copy_flags(input_result input_a)
@@ -542,7 +542,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-740)
 
-  Source: [mpdecimal.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-738) · [mpdecimal.h.in:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-751) · [LMX adapter: number.lm2:7947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7947)
+  Source: [mpdecimal.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-738) · [mpdecimal.h.in:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-751) · [LMX adapter: number.lm2:7946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3e9e565af4d31c34).
 
@@ -550,9 +550,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9687)
+- [`number.decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9686)
 
-  **Call shape [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9687):**
+  **Call shape [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9686):**
 
   ```lm2
   number.decimal\mpdecimal\copy_negate(input_result input_a input_ctx)
@@ -560,7 +560,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-356)
 
-  Source: [mpdecimal.h.in:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-585) · [LMX adapter: number.lm2:9631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9631) · [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-356)
+  Source: [mpdecimal.h.in:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-585) · [LMX adapter: number.lm2:9630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9630) · [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_547d9548bddad85a).
 
@@ -568,9 +568,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11000)
+- [`number.decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L10999)
 
-  **Call shape [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11000):**
+  **Call shape [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L10999):**
 
   ```lm2
   number.decimal\mpdecimal\defaultcontext(input_ctx)
@@ -578,7 +578,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [context.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-100)
 
-  Source: [mpdecimal.h.in:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-272) · [LMX adapter: number.lm2:10989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10989) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10989)
+  Source: [mpdecimal.h.in:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-272) · [LMX adapter: number.lm2:10988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10988) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_65243e90af971d6b).
 
@@ -586,11 +586,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\del`](../../docs/core_catalog/bindings/number.lm2#L11028)
+- [`number.decimal\del`](../../docs/core_catalog/bindings/number.lm2#L11027)
 
   Free a decimal
 
-  **Call shape [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L11028):**
+  **Call shape [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L11027):**
 
   ```lm2
   number.decimal\mpdecimal\del(input_dec)
@@ -598,7 +598,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-463)
 
-  Source: [mpdecimal.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-461) · [mpdecimal.h.in:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-788) · [LMX adapter: number.lm2:11022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11022)
+  Source: [mpdecimal.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-461) · [mpdecimal.h.in:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-788) · [LMX adapter: number.lm2:11021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_61aef8140fda7f80).
 
@@ -606,9 +606,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10974)
+- [`number.decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10973)
 
-  **Call shape [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10974):**
+  **Call shape [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10973):**
 
   ```lm2
   number.decimal\mpdecimal\dflt_traphandler(input_arg1)
@@ -616,7 +616,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [context.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-36)
 
-  Source: [mpdecimal.h.in:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-266) · [LMX adapter: number.lm2:10969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10969) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10969)
+  Source: [mpdecimal.h.in:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-266) · [LMX adapter: number.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10968) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_89dbb5502f148d02).
 
@@ -624,11 +624,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10656)
+- [`number.decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10655)
 
   Etiny
 
-  **Call shape [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L10656):**
+  **Call shape [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L10655):**
 
   ```lm2
   number.decimal\mpdecimal\etiny(input_ctx)
@@ -636,7 +636,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-208)
 
-  Source: [mpdecimal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-206) · [mpdecimal.h.in:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-679) · [LMX adapter: number.lm2:10649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10649)
+  Source: [mpdecimal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-206) · [mpdecimal.h.in:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-679) · [LMX adapter: number.lm2:10648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4d622cdac52ff6a9).
 
@@ -644,11 +644,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10663)
+- [`number.decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10662)
 
   Etop: used for folding down in IEEE clamping
 
-  **Call shape [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L10663):**
+  **Call shape [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L10662):**
 
   ```lm2
   number.decimal\mpdecimal\etop(input_ctx)
@@ -656,7 +656,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-215)
 
-  Source: [mpdecimal.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-213) · [mpdecimal.h.in:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-680) · [LMX adapter: number.lm2:10649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10649)
+  Source: [mpdecimal.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-213) · [mpdecimal.h.in:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-680) · [LMX adapter: number.lm2:10648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9af891476ec58b63).
 
@@ -664,9 +664,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7376)
+- [`number.decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7375)
 
-  **Call shape [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7376):**
+  **Call shape [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7375):**
 
   ```lm2
   number.decimal\mpdecimal\init(input_ctx input_prec)
@@ -674,7 +674,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [context.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-67)
 
-  Source: [mpdecimal.h.in:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-269) · [LMX adapter: number.lm2:7369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7369) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7369)
+  Source: [mpdecimal.h.in:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-269) · [LMX adapter: number.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7368) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a6f52e7342ecca20).
 
@@ -682,11 +682,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10570)
+- [`number.decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10569)
 
   least significant digit of a word
 
-  **Call shape [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L10570):**
+  **Call shape [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L10569):**
 
   ```lm2
   number.decimal\mpdecimal\lsd(input_word)
@@ -701,7 +701,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-240)
 
-  Source: [mpdecimal.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-238) · [mpdecimal.h.in:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-685) · [LMX adapter: number.lm2:10563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10563)
+  Source: [mpdecimal.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-238) · [mpdecimal.h.in:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-685) · [LMX adapter: number.lm2:10562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_acb9bf6efca24a86).
 
@@ -709,11 +709,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10577)
+- [`number.decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10576)
 
   most significant digit of a word
 
-  **Call shape [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L10577):**
+  **Call shape [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L10576):**
 
   ```lm2
   number.decimal\mpdecimal\msd(input_word)
@@ -728,7 +728,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-230)
 
-  Source: [mpdecimal.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-228) · [mpdecimal.h.in:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-683) · [LMX adapter: number.lm2:10563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10563)
+  Source: [mpdecimal.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-228) · [mpdecimal.h.in:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-683) · [LMX adapter: number.lm2:10562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_751febe7d1019078).
 
@@ -736,11 +736,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L10944)
+- [`number.decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L10943)
 
   Most significant word
 
-  **Call shape [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L10944):**
+  **Call shape [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L10943):**
 
   ```lm2
   number.decimal\mpdecimal\msword(input_dec)
@@ -748,7 +748,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-222)
 
-  Source: [mpdecimal.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-220) · [mpdecimal.h.in:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-681) · [LMX adapter: number.lm2:10937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10937)
+  Source: [mpdecimal.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-220) · [mpdecimal.h.in:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-681) · [LMX adapter: number.lm2:10936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e04b279200f89c9e).
 
@@ -756,11 +756,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\new`](../../docs/core_catalog/bindings/number.lm2#L10985)
+- [`number.decimal\new`](../../docs/core_catalog/bindings/number.lm2#L10984)
 
   Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on error.
 
-  **Call shape [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L10985):**
+  **Call shape [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L10984):**
 
   ```lm2
   number.decimal\mpdecimal\new(input_ctx)
@@ -768,7 +768,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-189)
 
-  Source: [mpalloc.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-186) · [mpdecimal.h.in:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-786) · [LMX adapter: number.lm2:10978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10978)
+  Source: [mpalloc.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-186) · [mpdecimal.h.in:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-786) · [LMX adapter: number.lm2:10977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a5ecc508be7676bd).
 
@@ -776,11 +776,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9851)
+- [`number.decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9850)
 
   Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9851):**
+  **Call shape [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9850):**
 
   ```lm2
   number.decimal\mpdecimal\qcopy(input_result input_a input_status)
@@ -788,7 +788,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2001)
 
-  Source: [mpdecimal.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1997) · [mpdecimal.h.in:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-438) · [LMX adapter: number.lm2:9839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9839)
+  Source: [mpdecimal.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1997) · [mpdecimal.h.in:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-438) · [LMX adapter: number.lm2:9838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9b320d3db0ab648d).
 
@@ -796,11 +796,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9861)
+- [`number.decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9860)
 
   Copy a decimal and set the sign to positive. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9861):**
+  **Call shape [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9860):**
 
   ```lm2
   number.decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
@@ -808,7 +808,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2080)
 
-  Source: [mpdecimal.c:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2075) · [mpdecimal.h.in:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-441) · [LMX adapter: number.lm2:9839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9839)
+  Source: [mpdecimal.c:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2075) · [mpdecimal.h.in:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-441) · [LMX adapter: number.lm2:9838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c5a62eca2e305b12).
 
@@ -816,11 +816,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7943)
+- [`number.decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7942)
 
   Same as mpd_qcopy, but do not set the result to NaN on failure.
 
-  **Call shape [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7943):**
+  **Call shape [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7942):**
 
   ```lm2
   number.decimal\mpdecimal\qcopy_cxx(input_result input_a)
@@ -828,7 +828,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2020)
 
-  Source: [mpdecimal.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2018) · [mpdecimal.h.in:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-439) · [LMX adapter: number.lm2:7933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7933)
+  Source: [mpdecimal.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2018) · [mpdecimal.h.in:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-439) · [LMX adapter: number.lm2:7932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8659fee3d7ef72f3).
 
@@ -836,11 +836,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9871)
+- [`number.decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9870)
 
   Copy a decimal and negate the sign. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9871):**
+  **Call shape [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9870):**
 
   ```lm2
   number.decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
@@ -848,7 +848,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2094)
 
-  Source: [mpdecimal.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2089) · [mpdecimal.h.in:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-442) · [LMX adapter: number.lm2:9839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9839)
+  Source: [mpdecimal.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2089) · [mpdecimal.h.in:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-442) · [LMX adapter: number.lm2:9838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_75203af1e97af0bd).
 
@@ -856,11 +856,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9610)
+- [`number.decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9609)
 
   Copy a decimal, setting the sign of the first operand to the sign of the second operand. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9610):**
+  **Call shape [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9609):**
 
   ```lm2
   number.decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
@@ -868,7 +868,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2108)
 
-  Source: [mpdecimal.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2103) · [mpdecimal.h.in:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-443) · [LMX adapter: number.lm2:9596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9596)
+  Source: [mpdecimal.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2103) · [mpdecimal.h.in:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-443) · [LMX adapter: number.lm2:9595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-9595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_149f4d77a49a1627).
 
@@ -876,11 +876,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10720)
+- [`number.decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10719)
 
   Return a newly allocated copy of the operand. In case of an error, status is set to MPD_Malloc_error and the return value is NULL.
 
-  **Call shape [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L10720):**
+  **Call shape [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L10719):**
 
   ```lm2
   number.decimal\mpdecimal\qncopy(input_a)
@@ -888,7 +888,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2059)
 
-  Source: [mpdecimal.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2054) · [mpdecimal.h.in:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-440) · [LMX adapter: number.lm2:10712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10712)
+  Source: [mpdecimal.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2054) · [mpdecimal.h.in:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-440) · [LMX adapter: number.lm2:10711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_19c3ecc32242fd28).
 
@@ -896,11 +896,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10622)
+- [`number.decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10621)
 
   Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an error the return value is NULL.
 
-  **Call shape [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L10622):**
+  **Call shape [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L10621):**
 
   ```lm2
   number.decimal\mpdecimal\qnew()
@@ -908,7 +908,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-181)
 
-  Source: [mpalloc.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-178) · [mpdecimal.h.in:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-785) · [LMX adapter: number.lm2:10616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10616)
+  Source: [mpalloc.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-178) · [mpdecimal.h.in:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-785) · [LMX adapter: number.lm2:10615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10615)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b31e30c78061e850).
 
@@ -916,11 +916,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10558)
+- [`number.decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10557)
 
   Allocate a new decimal with a coefficient of length 'nwords'. In case of an error the return value is NULL.
 
-  **Call shape [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10558):**
+  **Call shape [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10557):**
 
   ```lm2
   number.decimal\mpdecimal\qnew_size(input_nwords)
@@ -940,7 +940,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-152)
 
-  Source: [mpalloc.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-149) · [mpdecimal.h.in:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-787) · [LMX adapter: number.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10552)
+  Source: [mpalloc.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-149) · [mpdecimal.h.in:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-787) · [LMX adapter: number.lm2:10551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_745e861197f94930).
 
@@ -948,11 +948,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7815)
+- [`number.decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7814)
 
   Resize the coefficient. Existing data up to 'nwords' is left untouched. Return 1 on success, 0 otherwise.
 
-  **Call shape [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L7815):**
+  **Call shape [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L7814):**
 
   ```lm2
   number.decimal\mpdecimal\qresize(input_result input_nwords input_status)
@@ -984,7 +984,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-498)
 
-  Source: [mpdecimal.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-473) · [mpdecimal.h.in:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-791) · [LMX adapter: number.lm2:7803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7803)
+  Source: [mpdecimal.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-473) · [mpdecimal.h.in:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-791) · [LMX adapter: number.lm2:7802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_920e4c6e112d2fa5).
 
@@ -992,11 +992,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7825)
+- [`number.decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7824)
 
   Same as mpd_qresize, but the complete coefficient (including the old memory area!) is initialized to zero.
 
-  **Call shape [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7825):**
+  **Call shape [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7824):**
 
   ```lm2
   number.decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
@@ -1004,7 +1004,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-543)
 
-  Source: [mpdecimal.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-540) · [mpdecimal.h.in:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-792) · [LMX adapter: number.lm2:7803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7803)
+  Source: [mpdecimal.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-540) · [mpdecimal.h.in:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-792) · [LMX adapter: number.lm2:7802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3a751992f1d4af59).
 
@@ -1012,11 +1012,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10613)
+- [`number.decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10612)
 
   Radix
 
-  **Call shape [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L10613):**
+  **Call shape [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L10612):**
 
   ```lm2
   number.decimal\mpdecimal\radix()
@@ -1024,7 +1024,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-398)
 
-  Source: [mpdecimal.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-396) · [mpdecimal.h.in:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-719) · [LMX adapter: number.lm2:10607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10607)
+  Source: [mpdecimal.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-396) · [mpdecimal.h.in:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-719) · [LMX adapter: number.lm2:10606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f065b1982630f0cd).
 
@@ -1032,11 +1032,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L6889)
+- [`number.decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L6888)
 
   realloc with overflow checking
 
-  **Call shape [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L6889):**
+  **Call shape [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L6888):**
 
   ```lm2
   number.decimal\mpdecimal\realloc(input_ptr input_nmemb input_size input_err)
@@ -1044,7 +1044,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-109)
 
-  Source: [mpalloc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-107) · [mpdecimal.h.in:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-782) · [LMX adapter: number.lm2:6878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6878)
+  Source: [mpalloc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-107) · [mpdecimal.h.in:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-782) · [LMX adapter: number.lm2:6877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7432ef6918014c08).
 
@@ -1052,9 +1052,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7789)
+- [`number.decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7788)
 
-  **Call shape [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L7789):**
+  **Call shape [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L7788):**
 
   ```lm2
   number.decimal\mpdecimal\resize(input_result input_nwords input_ctx)
@@ -1062,7 +1062,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-588)
 
-  Source: [mpdecimal.h.in:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-795) · [LMX adapter: number.lm2:7778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7778) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7778)
+  Source: [mpdecimal.h.in:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-795) · [LMX adapter: number.lm2:7777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7777) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_01ef105f22ef7c50).
 
@@ -1070,9 +1070,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7798)
+- [`number.decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7797)
 
-  **Call shape [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7798):**
+  **Call shape [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7797):**
 
   ```lm2
   number.decimal\mpdecimal\resize_zero(input_result input_nwords input_ctx)
@@ -1080,7 +1080,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-599)
 
-  Source: [mpdecimal.h.in:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-796) · [LMX adapter: number.lm2:7778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7778) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7778)
+  Source: [mpdecimal.h.in:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-796) · [LMX adapter: number.lm2:7777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7777) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-203) · [LMX adapter: number.lm2:7777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_887ddb8c87d29948).
 
@@ -1088,11 +1088,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10516)
+- [`number.decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10515)
 
   struct hack malloc with overflow checking
 
-  **Call shape [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10516):**
+  **Call shape [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10515):**
 
   ```lm2
   number.decimal\mpdecimal\sh_alloc(input_struct_size input_nmemb input_size)
@@ -1100,7 +1100,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpalloc.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-131)
 
-  Source: [mpalloc.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-129) · [mpdecimal.h.in:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-783) · [LMX adapter: number.lm2:10508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10508)
+  Source: [mpalloc.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=en#line-129) · [mpdecimal.h.in:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-783) · [LMX adapter: number.lm2:10507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff500135bebfbb6d).
 
@@ -1108,11 +1108,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7284)
+- [`number.decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7283)
 
   Space needed to represent an integer mpd_t in base 'base'.
 
-  **Call shape [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7284):**
+  **Call shape [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7283):**
 
   ```lm2
   number.decimal\mpdecimal\sizeinbase(input_a input_base)
@@ -1120,7 +1120,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:8225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8225)
 
-  Source: [mpdecimal.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8223) · [mpdecimal.h.in:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-533) · [LMX adapter: number.lm2:7275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7275)
+  Source: [mpdecimal.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8223) · [mpdecimal.h.in:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-533) · [LMX adapter: number.lm2:7274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-7274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ec944a3a3d0217e0).
 
@@ -1128,11 +1128,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10933)
+- [`number.decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10932)
 
   Return number of trailing zeros. No errors are possible.
 
-  **Call shape [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10933):**
+  **Call shape [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10932):**
 
   ```lm2
   number.decimal\mpdecimal\trail_zeros(input_dec)
@@ -1140,7 +1140,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-927)
 
-  Source: [mpdecimal.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-925) · [mpdecimal.h.in:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-726) · [LMX adapter: number.lm2:10919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10919)
+  Source: [mpdecimal.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-925) · [mpdecimal.h.in:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-726) · [LMX adapter: number.lm2:10918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d473c0bb2cc674ce).
 
@@ -1148,9 +1148,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11017)
+- [`number.decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11016)
 
-  **Call shape [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11017):**
+  **Call shape [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11016):**
 
   ```lm2
   number.decimal\mpdecimal\validate_lconv(input_spec)
@@ -1158,7 +1158,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [io.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-767)
 
-  Source: [mpdecimal.h.in:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-372) · [LMX adapter: number.lm2:11011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11011) · [mpdecimal.h.in:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-354) · [LMX adapter: number.lm2:11011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11011)
+  Source: [mpdecimal.h.in:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-372) · [LMX adapter: number.lm2:11010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11010) · [mpdecimal.h.in:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-354) · [LMX adapter: number.lm2:11010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-11010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3f01da1f9709f10c).
 
@@ -1166,9 +1166,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10604)
+- [`number.decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10603)
 
-  **Call shape [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L10604):**
+  **Call shape [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L10603):**
 
   ```lm2
   number.decimal\mpdecimal\version()
@@ -1176,7 +1176,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation:** [mpdecimal.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-129)
 
-  Source: [mpdecimal.h.in:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-76) · [LMX adapter: number.lm2:10599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10599)
+  Source: [mpdecimal.h.in:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-76) · [LMX adapter: number.lm2:10598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e8ef50354fd09630).
 
@@ -1184,11 +1184,11 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10595)
+- [`number.decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10594)
 
   Digits in a word, primarily useful for the most significant word.
 
-  **Call shape [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L10595):**
+  **Call shape [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L10594):**
 
   ```lm2
   number.decimal\mpdecimal\word_digits(input_word)
@@ -1196,7 +1196,7 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   **C implementation — source variants:** [mpdecimal.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-142) · [mpdecimal.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-179)
 
-  Source: [mpdecimal.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-140) · [mpdecimal.h.in:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-682) · [LMX adapter: number.lm2:10581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10581)
+  Source: [mpdecimal.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-140) · [mpdecimal.h.in:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=en#line-682) · [LMX adapter: number.lm2:10580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-10580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d105d3542d797f06).
 
@@ -1230,9 +1230,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
 **Arguments:** `arg1`, `arg2` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number.decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5323)
+- [`number.decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5322)
 
-  **Call shape [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5323):**
+  **Call shape [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5322):**
 
   ```lm2
   number.decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -1240,7 +1240,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decBasic.c:1817 (decFloatCopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
 
-  Source: [decQuad.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-144) · [LMX adapter: number.lm2:5309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5309) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811)
+  Source: [decQuad.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-144) · [LMX adapter: number.lm2:5308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5308) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_311a1f9e2d2060e7).
 
@@ -1248,9 +1248,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5329)
+- [`number.decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5328)
 
-  **Call shape [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5329):**
+  **Call shape [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5328):**
 
   ```lm2
   number.decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -1258,7 +1258,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
 
-  Source: [decQuad.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-145) · [LMX adapter: number.lm2:5309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5309) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825)
+  Source: [decQuad.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-145) · [LMX adapter: number.lm2:5308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5308) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43990465891fc55e).
 
@@ -1266,9 +1266,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5335)
+- [`number.decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5334)
 
-  **Call shape [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5335):**
+  **Call shape [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5334):**
 
   ```lm2
   number.decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -1276,7 +1276,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
 
-  Source: [decQuad.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-146) · [LMX adapter: number.lm2:5309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5309) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840)
+  Source: [decQuad.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-146) · [LMX adapter: number.lm2:5308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5308) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c4d90fb21ebffe82).
 
@@ -1284,9 +1284,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6138)
+- [`number.decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6137)
 
-  **Call shape [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6138):**
+  **Call shape [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6137):**
 
   ```lm2
   number.decimal\decnumber\decQuadDigits(input_arg1)
@@ -1294,7 +1294,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decBasic.c:1891 (decFloatDigits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
-  Source: [decQuad.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-152) · [LMX adapter: number.lm2:6133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6133) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
+  Source: [decQuad.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-152) · [LMX adapter: number.lm2:6132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6132) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1614b84cbfc18272).
 
@@ -1302,9 +1302,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6214)
+- [`number.decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6213)
 
-  **Call shape [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6214):**
+  **Call shape [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6213):**
 
   ```lm2
   number.decimal\decnumber\decQuadRadix(input_arg1)
@@ -1312,7 +1312,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-  Source: [decQuad.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-167) · [LMX adapter: number.lm2:6133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6133) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140)
+  Source: [decQuad.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-167) · [LMX adapter: number.lm2:6132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6132) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_588137a24a5c4945).
 
@@ -1320,9 +1320,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5951)
+- [`number.decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5950)
 
-  **Call shape [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5951):**
+  **Call shape [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5950):**
 
   ```lm2
   number.decimal\decnumber\decQuadVersion()
@@ -1342,7 +1342,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-  Source: [decQuad.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-169) · [LMX adapter: number.lm2:5936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5936)
+  Source: [decQuad.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-169) · [LMX adapter: number.lm2:5935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_711a0c6df7239916).
 
@@ -1355,11 +1355,11 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
 **Arguments:** `arg1` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number.decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6234)
+- [`number.decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6233)
 
   Non-computational
 
-  **Call shape [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6234):**
+  **Call shape [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6233):**
 
   ```lm2
   number.decimal\decnumber\decSingleRadix(input_arg1)
@@ -1367,7 +1367,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-  Source: [decSingle.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-76) · [LMX adapter: number.lm2:6228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6228) · [decSingle.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-77) · [LMX adapter: number.lm2:6228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6228)
+  Source: [decSingle.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-76) · [LMX adapter: number.lm2:6227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6227) · [decSingle.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-77) · [LMX adapter: number.lm2:6227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_795af580c465a8b8).
 
@@ -1375,9 +1375,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number.decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5956)
+- [`number.decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5955)
 
-  **Call shape [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5956):**
+  **Call shape [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5955):**
 
   ```lm2
   number.decimal\decnumber\decSingleVersion()
@@ -1397,7 +1397,7 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   **C implementation:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-  Source: [decSingle.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-78) · [LMX adapter: number.lm2:5936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5936)
+  Source: [decSingle.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-78) · [LMX adapter: number.lm2:5935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d3220ab9fa421e28).
 

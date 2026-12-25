@@ -10,9 +10,9 @@ Group: `db.sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24209) | Embedded SQL databases, statements, transactions and extension APIs. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20878) | Additional APR services: encoding, containers, XML and data access. |
-| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21515) | PostgreSQL connections, SQL queries and result access. |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24208) | Embedded SQL databases, statements, transactions and extension APIs. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20877) | Additional APR services: encoding, containers, XML and data access. |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21514) | PostgreSQL connections, SQL queries and result access. |
 
 <a id="purpose-results"></a>
 ## Results, rows and columns
@@ -26,13 +26,13 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 | `driver`, `pool` | Driver selects the APR SQL implementation; pool controls the lifetime of newly created APR objects. |
 | `arg1`, `iCol`, `arg2`, `row`, `N`, `pStmt`, `res`, `rownum` | For sqlite3_column_*, arg1/pStmt is the statement positioned on a row, and arg2/iCol is a 0-based column index. APR first obtains row by rownum, then reads col. |
 
-- [`db.sql\dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L21038)
+- [`db.sql\dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L21037)
 
   apr_dbd_get_entry: get an entry from a row
 
   **Result:** value from the row, or NULL if col is out of bounds.
 
-  **Call shape [`apr_dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L21038):**
+  **Call shape [`apr_dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L21037):**
 
   ```lm2
   db.sql\apr_util\dbd_get_entry(input_driver input_row input_col)
@@ -40,7 +40,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [apr_dbd.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-342)
 
-  Source: [apr_dbd.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-323) · [LMX adapter: db.lm2:21027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21027) · [apr_dbd.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-330) · [LMX adapter: db.lm2:21027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21027)
+  Source: [apr_dbd.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-323) · [LMX adapter: db.lm2:21026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21026) · [apr_dbd.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-330) · [LMX adapter: db.lm2:21026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21026)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5a02ce0175e4c020).
 
@@ -48,13 +48,13 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21226)
+- [`db.sql\dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21225)
 
   apr_dbd_get_row: get a row from a result set
 
   **Result:** 0 for success, -1 for rownum out of range or data finished
 
-  **Call shape [`apr_dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21226):**
+  **Call shape [`apr_dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21225):**
 
   ```lm2
   db.sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
@@ -62,7 +62,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [apr_dbd.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-334)
 
-  Source: [apr_dbd.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-309) · [LMX adapter: db.lm2:21211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21211) · [apr_dbd.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-319) · [LMX adapter: db.lm2:21211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21211)
+  Source: [apr_dbd.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-309) · [LMX adapter: db.lm2:21210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21210) · [apr_dbd.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-319) · [LMX adapter: db.lm2:21210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4f118a40cefee3cf).
 
@@ -70,11 +70,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\column_blob`](../../docs/core_catalog/bindings/db.lm2#L27441)
+- [`db.sql\column_blob`](../../docs/core_catalog/bindings/db.lm2#L27440)
 
   Result Values From A Query
 
-  **Call shape [`sqlite3_column_blob`](../../docs/core_catalog/bindings/db.lm2#L27441):**
+  **Call shape [`sqlite3_column_blob`](../../docs/core_catalog/bindings/db.lm2#L27440):**
 
   ```lm2
   db.sql\sqlite3\column_blob(input_arg1 input_iCol)
@@ -159,7 +159,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94692)
 
-  Source: [sqlite3.c:94688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94688) · [sqlite3.h:5416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5416) · [LMX adapter: db.lm2:27430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27430)
+  Source: [sqlite3.c:94688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94688) · [sqlite3.h:5416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5416) · [LMX adapter: db.lm2:27429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72d4037724e2cd70).
 
@@ -167,9 +167,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27472)
+- [`db.sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27471)
 
-  **Call shape [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27472):**
+  **Call shape [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27471):**
 
   ```lm2
   db.sql\sqlite3\column_bytes(input_arg1 input_iCol)
@@ -177,7 +177,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94702)
 
-  Source: [sqlite3.h:5636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5636) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464)
+  Source: [sqlite3.h:5636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5636) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47549e91edd3301f).
 
@@ -185,9 +185,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27479)
+- [`db.sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27478)
 
-  **Call shape [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27479):**
+  **Call shape [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27478):**
 
   ```lm2
   db.sql\sqlite3\column_bytes16(input_arg1 input_iCol)
@@ -195,7 +195,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94707)
 
-  Source: [sqlite3.h:5637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5637) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464)
+  Source: [sqlite3.h:5637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5637) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3ca2f579b2a1b6dd).
 
@@ -203,11 +203,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_count`](../../docs/core_catalog/bindings/db.lm2#L28992)
+- [`db.sql\column_count`](../../docs/core_catalog/bindings/db.lm2#L28991)
 
   Number Of Columns In A Result Set
 
-  **Call shape [`sqlite3_column_count`](../../docs/core_catalog/bindings/db.lm2#L28992):**
+  **Call shape [`sqlite3_column_count`](../../docs/core_catalog/bindings/db.lm2#L28991):**
 
   ```lm2
   db.sql\sqlite3\column_count(input_pStmt)
@@ -239,7 +239,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94577)
 
-  Source: [sqlite3.c:94574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94574) · [sqlite3.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5151) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:94574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94574) · [sqlite3.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5151) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ffb29a2550f6ac79).
 
@@ -247,11 +247,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27340)
+- [`db.sql\column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27339)
 
   Source Of Data In A Query Result
 
-  **Call shape [`sqlite3_column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27340):**
+  **Call shape [`sqlite3_column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27339):**
 
   ```lm2
   db.sql\sqlite3\column_database_name(input_arg1 input_arg2)
@@ -284,7 +284,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94900)
 
-  Source: [sqlite3.c:94895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94895) · [sqlite3.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5197) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27318)
+  Source: [sqlite3.c:94895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94895) · [sqlite3.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5197) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80834bdae9546cd0).
 
@@ -292,9 +292,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27381)
+- [`db.sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27380)
 
-  **Call shape [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27381):**
+  **Call shape [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27380):**
 
   ```lm2
   db.sql\sqlite3\column_database_name16(input_arg1 input_arg2)
@@ -302,7 +302,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94904)
 
-  Source: [sqlite3.h:5240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5240) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373)
+  Source: [sqlite3.h:5240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5240) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f46bbc5c8435d8e3).
 
@@ -310,11 +310,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27350)
+- [`db.sql\column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27349)
 
   Declared Datatype Of A Query Result
 
-  **Call shape [`sqlite3_column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27350):**
+  **Call shape [`sqlite3_column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27349):**
 
   ```lm2
   db.sql\sqlite3\column_decltype(input_arg1 input_arg2)
@@ -346,7 +346,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94884)
 
-  Source: [sqlite3.c:94880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94880) · [sqlite3.h:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5246) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27318)
+  Source: [sqlite3.c:94880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94880) · [sqlite3.h:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5246) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cc85dc3763be6b5b).
 
@@ -354,9 +354,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27388)
+- [`db.sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27387)
 
-  **Call shape [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27388):**
+  **Call shape [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27387):**
 
   ```lm2
   db.sql\sqlite3\column_decltype16(input_arg1 input_arg2)
@@ -364,7 +364,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94888)
 
-  Source: [sqlite3.h:5277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5277) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373)
+  Source: [sqlite3.h:5277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5277) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_636d869264849513).
 
@@ -372,9 +372,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L27460)
+- [`db.sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L27459)
 
-  **Call shape [`sqlite3_column_double`](../../docs/core_catalog/bindings/db.lm2#L27460):**
+  **Call shape [`sqlite3_column_double`](../../docs/core_catalog/bindings/db.lm2#L27459):**
 
   ```lm2
   db.sql\sqlite3\column_double(input_arg1 input_iCol)
@@ -382,7 +382,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94712)
 
-  Source: [sqlite3.h:5630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5630) · [LMX adapter: db.lm2:27452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27452) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27452)
+  Source: [sqlite3.h:5630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5630) · [LMX adapter: db.lm2:27451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27451) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27451)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_57cbf18afd047b90).
 
@@ -390,9 +390,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L27486)
+- [`db.sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L27485)
 
-  **Call shape [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L27486):**
+  **Call shape [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L27485):**
 
   ```lm2
   db.sql\sqlite3\column_int(input_arg1 input_iCol)
@@ -400,7 +400,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94717)
 
-  Source: [sqlite3.h:5631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5631) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464)
+  Source: [sqlite3.h:5631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5631) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_61418369c7dc0b0e).
 
@@ -408,9 +408,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L27517)
+- [`db.sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L27516)
 
-  **Call shape [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L27517):**
+  **Call shape [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L27516):**
 
   ```lm2
   db.sql\sqlite3\column_int64(input_arg1 input_iCol)
@@ -418,7 +418,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94722)
 
-  Source: [sqlite3.h:5632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5632) · [LMX adapter: db.lm2:27509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27509) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27509)
+  Source: [sqlite3.h:5632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5632) · [LMX adapter: db.lm2:27508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27508) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e0efa67849c4d3f5).
 
@@ -426,11 +426,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_name`](../../docs/core_catalog/bindings/db.lm2#L27302)
+- [`db.sql\column_name`](../../docs/core_catalog/bindings/db.lm2#L27301)
 
   Column Names In A Result Set
 
-  **Call shape [`sqlite3_column_name`](../../docs/core_catalog/bindings/db.lm2#L27302):**
+  **Call shape [`sqlite3_column_name`](../../docs/core_catalog/bindings/db.lm2#L27301):**
 
   ```lm2
   db.sql\sqlite3\column_name(input_arg1 input_N)
@@ -456,7 +456,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94861)
 
-  Source: [sqlite3.c:94857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94857) · [sqlite3.h:5167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5167) · [LMX adapter: db.lm2:27290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27290)
+  Source: [sqlite3.c:94857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94857) · [sqlite3.h:5167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5167) · [LMX adapter: db.lm2:27289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b7a814dfb32052f7).
 
@@ -464,9 +464,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L27314)
+- [`db.sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L27313)
 
-  **Call shape [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L27314):**
+  **Call shape [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L27313):**
 
   ```lm2
   db.sql\sqlite3\column_name16(input_arg1 input_N)
@@ -474,7 +474,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94865)
 
-  Source: [sqlite3.h:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5195) · [LMX adapter: db.lm2:27306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27306) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27306)
+  Source: [sqlite3.h:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5195) · [LMX adapter: db.lm2:27305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27305) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0990cd1c1bfae190).
 
@@ -482,11 +482,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27360)
+- [`db.sql\column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27359)
 
   * Return the name of the table column from which a result column derives. * NULL is returned if the result column is an expression or constant or * anything else which is not an unambiguous reference to a database column.
 
-  **Call shape [`sqlite3_column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27360):**
+  **Call shape [`sqlite3_column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27359):**
 
   ```lm2
   db.sql\sqlite3\column_origin_name(input_arg1 input_arg2)
@@ -494,7 +494,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94928)
 
-  Source: [sqlite3.c:94923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94923) · [sqlite3.h:5243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5243) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27318)
+  Source: [sqlite3.c:94923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94923) · [sqlite3.h:5243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5243) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6b89285cac853d1b).
 
@@ -502,9 +502,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27395)
+- [`db.sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27394)
 
-  **Call shape [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27395):**
+  **Call shape [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27394):**
 
   ```lm2
   db.sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
@@ -512,7 +512,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94932)
 
-  Source: [sqlite3.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5244) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373)
+  Source: [sqlite3.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5244) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b6eb13f739f0b31).
 
@@ -520,11 +520,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27369)
+- [`db.sql\column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27368)
 
   * Return the name of the table from which a result column derives. * NULL is returned if the result column is an expression or constant or * anything else which is not an unambiguous reference to a database column.
 
-  **Call shape [`sqlite3_column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27369):**
+  **Call shape [`sqlite3_column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27368):**
 
   ```lm2
   db.sql\sqlite3\column_table_name(input_arg1 input_arg2)
@@ -532,7 +532,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94914)
 
-  Source: [sqlite3.c:94909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94909) · [sqlite3.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5241) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27318)
+  Source: [sqlite3.c:94909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94909) · [sqlite3.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5241) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c950e0eba145f54).
 
@@ -540,9 +540,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27402)
+- [`db.sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27401)
 
-  **Call shape [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27402):**
+  **Call shape [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27401):**
 
   ```lm2
   db.sql\sqlite3\column_table_name16(input_arg1 input_arg2)
@@ -550,7 +550,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94918)
 
-  Source: [sqlite3.h:5242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5242) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27373)
+  Source: [sqlite3.h:5242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5242) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06d442d90f15b0a0).
 
@@ -558,9 +558,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L27426)
+- [`db.sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L27425)
 
-  **Call shape [`sqlite3_column_text`](../../docs/core_catalog/bindings/db.lm2#L27426):**
+  **Call shape [`sqlite3_column_text`](../../docs/core_catalog/bindings/db.lm2#L27425):**
 
   ```lm2
   db.sql\sqlite3\column_text(input_arg1 input_iCol)
@@ -568,7 +568,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94727)
 
-  Source: [sqlite3.h:5633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5633) · [LMX adapter: db.lm2:27418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27418) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27418)
+  Source: [sqlite3.h:5633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5633) · [LMX adapter: db.lm2:27417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27417) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e7c2168a0941e6f9).
 
@@ -576,9 +576,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L27448)
+- [`db.sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L27447)
 
-  **Call shape [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L27448):**
+  **Call shape [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L27447):**
 
   ```lm2
   db.sql\sqlite3\column_text16(input_arg1 input_iCol)
@@ -586,7 +586,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94742)
 
-  Source: [sqlite3.h:5634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5634) · [LMX adapter: db.lm2:27430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27430) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27430)
+  Source: [sqlite3.h:5634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5634) · [LMX adapter: db.lm2:27429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27429) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_84d4fe72f863306f).
 
@@ -594,9 +594,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L27493)
+- [`db.sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L27492)
 
-  **Call shape [`sqlite3_column_type`](../../docs/core_catalog/bindings/db.lm2#L27493):**
+  **Call shape [`sqlite3_column_type`](../../docs/core_catalog/bindings/db.lm2#L27492):**
 
   ```lm2
   db.sql\sqlite3\column_type(input_arg1 input_iCol)
@@ -604,7 +604,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94748)
 
-  Source: [sqlite3.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5638) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27464)
+  Source: [sqlite3.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5638) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_752d4f8105100099).
 
@@ -612,9 +612,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L27505)
+- [`db.sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L27504)
 
-  **Call shape [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L27505):**
+  **Call shape [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L27504):**
 
   ```lm2
   db.sql\sqlite3\column_value(input_arg1 input_iCol)
@@ -622,7 +622,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94732)
 
-  Source: [sqlite3.h:5635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5635) · [LMX adapter: db.lm2:27497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27497) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27497)
+  Source: [sqlite3.h:5635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5635) · [LMX adapter: db.lm2:27496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27496) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d7c6ba696860c3e9).
 
@@ -636,11 +636,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 | --- | --- |
 | `arg1`, `arg2` | arg1 is the sqlite3_value to read, copy or release. For sqlite3_value_pointer, arg2 is the type name used to check the stored pointer. |
 
-- [`db.sql\value_blob`](../../docs/core_catalog/bindings/db.lm2#L29132)
+- [`db.sql\value_blob`](../../docs/core_catalog/bindings/db.lm2#L29131)
 
   Obtaining SQL Values
 
-  **Call shape [`sqlite3_value_blob`](../../docs/core_catalog/bindings/db.lm2#L29132):**
+  **Call shape [`sqlite3_value_blob`](../../docs/core_catalog/bindings/db.lm2#L29131):**
 
   ```lm2
   db.sql\sqlite3\value_blob(input_arg1)
@@ -693,7 +693,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93432)
 
-  Source: [sqlite3.c:93428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93428) · [sqlite3.h:6061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6061) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122)
+  Source: [sqlite3.c:93428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93428) · [sqlite3.h:6061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6061) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4c9fc04ef8337d24).
 
@@ -701,9 +701,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29170)
+- [`db.sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29169)
 
-  **Call shape [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29170):**
+  **Call shape [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29169):**
 
   ```lm2
   db.sql\sqlite3\value_bytes(input_arg1)
@@ -724,7 +724,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93445)
 
-  Source: [sqlite3.h:6194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6194) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.h:6194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6194) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c830145bc50ce2a).
 
@@ -732,9 +732,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29176)
+- [`db.sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29175)
 
-  **Call shape [`sqlite3_value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29176):**
+  **Call shape [`sqlite3_value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29175):**
 
   ```lm2
   db.sql\sqlite3\value_bytes16(input_arg1)
@@ -742,7 +742,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93448)
 
-  Source: [sqlite3.h:6195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6195) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.h:6195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6195) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a58f462c3bb15762).
 
@@ -750,9 +750,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L29160)
+- [`db.sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L29159)
 
-  **Call shape [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L29160):**
+  **Call shape [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L29159):**
 
   ```lm2
   db.sql\sqlite3\value_double(input_arg1)
@@ -760,7 +760,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93451)
 
-  Source: [sqlite3.h:6186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6186) · [LMX adapter: db.lm2:29154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29154) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29154)
+  Source: [sqlite3.h:6186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6186) · [LMX adapter: db.lm2:29153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29153) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a1acf6f09bd68eb6).
 
@@ -768,11 +768,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_dup`](../../docs/core_catalog/bindings/db.lm2#L28289)
+- [`db.sql\value_dup`](../../docs/core_catalog/bindings/db.lm2#L28288)
 
   Copy And Free SQL Values
 
-  **Call shape [`sqlite3_value_dup`](../../docs/core_catalog/bindings/db.lm2#L28289):**
+  **Call shape [`sqlite3_value_dup`](../../docs/core_catalog/bindings/db.lm2#L28288):**
 
   ```lm2
   db.sql\sqlite3\value_dup(input_arg1)
@@ -793,7 +793,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93595)
 
-  Source: [sqlite3.c:93593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93593) · [sqlite3.h:6242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6242) · [LMX adapter: db.lm2:28279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28279)
+  Source: [sqlite3.c:93593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93593) · [sqlite3.h:6242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6242) · [LMX adapter: db.lm2:28278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4ca5611a12b0ba61).
 
@@ -801,11 +801,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29186)
+- [`db.sql\value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29185)
 
   Report the internal text encoding state of an sqlite3_value object
 
-  **Call shape [`sqlite3_value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29186):**
+  **Call shape [`sqlite3_value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29185):**
 
   ```lm2
   db.sql\sqlite3\value_encoding(input_arg1)
@@ -824,7 +824,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93579)
 
-  Source: [sqlite3.h:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6201) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164) · [sqlite3.h:6222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6222) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.h:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6201) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163) · [sqlite3.h:6222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6222) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b4afd1ddbac6dbd2).
 
@@ -832,11 +832,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_free`](../../docs/core_catalog/bindings/db.lm2#L29257)
+- [`db.sql\value_free`](../../docs/core_catalog/bindings/db.lm2#L29256)
 
   Destroy an sqlite3_value object previously obtained from * sqlite3_value_dup().
 
-  **Call shape [`sqlite3_value_free`](../../docs/core_catalog/bindings/db.lm2#L29257):**
+  **Call shape [`sqlite3_value_free`](../../docs/core_catalog/bindings/db.lm2#L29256):**
 
   ```lm2
   db.sql\sqlite3\value_free(input_arg1)
@@ -844,7 +844,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93621)
 
-  Source: [sqlite3.c:93618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93618) · [sqlite3.h:6258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6258) · [LMX adapter: db.lm2:29251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29251)
+  Source: [sqlite3.c:93618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93618) · [sqlite3.h:6258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6258) · [LMX adapter: db.lm2:29250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_11d9f3296cb4a257).
 
@@ -852,9 +852,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L29199)
+- [`db.sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L29198)
 
-  **Call shape [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L29199):**
+  **Call shape [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L29198):**
 
   ```lm2
   db.sql\sqlite3\value_int(input_arg1)
@@ -862,7 +862,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93454)
 
-  Source: [sqlite3.h:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6187) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.h:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6187) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3dad42fb439d7633).
 
@@ -870,9 +870,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L29233)
+- [`db.sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L29232)
 
-  **Call shape [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L29233):**
+  **Call shape [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L29232):**
 
   ```lm2
   db.sql\sqlite3\value_int64(input_arg1)
@@ -880,7 +880,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93457)
 
-  Source: [sqlite3.h:6188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6188) · [LMX adapter: db.lm2:29227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29227) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29227)
+  Source: [sqlite3.h:6188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6188) · [LMX adapter: db.lm2:29226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29226) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_63574890f61e7beb).
 
@@ -888,11 +888,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29206)
+- [`db.sql\value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29205)
 
   Return true if a parameter to xUpdate represents an unchanged column
 
-  **Call shape [`sqlite3_value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29206):**
+  **Call shape [`sqlite3_value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29205):**
 
   ```lm2
   db.sql\sqlite3\value_nochange(input_arg1)
@@ -900,7 +900,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93584)
 
-  Source: [sqlite3.c:93583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93583) · [sqlite3.h:6198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6198) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.c:93583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93583) · [sqlite3.h:6198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6198) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07db8a901037274f).
 
@@ -908,11 +908,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29215)
+- [`db.sql\value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29214)
 
   * Try to convert the type of a function argument or a result column * into a numeric representation. Use either INTEGER or REAL whichever * is appropriate. But only do the conversion if it is possible without * loss of information and return the revised type of the argument.
 
-  **Call shape [`sqlite3_value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29215):**
+  **Call shape [`sqlite3_value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29214):**
 
   ```lm2
   db.sql\sqlite3\value_numeric_type(input_arg1)
@@ -920,7 +920,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:96712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-96712)
 
-  Source: [sqlite3.c:96706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-96706) · [sqlite3.h:6197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6197) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.c:96706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-96706) · [sqlite3.h:6197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6197) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dd480cc699a0199e).
 
@@ -928,9 +928,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L27945)
+- [`db.sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L27944)
 
-  **Call shape [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L27945):**
+  **Call shape [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L27944):**
 
   ```lm2
   db.sql\sqlite3\value_pointer(input_arg1 input_arg2)
@@ -938,7 +938,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93464)
 
-  Source: [sqlite3.h:6189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6189) · [LMX adapter: db.lm2:27937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27937) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:27937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27937)
+  Source: [sqlite3.h:6189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6189) · [LMX adapter: db.lm2:27936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27936) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:27936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d59e308493721553).
 
@@ -946,11 +946,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29247)
+- [`db.sql\value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29246)
 
   Finding The Subtype Of SQL Values
 
-  **Call shape [`sqlite3_value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29247):**
+  **Call shape [`sqlite3_value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29246):**
 
   ```lm2
   db.sql\sqlite3\value_subtype(input_arg1)
@@ -969,7 +969,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93460)
 
-  Source: [sqlite3.h:6224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6224) · [LMX adapter: db.lm2:29237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29237) · [sqlite3.h:6240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6240) · [LMX adapter: db.lm2:29237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29237)
+  Source: [sqlite3.h:6224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6224) · [LMX adapter: db.lm2:29236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29236) · [sqlite3.h:6240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6240) · [LMX adapter: db.lm2:29236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f77a4460e4219f95).
 
@@ -977,9 +977,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L29118)
+- [`db.sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L29117)
 
-  **Call shape [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L29118):**
+  **Call shape [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L29117):**
 
   ```lm2
   db.sql\sqlite3\value_text(input_arg1)
@@ -987,7 +987,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93477)
 
-  Source: [sqlite3.h:6190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6190) · [LMX adapter: db.lm2:29112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29112) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29112)
+  Source: [sqlite3.h:6190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6190) · [LMX adapter: db.lm2:29111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29111) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3f4c3b5618e1b1bf).
 
@@ -995,9 +995,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L29138)
+- [`db.sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L29137)
 
-  **Call shape [`sqlite3_value_text16`](../../docs/core_catalog/bindings/db.lm2#L29138):**
+  **Call shape [`sqlite3_value_text16`](../../docs/core_catalog/bindings/db.lm2#L29137):**
 
   ```lm2
   db.sql\sqlite3\value_text16(input_arg1)
@@ -1005,7 +1005,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93481)
 
-  Source: [sqlite3.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6191) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122)
+  Source: [sqlite3.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6191) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_563ec99176610652).
 
@@ -1013,9 +1013,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29144)
+- [`db.sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29143)
 
-  **Call shape [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29144):**
+  **Call shape [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29143):**
 
   ```lm2
   db.sql\sqlite3\value_text16be(input_arg1)
@@ -1023,7 +1023,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93484)
 
-  Source: [sqlite3.h:6193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6193) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122)
+  Source: [sqlite3.h:6193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6193) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b94f300e3207312).
 
@@ -1031,9 +1031,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29150)
+- [`db.sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29149)
 
-  **Call shape [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29150):**
+  **Call shape [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29149):**
 
   ```lm2
   db.sql\sqlite3\value_text16le(input_arg1)
@@ -1041,7 +1041,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93487)
 
-  Source: [sqlite3.h:6192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6192) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29122)
+  Source: [sqlite3.h:6192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6192) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121) · [sqlite3.h:4854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4854) · [LMX adapter: db.lm2:29121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bde025371599ded).
 
@@ -1049,11 +1049,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_type`](../../docs/core_catalog/bindings/db.lm2#L29223)
+- [`db.sql\value_type`](../../docs/core_catalog/bindings/db.lm2#L29222)
 
   EVIDENCE-OF: R-12793-43283 Every value in SQLite has one of five * fundamental datatypes: 64-bit signed integer 64-bit IEEE floating * point number string BLOB NULL
 
-  **Call shape [`sqlite3_value_type`](../../docs/core_catalog/bindings/db.lm2#L29223):**
+  **Call shape [`sqlite3_value_type`](../../docs/core_catalog/bindings/db.lm2#L29222):**
 
   ```lm2
   db.sql\sqlite3\value_type(input_arg1)
@@ -1061,7 +1061,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93495)
 
-  Source: [sqlite3.c:93491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93491) · [sqlite3.h:6196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6196) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.c:93491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93491) · [sqlite3.h:6196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6196) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3d7f745a6a009229).
 
@@ -1075,11 +1075,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4`, `n`, `z`, `encoding` | arg1 is the user-function context. The next argument supplies the result; text/blob accepts data, length and cleanup behavior. In text64, z/n is the text and byte count, and encoding selects the encoding. |
 
-- [`db.sql\result_blob`](../../docs/core_catalog/bindings/db.lm2#L26072)
+- [`db.sql\result_blob`](../../docs/core_catalog/bindings/db.lm2#L26071)
 
   Setting The Result Of An SQL Function
 
-  **Call shape [`sqlite3_result_blob`](../../docs/core_catalog/bindings/db.lm2#L26072):**
+  **Call shape [`sqlite3_result_blob`](../../docs/core_catalog/bindings/db.lm2#L26071):**
 
   ```lm2
   db.sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1142,7 +1142,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93704)
 
-  Source: [sqlite3.h:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6481) · [LMX adapter: db.lm2:26055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26055) · [sqlite3.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6636) · [LMX adapter: db.lm2:26055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26055)
+  Source: [sqlite3.h:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6481) · [LMX adapter: db.lm2:26054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26054) · [sqlite3.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6636) · [LMX adapter: db.lm2:26054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_97b75aca47855b00).
 
@@ -1150,9 +1150,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26144)
+- [`db.sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26143)
 
-  **Call shape [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26144):**
+  **Call shape [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26143):**
 
   ```lm2
   db.sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1160,7 +1160,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93720)
 
-  Source: [sqlite3.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6637) · [LMX adapter: db.lm2:26131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26131) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26131)
+  Source: [sqlite3.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6637) · [LMX adapter: db.lm2:26130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26130) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c4dc7955837f23dd).
 
@@ -1168,9 +1168,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L26156)
+- [`db.sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L26155)
 
-  **Call shape [`sqlite3_result_double`](../../docs/core_catalog/bindings/db.lm2#L26156):**
+  **Call shape [`sqlite3_result_double`](../../docs/core_catalog/bindings/db.lm2#L26155):**
 
   ```lm2
   db.sql\sqlite3\result_double(input_arg1 input_arg2)
@@ -1178,7 +1178,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93740)
 
-  Source: [sqlite3.h:6639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6639) · [LMX adapter: db.lm2:26149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26149) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26149)
+  Source: [sqlite3.h:6639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6639) · [LMX adapter: db.lm2:26148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26148) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e80c9462b33f7e85).
 
@@ -1186,9 +1186,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L25996)
+- [`db.sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L25995)
 
-  **Call shape [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L25996):**
+  **Call shape [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L25995):**
 
   ```lm2
   db.sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
@@ -1196,7 +1196,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93747)
 
-  Source: [sqlite3.h:6640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6640) · [LMX adapter: db.lm2:25985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25985) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:25985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25985)
+  Source: [sqlite3.h:6640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6640) · [LMX adapter: db.lm2:25984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25984) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:25984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb92d97ee242a7e3).
 
@@ -1204,9 +1204,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L26050)
+- [`db.sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L26049)
 
-  **Call shape [`sqlite3_result_error16`](../../docs/core_catalog/bindings/db.lm2#L26050):**
+  **Call shape [`sqlite3_result_error16`](../../docs/core_catalog/bindings/db.lm2#L26049):**
 
   ```lm2
   db.sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
@@ -1214,7 +1214,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93756)
 
-  Source: [sqlite3.h:6641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6641) · [LMX adapter: db.lm2:26039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26039) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26039)
+  Source: [sqlite3.h:6641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6641) · [LMX adapter: db.lm2:26038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26038) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_815b51400445b5c3).
 
@@ -1222,9 +1222,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26184)
+- [`db.sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26183)
 
-  **Call shape [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26184):**
+  **Call shape [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26183):**
 
   ```lm2
   db.sql\sqlite3\result_error_code(input_arg1 input_arg2)
@@ -1232,7 +1232,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93937)
 
-  Source: [sqlite3.h:6644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6644) · [LMX adapter: db.lm2:26177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26177) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26177)
+  Source: [sqlite3.h:6644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6644) · [LMX adapter: db.lm2:26176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26176) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_91c316ac1b1f8588).
 
@@ -1240,11 +1240,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L28702)
+- [`db.sql\result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L28701)
 
   Cause the SQL function to raise an SQLITE_NOMEM error.
 
-  **Call shape [`sqlite3_result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L28702):**
+  **Call shape [`sqlite3_result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L28701):**
 
   ```lm2
   db.sql\sqlite3\result_error_nomem(input_arg1)
@@ -1265,7 +1265,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93963)
 
-  Source: [sqlite3.c:93962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93962) · [sqlite3.h:6643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6643) · [LMX adapter: db.lm2:28696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28696)
+  Source: [sqlite3.c:93962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93962) · [sqlite3.h:6643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6643) · [LMX adapter: db.lm2:28695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e95fc2f7a48d9282).
 
@@ -1273,11 +1273,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L28709)
+- [`db.sql\result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L28708)
 
   Cause the SQL function to raise an SQLITE_TOOBIG error.
 
-  **Call shape [`sqlite3_result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L28709):**
+  **Call shape [`sqlite3_result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L28708):**
 
   ```lm2
   db.sql\sqlite3\result_error_toobig(input_arg1)
@@ -1285,7 +1285,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93952)
 
-  Source: [sqlite3.c:93951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93951) · [sqlite3.h:6642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6642) · [LMX adapter: db.lm2:28696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28696)
+  Source: [sqlite3.c:93951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93951) · [sqlite3.h:6642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6642) · [LMX adapter: db.lm2:28695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b8baec4749031d4).
 
@@ -1293,9 +1293,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L26191)
+- [`db.sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L26190)
 
-  **Call shape [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L26191):**
+  **Call shape [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L26190):**
 
   ```lm2
   db.sql\sqlite3\result_int(input_arg1 input_arg2)
@@ -1303,7 +1303,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93765)
 
-  Source: [sqlite3.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6645) · [LMX adapter: db.lm2:26177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26177) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26177)
+  Source: [sqlite3.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6645) · [LMX adapter: db.lm2:26176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26176) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d9f2317a210f83df).
 
@@ -1311,9 +1311,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L26298)
+- [`db.sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L26297)
 
-  **Call shape [`sqlite3_result_int64`](../../docs/core_catalog/bindings/db.lm2#L26298):**
+  **Call shape [`sqlite3_result_int64`](../../docs/core_catalog/bindings/db.lm2#L26297):**
 
   ```lm2
   db.sql\sqlite3\result_int64(input_arg1 input_arg2)
@@ -1321,7 +1321,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93772)
 
-  Source: [sqlite3.h:6646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6646) · [LMX adapter: db.lm2:26291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26291) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26291)
+  Source: [sqlite3.h:6646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6646) · [LMX adapter: db.lm2:26290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26290) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eefb2f9a65d30cdd).
 
@@ -1329,9 +1329,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L28715)
+- [`db.sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L28714)
 
-  **Call shape [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L28715):**
+  **Call shape [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L28714):**
 
   ```lm2
   db.sql\sqlite3\result_null(input_arg1)
@@ -1339,7 +1339,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93779)
 
-  Source: [sqlite3.h:6647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6647) · [LMX adapter: db.lm2:28696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28696) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:28696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28696)
+  Source: [sqlite3.h:6647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6647) · [LMX adapter: db.lm2:28695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28695) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:28695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb631344c350c435).
 
@@ -1347,9 +1347,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26256)
+- [`db.sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26255)
 
-  **Call shape [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26256):**
+  **Call shape [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26255):**
 
   ```lm2
   db.sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1357,7 +1357,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93786)
 
-  Source: [sqlite3.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6655) · [LMX adapter: db.lm2:26244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26244) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26244)
+  Source: [sqlite3.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6655) · [LMX adapter: db.lm2:26243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26243) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e1dbb4c8e0ebc9d5).
 
@@ -1365,11 +1365,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_str`](../../docs/core_catalog/bindings/db.lm2#L26273)
+- [`db.sql\result_str`](../../docs/core_catalog/bindings/db.lm2#L26272)
 
   Return A Dynamic String From an SQL Function
 
-  **Call shape [`sqlite3_result_str`](../../docs/core_catalog/bindings/db.lm2#L26273):**
+  **Call shape [`sqlite3_result_str`](../../docs/core_catalog/bindings/db.lm2#L26272):**
 
   ```lm2
   db.sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
@@ -1410,7 +1410,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93993)
 
-  Source: [sqlite3.c:93973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93973) · [sqlite3.h:8896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8896) · [LMX adapter: db.lm2:26261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26261)
+  Source: [sqlite3.c:93973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93973) · [sqlite3.h:8896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8896) · [LMX adapter: db.lm2:26260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_60e6226144e2e614).
 
@@ -1418,11 +1418,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26327)
+- [`db.sql\result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26326)
 
   Setting The Subtype Of An SQL Function
 
-  **Call shape [`sqlite3_result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26327):**
+  **Call shape [`sqlite3_result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26326):**
 
   ```lm2
   db.sql\sqlite3\result_subtype(input_arg1 input_arg2)
@@ -1443,7 +1443,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93805)
 
-  Source: [sqlite3.h:6660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6660) · [LMX adapter: db.lm2:26317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26317) · [sqlite3.h:6686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6686) · [LMX adapter: db.lm2:26317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26317)
+  Source: [sqlite3.h:6660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6660) · [LMX adapter: db.lm2:26316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26316) · [sqlite3.h:6686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6686) · [LMX adapter: db.lm2:26316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3c72d569345577f0).
 
@@ -1451,9 +1451,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L26014)
+- [`db.sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L26013)
 
-  **Call shape [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L26014):**
+  **Call shape [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L26013):**
 
   ```lm2
   db.sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1461,7 +1461,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93827)
 
-  Source: [sqlite3.h:6648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6648) · [LMX adapter: db.lm2:26001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26001) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26001)
+  Source: [sqlite3.h:6648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6648) · [LMX adapter: db.lm2:26000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26000) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5993a485730327d5).
 
@@ -1469,9 +1469,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L26090)
+- [`db.sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L26089)
 
-  **Call shape [`sqlite3_result_text16`](../../docs/core_catalog/bindings/db.lm2#L26090):**
+  **Call shape [`sqlite3_result_text16`](../../docs/core_catalog/bindings/db.lm2#L26089):**
 
   ```lm2
   db.sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1479,7 +1479,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93869)
 
-  Source: [sqlite3.h:6651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6651) · [LMX adapter: db.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26077) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26077)
+  Source: [sqlite3.h:6651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6651) · [LMX adapter: db.lm2:26076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26076) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b6044a90577f927a).
 
@@ -1487,9 +1487,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26108)
+- [`db.sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26107)
 
-  **Call shape [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26108):**
+  **Call shape [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26107):**
 
   ```lm2
   db.sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1497,7 +1497,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93878)
 
-  Source: [sqlite3.h:6653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6653) · [LMX adapter: db.lm2:26095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26095) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26095)
+  Source: [sqlite3.h:6653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6653) · [LMX adapter: db.lm2:26094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26094) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26094)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bfd08efd7f91f57).
 
@@ -1505,9 +1505,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26126)
+- [`db.sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26125)
 
-  **Call shape [`sqlite3_result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26126):**
+  **Call shape [`sqlite3_result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26125):**
 
   ```lm2
   db.sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1515,7 +1515,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93887)
 
-  Source: [sqlite3.h:6652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6652) · [LMX adapter: db.lm2:26113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26113) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26113)
+  Source: [sqlite3.h:6652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6652) · [LMX adapter: db.lm2:26112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26112) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26242570c46250e7).
 
@@ -1523,9 +1523,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L26034)
+- [`db.sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L26033)
 
-  **Call shape [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L26034):**
+  **Call shape [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L26033):**
 
   ```lm2
   db.sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
@@ -1533,7 +1533,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93842)
 
-  Source: [sqlite3.h:6649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6649) · [LMX adapter: db.lm2:26019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26019) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26019)
+  Source: [sqlite3.h:6649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6649) · [LMX adapter: db.lm2:26018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26018) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26018)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ed09d4166cbbe12d).
 
@@ -1541,9 +1541,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L26286)
+- [`db.sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L26285)
 
-  **Call shape [`sqlite3_result_value`](../../docs/core_catalog/bindings/db.lm2#L26286):**
+  **Call shape [`sqlite3_result_value`](../../docs/core_catalog/bindings/db.lm2#L26285):**
 
   ```lm2
   db.sql\sqlite3\result_value(input_arg1 input_arg2)
@@ -1551,7 +1551,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93897)
 
-  Source: [sqlite3.h:6654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6654) · [LMX adapter: db.lm2:26278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26278) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26278)
+  Source: [sqlite3.h:6654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6654) · [LMX adapter: db.lm2:26277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26277) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_75620c0757c9efb1).
 
@@ -1559,9 +1559,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26219)
+- [`db.sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26218)
 
-  **Call shape [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26219):**
+  **Call shape [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26218):**
 
   ```lm2
   db.sql\sqlite3\result_zeroblob(input_arg1 input_n)
@@ -1569,7 +1569,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93915)
 
-  Source: [sqlite3.h:6656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6656) · [LMX adapter: db.lm2:26211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26211) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26211)
+  Source: [sqlite3.h:6656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6656) · [LMX adapter: db.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26210) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_54f85e86632c5950).
 
@@ -1577,9 +1577,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26312)
+- [`db.sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26311)
 
-  **Call shape [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26312):**
+  **Call shape [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26311):**
 
   ```lm2
   db.sql\sqlite3\result_zeroblob64(input_arg1 input_n)
@@ -1587,7 +1587,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:93918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93918)
 
-  Source: [sqlite3.h:6657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6657) · [LMX adapter: db.lm2:26303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26303) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26303)
+  Source: [sqlite3.h:6657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6657) · [LMX adapter: db.lm2:26302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26302) · [sqlite3.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4898) · [LMX adapter: db.lm2:26302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_85a128e7395bffbf).
 
@@ -1604,9 +1604,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 | `res`, `field_num`, `tup_num`, `result`, `row`, `col`, `field_name`, `fieldcode` | A result object and cell coordinates; libpq row/column indices are 0-based. A name selects a column; value/len supplies a value when constructing a result. |
 | `proc`, `data`, `status`, `flags`, `src`, `nBytes`, `verbosity`, `show_context` | Result status/flags, a copy source and diagnostic settings. Proc/data sets a server-message callback and its state. |
 
-- [`db.sql\PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L23818)
+- [`db.sql\PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L23817)
 
-  **Call shape [`PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L23818):**
+  **Call shape [`PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L23817):**
 
   ```lm2
   db.sql\postgresql_libpq\PQbinaryTuples(input_res)
@@ -1614,7 +1614,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3528)
 
-  Source: [libpq-fe.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-591) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23813)
+  Source: [libpq-fe.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-591) · [LMX adapter: db.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f8a2286951973cb0).
 
@@ -1622,7 +1622,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQclear`](../../docs/core_catalog/bindings/db.lm2#L23610)
+- [`db.sql\PQclear`](../../docs/core_catalog/bindings/db.lm2#L23609)
 
   Delete a PGresult
 
@@ -1646,7 +1646,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQclear`](../../docs/core_catalog/bindings/db.lm2#L23610):**
+  **Call shape [`PQclear`](../../docs/core_catalog/bindings/db.lm2#L23609):**
 
   ```lm2
   db.sql\postgresql_libpq\PQclear(input_res)
@@ -1662,7 +1662,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-727)
 
-  Source: [fe-exec.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-722) · [libpq-fe.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-622) · [LMX adapter: db.lm2:23605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23605)
+  Source: [fe-exec.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-722) · [libpq-fe.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-622) · [LMX adapter: db.lm2:23604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_90fbffab2fd99ea4).
 
@@ -1670,9 +1670,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L23594)
+- [`db.sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L23593)
 
-  **Call shape [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L23594):**
+  **Call shape [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L23593):**
 
   ```lm2
   db.sql\postgresql_libpq\PQcmdStatus(input_res)
@@ -1680,7 +1680,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3783)
 
-  Source: [libpq-fe.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-600) · [LMX adapter: db.lm2:23589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23589)
+  Source: [libpq-fe.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-600) · [LMX adapter: db.lm2:23588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e34dd28f18bfbe2f).
 
@@ -1688,11 +1688,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L23601)
+- [`db.sql\PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L23600)
 
   PQcmdTuples - If the last command was INSERT/UPDATE/DELETE/MERGE/MOVE/FETCH/COPY, return a string containing the number of inserted/affected tuples. If not, return "".
 
-  **Call shape [`PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L23601):**
+  **Call shape [`PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L23600):**
 
   ```lm2
   db.sql\postgresql_libpq\PQcmdTuples(input_res)
@@ -1707,7 +1707,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3853)
 
-  Source: [fe-exec.c:3844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3844) · [libpq-fe.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-603) · [LMX adapter: db.lm2:23589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23589)
+  Source: [fe-exec.c:3844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3844) · [libpq-fe.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-603) · [LMX adapter: db.lm2:23588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7847128c5218b21a).
 
@@ -1715,11 +1715,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23179)
+- [`db.sql\PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23178)
 
   PQcopyResult
 
-  **Call shape [`PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23179):**
+  **Call shape [`PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23178):**
 
   ```lm2
   db.sql\postgresql_libpq\PQcopyResult(input_src input_flags)
@@ -1753,7 +1753,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-319)
 
-  Source: [fe-exec.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-294) · [libpq-fe.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-637) · [LMX adapter: db.lm2:23170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23170)
+  Source: [fe-exec.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-294) · [libpq-fe.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-637) · [LMX adapter: db.lm2:23169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22661bdf1b8e0445).
 
@@ -1761,9 +1761,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23113)
+- [`db.sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23112)
 
-  **Call shape [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23113):**
+  **Call shape [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23112):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfformat(input_res input_field_num)
@@ -1771,7 +1771,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3739)
 
-  Source: [libpq-fe.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-596) · [LMX adapter: db.lm2:23106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23106)
+  Source: [libpq-fe.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-596) · [LMX adapter: db.lm2:23105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a917453df7ad9830).
 
@@ -1779,11 +1779,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L22853)
+- [`db.sql\PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L22852)
 
   Fires RESULTCREATE events for an application-created PGresult.
 
-  **Call shape [`PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L22853):**
+  **Call shape [`PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L22852):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
@@ -1800,7 +1800,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [libpq-events.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-185)
 
-  Source: [libpq-events.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-179) · [libpq-events.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-87) · [LMX adapter: db.lm2:22845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22845)
+  Source: [libpq-events.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-179) · [libpq-events.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-87) · [LMX adapter: db.lm2:22844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52ce87fc84ba364c).
 
@@ -1808,9 +1808,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23119)
+- [`db.sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23118)
 
-  **Call shape [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23119):**
+  **Call shape [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23118):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfmod(input_res input_field_num)
@@ -1818,7 +1818,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3772)
 
-  Source: [libpq-fe.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-599) · [LMX adapter: db.lm2:23106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23106)
+  Source: [libpq-fe.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-599) · [LMX adapter: db.lm2:23105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_10e0f223877bcad8).
 
@@ -1826,7 +1826,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfname`](../../docs/core_catalog/bindings/db.lm2#L23143)
+- [`db.sql\PQfname`](../../docs/core_catalog/bindings/db.lm2#L23142)
 
   returns NULL if the field_num is invalid
 
@@ -1850,7 +1850,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQfname`](../../docs/core_catalog/bindings/db.lm2#L23143):**
+  **Call shape [`PQfname`](../../docs/core_catalog/bindings/db.lm2#L23142):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfname(input_res input_field_num)
@@ -1858,7 +1858,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3598)
 
-  Source: [fe-exec.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3594) · [libpq-fe.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-592) · [LMX adapter: db.lm2:23135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23135)
+  Source: [fe-exec.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3594) · [libpq-fe.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-592) · [LMX adapter: db.lm2:23134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_19121871f8b2c522).
 
@@ -1866,7 +1866,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23084)
+- [`db.sql\PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23083)
 
   PQfnumber: find column number given column name
 
@@ -1890,7 +1890,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Run the accompanying `testlibpq3.sql` in a separate PostgreSQL example database first. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23084):**
+  **Call shape [`PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23083):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfnumber(input_res input_field_name)
@@ -1911,7 +1911,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3620)
 
-  Source: [fe-exec.c:3608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3608) · [libpq-fe.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-593) · [LMX adapter: db.lm2:23076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23076)
+  Source: [fe-exec.c:3608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3608) · [libpq-fe.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-593) · [LMX adapter: db.lm2:23075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4678cef32a8d0a90).
 
@@ -1919,9 +1919,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23125)
+- [`db.sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23124)
 
-  **Call shape [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23125):**
+  **Call shape [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23124):**
 
   ```lm2
   db.sql\postgresql_libpq\PQfsize(input_res input_field_num)
@@ -1929,7 +1929,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3761)
 
-  Source: [libpq-fe.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-598) · [LMX adapter: db.lm2:23106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23106)
+  Source: [libpq-fe.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-598) · [LMX adapter: db.lm2:23105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_60d272bf93404955).
 
@@ -1937,9 +1937,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L23102)
+- [`db.sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L23101)
 
-  **Call shape [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L23102):**
+  **Call shape [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L23101):**
 
   ```lm2
   db.sql\postgresql_libpq\PQftype(input_res input_field_num)
@@ -1947,7 +1947,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3750)
 
-  Source: [libpq-fe.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-597) · [LMX adapter: db.lm2:23089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23089)
+  Source: [libpq-fe.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-597) · [LMX adapter: db.lm2:23088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_14b0434ee9d70c48).
 
@@ -1955,11 +1955,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23193)
+- [`db.sql\PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23192)
 
   PQgetisnull: returns the null status of a field value.
 
-  **Call shape [`PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23193):**
+  **Call shape [`PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23192):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
@@ -1967,7 +1967,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3932)
 
-  Source: [fe-exec.c:3928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3928) · [libpq-fe.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-606) · [LMX adapter: db.lm2:23184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23184)
+  Source: [fe-exec.c:3928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3928) · [libpq-fe.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-606) · [LMX adapter: db.lm2:23183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_90da7a1ea658bc17).
 
@@ -1975,7 +1975,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23201)
+- [`db.sql\PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23200)
 
   PQgetlength: returns the actual length of a field value in bytes.
 
@@ -1999,7 +1999,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Run the accompanying `testlibpq3.sql` in a separate PostgreSQL example database first. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23201):**
+  **Call shape [`PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23200):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
@@ -2007,7 +2007,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3918)
 
-  Source: [fe-exec.c:3914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3914) · [libpq-fe.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-605) · [LMX adapter: db.lm2:23184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23184)
+  Source: [fe-exec.c:3914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3914) · [libpq-fe.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-605) · [LMX adapter: db.lm2:23183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7901027b43865f89).
 
@@ -2015,7 +2015,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23214)
+- [`db.sql\PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23213)
 
   PQgetvalue: return the value of field 'field_num' of row 'tup_num'
 
@@ -2039,7 +2039,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23214):**
+  **Call shape [`PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23213):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
@@ -2047,7 +2047,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3907)
 
-  Source: [fe-exec.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3902) · [libpq-fe.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-604) · [LMX adapter: db.lm2:23205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23205)
+  Source: [fe-exec.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3902) · [libpq-fe.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-604) · [LMX adapter: db.lm2:23204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71f5881f91148b30).
 
@@ -2055,11 +2055,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22067)
+- [`db.sql\PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22066)
 
   Create and manipulate PGresults
 
-  **Call shape [`PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22067):**
+  **Call shape [`PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22066):**
 
   ```lm2
   db.sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
@@ -2081,7 +2081,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-160)
 
-  Source: [fe-exec.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-149) · [libpq-fe.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-635) · [LMX adapter: db.lm2:22059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22059)
+  Source: [fe-exec.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-149) · [libpq-fe.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-635) · [LMX adapter: db.lm2:22058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5efa0868403e3496).
 
@@ -2089,7 +2089,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQnfields`](../../docs/core_catalog/bindings/db.lm2#L23823)
+- [`db.sql\PQnfields`](../../docs/core_catalog/bindings/db.lm2#L23822)
 
   **Upstream usage excerpt:**
 
@@ -2111,7 +2111,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQnfields`](../../docs/core_catalog/bindings/db.lm2#L23823):**
+  **Call shape [`PQnfields`](../../docs/core_catalog/bindings/db.lm2#L23822):**
 
   ```lm2
   db.sql\postgresql_libpq\PQnfields(input_res)
@@ -2119,7 +2119,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3520)
 
-  Source: [libpq-fe.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-590) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23813) · [testlibpq.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-104)
+  Source: [libpq-fe.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-590) · [LMX adapter: db.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23812) · [testlibpq.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8d25bcfd3a33d199).
 
@@ -2127,7 +2127,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQntuples`](../../docs/core_catalog/bindings/db.lm2#L23834)
+- [`db.sql\PQntuples`](../../docs/core_catalog/bindings/db.lm2#L23833)
 
   **Upstream usage excerpt:**
 
@@ -2149,7 +2149,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQntuples`](../../docs/core_catalog/bindings/db.lm2#L23834):**
+  **Call shape [`PQntuples`](../../docs/core_catalog/bindings/db.lm2#L23833):**
 
   ```lm2
   db.sql\postgresql_libpq\PQntuples(input_res)
@@ -2157,7 +2157,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3512)
 
-  Source: [libpq-fe.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-589) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23813) · [testlibpq.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-110)
+  Source: [libpq-fe.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-589) · [LMX adapter: db.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23812) · [testlibpq.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71abeabd8e94a5cd).
 
@@ -2165,11 +2165,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L22988)
+- [`db.sql\PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L22987)
 
   pqResultAlloc - exported routine to allocate local storage in a PGresult.
 
-  **Call shape [`PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L22988):**
+  **Call shape [`PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L22987):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
@@ -2185,7 +2185,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-544)
 
-  Source: [fe-exec.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-537) · [libpq-fe.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-639) · [LMX adapter: db.lm2:22980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22980)
+  Source: [fe-exec.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-537) · [libpq-fe.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-639) · [LMX adapter: db.lm2:22979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6599626b902f959a).
 
@@ -2193,9 +2193,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23154)
+- [`db.sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23153)
 
-  **Call shape [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23154):**
+  **Call shape [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23153):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
@@ -2203,7 +2203,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3497)
 
-  Source: [libpq-fe.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-588) · [LMX adapter: db.lm2:23147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23147)
+  Source: [libpq-fe.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-588) · [LMX adapter: db.lm2:23146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_086dd6fd63d07323).
 
@@ -2211,9 +2211,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23849)
+- [`db.sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23848)
 
-  **Call shape [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23849):**
+  **Call shape [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23848):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultErrorMessage(input_res)
@@ -2221,7 +2221,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3458)
 
-  Source: [libpq-fe.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-584) · [LMX adapter: db.lm2:23838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23838)
+  Source: [libpq-fe.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-584) · [LMX adapter: db.lm2:23837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23837)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d426753168b4a60d).
 
@@ -2229,11 +2229,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23057)
+- [`db.sql\PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23056)
 
   Gets the PGresult instance data for the provided proc.
 
-  **Call shape [`PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23057):**
+  **Call shape [`PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23056):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
@@ -2248,7 +2248,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [libpq-events.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-165)
 
-  Source: [libpq-events.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-161) · [libpq-events.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-84) · [LMX adapter: db.lm2:23049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23049)
+  Source: [libpq-events.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-161) · [libpq-events.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-84) · [LMX adapter: db.lm2:23048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f33a274741a4c5ab).
 
@@ -2256,11 +2256,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L23859)
+- [`db.sql\PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L23858)
 
   PQresultMemorySize - Returns total space allocated for the PGresult.
 
-  **Call shape [`PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L23859):**
+  **Call shape [`PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L23858):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultMemorySize(input_res)
@@ -2280,7 +2280,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-669)
 
-  Source: [fe-exec.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-664) · [libpq-fe.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-640) · [LMX adapter: db.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23853)
+  Source: [fe-exec.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-664) · [libpq-fe.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-640) · [LMX adapter: db.lm2:23852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0c74532658c20014).
 
@@ -2288,11 +2288,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22939)
+- [`db.sql\PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22938)
 
   Sets the PGresult instance data for the provided proc to data.
 
-  **Call shape [`PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22939):**
+  **Call shape [`PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22938):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
@@ -2308,7 +2308,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [libpq-events.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-142)
 
-  Source: [libpq-events.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-137) · [libpq-events.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-81) · [LMX adapter: db.lm2:22929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22929)
+  Source: [libpq-events.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-137) · [libpq-events.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-81) · [LMX adapter: db.lm2:22928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_25ba80f8b21d591c).
 
@@ -2316,7 +2316,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L23799)
+- [`db.sql\PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L23798)
 
   Accessor functions for PGresult objects
 
@@ -2340,7 +2340,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L23799):**
+  **Call shape [`PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L23798):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultStatus(input_res)
@@ -2355,7 +2355,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3442)
 
-  Source: [fe-exec.c:3439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3439) · [libpq-fe.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-581) · [LMX adapter: db.lm2:23793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23793)
+  Source: [fe-exec.c:3439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3439) · [libpq-fe.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-581) · [LMX adapter: db.lm2:23792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7caee68362a66b3e).
 
@@ -2363,9 +2363,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23071)
+- [`db.sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23070)
 
-  **Call shape [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23071):**
+  **Call shape [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23070):**
 
   ```lm2
   db.sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
@@ -2373,7 +2373,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3466)
 
-  Source: [libpq-fe.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-585) · [LMX adapter: db.lm2:23062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23062)
+  Source: [libpq-fe.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-585) · [LMX adapter: db.lm2:23061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23061)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_db30008ed106c43f).
 
@@ -2381,11 +2381,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L22959)
+- [`db.sql\PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L22958)
 
   Sets the value for a tuple field. The tup_num must be less than or equal to PQntuples(res). If it is equal, a new tuple is created and added to the result. Returns a non-zero value for success and zero for failure. (On failure, we report the specific problem via pqInternalNotice.)
 
-  **Call shape [`PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L22959):**
+  **Call shape [`PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L22958):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
@@ -2393,7 +2393,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-453)
 
-  Source: [fe-exec.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-445) · [libpq-fe.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-641) · [LMX adapter: db.lm2:22944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22944)
+  Source: [fe-exec.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-445) · [libpq-fe.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-641) · [LMX adapter: db.lm2:22943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a60a9700a3175403).
 
@@ -2401,13 +2401,13 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21058)
+- [`db.sql\dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21057)
 
   apr_dbd_datum_get: get a binary entry from a row
 
   **Result:** APR_SUCCESS on success, APR_ENOENT if data is NULL or APR_EGENERAL
 
-  **Call shape [`apr_dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21058):**
+  **Call shape [`apr_dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21057):**
 
   ```lm2
   db.sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
@@ -2415,7 +2415,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [apr_dbd.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-568)
 
-  Source: [apr_dbd.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-530) · [LMX adapter: db.lm2:21043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21043) · [apr_dbd.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-539) · [LMX adapter: db.lm2:21043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21043)
+  Source: [apr_dbd.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-530) · [LMX adapter: db.lm2:21042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21042) · [apr_dbd.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-539) · [LMX adapter: db.lm2:21042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_cd8bef857be86de5).
 
@@ -2423,13 +2423,13 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L20998)
+- [`db.sql\dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L20997)
 
   apr_dbd_num_cols: get the number of columns in a results set
 
   **Result:** number of columns
 
-  **Call shape [`apr_dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L20998):**
+  **Call shape [`apr_dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L20997):**
 
   ```lm2
   db.sql\apr_util\dbd_num_cols(input_driver input_res)
@@ -2437,7 +2437,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [apr_dbd.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-322)
 
-  Source: [apr_dbd.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-290) · [LMX adapter: db.lm2:20989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20989) · [apr_dbd.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-296) · [LMX adapter: db.lm2:20989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20989)
+  Source: [apr_dbd.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-290) · [LMX adapter: db.lm2:20988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20988) · [apr_dbd.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-296) · [LMX adapter: db.lm2:20988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_82aed1ebad0c77a3).
 
@@ -2445,13 +2445,13 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21006)
+- [`db.sql\dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21005)
 
   apr_dbd_num_tuples: get the number of rows in a results set of a synchronous select
 
   **Result:** number of rows, or -1 if the results are asynchronous
 
-  **Call shape [`apr_dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21006):**
+  **Call shape [`apr_dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21005):**
 
   ```lm2
   db.sql\apr_util\dbd_num_tuples(input_driver input_res)
@@ -2459,7 +2459,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [apr_dbd.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-328)
 
-  Source: [apr_dbd.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-299) · [LMX adapter: db.lm2:20989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20989) · [apr_dbd.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-306) · [LMX adapter: db.lm2:20989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20989)
+  Source: [apr_dbd.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-299) · [LMX adapter: db.lm2:20988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20988) · [apr_dbd.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-306) · [LMX adapter: db.lm2:20988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d5a16780e10b13f9).
 
@@ -2477,9 +2477,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 | `pnRebase`, `ppRebase`, `pnOut`, `ppOut`, `pnChangeset`, `ppChangeset` | When producing a changeset, patchset or rebase data, pp*/pn* pairs return a buffer and its byte size. Release the buffer with sqlite3_free. In sqlite3changeset_fk_conflicts, pnOut receives the number of foreign-key violations. |
 | `pp` | In sqlite3changeset_start*, pp receives a changeset iterator; pass it to sqlite3changeset_finalize after traversal. |
 
-- [`db.sql\PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L23257)
+- [`db.sql\PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L23256)
 
-  **Call shape [`PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L23257):**
+  **Call shape [`PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L23256):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetAuthDataHook()
@@ -2487,7 +2487,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-auth.c:1591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1591)
 
-  Source: [libpq-fe.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-816) · [LMX adapter: db.lm2:23252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23252)
+  Source: [libpq-fe.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-816) · [LMX adapter: db.lm2:23251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_264f89bca91ebd31).
 
@@ -2495,11 +2495,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L23522)
+- [`db.sql\PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L23521)
 
   request a cancel structure
 
-  **Call shape [`PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L23522):**
+  **Call shape [`PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L23521):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetCancel(input_conn)
@@ -2520,7 +2520,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-cancel.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-368)
 
-  Source: [fe-cancel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-358) · [libpq-fe.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-386) · [LMX adapter: db.lm2:23516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23516)
+  Source: [fe-cancel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-358) · [libpq-fe.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-386) · [LMX adapter: db.lm2:23515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a1ffc3e6b9f7ebc7).
 
@@ -2528,11 +2528,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L22924)
+- [`db.sql\PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L22923)
 
   PQgetCopyData - read a row of data from the backend during COPY OUT or COPY BOTH
 
-  **Call shape [`PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L22924):**
+  **Call shape [`PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L22923):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
@@ -2551,7 +2551,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2833)
 
-  Source: [fe-exec.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2822) · [libpq-fe.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-549) · [LMX adapter: db.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22914)
+  Source: [fe-exec.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2822) · [libpq-fe.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-549) · [LMX adapter: db.lm2:22913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3454c7dc13dfc011).
 
@@ -2559,11 +2559,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23296)
+- [`db.sql\PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23295)
 
   Get current time in the form PQsocketPoll wants
 
-  **Call shape [`PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23296):**
+  **Call shape [`PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23295):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -2581,7 +2581,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-misc.c:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1379)
 
-  Source: [fe-misc.c:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1372) · [libpq-fe.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-715) · [LMX adapter: db.lm2:23290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23290)
+  Source: [fe-misc.c:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1372) · [libpq-fe.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-715) · [LMX adapter: db.lm2:23289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7d4abc4afccf6035).
 
@@ -2589,11 +2589,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L23553)
+- [`db.sql\PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L23552)
 
   PQgetResult Get the next PGresult produced by a query. Returns NULL if no query work remains or an error has occurred (e.g. out of memory).
 
-  **Call shape [`PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L23553):**
+  **Call shape [`PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L23552):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetResult(input_conn)
@@ -2611,7 +2611,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2079)
 
-  Source: [fe-exec.c:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2067) · [libpq-fe.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-530) · [LMX adapter: db.lm2:23546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23546)
+  Source: [fe-exec.c:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2067) · [libpq-fe.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-530) · [LMX adapter: db.lm2:23545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b5cc8aa80d5d156).
 
@@ -2619,11 +2619,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23266)
+- [`db.sql\PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23265)
 
   Dummy versions of OpenSSL key password hook functions, when built without OpenSSL.
 
-  **Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23266):**
+  **Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23265):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -2631,7 +2631,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation — source variants:** [fe-secure-openssl.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1954) · [fe-secure.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-485)
 
-  Source: [fe-secure.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-478) · [libpq-fe.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-829) · [LMX adapter: db.lm2:23260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23260)
+  Source: [fe-secure.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-478) · [libpq-fe.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-829) · [LMX adapter: db.lm2:23259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1387c16ef3c109e8).
 
@@ -2639,11 +2639,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L23505)
+- [`db.sql\PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L23504)
 
   Returns GSSAPI context if GSSAPI is in use
 
-  **Call shape [`PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L23505):**
+  **Call shape [`PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L23504):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetgssctx(input_conn)
@@ -2651,7 +2651,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation — source variants:** [fe-secure-gssapi.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=en#line-766) · [fe-secure.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-507)
 
-  Source: [libpq-fe.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-443) · [LMX adapter: db.lm2:23499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23499) · [libpq-fe.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-444) · [LMX adapter: db.lm2:23499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23499)
+  Source: [libpq-fe.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-443) · [LMX adapter: db.lm2:23498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23498) · [libpq-fe.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-444) · [LMX adapter: db.lm2:23498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7e52e6cdc3070775).
 
@@ -2659,7 +2659,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetline`](../../docs/core_catalog/bindings/db.lm2#L22909)
+- [`db.sql\PQgetline`](../../docs/core_catalog/bindings/db.lm2#L22908)
 
   Deprecated routines for copy in/out
 
@@ -2670,7 +2670,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   the line ended within `length` bytes.)
   1 in other cases (i.e., the buffer was filled before \n is reached)
 
-  **Call shape [`PQgetline`](../../docs/core_catalog/bindings/db.lm2#L22909):**
+  **Call shape [`PQgetline`](../../docs/core_catalog/bindings/db.lm2#L22908):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
@@ -2697,7 +2697,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2871)
 
-  Source: [fe-exec.c:2847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2847) · [libpq-fe.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-551) · [LMX adapter: db.lm2:22896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22896)
+  Source: [fe-exec.c:2847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2847) · [libpq-fe.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-551) · [LMX adapter: db.lm2:22895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1b0657429fc20bba).
 
@@ -2705,7 +2705,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L22892)
+- [`db.sql\PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L22891)
 
   PQgetlineAsync - gets a COPY data row without blocking.
 
@@ -2721,7 +2721,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   The returned data is *not* null-terminated.
 
-  **Call shape [`PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L22892):**
+  **Call shape [`PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L22891):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
@@ -2748,7 +2748,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2918)
 
-  Source: [fe-exec.c:2886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2886) · [libpq-fe.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-554) · [LMX adapter: db.lm2:22877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22877)
+  Source: [fe-exec.c:2886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2886) · [libpq-fe.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-554) · [LMX adapter: db.lm2:22876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22876)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d9e4b02283e316a6).
 
@@ -2756,11 +2756,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L23512)
+- [`db.sql\PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L23511)
 
   Get the OpenSSL structure associated with a connection. Returns NULL for unencrypted connections or if any other TLS library is in use.
 
-  **Call shape [`PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L23512):**
+  **Call shape [`PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L23511):**
 
   ```lm2
   db.sql\postgresql_libpq\PQgetssl(input_conn)
@@ -2768,7 +2768,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation — source variants:** [fe-secure-openssl.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1658) · [fe-secure.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-452)
 
-  Source: [libpq-fe.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-430) · [LMX adapter: db.lm2:23499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23499) · [libpq-fe.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-432) · [LMX adapter: db.lm2:23499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23499)
+  Source: [libpq-fe.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-430) · [LMX adapter: db.lm2:23498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23498) · [libpq-fe.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-432) · [LMX adapter: db.lm2:23498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_65f9a6d1b0e37570).
 
@@ -2776,11 +2776,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L23844)
+- [`db.sql\PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L23843)
 
   old and ugly
 
-  **Call shape [`PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L23844):**
+  **Call shape [`PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L23843):**
 
   ```lm2
   db.sql\postgresql_libpq\PQoidStatus(input_res)
@@ -2797,7 +2797,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3796)
 
-  Source: [fe-exec.c:3790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3790) · [libpq-fe.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-601) · [LMX adapter: db.lm2:23838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23838)
+  Source: [fe-exec.c:3790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3790) · [libpq-fe.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-601) · [LMX adapter: db.lm2:23837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23837)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b9e0d4879b63ac42).
 
@@ -2805,11 +2805,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L23809)
+- [`db.sql\PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L23808)
 
   new and improved
 
-  **Call shape [`PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L23809):**
+  **Call shape [`PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L23808):**
 
   ```lm2
   db.sql\postgresql_libpq\PQoidValue(input_res)
@@ -2826,7 +2826,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:3824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3824)
 
-  Source: [fe-exec.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3818) · [libpq-fe.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-602) · [LMX adapter: db.lm2:23803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23803)
+  Source: [fe-exec.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3818) · [libpq-fe.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-602) · [LMX adapter: db.lm2:23802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1b8dba7f43977f57).
 
@@ -2834,11 +2834,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L22654)
+- [`db.sql\PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L22653)
 
   Select chunked results processing mode
 
-  **Call shape [`PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L22654):**
+  **Call shape [`PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L22653):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
@@ -2846,7 +2846,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:1982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1982)
 
-  Source: [fe-exec.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1978) · [libpq-fe.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-529) · [LMX adapter: db.lm2:22646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22646)
+  Source: [fe-exec.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1978) · [libpq-fe.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-529) · [LMX adapter: db.lm2:22645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22645)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_27d2dc7177d1c7fd).
 
@@ -2854,11 +2854,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L22975)
+- [`db.sql\PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L22974)
 
   PQsetResultAttrs
 
-  **Call shape [`PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L22975):**
+  **Call shape [`PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L22974):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
@@ -2877,7 +2877,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-250)
 
-  Source: [fe-exec.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-240) · [libpq-fe.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-638) · [LMX adapter: db.lm2:22964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22964)
+  Source: [fe-exec.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-240) · [libpq-fe.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-638) · [LMX adapter: db.lm2:22963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7d50885762e6316c).
 
@@ -2885,11 +2885,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23489)
+- [`db.sql\PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23488)
 
   Select row-by-row processing mode
 
-  **Call shape [`PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23489):**
+  **Call shape [`PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23488):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
@@ -2897,7 +2897,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [fe-exec.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1965)
 
-  Source: [fe-exec.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1961) · [libpq-fe.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-528) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
+  Source: [fe-exec.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1961) · [libpq-fe.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-528) · [LMX adapter: db.lm2:23407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_08731f9fe29d51bf).
 
@@ -2905,11 +2905,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L28599)
+- [`db.sql\blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L28598)
 
   Return The Size Of An Open BLOB
 
-  **Call shape [`sqlite3_blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L28599):**
+  **Call shape [`sqlite3_blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L28598):**
 
   ```lm2
   db.sql\sqlite3\blob_bytes(input_arg1)
@@ -2933,7 +2933,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:106341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106341)
 
-  Source: [sqlite3.c:106335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106335) · [sqlite3.h:8278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8278) · [LMX adapter: db.lm2:28590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28590)
+  Source: [sqlite3.c:106335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106335) · [sqlite3.h:8278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8278) · [LMX adapter: db.lm2:28589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d1176af1cb7e4ccb).
 
@@ -2941,11 +2941,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_close`](../../docs/core_catalog/bindings/db.lm2#L28607)
+- [`db.sql\blob_close`](../../docs/core_catalog/bindings/db.lm2#L28606)
 
   Close A BLOB Handle
 
-  **Call shape [`sqlite3_blob_close`](../../docs/core_catalog/bindings/db.lm2#L28607):**
+  **Call shape [`sqlite3_blob_close`](../../docs/core_catalog/bindings/db.lm2#L28606):**
 
   ```lm2
   db.sql\sqlite3\blob_close(input_arg1)
@@ -2969,7 +2969,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:106213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106213)
 
-  Source: [sqlite3.c:106209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106209) · [sqlite3.h:8255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8255) · [LMX adapter: db.lm2:28590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28590)
+  Source: [sqlite3.c:106209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106209) · [sqlite3.h:8255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8255) · [LMX adapter: db.lm2:28589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6b6977c05caba9d1).
 
@@ -2977,11 +2977,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_open`](../../docs/core_catalog/bindings/db.lm2#L25340)
+- [`db.sql\blob_open`](../../docs/core_catalog/bindings/db.lm2#L25339)
 
   Open A BLOB For Incremental I/O
 
-  **Call shape [`sqlite3_blob_open`](../../docs/core_catalog/bindings/db.lm2#L25340):**
+  **Call shape [`sqlite3_blob_open`](../../docs/core_catalog/bindings/db.lm2#L25339):**
 
   ```lm2
   db.sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
@@ -3031,7 +3031,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:105974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-105974)
 
-  Source: [sqlite3.h:8137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8137) · [LMX adapter: db.lm2:25320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25320) · [sqlite3.h:8220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8220) · [LMX adapter: db.lm2:25320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25320)
+  Source: [sqlite3.h:8137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8137) · [LMX adapter: db.lm2:25319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25319) · [sqlite3.h:8220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8220) · [LMX adapter: db.lm2:25319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26bbe51009b5a8bb).
 
@@ -3039,11 +3039,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_read`](../../docs/core_catalog/bindings/db.lm2#L24824)
+- [`db.sql\blob_read`](../../docs/core_catalog/bindings/db.lm2#L24823)
 
   Read Data From A BLOB Incrementally
 
-  **Call shape [`sqlite3_blob_read`](../../docs/core_catalog/bindings/db.lm2#L24824):**
+  **Call shape [`sqlite3_blob_read`](../../docs/core_catalog/bindings/db.lm2#L24823):**
 
   ```lm2
   db.sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
@@ -3072,7 +3072,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:106324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106324)
 
-  Source: [sqlite3.c:106321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106321) · [sqlite3.h:8294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8294) · [LMX adapter: db.lm2:24810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24810)
+  Source: [sqlite3.c:106321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106321) · [sqlite3.h:8294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8294) · [LMX adapter: db.lm2:24809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_01a859bea9f72ea4).
 
@@ -3080,11 +3080,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L24840)
+- [`db.sql\blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L24839)
 
   Move a BLOB Handle to a New Row
 
-  **Call shape [`sqlite3_blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L24840):**
+  **Call shape [`sqlite3_blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L24839):**
 
   ```lm2
   db.sql\sqlite3\blob_reopen(input_arg1 input_arg2)
@@ -3114,7 +3114,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:106356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106356)
 
-  Source: [sqlite3.c:106346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106346) · [sqlite3.h:8230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8230) · [LMX adapter: db.lm2:24829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24829)
+  Source: [sqlite3.c:106346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106346) · [sqlite3.h:8230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8230) · [LMX adapter: db.lm2:24828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_880ee2c404ece78f).
 
@@ -3122,11 +3122,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\blob_write`](../../docs/core_catalog/bindings/db.lm2#L24805)
+- [`db.sql\blob_write`](../../docs/core_catalog/bindings/db.lm2#L24804)
 
   Write Data Into A BLOB Incrementally
 
-  **Call shape [`sqlite3_blob_write`](../../docs/core_catalog/bindings/db.lm2#L24805):**
+  **Call shape [`sqlite3_blob_write`](../../docs/core_catalog/bindings/db.lm2#L24804):**
 
   ```lm2
   db.sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
@@ -3157,7 +3157,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:106331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106331)
 
-  Source: [sqlite3.c:106328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106328) · [sqlite3.h:8323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8323) · [LMX adapter: db.lm2:24792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24792)
+  Source: [sqlite3.c:106328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-106328) · [sqlite3.h:8323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8323) · [LMX adapter: db.lm2:24791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_415e9e9544fde71e).
 
@@ -3165,11 +3165,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\changes`](../../docs/core_catalog/bindings/db.lm2#L28362)
+- [`db.sql\changes`](../../docs/core_catalog/bindings/db.lm2#L28361)
 
   Count The Number Of Rows Modified
 
-  **Call shape [`sqlite3_changes`](../../docs/core_catalog/bindings/db.lm2#L28362):**
+  **Call shape [`sqlite3_changes`](../../docs/core_catalog/bindings/db.lm2#L28361):**
 
   ```lm2
   db.sql\sqlite3\changes(input_arg1)
@@ -3209,7 +3209,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189530)
 
-  Source: [sqlite3.h:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2807) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352) · [sqlite3.h:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2870) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
+  Source: [sqlite3.h:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2807) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351) · [sqlite3.h:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2870) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4665cd5c4b862c8b).
 
@@ -3217,11 +3217,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\changes64`](../../docs/core_catalog/bindings/db.lm2#L28506)
+- [`db.sql\changes64`](../../docs/core_catalog/bindings/db.lm2#L28505)
 
   * Return the number of changes in the most recently executed DML * statement.
 
-  **Call shape [`sqlite3_changes64`](../../docs/core_catalog/bindings/db.lm2#L28506):**
+  **Call shape [`sqlite3_changes64`](../../docs/core_catalog/bindings/db.lm2#L28505):**
 
   ```lm2
   db.sql\sqlite3\changes64(input_arg1)
@@ -3229,7 +3229,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189517)
 
-  Source: [sqlite3.c:189513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189513) · [sqlite3.h:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2871) · [LMX adapter: db.lm2:28499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28499)
+  Source: [sqlite3.c:189513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189513) · [sqlite3.h:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2871) · [LMX adapter: db.lm2:28498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1a440178baf1549a).
 
@@ -3237,11 +3237,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\data_count`](../../docs/core_catalog/bindings/db.lm2#L29001)
+- [`db.sql\data_count`](../../docs/core_catalog/bindings/db.lm2#L29000)
 
   Number of columns in a result set
 
-  **Call shape [`sqlite3_data_count`](../../docs/core_catalog/bindings/db.lm2#L29001):**
+  **Call shape [`sqlite3_data_count`](../../docs/core_catalog/bindings/db.lm2#L29000):**
 
   ```lm2
   db.sql\sqlite3\data_count(input_pStmt)
@@ -3265,7 +3265,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:94587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94587)
 
-  Source: [sqlite3.c:94583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94583) · [sqlite3.h:5363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5363) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:94583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94583) · [sqlite3.h:5363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5363) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92a59cf42644af1).
 
@@ -3273,11 +3273,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26412)
+- [`db.sql\extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26411)
 
   Enable Or Disable Extended Result Codes
 
-  **Call shape [`sqlite3_extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26412):**
+  **Call shape [`sqlite3_extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26411):**
 
   ```lm2
   db.sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
@@ -3296,7 +3296,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:192562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192562)
 
-  Source: [sqlite3.c:192559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192559) · [sqlite3.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2725) · [LMX adapter: db.lm2:26400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26400)
+  Source: [sqlite3.c:192559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192559) · [sqlite3.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2725) · [LMX adapter: db.lm2:26399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26399)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_42322fc334fe8ea4).
 
@@ -3304,11 +3304,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28516)
+- [`db.sql\last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28515)
 
   Last Insert Rowid
 
-  **Call shape [`sqlite3_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28516):**
+  **Call shape [`sqlite3_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28515):**
 
   ```lm2
   db.sql\sqlite3\last_insert_rowid(input_arg1)
@@ -3343,7 +3343,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189484)
 
-  Source: [sqlite3.c:189481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189481) · [sqlite3.h:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2735) · [LMX adapter: db.lm2:28499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28499)
+  Source: [sqlite3.c:189481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189481) · [sqlite3.h:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2735) · [LMX adapter: db.lm2:28498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_02f9f96f8b777502).
 
@@ -3351,11 +3351,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28422)
+- [`db.sql\preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28421)
 
   * This function is designed to be called from within a pre-update callback * only.
 
-  **Call shape [`sqlite3_preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28422):**
+  **Call shape [`sqlite3_preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28421):**
 
   ```lm2
   db.sql\sqlite3\preupdate_blobwrite(input_arg1)
@@ -3363,7 +3363,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:95706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95706)
 
-  Source: [sqlite3.c:95702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95702) · [sqlite3.h:11004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11004) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
+  Source: [sqlite3.c:95702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95702) · [sqlite3.h:11004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11004) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ddfbf9f3d5b9cbc2).
 
@@ -3371,11 +3371,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27040)
+- [`db.sql\set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27039)
 
   Set the Last Insert Rowid value.
 
-  **Call shape [`sqlite3_set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27040):**
+  **Call shape [`sqlite3_set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27039):**
 
   ```lm2
   db.sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
@@ -3394,7 +3394,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189501)
 
-  Source: [sqlite3.c:189498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189498) · [sqlite3.h:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2797) · [LMX adapter: db.lm2:27030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27030)
+  Source: [sqlite3.c:189498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189498) · [sqlite3.h:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2797) · [LMX adapter: db.lm2:27029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d88ef21591525e84).
 
@@ -3402,11 +3402,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\str_value`](../../docs/core_catalog/bindings/db.lm2#L29093)
+- [`db.sql\str_value`](../../docs/core_catalog/bindings/db.lm2#L29092)
 
   Return the current value for p
 
-  **Call shape [`sqlite3_str_value`](../../docs/core_catalog/bindings/db.lm2#L29093):**
+  **Call shape [`sqlite3_str_value`](../../docs/core_catalog/bindings/db.lm2#L29092):**
 
   ```lm2
   db.sql\sqlite3\str_value(input_arg1)
@@ -3414,7 +3414,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:34125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34125)
 
-  Source: [sqlite3.c:34124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34124) · [sqlite3.h:9005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9005) · [LMX adapter: db.lm2:29078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29078)
+  Source: [sqlite3.c:34124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34124) · [sqlite3.h:9005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9005) · [LMX adapter: db.lm2:29077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb53f788c683bfe2).
 
@@ -3422,11 +3422,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25315)
+- [`db.sql\table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25314)
 
   Extract Metadata About A Column Of A Table
 
-  **Call shape [`sqlite3_table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25315):**
+  **Call shape [`sqlite3_table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25314):**
 
   ```lm2
   db.sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
@@ -3465,7 +3465,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:192431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192431)
 
-  Source: [sqlite3.h:7498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7498) · [LMX adapter: db.lm2:25295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25295) · [sqlite3.h:7567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7567) · [LMX adapter: db.lm2:25295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25295)
+  Source: [sqlite3.h:7498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7498) · [LMX adapter: db.lm2:25294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25294) · [sqlite3.h:7567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7567) · [LMX adapter: db.lm2:25294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a6263351cbaf2f47).
 
@@ -3473,11 +3473,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\total_changes`](../../docs/core_catalog/bindings/db.lm2#L28459)
+- [`db.sql\total_changes`](../../docs/core_catalog/bindings/db.lm2#L28458)
 
   Total Number Of Rows Modified
 
-  **Call shape [`sqlite3_total_changes`](../../docs/core_catalog/bindings/db.lm2#L28459):**
+  **Call shape [`sqlite3_total_changes`](../../docs/core_catalog/bindings/db.lm2#L28458):**
 
   ```lm2
   db.sql\sqlite3\total_changes(input_arg1)
@@ -3508,7 +3508,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189550)
 
-  Source: [sqlite3.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2873) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352) · [sqlite3.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2912) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
+  Source: [sqlite3.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2873) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351) · [sqlite3.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2912) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0b410960c3b003dc).
 
@@ -3516,11 +3516,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28523)
+- [`db.sql\total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28522)
 
   * Return the number of changes since the database handle was opened.
 
-  **Call shape [`sqlite3_total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28523):**
+  **Call shape [`sqlite3_total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28522):**
 
   ```lm2
   db.sql\sqlite3\total_changes64(input_arg1)
@@ -3528,7 +3528,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:189537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189537)
 
-  Source: [sqlite3.c:189534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189534) · [sqlite3.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2913) · [LMX adapter: db.lm2:28499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28499)
+  Source: [sqlite3.c:189534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189534) · [sqlite3.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2913) · [LMX adapter: db.lm2:28498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5057742a6b982903).
 
@@ -3536,11 +3536,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26379)
+- [`db.sql\vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26378)
 
   Constraint values in xBestIndex()
 
-  **Call shape [`sqlite3_vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26379):**
+  **Call shape [`sqlite3_vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26378):**
 
   ```lm2
   db.sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
@@ -3569,7 +3569,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:174303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174303)
 
-  Source: [sqlite3.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10656) · [LMX adapter: db.lm2:26367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26367) · [sqlite3.h:10696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10696) · [LMX adapter: db.lm2:26367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26367)
+  Source: [sqlite3.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10656) · [LMX adapter: db.lm2:26366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26366) · [sqlite3.h:10696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10696) · [LMX adapter: db.lm2:26366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c4479588bfbd832e).
 
@@ -3577,11 +3577,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L24918)
+- [`db.sql\sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L24917)
 
   Add a blob to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L24918):**
+  **Call shape [`sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L24917):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
@@ -3600,7 +3600,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:242572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242572)
 
-  Source: [sqlite3.c:242569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242569) · [sqlite3.h:13614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13614) · [LMX adapter: db.lm2:24903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24903)
+  Source: [sqlite3.c:242569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242569) · [sqlite3.h:13614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13614) · [LMX adapter: db.lm2:24902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_498376190cb29b1e).
 
@@ -3608,11 +3608,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L26595)
+- [`db.sql\sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L26594)
 
   Apply A Changeset To A Database
 
-  **Call shape [`sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L26595):**
+  **Call shape [`sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L26594):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
@@ -3689,7 +3689,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241091)
 
-  Source: [sqlite3.h:12697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12697) · [LMX adapter: db.lm2:26574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26574) · [sqlite3.h:12867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12867) · [LMX adapter: db.lm2:26574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26574)
+  Source: [sqlite3.h:12697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12697) · [LMX adapter: db.lm2:26573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26573) · [sqlite3.h:12867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12867) · [LMX adapter: db.lm2:26573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a391710a1a3d9a07).
 
@@ -3697,11 +3697,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27212)
+- [`db.sql\sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27211)
 
   Streaming Versions of API functions.
 
-  **Call shape [`sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27212):**
+  **Call shape [`sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27211):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
@@ -3748,7 +3748,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241164)
 
-  Source: [sqlite3.h:13225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13225) · [LMX adapter: db.lm2:27192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27192) · [sqlite3.h:13315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13315) · [LMX adapter: db.lm2:27192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27192)
+  Source: [sqlite3.h:13225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13225) · [LMX adapter: db.lm2:27191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27191) · [sqlite3.h:13315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13315) · [LMX adapter: db.lm2:27191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb4bab4136f11582).
 
@@ -3756,9 +3756,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L26541)
+- [`db.sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L26540)
 
-  **Call shape [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L26541):**
+  **Call shape [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L26540):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -3766,7 +3766,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241034)
 
-  Source: [sqlite3.h:12882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12882) · [LMX adapter: db.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26518) · [sqlite3.c:13204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13204)
+  Source: [sqlite3.h:12882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12882) · [LMX adapter: db.lm2:26517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26517) · [sqlite3.c:13204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9715fb4863f9bb44).
 
@@ -3774,9 +3774,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27240)
+- [`db.sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27239)
 
-  **Call shape [`sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27240):**
+  **Call shape [`sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27239):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -3784,7 +3784,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241141)
 
-  Source: [sqlite3.h:13330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13330) · [LMX adapter: db.lm2:27217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27217) · [sqlite3.c:13652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13652)
+  Source: [sqlite3.h:13330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13330) · [LMX adapter: db.lm2:27216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27216) · [sqlite3.c:13652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b9b94555b853dfc4).
 
@@ -3792,9 +3792,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L26569)
+- [`db.sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L26568)
 
-  **Call shape [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L26569):**
+  **Call shape [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L26568):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -3802,7 +3802,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241062)
 
-  Source: [sqlite3.h:12899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12899) · [LMX adapter: db.lm2:26546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26546) · [sqlite3.c:13221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13221)
+  Source: [sqlite3.h:12899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12899) · [LMX adapter: db.lm2:26545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26545) · [sqlite3.c:13221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72c0973cb270bed6).
 
@@ -3810,9 +3810,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27268)
+- [`db.sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27267)
 
-  **Call shape [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27268):**
+  **Call shape [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27267):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -3820,7 +3820,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241118)
 
-  Source: [sqlite3.h:13347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13347) · [LMX adapter: db.lm2:27245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27245) · [sqlite3.c:13669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13669)
+  Source: [sqlite3.h:13347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13347) · [LMX adapter: db.lm2:27244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27244) · [sqlite3.c:13669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-13669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_595edb9f3f6503cf).
 
@@ -3828,11 +3828,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L24626)
+- [`db.sql\sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L24625)
 
   Concatenate Two Changeset Objects
 
-  **Call shape [`sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L24626):**
+  **Call shape [`sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L24625):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
@@ -3859,7 +3859,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241965)
 
-  Source: [sqlite3.h:12440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12440) · [LMX adapter: db.lm2:24608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24608) · [sqlite3.h:12466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12466) · [LMX adapter: db.lm2:24608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24608)
+  Source: [sqlite3.h:12440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12440) · [LMX adapter: db.lm2:24607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24607) · [sqlite3.h:12466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12466) · [LMX adapter: db.lm2:24607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5b97924f2735d66).
 
@@ -3867,11 +3867,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28086)
+- [`db.sql\sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28085)
 
   * Streaming version of sqlite3changeset_concat().
 
-  **Call shape [`sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28086):**
+  **Call shape [`sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28085):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
@@ -3879,7 +3879,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:241994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241994)
 
-  Source: [sqlite3.c:241991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241991) · [sqlite3.h:13364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13364) · [LMX adapter: db.lm2:28067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28067)
+  Source: [sqlite3.c:241991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241991) · [sqlite3.h:13364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13364) · [LMX adapter: db.lm2:28066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_40efc865792e0cf3).
 
@@ -3887,11 +3887,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25129)
+- [`db.sql\sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25128)
 
   Obtain Conflicting Row Values From A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25129):**
+  **Call shape [`sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25128):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
@@ -3914,7 +3914,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239168)
 
-  Source: [sqlite3.h:12330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12330) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116) · [sqlite3.h:12352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12352) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116)
+  Source: [sqlite3.h:12330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12330) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115) · [sqlite3.h:12352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12352) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3e87d405b3a6145).
 
@@ -3922,11 +3922,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L28631)
+- [`db.sql\sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L28630)
 
   Finalize A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L28631):**
+  **Call shape [`sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L28630):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_finalize(input_pIter)
@@ -3954,7 +3954,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239209)
 
-  Source: [sqlite3.c:239203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239203) · [sqlite3.h:12375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12375) · [LMX adapter: db.lm2:28622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28622)
+  Source: [sqlite3.c:239203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239203) · [sqlite3.h:12375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12375) · [LMX adapter: db.lm2:28621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0aed3cbcfdb4f057).
 
@@ -3962,11 +3962,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25167)
+- [`db.sql\sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25166)
 
   Determine The Number Of Foreign Key Constraint Violations
 
-  **Call shape [`sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25167):**
+  **Call shape [`sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25166):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
@@ -3985,7 +3985,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239191)
 
-  Source: [sqlite3.h:12358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12358) · [LMX adapter: db.lm2:25156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25156) · [sqlite3.h:12369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12369) · [LMX adapter: db.lm2:25156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25156)
+  Source: [sqlite3.h:12358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12358) · [LMX adapter: db.lm2:25155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25155) · [sqlite3.h:12369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12369) · [LMX adapter: db.lm2:25155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8c73455c3306ad9a).
 
@@ -3993,11 +3993,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L24573)
+- [`db.sql\sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L24572)
 
   Invert A Changeset
 
-  **Call shape [`sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L24573):**
+  **Call shape [`sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L24572):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
@@ -4026,7 +4026,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239389)
 
-  Source: [sqlite3.h:12407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12407) · [LMX adapter: db.lm2:24558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24558) · [sqlite3.h:12435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12435) · [LMX adapter: db.lm2:24558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24558)
+  Source: [sqlite3.h:12407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12407) · [LMX adapter: db.lm2:24557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24557) · [sqlite3.h:12435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12435) · [LMX adapter: db.lm2:24557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96d4744114fe1b7c).
 
@@ -4034,11 +4034,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28105)
+- [`db.sql\sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28104)
 
   * Streaming version of sqlite3changeset_invert().
 
-  **Call shape [`sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28105):**
+  **Call shape [`sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28104):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
@@ -4046,7 +4046,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239408)
 
-  Source: [sqlite3.c:239405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239405) · [sqlite3.h:13372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13372) · [LMX adapter: db.lm2:28091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28091)
+  Source: [sqlite3.c:239405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239405) · [sqlite3.h:13372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13372) · [LMX adapter: db.lm2:28090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_093543dbe7a05d04).
 
@@ -4054,11 +4054,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25140)
+- [`db.sql\sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25139)
 
   Obtain new.* Values From A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25140):**
+  **Call shape [`sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25139):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
@@ -4081,7 +4081,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239134)
 
-  Source: [sqlite3.h:12296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12296) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116) · [sqlite3.h:12324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12324) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116)
+  Source: [sqlite3.h:12296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12296) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115) · [sqlite3.h:12324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12324) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0d910832d2763d2b).
 
@@ -4089,11 +4089,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L28640)
+- [`db.sql\sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L28639)
 
   Advance A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L28640):**
+  **Call shape [`sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L28639):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_next(input_pIter)
@@ -4121,7 +4121,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239054)
 
-  Source: [sqlite3.c:239046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239046) · [sqlite3.h:12168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12168) · [LMX adapter: db.lm2:28622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28622)
+  Source: [sqlite3.c:239046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239046) · [sqlite3.h:12168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12168) · [LMX adapter: db.lm2:28621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4cdd98d5f127deb5).
 
@@ -4129,11 +4129,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25151)
+- [`db.sql\sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25150)
 
   Obtain old.* Values From A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25151):**
+  **Call shape [`sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25150):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
@@ -4156,7 +4156,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239106)
 
-  Source: [sqlite3.h:12265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12265) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116) · [sqlite3.h:12290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12290) · [LMX adapter: db.lm2:25116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25116)
+  Source: [sqlite3.h:12265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12265) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115) · [sqlite3.h:12290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12290) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2f9dc49f665bcca0).
 
@@ -4164,11 +4164,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25111)
+- [`db.sql\sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25110)
 
   Obtain The Current Operation From A Changeset Iterator
 
-  **Call shape [`sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25111):**
+  **Call shape [`sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25110):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
@@ -4197,7 +4197,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239063)
 
-  Source: [sqlite3.h:12193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12193) · [LMX adapter: db.lm2:25096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25096) · [sqlite3.h:12225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12225) · [LMX adapter: db.lm2:25096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25096)
+  Source: [sqlite3.h:12193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12193) · [LMX adapter: db.lm2:25095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25095) · [sqlite3.h:12225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12225) · [LMX adapter: db.lm2:25095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f38f3cbff0d2debf).
 
@@ -4205,11 +4205,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25184)
+- [`db.sql\sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25183)
 
   Obtain The Primary Key Definition Of A Table
 
-  **Call shape [`sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25184):**
+  **Call shape [`sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25183):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
@@ -4235,7 +4235,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:239083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-239083)
 
-  Source: [sqlite3.h:12233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12233) · [LMX adapter: db.lm2:25172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25172) · [sqlite3.h:12259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12259) · [LMX adapter: db.lm2:25172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25172)
+  Source: [sqlite3.h:12233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12233) · [LMX adapter: db.lm2:25171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25171) · [sqlite3.h:12259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12259) · [LMX adapter: db.lm2:25171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5af7c2d3301e164d).
 
@@ -4243,11 +4243,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24725)
+- [`db.sql\sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24724)
 
   Create An Iterator To Traverse A Changeset
 
-  **Call shape [`sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24725):**
+  **Call shape [`sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24724):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
@@ -4279,7 +4279,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238488)
 
-  Source: [sqlite3.h:12101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12101) · [LMX adapter: db.lm2:24712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24712) · [sqlite3.h:12142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12142) · [LMX adapter: db.lm2:24712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24712)
+  Source: [sqlite3.h:12101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12101) · [LMX adapter: db.lm2:24711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24711) · [sqlite3.h:12142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12142) · [LMX adapter: db.lm2:24711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a616881b876f3ef7).
 
@@ -4287,9 +4287,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24756)
+- [`db.sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24755)
 
-  **Call shape [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24756):**
+  **Call shape [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24755):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
@@ -4297,7 +4297,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238508)
 
-  Source: [sqlite3.h:13378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13378) · [LMX adapter: db.lm2:24746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24746) · [sqlite3.c:238509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238509)
+  Source: [sqlite3.h:13378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13378) · [LMX adapter: db.lm2:24745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24745) · [sqlite3.c:238509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_74ecb37d53d2478e).
 
@@ -4305,9 +4305,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24741)
+- [`db.sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24740)
 
-  **Call shape [`sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24741):**
+  **Call shape [`sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24740):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
@@ -4315,7 +4315,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238495)
 
-  Source: [sqlite3.h:12147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12147) · [LMX adapter: db.lm2:24730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24730) · [sqlite3.c:12472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-12472)
+  Source: [sqlite3.h:12147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12147) · [LMX adapter: db.lm2:24729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24729) · [sqlite3.c:12472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-12472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7beb97cc4d50636a).
 
@@ -4323,9 +4323,9 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24773)
+- [`db.sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24772)
 
-  **Call shape [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24773):**
+  **Call shape [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24772):**
 
   ```lm2
   db.sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
@@ -4333,7 +4333,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238515)
 
-  Source: [sqlite3.h:13383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13383) · [LMX adapter: db.lm2:24761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24761) · [sqlite3.c:238516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238516)
+  Source: [sqlite3.h:13383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13383) · [LMX adapter: db.lm2:24760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24760) · [sqlite3.c:238516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_59fcfe3a3f1a6abd).
 
@@ -4341,11 +4341,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L26899)
+- [`db.sql\sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L26898)
 
   Generate A Changeset From A Session Object
 
-  **Call shape [`sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L26899):**
+  **Call shape [`sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L26898):**
 
   ```lm2
   db.sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
@@ -4392,7 +4392,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238294)
 
-  Source: [sqlite3.h:11847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11847) · [LMX adapter: db.lm2:26886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26886) · [sqlite3.h:11953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11953) · [LMX adapter: db.lm2:26886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26886)
+  Source: [sqlite3.h:11847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11847) · [LMX adapter: db.lm2:26885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26885) · [sqlite3.h:11953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11953) · [LMX adapter: db.lm2:26885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26885)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_089aeb07975260ce).
 
@@ -4400,11 +4400,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L28816)
+- [`db.sql\sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L28815)
 
   Return An Upper-limit For The Size Of The Changeset
 
-  **Call shape [`sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L28816):**
+  **Call shape [`sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L28815):**
 
   ```lm2
   db.sql\sqlite3\sqlite3session_changeset_size(input_pSession)
@@ -4440,7 +4440,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238443)
 
-  Source: [sqlite3.c:238440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238440) · [sqlite3.h:11959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11959) · [LMX adapter: db.lm2:28807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28807)
+  Source: [sqlite3.c:238440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238440) · [sqlite3.h:11959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11959) · [LMX adapter: db.lm2:28806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a1d51bebcc7916a6).
 
@@ -4448,11 +4448,11 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L26932)
+- [`db.sql\sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L26931)
 
   * Streaming version of sqlite3session_changeset().
 
-  **Call shape [`sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L26932):**
+  **Call shape [`sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L26931):**
 
   ```lm2
   db.sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
@@ -4460,7 +4460,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   **C implementation:** [sqlite3.c:238312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238312)
 
-  Source: [sqlite3.c:238309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238309) · [sqlite3.h:13389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13389) · [LMX adapter: db.lm2:26921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26921)
+  Source: [sqlite3.c:238309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238309) · [sqlite3.h:13389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13389) · [LMX adapter: db.lm2:26920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26920)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8a43cb2b277f5b6a).
 

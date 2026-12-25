@@ -10,8 +10,8 @@ Group: `db.redis`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| hiredis | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) · [Example](../../docs/core_catalog/bindings/help/databases_hiredis.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L16690) | Redis/RESP formatting, incremental parsing and connection helpers. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L16211) | Additional APR services: encoding, containers, XML and data access. |
+| hiredis | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) · [Example](../../docs/core_catalog/bindings/help/databases_hiredis.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L16689) | Redis/RESP formatting, incremental parsing and connection helpers. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L16210) | Additional APR services: encoding, containers, XML and data access. |
 
 ## Contents
 
@@ -36,7 +36,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `tv`, `timeout`, `usec`, `options`, `revents` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `privdata`, `fn`, `userdata` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db.redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17242)
+- [`db.redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17241)
 
   **Upstream usage excerpt:**
 
@@ -58,7 +58,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17242):**
+  **Call shape [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17241):**
 
   ```lm2
   db.redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -66,7 +66,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-201)
 
-  Source: [async.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17235) · [example-poll.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
+  Source: [async.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17234) · [example-poll.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0c4e7861afb94ae4).
 
@@ -74,9 +74,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275)
+- [`db.redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17274)
 
-  **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275):**
+  **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17274):**
 
   ```lm2
   db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -84,7 +84,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-207)
 
-  Source: [async.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+  Source: [async.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_83edad76e9bec3a1).
 
@@ -92,9 +92,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282)
+- [`db.redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17281)
 
-  **Call shape [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282):**
+  **Call shape [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17281):**
 
   ```lm2
   db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -102,7 +102,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-215)
 
-  Source: [async.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+  Source: [async.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_09de4a221fa36d19).
 
@@ -110,9 +110,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849)
+- [`db.redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16848)
 
-  **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849):**
+  **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16848):**
 
   ```lm2
   db.redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -120,7 +120,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-224)
 
-  Source: [async.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16844)
+  Source: [async.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ecfffa584a16868).
 
@@ -128,11 +128,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255)
+- [`db.redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19254)
 
   Functions that proxy to hiredis
 
-  **Call shape [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255):**
+  **Call shape [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19254):**
 
   ```lm2
   db.redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -152,7 +152,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-172)
 
-  Source: [async.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248) · [async.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248)
+  Source: [async.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19247) · [async.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6ec48896532c5ceb).
 
@@ -160,7 +160,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350)
+- [`db.redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19349)
 
   Tries to do a clean disconnect from Redis, meaning it stops new commands from being issued, but tries to flush the output buffer and execute callbacks for all remaining replies. When this function is called from a callback, there might be more replies and we can safely defer disconnecting to redisProcessCallbacks(). Otherwise, we can only disconnect immediately when there are no pending callbacks.
 
@@ -184,7 +184,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350):**
+  **Call shape [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19349):**
 
   ```lm2
   db.redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -192,7 +192,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-460)
 
-  Source: [async.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_58e2fd3c29629174).
 
@@ -200,9 +200,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369)
+- [`db.redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19368)
 
-  **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369):**
+  **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19368):**
 
   ```lm2
   db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -210,7 +210,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-776)
 
-  Source: [async.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4c8f658626d0a607).
 
@@ -218,7 +218,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852)
+- [`db.redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17851)
 
   **Upstream usage excerpt:**
 
@@ -240,7 +240,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852):**
+  **Call shape [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17851):**
 
   ```lm2
   db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -248,7 +248,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-252)
 
-  Source: [async.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17845) · [example-poll.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
+  Source: [async.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17844) · [example-poll.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ef18b315062a682b).
 
@@ -256,9 +256,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864)
+- [`db.redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17863)
 
-  **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864):**
+  **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17863):**
 
   ```lm2
   db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -266,7 +266,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-256)
 
-  Source: [async.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17857)
+  Source: [async.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dd0ed4396cfc86f6).
 
@@ -274,7 +274,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876)
+- [`db.redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17875)
 
   **Upstream usage excerpt:**
 
@@ -296,7 +296,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876):**
+  **Call shape [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17875):**
 
   ```lm2
   db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -304,7 +304,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-260)
 
-  Source: [async.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17869) · [example-poll.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
+  Source: [async.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17868) · [example-poll.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_06aaf1ab1be2401e).
 
@@ -312,9 +312,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925)
+- [`db.redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17924)
 
-  **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925):**
+  **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17924):**
 
   ```lm2
   db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -322,7 +322,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [async.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1017)
 
-  Source: [async.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17917)
+  Source: [async.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17916)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2e09b5ef036246fd).
 
@@ -330,7 +330,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230)
+- [`db.redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17229)
 
   **Upstream usage excerpt:**
 
@@ -352,7 +352,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-  **Call shape [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230):**
+  **Call shape [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17229):**
 
   ```lm2
   db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -360,7 +360,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-929)
 
-  Source: [hiredis.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222) · [example.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
+  Source: [hiredis.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17221) · [example.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b8a2746a2ea4b2f).
 
@@ -368,7 +368,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337)
+- [`db.redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17336)
 
   **Upstream usage excerpt:**
 
@@ -390,7 +390,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-  **Call shape [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337):**
+  **Call shape [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17336):**
 
   ```lm2
   db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -398,7 +398,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-891)
 
-  Source: [hiredis.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17327) · [example.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
+  Source: [hiredis.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17326) · [example.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_13bae3d6d987b06a).
 
@@ -406,9 +406,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
+- [`db.redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18202)
 
-  **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203):**
+  **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18202):**
 
   ```lm2
   db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -416,7 +416,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-265)
 
-  Source: [net.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
+  Source: [net.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b9af3248c2275f09).
 
@@ -424,9 +424,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034)
+- [`db.redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18033)
 
-  **Call shape [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034):**
+  **Call shape [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18033):**
 
   ```lm2
   db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -434,7 +434,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-455)
 
-  Source: [net.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
+  Source: [net.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_08d3713f7c867bd6).
 
@@ -442,17 +442,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544)
+- [`db.redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17543)
 
-  **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544):**
+  **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17543):**
 
   ```lm2
   db.redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
   ```
 
-  **Implementation in header:** [libev.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  **Implementation in header:** [libev.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-  Source: [libev.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  Source: [libev.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_54cea881b9a358c0).
 
@@ -460,17 +460,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450)
+- [`db.redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17449)
 
-  **Call shape [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450):**
+  **Call shape [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17449):**
 
   ```lm2
   db.redis\hiredis\redisLibevTimeout(input_timer input_revents)
   ```
 
-  **Implementation in header:** [libev.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
+  **Implementation in header:** [libev.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17443)
 
-  Source: [libev.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
+  Source: [libev.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b3e309904b2c4613).
 
@@ -478,17 +478,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551)
+- [`db.redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17550)
 
-  **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551):**
+  **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17550):**
 
   ```lm2
   db.redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
   ```
 
-  **Implementation in header:** [libevent.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  **Implementation in header:** [libevent.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-  Source: [libevent.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  Source: [libevent.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11c24d239d2f500f).
 
@@ -496,17 +496,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558)
+- [`db.redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17557)
 
-  **Call shape [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558):**
+  **Call shape [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17557):**
 
   ```lm2
   db.redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
   ```
 
-  **Implementation in header:** [libhv.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  **Implementation in header:** [libhv.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-  Source: [libhv.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  Source: [libhv.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_078c112a5b96652b).
 
@@ -514,17 +514,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314)
+- [`db.redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19313)
 
-  **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314):**
+  **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19313):**
 
   ```lm2
   db.redis\hiredis\redisLibhvTimeout(input_timer)
   ```
 
-  **Implementation in header:** [libhv.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
+  **Implementation in header:** [libhv.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19309)
 
-  Source: [libhv.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
+  Source: [libhv.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f74289522acbe4c3).
 
@@ -532,17 +532,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583)
+- [`db.redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17582)
 
-  **Call shape [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583):**
+  **Call shape [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17582):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
   ```
 
-  **Implementation in header:** [libsdevent.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
+  **Implementation in header:** [libsdevent.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17575)
 
-  Source: [libsdevent.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
+  Source: [libsdevent.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ed609415ae2b81f).
 
@@ -550,17 +550,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330)
+- [`db.redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18329)
 
-  **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330):**
+  **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18329):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
+  **Implementation in header:** [libsdevent.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
-  Source: [libsdevent.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
+  Source: [libsdevent.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02bca6d5c05d6513).
 
@@ -568,17 +568,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565)
+- [`db.redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17564)
 
-  **Call shape [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565):**
+  **Call shape [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17564):**
 
   ```lm2
   db.redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
   ```
 
-  **Implementation in header:** [libuv.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  **Implementation in header:** [libuv.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-  Source: [libuv.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  Source: [libuv.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2525806e8b941f68).
 
@@ -586,17 +586,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415)
+- [`db.redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18414)
 
-  **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415):**
+  **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18414):**
 
   ```lm2
   db.redis\hiredis\redisLibuvTimeout(input_timer input_status)
   ```
 
-  **Implementation in header:** [libuv.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
+  **Implementation in header:** [libuv.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18408)
 
-  Source: [libuv.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
+  Source: [libuv.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51f37cf36ff3fa1f).
 
@@ -604,17 +604,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572)
+- [`db.redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17571)
 
-  **Call shape [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572):**
+  **Call shape [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17571):**
 
   ```lm2
   db.redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  **Implementation in header:** [redismoduleapi.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-  Source: [redismoduleapi.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+  Source: [redismoduleapi.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a9e5f631d07221ae).
 
@@ -622,17 +622,17 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490)
+- [`db.redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17489)
 
-  **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490):**
+  **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17489):**
 
   ```lm2
   db.redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
+  **Implementation in header:** [redismoduleapi.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17483)
 
-  Source: [redismoduleapi.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
+  Source: [redismoduleapi.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5e9bf1dc624607b2).
 
@@ -640,11 +640,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210)
+- [`db.redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209)
 
   Set the socket option TCP_USER_TIMEOUT.
 
-  **Call shape [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210):**
+  **Call shape [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209):**
 
   ```lm2
   db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -652,7 +652,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-967)
 
-  Source: [hiredis.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
+  Source: [hiredis.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fab36c0cf739fdb4).
 
@@ -660,11 +660,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042)
+- [`db.redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18041)
 
   Set read/write timeout on a blocking socket.
 
-  **Call shape [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042):**
+  **Call shape [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18041):**
 
   ```lm2
   db.redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -672,7 +672,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-951)
 
-  Source: [hiredis.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
+  Source: [hiredis.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88032263b64c4a77).
 
@@ -688,9 +688,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `ip`, `port`, `source_addr`, `path`, `fd` | A server/local address or Unix-socket path. fd/sockfd supplies an open socket; addrlen specifies the address-structure size. |
 | `options` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 
-- [`db.redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18117)
+- [`db.redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18116)
 
-  **Call shape [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18117):**
+  **Call shape [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18116):**
 
   ```lm2
   db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -698,7 +698,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-375)
 
-  Source: [net.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18110)
+  Source: [net.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f8b85a8c33b2c87).
 
@@ -706,11 +706,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255)
+- [`db.redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17254)
 
   Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
 
-  **Call shape [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255):**
+  **Call shape [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17254):**
 
   ```lm2
   db.redis\hiredis\redisConnect(input_ip input_port)
@@ -718,7 +718,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-885)
 
-  Source: [hiredis.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+  Source: [hiredis.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f369f836396b201).
 
@@ -726,9 +726,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295)
+- [`db.redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17294)
 
-  **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295):**
+  **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17294):**
 
   ```lm2
   db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -736,7 +736,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-905)
 
-  Source: [hiredis.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+  Source: [hiredis.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8056b9b91dddc767).
 
@@ -744,9 +744,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302)
+- [`db.redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17301)
 
-  **Call shape [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302):**
+  **Call shape [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17301):**
 
   ```lm2
   db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -754,7 +754,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-914)
 
-  Source: [hiredis.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+  Source: [hiredis.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_99d77ffa2485b14b).
 
@@ -762,9 +762,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877)
+- [`db.redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18876)
 
-  **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877):**
+  **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18876):**
 
   ```lm2
   db.redis\hiredis\redisConnectFd(input_fd)
@@ -772,7 +772,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-943)
 
-  Source: [hiredis.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18872)
+  Source: [hiredis.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_94582831454d18d9).
 
@@ -780,9 +780,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261)
+- [`db.redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17260)
 
-  **Call shape [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261):**
+  **Call shape [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17260):**
 
   ```lm2
   db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -790,7 +790,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-898)
 
-  Source: [hiredis.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+  Source: [hiredis.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2df90ea392573b13).
 
@@ -798,9 +798,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858)
+- [`db.redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16857)
 
-  **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858):**
+  **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16857):**
 
   ```lm2
   db.redis\hiredis\redisConnectUnix(input_path)
@@ -808,7 +808,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-923)
 
-  Source: [hiredis.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+  Source: [hiredis.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7eb0d7c9a7b51076).
 
@@ -816,9 +816,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863)
+- [`db.redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16862)
 
-  **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863):**
+  **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16862):**
 
   ```lm2
   db.redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -826,7 +826,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-936)
 
-  Source: [hiredis.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+  Source: [hiredis.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9e08f133778f5b47).
 
@@ -834,7 +834,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265)
+- [`db.redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19264)
 
   **Upstream usage excerpt:**
 
@@ -856,7 +856,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Use an isolated Redis 6 or later instance with RESP3 and no required TLS or authentication. This example changes `key:*` entries. Example license — BSD-3-Clause.
 
-  **Call shape [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265):**
+  **Call shape [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19264):**
 
   ```lm2
   db.redis\hiredis\redisConnectWithOptions(input_options)
@@ -864,7 +864,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-815)
 
-  Source: [hiredis.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19259) · [example-push.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
+  Source: [hiredis.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19258) · [example-push.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_56cc03626d7bd5c0).
 
@@ -872,11 +872,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191)
+- [`db.redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18190)
 
   Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
-  **Call shape [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191):**
+  **Call shape [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18190):**
 
   ```lm2
   db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -884,7 +884,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-499)
 
-  Source: [hiredis_ssl.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183) · [hiredis_ssl.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183)
+  Source: [hiredis_ssl.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18182) · [hiredis_ssl.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_881242c51dc4465a).
 
@@ -892,11 +892,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156)
+- [`db.redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18155)
 
   Initiate SSL on an existing redisContext.
 
-  **Call shape [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156):**
+  **Call shape [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18155):**
 
   ```lm2
   db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -916,7 +916,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-508)
 
-  Source: [ssl.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147)
+  Source: [ssl.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bbf6dab8cef20c5c).
 
@@ -924,11 +924,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413)
+- [`db.redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19412)
 
   Reconnect the given context using the saved information.
 
-  **Call shape [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413):**
+  **Call shape [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19412):**
 
   ```lm2
   db.redis\hiredis\redisReconnect(input_c)
@@ -958,7 +958,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [hiredis.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-771)
 
-  Source: [hiredis.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389) · [hiredis.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  Source: [hiredis.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388) · [hiredis.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44152a5735857fa5).
 
@@ -975,9 +975,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `timeout`, `options` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `error`, `cacert_filename`, `capath`, `cert_filename`, `private_key_filename`, `server_name` | Trusted-certificate files, client certificate/key and the server name to verify; error receives TLS-configuration diagnostics. |
 
-- [`db.redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17959)
+- [`db.redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17958)
 
-  **Call shape [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17959):**
+  **Call shape [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17958):**
 
   ```lm2
   db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -985,7 +985,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-701)
 
-  Source: [net.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:17946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17946)
+  Source: [net.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:17945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3ce92b3f6ff183).
 
@@ -993,9 +993,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941)
+- [`db.redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17940)
 
-  **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941):**
+  **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17940):**
 
   ```lm2
   db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -1003,7 +1003,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-696)
 
-  Source: [net.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:17930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17930)
+  Source: [net.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:17929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_755dc136337c847d).
 
@@ -1011,9 +1011,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973)
+- [`db.redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17972)
 
-  **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973):**
+  **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17972):**
 
   ```lm2
   db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -1021,7 +1021,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [net.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-707)
 
-  Source: [net.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:17964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17964)
+  Source: [net.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:17963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c80eaa03ef3b2bda).
 
@@ -1029,11 +1029,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129)
+- [`db.redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17128)
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections.
 
-  **Call shape [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129):**
+  **Call shape [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17128):**
 
   ```lm2
   db.redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -1066,7 +1066,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-251)
 
-  Source: [ssl.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117)
+  Source: [ssl.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_128bca8e69906960).
 
@@ -1074,11 +1074,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251)
+- [`db.redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18250)
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
 
-  **Call shape [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251):**
+  **Call shape [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18250):**
 
   ```lm2
   db.redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -1096,7 +1096,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-312)
 
-  Source: [hiredis_ssl.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241) · [hiredis_ssl.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241)
+  Source: [hiredis_ssl.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18240) · [hiredis_ssl.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45a93c32c3d73347).
 
@@ -1104,11 +1104,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500)
+- [`db.redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19499)
 
   Free a previously created OpenSSL context.
 
-  **Call shape [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500):**
+  **Call shape [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19499):**
 
   ```lm2
   db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -1116,7 +1116,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-228)
 
-  Source: [hiredis_ssl.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494) · [hiredis_ssl.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494)
+  Source: [hiredis_ssl.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19493) · [hiredis_ssl.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fbc98851836ec6dd).
 
@@ -1124,11 +1124,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836)
+- [`db.redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18835)
 
   Helper function to initialize the OpenSSL library.
 
-  **Call shape [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836):**
+  **Call shape [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18835):**
 
   ```lm2
   db.redis\hiredis\redisInitOpenSSL()
@@ -1145,7 +1145,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-188)
 
-  Source: [hiredis_ssl.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [hiredis_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+  Source: [hiredis_ssl.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:18829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829) · [hiredis_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:18829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5b6ff81e5e32a64c).
 
@@ -1153,11 +1153,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888)
+- [`db.redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18887)
 
   Return the error message corresponding with the specified error code.
 
-  **Call shape [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888):**
+  **Call shape [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18887):**
 
   ```lm2
   db.redis\hiredis\redisSSLContextGetError(input_error)
@@ -1184,7 +1184,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [ssl.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-202)
 
-  Source: [ssl.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882)
+  Source: [ssl.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_568167b3f322b8d6).
 
@@ -1192,9 +1192,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091)
+- [`db.redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17090)
 
-  **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091):**
+  **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17090):**
 
   ```lm2
   db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -1202,7 +1202,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [sockcompat.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-171)
 
-  Source: [sockcompat.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
+  Source: [sockcompat.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d8ac9ee770ed0bec).
 
@@ -1210,9 +1210,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098)
+- [`db.redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17097)
 
-  **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098):**
+  **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17097):**
 
   ```lm2
   db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -1220,7 +1220,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   **C implementation:** [sockcompat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-177)
 
-  Source: [sockcompat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
+  Source: [sockcompat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e6b308cc80313b5).
 
@@ -1254,9 +1254,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076)
+- [`db.redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18075)
 
-  **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076):**
+  **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18075):**
 
   ```lm2
   db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1284,7 +1284,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1170)
 
-  Source: [hiredis.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
+  Source: [hiredis.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_61a4b4b1d14d8b7a).
 
@@ -1292,11 +1292,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989)
+- [`db.redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17988)
 
   Write a formatted command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989):**
+  **Call shape [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17988):**
 
   ```lm2
   db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1304,7 +1304,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1129)
 
-  Source: [hiredis.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978) · [hiredis.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978)
+  Source: [hiredis.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17977) · [hiredis.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22ad5640fbe781bb).
 
@@ -1346,9 +1346,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840)
+- [`db.redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17839)
 
-  **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840):**
+  **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17839):**
 
   ```lm2
   db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1356,7 +1356,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [async.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-994)
 
-  Source: [async.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17825)
+  Source: [async.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a431c12dac94a1fb).
 
@@ -1364,9 +1364,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800)
+- [`db.redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17799)
 
-  **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800):**
+  **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17799):**
 
   ```lm2
   db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -1374,7 +1374,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [async.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1006)
 
-  Source: [async.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17787)
+  Source: [async.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ebf5fb4dd47db3ec).
 
@@ -1416,7 +1416,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091)
+- [`db.redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18090)
 
   **Upstream usage excerpt:**
 
@@ -1438,7 +1438,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-  **Call shape [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091):**
+  **Call shape [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18090):**
 
   ```lm2
   db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1462,7 +1462,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1225)
 
-  Source: [hiredis.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18080) · [example.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
+  Source: [hiredis.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18079) · [example.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b917bba49abc7171).
 
@@ -1484,11 +1484,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285)
+- [`db.redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18284)
 
   Format a command according to the Redis protocol. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285):**
+  **Call shape [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18284):**
 
   ```lm2
   db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1496,7 +1496,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-649)
 
-  Source: [hiredis.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18271)
+  Source: [hiredis.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b605fa0d5546549d).
 
@@ -1504,11 +1504,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361)
+- [`db.redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18360)
 
   Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361):**
+  **Call shape [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18360):**
 
   ```lm2
   db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1516,7 +1516,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-593)
 
-  Source: [hiredis.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18347)
+  Source: [hiredis.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4a84191e1a0e863d).
 
@@ -1524,9 +1524,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243)
+- [`db.redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19242)
 
-  **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243):**
+  **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19242):**
 
   ```lm2
   db.redis\hiredis\redisFreeCommand(input_cmd)
@@ -1534,7 +1534,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-687)
 
-  Source: [hiredis.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19239)
+  Source: [hiredis.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2f2e9b9f58f0ccdd).
 
@@ -1542,9 +1542,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543)
+- [`db.redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19542)
 
-  **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543):**
+  **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19542):**
 
   ```lm2
   db.redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -1565,7 +1565,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-640)
 
-  Source: [hiredis.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19539)
+  Source: [hiredis.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4b805eb7ae50ca2a).
 
@@ -1573,11 +1573,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004)
+- [`db.redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18003)
 
   Write a command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004):**
+  **Call shape [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18003):**
 
   ```lm2
   db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -1585,7 +1585,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1138)
 
-  Source: [hiredis.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:17994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994) · [hiredis.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994)
+  Source: [hiredis.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:17993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17993) · [hiredis.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dbfbe2817adb86ab).
 
@@ -1593,11 +1593,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820)
+- [`db.redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17819)
 
   Command functions for an async context. Write the command to the output buffer and register the provided callback.
 
-  **Call shape [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820):**
+  **Call shape [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17819):**
 
   ```lm2
   db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -1605,7 +1605,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [async.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-970)
 
-  Source: [async.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805) · [async.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805)
+  Source: [async.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17804) · [async.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22af62533c2900ae).
 
@@ -1613,11 +1613,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021)
+- [`db.redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18020)
 
   Issue a command to Redis. In a blocking context, it is identical to calling redisAppendCommand, followed by redisGetReply. The function will return NULL if there was an error in performing the request, otherwise it will return the reply. In a non-blocking context, it is identical to calling only redisAppendCommand and will always return NULL.
 
-  **Call shape [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021):**
+  **Call shape [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18020):**
 
   ```lm2
   db.redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -1625,7 +1625,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1211)
 
-  Source: [hiredis.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008) · [hiredis.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008)
+  Source: [hiredis.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18007) · [hiredis.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7574b3cb7b6069d2).
 
@@ -1633,11 +1633,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266)
+- [`db.redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18265)
 
   Functions to format a command according to the protocol.
 
-  **Call shape [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266):**
+  **Call shape [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18265):**
 
   ```lm2
   db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -1645,7 +1645,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   **C implementation:** [hiredis.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-323)
 
-  Source: [hiredis.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256) · [hiredis.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256)
+  Source: [hiredis.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18255) · [hiredis.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18255)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a0bf8e8a4c09416).
 
@@ -1688,17 +1688,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | --- | --- |
 | `len`, `input`, `base`, `out`, `outcome`, `s`, `start`, `end` | The text range to parse, numeric base and result storage. out/outcome report the value and conversion progress; start/end bound the range. |
 
-- [`db.redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18764)
+- [`db.redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18763)
 
-  **Call shape [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18764):**
+  **Call shape [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18763):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_double(input_len input_input input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:18755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
+  **Implementation in header:** [ffc.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:18754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18754)
 
-  Source: [ffc.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:18755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
+  Source: [ffc.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:18754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_40b401407505a808).
 
@@ -1706,19 +1706,19 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780)
+- [`db.redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18779)
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780):**
+  **Call shape [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18779):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:18769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
+  **Implementation in header:** [ffc.h:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:18768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768)
 
-  Source: [ffc.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769) · [ffc.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:18769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
+  Source: [ffc.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768) · [ffc.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:18768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1d9bc786dd3ccf3f).
 
@@ -1726,17 +1726,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809)
+- [`db.redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18808)
 
-  **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809):**
+  **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18808):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_float(input_len input_s input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:18800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
+  **Implementation in header:** [ffc.h:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:18799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18799)
 
-  Source: [ffc.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:18800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
+  Source: [ffc.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:18799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1f91e9b907ca0bc7).
 
@@ -1744,19 +1744,19 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795)
+- [`db.redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18794)
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795):**
+  **Call shape [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18794):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:18784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
+  **Implementation in header:** [ffc.h:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:18783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783)
 
-  Source: [ffc.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784) · [ffc.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:18784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
+  Source: [ffc.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783) · [ffc.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:18783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51d67e7a15bf968f).
 
@@ -1764,17 +1764,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702)
+- [`db.redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18701)
 
-  **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702):**
+  **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18701):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
+  **Implementation in header:** [ffc.h:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18690)
 
-  Source: [ffc.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
+  Source: [ffc.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c414a583cbf0fbd3).
 
@@ -1782,17 +1782,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639)
+- [`db.redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18638)
 
-  **Call shape [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639):**
+  **Call shape [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18638):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
+  **Implementation in header:** [ffc.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18627)
 
-  Source: [ffc.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
+  Source: [ffc.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_486ca6eb613bbb8b).
 
@@ -1800,17 +1800,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718)
+- [`db.redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18717)
 
-  **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718):**
+  **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18717):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
+  **Implementation in header:** [ffc.h:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18706)
 
-  Source: [ffc.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
+  Source: [ffc.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44a0be4da138442c).
 
@@ -1818,19 +1818,19 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656)
+- [`db.redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18655)
 
   A simplified API; the result will be 0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656):**
+  **Call shape [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18655):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
+  **Implementation in header:** [ffc.h:3330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642)
 
-  Source: [ffc.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643) · [ffc.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
+  Source: [ffc.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642) · [ffc.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_155d64650e0de4f0).
 
@@ -1838,9 +1838,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189)
+- [`db.redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17188)
 
-  **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189):**
+  **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17188):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -1863,9 +1863,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-  **Implementation in header:** [ffc.h:3363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363) · [LMX adapter: db.lm2:17181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17181)
+  **Implementation in header:** [ffc.h:3363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363) · [LMX adapter: db.lm2:17180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17180)
 
-  Source: [ffc.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17181)
+  Source: [ffc.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2ad69eaf16e0f6e6).
 
@@ -1873,19 +1873,19 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827)
+- [`db.redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18826)
 
   section: parse
 
-  **Call shape [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827):**
+  **Call shape [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18826):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_options_default()
   ```
 
-  **Implementation in header:** [ffc.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:18821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
+  **Implementation in header:** [ffc.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:18820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820)
 
-  Source: [ffc.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:18821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821) · [ffc.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:18821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
+  Source: [ffc.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:18820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820) · [ffc.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:18820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47c6178c8c2bca40).
 
@@ -1893,17 +1893,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734)
+- [`db.redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18733)
 
-  **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734):**
+  **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18733):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
+  **Implementation in header:** [ffc.h:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18722)
 
-  Source: [ffc.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
+  Source: [ffc.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d416b928c9cdea1d).
 
@@ -1911,17 +1911,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671)
+- [`db.redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18670)
 
-  **Call shape [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671):**
+  **Call shape [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18670):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
+  **Implementation in header:** [ffc.h:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18659)
 
-  Source: [ffc.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
+  Source: [ffc.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18659)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_184dd47bcb413711).
 
@@ -1929,17 +1929,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750)
+- [`db.redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18749)
 
-  **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750):**
+  **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18749):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
   ```
 
-  **Implementation in header:** [ffc.h:3308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:18739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
+  **Implementation in header:** [ffc.h:3308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:18738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18738)
 
-  Source: [ffc.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:18739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
+  Source: [ffc.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:18738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_014edf9043f2ce65).
 
@@ -1947,17 +1947,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686)
+- [`db.redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18685)
 
-  **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686):**
+  **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18685):**
 
   ```lm2
   db.redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
   ```
 
-  **Implementation in header:** [ffc.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
+  **Implementation in header:** [ffc.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18674)
 
-  Source: [ffc.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
+  Source: [ffc.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88b5858c0731f8fc).
 
@@ -1972,9 +1972,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | `r` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `buf`, `len`, `reply`, `fn` | An input-byte chunk with its length; reply receives the assembled response. fn supplies reply-object factories, while bufcap bounds a provided buffer. |
 
-- [`db.redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18850)
+- [`db.redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18849)
 
-  **Call shape [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18850):**
+  **Call shape [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18849):**
 
   ```lm2
   db.redis\hiredis\redisReaderCreate()
@@ -1982,7 +1982,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [hiredis.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-707)
 
-  Source: [hiredis.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18845)
+  Source: [hiredis.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_24f2ad1183e3ec27).
 
@@ -1990,11 +1990,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489)
+- [`db.redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19488)
 
   Public API for the protocol parser.
 
-  **Call shape [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489):**
+  **Call shape [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19488):**
 
   ```lm2
   db.redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -2014,7 +2014,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [read.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-736)
 
-  Source: [read.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483) · [read.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483)
+  Source: [read.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19482) · [read.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b43120338b695dd9).
 
@@ -2022,9 +2022,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224)
+- [`db.redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18223)
 
-  **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224):**
+  **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18223):**
 
   ```lm2
   db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -2032,7 +2032,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [read.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-789)
 
-  Source: [read.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18215)
+  Source: [read.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c5165d3c00919540).
 
@@ -2055,18 +2055,18 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
       run:
           reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
           decoded :@ 0
-          Standard\assert(reader != 0)
-          Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative.REDIS_OK())
-          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded = 0)
-          Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative.REDIS_OK())
-          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded != 0)
-          reply :@HiredisNative.Reply (cast: (@(HiredisNative.Reply)) decoded)
-          Standard\assert(reply\type = HiredisNative.REDIS_REPLY_ARRAY() && reply\elements = 2)
-          Standard\assert(reply\element[0]\type = HiredisNative.REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
-          Standard\assert(reply\element[1]\type = HiredisNative.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+          standard.assert(reader != 0)
+          standard.assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = databases_hiredis.REDIS_OK())
+          standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded = 0)
+          standard.assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = databases_hiredis.REDIS_OK())
+          standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded != 0)
+          reply :@databases_hiredis.Reply (cast: (@(databases_hiredis.Reply)) decoded)
+          standard.assert(reply\type = databases_hiredis.REDIS_REPLY_ARRAY() && reply\elements = 2)
+          standard.assert(reply\element[0]\type = databases_hiredis.REDIS_REPLY_STRING() && standard.strcmp(reply\element[0]\str, "name") = 0)
+          standard.assert(reply\element[1]\type = databases_hiredis.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
           db.redis\freeReplyObject(reply)
           db.redis\redisReaderFree(reader)
-          Standard\puts("RESP reply: name, 42")
+          standard.puts("RESP reply: name, 42")
           return: 0
   ```
 
@@ -2074,9 +2074,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.lm3&lang=en&ref=main#line-1)
 
-- [`db.redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19478)
+- [`db.redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19477)
 
-  **Call shape [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19478):**
+  **Call shape [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19477):**
 
   ```lm2
   db.redis\hiredis\redisReaderFree(input_r)
@@ -2084,7 +2084,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [read.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-769)
 
-  Source: [read.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19474)
+  Source: [read.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4d82c0eef00b0154).
 
@@ -2092,9 +2092,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236)
+- [`db.redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18235)
 
-  **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236):**
+  **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18235):**
 
   ```lm2
   db.redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -2102,7 +2102,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [read.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-820)
 
-  Source: [read.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18229)
+  Source: [read.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_79e1f0601dcfe170).
 
@@ -2118,7 +2118,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | `privdata`, `data`, `userdata`, `arg`, `watcher`, `el` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 | `reply`, `buf`, `bufcap` | An input-byte chunk with its length; reply receives the assembled response. fn supplies reply-object factories, while bufcap bounds a provided buffer. |
 
-- [`db.redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19165)
+- [`db.redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19164)
 
   Function to free the reply objects hiredis returns by default.
 
@@ -2142,7 +2142,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-  **Call shape [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19165):**
+  **Call shape [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19164):**
 
   ```lm2
   db.redis\hiredis\freeReplyObject(input_reply)
@@ -2157,7 +2157,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [hiredis.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-91)
 
-  Source: [hiredis.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160)
+  Source: [hiredis.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_622ed1acc07f52ac).
 
@@ -2165,17 +2165,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938)
+- [`db.redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18937)
 
-  **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938):**
+  **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18937):**
 
   ```lm2
   db.redis\hiredis\redisAeAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [ae.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ae.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ae.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ae.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7662d148aeb4ac9f).
 
@@ -2183,17 +2183,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953)
+- [`db.redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18952)
 
-  **Call shape [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953):**
+  **Call shape [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18952):**
 
   ```lm2
   db.redis\hiredis\redisAeDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [ae.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ae.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ae.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ae.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ab61925b09a6219d).
 
@@ -2201,17 +2201,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598)
+- [`db.redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17597)
 
-  **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598):**
+  **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17597):**
 
   ```lm2
   db.redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
   ```
 
-  **Implementation in header:** [ae.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+  **Implementation in header:** [ae.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
-  Source: [ae.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+  Source: [ae.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7475fa512fa446ec).
 
@@ -2219,11 +2219,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364)
+- [`db.redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19363)
 
   Handle read/write events
 
-  **Call shape [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364):**
+  **Call shape [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19363):**
 
   ```lm2
   db.redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -2239,7 +2239,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [async.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-724)
 
-  Source: [async.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3ec6cf1138b5bda5).
 
@@ -2247,9 +2247,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379)
+- [`db.redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19378)
 
-  **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379):**
+  **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19378):**
 
   ```lm2
   db.redis\hiredis\redisAsyncRead(input_ac)
@@ -2257,7 +2257,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [async.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-709)
 
-  Source: [async.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e069a9fa84543ce1).
 
@@ -2265,11 +2265,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396)
+- [`db.redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19395)
 
   Use this function to handle a read event on the descriptor. It will try and read some bytes from the socket and feed them to the reply parser.
 
-  **Call shape [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396):**
+  **Call shape [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19395):**
 
   ```lm2
   db.redis\hiredis\redisBufferRead(input_c)
@@ -2296,7 +2296,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [hiredis.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-983)
 
-  Source: [hiredis.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  Source: [hiredis.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0105c75108213bcd).
 
@@ -2304,11 +2304,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171)
+- [`db.redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18170)
 
   In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
 
-  **Call shape [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171):**
+  **Call shape [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18170):**
 
   ```lm2
   db.redis\hiredis\redisGetReply(input_c input_reply)
@@ -2335,7 +2335,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [hiredis.c:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1073)
 
-  Source: [hiredis.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+  Source: [hiredis.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160) · [hiredis.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f7ac7d2f306ce3e6).
 
@@ -2343,11 +2343,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178)
+- [`db.redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18177)
 
   Get a reply from our reader or set an error in the context.
 
-  **Call shape [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178):**
+  **Call shape [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18177):**
 
   ```lm2
   db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -2355,7 +2355,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [hiredis.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1052)
 
-  Source: [hiredis.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+  Source: [hiredis.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa0c23fefdb1d5e7).
 
@@ -2363,17 +2363,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963)
+- [`db.redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18962)
 
-  **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963):**
+  **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18962):**
 
   ```lm2
   db.redis\hiredis\redisIvykisAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [ivykis.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ivykis.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ivykis.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ivykis.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6d2b8c8fc8f22c10).
 
@@ -2381,17 +2381,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978)
+- [`db.redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18977)
 
-  **Call shape [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978):**
+  **Call shape [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18977):**
 
   ```lm2
   db.redis\hiredis\redisIvykisDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [ivykis.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ivykis.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ivykis.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ivykis.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f15ba7c54ba3f3dd).
 
@@ -2399,17 +2399,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897)
+- [`db.redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18896)
 
-  **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897):**
+  **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18896):**
 
   ```lm2
   db.redis\hiredis\redisIvykisReadEvent(input_arg)
   ```
 
-  **Implementation in header:** [ivykis.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+  **Implementation in header:** [ivykis.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
-  Source: [ivykis.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+  Source: [ivykis.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dc3a8b21b9b1293c).
 
@@ -2417,17 +2417,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988)
+- [`db.redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18987)
 
-  **Call shape [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988):**
+  **Call shape [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18987):**
 
   ```lm2
   db.redis\hiredis\redisLibevAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02a4049c28ffb981).
 
@@ -2435,17 +2435,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003)
+- [`db.redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19002)
 
-  **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003):**
+  **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19002):**
 
   ```lm2
   db.redis\hiredis\redisLibevDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc3a4bc04700f739).
 
@@ -2453,17 +2453,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433)
+- [`db.redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17432)
 
-  **Call shape [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433):**
+  **Call shape [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17432):**
 
   ```lm2
   db.redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
   ```
 
-  **Implementation in header:** [libev.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+  **Implementation in header:** [libev.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
-  Source: [libev.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+  Source: [libev.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8556d3d5c1bc4691).
 
@@ -2471,17 +2471,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018)
+- [`db.redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19017)
 
-  **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018):**
+  **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19017):**
 
   ```lm2
   db.redis\hiredis\redisLibeventAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [libevent.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libevent.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libevent.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libevent.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5c09ff19cea7bfc0).
 
@@ -2489,17 +2489,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033)
+- [`db.redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19032)
 
-  **Call shape [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033):**
+  **Call shape [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19032):**
 
   ```lm2
   db.redis\hiredis\redisLibeventDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [libevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bfd091d35727bf0c).
 
@@ -2507,17 +2507,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043)
+- [`db.redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19042)
 
-  **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043):**
+  **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19042):**
 
   ```lm2
   db.redis\hiredis\redisLibhvAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [libhv.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libhv.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libhv.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libhv.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0fa11ede812434e4).
 
@@ -2525,17 +2525,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058)
+- [`db.redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19057)
 
-  **Call shape [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058):**
+  **Call shape [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19057):**
 
   ```lm2
   db.redis\hiredis\redisLibhvDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [libhv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libhv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libhv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libhv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7422f34038b6941d).
 
@@ -2543,17 +2543,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173)
+- [`db.redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19172)
 
-  **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173):**
+  **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19172):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventAddRead(input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  **Implementation in header:** [libsdevent.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-  Source: [libsdevent.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  Source: [libsdevent.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_39983d8dd78b434c).
 
@@ -2561,17 +2561,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188)
+- [`db.redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19187)
 
-  **Call shape [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188):**
+  **Call shape [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19187):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventDelRead(input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  **Implementation in header:** [libsdevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-  Source: [libsdevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  Source: [libsdevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc13878078c43c12).
 
@@ -2579,17 +2579,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068)
+- [`db.redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19067)
 
-  **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068):**
+  **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19067):**
 
   ```lm2
   db.redis\hiredis\redisLibuvAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [libuv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libuv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libuv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libuv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11147d9c163b7a08).
 
@@ -2597,17 +2597,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083)
+- [`db.redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19082)
 
-  **Call shape [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083):**
+  **Call shape [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19082):**
 
   ```lm2
   db.redis\hiredis\redisLibuvDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [libuv.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libuv.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libuv.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libuv.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_19d5e8b55e0611ec).
 
@@ -2615,17 +2615,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093)
+- [`db.redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19092)
 
-  **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093):**
+  **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19092):**
 
   ```lm2
   db.redis\hiredis\redisMacOSAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [macosx.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [macosx.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [macosx.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [macosx.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93e33681b3af9750).
 
@@ -2633,17 +2633,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108)
+- [`db.redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19107)
 
-  **Call shape [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108):**
+  **Call shape [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19107):**
 
   ```lm2
   db.redis\hiredis\redisMacOSDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [macosx.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [macosx.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [macosx.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [macosx.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c0622d992e302e6d).
 
@@ -2651,17 +2651,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118)
+- [`db.redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19117)
 
-  **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118):**
+  **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19117):**
 
   ```lm2
   db.redis\hiredis\redisModuleAddRead(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ad03d3962b1d439).
 
@@ -2669,17 +2669,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133)
+- [`db.redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19132)
 
-  **Call shape [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133):**
+  **Call shape [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19132):**
 
   ```lm2
   db.redis\hiredis\redisModuleDelRead(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058c456774b376fc).
 
@@ -2687,17 +2687,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415)
+- [`db.redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17414)
 
-  **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415):**
+  **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17414):**
 
   ```lm2
   db.redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+  **Implementation in header:** [redismoduleapi.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
-  Source: [redismoduleapi.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+  Source: [redismoduleapi.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a2392adc836261a).
 
@@ -2705,9 +2705,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105)
+- [`db.redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18104)
 
-  **Call shape [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105):**
+  **Call shape [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18104):**
 
   ```lm2
   db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -2715,7 +2715,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   **C implementation:** [net.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-83)
 
-  Source: [net.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18096)
+  Source: [net.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_596f8725306fd670).
 
@@ -2723,17 +2723,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910)
+- [`db.redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18909)
 
-  **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910):**
+  **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18909):**
 
   ```lm2
   db.redis\hiredis\redisPollAddRead(input_data)
   ```
 
-  **Implementation in header:** [poll.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  **Implementation in header:** [poll.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-  Source: [poll.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  Source: [poll.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_43dd209abb78b890).
 
@@ -2741,17 +2741,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925)
+- [`db.redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18924)
 
-  **Call shape [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925):**
+  **Call shape [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18924):**
 
   ```lm2
   db.redis\hiredis\redisPollDelRead(input_data)
   ```
 
-  **Implementation in header:** [poll.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  **Implementation in header:** [poll.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-  Source: [poll.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  Source: [poll.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9a7aa526e2cc8594).
 
@@ -2759,17 +2759,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926)
+- [`db.redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16925)
 
-  **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926):**
+  **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16925):**
 
   ```lm2
   db.redis\hiredis\redis_source_add_read(input_data)
   ```
 
-  **Implementation in header:** [glib.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  **Implementation in header:** [glib.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-  Source: [glib.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  Source: [glib.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e21ced71d3f77542).
 
@@ -2777,17 +2777,17 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941)
+- [`db.redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16940)
 
-  **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941):**
+  **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16940):**
 
   ```lm2
   db.redis\hiredis\redis_source_del_read(input_data)
   ```
 
-  **Implementation in header:** [glib.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  **Implementation in header:** [glib.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-  Source: [glib.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  Source: [glib.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_41b5d1a93d1a3243).
 
@@ -2806,17 +2806,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 | `timeout`, `tv`, `events`, `revents` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `privdata`, `data`, `userdata`, `fn`, `arg`, `watcher`, `el`, `base` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db.redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19529)
+- [`db.redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19528)
 
-  **Call shape [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19529):**
+  **Call shape [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19528):**
 
   ```lm2
   db.redis\hiredis\on_handle_close(input_handle)
   ```
 
-  **Implementation in header:** [libuv.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+  **Implementation in header:** [libuv.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
-  Source: [libuv.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+  Source: [libuv.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7fd1700a46455e14).
 
@@ -2824,17 +2824,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606)
+- [`db.redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17605)
 
-  **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606):**
+  **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17605):**
 
   ```lm2
   db.redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
   ```
 
-  **Implementation in header:** [ae.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+  **Implementation in header:** [ae.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
-  Source: [ae.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+  Source: [ae.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5638c67dfc8c135e).
 
@@ -2842,11 +2842,11 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358)
+- [`db.redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19357)
 
   Free the async context. When this function is called from a callback, control needs to be returned to redisProcessCallbacks() before actual free'ing. To do so, a flag is set on the context which is picked up by redisProcessCallbacks(). Otherwise, the context is immediately free'd.
 
-  **Call shape [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358):**
+  **Call shape [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19357):**
 
   ```lm2
   db.redis\hiredis\redisAsyncFree(input_ac)
@@ -2854,7 +2854,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [async.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-415)
 
-  Source: [async.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_90ab66d82a8938c0).
 
@@ -2862,9 +2862,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374)
+- [`db.redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19373)
 
-  **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374):**
+  **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19373):**
 
   ```lm2
   db.redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2872,7 +2872,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [async.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-759)
 
-  Source: [async.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d0b3b4254736f724).
 
@@ -2880,9 +2880,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782)
+- [`db.redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17781)
 
-  **Call shape [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782):**
+  **Call shape [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17781):**
 
   ```lm2
   db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2890,7 +2890,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [async.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1011)
 
-  Source: [async.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17775)
+  Source: [async.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a64d0373cb5c13d2).
 
@@ -2898,9 +2898,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384)
+- [`db.redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19383)
 
-  **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384):**
+  **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19383):**
 
   ```lm2
   db.redis\hiredis\redisAsyncWrite(input_ac)
@@ -2908,7 +2908,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [async.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-741)
 
-  Source: [async.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  Source: [async.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a69c5aa3d3c638dc).
 
@@ -2916,17 +2916,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902)
+- [`db.redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18901)
 
-  **Call shape [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902):**
+  **Call shape [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18901):**
 
   ```lm2
   db.redis\hiredis\redisIvykisWriteEvent(input_arg)
   ```
 
-  **Implementation in header:** [ivykis.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+  **Implementation in header:** [ivykis.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
-  Source: [ivykis.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+  Source: [ivykis.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_930d0977ca12c002).
 
@@ -2934,17 +2934,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439)
+- [`db.redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17438)
 
-  **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439):**
+  **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17438):**
 
   ```lm2
   db.redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
   ```
 
-  **Implementation in header:** [libev.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+  **Implementation in header:** [libev.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
-  Source: [libev.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+  Source: [libev.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cd6cf4616ddb9db4).
 
@@ -2952,17 +2952,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023)
+- [`db.redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19022)
 
-  **Call shape [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023):**
+  **Call shape [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19022):**
 
   ```lm2
   db.redis\hiredis\redisLibeventAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libevent.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libevent.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libevent.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libevent.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_af62d21f7f06c418).
 
@@ -2970,17 +2970,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888)
+- [`db.redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17887)
 
-  **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888):**
+  **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17887):**
 
   ```lm2
   db.redis\hiredis\redisLibeventAttach(input_ac input_base)
   ```
 
-  **Implementation in header:** [libevent.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
+  **Implementation in header:** [libevent.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17880)
 
-  Source: [libevent.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
+  Source: [libevent.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c6e4e6e5477893e9).
 
@@ -2988,17 +2988,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028)
+- [`db.redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19027)
 
-  **Call shape [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028):**
+  **Call shape [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19027):**
 
   ```lm2
   db.redis\hiredis\redisLibeventCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [libevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c42ca7051f0207bf).
 
@@ -3006,17 +3006,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038)
+- [`db.redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19037)
 
-  **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038):**
+  **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19037):**
 
   ```lm2
   db.redis\hiredis\redisLibeventDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libevent.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libevent.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libevent.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libevent.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_acc6f5d049aaac6a).
 
@@ -3024,17 +3024,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459)
+- [`db.redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19458)
 
-  **Call shape [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459):**
+  **Call shape [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19458):**
 
   ```lm2
   db.redis\hiredis\redisLibeventDestroy(input_e)
   ```
 
-  **Implementation in header:** [libevent.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
+  **Implementation in header:** [libevent.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19453)
 
-  Source: [libevent.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
+  Source: [libevent.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7ee98ea449cf96e8).
 
@@ -3042,17 +3042,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390)
+- [`db.redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17389)
 
-  **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390):**
+  **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17389):**
 
   ```lm2
   db.redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
   ```
 
-  **Implementation in header:** [libevent.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
+  **Implementation in header:** [libevent.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17381)
 
-  Source: [libevent.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
+  Source: [libevent.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6831c51d87ce20ec).
 
@@ -3060,17 +3060,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503)
+- [`db.redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17502)
 
-  **Call shape [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503):**
+  **Call shape [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17502):**
 
   ```lm2
   db.redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
   ```
 
-  **Implementation in header:** [libevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
+  **Implementation in header:** [libevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494)
 
-  Source: [libevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
+  Source: [libevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f5c3504e33072eee).
 
@@ -3078,17 +3078,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294)
+- [`db.redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19293)
 
-  **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294):**
+  **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19293):**
 
   ```lm2
   db.redis\hiredis\redisLibhvHandleEvents(input_io)
   ```
 
-  **Implementation in header:** [libhv.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
+  **Implementation in header:** [libhv.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19289)
 
-  Source: [libhv.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
+  Source: [libhv.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a68bcc66ed08af3e).
 
@@ -3096,17 +3096,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178)
+- [`db.redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19177)
 
-  **Call shape [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178):**
+  **Call shape [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19177):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventAddWrite(input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  **Implementation in header:** [libsdevent.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-  Source: [libsdevent.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  Source: [libsdevent.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_757142c2eface892).
 
@@ -3114,17 +3114,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900)
+- [`db.redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17899)
 
-  **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900):**
+  **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17899):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventAttach(input_ac input_event)
   ```
 
-  **Implementation in header:** [libsdevent.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
+  **Implementation in header:** [libsdevent.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17892)
 
-  Source: [libsdevent.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
+  Source: [libsdevent.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0213ccb5fa33199a).
 
@@ -3132,17 +3132,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183)
+- [`db.redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19182)
 
-  **Call shape [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183):**
+  **Call shape [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19182):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventCleanup(input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  **Implementation in header:** [libsdevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-  Source: [libsdevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  Source: [libsdevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7ce0a505eccb1aa).
 
@@ -3150,17 +3150,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193)
+- [`db.redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19192)
 
-  **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193):**
+  **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19192):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventDelWrite(input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  **Implementation in header:** [libsdevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-  Source: [libsdevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+  Source: [libsdevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bf028fa7dbefae66).
 
@@ -3168,17 +3168,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469)
+- [`db.redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19468)
 
-  **Call shape [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469):**
+  **Call shape [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19468):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventDestroy(input_e)
   ```
 
-  **Implementation in header:** [libsdevent.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
+  **Implementation in header:** [libsdevent.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19463)
 
-  Source: [libsdevent.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
+  Source: [libsdevent.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3eee01950962774b).
 
@@ -3186,17 +3186,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316)
+- [`db.redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18315)
 
-  **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316):**
+  **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18315):**
 
   ```lm2
   db.redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
   ```
 
-  **Implementation in header:** [libsdevent.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
+  **Implementation in header:** [libsdevent.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18304)
 
-  Source: [libsdevent.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
+  Source: [libsdevent.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47223b057b754518).
 
@@ -3204,17 +3204,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404)
+- [`db.redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18403)
 
-  **Call shape [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404):**
+  **Call shape [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18403):**
 
   ```lm2
   db.redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
   ```
 
-  **Implementation in header:** [libuv.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
+  **Implementation in header:** [libuv.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18396)
 
-  Source: [libuv.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
+  Source: [libuv.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_afd9b90c2c11f934).
 
@@ -3222,17 +3222,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995)
+- [`db.redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16994)
 
-  **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995):**
+  **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16994):**
 
   ```lm2
   db.redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
   ```
 
-  **Implementation in header:** [macosx.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
+  **Implementation in header:** [macosx.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16982)
 
-  Source: [macosx.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
+  Source: [macosx.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16982)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ba029d60e4b996f1).
 
@@ -3240,17 +3240,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`db.redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422)
+- [`db.redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17421)
 
-  **Call shape [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422):**
+  **Call shape [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17421):**
 
   ```lm2
   db.redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+  **Implementation in header:** [redismoduleapi.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
-  Source: [redismoduleapi.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+  Source: [redismoduleapi.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1bceb9a0ad00e5ed).
 
@@ -3258,17 +3258,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915)
+- [`db.redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18914)
 
-  **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915):**
+  **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18914):**
 
   ```lm2
   db.redis\hiredis\redisPollAddWrite(input_data)
   ```
 
-  **Implementation in header:** [poll.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  **Implementation in header:** [poll.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-  Source: [poll.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  Source: [poll.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8ee4f1a9f53c0f8).
 
@@ -3276,7 +3276,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329)
+- [`db.redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19328)
 
   **Upstream usage excerpt:**
 
@@ -3298,15 +3298,15 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329):**
+  **Call shape [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19328):**
 
   ```lm2
   db.redis\hiredis\redisPollAttach(input_ac)
   ```
 
-  **Implementation in header:** [poll.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+  **Implementation in header:** [poll.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
-  Source: [poll.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319) · [example-poll.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
+  Source: [poll.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318) · [example-poll.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_da040babca26d447).
 
@@ -3314,17 +3314,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920)
+- [`db.redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18919)
 
-  **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920):**
+  **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18919):**
 
   ```lm2
   db.redis\hiredis\redisPollCleanup(input_data)
   ```
 
-  **Implementation in header:** [poll.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  **Implementation in header:** [poll.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-  Source: [poll.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  Source: [poll.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e473b63e32f63b44).
 
@@ -3332,17 +3332,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930)
+- [`db.redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18929)
 
-  **Call shape [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930):**
+  **Call shape [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18929):**
 
   ```lm2
   db.redis\hiredis\redisPollDelWrite(input_data)
   ```
 
-  **Implementation in header:** [poll.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  **Implementation in header:** [poll.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-  Source: [poll.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+  Source: [poll.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4470f35adac0394).
 
@@ -3350,9 +3350,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818)
+- [`db.redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18817)
 
-  **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818):**
+  **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18817):**
 
   ```lm2
   db.redis\hiredis\redisPollGetNow()
@@ -3369,9 +3369,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-  **Implementation in header:** [poll.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18813)
+  **Implementation in header:** [poll.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18812)
 
-  Source: [poll.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18813)
+  Source: [poll.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_747b5fe698787578).
 
@@ -3379,17 +3379,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533)
+- [`db.redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17532)
 
-  **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533):**
+  **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17532):**
 
   ```lm2
   db.redis\hiredis\redisPollScheduleTimer(input_data input_tv)
   ```
 
-  **Implementation in header:** [poll.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
+  **Implementation in header:** [poll.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17525)
 
-  Source: [poll.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
+  Source: [poll.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2bfe5df84cc577d6).
 
@@ -3397,7 +3397,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745)
+- [`db.redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17744)
 
   Poll for io, handling any pending callbacks. The timeout argument can be positive to wait for a maximum given time for IO, zero to poll, or negative to wait forever
 
@@ -3417,15 +3417,15 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-  **Call shape [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745):**
+  **Call shape [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17744):**
 
   ```lm2
   db.redis\hiredis\redisPollTick(input_ac input_timeout)
   ```
 
-  **Implementation in header:** [poll.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
+  **Implementation in header:** [poll.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735)
 
-  Source: [poll.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736) · [poll.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
+  Source: [poll.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735) · [poll.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84c7c7d74a5b2376).
 
@@ -3433,17 +3433,17 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520)
+- [`db.redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19519)
 
-  **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520):**
+  **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19519):**
 
   ```lm2
   db.redis\hiredis\redisPollTimevalToDouble(input_tv)
   ```
 
-  **Implementation in header:** [poll.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
+  **Implementation in header:** [poll.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19513)
 
-  Source: [poll.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
+  Source: [poll.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8e22746b40b4a3f1).
 
@@ -3451,11 +3451,11 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142)
+- [`db.redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18141)
 
   Set a user provided RESP3 PUSH handler and return any old one set.
 
-  **Call shape [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142):**
+  **Call shape [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18141):**
 
   ```lm2
   db.redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -3463,7 +3463,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [hiredis.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-972)
 
-  Source: [hiredis.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18134)
+  Source: [hiredis.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_689f3fd55904c3b9).
 
@@ -3471,9 +3471,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392)
+- [`db.redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18391)
 
-  **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392):**
+  **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18391):**
 
   ```lm2
   db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -3481,7 +3481,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   **C implementation:** [sockcompat.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-258)
 
-  Source: [sockcompat.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18383)
+  Source: [sockcompat.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0ef10083ac492e03).
 
@@ -3502,11 +3502,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `argc`, `argv`, `sep`, `seplen`, `count`, `tokens`, `start`, `end` | Join arguments and a separator with its length; split returns tokens/count. start/end select a range, and from/to specify a character replacement map. |
 | `fmt`, `varargs`, `ap`, `value` | A format and values for appending formatted text, or a number to convert to SDS. |
 
-- [`db.redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19565)
+- [`db.redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19564)
 
   Return the pointer of the actual SDS allocation (normally SDS strings are referenced by the start of the string buffer).
 
-  **Call shape [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19565):**
+  **Call shape [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19564):**
 
   ```lm2
   db.redis\hiredis\sdsAllocPtr(input_s)
@@ -3514,7 +3514,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-290)
 
-  Source: [sds.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19558)
+  Source: [sds.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ea7d1363dddcc81).
 
@@ -3522,11 +3522,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576)
+- [`db.redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19575)
 
   Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
 
-  **Call shape [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576):**
+  **Call shape [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19575):**
 
   ```lm2
   db.redis\hiredis\sdsAllocSize(input_s)
@@ -3546,7 +3546,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-283)
 
-  Source: [sds.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19569)
+  Source: [sds.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c372b436a49df255).
 
@@ -3554,11 +3554,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554)
+- [`db.redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18553)
 
   Increment the sds length and decrements the left free space at the end of the string according to 'incr'. Also set the null term in the new end of the string.
 
-  **Call shape [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554):**
+  **Call shape [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18553):**
 
   ```lm2
   db.redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -3590,7 +3590,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-317)
 
-  Source: [sds.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18546)
+  Source: [sds.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d65909a53c2109f9).
 
@@ -3598,11 +3598,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584)
+- [`db.redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18583)
 
   Low level functions exposed to the user API
 
-  **Call shape [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584):**
+  **Call shape [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18583):**
 
   ```lm2
   db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -3622,7 +3622,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-197)
 
-  Source: [sds.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576)
+  Source: [sds.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_625857ea8da979dd).
 
@@ -3630,11 +3630,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554)
+- [`db.redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19553)
 
   Reallocate the sds string so that it has no free space at the end. The contained string remains not altered, but next concatenation operations will require a reallocation.
 
-  **Call shape [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554):**
+  **Call shape [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19553):**
 
   ```lm2
   db.redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -3650,7 +3650,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-250)
 
-  Source: [sds.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19547)
+  Source: [sds.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e8553d2517efa63).
 
@@ -3658,15 +3658,15 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402)
+- [`db.redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17401)
 
-  **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402):**
+  **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17401):**
 
   ```lm2
   db.redis\hiredis\sdsTest(input_argc input_argv)
   ```
 
-  Source: [sds.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
+  Source: [sds.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3140008981a5ca51).
 
@@ -3674,9 +3674,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156)
+- [`db.redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19155)
 
-  **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156):**
+  **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19155):**
 
   ```lm2
   db.redis\hiredis\sds_free(input_ptr)
@@ -3684,7 +3684,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1116)
 
-  Source: [sds.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+  Source: [sds.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cff81671f128a4bf).
 
@@ -3692,11 +3692,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640)
+- [`db.redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19639)
 
   Export the allocator used by SDS to the program using SDS. Sometimes the program SDS is linked to, may use a different set of allocators, but may want to allocate or free things that SDS will respectively free or allocate.
 
-  **Call shape [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640):**
+  **Call shape [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19639):**
 
   ```lm2
   db.redis\hiredis\sds_malloc(input_size)
@@ -3715,7 +3715,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1114)
 
-  Source: [sds.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+  Source: [sds.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1195bd3f70855df0).
 
@@ -3723,9 +3723,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521)
+- [`db.redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17520)
 
-  **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521):**
+  **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17520):**
 
   ```lm2
   db.redis\hiredis\sds_realloc(input_ptr input_size)
@@ -3733,7 +3733,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1115)
 
-  Source: [sds.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+  Source: [sds.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d5f2eea9b536de88).
 
@@ -3741,19 +3741,19 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907)
+- [`db.redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16906)
 
   sdsalloc() = sdsavail() + sdslen()
 
-  **Call shape [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907):**
+  **Call shape [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16906):**
 
   ```lm2
   db.redis\hiredis\sdsalloc(input_s)
   ```
 
-  **Implementation in header:** [sds.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  **Implementation in header:** [sds.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-  Source: [sds.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901) · [sds.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  Source: [sds.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900) · [sds.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a07f1f7b78e3037c).
 
@@ -3761,17 +3761,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912)
+- [`db.redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16911)
 
-  **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912):**
+  **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16911):**
 
   ```lm2
   db.redis\hiredis\sdsavail(input_s)
   ```
 
-  **Implementation in header:** [sds.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  **Implementation in header:** [sds.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-  Source: [sds.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  Source: [sds.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6f092252bab7e64b).
 
@@ -3779,11 +3779,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441)
+- [`db.redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18440)
 
   Append the specified null termianted C string to the sds string 's'.
 
-  **Call shape [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441):**
+  **Call shape [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L18440):**
 
   ```lm2
   db.redis\hiredis\sdscat(input_s input_t)
@@ -3799,7 +3799,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-396)
 
-  Source: [sds.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+  Source: [sds.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c663a12f3c6c3465).
 
@@ -3821,11 +3821,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541)
+- [`db.redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18540)
 
   Append the specified binary-safe string pointed by 't' of 'len' bytes to the end of the specified sds string 's'.
 
-  **Call shape [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541):**
+  **Call shape [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18540):**
 
   ```lm2
   db.redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -3841,7 +3841,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-381)
 
-  Source: [sds.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18530)
+  Source: [sds.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_770021b9490020c8).
 
@@ -3863,11 +3863,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482)
+- [`db.redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18481)
 
   Append to the sds string "s" an escaped string representation where all the non-printable characters (tested with isprint()) are turned into escapes in the form "\n\r\a...." or "\x<hex-number>".
 
-  **Call shape [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482):**
+  **Call shape [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18481):**
 
   ```lm2
   db.redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -3883,7 +3883,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-875)
 
-  Source: [sds.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18471)
+  Source: [sds.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_15a8ebc275173bed).
 
@@ -3891,11 +3891,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525)
+- [`db.redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18524)
 
   Append the specified sds 't' to the existing sds 's'.
 
-  **Call shape [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525):**
+  **Call shape [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18524):**
 
   ```lm2
   db.redis\hiredis\sdscatsds(input_s input_t)
@@ -3911,7 +3911,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-404)
 
-  Source: [sds.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18517)
+  Source: [sds.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1219456f18aa2970).
 
@@ -3919,11 +3919,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512)
+- [`db.redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18511)
 
   Like sdscatprintf() but gets va_list instead of being variadic.
 
-  **Call shape [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512):**
+  **Call shape [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18511):**
 
   ```lm2
   db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -3931,7 +3931,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-506)
 
-  Source: [sds.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
+  Source: [sds.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_36effcd5d7e6769b).
 
@@ -3939,11 +3939,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587)
+- [`db.redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19586)
 
   Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
 
-  **Call shape [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587):**
+  **Call shape [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19586):**
 
   ```lm2
   db.redis\hiredis\sdsclear(input_s)
@@ -3951,7 +3951,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-186)
 
-  Source: [sds.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  Source: [sds.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_904e39db26b10c4f).
 
@@ -3959,7 +3959,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887)
+- [`db.redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16886)
 
   Compare two sds strings s1 and s2 with memcmp().
 
@@ -3971,7 +3971,7 @@ SDS strings track length and capacity separately from content. They can grow or 
   additional characters, the longer string is considered to be greater than
   the smaller one.
 
-  **Call shape [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887):**
+  **Call shape [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16886):**
 
   ```lm2
   db.redis\hiredis\sdscmp(input_s1 input_s2)
@@ -3979,7 +3979,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-784)
 
-  Source: [sds.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16877)
+  Source: [sds.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16876)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eb5f7451e448fa2e).
 
@@ -3987,11 +3987,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449)
+- [`db.redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18448)
 
   Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
 
-  **Call shape [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449):**
+  **Call shape [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18448):**
 
   ```lm2
   db.redis\hiredis\sdscpy(input_s input_t)
@@ -3999,7 +3999,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-423)
 
-  Source: [sds.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+  Source: [sds.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4ce178c3dd22948).
 
@@ -4007,11 +4007,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497)
+- [`db.redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18496)
 
   Destructively modify the sds string 's' to hold the specified binary safe string pointed by 't' of length 'len' bytes.
 
-  **Call shape [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497):**
+  **Call shape [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18496):**
 
   ```lm2
   db.redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -4019,7 +4019,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-410)
 
-  Source: [sds.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18486)
+  Source: [sds.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_208fff52ff97d2c0).
 
@@ -4027,11 +4027,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897)
+- [`db.redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16896)
 
   Duplicate an sds string.
 
-  **Call shape [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897):**
+  **Call shape [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16896):**
 
   ```lm2
   db.redis\hiredis\sdsdup(input_s)
@@ -4039,7 +4039,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-153)
 
-  Source: [sds.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16891)
+  Source: [sds.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2573fd0ba47db05c).
 
@@ -4047,11 +4047,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859)
+- [`db.redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18858)
 
   Create an empty (zero length) sds string. Even in this case the string always has an implicit null term.
 
-  **Call shape [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859):**
+  **Call shape [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18858):**
 
   ```lm2
   db.redis\hiredis\sdsempty()
@@ -4059,7 +4059,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-142)
 
-  Source: [sds.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18853)
+  Source: [sds.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_71b9a254666d4ec2).
 
@@ -4067,11 +4067,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593)
+- [`db.redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19592)
 
   Free an sds string. No operation is performed if 's' is NULL.
 
-  **Call shape [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593):**
+  **Call shape [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19592):**
 
   ```lm2
   db.redis\hiredis\sdsfree(input_s)
@@ -4079,7 +4079,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-158)
 
-  Source: [sds.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  Source: [sds.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_571e7a3d75625160).
 
@@ -4087,11 +4087,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342)
+- [`db.redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18341)
 
   Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
-  **Call shape [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342):**
+  **Call shape [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18341):**
 
   ```lm2
   db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -4099,7 +4099,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-862)
 
-  Source: [sds.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18335)
+  Source: [sds.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6070977ddb5dcee7).
 
@@ -4107,11 +4107,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978)
+- [`db.redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16977)
 
   Create an sds string from a long long value. It is much faster than:
 
-  **Call shape [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978):**
+  **Call shape [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16977):**
 
   ```lm2
   db.redis\hiredis\sdsfromlonglong(input_value)
@@ -4126,7 +4126,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-498)
 
-  Source: [sds.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16972)
+  Source: [sds.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7bc95fdc5e030697).
 
@@ -4134,11 +4134,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607)
+- [`db.redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18606)
 
   Grow the sds to have the specified length. Bytes that were not part of the original length of the sds will be set to zero.
 
-  **Call shape [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607):**
+  **Call shape [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18606):**
 
   ```lm2
   db.redis\hiredis\sdsgrowzero(input_s input_len)
@@ -4154,7 +4154,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-363)
 
-  Source: [sds.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18598)
+  Source: [sds.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e28f98ce51d45b5a).
 
@@ -4162,17 +4162,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594)
+- [`db.redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18593)
 
-  **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594):**
+  **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18593):**
 
   ```lm2
   db.redis\hiredis\sdsinclen(input_s input_inc)
   ```
 
-  **Implementation in header:** [sds.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+  **Implementation in header:** [sds.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18587)
 
-  Source: [sds.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+  Source: [sds.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ac4646f1a3f022cb).
 
@@ -4180,11 +4180,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300)
+- [`db.redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18299)
 
   Join an array of C strings using the specified separator (also a C string). Returns the result as an sds string.
 
-  **Call shape [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300):**
+  **Call shape [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18299):**
 
   ```lm2
   db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -4192,7 +4192,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1086)
 
-  Source: [sds.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18290)
+  Source: [sds.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_62cc635fee6ac47e).
 
@@ -4200,11 +4200,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378)
+- [`db.redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18377)
 
   Like sdsjoin, but joins an array of SDS strings.
 
-  **Call shape [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378):**
+  **Call shape [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18377):**
 
   ```lm2
   db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -4212,7 +4212,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1098)
 
-  Source: [sds.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18366)
+  Source: [sds.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1aeb3ac667375cb6).
 
@@ -4220,17 +4220,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917)
+- [`db.redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16916)
 
-  **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917):**
+  **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L16916):**
 
   ```lm2
   db.redis\hiredis\sdslen(input_s)
   ```
 
-  **Implementation in header:** [sds.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  **Implementation in header:** [sds.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-  Source: [sds.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  Source: [sds.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7c33f7f035161c35).
 
@@ -4238,11 +4238,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466)
+- [`db.redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18465)
 
   Modify the string substituting all the occurrences of the set of characters specified in the 'from' string to the corresponding character in the 'to' array.
 
-  **Call shape [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466):**
+  **Call shape [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18465):**
 
   ```lm2
   db.redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -4261,7 +4261,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1070)
 
-  Source: [sds.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18454)
+  Source: [sds.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cb6a6d6763f47f98).
 
@@ -4269,11 +4269,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840)
+- [`db.redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16839)
 
   Create a new sds string starting from a null terminated C string.
 
-  **Call shape [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840):**
+  **Call shape [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16839):**
 
   ```lm2
   db.redis\hiredis\sdsnew(input_init)
@@ -4281,7 +4281,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-147)
 
-  Source: [sds.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16834)
+  Source: [sds.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de12b44eb4bf15d6).
 
@@ -4289,11 +4289,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377)
+- [`db.redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17376)
 
   Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
 
-  **Call shape [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377):**
+  **Call shape [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17376):**
 
   ```lm2
   db.redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -4315,7 +4315,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-83)
 
-  Source: [sds.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17368)
+  Source: [sds.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de7fa1cce642e54b).
 
@@ -4323,7 +4323,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571)
+- [`db.redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18570)
 
   Turn the string into a smaller (or equal) string containing only the substring specified by the 'start' and 'end' indexes.
 
@@ -4335,7 +4335,7 @@ SDS strings track length and capacity separately from content. They can grow or 
   s = sdsnew("Hello World");
   sdsrange(s,1,-1); => "ello World"
 
-  **Call shape [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571):**
+  **Call shape [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18570):**
 
   ```lm2
   db.redis\hiredis\sdsrange(input_s input_start input_end)
@@ -4356,7 +4356,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-729)
 
-  Source: [sds.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18559)
+  Source: [sds.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_89268329fd5df91a).
 
@@ -4364,17 +4364,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617)
+- [`db.redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18616)
 
-  **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617):**
+  **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18616):**
 
   ```lm2
   db.redis\hiredis\sdssetalloc(input_s input_newlen)
   ```
 
-  **Implementation in header:** [sds.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  **Implementation in header:** [sds.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
-  Source: [sds.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  Source: [sds.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8a0ebd788edd852).
 
@@ -4382,17 +4382,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623)
+- [`db.redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18622)
 
-  **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623):**
+  **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18622):**
 
   ```lm2
   db.redis\hiredis\sdssetlen(input_s input_newlen)
   ```
 
-  **Implementation in header:** [sds.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  **Implementation in header:** [sds.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
-  Source: [sds.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  Source: [sds.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ef63e9b3ad0032a).
 
@@ -4400,11 +4400,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350)
+- [`db.redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17349)
 
   Split a line into arguments, where every argument can be in the following programming-language REPL-alike form:
 
-  **Call shape [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350):**
+  **Call shape [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17349):**
 
   ```lm2
   db.redis\hiredis\sdssplitargs(input_line input_argc)
@@ -4433,7 +4433,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-943)
 
-  Source: [sds.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17342)
+  Source: [sds.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ecdf24d0dd115d4).
 
@@ -4441,11 +4441,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322)
+- [`db.redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17321)
 
   Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
 
-  **Call shape [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322):**
+  **Call shape [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17321):**
 
   ```lm2
   db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -4470,7 +4470,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-812)
 
-  Source: [sds.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17307)
+  Source: [sds.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b17891cf6ecd908).
 
@@ -4478,11 +4478,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599)
+- [`db.redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19598)
 
   Apply tolower() to every character of the sds string 's'.
 
-  **Call shape [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599):**
+  **Call shape [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19598):**
 
   ```lm2
   db.redis\hiredis\sdstolower(input_s)
@@ -4490,7 +4490,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-760)
 
-  Source: [sds.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  Source: [sds.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dcd2fb8040cfc31d).
 
@@ -4498,11 +4498,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605)
+- [`db.redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19604)
 
   Apply toupper() to every character of the sds string 's'.
 
-  **Call shape [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605):**
+  **Call shape [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19604):**
 
   ```lm2
   db.redis\hiredis\sdstoupper(input_s)
@@ -4510,7 +4510,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-767)
 
-  Source: [sds.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  Source: [sds.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c891d56da70276e).
 
@@ -4518,11 +4518,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429)
+- [`db.redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18428)
 
   Remove the part of the string from left and from right composed just of contiguous characters found in 'cset', that is a null terminted C string.
 
-  **Call shape [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429):**
+  **Call shape [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18428):**
 
   ```lm2
   db.redis\hiredis\sdstrim(input_s input_cset)
@@ -4546,7 +4546,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-694)
 
-  Source: [sds.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420)
+  Source: [sds.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b44087a60a6b5ad).
 
@@ -4554,11 +4554,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612)
+- [`db.redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19611)
 
   Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
 
-  **Call shape [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612):**
+  **Call shape [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19611):**
 
   ```lm2
   db.redis\hiredis\sdsupdatelen(input_s)
@@ -4583,7 +4583,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sds.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-177)
 
-  Source: [sds.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  Source: [sds.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_945373c122e9a167).
 
@@ -4598,17 +4598,17 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `c` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `size`, `ptr`, `nmemb`, `str`, `ha`, `res` | Memory to free/resize, allocation size or element count. ha provides a compatible set of hiredis allocators. |
 
-- [`db.redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19234)
+- [`db.redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19233)
 
-  **Call shape [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19234):**
+  **Call shape [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19233):**
 
   ```lm2
   db.redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
   ```
 
-  **Implementation in header:** [macosx.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
+  **Implementation in header:** [macosx.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19228)
 
-  Source: [macosx.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
+  Source: [macosx.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_488d49dfcff1691e).
 
@@ -4616,9 +4616,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623)
+- [`db.redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19622)
 
-  **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623):**
+  **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19622):**
 
   ```lm2
   db.redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -4626,9 +4626,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-70)
 
-  **Implementation in header:** [alloc.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62) · [LMX adapter: db.lm2:19617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19617)
+  **Implementation in header:** [alloc.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62) · [LMX adapter: db.lm2:19616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
-  Source: [alloc.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:19617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19617)
+  Source: [alloc.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:19616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bdfd54abc10f2e40).
 
@@ -4636,9 +4636,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151)
+- [`db.redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19150)
 
-  **Call shape [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151):**
+  **Call shape [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L19150):**
 
   ```lm2
   db.redis\hiredis\hi_free(input_ptr)
@@ -4646,9 +4646,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-86)
 
-  **Implementation in header:** [alloc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78) · [LMX adapter: db.lm2:19147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+  **Implementation in header:** [alloc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78) · [LMX adapter: db.lm2:19146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
-  Source: [alloc.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+  Source: [alloc.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7b9f5be111eda8f).
 
@@ -4656,9 +4656,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632)
+- [`db.redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19631)
 
-  **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632):**
+  **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19631):**
 
   ```lm2
   db.redis\hiredis\hi_malloc(input_size)
@@ -4666,9 +4666,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-66)
 
-  **Implementation in header:** [alloc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58) · [LMX adapter: db.lm2:19627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+  **Implementation in header:** [alloc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58) · [LMX adapter: db.lm2:19626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
-  Source: [alloc.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:19627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+  Source: [alloc.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:19626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_db3d2228f8aae427).
 
@@ -4676,9 +4676,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515)
+- [`db.redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17514)
 
-  **Call shape [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515):**
+  **Call shape [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17514):**
 
   ```lm2
   db.redis\hiredis\hi_realloc(input_ptr input_size)
@@ -4686,9 +4686,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-78)
 
-  **Implementation in header:** [alloc.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70) · [LMX adapter: db.lm2:17508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+  **Implementation in header:** [alloc.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70) · [LMX adapter: db.lm2:17507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
-  Source: [alloc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+  Source: [alloc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ee611f80c09ef31).
 
@@ -4696,9 +4696,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872)
+- [`db.redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16871)
 
-  **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872):**
+  **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16871):**
 
   ```lm2
   db.redis\hiredis\hi_strdup(input_str)
@@ -4706,9 +4706,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-82)
 
-  **Implementation in header:** [alloc.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74) · [LMX adapter: db.lm2:16867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16867)
+  **Implementation in header:** [alloc.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74) · [LMX adapter: db.lm2:16866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866)
 
-  Source: [alloc.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16867)
+  Source: [alloc.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_561f2934b320712c).
 
@@ -4716,11 +4716,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867)
+- [`db.redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18866)
 
   Reset allocators to use libc defaults
 
-  **Call shape [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867):**
+  **Call shape [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18866):**
 
   ```lm2
   db.redis\hiredis\hiredisResetAllocators()
@@ -4728,7 +4728,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-54)
 
-  Source: [alloc.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:18862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18862)
+  Source: [alloc.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:18861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18861)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f2e7f93f9abcdca).
 
@@ -4736,11 +4736,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305)
+- [`db.redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19304)
 
   Override hiredis' allocators with ones supplied by the user
 
-  **Call shape [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305):**
+  **Call shape [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19304):**
 
   ```lm2
   db.redis\hiredis\hiredisSetAllocators(input_ha)
@@ -4763,7 +4763,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [alloc.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-45)
 
-  Source: [alloc.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19299)
+  Source: [alloc.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1deb0c51eaec7ca4).
 
@@ -4771,7 +4771,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444)
+- [`db.redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19443)
 
   **Upstream usage excerpt:**
 
@@ -4793,7 +4793,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-  **Call shape [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444):**
+  **Call shape [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L19443):**
 
   ```lm2
   db.redis\hiredis\redisFree(input_c)
@@ -4801,7 +4801,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [hiredis.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-737)
 
-  Source: [hiredis.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440) · [example.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
+  Source: [hiredis.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19439) · [example.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_14aab942ef923835).
 
@@ -4809,9 +4809,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436)
+- [`db.redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19435)
 
-  **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436):**
+  **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19435):**
 
   ```lm2
   db.redis\hiredis\redisFreeKeepFd(input_c)
@@ -4819,7 +4819,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [hiredis.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-764)
 
-  Source: [hiredis.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19431)
+  Source: [hiredis.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a5f503659de112ca).
 
@@ -4827,9 +4827,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509)
+- [`db.redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19508)
 
-  **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509):**
+  **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19508):**
 
   ```lm2
   db.redis\hiredis\win32_freeaddrinfo(input_res)
@@ -4837,7 +4837,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [sockcompat.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-149)
 
-  Source: [sockcompat.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19505)
+  Source: [sockcompat.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5720252c7608f449).
 
@@ -4852,11 +4852,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `c` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `done` | Receives the completion flag from redisBufferWrite, indicating whether the output buffer has been fully sent. |
 
-- [`db.redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18129)
+- [`db.redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18128)
 
   Write the output buffer to the socket.
 
-  **Call shape [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18129):**
+  **Call shape [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18128):**
 
   ```lm2
   db.redis\hiredis\redisBufferWrite(input_c input_done)
@@ -4887,7 +4887,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   **C implementation:** [hiredis.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1011)
 
-  Source: [hiredis.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18121)
+  Source: [hiredis.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a52bcefafbc2c14e).
 
@@ -4910,11 +4910,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | `key`, `data`, `data_len`, `data_size`, `inc`, `new_value`, `values`, `stats` | Key, data and its length; inc adjusts a numeric counter, and new_value receives the updated value. values/stats receives reply collections or statistics. |
 | `baton`, `p`, `data_pool`, `temp_pool`, `min`, `smax`, `max`, `ttl` | Memory pools and user state; min/smax/max and ttl bound the connection pool, while rwto sets the read/write timeout. |
 
-- [`db.redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16636)
+- [`db.redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16635)
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
-  **Call shape [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16636):**
+  **Call shape [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16635):**
 
   ```lm2
   db.redis\apr_util\redis_add_server(input_rc input_server)
@@ -4930,7 +4930,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-143)
 
-  Source: [apr_redis.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-176) · [LMX adapter: db.lm2:16628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16628) · [apr_redis.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-184) · [LMX adapter: db.lm2:16628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16628)
+  Source: [apr_redis.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-176) · [LMX adapter: db.lm2:16627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16627) · [apr_redis.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-184) · [LMX adapter: db.lm2:16627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02111ffbc879e844).
 
@@ -4938,11 +4938,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378)
+- [`db.redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16377)
 
   Creates a new redisd client object
 
-  **Call shape [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378):**
+  **Call shape [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L16377):**
 
   ```lm2
   db.redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -4950,7 +4950,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-483)
 
-  Source: [apr_redis.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-239) · [LMX adapter: db.lm2:16366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16366) · [apr_redis.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-246) · [LMX adapter: db.lm2:16366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16366)
+  Source: [apr_redis.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-239) · [LMX adapter: db.lm2:16365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16365) · [apr_redis.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-246) · [LMX adapter: db.lm2:16365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0e1566f5fa06fc1).
 
@@ -4958,11 +4958,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470)
+- [`db.redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16469)
 
   Decrements a value
 
-  **Call shape [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470):**
+  **Call shape [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16469):**
 
   ```lm2
   db.redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -4970,7 +4970,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1403)
 
-  Source: [apr_redis.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-339) · [LMX adapter: db.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16458) · [apr_redis.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-346) · [LMX adapter: db.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16458)
+  Source: [apr_redis.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-339) · [LMX adapter: db.lm2:16457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16457) · [apr_redis.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-346) · [LMX adapter: db.lm2:16457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eaa565f194e81e59).
 
@@ -4978,11 +4978,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510)
+- [`db.redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16509)
 
   Deletes a key from a server
 
-  **Call shape [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510):**
+  **Call shape [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16509):**
 
   ```lm2
   db.redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -4990,7 +4990,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1030)
 
-  Source: [apr_redis.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-298) · [LMX adapter: db.lm2:16500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16500) · [apr_redis.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-304) · [LMX adapter: db.lm2:16500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16500)
+  Source: [apr_redis.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-298) · [LMX adapter: db.lm2:16499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16499) · [apr_redis.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-304) · [LMX adapter: db.lm2:16499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58d75b1a88e7f02f).
 
@@ -4998,11 +4998,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617)
+- [`db.redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16616)
 
   Disable a Server
 
-  **Call shape [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617):**
+  **Call shape [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16616):**
 
   ```lm2
   db.redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -5010,7 +5010,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-297)
 
-  Source: [apr_redis.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-208) · [LMX adapter: db.lm2:16609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16609) · [apr_redis.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-213) · [LMX adapter: db.lm2:16609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16609)
+  Source: [apr_redis.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-208) · [LMX adapter: db.lm2:16608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16608) · [apr_redis.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-213) · [LMX adapter: db.lm2:16608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a3d190135de4c7e).
 
@@ -5018,11 +5018,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624)
+- [`db.redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16623)
 
   Enables a Server for use again
 
-  **Call shape [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624):**
+  **Call shape [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16623):**
 
   ```lm2
   db.redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -5030,7 +5030,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-285)
 
-  Source: [apr_redis.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-199) · [LMX adapter: db.lm2:16609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16609) · [apr_redis.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-204) · [LMX adapter: db.lm2:16609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16609)
+  Source: [apr_redis.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-199) · [LMX adapter: db.lm2:16608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16608) · [apr_redis.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-204) · [LMX adapter: db.lm2:16608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_adb2913a005881ce).
 
@@ -5038,13 +5038,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495)
+- [`db.redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16494)
 
   Finds a Server object based on a hostname/port pair
 
   **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-  **Call shape [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495):**
+  **Call shape [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16494):**
 
   ```lm2
   db.redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -5052,7 +5052,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-219)
 
-  Source: [apr_redis.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-188) · [LMX adapter: db.lm2:16484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16484) · [apr_redis.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-195) · [LMX adapter: db.lm2:16484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16484)
+  Source: [apr_redis.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-188) · [LMX adapter: db.lm2:16483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16483) · [apr_redis.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-195) · [LMX adapter: db.lm2:16483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6c9ccb4c518c0e89).
 
@@ -5060,13 +5060,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453)
+- [`db.redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16452)
 
   Picks a server based on a hash
 
   **Result:** server that controls specified hash
 
-  **Call shape [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453):**
+  **Call shape [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16452):**
 
   ```lm2
   db.redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -5093,7 +5093,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-158)
 
-  Source: [apr_redis.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-159) · [LMX adapter: db.lm2:16444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16444) · [apr_redis.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-166) · [LMX adapter: db.lm2:16444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16444)
+  Source: [apr_redis.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-159) · [LMX adapter: db.lm2:16443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16443) · [apr_redis.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-166) · [LMX adapter: db.lm2:16443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0ea96f1bf90f2e84).
 
@@ -5101,11 +5101,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db.redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361)
+- [`db.redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16360)
 
   server selection compatible with the standard Perl Client.
 
-  **Call shape [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361):**
+  **Call shape [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16360):**
 
   ```lm2
   db.redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -5113,7 +5113,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-169)
 
-  Source: [apr_redis.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-169) · [LMX adapter: db.lm2:16350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16350) · [apr_redis.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-172) · [LMX adapter: db.lm2:16350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16350)
+  Source: [apr_redis.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-169) · [LMX adapter: db.lm2:16349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16349) · [apr_redis.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-172) · [LMX adapter: db.lm2:16349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a13472fb8435ba91).
 
@@ -5121,11 +5121,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db.redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588)
+- [`db.redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16587)
 
   Gets a value from the server, allocating the value out of p
 
-  **Call shape [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588):**
+  **Call shape [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16587):**
 
   ```lm2
   db.redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -5133,7 +5133,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-938)
 
-  Source: [apr_redis.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-251) · [LMX adapter: db.lm2:16572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16572) · [apr_redis.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-261) · [LMX adapter: db.lm2:16572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16572)
+  Source: [apr_redis.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-251) · [LMX adapter: db.lm2:16571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16571) · [apr_redis.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-261) · [LMX adapter: db.lm2:16571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f21095fc223f0872).
 
@@ -5141,13 +5141,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527)
+- [`db.redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16526)
 
   Creates a crc32 hash used to split keys between servers The crc32 hash is not compatible with old redisd clients.
 
   **Result:** crc32 hash of data
 
-  **Call shape [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527):**
+  **Call shape [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16526):**
 
   ```lm2
   db.redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -5155,7 +5155,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-603)
 
-  Source: [apr_redis.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-133) · [LMX adapter: db.lm2:16515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16515) · [apr_redis.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-141) · [LMX adapter: db.lm2:16515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16515)
+  Source: [apr_redis.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-133) · [LMX adapter: db.lm2:16514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16514) · [apr_redis.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-141) · [LMX adapter: db.lm2:16514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b24fb25c54aac5c7).
 
@@ -5163,11 +5163,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db.redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336)
+- [`db.redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16335)
 
   Pure CRC32 Hash. Used by some clients.
 
-  **Call shape [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336):**
+  **Call shape [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16335):**
 
   ```lm2
   db.redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -5175,7 +5175,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-579)
 
-  Source: [apr_redis.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-145) · [LMX adapter: db.lm2:16325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16325) · [apr_redis.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-148) · [LMX adapter: db.lm2:16325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16325)
+  Source: [apr_redis.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-145) · [LMX adapter: db.lm2:16324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16324) · [apr_redis.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-148) · [LMX adapter: db.lm2:16324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4505ddcc0ec4daa8).
 
@@ -5183,11 +5183,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db.redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345)
+- [`db.redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16344)
 
   hash compatible with the standard Perl Client.
 
-  **Call shape [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345):**
+  **Call shape [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16344):**
 
   ```lm2
   db.redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -5195,7 +5195,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-593)
 
-  Source: [apr_redis.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-152) · [LMX adapter: db.lm2:16325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16325) · [apr_redis.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-155) · [LMX adapter: db.lm2:16325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16325)
+  Source: [apr_redis.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-152) · [LMX adapter: db.lm2:16324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16324) · [apr_redis.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-155) · [LMX adapter: db.lm2:16324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_960531d96badc468).
 
@@ -5203,11 +5203,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db.redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479)
+- [`db.redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16478)
 
   Increments a value
 
-  **Call shape [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479):**
+  **Call shape [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16478):**
 
   ```lm2
   db.redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -5215,7 +5215,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1397)
 
-  Source: [apr_redis.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-328) · [LMX adapter: db.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16458) · [apr_redis.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-335) · [LMX adapter: db.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16458)
+  Source: [apr_redis.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-328) · [LMX adapter: db.lm2:16457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16457) · [apr_redis.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-335) · [LMX adapter: db.lm2:16457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ef8ec22de442f1ba).
 
@@ -5223,11 +5223,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431)
+- [`db.redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16430)
 
   Query a server's INFO
 
-  **Call shape [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431):**
+  **Call shape [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L16430):**
 
   ```lm2
   db.redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -5235,7 +5235,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1159)
 
-  Source: [apr_redis.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-318) · [LMX adapter: db.lm2:16421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16421) · [apr_redis.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-324) · [LMX adapter: db.lm2:16421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16421)
+  Source: [apr_redis.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-318) · [LMX adapter: db.lm2:16420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16420) · [apr_redis.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-324) · [LMX adapter: db.lm2:16420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_38172d803dec10d1).
 
@@ -5243,11 +5243,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604)
+- [`db.redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16603)
 
   Gets multiple values from the server, allocating the values out of p
 
-  **Call shape [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604):**
+  **Call shape [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16603):**
 
   ```lm2
   db.redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -5255,7 +5255,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1409)
 
-  Source: [apr_redis.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-358) · [LMX adapter: db.lm2:16593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16593) · [apr_redis.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-368) · [LMX adapter: db.lm2:16593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16593)
+  Source: [apr_redis.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-358) · [LMX adapter: db.lm2:16592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16592) · [apr_redis.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-368) · [LMX adapter: db.lm2:16592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b6263fa623c9a745).
 
@@ -5263,11 +5263,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647)
+- [`db.redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16646)
 
   Pings the server
 
-  **Call shape [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647):**
+  **Call shape [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16646):**
 
   ```lm2
   db.redis\apr_util\redis_ping(input_rs)
@@ -5275,7 +5275,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1112)
 
-  Source: [apr_redis.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-352) · [LMX adapter: db.lm2:16641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16641) · [apr_redis.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-356) · [LMX adapter: db.lm2:16641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16641)
+  Source: [apr_redis.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-352) · [LMX adapter: db.lm2:16640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16640) · [apr_redis.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-356) · [LMX adapter: db.lm2:16640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_11ab2d4c063bdbd4).
 
@@ -5283,11 +5283,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401)
+- [`db.redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16400)
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
-  **Call shape [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401):**
+  **Call shape [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16400):**
 
   ```lm2
   db.redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -5302,7 +5302,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-425)
 
-  Source: [apr_redis.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-216) · [LMX adapter: db.lm2:16383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16383) · [apr_redis.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-230) · [LMX adapter: db.lm2:16383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16383)
+  Source: [apr_redis.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-216) · [LMX adapter: db.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16382) · [apr_redis.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-230) · [LMX adapter: db.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_412f78c8ad3acb3e).
 
@@ -5310,11 +5310,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546)
+- [`db.redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16545)
 
   Sets a value by key on the server
 
-  **Call shape [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546):**
+  **Call shape [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L16545):**
 
   ```lm2
   db.redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -5322,7 +5322,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-639)
 
-  Source: [apr_redis.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-268) · [LMX adapter: db.lm2:16532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16532) · [apr_redis.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-276) · [LMX adapter: db.lm2:16532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16532)
+  Source: [apr_redis.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-268) · [LMX adapter: db.lm2:16531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16531) · [apr_redis.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-276) · [LMX adapter: db.lm2:16531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_80c8ecce28d0e018).
 
@@ -5330,11 +5330,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567)
+- [`db.redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16566)
 
   Sets a value by key on the server
 
-  **Call shape [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567):**
+  **Call shape [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16566):**
 
   ```lm2
   db.redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -5342,7 +5342,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-740)
 
-  Source: [apr_redis.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-282) · [LMX adapter: db.lm2:16551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16551) · [apr_redis.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-291) · [LMX adapter: db.lm2:16551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16551)
+  Source: [apr_redis.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-282) · [LMX adapter: db.lm2:16550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16550) · [apr_redis.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-291) · [LMX adapter: db.lm2:16550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16550)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a2ec092cfb05510).
 
@@ -5350,11 +5350,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416)
+- [`db.redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16415)
 
   Query a server for statistics
 
-  **Call shape [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416):**
+  **Call shape [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16415):**
 
   ```lm2
   db.redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -5362,7 +5362,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1520)
 
-  Source: [apr_redis.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-443) · [LMX adapter: db.lm2:16406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16406) · [apr_redis.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-449) · [LMX adapter: db.lm2:16406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16406)
+  Source: [apr_redis.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-443) · [LMX adapter: db.lm2:16405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16405) · [apr_redis.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-449) · [LMX adapter: db.lm2:16405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_583fa44a8e49f382).
 
@@ -5370,11 +5370,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439)
+- [`db.redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16438)
 
   Query a server's version
 
-  **Call shape [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439):**
+  **Call shape [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L16438):**
 
   ```lm2
   db.redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -5382,7 +5382,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [apr_redis.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1221)
 
-  Source: [apr_redis.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-308) · [LMX adapter: db.lm2:16421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16421) · [apr_redis.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-314) · [LMX adapter: db.lm2:16421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16421)
+  Source: [apr_redis.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-308) · [LMX adapter: db.lm2:16420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16420) · [apr_redis.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-314) · [LMX adapter: db.lm2:16420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dba297c8f4325cd).
 
@@ -5396,17 +5396,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | --- | --- |
 | `start`, `end`, `out`, `options` | Start/end bounds the character range to parse; out receives the resulting float/double. Options controls numeric syntax recognition. |
 
-- [`db.redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17161)
+- [`db.redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17160)
 
   When included from a FFC_IMPL translation unit, the critical-path API functions are declared always_inline so GCC inlines them at call sites in the same TU. In non-FFC_IMPL TUs the declarations are plain extern.
 
-  **Call shape [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17161):**
+  **Call shape [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17160):**
 
   ```lm2
   db.redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
   ```
 
-  Source: [ffc.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151)
+  Source: [ffc.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17150) · [ffc.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c20f64d947d812e6).
 
@@ -5414,17 +5414,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176)
+- [`db.redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17175)
 
-  **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176):**
+  **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17175):**
 
   ```lm2
   db.redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
   ```
 
-  **Implementation in header:** [ffc.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
+  **Implementation in header:** [ffc.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17165)
 
-  Source: [ffc.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
+  Source: [ffc.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9f6bb8556ee14c00).
 
@@ -5432,9 +5432,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202)
+- [`db.redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17201)
 
-  **Call shape [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202):**
+  **Call shape [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17201):**
 
   ```lm2
   db.redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -5457,7 +5457,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-  Source: [ffc.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17194)
+  Source: [ffc.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84adb41ef766db8e).
 
@@ -5465,17 +5465,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217)
+- [`db.redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17216)
 
-  **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217):**
+  **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17216):**
 
   ```lm2
   db.redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
   ```
 
-  **Implementation in header:** [ffc.h:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
+  **Implementation in header:** [ffc.h:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17206)
 
-  Source: [ffc.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
+  Source: [ffc.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f85d584416170f96).
 
@@ -5490,17 +5490,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | `ac` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `privdata`, `loop` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db.redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18943)
+- [`db.redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18942)
 
-  **Call shape [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18943):**
+  **Call shape [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18942):**
 
   ```lm2
   db.redis\hiredis\redisAeAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [ae.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ae.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ae.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ae.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a729ce022c8e7f65).
 
@@ -5508,17 +5508,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618)
+- [`db.redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17617)
 
-  **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618):**
+  **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17617):**
 
   ```lm2
   db.redis\hiredis\redisAeAttach(input_loop input_ac)
   ```
 
-  **Implementation in header:** [ae.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
+  **Implementation in header:** [ae.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17610)
 
-  Source: [ae.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
+  Source: [ae.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_52bd84af92e0f68e).
 
@@ -5526,17 +5526,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948)
+- [`db.redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18947)
 
-  **Call shape [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948):**
+  **Call shape [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18947):**
 
   ```lm2
   db.redis\hiredis\redisAeCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [ae.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ae.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ae.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ae.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_061c000d7963d72d).
 
@@ -5544,17 +5544,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958)
+- [`db.redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18957)
 
-  **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958):**
+  **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18957):**
 
   ```lm2
   db.redis\hiredis\redisAeDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [ae.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ae.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ae.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ae.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bae0f1fffd9ea52f).
 
@@ -5562,17 +5562,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968)
+- [`db.redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18967)
 
-  **Call shape [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968):**
+  **Call shape [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18967):**
 
   ```lm2
   db.redis\hiredis\redisIvykisAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [ivykis.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ivykis.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ivykis.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ivykis.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5344a5e34dddbe7a).
 
@@ -5580,17 +5580,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324)
+- [`db.redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19323)
 
-  **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324):**
+  **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19323):**
 
   ```lm2
   db.redis\hiredis\redisIvykisAttach(input_ac)
   ```
 
-  **Implementation in header:** [ivykis.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+  **Implementation in header:** [ivykis.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
-  Source: [ivykis.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+  Source: [ivykis.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_803804b828958406).
 
@@ -5598,17 +5598,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973)
+- [`db.redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18972)
 
-  **Call shape [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973):**
+  **Call shape [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18972):**
 
   ```lm2
   db.redis\hiredis\redisIvykisCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [ivykis.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ivykis.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ivykis.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ivykis.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ad04ea2705820db9).
 
@@ -5616,17 +5616,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983)
+- [`db.redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18982)
 
-  **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983):**
+  **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18982):**
 
   ```lm2
   db.redis\hiredis\redisIvykisDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [ivykis.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [ivykis.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [ivykis.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [ivykis.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a420727fbda1435).
 
@@ -5634,17 +5634,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993)
+- [`db.redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18992)
 
-  **Call shape [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993):**
+  **Call shape [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18992):**
 
   ```lm2
   db.redis\hiredis\redisLibevAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f5f29223203528c).
 
@@ -5652,9 +5652,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204)
+- [`db.redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19203)
 
-  **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204):**
+  **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19203):**
 
   ```lm2
   db.redis\hiredis\redisLibevAttach(input_ac)
@@ -5671,9 +5671,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [libev.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19198)
+  **Implementation in header:** [libev.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19197)
 
-  Source: [libev.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19198)
+  Source: [libev.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d697c81ed25abb1d).
 
@@ -5681,17 +5681,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998)
+- [`db.redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18997)
 
-  **Call shape [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998):**
+  **Call shape [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18997):**
 
   ```lm2
   db.redis\hiredis\redisLibevCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9d87d56092f09fcd).
 
@@ -5699,17 +5699,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008)
+- [`db.redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19007)
 
-  **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008):**
+  **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19007):**
 
   ```lm2
   db.redis\hiredis\redisLibevDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa768db5a9553699).
 
@@ -5717,17 +5717,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013)
+- [`db.redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19012)
 
-  **Call shape [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013):**
+  **Call shape [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19012):**
 
   ```lm2
   db.redis\hiredis\redisLibevStopTimer(input_privdata)
   ```
 
-  **Implementation in header:** [libev.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libev.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libev.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libev.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7e12583337ca943).
 
@@ -5735,17 +5735,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048)
+- [`db.redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19047)
 
-  **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048):**
+  **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19047):**
 
   ```lm2
   db.redis\hiredis\redisLibhvAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libhv.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libhv.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libhv.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libhv.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6964d195f2d3ff73).
 
@@ -5753,17 +5753,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770)
+- [`db.redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17769)
 
-  **Call shape [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770):**
+  **Call shape [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17769):**
 
   ```lm2
   db.redis\hiredis\redisLibhvAttach(input_ac input_loop)
   ```
 
-  **Implementation in header:** [libhv.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
+  **Implementation in header:** [libhv.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17762)
 
-  Source: [libhv.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
+  Source: [libhv.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512c7fb10db7b3e9).
 
@@ -5771,17 +5771,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053)
+- [`db.redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19052)
 
-  **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053):**
+  **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19052):**
 
   ```lm2
   db.redis\hiredis\redisLibhvCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [libhv.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libhv.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libhv.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libhv.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_182d170259738625).
 
@@ -5789,17 +5789,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063)
+- [`db.redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19062)
 
-  **Call shape [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063):**
+  **Call shape [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19062):**
 
   ```lm2
   db.redis\hiredis\redisLibhvDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libhv.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libhv.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libhv.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libhv.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a83fa4edba7662e2).
 
@@ -5807,17 +5807,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073)
+- [`db.redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19072)
 
-  **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073):**
+  **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19072):**
 
   ```lm2
   db.redis\hiredis\redisLibuvAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libuv.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libuv.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libuv.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libuv.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ee686d3535eca00).
 
@@ -5825,17 +5825,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912)
+- [`db.redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17911)
 
-  **Call shape [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912):**
+  **Call shape [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17911):**
 
   ```lm2
   db.redis\hiredis\redisLibuvAttach(input_ac input_loop)
   ```
 
-  **Implementation in header:** [libuv.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
+  **Implementation in header:** [libuv.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17904)
 
-  Source: [libuv.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
+  Source: [libuv.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0903a6bfd11a53df).
 
@@ -5843,17 +5843,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078)
+- [`db.redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19077)
 
-  **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078):**
+  **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19077):**
 
   ```lm2
   db.redis\hiredis\redisLibuvCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [libuv.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libuv.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libuv.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libuv.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_876b7bc4111d9397).
 
@@ -5861,17 +5861,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088)
+- [`db.redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19087)
 
-  **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088):**
+  **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19087):**
 
   ```lm2
   db.redis\hiredis\redisLibuvDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [libuv.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [libuv.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [libuv.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [libuv.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc56578a3e0ac071).
 
@@ -5903,17 +5903,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634)
+- [`db.redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17633)
 
-  **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634):**
+  **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17633):**
 
   ```lm2
   db.redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
   ```
 
-  **Implementation in header:** [win32.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
+  **Implementation in header:** [win32.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17622)
 
-  Source: [win32.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
+  Source: [win32.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45d67b73f59a1b65).
 
@@ -5921,11 +5921,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697)
+- [`db.redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17696)
 
   Add an element to the target hash table
 
-  **Call shape [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697):**
+  **Call shape [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17696):**
 
   ```lm2
   db.redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -5933,7 +5933,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-141)
 
-  Source: [dict.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688)
+  Source: [dict.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c985de3d60a1217).
 
@@ -5941,11 +5941,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659)
+- [`db.redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17658)
 
   Create a new hash table
 
-  **Call shape [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659):**
+  **Call shape [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17658):**
 
   ```lm2
   db.redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -5953,7 +5953,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-74)
 
-  Source: [dict.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17650)
+  Source: [dict.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b88b58751d0c0b8d).
 
@@ -5961,11 +5961,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672)
+- [`db.redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17671)
 
   Search and remove an element
 
-  **Call shape [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672):**
+  **Call shape [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17671):**
 
   ```lm2
   db.redis\hiredis\dictDelete(input_ht input_key)
@@ -5973,7 +5973,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-194)
 
-  Source: [dict.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17664)
+  Source: [dict.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84f36d21d82a24e4).
 
@@ -5981,11 +5981,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719)
+- [`db.redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17718)
 
   Expand or create the hashtable
 
-  **Call shape [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719):**
+  **Call shape [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17718):**
 
   ```lm2
   db.redis\hiredis\dictExpand(input_ht input_size)
@@ -5993,7 +5993,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-92)
 
-  Source: [dict.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17711)
+  Source: [dict.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eab6179b517c14eb).
 
@@ -6001,9 +6001,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683)
+- [`db.redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17682)
 
-  **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683):**
+  **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L17682):**
 
   ```lm2
   db.redis\hiredis\dictFind(input_ht input_key)
@@ -6011,7 +6011,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-255)
 
-  Source: [dict.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17676)
+  Source: [dict.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44143ce98ef4e967).
 
@@ -6019,11 +6019,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363)
+- [`db.redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17362)
 
   API
 
-  **Call shape [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363):**
+  **Call shape [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17362):**
 
   ```lm2
   db.redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -6051,7 +6051,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-54)
 
-  Source: [dict.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355)
+  Source: [dict.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b61fc4bffd70b419).
 
@@ -6059,9 +6059,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645)
+- [`db.redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17644)
 
-  **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645):**
+  **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17644):**
 
   ```lm2
   db.redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -6069,7 +6069,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-270)
 
-  Source: [dict.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17639)
+  Source: [dict.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8674c7657b82480d).
 
@@ -6077,9 +6077,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285)
+- [`db.redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19284)
 
-  **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285):**
+  **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L19284):**
 
   ```lm2
   db.redis\hiredis\dictNext(input_iter)
@@ -6087,7 +6087,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-277)
 
-  Source: [dict.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19280)
+  Source: [dict.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1222f651ba47fe69).
 
@@ -6095,11 +6095,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275)
+- [`db.redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19274)
 
   Clear & Release the hash table
 
-  **Call shape [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275):**
+  **Call shape [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19274):**
 
   ```lm2
   db.redis\hiredis\dictRelease(input_ht)
@@ -6107,7 +6107,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-250)
 
-  Source: [dict.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19270)
+  Source: [dict.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eec8535436eb8863).
 
@@ -6115,11 +6115,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706)
+- [`db.redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17705)
 
   Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
 
-  **Call shape [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706):**
+  **Call shape [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17705):**
 
   ```lm2
   db.redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -6127,7 +6127,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [dict.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-169)
 
-  Source: [dict.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688)
+  Source: [dict.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0afef6809a7fa0e).
 
@@ -6135,17 +6135,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534)
+- [`db.redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19533)
 
-  **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534):**
+  **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19533):**
 
   ```lm2
   db.redis\hiredis\on_timer_close(input_handle)
   ```
 
-  **Implementation in header:** [libuv.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+  **Implementation in header:** [libuv.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
-  Source: [libuv.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+  Source: [libuv.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0726c60d4af8a88).
 
@@ -6153,9 +6153,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401)
+- [`db.redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19400)
 
-  **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401):**
+  **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19400):**
 
   ```lm2
   db.redis\hiredis\redisCheckSocketError(input_c)
@@ -6163,7 +6163,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [net.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-433)
 
-  Source: [net.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  Source: [net.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_559ad4b4f88b4b10).
 
@@ -6171,11 +6171,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407)
+- [`db.redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19406)
 
   Enable connection KeepAlive.
 
-  **Call shape [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407):**
+  **Call shape [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19406):**
 
   ```lm2
   db.redis\hiredis\redisEnableKeepAlive(input_c)
@@ -6183,7 +6183,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [hiredis.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-962)
 
-  Source: [hiredis.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  Source: [hiredis.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_955be16b68d646f4).
 
@@ -6191,9 +6191,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054)
+- [`db.redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18053)
 
-  **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054):**
+  **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18053):**
 
   ```lm2
   db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -6201,7 +6201,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [hiredis.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-957)
 
-  Source: [hiredis.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+  Source: [hiredis.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7f76854790dd2ded).
 
@@ -6209,9 +6209,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060)
+- [`db.redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18059)
 
-  **Call shape [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060):**
+  **Call shape [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18059):**
 
   ```lm2
   db.redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -6219,7 +6219,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [net.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-201)
 
-  Source: [net.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+  Source: [net.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a890f2e8ae171a5).
 
@@ -6227,17 +6227,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098)
+- [`db.redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19097)
 
-  **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098):**
+  **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19097):**
 
   ```lm2
   db.redis\hiredis\redisMacOSAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [macosx.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [macosx.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [macosx.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [macosx.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2695bb2b37d2fcd6).
 
@@ -6245,17 +6245,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731)
+- [`db.redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17730)
 
-  **Call shape [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731):**
+  **Call shape [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17730):**
 
   ```lm2
   db.redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
   ```
 
-  **Implementation in header:** [macosx.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
+  **Implementation in header:** [macosx.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17723)
 
-  Source: [macosx.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
+  Source: [macosx.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_16f3d21c09ed15a4).
 
@@ -6263,17 +6263,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103)
+- [`db.redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19102)
 
-  **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103):**
+  **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19102):**
 
   ```lm2
   db.redis\hiredis\redisMacOSCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [macosx.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [macosx.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [macosx.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [macosx.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a6f21834bd8d1de).
 
@@ -6281,17 +6281,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113)
+- [`db.redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19112)
 
-  **Call shape [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113):**
+  **Call shape [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19112):**
 
   ```lm2
   db.redis\hiredis\redisMacOSDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [macosx.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [macosx.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [macosx.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [macosx.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cf81fd622f32f667).
 
@@ -6299,17 +6299,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123)
+- [`db.redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19122)
 
-  **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123):**
+  **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19122):**
 
   ```lm2
   db.redis\hiredis\redisModuleAddWrite(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9eb677e93dfe3e5e).
 
@@ -6317,17 +6317,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758)
+- [`db.redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17757)
 
-  **Call shape [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758):**
+  **Call shape [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17757):**
 
   ```lm2
   db.redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
+  **Implementation in header:** [redismoduleapi.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17749)
 
-  Source: [redismoduleapi.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
+  Source: [redismoduleapi.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0f05508d838d2e2).
 
@@ -6335,17 +6335,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128)
+- [`db.redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19127)
 
-  **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128):**
+  **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19127):**
 
   ```lm2
   db.redis\hiredis\redisModuleCleanup(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_57cf7dc4da8adab9).
 
@@ -6353,19 +6353,19 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842)
+- [`db.redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18841)
 
   Check if Redis version is compatible with the adapter.
 
-  **Call shape [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842):**
+  **Call shape [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18841):**
 
   ```lm2
   db.redis\hiredis\redisModuleCompatibilityCheck()
   ```
 
-  **Implementation in header:** [redismoduleapi.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+  **Implementation in header:** [redismoduleapi.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
-  Source: [redismoduleapi.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [redismoduleapi.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+  Source: [redismoduleapi.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:18829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829) · [redismoduleapi.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512bbb171abeae85).
 
@@ -6373,17 +6373,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138)
+- [`db.redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19137)
 
-  **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138):**
+  **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19137):**
 
   ```lm2
   db.redis\hiredis\redisModuleDelWrite(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e1f7947ecaa73fd3).
 
@@ -6391,17 +6391,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143)
+- [`db.redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19142)
 
-  **Call shape [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143):**
+  **Call shape [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19142):**
 
   ```lm2
   db.redis\hiredis\redisModuleStopTimer(input_privdata)
   ```
 
-  **Implementation in header:** [redismoduleapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  **Implementation in header:** [redismoduleapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-  Source: [redismoduleapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+  Source: [redismoduleapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b45cf12e162eb917).
 
@@ -6409,9 +6409,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449)
+- [`db.redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19448)
 
-  **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449):**
+  **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19448):**
 
   ```lm2
   db.redis\hiredis\redisNetClose(input_c)
@@ -6419,7 +6419,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [net.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-76)
 
-  Source: [net.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440)
+  Source: [net.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c8c1f4162486ba59).
 
@@ -6427,9 +6427,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427)
+- [`db.redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19426)
 
-  **Call shape [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427):**
+  **Call shape [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19426):**
 
   ```lm2
   db.redis\hiredis\redisNetWrite(input_c)
@@ -6437,7 +6437,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [net.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-105)
 
-  Source: [net.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19422)
+  Source: [net.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34fec9fb989d494c).
 
@@ -6445,9 +6445,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418)
+- [`db.redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19417)
 
-  **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418):**
+  **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19417):**
 
   ```lm2
   db.redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -6455,7 +6455,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [net.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-255)
 
-  Source: [net.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  Source: [net.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45f0944409996f9b).
 
@@ -6463,17 +6463,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931)
+- [`db.redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16930)
 
-  **Call shape [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931):**
+  **Call shape [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16930):**
 
   ```lm2
   db.redis\hiredis\redis_source_add_write(input_data)
   ```
 
-  **Implementation in header:** [glib.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  **Implementation in header:** [glib.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-  Source: [glib.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  Source: [glib.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4add2314b4811bfb).
 
@@ -6481,17 +6481,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215)
+- [`db.redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19214)
 
-  **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215):**
+  **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19214):**
 
   ```lm2
   db.redis\hiredis\redis_source_check(input_source)
   ```
 
-  **Implementation in header:** [glib.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
+  **Implementation in header:** [glib.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19208)
 
-  Source: [glib.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
+  Source: [glib.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d79dc39de175364d).
 
@@ -6499,17 +6499,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936)
+- [`db.redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16935)
 
-  **Call shape [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936):**
+  **Call shape [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16935):**
 
   ```lm2
   db.redis\hiredis\redis_source_cleanup(input_data)
   ```
 
-  **Implementation in header:** [glib.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  **Implementation in header:** [glib.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-  Source: [glib.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  Source: [glib.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34b877c2c0ab18a9).
 
@@ -6517,17 +6517,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946)
+- [`db.redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16945)
 
-  **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946):**
+  **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16945):**
 
   ```lm2
   db.redis\hiredis\redis_source_del_write(input_data)
   ```
 
-  **Implementation in header:** [glib.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  **Implementation in header:** [glib.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-  Source: [glib.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+  Source: [glib.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c447784ef3bbdf40).
 
@@ -6535,17 +6535,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466)
+- [`db.redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17465)
 
-  **Call shape [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466):**
+  **Call shape [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17465):**
 
   ```lm2
   db.redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
   ```
 
-  **Implementation in header:** [glib.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
+  **Implementation in header:** [glib.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17454)
 
-  Source: [glib.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
+  Source: [glib.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d6ba2717bf01f030).
 
@@ -6553,17 +6553,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224)
+- [`db.redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19223)
 
-  **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224):**
+  **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19223):**
 
   ```lm2
   db.redis\hiredis\redis_source_finalize(input_source)
   ```
 
-  **Implementation in header:** [glib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
+  **Implementation in header:** [glib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19218)
 
-  Source: [glib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
+  Source: [glib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058192825da3ede6).
 
@@ -6571,17 +6571,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338)
+- [`db.redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19337)
 
-  **Call shape [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338):**
+  **Call shape [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19337):**
 
   ```lm2
   db.redis\hiredis\redis_source_new(input_ac)
   ```
 
-  **Implementation in header:** [glib.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
+  **Implementation in header:** [glib.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19332)
 
-  Source: [glib.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
+  Source: [glib.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ff9f3f142ed2ba79).
 
@@ -6589,17 +6589,17 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479)
+- [`db.redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17478)
 
-  **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479):**
+  **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17478):**
 
   ```lm2
   db.redis\hiredis\redis_source_prepare(input_source input_timeout_)
   ```
 
-  **Implementation in header:** [glib.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
+  **Implementation in header:** [glib.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17470)
 
-  Source: [glib.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
+  Source: [glib.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93d55d746da9d125).
 
@@ -6607,9 +6607,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829)
+- [`db.redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16828)
 
-  **Call shape [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829):**
+  **Call shape [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L16828):**
 
   ```lm2
   db.redis\hiredis\win32_close(input_fd)
@@ -6617,7 +6617,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-240)
 
-  Source: [sockcompat.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16824)
+  Source: [sockcompat.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7762eb72fa5f09e).
 
@@ -6625,9 +6625,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967)
+- [`db.redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16966)
 
-  **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967):**
+  **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16966):**
 
   ```lm2
   db.redis\hiredis\win32_gai_strerror(input_errcode)
@@ -6635,7 +6635,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-134)
 
-  Source: [sockcompat.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:16962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16962)
+  Source: [sockcompat.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:16961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a67ff95e916f58c).
 
@@ -6643,11 +6643,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146)
+- [`db.redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17145)
 
   Emulate the parts of the BSD socket API that we need (override the winsock signatures).
 
-  **Call shape [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146):**
+  **Call shape [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17145):**
 
   ```lm2
   db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -6655,7 +6655,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-115)
 
-  Source: [sockcompat.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134) · [sockcompat.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134)
+  Source: [sockcompat.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17133) · [sockcompat.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5101ecdadc8fa69f).
 
@@ -6663,9 +6663,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059)
+- [`db.redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17058)
 
-  **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059):**
+  **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17058):**
 
   ```lm2
   db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -6673,7 +6673,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-198)
 
-  Source: [sockcompat.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17047)
+  Source: [sockcompat.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b181a98bef1d52c).
 
@@ -6681,9 +6681,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112)
+- [`db.redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17111)
 
-  **Call shape [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112):**
+  **Call shape [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17111):**
 
   ```lm2
   db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -6691,7 +6691,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-165)
 
-  Source: [sockcompat.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17103)
+  Source: [sockcompat.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c7627eb20901d8dc).
 
@@ -6699,9 +6699,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077)
+- [`db.redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17076)
 
-  **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077):**
+  **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17076):**
 
   ```lm2
   db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -6709,7 +6709,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-246)
 
-  Source: [sockcompat.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17064)
+  Source: [sockcompat.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fec60fdb93692e5e).
 
@@ -6717,9 +6717,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025)
+- [`db.redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17024)
 
-  **Call shape [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025):**
+  **Call shape [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17024):**
 
   ```lm2
   db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -6727,7 +6727,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-264)
 
-  Source: [sockcompat.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17017)
+  Source: [sockcompat.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6cafc390fc89a60a).
 
@@ -6735,9 +6735,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012)
+- [`db.redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17011)
 
-  **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012):**
+  **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17011):**
 
   ```lm2
   db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -6745,7 +6745,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-252)
 
-  Source: [sockcompat.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:17000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17000)
+  Source: [sockcompat.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:16999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3494eb43032b7283).
 
@@ -6753,9 +6753,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042)
+- [`db.redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17041)
 
-  **Call shape [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042):**
+  **Call shape [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17041):**
 
   ```lm2
   db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -6763,7 +6763,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-227)
 
-  Source: [sockcompat.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17030)
+  Source: [sockcompat.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_397aa8afc2818807).
 
@@ -6771,9 +6771,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958)
+- [`db.redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16957)
 
-  **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958):**
+  **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16957):**
 
   ```lm2
   db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
@@ -6781,7 +6781,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **C implementation:** [sockcompat.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-153)
 
-  Source: [sockcompat.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:16951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16951)
+  Source: [sockcompat.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:16950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_65f8b3864284898b).
 

@@ -97,15 +97,15 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Native result:** `int`.
 
-**Call shape [`c99_vsnprintf`](../db.lm2#L17634):**
+**Call shape [`c99_vsnprintf`](../db.lm2#L17633):**
 
 ```lm2
 db.redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
-**Implementation in header:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
+**Implementation in header:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17622)
 
-Source: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
+Source: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17622)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -131,7 +131,7 @@ static int dictAdd ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Call shape [`dictAdd`](../db.lm2#L17697):**
+**Call shape [`dictAdd`](../db.lm2#L17696):**
 
 ```lm2
 db.redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -139,7 +139,7 @@ db.redis\hiredis\dictAdd(input_ht input_key input_val)
 
 **C implementation:** [dict.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-141)
 
-Source: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140)
+Source: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17687) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -164,7 +164,7 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 
 **Native result:** `dict *`.
 
-**Call shape [`dictCreate`](../db.lm2#L17659):**
+**Call shape [`dictCreate`](../db.lm2#L17658):**
 
 ```lm2
 db.redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -172,7 +172,7 @@ db.redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 **C implementation:** [dict.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-74)
 
-Source: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17650) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73)
+Source: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17649) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -197,7 +197,7 @@ static int dictDelete ( dict * ht , const void * key )
 
 **Native result:** `int`.
 
-**Call shape [`dictDelete`](../db.lm2#L17672):**
+**Call shape [`dictDelete`](../db.lm2#L17671):**
 
 ```lm2
 db.redis\hiredis\dictDelete(input_ht input_key)
@@ -205,7 +205,7 @@ db.redis\hiredis\dictDelete(input_ht input_key)
 
 **C implementation:** [dict.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-194)
 
-Source: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17664) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193)
+Source: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17663) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -230,7 +230,7 @@ static int dictExpand ( dict * ht , unsigned long size )
 
 **Native result:** `int`.
 
-**Call shape [`dictExpand`](../db.lm2#L17719):**
+**Call shape [`dictExpand`](../db.lm2#L17718):**
 
 ```lm2
 db.redis\hiredis\dictExpand(input_ht input_size)
@@ -238,7 +238,7 @@ db.redis\hiredis\dictExpand(input_ht input_size)
 
 **C implementation:** [dict.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-92)
 
-Source: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17711) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91)
+Source: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17710) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -261,7 +261,7 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictFind`](../db.lm2#L17683):**
+**Call shape [`dictFind`](../db.lm2#L17682):**
 
 ```lm2
 db.redis\hiredis\dictFind(input_ht input_key)
@@ -269,7 +269,7 @@ db.redis\hiredis\dictFind(input_ht input_key)
 
 **C implementation:** [dict.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-255)
 
-Source: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17676)
+Source: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17675)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -294,7 +294,7 @@ static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 
 **Native result:** `unsigned int`.
 
-**Call shape [`dictGenHashFunction`](../db.lm2#L17363):**
+**Call shape [`dictGenHashFunction`](../db.lm2#L17362):**
 
 ```lm2
 db.redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -322,7 +322,7 @@ I tested a few and this was the best.
 
 **C implementation:** [dict.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-54)
 
-Source: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-114) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355)
+Source: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17354) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-114) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17354) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17354)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -343,7 +343,7 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Native result:** `void`.
 
-**Call shape [`dictInitIterator`](../db.lm2#L17645):**
+**Call shape [`dictInitIterator`](../db.lm2#L17644):**
 
 ```lm2
 db.redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -351,7 +351,7 @@ db.redis\hiredis\dictInitIterator(input_iter input_ht)
 
 **C implementation:** [dict.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-270)
 
-Source: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17639)
+Source: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17638)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -373,7 +373,7 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictNext`](../db.lm2#L19285):**
+**Call shape [`dictNext`](../db.lm2#L19284):**
 
 ```lm2
 db.redis\hiredis\dictNext(input_iter)
@@ -381,7 +381,7 @@ db.redis\hiredis\dictNext(input_iter)
 
 **C implementation:** [dict.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-277)
 
-Source: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19280)
+Source: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19279)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -403,7 +403,7 @@ static void dictRelease ( dict * ht )
 
 **Native result:** `void`.
 
-**Call shape [`dictRelease`](../db.lm2#L19275):**
+**Call shape [`dictRelease`](../db.lm2#L19274):**
 
 ```lm2
 db.redis\hiredis\dictRelease(input_ht)
@@ -411,7 +411,7 @@ db.redis\hiredis\dictRelease(input_ht)
 
 **C implementation:** [dict.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-250)
 
-Source: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19270) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249)
+Source: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19269) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -437,7 +437,7 @@ static int dictReplace ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Call shape [`dictReplace`](../db.lm2#L17706):**
+**Call shape [`dictReplace`](../db.lm2#L17705):**
 
 ```lm2
 db.redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -445,7 +445,7 @@ db.redis\hiredis\dictReplace(input_ht input_key input_val)
 
 **C implementation:** [dict.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-169)
 
-Source: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165)
+Source: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17687) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -471,13 +471,13 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double`](../db.lm2#L17161):**
+**Call shape [`ffc_from_chars_double`](../db.lm2#L17160):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
-Source: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151)
+Source: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17150) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17150) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17150)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -502,15 +502,15 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double_options`](../db.lm2#L17176):**
+**Call shape [`ffc_from_chars_double_options`](../db.lm2#L17175):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
-**Implementation in header:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
+**Implementation in header:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17165)
 
-Source: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
+Source: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17165)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -534,7 +534,7 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float`](../db.lm2#L17202):**
+**Call shape [`ffc_from_chars_float`](../db.lm2#L17201):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -557,7 +557,7 @@ ReadFfcFromCharsFloat:
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-Source: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17194)
+Source: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17193)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -582,15 +582,15 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float_options`](../db.lm2#L17217):**
+**Call shape [`ffc_from_chars_float_options`](../db.lm2#L17216):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
-**Implementation in header:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
+**Implementation in header:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17206)
 
-Source: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
+Source: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17206)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -614,15 +614,15 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_double`](../db.lm2#L18764):**
+**Call shape [`ffc_parse_double`](../db.lm2#L18763):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
-**Implementation in header:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
+**Implementation in header:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:18754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18754)
 
-Source: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
+Source: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:18754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18754)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -648,15 +648,15 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 
 **Native result:** `double`.
 
-**Call shape [`ffc_parse_double_simple`](../db.lm2#L18780):**
+**Call shape [`ffc_parse_double_simple`](../db.lm2#L18779):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
+**Implementation in header:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768)
 
-Source: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
+Source: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18768)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -680,15 +680,15 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_float`](../db.lm2#L18809):**
+**Call shape [`ffc_parse_float`](../db.lm2#L18808):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
-**Implementation in header:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
+**Implementation in header:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:18799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18799)
 
-Source: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
+Source: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:18799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18799)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -714,15 +714,15 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 
 **Native result:** `float`.
 
-**Call shape [`ffc_parse_float_simple`](../db.lm2#L18795):**
+**Call shape [`ffc_parse_float_simple`](../db.lm2#L18794):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
+**Implementation in header:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783)
 
-Source: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
+Source: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18783)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -747,15 +747,15 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i32`](../db.lm2#L18702):**
+**Call shape [`ffc_parse_i32`](../db.lm2#L18701):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
+**Implementation in header:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18690)
 
-Source: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
+Source: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18690)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -780,15 +780,15 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int32_t`.
 
-**Call shape [`ffc_parse_i32_simple`](../db.lm2#L18639):**
+**Call shape [`ffc_parse_i32_simple`](../db.lm2#L18638):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
+**Implementation in header:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18627)
 
-Source: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
+Source: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18627)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -813,15 +813,15 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i64`](../db.lm2#L18718):**
+**Call shape [`ffc_parse_i64`](../db.lm2#L18717):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
+**Implementation in header:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18706)
 
-Source: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
+Source: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18706)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -848,15 +848,15 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int64_t`.
 
-**Call shape [`ffc_parse_i64_simple`](../db.lm2#L18656):**
+**Call shape [`ffc_parse_i64_simple`](../db.lm2#L18655):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
+**Implementation in header:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642)
 
-Source: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
+Source: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18642)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -880,7 +880,7 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_json_number`](../db.lm2#L17189):**
+**Call shape [`ffc_parse_json_number`](../db.lm2#L17188):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -903,9 +903,9 @@ ReadFfcParseJsonNumber:
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-**Implementation in header:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363) · [LMX adapter: db.lm2:17181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17181)
+**Implementation in header:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363) · [LMX adapter: db.lm2:17180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17180)
 
-Source: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17181)
+Source: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17180)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -927,15 +927,15 @@ ffc_parse_options ffc_parse_options_default ( void )
 
 **Native result:** `ffc_parse_options`.
 
-**Call shape [`ffc_parse_options_default`](../db.lm2#L18827):**
+**Call shape [`ffc_parse_options_default`](../db.lm2#L18826):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_options_default()
 ```
 
-**Implementation in header:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
+**Implementation in header:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820)
 
-Source: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
+Source: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18820)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -960,15 +960,15 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u32`](../db.lm2#L18734):**
+**Call shape [`ffc_parse_u32`](../db.lm2#L18733):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
+**Implementation in header:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18722)
 
-Source: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
+Source: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18722)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -993,15 +993,15 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint32_t`.
 
-**Call shape [`ffc_parse_u32_simple`](../db.lm2#L18671):**
+**Call shape [`ffc_parse_u32_simple`](../db.lm2#L18670):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
+**Implementation in header:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18659)
 
-Source: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
+Source: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18659)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1026,15 +1026,15 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u64`](../db.lm2#L18750):**
+**Call shape [`ffc_parse_u64`](../db.lm2#L18749):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
+**Implementation in header:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:18738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18738)
 
-Source: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
+Source: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:18738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18738)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1059,15 +1059,15 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint64_t`.
 
-**Call shape [`ffc_parse_u64_simple`](../db.lm2#L18686):**
+**Call shape [`ffc_parse_u64_simple`](../db.lm2#L18685):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
+**Implementation in header:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18674)
 
-Source: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
+Source: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18674)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1089,15 +1089,15 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Native result:** `int`.
 
-**Call shape [`freeRedisRunLoop`](../db.lm2#L19234):**
+**Call shape [`freeRedisRunLoop`](../db.lm2#L19233):**
 
 ```lm2
 db.redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
-**Implementation in header:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
+**Implementation in header:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19228)
 
-Source: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
+Source: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19228)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1139,7 +1139,7 @@ free(argv);
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`freeReplyObject`](../db.lm2#L19165):**
+**Call shape [`freeReplyObject`](../db.lm2#L19164):**
 
 ```lm2
 db.redis\hiredis\freeReplyObject(input_reply)
@@ -1154,7 +1154,7 @@ Free a reply object
 
 **C implementation:** [hiredis.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-91)
 
-Source: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160)
+Source: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19159) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19159) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19159)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1177,7 +1177,7 @@ void * hi_calloc ( size_t nmemb , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_calloc`](../db.lm2#L19623):**
+**Call shape [`hi_calloc`](../db.lm2#L19622):**
 
 ```lm2
 db.redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -1185,9 +1185,9 @@ db.redis\hiredis\hi_calloc(input_nmemb input_size)
 
 **C implementation:** [alloc.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-70)
 
-**Implementation in header:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62) · [LMX adapter: db.lm2:19617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19617)
+**Implementation in header:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
-Source: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:19617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19617)
+Source: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1207,7 +1207,7 @@ void hi_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`hi_free`](../db.lm2#L19151):**
+**Call shape [`hi_free`](../db.lm2#L19150):**
 
 ```lm2
 db.redis\hiredis\hi_free(input_ptr)
@@ -1215,9 +1215,9 @@ db.redis\hiredis\hi_free(input_ptr)
 
 **C implementation:** [alloc.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-86)
 
-**Implementation in header:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+**Implementation in header:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
-Source: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+Source: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1239,7 +1239,7 @@ void * hi_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_malloc`](../db.lm2#L19632):**
+**Call shape [`hi_malloc`](../db.lm2#L19631):**
 
 ```lm2
 db.redis\hiredis\hi_malloc(input_size)
@@ -1247,9 +1247,9 @@ db.redis\hiredis\hi_malloc(input_size)
 
 **C implementation:** [alloc.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-66)
 
-**Implementation in header:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+**Implementation in header:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
-Source: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+Source: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1272,7 +1272,7 @@ void * hi_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_realloc`](../db.lm2#L17515):**
+**Call shape [`hi_realloc`](../db.lm2#L17514):**
 
 ```lm2
 db.redis\hiredis\hi_realloc(input_ptr input_size)
@@ -1280,9 +1280,9 @@ db.redis\hiredis\hi_realloc(input_ptr input_size)
 
 **C implementation:** [alloc.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-78)
 
-**Implementation in header:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+**Implementation in header:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
-Source: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+Source: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1304,7 +1304,7 @@ char * hi_strdup ( const char * str )
 
 **Native result:** `char *`.
 
-**Call shape [`hi_strdup`](../db.lm2#L16872):**
+**Call shape [`hi_strdup`](../db.lm2#L16871):**
 
 ```lm2
 db.redis\hiredis\hi_strdup(input_str)
@@ -1312,9 +1312,9 @@ db.redis\hiredis\hi_strdup(input_str)
 
 **C implementation:** [alloc.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-82)
 
-**Implementation in header:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74) · [LMX adapter: db.lm2:16867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16867)
+**Implementation in header:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866)
 
-Source: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16867)
+Source: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1334,7 +1334,7 @@ void hiredisResetAllocators ( void )
 
 **Native result:** `void`.
 
-**Call shape [`hiredisResetAllocators`](../db.lm2#L18867):**
+**Call shape [`hiredisResetAllocators`](../db.lm2#L18866):**
 
 ```lm2
 db.redis\hiredis\hiredisResetAllocators()
@@ -1342,7 +1342,7 @@ db.redis\hiredis\hiredisResetAllocators()
 
 **C implementation:** [alloc.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-54)
 
-Source: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:18862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18862)
+Source: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:18861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18861)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1366,7 +1366,7 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 
 **Native result:** `hiredisAllocFuncs`.
 
-**Call shape [`hiredisSetAllocators`](../db.lm2#L19305):**
+**Call shape [`hiredisSetAllocators`](../db.lm2#L19304):**
 
 ```lm2
 db.redis\hiredis\hiredisSetAllocators(input_ha)
@@ -1389,7 +1389,7 @@ Calling `run` yields a `hiredisAllocFuncs` value that another method of the same
 
 **C implementation:** [alloc.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-45)
 
-Source: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19299) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44)
+Source: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19298) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1409,15 +1409,15 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_handle_close`](../db.lm2#L19529):**
+**Call shape [`on_handle_close`](../db.lm2#L19528):**
 
 ```lm2
 db.redis\hiredis\on_handle_close(input_handle)
 ```
 
-**Implementation in header:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+**Implementation in header:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
-Source: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+Source: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1437,15 +1437,15 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_timer_close`](../db.lm2#L19534):**
+**Call shape [`on_timer_close`](../db.lm2#L19533):**
 
 ```lm2
 db.redis\hiredis\on_timer_close(input_handle)
 ```
 
-**Implementation in header:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+**Implementation in header:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
-Source: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
+Source: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19524)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1465,15 +1465,15 @@ static void redisAeAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddRead`](../db.lm2#L18938):**
+**Call shape [`redisAeAddRead`](../db.lm2#L18937):**
 
 ```lm2
 db.redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1493,15 +1493,15 @@ static void redisAeAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddWrite`](../db.lm2#L18943):**
+**Call shape [`redisAeAddWrite`](../db.lm2#L18942):**
 
 ```lm2
 db.redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1524,15 +1524,15 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisAeAttach`](../db.lm2#L17618):**
+**Call shape [`redisAeAttach`](../db.lm2#L17617):**
 
 ```lm2
 db.redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
-**Implementation in header:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
+**Implementation in header:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17610)
 
-Source: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
+Source: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17610)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1552,15 +1552,15 @@ static void redisAeCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeCleanup`](../db.lm2#L18948):**
+**Call shape [`redisAeCleanup`](../db.lm2#L18947):**
 
 ```lm2
 db.redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1580,15 +1580,15 @@ static void redisAeDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelRead`](../db.lm2#L18953):**
+**Call shape [`redisAeDelRead`](../db.lm2#L18952):**
 
 ```lm2
 db.redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1608,15 +1608,15 @@ static void redisAeDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelWrite`](../db.lm2#L18958):**
+**Call shape [`redisAeDelWrite`](../db.lm2#L18957):**
 
 ```lm2
 db.redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1639,15 +1639,15 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Native result:** `void`.
 
-**Call shape [`redisAeReadEvent`](../db.lm2#L17598):**
+**Call shape [`redisAeReadEvent`](../db.lm2#L17597):**
 
 ```lm2
 db.redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+**Implementation in header:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
-Source: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+Source: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1670,15 +1670,15 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Native result:** `void`.
 
-**Call shape [`redisAeWriteEvent`](../db.lm2#L17606):**
+**Call shape [`redisAeWriteEvent`](../db.lm2#L17605):**
 
 ```lm2
 db.redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+**Implementation in header:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
-Source: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
+Source: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17587)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1733,7 +1733,7 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendCommandArgv`](../db.lm2#L18076):**
+**Call shape [`redisAppendCommandArgv`](../db.lm2#L18075):**
 
 ```lm2
 db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1761,7 +1761,7 @@ After two successful appends, two replies are expected. This is a pipeline, mult
 
 **C implementation:** [hiredis.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1170)
 
-Source: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
+Source: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18064)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1787,7 +1787,7 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendFormattedCommand`](../db.lm2#L17989):**
+**Call shape [`redisAppendFormattedCommand`](../db.lm2#L17988):**
 
 ```lm2
 db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1795,7 +1795,7 @@ db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 **C implementation:** [hiredis.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1129)
 
-Source: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978)
+Source: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17977) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17977) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17977)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1874,7 +1874,7 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncCommandArgv`](../db.lm2#L17840):**
+**Call shape [`redisAsyncCommandArgv`](../db.lm2#L17839):**
 
 ```lm2
 db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1882,7 +1882,7 @@ db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_ar
 
 **C implementation:** [async.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-994)
 
-Source: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17825)
+Source: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17824)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -1925,7 +1925,7 @@ int main (int argc, char **argv) {
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncConnect`](../db.lm2#L17242):**
+**Call shape [`redisAsyncConnect`](../db.lm2#L17241):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -1933,7 +1933,7 @@ db.redis\hiredis\redisAsyncConnect(input_ip input_port)
 
 **C implementation:** [async.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-201)
 
-Source: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17235) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
+Source: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17234) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1957,7 +1957,7 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBind`](../db.lm2#L17275):**
+**Call shape [`redisAsyncConnectBind`](../db.lm2#L17274):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -1965,7 +1965,7 @@ db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 
 **C implementation:** [async.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-207)
 
-Source: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+Source: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17265)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1989,7 +1989,7 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17282):**
+**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17281):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -1997,7 +1997,7 @@ db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source
 
 **C implementation:** [async.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-215)
 
-Source: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+Source: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17265)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2019,7 +2019,7 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectUnix`](../db.lm2#L16849):**
+**Call shape [`redisAsyncConnectUnix`](../db.lm2#L16848):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -2027,7 +2027,7 @@ db.redis\hiredis\redisAsyncConnectUnix(input_path)
 
 **C implementation:** [async.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-224)
 
-Source: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16844)
+Source: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16843)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2051,7 +2051,7 @@ redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L19255):**
+**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L19254):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -2071,7 +2071,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [async.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-172)
 
-Source: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248)
+Source: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19247) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19247) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19247)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2113,7 +2113,7 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncDisconnect`](../db.lm2#L19350):**
+**Call shape [`redisAsyncDisconnect`](../db.lm2#L19349):**
 
 ```lm2
 db.redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -2121,7 +2121,7 @@ db.redis\hiredis\redisAsyncDisconnect(input_ac)
 
 **C implementation:** [async.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-460)
 
-Source: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-19)
+Source: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-19)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2147,7 +2147,7 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L17800):**
+**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L17799):**
 
 ```lm2
 db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -2155,7 +2155,7 @@ db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 
 **C implementation:** [async.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1006)
 
-Source: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17787)
+Source: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17786)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2177,7 +2177,7 @@ void redisAsyncFree ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncFree`](../db.lm2#L19358):**
+**Call shape [`redisAsyncFree`](../db.lm2#L19357):**
 
 ```lm2
 db.redis\hiredis\redisAsyncFree(input_ac)
@@ -2185,7 +2185,7 @@ db.redis\hiredis\redisAsyncFree(input_ac)
 
 **C implementation:** [async.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-415)
 
-Source: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2207,7 +2207,7 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleRead`](../db.lm2#L19364):**
+**Call shape [`redisAsyncHandleRead`](../db.lm2#L19363):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -2223,7 +2223,7 @@ It processes all replies that can be read and executes their callbacks.
 
 **C implementation:** [async.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-724)
 
-Source: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2243,7 +2243,7 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L19369):**
+**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L19368):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -2251,7 +2251,7 @@ db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
 
 **C implementation:** [async.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-776)
 
-Source: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2271,7 +2271,7 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleWrite`](../db.lm2#L19374):**
+**Call shape [`redisAsyncHandleWrite`](../db.lm2#L19373):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2279,7 +2279,7 @@ db.redis\hiredis\redisAsyncHandleWrite(input_ac)
 
 **C implementation:** [async.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-759)
 
-Source: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2299,7 +2299,7 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncRead`](../db.lm2#L19379):**
+**Call shape [`redisAsyncRead`](../db.lm2#L19378):**
 
 ```lm2
 db.redis\hiredis\redisAsyncRead(input_ac)
@@ -2307,7 +2307,7 @@ db.redis\hiredis\redisAsyncRead(input_ac)
 
 **C implementation:** [async.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-709)
 
-Source: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2350,7 +2350,7 @@ while (!exit_loop)
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L17852):**
+**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L17851):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -2358,7 +2358,7 @@ db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 
 **C implementation:** [async.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-252)
 
-Source: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17845) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
+Source: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17844) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2381,7 +2381,7 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L17864):**
+**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L17863):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -2389,7 +2389,7 @@ db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 
 **C implementation:** [async.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-256)
 
-Source: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17857)
+Source: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17856)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2432,7 +2432,7 @@ return 0;
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L17876):**
+**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L17875):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -2440,7 +2440,7 @@ db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 
 **C implementation:** [async.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-260)
 
-Source: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17869) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
+Source: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17868) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2463,7 +2463,7 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Native result:** `redisAsyncPushFn *`.
 
-**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L17782):**
+**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L17781):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2471,7 +2471,7 @@ db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 
 **C implementation:** [async.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1011)
 
-Source: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17775)
+Source: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17774)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2494,7 +2494,7 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetTimeout`](../db.lm2#L17925):**
+**Call shape [`redisAsyncSetTimeout`](../db.lm2#L17924):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -2502,7 +2502,7 @@ db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 
 **C implementation:** [async.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1017)
 
-Source: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17917)
+Source: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17916)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2522,7 +2522,7 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncWrite`](../db.lm2#L19384):**
+**Call shape [`redisAsyncWrite`](../db.lm2#L19383):**
 
 ```lm2
 db.redis\hiredis\redisAsyncWrite(input_ac)
@@ -2530,7 +2530,7 @@ db.redis\hiredis\redisAsyncWrite(input_ac)
 
 **C implementation:** [async.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-741)
 
-Source: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+Source: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19341)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2554,7 +2554,7 @@ int redisBufferRead ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferRead`](../db.lm2#L19396):**
+**Call shape [`redisBufferRead`](../db.lm2#L19395):**
 
 ```lm2
 db.redis\hiredis\redisBufferRead(input_c)
@@ -2581,7 +2581,7 @@ see if there is a reply available.
 
 **C implementation:** [hiredis.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-983)
 
-Source: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+Source: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2606,7 +2606,7 @@ int redisBufferWrite ( redisContext * c , int * done )
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferWrite`](../db.lm2#L18129):**
+**Call shape [`redisBufferWrite`](../db.lm2#L18128):**
 
 ```lm2
 db.redis\hiredis\redisBufferWrite(input_c input_done)
@@ -2637,7 +2637,7 @@ c->funcs->write function.
 
 **C implementation:** [hiredis.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1011)
 
-Source: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18121) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002)
+Source: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18120) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2660,7 +2660,7 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckConnectDone`](../db.lm2#L18117):**
+**Call shape [`redisCheckConnectDone`](../db.lm2#L18116):**
 
 ```lm2
 db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -2668,7 +2668,7 @@ db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
 
 **C implementation:** [net.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-375)
 
-Source: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18110)
+Source: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18109)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2690,7 +2690,7 @@ int redisCheckSocketError ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckSocketError`](../db.lm2#L19401):**
+**Call shape [`redisCheckSocketError`](../db.lm2#L19400):**
 
 ```lm2
 db.redis\hiredis\redisCheckSocketError(input_c)
@@ -2698,7 +2698,7 @@ db.redis\hiredis\redisCheckSocketError(input_c)
 
 **C implementation:** [net.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-433)
 
-Source: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+Source: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2793,7 +2793,7 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisCommandArgv`](../db.lm2#L18091):**
+**Call shape [`redisCommandArgv`](../db.lm2#L18090):**
 
 ```lm2
 db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -2817,7 +2817,7 @@ Check the reply for null, then inspect its type. Separate lengths allow binary v
 
 **C implementation:** [hiredis.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1225)
 
-Source: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18080) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
+Source: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18079) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2842,7 +2842,7 @@ redisContext * redisConnect ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnect`](../db.lm2#L17255):**
+**Call shape [`redisConnect`](../db.lm2#L17254):**
 
 ```lm2
 db.redis\hiredis\redisConnect(input_ip input_port)
@@ -2850,7 +2850,7 @@ db.redis\hiredis\redisConnect(input_ip input_port)
 
 **C implementation:** [hiredis.c:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-885)
 
-Source: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+Source: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17245)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2874,7 +2874,7 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlock`](../db.lm2#L17295):**
+**Call shape [`redisConnectBindNonBlock`](../db.lm2#L17294):**
 
 ```lm2
 db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -2882,7 +2882,7 @@ db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 
 **C implementation:** [hiredis.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-905)
 
-Source: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+Source: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17285)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2906,7 +2906,7 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17302):**
+**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17301):**
 
 ```lm2
 db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -2914,7 +2914,7 @@ db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 **C implementation:** [hiredis.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-914)
 
-Source: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+Source: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17285)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2936,7 +2936,7 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectFd`](../db.lm2#L18877):**
+**Call shape [`redisConnectFd`](../db.lm2#L18876):**
 
 ```lm2
 db.redis\hiredis\redisConnectFd(input_fd)
@@ -2944,7 +2944,7 @@ db.redis\hiredis\redisConnectFd(input_fd)
 
 **C implementation:** [hiredis.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-943)
 
-Source: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18872)
+Source: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18871)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2967,7 +2967,7 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectNonBlock`](../db.lm2#L17261):**
+**Call shape [`redisConnectNonBlock`](../db.lm2#L17260):**
 
 ```lm2
 db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -2975,7 +2975,7 @@ db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
 
 **C implementation:** [hiredis.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-898)
 
-Source: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+Source: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17245)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -2997,7 +2997,7 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnix`](../db.lm2#L16858):**
+**Call shape [`redisConnectUnix`](../db.lm2#L16857):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnix(input_path)
@@ -3005,7 +3005,7 @@ db.redis\hiredis\redisConnectUnix(input_path)
 
 **C implementation:** [hiredis.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-923)
 
-Source: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+Source: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16852)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3027,7 +3027,7 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L16863):**
+**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L16862):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -3035,7 +3035,7 @@ db.redis\hiredis\redisConnectUnixNonBlock(input_path)
 
 **C implementation:** [hiredis.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-936)
 
-Source: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+Source: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16852)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3078,7 +3078,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17230):**
+**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17229):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -3086,7 +3086,7 @@ db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 **C implementation:** [hiredis.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-929)
 
-Source: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
+Source: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17221) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3128,7 +3128,7 @@ enableClientTracking(c);
 
 Use an isolated Redis 6 or later instance with RESP3 and no required TLS or authentication. This example changes `key:*` entries. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectWithOptions`](../db.lm2#L19265):**
+**Call shape [`redisConnectWithOptions`](../db.lm2#L19264):**
 
 ```lm2
 db.redis\hiredis\redisConnectWithOptions(input_options)
@@ -3136,7 +3136,7 @@ db.redis\hiredis\redisConnectWithOptions(input_options)
 
 **C implementation:** [hiredis.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-815)
 
-Source: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19259) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
+Source: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19258) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3180,7 +3180,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectWithTimeout`](../db.lm2#L17337):**
+**Call shape [`redisConnectWithTimeout`](../db.lm2#L17336):**
 
 ```lm2
 db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -3188,7 +3188,7 @@ db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 
 **C implementation:** [hiredis.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-891)
 
-Source: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17327) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
+Source: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17326) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3214,7 +3214,7 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectBindTcp`](../db.lm2#L17959):**
+**Call shape [`redisContextConnectBindTcp`](../db.lm2#L17958):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -3222,7 +3222,7 @@ db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 
 **C implementation:** [net.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-701)
 
-Source: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:17946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17946)
+Source: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:17945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17945)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3247,7 +3247,7 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectTcp`](../db.lm2#L17941):**
+**Call shape [`redisContextConnectTcp`](../db.lm2#L17940):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -3255,7 +3255,7 @@ db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 
 **C implementation:** [net.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-696)
 
-Source: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:17930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17930)
+Source: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:17929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17929)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3279,7 +3279,7 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectUnix`](../db.lm2#L17973):**
+**Call shape [`redisContextConnectUnix`](../db.lm2#L17972):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -3287,7 +3287,7 @@ db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 
 **C implementation:** [net.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-707)
 
-Source: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:17964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17964)
+Source: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:17963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17963)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3310,7 +3310,7 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18203):**
+**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18202):**
 
 ```lm2
 db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -3318,7 +3318,7 @@ db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 
 **C implementation:** [net.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-265)
 
-Source: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
+Source: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18195)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3341,7 +3341,7 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTimeout`](../db.lm2#L18034):**
+**Call shape [`redisContextSetTimeout`](../db.lm2#L18033):**
 
 ```lm2
 db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -3349,7 +3349,7 @@ db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 **C implementation:** [net.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-455)
 
-Source: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
+Source: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18025)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3378,7 +3378,7 @@ redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const c
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContext`](../db.lm2#L17129):**
+**Call shape [`redisCreateSSLContext`](../db.lm2#L17128):**
 
 ```lm2
 db.redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -3411,7 +3411,7 @@ redisSSLContext helper context initialization.
 
 **C implementation:** [ssl.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-251)
 
-Source: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-140) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117)
+Source: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17116) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-140) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17116) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17116)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3436,7 +3436,7 @@ redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options ,
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18251):**
+**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18250):**
 
 ```lm2
 db.redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -3454,7 +3454,7 @@ If error is non-null, it will be populated in case the context creation fails
 
 **C implementation:** [ssl.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-312)
 
-Source: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241)
+Source: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18240) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18240) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18240)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3478,7 +3478,7 @@ int redisEnableKeepAlive ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAlive`](../db.lm2#L19407):**
+**Call shape [`redisEnableKeepAlive`](../db.lm2#L19406):**
 
 ```lm2
 db.redis\hiredis\redisEnableKeepAlive(input_c)
@@ -3486,7 +3486,7 @@ db.redis\hiredis\redisEnableKeepAlive(input_c)
 
 **C implementation:** [hiredis.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-962)
 
-Source: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+Source: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3509,7 +3509,7 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18054):**
+**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18053):**
 
 ```lm2
 db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -3517,7 +3517,7 @@ db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 
 **C implementation:** [hiredis.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-957)
 
-Source: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+Source: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18046)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3574,7 +3574,7 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatCommandArgv`](../db.lm2#L18285):**
+**Call shape [`redisFormatCommandArgv`](../db.lm2#L18284):**
 
 ```lm2
 db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3582,7 +3582,7 @@ db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 **C implementation:** [hiredis.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-649)
 
-Source: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18271) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644)
+Source: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18270) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3609,7 +3609,7 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18361):**
+**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18360):**
 
 ```lm2
 db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3617,7 +3617,7 @@ db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 **C implementation:** [hiredis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-593)
 
-Source: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18347) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587)
+Source: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18346) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3657,7 +3657,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisFree`](../db.lm2#L19444):**
+**Call shape [`redisFree`](../db.lm2#L19443):**
 
 ```lm2
 db.redis\hiredis\redisFree(input_c)
@@ -3665,7 +3665,7 @@ db.redis\hiredis\redisFree(input_c)
 
 **C implementation:** [hiredis.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-737)
 
-Source: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
+Source: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19439) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3685,7 +3685,7 @@ void redisFreeCommand ( char * cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeCommand`](../db.lm2#L19243):**
+**Call shape [`redisFreeCommand`](../db.lm2#L19242):**
 
 ```lm2
 db.redis\hiredis\redisFreeCommand(input_cmd)
@@ -3693,7 +3693,7 @@ db.redis\hiredis\redisFreeCommand(input_cmd)
 
 **C implementation:** [hiredis.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-687)
 
-Source: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19239)
+Source: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19238)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3715,7 +3715,7 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Native result:** `redisFD`.
 
-**Call shape [`redisFreeKeepFd`](../db.lm2#L19436):**
+**Call shape [`redisFreeKeepFd`](../db.lm2#L19435):**
 
 ```lm2
 db.redis\hiredis\redisFreeKeepFd(input_c)
@@ -3723,7 +3723,7 @@ db.redis\hiredis\redisFreeKeepFd(input_c)
 
 **C implementation:** [hiredis.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-764)
 
-Source: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19431)
+Source: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19430)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3745,7 +3745,7 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSSLContext`](../db.lm2#L19500):**
+**Call shape [`redisFreeSSLContext`](../db.lm2#L19499):**
 
 ```lm2
 db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -3753,7 +3753,7 @@ db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 **C implementation:** [ssl.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-228)
 
-Source: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494)
+Source: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19493) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19493) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19493)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3773,7 +3773,7 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSdsCommand`](../db.lm2#L19543):**
+**Call shape [`redisFreeSdsCommand`](../db.lm2#L19542):**
 
 ```lm2
 db.redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -3794,7 +3794,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [hiredis.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-640)
 
-Source: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19539)
+Source: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19538)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3819,7 +3819,7 @@ int redisGetReply ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReply`](../db.lm2#L18171):**
+**Call shape [`redisGetReply`](../db.lm2#L18170):**
 
 ```lm2
 db.redis\hiredis\redisGetReply(input_c input_reply)
@@ -3846,7 +3846,7 @@ On success this obtains the first command’s reply. Another get is needed for t
 
 **C implementation:** [hiredis.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1073)
 
-Source: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+Source: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3871,7 +3871,7 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReplyFromReader`](../db.lm2#L18178):**
+**Call shape [`redisGetReplyFromReader`](../db.lm2#L18177):**
 
 ```lm2
 db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -3879,7 +3879,7 @@ db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 **C implementation:** [hiredis.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1052)
 
-Source: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051)
+Source: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18160) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3901,7 +3901,7 @@ int redisInitOpenSSL ( void )
 
 **Native result:** `int`.
 
-**Call shape [`redisInitOpenSSL`](../db.lm2#L18836):**
+**Call shape [`redisInitOpenSSL`](../db.lm2#L18835):**
 
 ```lm2
 db.redis\hiredis\redisInitOpenSSL()
@@ -3918,7 +3918,7 @@ elsewhere.
 
 **C implementation:** [ssl.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-188)
 
-Source: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+Source: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3943,7 +3943,7 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSL`](../db.lm2#L18191):**
+**Call shape [`redisInitiateSSL`](../db.lm2#L18190):**
 
 ```lm2
 db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -3951,7 +3951,7 @@ db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 **C implementation:** [ssl.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-499)
 
-Source: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183)
+Source: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18182) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18182) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18182)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -3976,7 +3976,7 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18156):**
+**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18155):**
 
 ```lm2
 db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -3996,7 +3996,7 @@ manage their own SSL objects.
 
 **C implementation:** [ssl.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-508)
 
-Source: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-169) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147)
+Source: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18146) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-169) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18146) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18146)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4016,15 +4016,15 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddRead`](../db.lm2#L18963):**
+**Call shape [`redisIvykisAddRead`](../db.lm2#L18962):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4044,15 +4044,15 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddWrite`](../db.lm2#L18968):**
+**Call shape [`redisIvykisAddWrite`](../db.lm2#L18967):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4074,15 +4074,15 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisIvykisAttach`](../db.lm2#L19324):**
+**Call shape [`redisIvykisAttach`](../db.lm2#L19323):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
-**Implementation in header:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+**Implementation in header:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
-Source: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+Source: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4102,15 +4102,15 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisCleanup`](../db.lm2#L18973):**
+**Call shape [`redisIvykisCleanup`](../db.lm2#L18972):**
 
 ```lm2
 db.redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4130,15 +4130,15 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelRead`](../db.lm2#L18978):**
+**Call shape [`redisIvykisDelRead`](../db.lm2#L18977):**
 
 ```lm2
 db.redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4158,15 +4158,15 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelWrite`](../db.lm2#L18983):**
+**Call shape [`redisIvykisDelWrite`](../db.lm2#L18982):**
 
 ```lm2
 db.redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4186,15 +4186,15 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisReadEvent`](../db.lm2#L18897):**
+**Call shape [`redisIvykisReadEvent`](../db.lm2#L18896):**
 
 ```lm2
 db.redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
-**Implementation in header:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+**Implementation in header:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
-Source: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+Source: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4214,15 +4214,15 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisWriteEvent`](../db.lm2#L18902):**
+**Call shape [`redisIvykisWriteEvent`](../db.lm2#L18901):**
 
 ```lm2
 db.redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
-**Implementation in header:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+**Implementation in header:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
-Source: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
+Source: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18892)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4245,7 +4245,7 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisKeepAlive`](../db.lm2#L18060):**
+**Call shape [`redisKeepAlive`](../db.lm2#L18059):**
 
 ```lm2
 db.redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -4253,7 +4253,7 @@ db.redis\hiredis\redisKeepAlive(input_c input_interval)
 
 **C implementation:** [net.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-201)
 
-Source: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+Source: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18046)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4273,15 +4273,15 @@ static void redisLibevAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddRead`](../db.lm2#L18988):**
+**Call shape [`redisLibevAddRead`](../db.lm2#L18987):**
 
 ```lm2
 db.redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4301,15 +4301,15 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddWrite`](../db.lm2#L18993):**
+**Call shape [`redisLibevAddWrite`](../db.lm2#L18992):**
 
 ```lm2
 db.redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4331,7 +4331,7 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibevAttach`](../db.lm2#L19204):**
+**Call shape [`redisLibevAttach`](../db.lm2#L19203):**
 
 ```lm2
 db.redis\hiredis\redisLibevAttach(input_ac)
@@ -4348,9 +4348,9 @@ int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = ex
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19198)
+**Implementation in header:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19197)
 
-Source: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19198)
+Source: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19197)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4370,15 +4370,15 @@ static void redisLibevCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevCleanup`](../db.lm2#L18998):**
+**Call shape [`redisLibevCleanup`](../db.lm2#L18997):**
 
 ```lm2
 db.redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4398,15 +4398,15 @@ static void redisLibevDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelRead`](../db.lm2#L19003):**
+**Call shape [`redisLibevDelRead`](../db.lm2#L19002):**
 
 ```lm2
 db.redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4426,15 +4426,15 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelWrite`](../db.lm2#L19008):**
+**Call shape [`redisLibevDelWrite`](../db.lm2#L19007):**
 
 ```lm2
 db.redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4455,15 +4455,15 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevReadEvent`](../db.lm2#L17433):**
+**Call shape [`redisLibevReadEvent`](../db.lm2#L17432):**
 
 ```lm2
 db.redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
-**Implementation in header:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+**Implementation in header:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
-Source: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+Source: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4484,15 +4484,15 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevSetTimeout`](../db.lm2#L17544):**
+**Call shape [`redisLibevSetTimeout`](../db.lm2#L17543):**
 
 ```lm2
 db.redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+**Implementation in header:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-Source: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+Source: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4512,15 +4512,15 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevStopTimer`](../db.lm2#L19013):**
+**Call shape [`redisLibevStopTimer`](../db.lm2#L19012):**
 
 ```lm2
 db.redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4541,15 +4541,15 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevTimeout`](../db.lm2#L17450):**
+**Call shape [`redisLibevTimeout`](../db.lm2#L17449):**
 
 ```lm2
 db.redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
-**Implementation in header:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
+**Implementation in header:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17443)
 
-Source: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
+Source: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17443)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4570,15 +4570,15 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevWriteEvent`](../db.lm2#L17439):**
+**Call shape [`redisLibevWriteEvent`](../db.lm2#L17438):**
 
 ```lm2
 db.redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
-**Implementation in header:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+**Implementation in header:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
-Source: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
+Source: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17426)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4598,15 +4598,15 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddRead`](../db.lm2#L19018):**
+**Call shape [`redisLibeventAddRead`](../db.lm2#L19017):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4626,15 +4626,15 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddWrite`](../db.lm2#L19023):**
+**Call shape [`redisLibeventAddWrite`](../db.lm2#L19022):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4657,15 +4657,15 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape [`redisLibeventAttach`](../db.lm2#L17888):**
+**Call shape [`redisLibeventAttach`](../db.lm2#L17887):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
-**Implementation in header:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
+**Implementation in header:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17880)
 
-Source: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
+Source: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17880)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4685,15 +4685,15 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventCleanup`](../db.lm2#L19028):**
+**Call shape [`redisLibeventCleanup`](../db.lm2#L19027):**
 
 ```lm2
 db.redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4713,15 +4713,15 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelRead`](../db.lm2#L19033):**
+**Call shape [`redisLibeventDelRead`](../db.lm2#L19032):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4741,15 +4741,15 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelWrite`](../db.lm2#L19038):**
+**Call shape [`redisLibeventDelWrite`](../db.lm2#L19037):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4769,15 +4769,15 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDestroy`](../db.lm2#L19459):**
+**Call shape [`redisLibeventDestroy`](../db.lm2#L19458):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
-**Implementation in header:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
+**Implementation in header:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19453)
 
-Source: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
+Source: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19453)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4799,15 +4799,15 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventHandler`](../db.lm2#L17390):**
+**Call shape [`redisLibeventHandler`](../db.lm2#L17389):**
 
 ```lm2
 db.redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
-**Implementation in header:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
+**Implementation in header:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17381)
 
-Source: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
+Source: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17381)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4828,15 +4828,15 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventSetTimeout`](../db.lm2#L17551):**
+**Call shape [`redisLibeventSetTimeout`](../db.lm2#L17550):**
 
 ```lm2
 db.redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+**Implementation in header:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-Source: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+Source: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4858,15 +4858,15 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventUpdate`](../db.lm2#L17503):**
+**Call shape [`redisLibeventUpdate`](../db.lm2#L17502):**
 
 ```lm2
 db.redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
-**Implementation in header:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
+**Implementation in header:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494)
 
-Source: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
+Source: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4886,15 +4886,15 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddRead`](../db.lm2#L19043):**
+**Call shape [`redisLibhvAddRead`](../db.lm2#L19042):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4914,15 +4914,15 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddWrite`](../db.lm2#L19048):**
+**Call shape [`redisLibhvAddWrite`](../db.lm2#L19047):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4945,15 +4945,15 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibhvAttach`](../db.lm2#L17770):**
+**Call shape [`redisLibhvAttach`](../db.lm2#L17769):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
-**Implementation in header:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
+**Implementation in header:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17762)
 
-Source: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
+Source: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17762)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -4973,15 +4973,15 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvCleanup`](../db.lm2#L19053):**
+**Call shape [`redisLibhvCleanup`](../db.lm2#L19052):**
 
 ```lm2
 db.redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5001,15 +5001,15 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelRead`](../db.lm2#L19058):**
+**Call shape [`redisLibhvDelRead`](../db.lm2#L19057):**
 
 ```lm2
 db.redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5029,15 +5029,15 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelWrite`](../db.lm2#L19063):**
+**Call shape [`redisLibhvDelWrite`](../db.lm2#L19062):**
 
 ```lm2
 db.redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5057,15 +5057,15 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvHandleEvents`](../db.lm2#L19294):**
+**Call shape [`redisLibhvHandleEvents`](../db.lm2#L19293):**
 
 ```lm2
 db.redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
-**Implementation in header:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
+**Implementation in header:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19289)
 
-Source: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
+Source: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19289)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5086,15 +5086,15 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvSetTimeout`](../db.lm2#L17558):**
+**Call shape [`redisLibhvSetTimeout`](../db.lm2#L17557):**
 
 ```lm2
 db.redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+**Implementation in header:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-Source: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+Source: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5114,15 +5114,15 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvTimeout`](../db.lm2#L19314):**
+**Call shape [`redisLibhvTimeout`](../db.lm2#L19313):**
 
 ```lm2
 db.redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
-**Implementation in header:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
+**Implementation in header:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19309)
 
-Source: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
+Source: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19309)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5142,15 +5142,15 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddRead`](../db.lm2#L19173):**
+**Call shape [`redisLibsdeventAddRead`](../db.lm2#L19172):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+**Implementation in header:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-Source: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+Source: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5170,15 +5170,15 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19178):**
+**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19177):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+**Implementation in header:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-Source: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+Source: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5201,15 +5201,15 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventAttach`](../db.lm2#L17900):**
+**Call shape [`redisLibsdeventAttach`](../db.lm2#L17899):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
-**Implementation in header:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
+**Implementation in header:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17892)
 
-Source: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
+Source: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17892)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5229,15 +5229,15 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventCleanup`](../db.lm2#L19183):**
+**Call shape [`redisLibsdeventCleanup`](../db.lm2#L19182):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+**Implementation in header:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-Source: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+Source: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5257,15 +5257,15 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelRead`](../db.lm2#L19188):**
+**Call shape [`redisLibsdeventDelRead`](../db.lm2#L19187):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+**Implementation in header:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-Source: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+Source: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5285,15 +5285,15 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19193):**
+**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19192):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+**Implementation in header:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
-Source: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
+Source: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19168)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5313,15 +5313,15 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDestroy`](../db.lm2#L19469):**
+**Call shape [`redisLibsdeventDestroy`](../db.lm2#L19468):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
-**Implementation in header:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
+**Implementation in header:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19463)
 
-Source: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
+Source: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19463)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5346,15 +5346,15 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventHandler`](../db.lm2#L18316):**
+**Call shape [`redisLibsdeventHandler`](../db.lm2#L18315):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
+**Implementation in header:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18304)
 
-Source: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
+Source: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18304)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5375,15 +5375,15 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L17583):**
+**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L17582):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
-**Implementation in header:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
+**Implementation in header:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17575)
 
-Source: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
+Source: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17575)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5407,15 +5407,15 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18330):**
+**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18329):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
+**Implementation in header:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
-Source: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
+Source: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5435,15 +5435,15 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddRead`](../db.lm2#L19068):**
+**Call shape [`redisLibuvAddRead`](../db.lm2#L19067):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5463,15 +5463,15 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddWrite`](../db.lm2#L19073):**
+**Call shape [`redisLibuvAddWrite`](../db.lm2#L19072):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5494,15 +5494,15 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibuvAttach`](../db.lm2#L17912):**
+**Call shape [`redisLibuvAttach`](../db.lm2#L17911):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
-**Implementation in header:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
+**Implementation in header:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17904)
 
-Source: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
+Source: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17904)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5522,15 +5522,15 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvCleanup`](../db.lm2#L19078):**
+**Call shape [`redisLibuvCleanup`](../db.lm2#L19077):**
 
 ```lm2
 db.redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5550,15 +5550,15 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelRead`](../db.lm2#L19083):**
+**Call shape [`redisLibuvDelRead`](../db.lm2#L19082):**
 
 ```lm2
 db.redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5578,15 +5578,15 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelWrite`](../db.lm2#L19088):**
+**Call shape [`redisLibuvDelWrite`](../db.lm2#L19087):**
 
 ```lm2
 db.redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5608,15 +5608,15 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvPoll`](../db.lm2#L18404):**
+**Call shape [`redisLibuvPoll`](../db.lm2#L18403):**
 
 ```lm2
 db.redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
-**Implementation in header:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
+**Implementation in header:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18396)
 
-Source: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
+Source: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18396)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5637,15 +5637,15 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvSetTimeout`](../db.lm2#L17565):**
+**Call shape [`redisLibuvSetTimeout`](../db.lm2#L17564):**
 
 ```lm2
 db.redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+**Implementation in header:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-Source: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+Source: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5666,15 +5666,15 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvTimeout`](../db.lm2#L18415):**
+**Call shape [`redisLibuvTimeout`](../db.lm2#L18414):**
 
 ```lm2
 db.redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
-**Implementation in header:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
+**Implementation in header:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18408)
 
-Source: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
+Source: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18408)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5694,15 +5694,15 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddRead`](../db.lm2#L19093):**
+**Call shape [`redisMacOSAddRead`](../db.lm2#L19092):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5722,15 +5722,15 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddWrite`](../db.lm2#L19098):**
+**Call shape [`redisMacOSAddWrite`](../db.lm2#L19097):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5754,15 +5754,15 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L16995):**
+**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L16994):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
-**Implementation in header:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
+**Implementation in header:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16982)
 
-Source: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
+Source: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16982)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5785,15 +5785,15 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Native result:** `int`.
 
-**Call shape [`redisMacOSAttach`](../db.lm2#L17731):**
+**Call shape [`redisMacOSAttach`](../db.lm2#L17730):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
-**Implementation in header:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
+**Implementation in header:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17723)
 
-Source: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
+Source: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17723)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5813,15 +5813,15 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSCleanup`](../db.lm2#L19103):**
+**Call shape [`redisMacOSCleanup`](../db.lm2#L19102):**
 
 ```lm2
 db.redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5841,15 +5841,15 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelRead`](../db.lm2#L19108):**
+**Call shape [`redisMacOSDelRead`](../db.lm2#L19107):**
 
 ```lm2
 db.redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5869,15 +5869,15 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelWrite`](../db.lm2#L19113):**
+**Call shape [`redisMacOSDelWrite`](../db.lm2#L19112):**
 
 ```lm2
 db.redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5897,15 +5897,15 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddRead`](../db.lm2#L19118):**
+**Call shape [`redisModuleAddRead`](../db.lm2#L19117):**
 
 ```lm2
 db.redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5925,15 +5925,15 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddWrite`](../db.lm2#L19123):**
+**Call shape [`redisModuleAddWrite`](../db.lm2#L19122):**
 
 ```lm2
 db.redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5956,15 +5956,15 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleAttach`](../db.lm2#L17758):**
+**Call shape [`redisModuleAttach`](../db.lm2#L17757):**
 
 ```lm2
 db.redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
-**Implementation in header:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
+**Implementation in header:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17749)
 
-Source: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
+Source: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17749)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -5984,15 +5984,15 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleCleanup`](../db.lm2#L19128):**
+**Call shape [`redisModuleCleanup`](../db.lm2#L19127):**
 
 ```lm2
 db.redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6014,15 +6014,15 @@ static inline int redisModuleCompatibilityCheck ( void )
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L18842):**
+**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L18841):**
 
 ```lm2
 db.redis\hiredis\redisModuleCompatibilityCheck()
 ```
 
-**Implementation in header:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+**Implementation in header:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
-Source: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
+Source: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18829)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6042,15 +6042,15 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelRead`](../db.lm2#L19133):**
+**Call shape [`redisModuleDelRead`](../db.lm2#L19132):**
 
 ```lm2
 db.redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6070,15 +6070,15 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelWrite`](../db.lm2#L19138):**
+**Call shape [`redisModuleDelWrite`](../db.lm2#L19137):**
 
 ```lm2
 db.redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6100,15 +6100,15 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleReadEvent`](../db.lm2#L17415):**
+**Call shape [`redisModuleReadEvent`](../db.lm2#L17414):**
 
 ```lm2
 db.redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+**Implementation in header:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
-Source: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+Source: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6129,15 +6129,15 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleSetTimeout`](../db.lm2#L17572):**
+**Call shape [`redisModuleSetTimeout`](../db.lm2#L17571):**
 
 ```lm2
 db.redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+**Implementation in header:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
-Source: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
+Source: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17536)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6157,15 +6157,15 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleStopTimer`](../db.lm2#L19143):**
+**Call shape [`redisModuleStopTimer`](../db.lm2#L19142):**
 
 ```lm2
 db.redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+**Implementation in header:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
-Source: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
+Source: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18933)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6186,15 +6186,15 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleTimeout`](../db.lm2#L17490):**
+**Call shape [`redisModuleTimeout`](../db.lm2#L17489):**
 
 ```lm2
 db.redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
+**Implementation in header:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17483)
 
-Source: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
+Source: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17483)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6216,15 +6216,15 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleWriteEvent`](../db.lm2#L17422):**
+**Call shape [`redisModuleWriteEvent`](../db.lm2#L17421):**
 
 ```lm2
 db.redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+**Implementation in header:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
-Source: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
+Source: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17406)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6244,7 +6244,7 @@ void redisNetClose ( redisContext * c )
 
 **Native result:** `void`.
 
-**Call shape [`redisNetClose`](../db.lm2#L19449):**
+**Call shape [`redisNetClose`](../db.lm2#L19448):**
 
 ```lm2
 db.redis\hiredis\redisNetClose(input_c)
@@ -6252,7 +6252,7 @@ db.redis\hiredis\redisNetClose(input_c)
 
 **C implementation:** [net.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-76)
 
-Source: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440)
+Source: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19439)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6276,7 +6276,7 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetRead`](../db.lm2#L18105):**
+**Call shape [`redisNetRead`](../db.lm2#L18104):**
 
 ```lm2
 db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -6284,7 +6284,7 @@ db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 
 **C implementation:** [net.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-83)
 
-Source: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18096)
+Source: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18095)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6306,7 +6306,7 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetWrite`](../db.lm2#L19427):**
+**Call shape [`redisNetWrite`](../db.lm2#L19426):**
 
 ```lm2
 db.redis\hiredis\redisNetWrite(input_c)
@@ -6314,7 +6314,7 @@ db.redis\hiredis\redisNetWrite(input_c)
 
 **C implementation:** [net.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-105)
 
-Source: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19422)
+Source: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19421)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6334,15 +6334,15 @@ static void redisPollAddRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddRead`](../db.lm2#L18910):**
+**Call shape [`redisPollAddRead`](../db.lm2#L18909):**
 
 ```lm2
 db.redis\hiredis\redisPollAddRead(input_data)
 ```
 
-**Implementation in header:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+**Implementation in header:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-Source: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+Source: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6362,15 +6362,15 @@ static void redisPollAddWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddWrite`](../db.lm2#L18915):**
+**Call shape [`redisPollAddWrite`](../db.lm2#L18914):**
 
 ```lm2
 db.redis\hiredis\redisPollAddWrite(input_data)
 ```
 
-**Implementation in header:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+**Implementation in header:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-Source: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+Source: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6412,15 +6412,15 @@ while (!exit_loop)
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisPollAttach`](../db.lm2#L19329):**
+**Call shape [`redisPollAttach`](../db.lm2#L19328):**
 
 ```lm2
 db.redis\hiredis\redisPollAttach(input_ac)
 ```
 
-**Implementation in header:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
+**Implementation in header:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318)
 
-Source: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
+Source: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19318) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6440,15 +6440,15 @@ static void redisPollCleanup ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollCleanup`](../db.lm2#L18920):**
+**Call shape [`redisPollCleanup`](../db.lm2#L18919):**
 
 ```lm2
 db.redis\hiredis\redisPollCleanup(input_data)
 ```
 
-**Implementation in header:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+**Implementation in header:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-Source: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+Source: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6468,15 +6468,15 @@ static void redisPollDelRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelRead`](../db.lm2#L18925):**
+**Call shape [`redisPollDelRead`](../db.lm2#L18924):**
 
 ```lm2
 db.redis\hiredis\redisPollDelRead(input_data)
 ```
 
-**Implementation in header:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+**Implementation in header:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-Source: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+Source: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6496,15 +6496,15 @@ static void redisPollDelWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelWrite`](../db.lm2#L18930):**
+**Call shape [`redisPollDelWrite`](../db.lm2#L18929):**
 
 ```lm2
 db.redis\hiredis\redisPollDelWrite(input_data)
 ```
 
-**Implementation in header:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+**Implementation in header:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
-Source: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
+Source: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18905)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6524,7 +6524,7 @@ static double redisPollGetNow ( void )
 
 **Native result:** `double`.
 
-**Call shape [`redisPollGetNow`](../db.lm2#L18818):**
+**Call shape [`redisPollGetNow`](../db.lm2#L18817):**
 
 ```lm2
 db.redis\hiredis\redisPollGetNow()
@@ -6541,9 +6541,9 @@ double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed -
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-**Implementation in header:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18813)
+**Implementation in header:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18812)
 
-Source: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18813)
+Source: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18812)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6564,15 +6564,15 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollScheduleTimer`](../db.lm2#L17533):**
+**Call shape [`redisPollScheduleTimer`](../db.lm2#L17532):**
 
 ```lm2
 db.redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
-**Implementation in header:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
+**Implementation in header:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17525)
 
-Source: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
+Source: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17525)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6613,15 +6613,15 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisPollTick`](../db.lm2#L17745):**
+**Call shape [`redisPollTick`](../db.lm2#L17744):**
 
 ```lm2
 db.redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
-**Implementation in header:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
+**Implementation in header:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735)
 
-Source: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
+Source: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17735)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6643,15 +6643,15 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Native result:** `double`.
 
-**Call shape [`redisPollTimevalToDouble`](../db.lm2#L19520):**
+**Call shape [`redisPollTimevalToDouble`](../db.lm2#L19519):**
 
 ```lm2
 db.redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
-**Implementation in header:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
+**Implementation in header:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19513)
 
-Source: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
+Source: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19513)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6671,7 +6671,7 @@ redisReader * redisReaderCreate ( void )
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreate`](../db.lm2#L18850):**
+**Call shape [`redisReaderCreate`](../db.lm2#L18849):**
 
 ```lm2
 db.redis\hiredis\redisReaderCreate()
@@ -6679,7 +6679,7 @@ db.redis\hiredis\redisReaderCreate()
 
 **C implementation:** [hiredis.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-707)
 
-Source: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18845)
+Source: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18844)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6703,7 +6703,7 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L19489):**
+**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L19488):**
 
 ```lm2
 db.redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -6723,7 +6723,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [read.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-736)
 
-Source: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483)
+Source: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19482) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19482) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19482)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6747,7 +6747,7 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderFeed`](../db.lm2#L18224):**
+**Call shape [`redisReaderFeed`](../db.lm2#L18223):**
 
 ```lm2
 db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -6755,7 +6755,7 @@ db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 
 **C implementation:** [read.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-789)
 
-Source: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18215)
+Source: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18214)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6774,18 +6774,18 @@ HiredisResp:
     run:
         reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
         decoded :@ 0
-        Standard\assert(reader != 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative.REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded = 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative.REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded != 0)
-        reply :@HiredisNative.Reply (cast: (@(HiredisNative.Reply)) decoded)
-        Standard\assert(reply\type = HiredisNative.REDIS_REPLY_ARRAY() && reply\elements = 2)
-        Standard\assert(reply\element[0]\type = HiredisNative.REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
-        Standard\assert(reply\element[1]\type = HiredisNative.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+        standard.assert(reader != 0)
+        standard.assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = databases_hiredis.REDIS_OK())
+        standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded = 0)
+        standard.assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = databases_hiredis.REDIS_OK())
+        standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded != 0)
+        reply :@databases_hiredis.Reply (cast: (@(databases_hiredis.Reply)) decoded)
+        standard.assert(reply\type = databases_hiredis.REDIS_REPLY_ARRAY() && reply\elements = 2)
+        standard.assert(reply\element[0]\type = databases_hiredis.REDIS_REPLY_STRING() && standard.strcmp(reply\element[0]\str, "name") = 0)
+        standard.assert(reply\element[1]\type = databases_hiredis.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
         db.redis\freeReplyObject(reply)
         db.redis\redisReaderFree(reader)
-        Standard\puts("RESP reply: name, 42")
+        standard.puts("RESP reply: name, 42")
         return: 0
 ```
 
@@ -6809,7 +6809,7 @@ void redisReaderFree ( redisReader * r )
 
 **Native result:** `void`.
 
-**Call shape [`redisReaderFree`](../db.lm2#L19478):**
+**Call shape [`redisReaderFree`](../db.lm2#L19477):**
 
 ```lm2
 db.redis\hiredis\redisReaderFree(input_r)
@@ -6817,7 +6817,7 @@ db.redis\hiredis\redisReaderFree(input_r)
 
 **C implementation:** [read.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-769)
 
-Source: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19474)
+Source: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19473)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6840,7 +6840,7 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderGetReply`](../db.lm2#L18236):**
+**Call shape [`redisReaderGetReply`](../db.lm2#L18235):**
 
 ```lm2
 db.redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -6848,7 +6848,7 @@ db.redis\hiredis\redisReaderGetReply(input_r input_reply)
 
 **C implementation:** [read.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-820)
 
-Source: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18229)
+Source: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18228)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6872,7 +6872,7 @@ int redisReconnect ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisReconnect`](../db.lm2#L19413):**
+**Call shape [`redisReconnect`](../db.lm2#L19412):**
 
 ```lm2
 db.redis\hiredis\redisReconnect(input_c)
@@ -6902,7 +6902,7 @@ Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 **C implementation:** [hiredis.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-771)
 
-Source: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+Source: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6926,7 +6926,7 @@ const char * redisSSLContextGetError ( redisSSLContextError error )
 
 **Native result:** `const char *`.
 
-**Call shape [`redisSSLContextGetError`](../db.lm2#L18888):**
+**Call shape [`redisSSLContextGetError`](../db.lm2#L18887):**
 
 ```lm2
 db.redis\hiredis\redisSSLContextGetError(input_error)
@@ -6953,7 +6953,7 @@ redisSSLContext helper context destruction.
 
 **C implementation:** [ssl.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-202)
 
-Source: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-106) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882)
+Source: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18881) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-106) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18881) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18881)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -6978,7 +6978,7 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 
 **Native result:** `redisPushFn *`.
 
-**Call shape [`redisSetPushCallback`](../db.lm2#L18142):**
+**Call shape [`redisSetPushCallback`](../db.lm2#L18141):**
 
 ```lm2
 db.redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -6986,7 +6986,7 @@ db.redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 **C implementation:** [hiredis.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-972)
 
-Source: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18134) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971)
+Source: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18133) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7008,7 +7008,7 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpNoDelay`](../db.lm2#L19418):**
+**Call shape [`redisSetTcpNoDelay`](../db.lm2#L19417):**
 
 ```lm2
 db.redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -7016,7 +7016,7 @@ db.redis\hiredis\redisSetTcpNoDelay(input_c)
 
 **C implementation:** [net.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-255)
 
-Source: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+Source: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19388)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7041,7 +7041,7 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18210):**
+**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18209):**
 
 ```lm2
 db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -7049,7 +7049,7 @@ db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 **C implementation:** [hiredis.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-967)
 
-Source: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966)
+Source: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18195) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7074,7 +7074,7 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTimeout`](../db.lm2#L18042):**
+**Call shape [`redisSetTimeout`](../db.lm2#L18041):**
 
 ```lm2
 db.redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -7082,7 +7082,7 @@ db.redis\hiredis\redisSetTimeout(input_c input_tv)
 
 **C implementation:** [hiredis.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-951)
 
-Source: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950)
+Source: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18025) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7102,15 +7102,15 @@ static void redis_source_add_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_read`](../db.lm2#L16926):**
+**Call shape [`redis_source_add_read`](../db.lm2#L16925):**
 
 ```lm2
 db.redis\hiredis\redis_source_add_read(input_data)
 ```
 
-**Implementation in header:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+**Implementation in header:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-Source: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+Source: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7130,15 +7130,15 @@ static void redis_source_add_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_write`](../db.lm2#L16931):**
+**Call shape [`redis_source_add_write`](../db.lm2#L16930):**
 
 ```lm2
 db.redis\hiredis\redis_source_add_write(input_data)
 ```
 
-**Implementation in header:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+**Implementation in header:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-Source: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+Source: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7160,15 +7160,15 @@ static gboolean redis_source_check ( GSource * source )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_check`](../db.lm2#L19215):**
+**Call shape [`redis_source_check`](../db.lm2#L19214):**
 
 ```lm2
 db.redis\hiredis\redis_source_check(input_source)
 ```
 
-**Implementation in header:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
+**Implementation in header:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19208)
 
-Source: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
+Source: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19208)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7188,15 +7188,15 @@ static void redis_source_cleanup ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_cleanup`](../db.lm2#L16936):**
+**Call shape [`redis_source_cleanup`](../db.lm2#L16935):**
 
 ```lm2
 db.redis\hiredis\redis_source_cleanup(input_data)
 ```
 
-**Implementation in header:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+**Implementation in header:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-Source: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+Source: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7216,15 +7216,15 @@ static void redis_source_del_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_read`](../db.lm2#L16941):**
+**Call shape [`redis_source_del_read`](../db.lm2#L16940):**
 
 ```lm2
 db.redis\hiredis\redis_source_del_read(input_data)
 ```
 
-**Implementation in header:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+**Implementation in header:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-Source: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+Source: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7244,15 +7244,15 @@ static void redis_source_del_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_write`](../db.lm2#L16946):**
+**Call shape [`redis_source_del_write`](../db.lm2#L16945):**
 
 ```lm2
 db.redis\hiredis\redis_source_del_write(input_data)
 ```
 
-**Implementation in header:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+**Implementation in header:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
-Source: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
+Source: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7276,15 +7276,15 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_dispatch`](../db.lm2#L17466):**
+**Call shape [`redis_source_dispatch`](../db.lm2#L17465):**
 
 ```lm2
 db.redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
-**Implementation in header:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
+**Implementation in header:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17454)
 
-Source: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
+Source: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17454)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7304,15 +7304,15 @@ static void redis_source_finalize ( GSource * source )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_finalize`](../db.lm2#L19224):**
+**Call shape [`redis_source_finalize`](../db.lm2#L19223):**
 
 ```lm2
 db.redis\hiredis\redis_source_finalize(input_source)
 ```
 
-**Implementation in header:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
+**Implementation in header:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19218)
 
-Source: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
+Source: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19218)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7334,15 +7334,15 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Native result:** `GSource *`.
 
-**Call shape [`redis_source_new`](../db.lm2#L19338):**
+**Call shape [`redis_source_new`](../db.lm2#L19337):**
 
 ```lm2
 db.redis\hiredis\redis_source_new(input_ac)
 ```
 
-**Implementation in header:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
+**Implementation in header:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19332)
 
-Source: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
+Source: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19332)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7365,15 +7365,15 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_prepare`](../db.lm2#L17479):**
+**Call shape [`redis_source_prepare`](../db.lm2#L17478):**
 
 ```lm2
 db.redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
-**Implementation in header:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
+**Implementation in header:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17470)
 
-Source: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
+Source: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17470)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7399,7 +7399,7 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`redisvAppendCommand`](../db.lm2#L18004):**
+**Call shape [`redisvAppendCommand`](../db.lm2#L18003):**
 
 ```lm2
 db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -7407,7 +7407,7 @@ db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 
 **C implementation:** [hiredis.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1138)
 
-Source: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994)
+Source: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:17993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17993) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17993)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7435,7 +7435,7 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 
 **Native result:** `int`.
 
-**Call shape [`redisvAsyncCommand`](../db.lm2#L17820):**
+**Call shape [`redisvAsyncCommand`](../db.lm2#L17819):**
 
 ```lm2
 db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -7443,7 +7443,7 @@ db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 **C implementation:** [async.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-970)
 
-Source: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805)
+Source: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17804) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17804) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17804)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7469,7 +7469,7 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `void *`.
 
-**Call shape [`redisvCommand`](../db.lm2#L18021):**
+**Call shape [`redisvCommand`](../db.lm2#L18020):**
 
 ```lm2
 db.redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -7477,7 +7477,7 @@ db.redis\hiredis\redisvCommand(input_c input_format input_ap)
 
 **C implementation:** [hiredis.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1211)
 
-Source: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008)
+Source: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18007) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18007)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7503,7 +7503,7 @@ int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`redisvFormatCommand`](../db.lm2#L18266):**
+**Call shape [`redisvFormatCommand`](../db.lm2#L18265):**
 
 ```lm2
 db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -7511,7 +7511,7 @@ db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 **C implementation:** [hiredis.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-323)
 
-Source: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256)
+Source: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18255) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18255) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18255)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7535,7 +7535,7 @@ void * sdsAllocPtr ( sds s )
 
 **Native result:** `void *`.
 
-**Call shape [`sdsAllocPtr`](../db.lm2#L19565):**
+**Call shape [`sdsAllocPtr`](../db.lm2#L19564):**
 
 ```lm2
 db.redis\hiredis\sdsAllocPtr(input_s)
@@ -7543,7 +7543,7 @@ db.redis\hiredis\sdsAllocPtr(input_s)
 
 **C implementation:** [sds.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-290)
 
-Source: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19558)
+Source: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19557)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7567,7 +7567,7 @@ size_t sdsAllocSize ( sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsAllocSize`](../db.lm2#L19576):**
+**Call shape [`sdsAllocSize`](../db.lm2#L19575):**
 
 ```lm2
 db.redis\hiredis\sdsAllocSize(input_s)
@@ -7587,7 +7587,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [sds.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-283)
 
-Source: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19569)
+Source: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19568)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7610,7 +7610,7 @@ void sdsIncrLen ( sds s , int incr )
 
 **Native result:** `void`.
 
-**Call shape [`sdsIncrLen`](../db.lm2#L18554):**
+**Call shape [`sdsIncrLen`](../db.lm2#L18553):**
 
 ```lm2
 db.redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -7642,7 +7642,7 @@ sdsIncrLen(s, nread);
 
 **C implementation:** [sds.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-317)
 
-Source: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18546) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294)
+Source: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18545) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7667,7 +7667,7 @@ sds sdsMakeRoomFor ( sds s , size_t addlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsMakeRoomFor`](../db.lm2#L18584):**
+**Call shape [`sdsMakeRoomFor`](../db.lm2#L18583):**
 
 ```lm2
 db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -7687,7 +7687,7 @@ by sdslen(), but only the free buffer space we have.
 
 **C implementation:** [sds.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-197)
 
-Source: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576)
+Source: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18575) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18575) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18575)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7711,7 +7711,7 @@ sds sdsRemoveFreeSpace ( sds s )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L19554):**
+**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L19553):**
 
 ```lm2
 db.redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -7727,7 +7727,7 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-250)
 
-Source: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19547)
+Source: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19546)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7750,13 +7750,13 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`sdsTest`](../db.lm2#L17402):**
+**Call shape [`sdsTest`](../db.lm2#L17401):**
 
 ```lm2
 db.redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
-Source: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
+Source: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17394)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7776,7 +7776,7 @@ void sds_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`sds_free`](../db.lm2#L19156):**
+**Call shape [`sds_free`](../db.lm2#L19155):**
 
 ```lm2
 db.redis\hiredis\sds_free(input_ptr)
@@ -7784,7 +7784,7 @@ db.redis\hiredis\sds_free(input_ptr)
 
 **C implementation:** [sds.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1116)
 
-Source: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+Source: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19146)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7808,7 +7808,7 @@ void * sds_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`sds_malloc`](../db.lm2#L19640):**
+**Call shape [`sds_malloc`](../db.lm2#L19639):**
 
 ```lm2
 db.redis\hiredis\sds_malloc(input_size)
@@ -7827,7 +7827,7 @@ even if they use a different allocator.
 
 **C implementation:** [sds.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1114)
 
-Source: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+Source: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19626)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7850,7 +7850,7 @@ void * sds_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`sds_realloc`](../db.lm2#L17521):**
+**Call shape [`sds_realloc`](../db.lm2#L17520):**
 
 ```lm2
 db.redis\hiredis\sds_realloc(input_ptr input_size)
@@ -7858,7 +7858,7 @@ db.redis\hiredis\sds_realloc(input_ptr input_size)
 
 **C implementation:** [sds.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1115)
 
-Source: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+Source: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7882,15 +7882,15 @@ static inline size_t sdsalloc ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsalloc`](../db.lm2#L16907):**
+**Call shape [`sdsalloc`](../db.lm2#L16906):**
 
 ```lm2
 db.redis\hiredis\sdsalloc(input_s)
 ```
 
-**Implementation in header:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+**Implementation in header:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-Source: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+Source: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7912,15 +7912,15 @@ static inline size_t sdsavail ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsavail`](../db.lm2#L16912):**
+**Call shape [`sdsavail`](../db.lm2#L16911):**
 
 ```lm2
 db.redis\hiredis\sdsavail(input_s)
 ```
 
-**Implementation in header:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+**Implementation in header:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-Source: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+Source: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -7945,7 +7945,7 @@ sds sdscat ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscat`](../db.lm2#L18441):**
+**Call shape [`sdscat`](../db.lm2#L18440):**
 
 ```lm2
 db.redis\hiredis\sdscat(input_s input_t)
@@ -7961,7 +7961,7 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-396)
 
-Source: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392)
+Source: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18432) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8017,7 +8017,7 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatlen`](../db.lm2#L18541):**
+**Call shape [`sdscatlen`](../db.lm2#L18540):**
 
 ```lm2
 db.redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -8033,7 +8033,7 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-381)
 
-Source: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18530) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376)
+Source: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8089,7 +8089,7 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatrepr`](../db.lm2#L18482):**
+**Call shape [`sdscatrepr`](../db.lm2#L18481):**
 
 ```lm2
 db.redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -8105,7 +8105,7 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-875)
 
-Source: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18471) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869)
+Source: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18470) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8130,7 +8130,7 @@ sds sdscatsds ( sds s , const sds t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatsds`](../db.lm2#L18525):**
+**Call shape [`sdscatsds`](../db.lm2#L18524):**
 
 ```lm2
 db.redis\hiredis\sdscatsds(input_s input_t)
@@ -8146,7 +8146,7 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-404)
 
-Source: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18517)
+Source: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18516)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8172,7 +8172,7 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatvprintf`](../db.lm2#L18512):**
+**Call shape [`sdscatvprintf`](../db.lm2#L18511):**
 
 ```lm2
 db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -8180,7 +8180,7 @@ db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 
 **C implementation:** [sds.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-506)
 
-Source: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
+Source: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18501)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8202,7 +8202,7 @@ void sdsclear ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsclear`](../db.lm2#L19587):**
+**Call shape [`sdsclear`](../db.lm2#L19586):**
 
 ```lm2
 db.redis\hiredis\sdsclear(input_s)
@@ -8210,7 +8210,7 @@ db.redis\hiredis\sdsclear(input_s)
 
 **C implementation:** [sds.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-186)
 
-Source: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+Source: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8241,7 +8241,7 @@ If two strings share exactly the same prefix, but one of the two has
 additional characters, the longer string is considered to be greater than
 the smaller one.
 
-**Call shape [`sdscmp`](../db.lm2#L16887):**
+**Call shape [`sdscmp`](../db.lm2#L16886):**
 
 ```lm2
 db.redis\hiredis\sdscmp(input_s1 input_s2)
@@ -8249,7 +8249,7 @@ db.redis\hiredis\sdscmp(input_s1 input_s2)
 
 **C implementation:** [sds.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-784)
 
-Source: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16877)
+Source: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16876)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8274,7 +8274,7 @@ sds sdscpy ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpy`](../db.lm2#L18449):**
+**Call shape [`sdscpy`](../db.lm2#L18448):**
 
 ```lm2
 db.redis\hiredis\sdscpy(input_s input_t)
@@ -8282,7 +8282,7 @@ db.redis\hiredis\sdscpy(input_s input_t)
 
 **C implementation:** [sds.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-423)
 
-Source: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421)
+Source: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18432) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8308,7 +8308,7 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpylen`](../db.lm2#L18497):**
+**Call shape [`sdscpylen`](../db.lm2#L18496):**
 
 ```lm2
 db.redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -8316,7 +8316,7 @@ db.redis\hiredis\sdscpylen(input_s input_t input_len)
 
 **C implementation:** [sds.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-410)
 
-Source: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18486) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408)
+Source: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18485) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8340,7 +8340,7 @@ sds sdsdup ( const sds s )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsdup`](../db.lm2#L16897):**
+**Call shape [`sdsdup`](../db.lm2#L16896):**
 
 ```lm2
 db.redis\hiredis\sdsdup(input_s)
@@ -8348,7 +8348,7 @@ db.redis\hiredis\sdsdup(input_s)
 
 **C implementation:** [sds.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-153)
 
-Source: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16891)
+Source: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16890)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8370,7 +8370,7 @@ sds sdsempty ( void )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsempty`](../db.lm2#L18859):**
+**Call shape [`sdsempty`](../db.lm2#L18858):**
 
 ```lm2
 db.redis\hiredis\sdsempty()
@@ -8378,7 +8378,7 @@ db.redis\hiredis\sdsempty()
 
 **C implementation:** [sds.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-142)
 
-Source: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18853)
+Source: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8400,7 +8400,7 @@ void sdsfree ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsfree`](../db.lm2#L19593):**
+**Call shape [`sdsfree`](../db.lm2#L19592):**
 
 ```lm2
 db.redis\hiredis\sdsfree(input_s)
@@ -8408,7 +8408,7 @@ db.redis\hiredis\sdsfree(input_s)
 
 **C implementation:** [sds.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-158)
 
-Source: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+Source: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8431,7 +8431,7 @@ void sdsfreesplitres ( sds * tokens , int count )
 
 **Native result:** `void`.
 
-**Call shape [`sdsfreesplitres`](../db.lm2#L18342):**
+**Call shape [`sdsfreesplitres`](../db.lm2#L18341):**
 
 ```lm2
 db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -8439,7 +8439,7 @@ db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 **C implementation:** [sds.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-862)
 
-Source: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18335) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861)
+Source: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18334) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8463,7 +8463,7 @@ sds sdsfromlonglong ( long long value )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsfromlonglong`](../db.lm2#L16978):**
+**Call shape [`sdsfromlonglong`](../db.lm2#L16977):**
 
 ```lm2
 db.redis\hiredis\sdsfromlonglong(input_value)
@@ -8478,7 +8478,7 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 
 **C implementation:** [sds.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-498)
 
-Source: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16972) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494)
+Source: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16971) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8503,7 +8503,7 @@ sds sdsgrowzero ( sds s , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsgrowzero`](../db.lm2#L18607):**
+**Call shape [`sdsgrowzero`](../db.lm2#L18606):**
 
 ```lm2
 db.redis\hiredis\sdsgrowzero(input_s input_len)
@@ -8519,7 +8519,7 @@ is performed.
 
 **C implementation:** [sds.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-363)
 
-Source: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18598) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358)
+Source: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18597) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8540,15 +8540,15 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Native result:** `void`.
 
-**Call shape [`sdsinclen`](../db.lm2#L18594):**
+**Call shape [`sdsinclen`](../db.lm2#L18593):**
 
 ```lm2
 db.redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
-**Implementation in header:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+**Implementation in header:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18587)
 
-Source: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+Source: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18587)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8574,7 +8574,7 @@ sds sdsjoin ( char * * argv , int argc , char * sep )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoin`](../db.lm2#L18300):**
+**Call shape [`sdsjoin`](../db.lm2#L18299):**
 
 ```lm2
 db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -8582,7 +8582,7 @@ db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 **C implementation:** [sds.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1086)
 
-Source: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18290) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084)
+Source: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18289) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8609,7 +8609,7 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoinsds`](../db.lm2#L18378):**
+**Call shape [`sdsjoinsds`](../db.lm2#L18377):**
 
 ```lm2
 db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -8617,7 +8617,7 @@ db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 **C implementation:** [sds.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1098)
 
-Source: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18366) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097)
+Source: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18365) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8639,15 +8639,15 @@ static inline size_t sdslen ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdslen`](../db.lm2#L16917):**
+**Call shape [`sdslen`](../db.lm2#L16916):**
 
 ```lm2
 db.redis\hiredis\sdslen(input_s)
 ```
 
-**Implementation in header:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+**Implementation in header:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
-Source: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+Source: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16900)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8674,7 +8674,7 @@ sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsmapchars`](../db.lm2#L18466):**
+**Call shape [`sdsmapchars`](../db.lm2#L18465):**
 
 ```lm2
 db.redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -8693,7 +8693,7 @@ as the input pointer since no resize is needed.
 
 **C implementation:** [sds.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1070)
 
-Source: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18454) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061)
+Source: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18453) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8717,7 +8717,7 @@ sds sdsnew ( const char * init )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnew`](../db.lm2#L16840):**
+**Call shape [`sdsnew`](../db.lm2#L16839):**
 
 ```lm2
 db.redis\hiredis\sdsnew(input_init)
@@ -8725,7 +8725,7 @@ db.redis\hiredis\sdsnew(input_init)
 
 **C implementation:** [sds.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-147)
 
-Source: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16834) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146)
+Source: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16833) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8750,7 +8750,7 @@ sds sdsnewlen ( const void * init , size_t initlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnewlen`](../db.lm2#L17377):**
+**Call shape [`sdsnewlen`](../db.lm2#L17376):**
 
 ```lm2
 db.redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -8772,7 +8772,7 @@ end of the string. However the string is binary safe and can contain
 
 **C implementation:** [sds.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-83)
 
-Source: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17368) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71)
+Source: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17367) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8804,7 +8804,7 @@ Example:
 s = sdsnew("Hello World");
 sdsrange(s,1,-1); => "ello World"
 
-**Call shape [`sdsrange`](../db.lm2#L18571):**
+**Call shape [`sdsrange`](../db.lm2#L18570):**
 
 ```lm2
 db.redis\hiredis\sdsrange(input_s input_start input_end)
@@ -8825,7 +8825,7 @@ The string is modified in-place.
 
 **C implementation:** [sds.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-729)
 
-Source: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18559) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709)
+Source: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18558) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8846,15 +8846,15 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetalloc`](../db.lm2#L18617):**
+**Call shape [`sdssetalloc`](../db.lm2#L18616):**
 
 ```lm2
 db.redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
-**Implementation in header:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+**Implementation in header:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
-Source: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+Source: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8875,15 +8875,15 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetlen`](../db.lm2#L18623):**
+**Call shape [`sdssetlen`](../db.lm2#L18622):**
 
 ```lm2
 db.redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
-**Implementation in header:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+**Implementation in header:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
-Source: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+Source: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18610)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8908,7 +8908,7 @@ sds * sdssplitargs ( const char * line , int * argc )
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitargs`](../db.lm2#L17350):**
+**Call shape [`sdssplitargs`](../db.lm2#L17349):**
 
 ```lm2
 db.redis\hiredis\sdssplitargs(input_line input_argc)
@@ -8937,7 +8937,7 @@ as in: "foo"bar or "foo'
 
 **C implementation:** [sds.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-943)
 
-Source: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17342) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924)
+Source: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17341) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -8965,7 +8965,7 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitlen`](../db.lm2#L17322):**
+**Call shape [`sdssplitlen`](../db.lm2#L17321):**
 
 ```lm2
 db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -8990,7 +8990,7 @@ same function but for zero-terminated strings.
 
 **C implementation:** [sds.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-812)
 
-Source: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17307) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796)
+Source: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17306) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9012,7 +9012,7 @@ void sdstolower ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdstolower`](../db.lm2#L19599):**
+**Call shape [`sdstolower`](../db.lm2#L19598):**
 
 ```lm2
 db.redis\hiredis\sdstolower(input_s)
@@ -9020,7 +9020,7 @@ db.redis\hiredis\sdstolower(input_s)
 
 **C implementation:** [sds.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-760)
 
-Source: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+Source: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9042,7 +9042,7 @@ void sdstoupper ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdstoupper`](../db.lm2#L19605):**
+**Call shape [`sdstoupper`](../db.lm2#L19604):**
 
 ```lm2
 db.redis\hiredis\sdstoupper(input_s)
@@ -9050,7 +9050,7 @@ db.redis\hiredis\sdstoupper(input_s)
 
 **C implementation:** [sds.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-767)
 
-Source: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+Source: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9075,7 +9075,7 @@ sds sdstrim ( sds s , const char * cset )
 
 **Native result:** `sds`.
 
-**Call shape [`sdstrim`](../db.lm2#L18429):**
+**Call shape [`sdstrim`](../db.lm2#L18428):**
 
 ```lm2
 db.redis\hiredis\sdstrim(input_s input_cset)
@@ -9099,7 +9099,7 @@ Output will be just "Hello World".
 
 **C implementation:** [sds.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-694)
 
-Source: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680)
+Source: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18419) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9121,7 +9121,7 @@ void sdsupdatelen ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsupdatelen`](../db.lm2#L19612):**
+**Call shape [`sdsupdatelen`](../db.lm2#L19611):**
 
 ```lm2
 db.redis\hiredis\sdsupdatelen(input_s)
@@ -9146,7 +9146,7 @@ remains 6 bytes.
 
 **C implementation:** [sds.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-177)
 
-Source: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+Source: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19579)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9170,7 +9170,7 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Native result:** `int`.
 
-**Call shape [`win32_bind`](../db.lm2#L17091):**
+**Call shape [`win32_bind`](../db.lm2#L17090):**
 
 ```lm2
 db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -9178,7 +9178,7 @@ db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 **C implementation:** [sockcompat.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-171)
 
-Source: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
+Source: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17081)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9200,7 +9200,7 @@ int win32_close ( SOCKET fd )
 
 **Native result:** `int`.
 
-**Call shape [`win32_close`](../db.lm2#L16829):**
+**Call shape [`win32_close`](../db.lm2#L16828):**
 
 ```lm2
 db.redis\hiredis\win32_close(input_fd)
@@ -9208,7 +9208,7 @@ db.redis\hiredis\win32_close(input_fd)
 
 **C implementation:** [sockcompat.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-240)
 
-Source: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16824)
+Source: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16823)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9232,7 +9232,7 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Native result:** `int`.
 
-**Call shape [`win32_connect`](../db.lm2#L17098):**
+**Call shape [`win32_connect`](../db.lm2#L17097):**
 
 ```lm2
 db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -9240,7 +9240,7 @@ db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 **C implementation:** [sockcompat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-177)
 
-Source: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
+Source: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17081)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9260,7 +9260,7 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Native result:** `void`.
 
-**Call shape [`win32_freeaddrinfo`](../db.lm2#L19509):**
+**Call shape [`win32_freeaddrinfo`](../db.lm2#L19508):**
 
 ```lm2
 db.redis\hiredis\win32_freeaddrinfo(input_res)
@@ -9268,7 +9268,7 @@ db.redis\hiredis\win32_freeaddrinfo(input_res)
 
 **C implementation:** [sockcompat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-149)
 
-Source: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19505)
+Source: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19504)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9290,7 +9290,7 @@ const char * win32_gai_strerror ( int errcode )
 
 **Native result:** `const char *`.
 
-**Call shape [`win32_gai_strerror`](../db.lm2#L16967):**
+**Call shape [`win32_gai_strerror`](../db.lm2#L16966):**
 
 ```lm2
 db.redis\hiredis\win32_gai_strerror(input_errcode)
@@ -9298,7 +9298,7 @@ db.redis\hiredis\win32_gai_strerror(input_errcode)
 
 **C implementation:** [sockcompat.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-134)
 
-Source: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:16962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16962)
+Source: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:16961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16961)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9325,7 +9325,7 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 
 **Native result:** `int`.
 
-**Call shape [`win32_getaddrinfo`](../db.lm2#L17146):**
+**Call shape [`win32_getaddrinfo`](../db.lm2#L17145):**
 
 ```lm2
 db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -9333,7 +9333,7 @@ db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 **C implementation:** [sockcompat.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-115)
 
-Source: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134)
+Source: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17133) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17133) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17133)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9359,7 +9359,7 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Native result:** `int`.
 
-**Call shape [`win32_getsockopt`](../db.lm2#L17059):**
+**Call shape [`win32_getsockopt`](../db.lm2#L17058):**
 
 ```lm2
 db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9367,7 +9367,7 @@ db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 **C implementation:** [sockcompat.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-198)
 
-Source: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17047)
+Source: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17046)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9391,7 +9391,7 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Native result:** `int`.
 
-**Call shape [`win32_ioctl`](../db.lm2#L17112):**
+**Call shape [`win32_ioctl`](../db.lm2#L17111):**
 
 ```lm2
 db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -9399,7 +9399,7 @@ db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 **C implementation:** [sockcompat.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-165)
 
-Source: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17103)
+Source: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17102)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9423,7 +9423,7 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`win32_poll`](../db.lm2#L18392):**
+**Call shape [`win32_poll`](../db.lm2#L18391):**
 
 ```lm2
 db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -9431,7 +9431,7 @@ db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 **C implementation:** [sockcompat.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-258)
 
-Source: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18383)
+Source: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18382)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9456,7 +9456,7 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_recv`](../db.lm2#L17077):**
+**Call shape [`win32_recv`](../db.lm2#L17076):**
 
 ```lm2
 db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -9464,7 +9464,7 @@ db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 **C implementation:** [sockcompat.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-246)
 
-Source: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17064)
+Source: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17063)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9487,7 +9487,7 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Native result:** `int`.
 
-**Call shape [`win32_redisKeepAlive`](../db.lm2#L17025):**
+**Call shape [`win32_redisKeepAlive`](../db.lm2#L17024):**
 
 ```lm2
 db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -9495,7 +9495,7 @@ db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 **C implementation:** [sockcompat.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-264)
 
-Source: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17017)
+Source: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17016)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9520,7 +9520,7 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_send`](../db.lm2#L17012):**
+**Call shape [`win32_send`](../db.lm2#L17011):**
 
 ```lm2
 db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -9528,7 +9528,7 @@ db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 **C implementation:** [sockcompat.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-252)
 
-Source: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:17000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17000)
+Source: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:16999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16999)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9554,7 +9554,7 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Native result:** `int`.
 
-**Call shape [`win32_setsockopt`](../db.lm2#L17042):**
+**Call shape [`win32_setsockopt`](../db.lm2#L17041):**
 
 ```lm2
 db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9562,7 +9562,7 @@ db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 **C implementation:** [sockcompat.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-227)
 
-Source: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17030)
+Source: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17029)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
@@ -9586,7 +9586,7 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 
 **Native result:** `SOCKET`.
 
-**Call shape [`win32_socket`](../db.lm2#L16958):**
+**Call shape [`win32_socket`](../db.lm2#L16957):**
 
 ```lm2
 db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
@@ -9594,6 +9594,6 @@ db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
 
 **C implementation:** [sockcompat.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-153)
 
-Source: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:16951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16951)
+Source: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:16950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16950)
 
 [Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)

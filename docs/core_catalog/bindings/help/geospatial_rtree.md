@@ -54,7 +54,7 @@ struct rtree * rtree_clone ( struct rtree * tr )
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_clone`](../geo.lm2#L4247):**
+**Call shape [`rtree_clone`](../geo.lm2#L4246):**
 
 ```lm2
 geo.rtree\rtree_clone(input_tr)
@@ -69,7 +69,7 @@ This operation uses shadowing / copy-on-write.
 
 **C implementation:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-792)
 
-Source: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-25) · [LMX adapter: geo.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4241) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-28) · [LMX adapter: geo.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4241)
+Source: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-25) · [LMX adapter: geo.lm2:4240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4240) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-28) · [LMX adapter: geo.lm2:4240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4240)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -93,7 +93,7 @@ size_t rtree_count ( const struct rtree * tr )
 
 **Native result:** `size_t`.
 
-**Call shape [`rtree_count`](../geo.lm2#L4236):**
+**Call shape [`rtree_count`](../geo.lm2#L4235):**
 
 ```lm2
 geo.rtree\rtree_count(input_tr)
@@ -101,7 +101,7 @@ geo.rtree\rtree_count(input_tr)
 
 **C implementation:** [rtree.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-627)
 
-Source: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-77) · [LMX adapter: geo.lm2:4229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4229) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-78) · [LMX adapter: geo.lm2:4229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4229)
+Source: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-77) · [LMX adapter: geo.lm2:4228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4228) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-78) · [LMX adapter: geo.lm2:4228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4228)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -128,7 +128,7 @@ bool rtree_delete ( struct rtree * tr , const double * min , const double * max 
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete`](../geo.lm2#L4163):**
+**Call shape [`rtree_delete`](../geo.lm2#L4162):**
 
 ```lm2
 geo.rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -161,7 +161,7 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-778)
 
-Source: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-80) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-87) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151)
+Source: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-80) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4150) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-87) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4150)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -190,7 +190,7 @@ bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , con
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4146):**
+**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4145):**
 
 ```lm2
 geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -205,7 +205,7 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-784)
 
-Source: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-89) · [LMX adapter: geo.lm2:4127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4127) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-95) · [LMX adapter: geo.lm2:4127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4127)
+Source: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-89) · [LMX adapter: geo.lm2:4126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4126) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-95) · [LMX adapter: geo.lm2:4126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4126)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -227,7 +227,7 @@ void rtree_free ( struct rtree * tr )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_free`](../geo.lm2#L4256):**
+**Call shape [`rtree_free`](../geo.lm2#L4255):**
 
 ```lm2
 geo.rtree\rtree_free(input_tr)
@@ -235,7 +235,7 @@ geo.rtree\rtree_free(input_tr)
 
 **C implementation:** [rtree.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-544)
 
-Source: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-22) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-23) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251)
+Source: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-22) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4250) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-23) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4250)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -262,7 +262,7 @@ bool rtree_insert ( struct rtree * tr , const double * min , const double * max 
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_insert`](../geo.lm2#L4172):**
+**Call shape [`rtree_insert`](../geo.lm2#L4171):**
 
 ```lm2
 geo.rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -285,7 +285,7 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-482)
 
-Source: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-48) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-59) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151)
+Source: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-48) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4150) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-59) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4150)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -307,7 +307,7 @@ struct rtree * rtree_new ( void )
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new`](../geo.lm2#L4224):**
+**Call shape [`rtree_new`](../geo.lm2#L4223):**
 
 ```lm2
 geo.rtree\rtree_new()
@@ -322,7 +322,7 @@ Returns NULL if the system is out of memory.
 
 **C implementation:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-470)
 
-Source: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-11) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-14) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218)
+Source: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-11) · [LMX adapter: geo.lm2:4217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4217) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-14) · [LMX adapter: geo.lm2:4217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4217)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -347,7 +347,7 @@ struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void 
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new_with_allocator`](../geo.lm2#L4087):**
+**Call shape [`rtree_new_with_allocator`](../geo.lm2#L4086):**
 
 ```lm2
 geo.rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -362,7 +362,7 @@ Returns NULL if the system is out of memory.
 
 **C implementation:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-457)
 
-Source: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-17) · [LMX adapter: geo.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4079) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-20) · [LMX adapter: geo.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4079)
+Source: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-17) · [LMX adapter: geo.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4078) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-20) · [LMX adapter: geo.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4078)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -384,7 +384,7 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4262):**
+**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4261):**
 
 ```lm2
 geo.rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -392,7 +392,7 @@ geo.rtree\rtree_opt_relaxed_atomics(input_tr)
 
 **C implementation:** [rtree.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-809)
 
-Source: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-105) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-106) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251)
+Source: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-105) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4250) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-106) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4250)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -416,7 +416,7 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_rect`](../geo.lm2#L4197):**
+**Call shape [`rtree_rect`](../geo.lm2#L4196):**
 
 ```lm2
 geo.rtree\rtree_rect(input_tr input_min input_max)
@@ -424,7 +424,7 @@ geo.rtree\rtree_rect(input_tr input_min input_max)
 
 **C implementation:** [rtree.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-801)
 
-Source: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-101) · [LMX adapter: geo.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4189) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-102) · [LMX adapter: geo.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4189)
+Source: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-101) · [LMX adapter: geo.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4188) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-102) · [LMX adapter: geo.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4188)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -448,7 +448,7 @@ void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min
 
 **Native result:** `void`.
 
-**Call shape [`rtree_scan`](../geo.lm2#L4122):**
+**Call shape [`rtree_scan`](../geo.lm2#L4121):**
 
 ```lm2
 geo.rtree\rtree_scan(input_tr input_iter input_udata)
@@ -463,7 +463,7 @@ Returning false from the iter will stop the scan.
 
 **C implementation:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-617)
 
-Source: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-70) · [LMX adapter: geo.lm2:4111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4111) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-73) · [LMX adapter: geo.lm2:4111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4111)
+Source: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-70) · [LMX adapter: geo.lm2:4110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4110) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-73) · [LMX adapter: geo.lm2:4110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4110)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -489,7 +489,7 @@ void rtree_search ( const struct rtree * tr , const double * min , const double 
 
 **Native result:** `void`.
 
-**Call shape [`rtree_search`](../geo.lm2#L4106):**
+**Call shape [`rtree_search`](../geo.lm2#L4105):**
 
 ```lm2
 geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -504,7 +504,7 @@ Returning false from the iter will stop the search.
 
 **C implementation:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-578)
 
-Source: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-62) · [LMX adapter: geo.lm2:4092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4092) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-66) · [LMX adapter: geo.lm2:4092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4092)
+Source: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-62) · [LMX adapter: geo.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4091) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-66) · [LMX adapter: geo.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4091)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -521,7 +521,7 @@ RectangleSearch:
     return: int
     run:
         tree :@geo.rtree\struct_rtree geo.rtree_new()
-        Standard\assert(tree != 0)
+        standard.assert(tree != 0)
         [2]double:
             amin := [0, 0]
             amax := [1, 1]
@@ -533,13 +533,13 @@ RectangleSearch:
             first := 7
             second := 9
         result :[2]int [0, 0]
-        Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
-        Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
-        Standard\assert(geo.rtree_count(tree) = 2)
-        geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
-        Standard\assert(result[0] = 1 && result[1] = 7)
+        standard.assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+        standard.assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+        standard.assert(geo.rtree_count(tree) = 2)
+        geo.rtree_search(tree @qmin[0] @qmax[0] geospatial_rtree.collectMatchedIds() @result[0])
+        standard.assert(result[0] = 1 && result[1] = 7)
         geo.rtree_free(tree)
-        Standard\puts("R-tree: 2 objects; query matched ID 7")
+        standard.puts("R-tree: 2 objects; query matched ID 7")
         return: 0
 ```
 
@@ -567,7 +567,7 @@ void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const voi
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4214):**
+**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4213):**
 
 ```lm2
 geo.rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -586,7 +586,7 @@ system is out of memory.
 
 **C implementation:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-474)
 
-Source: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-30) · [LMX adapter: geo.lm2:4202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4202) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-38) · [LMX adapter: geo.lm2:4202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4202)
+Source: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-30) · [LMX adapter: geo.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4201) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-38) · [LMX adapter: geo.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4201)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
@@ -609,7 +609,7 @@ void rtree_set_udata ( struct rtree * tr , void * udata )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_udata`](../geo.lm2#L4184):**
+**Call shape [`rtree_set_udata`](../geo.lm2#L4183):**
 
 ```lm2
 geo.rtree\rtree_set_udata(input_tr input_udata)
@@ -625,6 +625,6 @@ the item callbacks as defined in rtree_set_item_callbacks().
 
 **C implementation:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-131)
 
-Source: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-42) · [LMX adapter: geo.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4177) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-46) · [LMX adapter: geo.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4177)
+Source: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-42) · [LMX adapter: geo.lm2:4176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4176) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-46) · [LMX adapter: geo.lm2:4176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4176)
 
 [Explore: How spatial grids and trees find nearby objects](../../../../html/read.html?doc=html/reading/spatial-index.en.md&lang=en)

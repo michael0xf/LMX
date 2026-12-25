@@ -594,8 +594,8 @@ The source notation is `/sky/./moon.txt`. After successfully allocating 64 bytes
 
 ```lmx
 path :[]char "/sky/./moon.txt\0"
-output :@char Standard\malloc(64)
-os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
+output :@char standard.malloc(64)
+os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
 os.path\cwk_path_normalize(@path[0] output 64)
 ```
 

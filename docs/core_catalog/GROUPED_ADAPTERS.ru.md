@@ -8,28 +8,27 @@
 
 Блок DATA описывает, что получает и возвращает метод. У квадратного корня и арктангенса в SDL по одному аргументу `x` типа `double`. Результат тоже имеет тип `double`. Поэтому оба метода могут использовать одно описание.
 
-Сокращённый фрагмент SDL выглядит так:
+Имя `math` даёт сам файл. В его корне записаны библиотеки и ссылки на методы. Ниже показан фрагмент `math.lm2` с полем `sdl`. Обращение к нему начинается с `math.sdl` даже внутри этого файла.
 
 ```lm2
-math:
-    sdl:
-        case:
-            double:
-                x:
-                    x :double
-                    return: double
-                    sqrt:
-                        return: c.SDL_sqrt(x)
-                    ---
-                    atan:
-                        return: c.SDL_atan(x)
-        ---
-        SDL_double_x :: math.sdl\case\double\x
-        sqrt :@SDL_double_x @(math.sdl\case\double\x\sqrt)
-        atan :@SDL_double_x @(math.sdl\case\double\x\atan)
+sdl:
+    case:
+        double:
+            x:
+                x :double
+                return: double
+                sqrt:
+                    return: c.SDL_sqrt(x)
+                ---
+                atan:
+                    return: c.SDL_atan(x)
     ---
-    sqrt :@math.sdl\SDL_double_x @(math.sdl\case\double\x\sqrt)
-    atan :@math.sdl\SDL_double_x @(math.sdl\case\double\x\atan)
+    SDL_double_x :: math.sdl\case\double\x
+    sqrt :@SDL_double_x @(math.sdl\case\double\x\sqrt)
+    atan :@SDL_double_x @(math.sdl\case\double\x\atan)
+---
+sqrt :@math.sdl\SDL_double_x @(math.sdl\case\double\x\sqrt)
+atan :@math.sdl\SDL_double_x @(math.sdl\case\double\x\atan)
 ```
 
 `math.sdl\case\double\x` — путь к общему описанию. Под ним записаны два разных тела, `sqrt` и `atan`. Знак `::` даёт описанию имя `SDL_double_x`, а записи с `@` связывают короткие имена методов с их телами.
@@ -40,7 +39,7 @@ math:
 
 ## Короткое имя и выбор библиотеки
 
-В коде, которому доступен пакет, можно скопировать его записи и вызвать обычный метод:
+Директива `import` открывает короткие имена в текущем пространстве имён. После неё `sqrt` можно вызвать непосредственно.
 
 ```lm2
 import: math.*
@@ -69,7 +68,7 @@ sqrt(81.0)
 
 У libcurl одна функция `curl_easy_getinfo` отвечает на разные вопросы. Вид ответа определяет второй аргумент. Если запросить код ответа сервера, третий аргумент должен указывать на `long`. Для времени передачи нужен адрес `double`.
 
-В LMX у этих двух вопросов разные методы. В [примере с HTTP](bindings/help/base_curl.ru.md#worked-capi_cf6f10ba3fefb776) программа передаёт дескриптор и адрес переменной `response`. Тело метода [`net.curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L449) добавляет между ними `CURLINFO_RESPONSE_CODE`. Поэтому тип результата известен ещё до вызова.
+В LMX у этих двух вопросов разные методы. В [примере с HTTP](bindings/help/base_curl.ru.md#worked-capi_cf6f10ba3fefb776) программа передаёт дескриптор и адрес переменной `response`. Тело метода [`net.curl\curl_easy_getinfo_response_code`](bindings/typed/net.lm2#L525) добавляет между ними `CURLINFO_RESPONSE_CODE`. Поэтому тип результата известен ещё до вызова.
 
 Для таких методов в `bindings/typed/` используются те же [общие типы LMX](types/README.ru.md#type-registry). Например, `@long` — адрес целого числа. Специальные типы, такие как `CURLcode`, можно найти в начале файла соответствующей библиотеки.
 

@@ -8,13 +8,13 @@ JsmnIncremental:
         inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
         const: input :@char @inputBytes[0]
         parser :document.json\jsmn\jsmn_parser
-        tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
-        Standard\assert(tokens != 0)
+        tokens :@document.json\jsmn\jsmntok_t standard.malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
+        standard.assert(tokens != 0)
         document.json\jsmn_init(@parser)
-        Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative.JSMN_ERROR_PART())
-        count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
-        Standard\assert(count = 5)
-        Standard\free(tokens)
-        Standard\assert(count = 5)
-        Standard\puts("incomplete -> complete: 5 tokens")
+        standard.assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = jsmn.JSMN_ERROR_PART())
+        count :int document.json\jsmn_parse(@parser, input, standard.strlen(input), tokens, 8)
+        standard.assert(count = 5)
+        standard.free(tokens)
+        standard.assert(count = 5)
+        standard.puts("incomplete -> complete: 5 tokens")
         return: 0

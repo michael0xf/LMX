@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_miniaudio.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L39573).
+Адаптеры: [audio](../bindings/audio.lm2#L39572).
 
 Версия: `0.11.26`.
 Записей: **3775**; кандидатов вызова: **934**; scalar prototypes: **0**.

@@ -55,7 +55,7 @@ uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t 
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`tpng_get_rgba`](../image.lm2#L79793):**
+**Форма вызова [`tpng_get_rgba`](../image.lm2#L79792):**
 
 ```lm2
 image.tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
@@ -63,7 +63,7 @@ image.tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 
 **Реализация C:** [tpng.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=ru#line-262)
 
-Источник: [tpng.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-43) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79782) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79782) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79782)
+Источник: [tpng.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-43) · [LMX adapter: image.lm2:79781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79781) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [LMX adapter: image.lm2:79781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79781) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [LMX adapter: image.lm2:79781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79781)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -84,11 +84,11 @@ MoreSystemsTpngRgba:
             width := 0
             height := 0
         expected :[]uchar [255 0 0 255 0 255 0 128]
-        rgba :@uchar image.tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
-        Standard\assert(rgba != 0 && width = 2 && height = 1)
-        Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
-        Standard\free(rgba)
-        Standard\puts("PNG: opaque red and translucent green")
+        rgba :@uchar image.tpng\tpng_get_rgba(@(more_systems_media.SystemsFixtures\png[0]) length(more_systems_media.SystemsFixtures\png) @width @height)
+        standard.assert(rgba != 0 && width = 2 && height = 1)
+        standard.assert(standard.memcmp(rgba @expected[0] 8) = 0)
+        standard.free(rgba)
+        standard.puts("PNG: opaque red and translucent green")
         return: 0
 ```
 

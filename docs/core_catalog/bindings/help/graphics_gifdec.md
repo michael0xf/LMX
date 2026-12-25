@@ -47,7 +47,7 @@ void gd_close_gif ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_close_gif`](../image.lm2#L2555):**
+**Call shape [`gd_close_gif`](../image.lm2#L2554):**
 
 ```lm2
 image.gifdec\gd_close_gif(input_gif)
@@ -55,7 +55,7 @@ image.gifdec\gd_close_gif(input_gif)
 
 **C implementation:** [gifdec.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-525)
 
-Source: [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2551) · [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2551)
+Source: [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2550) · [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2550)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -79,7 +79,7 @@ int gd_get_frame ( gd_GIF * gif )
 
 **Native result:** `int`.
 
-**Call shape [`gd_get_frame`](../image.lm2#L2547):**
+**Call shape [`gd_get_frame`](../image.lm2#L2546):**
 
 ```lm2
 image.gifdec\gd_get_frame(input_gif)
@@ -87,7 +87,7 @@ image.gifdec\gd_get_frame(input_gif)
 
 **C implementation:** [gifdec.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-486)
 
-Source: [gifdec.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-484) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2541) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2541)
+Source: [gifdec.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-484) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2540) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2540)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -110,7 +110,7 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 
 **Native result:** `int`.
 
-**Call shape [`gd_is_bgcolor`](../image.lm2#L2536):**
+**Call shape [`gd_is_bgcolor`](../image.lm2#L2535):**
 
 ```lm2
 image.gifdec\gd_is_bgcolor(input_gif input_color)
@@ -118,7 +118,7 @@ image.gifdec\gd_is_bgcolor(input_gif input_color)
 
 **C implementation:** [gifdec.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513)
 
-Source: [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2529) · [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2529)
+Source: [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2528) · [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2528)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -140,7 +140,7 @@ gd_GIF * gd_open_gif ( const char * fname )
 
 **Native result:** `gd_GIF *`.
 
-**Call shape [`gd_open_gif`](../image.lm2#L2513):**
+**Call shape [`gd_open_gif`](../image.lm2#L2512):**
 
 ```lm2
 image.gifdec\gd_open_gif(input_fname)
@@ -148,7 +148,7 @@ image.gifdec\gd_open_gif(input_fname)
 
 **C implementation:** [gifdec.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-41)
 
-Source: [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2508) · [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2508)
+Source: [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2507) · [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2507)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -165,21 +165,21 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsGifSingleFrame:
     return: int
     run:
-        file :@Standard\File Standard\fopen("pixel.gif" "wb")
-        Standard\assert(file != 0 && Standard\fwrite(@(SystemsFixtures\gif[0]) 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
-        Standard\assert(Standard\fclose(file) = 0)
+        file :@standard.File standard.fopen("pixel.gif" "wb")
+        standard.assert(file != 0 && standard.fwrite(@(more_systems_media.SystemsFixtures\gif[0]) 1 length(more_systems_media.SystemsFixtures\gif) file) = length(more_systems_media.SystemsFixtures\gif))
+        standard.assert(standard.fclose(file) = 0)
         gif :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("pixel.gif")
-        Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+        standard.assert(gif != 0 && gif\width = 1 && gif\height = 1)
         rgb :[3]uchar
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 1)
         image.gifdec\gd_render_frame(gif @rgb[0])
-        Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 0)
+        standard.assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 0)
         image.gifdec\gd_rewind(gif)
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 1)
         image.gifdec\gd_close_gif(gif)
-        Standard\assert(Standard\remove("pixel.gif") = 0)
-        Standard\puts("GIF: red frame, end, rewind")
+        standard.assert(standard.remove("pixel.gif") = 0)
+        standard.puts("GIF: red frame, end, rewind")
         return: 0
 ```
 
@@ -204,7 +204,7 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 
 **Native result:** `void`.
 
-**Call shape [`gd_render_frame`](../image.lm2#L2524):**
+**Call shape [`gd_render_frame`](../image.lm2#L2523):**
 
 ```lm2
 image.gifdec\gd_render_frame(input_gif input_buffer)
@@ -212,7 +212,7 @@ image.gifdec\gd_render_frame(input_gif input_buffer)
 
 **C implementation:** [gifdec.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-506)
 
-Source: [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2518) · [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2518)
+Source: [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2517) · [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2517)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -232,7 +232,7 @@ void gd_rewind ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_rewind`](../image.lm2#L2560):**
+**Call shape [`gd_rewind`](../image.lm2#L2559):**
 
 ```lm2
 image.gifdec\gd_rewind(input_gif)
@@ -240,6 +240,6 @@ image.gifdec\gd_rewind(input_gif)
 
 **C implementation:** [gifdec.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-519)
 
-Source: [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2551) · [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2551)
+Source: [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2550) · [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2550)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)

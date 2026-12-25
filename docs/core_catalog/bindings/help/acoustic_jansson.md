@@ -67,7 +67,7 @@ document.json\jansson\jansson_version_cmp(2 15 1)
 
 Expected result — `0`.
 
-**Call shape [`jansson_version_cmp`](../document.lm2#L64203):**
+**Call shape [`jansson_version_cmp`](../document.lm2#L64202):**
 
 ```lm2
 document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
@@ -75,7 +75,7 @@ document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 
 **C implementation:** [version.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16)
 
-Source: [jansson.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-419) · [LMX adapter: document.lm2:64196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64196)
+Source: [jansson.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-419) · [LMX adapter: document.lm2:64195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64195)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -97,7 +97,7 @@ const char * jansson_version_str ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`jansson_version_str`](../document.lm2#L64812):**
+**Call shape [`jansson_version_str`](../document.lm2#L64811):**
 
 ```lm2
 document.json\jansson\jansson_version_str()
@@ -105,7 +105,7 @@ document.json\jansson\jansson_version_str()
 
 **C implementation:** [version.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-14)
 
-Source: [jansson.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-416) · [LMX adapter: document.lm2:64806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64806) · [jansson.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-418) · [LMX adapter: document.lm2:64806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64806)
+Source: [jansson.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-416) · [LMX adapter: document.lm2:64805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64805) · [jansson.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-418) · [LMX adapter: document.lm2:64805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64805)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -127,7 +127,7 @@ json_t * json_array ( void )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_array`](../document.lm2#L64821):**
+**Call shape [`json_array`](../document.lm2#L64820):**
 
 ```lm2
 document.json\jansson\array()
@@ -135,7 +135,7 @@ document.json\jansson\array()
 
 **C implementation:** [value.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-433)
 
-Source: [value.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-431) · [jansson.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-96) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815)
+Source: [value.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-431) · [jansson.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-96) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -158,15 +158,15 @@ static JSON_INLINE int json_array_append ( json_t * array , json_t * value )
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_array_append`](../document.lm2#L64996):**
+**Call shape [`json_array_append`](../document.lm2#L64995):**
 
 ```lm2
 document.json\jansson\array_append(input_array input_value)
 ```
 
-**Implementation in header:** [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64990)
+**Implementation in header:** [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64989)
 
-Source: [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64990)
+Source: [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64989)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -189,7 +189,7 @@ int json_array_append_new ( json_t * array , json_t * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_append_new`](../document.lm2#L65002):**
+**Call shape [`json_array_append_new`](../document.lm2#L65001):**
 
 ```lm2
 document.json\jansson\array_append_new(input_array input_value)
@@ -197,7 +197,7 @@ document.json\jansson\array_append_new(input_array input_value)
 
 **C implementation:** [value.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-533)
 
-Source: [jansson.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-293) · [LMX adapter: document.lm2:64990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64990)
+Source: [jansson.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-293) · [LMX adapter: document.lm2:64989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64989)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -219,7 +219,7 @@ int json_array_clear ( json_t * array )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_clear`](../document.lm2#L64986):**
+**Call shape [`json_array_clear`](../document.lm2#L64985):**
 
 ```lm2
 document.json\jansson\array_clear(input_array)
@@ -227,7 +227,7 @@ document.json\jansson\array_clear(input_array)
 
 **C implementation:** [value.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-607)
 
-Source: [jansson.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-296) · [LMX adapter: document.lm2:64981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64981)
+Source: [jansson.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-296) · [LMX adapter: document.lm2:64980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64980)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -250,7 +250,7 @@ int json_array_extend ( json_t * array , json_t * other )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_extend`](../document.lm2#L64977):**
+**Call shape [`json_array_extend`](../document.lm2#L64976):**
 
 ```lm2
 document.json\jansson\array_extend(input_array input_other)
@@ -258,7 +258,7 @@ document.json\jansson\array_extend(input_array input_other)
 
 **C implementation:** [value.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-622)
 
-Source: [jansson.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-297) · [LMX adapter: document.lm2:64971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64971)
+Source: [jansson.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-297) · [LMX adapter: document.lm2:64970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64970)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -281,7 +281,7 @@ json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( 
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_array_get`](../document.lm2#L64472):**
+**Call shape [`json_array_get`](../document.lm2#L64471):**
 
 ```lm2
 document.json\jansson\array_get(input_array input_index)
@@ -289,7 +289,7 @@ document.json\jansson\array_get(input_array input_index)
 
 **C implementation:** [value.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-468)
 
-Source: [jansson.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-290) · [LMX adapter: document.lm2:64465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64465)
+Source: [jansson.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-290) · [LMX adapter: document.lm2:64464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64464)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -313,15 +313,15 @@ static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t 
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_array_insert`](../document.lm2#L64775):**
+**Call shape [`json_array_insert`](../document.lm2#L64774):**
 
 ```lm2
 document.json\jansson\array_insert(input_array input_ind input_value)
 ```
 
-**Implementation in header:** [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
+**Implementation in header:** [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64765)
 
-Source: [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
+Source: [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64765)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -345,7 +345,7 @@ int json_array_insert_new ( json_t * array , size_t index , json_t * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_insert_new`](../document.lm2#L64795):**
+**Call shape [`json_array_insert_new`](../document.lm2#L64794):**
 
 ```lm2
 document.json\jansson\array_insert_new(input_array input_index input_value)
@@ -353,7 +353,7 @@ document.json\jansson\array_insert_new(input_array input_index input_value)
 
 **C implementation:** [value.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-556)
 
-Source: [jansson.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-294) · [LMX adapter: document.lm2:64786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64786)
+Source: [jansson.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-294) · [LMX adapter: document.lm2:64785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64785)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -376,7 +376,7 @@ int json_array_remove ( json_t * array , size_t index )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_remove`](../document.lm2#L64761):**
+**Call shape [`json_array_remove`](../document.lm2#L64760):**
 
 ```lm2
 document.json\jansson\array_remove(input_array input_index)
@@ -384,7 +384,7 @@ document.json\jansson\array_remove(input_array input_index)
 
 **C implementation:** [value.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-586)
 
-Source: [jansson.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-295) · [LMX adapter: document.lm2:64754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64754)
+Source: [jansson.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-295) · [LMX adapter: document.lm2:64753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64753)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -408,15 +408,15 @@ static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * v
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_array_set`](../document.lm2#L64782):**
+**Call shape [`json_array_set`](../document.lm2#L64781):**
 
 ```lm2
 document.json\jansson\array_set(input_array input_ind input_value)
 ```
 
-**Implementation in header:** [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
+**Implementation in header:** [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64765)
 
-Source: [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
+Source: [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64765)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -440,7 +440,7 @@ int json_array_set_new ( json_t * array , size_t index , json_t * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_array_set_new`](../document.lm2#L64802):**
+**Call shape [`json_array_set_new`](../document.lm2#L64801):**
 
 ```lm2
 document.json\jansson\array_set_new(input_array input_index input_value)
@@ -448,7 +448,7 @@ document.json\jansson\array_set_new(input_array input_index input_value)
 
 **C implementation:** [value.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-480)
 
-Source: [jansson.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-292) · [LMX adapter: document.lm2:64786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64786)
+Source: [jansson.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-292) · [LMX adapter: document.lm2:64785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64785)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -470,7 +470,7 @@ size_t json_array_size ( const json_t * array )
 
 **Native result:** `size_t`.
 
-**Call shape [`json_array_size`](../document.lm2#L64891):**
+**Call shape [`json_array_size`](../document.lm2#L64890):**
 
 ```lm2
 document.json\jansson\array_size(input_array)
@@ -490,7 +490,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [value.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-461)
 
-Source: [jansson.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-289) · [LMX adapter: document.lm2:64886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64886)
+Source: [jansson.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-289) · [LMX adapter: document.lm2:64885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64885)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -514,7 +514,7 @@ json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_copy`](../document.lm2#L65099):**
+**Call shape [`json_copy`](../document.lm2#L65098):**
 
 ```lm2
 document.json\jansson\copy(input_value)
@@ -529,7 +529,7 @@ copying **
 
 **C implementation:** [value.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1058)
 
-Source: [value.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1056) · [jansson.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-351) · [LMX adapter: document.lm2:65093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65093) · [jansson.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-353) · [LMX adapter: document.lm2:65093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65093)
+Source: [value.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1056) · [jansson.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-351) · [LMX adapter: document.lm2:65092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65092) · [jansson.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-353) · [LMX adapter: document.lm2:65092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65092)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -549,15 +549,15 @@ static JSON_INLINE void json_decref ( json_t * json )
 
 **Native result:** `JSON_INLINE void`.
 
-**Call shape [`json_decref`](../document.lm2#L65019):**
+**Call shape [`json_decref`](../document.lm2#L65018):**
 
 ```lm2
 document.json\jansson\decref(input_json)
 ```
 
-**Implementation in header:** [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015)
+**Implementation in header:** [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65014)
 
-Source: [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015)
+Source: [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65014)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -577,15 +577,15 @@ static JSON_INLINE void json_decrefp ( json_t * * json )
 
 **Native result:** `JSON_INLINE void`.
 
-**Call shape [`json_decrefp`](../document.lm2#L65108):**
+**Call shape [`json_decrefp`](../document.lm2#L65107):**
 
 ```lm2
 document.json\jansson\decrefp(input_json)
 ```
 
-**Implementation in header:** [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65104)
+**Implementation in header:** [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65103)
 
-Source: [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65104)
+Source: [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65103)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -607,7 +607,7 @@ json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_r
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_deep_copy`](../document.lm2#L64966):**
+**Call shape [`json_deep_copy`](../document.lm2#L64965):**
 
 ```lm2
 document.json\jansson\deep_copy(input_value)
@@ -615,7 +615,7 @@ document.json\jansson\deep_copy(input_value)
 
 **C implementation:** [value.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1082)
 
-Source: [jansson.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-354) · [LMX adapter: document.lm2:64961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64961)
+Source: [jansson.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-354) · [LMX adapter: document.lm2:64960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64960)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -636,19 +636,19 @@ JanssonDeepCopy:
             settingsKey := "settings\0"
             retriesKey := "retries\0"
         original :@document.json\jansson\json_t document.json\loads(@settingsJson[0], 0, 0)
-        Standard\assert(original != 0)
+        standard.assert(original != 0)
         copy :@document.json\jansson\json_t document.json\deep_copy(original)
-        Standard\assert(copy != 0)
+        standard.assert(copy != 0)
         settings :@document.json\jansson\json_t document.json\object_get(copy, @settingsKey[0])
-        Standard\assert(settings != 0)
+        standard.assert(settings != 0)
         replacement :@document.json\jansson\json_t document.json\integer(7)
-        Standard\assert(replacement != 0)
-        Standard\assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-        Standard\assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-        Standard\assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
+        standard.assert(replacement != 0)
+        standard.assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+        standard.assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+        standard.assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
         document.json\decref(copy)
         document.json\decref(original)
-        Standard\puts("retries: original 3, copy 7")
+        standard.puts("retries: original 3, copy 7")
         return: 0
 ```
 
@@ -674,7 +674,7 @@ void json_delete ( json_t * json )
 
 **Native result:** `void`.
 
-**Call shape [`json_delete`](../document.lm2#L65025):**
+**Call shape [`json_delete`](../document.lm2#L65024):**
 
 ```lm2
 document.json\jansson\delete(input_json)
@@ -689,7 +689,7 @@ deletion **
 
 **C implementation:** [value.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-993)
 
-Source: [value.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-991) · [jansson.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-128) · [LMX adapter: document.lm2:65015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015) · [jansson.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-129) · [LMX adapter: document.lm2:65015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015)
+Source: [value.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-991) · [jansson.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-128) · [LMX adapter: document.lm2:65014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65014) · [jansson.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-129) · [LMX adapter: document.lm2:65014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65014)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -714,7 +714,7 @@ int json_dump_callback ( const json_t * json , json_dump_callback_t callback , v
 
 **Native result:** `int`.
 
-**Call shape [`json_dump_callback`](../document.lm2#L64431):**
+**Call shape [`json_dump_callback`](../document.lm2#L64430):**
 
 ```lm2
 document.json\jansson\dump_callback(input_json input_callback input_data input_flags)
@@ -722,7 +722,7 @@ document.json\jansson\dump_callback(input_json input_callback input_data input_f
 
 **C implementation:** [dump.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-483)
 
-Source: [jansson.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-399) · [LMX adapter: document.lm2:64419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64419)
+Source: [jansson.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-399) · [LMX adapter: document.lm2:64418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64418)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -746,7 +746,7 @@ int json_dump_file ( const json_t * json , const char * path , size_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`json_dump_file`](../document.lm2#L64387):**
+**Call shape [`json_dump_file`](../document.lm2#L64386):**
 
 ```lm2
 document.json\jansson\dump_file(input_json input_path input_flags)
@@ -754,7 +754,7 @@ document.json\jansson\dump_file(input_json input_path input_flags)
 
 **C implementation:** [dump.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-468)
 
-Source: [jansson.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-398) · [LMX adapter: document.lm2:64378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64378)
+Source: [jansson.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-398) · [LMX adapter: document.lm2:64377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64377)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -779,7 +779,7 @@ size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t f
 
 **Native result:** `size_t`.
 
-**Call shape [`json_dumpb`](../document.lm2#L64460):**
+**Call shape [`json_dumpb`](../document.lm2#L64459):**
 
 ```lm2
 document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
@@ -787,7 +787,7 @@ document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
 
 **C implementation:** [dump.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-451)
 
-Source: [jansson.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-395) · [LMX adapter: document.lm2:64450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64450)
+Source: [jansson.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-395) · [LMX adapter: document.lm2:64449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64449)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -811,7 +811,7 @@ int json_dumpf ( const json_t * json , FILE * output , size_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`json_dumpf`](../document.lm2#L64445):**
+**Call shape [`json_dumpf`](../document.lm2#L64444):**
 
 ```lm2
 document.json\jansson\dumpf(input_json input_output input_flags)
@@ -819,7 +819,7 @@ document.json\jansson\dumpf(input_json input_output input_flags)
 
 **C implementation:** [dump.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-460)
 
-Source: [jansson.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-396) · [LMX adapter: document.lm2:64436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64436)
+Source: [jansson.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-396) · [LMX adapter: document.lm2:64435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64435)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -843,7 +843,7 @@ int json_dumpfd ( const json_t * json , int output , size_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`json_dumpfd`](../document.lm2#L64414):**
+**Call shape [`json_dumpfd`](../document.lm2#L64413):**
 
 ```lm2
 document.json\jansson\dumpfd(input_json input_output input_flags)
@@ -851,7 +851,7 @@ document.json\jansson\dumpfd(input_json input_output input_flags)
 
 **C implementation:** [dump.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-464)
 
-Source: [jansson.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-397) · [LMX adapter: document.lm2:64405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64405)
+Source: [jansson.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-397) · [LMX adapter: document.lm2:64404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64404)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -874,7 +874,7 @@ char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_
 
 **Native result:** `char *`.
 
-**Call shape [`json_dumps`](../document.lm2#L64483):**
+**Call shape [`json_dumps`](../document.lm2#L64482):**
 
 ```lm2
 document.json\jansson\dumps(input_json input_flags)
@@ -882,7 +882,7 @@ document.json\jansson\dumps(input_json input_flags)
 
 **C implementation:** [dump.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-428)
 
-Source: [jansson.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-394) · [LMX adapter: document.lm2:64476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64476)
+Source: [jansson.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-394) · [LMX adapter: document.lm2:64475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64475)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -907,7 +907,7 @@ int json_equal ( const json_t * value1 , const json_t * value2 )
 
 **Native result:** `int`.
 
-**Call shape [`json_equal`](../document.lm2#L64957):**
+**Call shape [`json_equal`](../document.lm2#L64956):**
 
 ```lm2
 document.json\jansson\equal(input_value1 input_value2)
@@ -922,7 +922,7 @@ equality **
 
 **C implementation:** [value.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1022)
 
-Source: [value.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1020) · [jansson.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-347) · [LMX adapter: document.lm2:64950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64950) · [jansson.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-349) · [LMX adapter: document.lm2:64950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64950)
+Source: [value.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1020) · [jansson.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-347) · [LMX adapter: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64949) · [jansson.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-349) · [LMX adapter: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64949)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -944,15 +944,15 @@ static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e
 
 **Native result:** `JSON_INLINE enum json_error_code`.
 
-**Call shape [`json_error_code`](../document.lm2#L64881):**
+**Call shape [`json_error_code`](../document.lm2#L64880):**
 
 ```lm2
 document.json\jansson\error_code(input_e)
 ```
 
-**Implementation in header:** [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64876)
+**Implementation in header:** [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64875)
 
-Source: [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64876)
+Source: [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64875)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -972,7 +972,7 @@ json_t * json_false ( void )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_false`](../document.lm2#L64826):**
+**Call shape [`json_false`](../document.lm2#L64825):**
 
 ```lm2
 document.json\jansson\false()
@@ -980,7 +980,7 @@ document.json\jansson\false()
 
 **C implementation:** [value.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-981)
 
-Source: [jansson.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-104) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815)
+Source: [jansson.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-104) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1001,7 +1001,7 @@ void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
 
 **Native result:** `void`.
 
-**Call shape [`json_get_alloc_funcs`](../document.lm2#L64512):**
+**Call shape [`json_get_alloc_funcs`](../document.lm2#L64511):**
 
 ```lm2
 document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
@@ -1009,7 +1009,7 @@ document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 
 **C implementation:** [memory.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-89)
 
-Source: [jansson.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-409) · [LMX adapter: document.lm2:64506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64506)
+Source: [jansson.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-409) · [LMX adapter: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64505)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1031,7 +1031,7 @@ void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * reallo
 
 **Native result:** `void`.
 
-**Call shape [`json_get_alloc_funcs2`](../document.lm2#L64525):**
+**Call shape [`json_get_alloc_funcs2`](../document.lm2#L64524):**
 
 ```lm2
 document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -1039,7 +1039,7 @@ document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 **C implementation:** [memory.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-95)
 
-Source: [jansson.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-413) · [LMX adapter: document.lm2:64517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64517)
+Source: [jansson.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-413) · [LMX adapter: document.lm2:64516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64516)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1061,15 +1061,15 @@ static JSON_INLINE json_t * json_incref ( json_t * json )
 
 **Native result:** `JSON_INLINE json_t *`.
 
-**Call shape [`json_incref`](../document.lm2#L65011):**
+**Call shape [`json_incref`](../document.lm2#L65010):**
 
 ```lm2
 document.json\jansson\incref(input_json)
 ```
 
-**Implementation in header:** [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65006)
+**Implementation in header:** [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65005)
 
-Source: [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65006)
+Source: [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65005)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1093,7 +1093,7 @@ json_t * json_integer ( json_int_t value )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_integer`](../document.lm2#L64214):**
+**Call shape [`json_integer`](../document.lm2#L64213):**
 
 ```lm2
 document.json\jansson\integer(input_value)
@@ -1101,7 +1101,7 @@ document.json\jansson\integer(input_value)
 
 **C implementation:** [value.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-884)
 
-Source: [value.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-882) · [jansson.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-101) · [LMX adapter: document.lm2:64208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64208)
+Source: [value.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-882) · [jansson.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-101) · [LMX adapter: document.lm2:64207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64207)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1124,7 +1124,7 @@ int json_integer_set ( json_t * integer , json_int_t value )
 
 **Native result:** `int`.
 
-**Call shape [`json_integer_set`](../document.lm2#L64698):**
+**Call shape [`json_integer_set`](../document.lm2#L64697):**
 
 ```lm2
 document.json\jansson\integer_set(input_integer input_value)
@@ -1132,7 +1132,7 @@ document.json\jansson\integer_set(input_integer input_value)
 
 **C implementation:** [value.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-901)
 
-Source: [jansson.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-321) · [LMX adapter: document.lm2:64691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64691)
+Source: [jansson.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-321) · [LMX adapter: document.lm2:64690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64690)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1154,7 +1154,7 @@ json_int_t json_integer_value ( const json_t * integer )
 
 **Native result:** `json_int_t`.
 
-**Call shape [`json_integer_value`](../document.lm2#L64900):**
+**Call shape [`json_integer_value`](../document.lm2#L64899):**
 
 ```lm2
 document.json\jansson\integer_value(input_integer)
@@ -1162,7 +1162,7 @@ document.json\jansson\integer_value(input_integer)
 
 **C implementation:** [value.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-894)
 
-Source: [jansson.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-313) · [LMX adapter: document.lm2:64895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64895)
+Source: [jansson.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-313) · [LMX adapter: document.lm2:64894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64894)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1187,7 +1187,7 @@ json_t * json_load_callback ( json_load_callback_t callback , void * data , size
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_load_callback`](../document.lm2#L64322):**
+**Call shape [`json_load_callback`](../document.lm2#L64321):**
 
 ```lm2
 document.json\jansson\load_callback(input_callback input_data input_flags input_error)
@@ -1195,7 +1195,7 @@ document.json\jansson\load_callback(input_callback input_data input_flags input_
 
 **C implementation:** [load.c:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1081)
 
-Source: [jansson.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-376) · [LMX adapter: document.lm2:64309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64309)
+Source: [jansson.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-376) · [LMX adapter: document.lm2:64308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64308)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1219,7 +1219,7 @@ json_t * json_load_file ( const char * path , size_t flags , json_error_t * erro
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_load_file`](../document.lm2#L64261):**
+**Call shape [`json_load_file`](../document.lm2#L64260):**
 
 ```lm2
 document.json\jansson\load_file(input_path input_flags input_error)
@@ -1227,7 +1227,7 @@ document.json\jansson\load_file(input_path input_flags input_error)
 
 **C implementation:** [load.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1031)
 
-Source: [jansson.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-374) · [LMX adapter: document.lm2:64251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64251)
+Source: [jansson.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-374) · [LMX adapter: document.lm2:64250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64250)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1252,7 +1252,7 @@ json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_loadb`](../document.lm2#L64277):**
+**Call shape [`json_loadb`](../document.lm2#L64276):**
 
 ```lm2
 document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
@@ -1260,7 +1260,7 @@ document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 
 **C implementation:** [load.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-943)
 
-Source: [jansson.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-368) · [LMX adapter: document.lm2:64266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64266)
+Source: [jansson.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-368) · [LMX adapter: document.lm2:64265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64265)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1284,7 +1284,7 @@ json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSS
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_loadf`](../document.lm2#L64361):**
+**Call shape [`json_loadf`](../document.lm2#L64360):**
 
 ```lm2
 document.json\jansson\loadf(input_input input_flags input_error)
@@ -1292,7 +1292,7 @@ document.json\jansson\loadf(input_input input_flags input_error)
 
 **C implementation:** [load.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-968)
 
-Source: [jansson.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-370) · [LMX adapter: document.lm2:64351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64351)
+Source: [jansson.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-370) · [LMX adapter: document.lm2:64350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64350)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1316,7 +1316,7 @@ json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_loadfd`](../document.lm2#L64304):**
+**Call shape [`json_loadfd`](../document.lm2#L64303):**
 
 ```lm2
 document.json\jansson\loadfd(input_input input_flags input_error)
@@ -1324,7 +1324,7 @@ document.json\jansson\loadfd(input_input input_flags input_error)
 
 **C implementation:** [load.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1003)
 
-Source: [jansson.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-372) · [LMX adapter: document.lm2:64294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64294)
+Source: [jansson.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-372) · [LMX adapter: document.lm2:64293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64293)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1348,7 +1348,7 @@ json_t * json_loads ( const char * input , size_t flags , json_error_t * error )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_loads`](../document.lm2#L64247):**
+**Call shape [`json_loads`](../document.lm2#L64246):**
 
 ```lm2
 document.json\jansson\loads(input_input input_flags input_error)
@@ -1356,7 +1356,7 @@ document.json\jansson\loads(input_input input_flags input_error)
 
 **C implementation:** [load.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-902)
 
-Source: [jansson.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-366) · [LMX adapter: document.lm2:64237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64237)
+Source: [jansson.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-366) · [LMX adapter: document.lm2:64236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64236)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -1378,15 +1378,15 @@ JanssonStrictDecode:
             validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
             nameKey := "name\0"
             countKey := "count\0"
-        invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
-        Standard\assert(invalid = 0)
-        root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
-        Standard\assert(root != 0)
+        invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], jansson.JSON_REJECT_DUPLICATES(), 0)
+        standard.assert(invalid = 0)
+        root :@document.json\jansson\json_t document.json\loads(@validJson[0], jansson.JSON_REJECT_DUPLICATES(), 0)
+        standard.assert(root != 0)
         const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
-        Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
-        Standard\assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
-        Standard\assert(Standard\strcmp(name "α") = 0)
-        Standard\puts("decoded name: α")
+        standard.assert(name != 0 && standard.strcmp(name, "α") = 0)
+        standard.assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
+        standard.assert(standard.strcmp(name "α") = 0)
+        standard.puts("decoded name: α")
         document.json\decref(root)
         return: 0
 ```
@@ -1411,7 +1411,7 @@ json_t * json_null ( void )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_null`](../document.lm2#L64831):**
+**Call shape [`json_null`](../document.lm2#L64830):**
 
 ```lm2
 document.json\jansson\null()
@@ -1419,7 +1419,7 @@ document.json\jansson\null()
 
 **C implementation:** [value.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-986)
 
-Source: [jansson.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-106) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815)
+Source: [jansson.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-106) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1443,7 +1443,7 @@ double json_number_value ( const json_t * json )
 
 **Native result:** `double`.
 
-**Call shape [`json_number_value`](../document.lm2#L64910):**
+**Call shape [`json_number_value`](../document.lm2#L64909):**
 
 ```lm2
 document.json\jansson\number_value(input_json)
@@ -1451,7 +1451,7 @@ document.json\jansson\number_value(input_json)
 
 **C implementation:** [value.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-965)
 
-Source: [value.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-963) · [jansson.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-315) · [LMX adapter: document.lm2:64904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64904)
+Source: [value.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-963) · [jansson.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-315) · [LMX adapter: document.lm2:64903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64903)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1473,7 +1473,7 @@ json_t * json_object ( void )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_object`](../document.lm2#L64837):**
+**Call shape [`json_object`](../document.lm2#L64836):**
 
 ```lm2
 document.json\jansson\object()
@@ -1481,7 +1481,7 @@ document.json\jansson\object()
 
 **C implementation:** [value.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-65)
 
-Source: [jansson.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-93) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815) · [jansson.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-95) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815)
+Source: [jansson.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-93) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814) · [jansson.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-95) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1503,7 +1503,7 @@ int json_object_clear ( json_t * object )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_clear`](../document.lm2#L65080):**
+**Call shape [`json_object_clear`](../document.lm2#L65079):**
 
 ```lm2
 document.json\jansson\object_clear(input_object)
@@ -1511,7 +1511,7 @@ document.json\jansson\object_clear(input_object)
 
 **C implementation:** [value.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-181)
 
-Source: [jansson.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-200) · [LMX adapter: document.lm2:65075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65075)
+Source: [jansson.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-200) · [LMX adapter: document.lm2:65074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65074)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1534,7 +1534,7 @@ int json_object_del ( json_t * object , const char * key )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_del`](../document.lm2#L64537):**
+**Call shape [`json_object_del`](../document.lm2#L64536):**
 
 ```lm2
 document.json\jansson\object_del(input_object input_key)
@@ -1542,7 +1542,7 @@ document.json\jansson\object_del(input_object input_key)
 
 **C implementation:** [value.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-164)
 
-Source: [jansson.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-198) · [LMX adapter: document.lm2:64530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64530)
+Source: [jansson.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-198) · [LMX adapter: document.lm2:64529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64529)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1566,7 +1566,7 @@ int json_object_deln ( json_t * object , const char * key , size_t key_len )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_deln`](../document.lm2#L64614):**
+**Call shape [`json_object_deln`](../document.lm2#L64613):**
 
 ```lm2
 document.json\jansson\object_deln(input_object input_key input_key_len)
@@ -1574,7 +1574,7 @@ document.json\jansson\object_deln(input_object input_key input_key_len)
 
 **C implementation:** [value.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-171)
 
-Source: [jansson.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-199) · [LMX adapter: document.lm2:64605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64605)
+Source: [jansson.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-199) · [LMX adapter: document.lm2:64604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64604)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1597,7 +1597,7 @@ json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_AT
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_object_get`](../document.lm2#L64373):**
+**Call shape [`json_object_get`](../document.lm2#L64372):**
 
 ```lm2
 document.json\jansson\object_get(input_object input_key)
@@ -1605,7 +1605,7 @@ document.json\jansson\object_get(input_object input_key)
 
 **C implementation:** [value.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-100)
 
-Source: [jansson.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-189) · [LMX adapter: document.lm2:64366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64366)
+Source: [jansson.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-189) · [LMX adapter: document.lm2:64365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64365)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1629,7 +1629,7 @@ json_t * json_object_getn ( const json_t * object , const char * key , size_t ke
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_object_getn`](../document.lm2#L64400):**
+**Call shape [`json_object_getn`](../document.lm2#L64399):**
 
 ```lm2
 document.json\jansson\object_getn(input_object input_key input_key_len)
@@ -1637,7 +1637,7 @@ document.json\jansson\object_getn(input_object input_key input_key_len)
 
 **C implementation:** [value.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-107)
 
-Source: [jansson.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-191) · [LMX adapter: document.lm2:64391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64391)
+Source: [jansson.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-191) · [LMX adapter: document.lm2:64390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64390)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1659,7 +1659,7 @@ void * json_object_iter ( json_t * object )
 
 **Native result:** `void *`.
 
-**Call shape [`json_object_iter`](../document.lm2#L65089):**
+**Call shape [`json_object_iter`](../document.lm2#L65088):**
 
 ```lm2
 document.json\jansson\object_iter(input_object)
@@ -1667,7 +1667,7 @@ document.json\jansson\object_iter(input_object)
 
 **C implementation:** [value.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-288)
 
-Source: [jansson.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-205) · [LMX adapter: document.lm2:65084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65084)
+Source: [jansson.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-205) · [LMX adapter: document.lm2:65083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65083)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1690,7 +1690,7 @@ void * json_object_iter_at ( json_t * object , const char * key )
 
 **Native result:** `void *`.
 
-**Call shape [`json_object_iter_at`](../document.lm2#L64548):**
+**Call shape [`json_object_iter_at`](../document.lm2#L64547):**
 
 ```lm2
 document.json\jansson\object_iter_at(input_object input_key)
@@ -1698,7 +1698,7 @@ document.json\jansson\object_iter_at(input_object input_key)
 
 **C implementation:** [value.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-298)
 
-Source: [jansson.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-206) · [LMX adapter: document.lm2:64541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64541)
+Source: [jansson.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-206) · [LMX adapter: document.lm2:64540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64540)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1720,7 +1720,7 @@ const char * json_object_iter_key ( void * iter )
 
 **Native result:** `const char *`.
 
-**Call shape [`json_object_iter_key`](../document.lm2#L64853):**
+**Call shape [`json_object_iter_key`](../document.lm2#L64852):**
 
 ```lm2
 document.json\jansson\object_iter_key(input_iter)
@@ -1728,7 +1728,7 @@ document.json\jansson\object_iter_key(input_iter)
 
 **C implementation:** [value.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-318)
 
-Source: [jansson.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-209) · [LMX adapter: document.lm2:64848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64848)
+Source: [jansson.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-209) · [LMX adapter: document.lm2:64847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64847)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1750,7 +1750,7 @@ size_t json_object_iter_key_len ( void * iter )
 
 **Native result:** `size_t`.
 
-**Call shape [`json_object_iter_key_len`](../document.lm2#L64871):**
+**Call shape [`json_object_iter_key_len`](../document.lm2#L64870):**
 
 ```lm2
 document.json\jansson\object_iter_key_len(input_iter)
@@ -1758,7 +1758,7 @@ document.json\jansson\object_iter_key_len(input_iter)
 
 **C implementation:** [value.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-325)
 
-Source: [jansson.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-210) · [LMX adapter: document.lm2:64866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64866)
+Source: [jansson.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-210) · [LMX adapter: document.lm2:64865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64865)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1781,7 +1781,7 @@ void * json_object_iter_next ( json_t * object , void * iter )
 
 **Native result:** `void *`.
 
-**Call shape [`json_object_iter_next`](../document.lm2#L64710):**
+**Call shape [`json_object_iter_next`](../document.lm2#L64709):**
 
 ```lm2
 document.json\jansson\object_iter_next(input_object input_iter)
@@ -1789,7 +1789,7 @@ document.json\jansson\object_iter_next(input_object input_iter)
 
 **C implementation:** [value.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-308)
 
-Source: [jansson.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-208) · [LMX adapter: document.lm2:64703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64703)
+Source: [jansson.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-208) · [LMX adapter: document.lm2:64702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64702)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1813,15 +1813,15 @@ static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , js
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_iter_set`](../document.lm2#L64724):**
+**Call shape [`json_object_iter_set`](../document.lm2#L64723):**
 
 ```lm2
 document.json\jansson\object_iter_set(input_object input_iter input_value)
 ```
 
-**Implementation in header:** [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64715)
+**Implementation in header:** [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64714)
 
-Source: [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64715)
+Source: [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64714)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1845,7 +1845,7 @@ int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_iter_set_new`](../document.lm2#L64731):**
+**Call shape [`json_object_iter_set_new`](../document.lm2#L64730):**
 
 ```lm2
 document.json\jansson\object_iter_set_new(input_object input_iter input_value)
@@ -1853,7 +1853,7 @@ document.json\jansson\object_iter_set_new(input_object input_iter input_value)
 
 **C implementation:** [value.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-339)
 
-Source: [jansson.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-212) · [LMX adapter: document.lm2:64715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64715)
+Source: [jansson.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-212) · [LMX adapter: document.lm2:64714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64714)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1875,7 +1875,7 @@ json_t * json_object_iter_value ( void * iter )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_object_iter_value`](../document.lm2#L64862):**
+**Call shape [`json_object_iter_value`](../document.lm2#L64861):**
 
 ```lm2
 document.json\jansson\object_iter_value(input_iter)
@@ -1883,7 +1883,7 @@ document.json\jansson\object_iter_value(input_iter)
 
 **C implementation:** [value.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-332)
 
-Source: [jansson.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-211) · [LMX adapter: document.lm2:64857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64857)
+Source: [jansson.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-211) · [LMX adapter: document.lm2:64856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64856)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1905,7 +1905,7 @@ void * json_object_key_to_iter ( const char * key )
 
 **Native result:** `void *`.
 
-**Call shape [`json_object_key_to_iter`](../document.lm2#L64166):**
+**Call shape [`json_object_key_to_iter`](../document.lm2#L64165):**
 
 ```lm2
 document.json\jansson\object_key_to_iter(input_key)
@@ -1913,7 +1913,7 @@ document.json\jansson\object_key_to_iter(input_key)
 
 **C implementation:** [value.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-349)
 
-Source: [jansson.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-207) · [LMX adapter: document.lm2:64161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64161)
+Source: [jansson.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-207) · [LMX adapter: document.lm2:64160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64160)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1935,7 +1935,7 @@ void json_object_seed ( size_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`json_object_seed`](../document.lm2#L65118):**
+**Call shape [`json_object_seed`](../document.lm2#L65117):**
 
 ```lm2
 document.json\jansson\object_seed(input_seed)
@@ -1963,7 +1963,7 @@ Fall back to a thread-unsafe version
 
 **C implementation — source variants:** [hashtable_seed.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-199) · [hashtable_seed.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-220) · [hashtable_seed.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-247) · [hashtable_seed.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-267)
 
-Source: [hashtable_seed.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-266) · [jansson.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-185) · [LMX adapter: document.lm2:65113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65113) · [jansson.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-187) · [LMX adapter: document.lm2:65113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65113)
+Source: [hashtable_seed.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-266) · [jansson.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-185) · [LMX adapter: document.lm2:65112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65112) · [jansson.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-187) · [LMX adapter: document.lm2:65112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65112)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1987,15 +1987,15 @@ static JSON_INLINE int json_object_set ( json_t * object , const char * key , js
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_set`](../document.lm2#L64579):**
+**Call shape [`json_object_set`](../document.lm2#L64578):**
 
 ```lm2
 document.json\jansson\object_set(input_object input_key input_value)
 ```
 
-**Implementation in header:** [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+**Implementation in header:** [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
-Source: [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+Source: [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2019,7 +2019,7 @@ int json_object_set_new ( json_t * object , const char * key , json_t * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_set_new`](../document.lm2#L64586):**
+**Call shape [`json_object_set_new`](../document.lm2#L64585):**
 
 ```lm2
 document.json\jansson\object_set_new(input_object input_key input_value)
@@ -2027,7 +2027,7 @@ document.json\jansson\object_set_new(input_object input_key input_value)
 
 **C implementation:** [value.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-146)
 
-Source: [jansson.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-193) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+Source: [jansson.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-193) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2051,7 +2051,7 @@ int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * 
 
 **Native result:** `int`.
 
-**Call shape [`json_object_set_new_nocheck`](../document.lm2#L64593):**
+**Call shape [`json_object_set_new_nocheck`](../document.lm2#L64592):**
 
 ```lm2
 document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
@@ -2059,7 +2059,7 @@ document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
 
 **C implementation:** [value.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-117)
 
-Source: [jansson.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-195) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+Source: [jansson.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-195) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2083,15 +2083,15 @@ static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * 
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_set_nocheck`](../document.lm2#L64600):**
+**Call shape [`json_object_set_nocheck`](../document.lm2#L64599):**
 
 ```lm2
 document.json\jansson\object_set_nocheck(input_object input_key input_value)
 ```
 
-**Implementation in header:** [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+**Implementation in header:** [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
-Source: [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
+Source: [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64569)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2116,15 +2116,15 @@ static JSON_INLINE int json_object_setn ( json_t * object , const char * key , s
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_setn`](../document.lm2#L64650):**
+**Call shape [`json_object_setn`](../document.lm2#L64649):**
 
 ```lm2
 document.json\jansson\object_setn(input_object input_key input_key_len input_value)
 ```
 
-**Implementation in header:** [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+**Implementation in header:** [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
-Source: [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+Source: [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2149,7 +2149,7 @@ int json_object_setn_new ( json_t * object , const char * key , size_t key_len ,
 
 **Native result:** `int`.
 
-**Call shape [`json_object_setn_new`](../document.lm2#L64658):**
+**Call shape [`json_object_setn_new`](../document.lm2#L64657):**
 
 ```lm2
 document.json\jansson\object_setn_new(input_object input_key input_key_len input_value)
@@ -2157,7 +2157,7 @@ document.json\jansson\object_setn_new(input_object input_key input_key_len input
 
 **C implementation:** [value.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-155)
 
-Source: [jansson.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-194) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+Source: [jansson.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-194) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2182,7 +2182,7 @@ int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t k
 
 **Native result:** `int`.
 
-**Call shape [`json_object_setn_new_nocheck`](../document.lm2#L64666):**
+**Call shape [`json_object_setn_new_nocheck`](../document.lm2#L64665):**
 
 ```lm2
 document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
@@ -2190,7 +2190,7 @@ document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_l
 
 **C implementation:** [value.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-125)
 
-Source: [jansson.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-196) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+Source: [jansson.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-196) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2215,15 +2215,15 @@ static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char *
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_setn_nocheck`](../document.lm2#L64674):**
+**Call shape [`json_object_setn_nocheck`](../document.lm2#L64673):**
 
 ```lm2
 document.json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
 ```
 
-**Implementation in header:** [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+**Implementation in header:** [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
-Source: [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
+Source: [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64638)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2245,7 +2245,7 @@ size_t json_object_size ( const json_t * object )
 
 **Native result:** `size_t`.
 
-**Call shape [`json_object_size`](../document.lm2#L64919):**
+**Call shape [`json_object_size`](../document.lm2#L64918):**
 
 ```lm2
 document.json\jansson\object_size(input_object)
@@ -2265,7 +2265,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [value.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-90)
 
-Source: [jansson.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-188) · [LMX adapter: document.lm2:64914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64914)
+Source: [jansson.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-188) · [LMX adapter: document.lm2:64913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64913)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2288,7 +2288,7 @@ int json_object_update ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_update`](../document.lm2#L65035):**
+**Call shape [`json_object_update`](../document.lm2#L65034):**
 
 ```lm2
 document.json\jansson\object_update(input_object input_other)
@@ -2296,7 +2296,7 @@ document.json\jansson\object_update(input_object input_other)
 
 **C implementation:** [value.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-193)
 
-Source: [jansson.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-201) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-201) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2319,7 +2319,7 @@ int json_object_update_existing ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_update_existing`](../document.lm2#L65041):**
+**Call shape [`json_object_update_existing`](../document.lm2#L65040):**
 
 ```lm2
 document.json\jansson\object_update_existing(input_object input_other)
@@ -2327,7 +2327,7 @@ document.json\jansson\object_update_existing(input_object input_other)
 
 **C implementation:** [value.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-209)
 
-Source: [jansson.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-202) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-202) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2350,15 +2350,15 @@ static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_update_existing_new`](../document.lm2#L65047):**
+**Call shape [`json_object_update_existing_new`](../document.lm2#L65046):**
 
 ```lm2
 document.json\jansson\object_update_existing_new(input_object input_other)
 ```
 
-**Implementation in header:** [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+**Implementation in header:** [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
-Source: [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2381,7 +2381,7 @@ int json_object_update_missing ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_update_missing`](../document.lm2#L65053):**
+**Call shape [`json_object_update_missing`](../document.lm2#L65052):**
 
 ```lm2
 document.json\jansson\object_update_missing(input_object input_other)
@@ -2389,7 +2389,7 @@ document.json\jansson\object_update_missing(input_object input_other)
 
 **C implementation:** [value.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-225)
 
-Source: [jansson.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-203) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-203) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2412,15 +2412,15 @@ static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_update_missing_new`](../document.lm2#L65059):**
+**Call shape [`json_object_update_missing_new`](../document.lm2#L65058):**
 
 ```lm2
 document.json\jansson\object_update_missing_new(input_object input_other)
 ```
 
-**Implementation in header:** [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+**Implementation in header:** [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
-Source: [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2443,15 +2443,15 @@ static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other
 
 **Native result:** `JSON_INLINE int`.
 
-**Call shape [`json_object_update_new`](../document.lm2#L65065):**
+**Call shape [`json_object_update_new`](../document.lm2#L65064):**
 
 ```lm2
 document.json\jansson\object_update_new(input_object input_other)
 ```
 
-**Implementation in header:** [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+**Implementation in header:** [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
-Source: [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2474,7 +2474,7 @@ int json_object_update_recursive ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Call shape [`json_object_update_recursive`](../document.lm2#L65071):**
+**Call shape [`json_object_update_recursive`](../document.lm2#L65070):**
 
 ```lm2
 document.json\jansson\object_update_recursive(input_object input_other)
@@ -2482,7 +2482,7 @@ document.json\jansson\object_update_recursive(input_object input_other)
 
 **C implementation:** [value.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-276)
 
-Source: [jansson.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-204) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
+Source: [jansson.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-204) · [LMX adapter: document.lm2:65028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65028)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2568,7 +2568,7 @@ json_t * json_real ( double value )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_real`](../document.lm2#L64191):**
+**Call shape [`json_real`](../document.lm2#L64190):**
 
 ```lm2
 document.json\jansson\real(input_value)
@@ -2576,7 +2576,7 @@ document.json\jansson\real(input_value)
 
 **C implementation:** [value.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-922)
 
-Source: [value.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-920) · [jansson.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-102) · [LMX adapter: document.lm2:64185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64185)
+Source: [value.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-920) · [jansson.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-102) · [LMX adapter: document.lm2:64184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64184)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2599,7 +2599,7 @@ int json_real_set ( json_t * real , double value )
 
 **Native result:** `int`.
 
-**Call shape [`json_real_set`](../document.lm2#L64686):**
+**Call shape [`json_real_set`](../document.lm2#L64685):**
 
 ```lm2
 document.json\jansson\real_set(input_real input_value)
@@ -2607,7 +2607,7 @@ document.json\jansson\real_set(input_real input_value)
 
 **C implementation:** [value.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-944)
 
-Source: [jansson.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-322) · [LMX adapter: document.lm2:64679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64679)
+Source: [jansson.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-322) · [LMX adapter: document.lm2:64678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64678)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2629,7 +2629,7 @@ double json_real_value ( const json_t * real )
 
 **Native result:** `double`.
 
-**Call shape [`json_real_value`](../document.lm2#L64928):**
+**Call shape [`json_real_value`](../document.lm2#L64927):**
 
 ```lm2
 document.json\jansson\real_value(input_real)
@@ -2637,7 +2637,7 @@ document.json\jansson\real_value(input_real)
 
 **C implementation:** [value.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-937)
 
-Source: [jansson.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-314) · [LMX adapter: document.lm2:64923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64923)
+Source: [jansson.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-314) · [LMX adapter: document.lm2:64922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64922)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2658,7 +2658,7 @@ void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
 
 **Native result:** `void`.
 
-**Call shape [`json_set_alloc_funcs`](../document.lm2#L64333):**
+**Call shape [`json_set_alloc_funcs`](../document.lm2#L64332):**
 
 ```lm2
 document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
@@ -2666,7 +2666,7 @@ document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 
 **C implementation:** [memory.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-76)
 
-Source: [jansson.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-408) · [LMX adapter: document.lm2:64327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64327)
+Source: [jansson.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-408) · [LMX adapter: document.lm2:64326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64326)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2688,7 +2688,7 @@ void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn
 
 **Native result:** `void`.
 
-**Call shape [`json_set_alloc_funcs2`](../document.lm2#L64346):**
+**Call shape [`json_set_alloc_funcs2`](../document.lm2#L64345):**
 
 ```lm2
 document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -2696,7 +2696,7 @@ document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 **C implementation:** [memory.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-82)
 
-Source: [jansson.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-411) · [LMX adapter: document.lm2:64338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64338)
+Source: [jansson.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-411) · [LMX adapter: document.lm2:64337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64337)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2749,7 +2749,7 @@ json_t * json_string ( const char * value )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_string`](../document.lm2#L64175):**
+**Call shape [`json_string`](../document.lm2#L64174):**
 
 ```lm2
 document.json\jansson\string(input_value)
@@ -2757,7 +2757,7 @@ document.json\jansson\string(input_value)
 
 **C implementation:** [value.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-751)
 
-Source: [jansson.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-97) · [LMX adapter: document.lm2:64170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64170)
+Source: [jansson.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-97) · [LMX adapter: document.lm2:64169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64169)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2779,7 +2779,7 @@ size_t json_string_length ( const json_t * string )
 
 **Native result:** `size_t`.
 
-**Call shape [`json_string_length`](../document.lm2#L64946):**
+**Call shape [`json_string_length`](../document.lm2#L64945):**
 
 ```lm2
 document.json\jansson\string_length(input_string)
@@ -2787,7 +2787,7 @@ document.json\jansson\string_length(input_string)
 
 **C implementation:** [value.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-772)
 
-Source: [jansson.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-312) · [LMX adapter: document.lm2:64941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64941)
+Source: [jansson.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-312) · [LMX adapter: document.lm2:64940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64940)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2809,7 +2809,7 @@ json_t * json_string_nocheck ( const char * value )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_string_nocheck`](../document.lm2#L64180):**
+**Call shape [`json_string_nocheck`](../document.lm2#L64179):**
 
 ```lm2
 document.json\jansson\string_nocheck(input_value)
@@ -2817,7 +2817,7 @@ document.json\jansson\string_nocheck(input_value)
 
 **C implementation:** [value.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-735)
 
-Source: [jansson.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-99) · [LMX adapter: document.lm2:64170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64170)
+Source: [jansson.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-99) · [LMX adapter: document.lm2:64169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64169)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2840,7 +2840,7 @@ int json_string_set ( json_t * string , const char * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_string_set`](../document.lm2#L64559):**
+**Call shape [`json_string_set`](../document.lm2#L64558):**
 
 ```lm2
 document.json\jansson\string_set(input_string input_value)
@@ -2848,7 +2848,7 @@ document.json\jansson\string_set(input_string input_value)
 
 **C implementation:** [value.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-805)
 
-Source: [jansson.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-317) · [LMX adapter: document.lm2:64552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64552)
+Source: [jansson.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-317) · [LMX adapter: document.lm2:64551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64551)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2871,7 +2871,7 @@ int json_string_set_nocheck ( json_t * string , const char * value )
 
 **Native result:** `int`.
 
-**Call shape [`json_string_set_nocheck`](../document.lm2#L64565):**
+**Call shape [`json_string_set_nocheck`](../document.lm2#L64564):**
 
 ```lm2
 document.json\jansson\string_set_nocheck(input_string input_value)
@@ -2879,7 +2879,7 @@ document.json\jansson\string_set_nocheck(input_string input_value)
 
 **C implementation:** [value.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-779)
 
-Source: [jansson.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-319) · [LMX adapter: document.lm2:64552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64552)
+Source: [jansson.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-319) · [LMX adapter: document.lm2:64551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64551)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2903,7 +2903,7 @@ int json_string_setn ( json_t * string , const char * value , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`json_string_setn`](../document.lm2#L64627):**
+**Call shape [`json_string_setn`](../document.lm2#L64626):**
 
 ```lm2
 document.json\jansson\string_setn(input_string input_value input_len)
@@ -2911,7 +2911,7 @@ document.json\jansson\string_setn(input_string input_value input_len)
 
 **C implementation:** [value.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-812)
 
-Source: [jansson.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-318) · [LMX adapter: document.lm2:64618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64618)
+Source: [jansson.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-318) · [LMX adapter: document.lm2:64617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64617)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2935,7 +2935,7 @@ int json_string_setn_nocheck ( json_t * string , const char * value , size_t len
 
 **Native result:** `int`.
 
-**Call shape [`json_string_setn_nocheck`](../document.lm2#L64634):**
+**Call shape [`json_string_setn_nocheck`](../document.lm2#L64633):**
 
 ```lm2
 document.json\jansson\string_setn_nocheck(input_string input_value input_len)
@@ -2943,7 +2943,7 @@ document.json\jansson\string_setn_nocheck(input_string input_value input_len)
 
 **C implementation:** [value.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-786)
 
-Source: [jansson.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-320) · [LMX adapter: document.lm2:64618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64618)
+Source: [jansson.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-320) · [LMX adapter: document.lm2:64617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64617)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2965,7 +2965,7 @@ const char * json_string_value ( const json_t * string )
 
 **Native result:** `const char *`.
 
-**Call shape [`json_string_value`](../document.lm2#L64937):**
+**Call shape [`json_string_value`](../document.lm2#L64936):**
 
 ```lm2
 document.json\jansson\string_value(input_string)
@@ -2973,7 +2973,7 @@ document.json\jansson\string_value(input_string)
 
 **C implementation:** [value.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-765)
 
-Source: [jansson.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-311) · [LMX adapter: document.lm2:64932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64932)
+Source: [jansson.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-311) · [LMX adapter: document.lm2:64931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64931)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2996,7 +2996,7 @@ json_t * json_stringn ( const char * value , size_t len )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_stringn`](../document.lm2#L64226):**
+**Call shape [`json_stringn`](../document.lm2#L64225):**
 
 ```lm2
 document.json\jansson\stringn(input_value input_len)
@@ -3004,7 +3004,7 @@ document.json\jansson\stringn(input_value input_len)
 
 **C implementation:** [value.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-758)
 
-Source: [jansson.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-98) · [LMX adapter: document.lm2:64219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64219)
+Source: [jansson.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-98) · [LMX adapter: document.lm2:64218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64218)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3027,7 +3027,7 @@ json_t * json_stringn_nocheck ( const char * value , size_t len )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_stringn_nocheck`](../document.lm2#L64232):**
+**Call shape [`json_stringn_nocheck`](../document.lm2#L64231):**
 
 ```lm2
 document.json\jansson\stringn_nocheck(input_value input_len)
@@ -3035,7 +3035,7 @@ document.json\jansson\stringn_nocheck(input_value input_len)
 
 **C implementation:** [value.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-742)
 
-Source: [jansson.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-100) · [LMX adapter: document.lm2:64219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64219)
+Source: [jansson.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-100) · [LMX adapter: document.lm2:64218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64218)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3057,7 +3057,7 @@ json_t * json_true ( void )
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_true`](../document.lm2#L64843):**
+**Call shape [`json_true`](../document.lm2#L64842):**
 
 ```lm2
 document.json\jansson\true()
@@ -3065,7 +3065,7 @@ document.json\jansson\true()
 
 **C implementation:** [value.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-976)
 
-Source: [value.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-974) · [jansson.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-103) · [LMX adapter: document.lm2:64815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64815)
+Source: [value.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-974) · [jansson.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-103) · [LMX adapter: document.lm2:64814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64814)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3152,7 +3152,7 @@ json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt 
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_vpack_ex`](../document.lm2#L64501):**
+**Call shape [`json_vpack_ex`](../document.lm2#L64500):**
 
 ```lm2
 document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
@@ -3160,7 +3160,7 @@ document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 
 **C implementation:** [pack_unpack.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-839)
 
-Source: [jansson.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-329) · [LMX adapter: document.lm2:64488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64488)
+Source: [jansson.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-329) · [LMX adapter: document.lm2:64487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64487)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3183,7 +3183,7 @@ json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_
 
 **Native result:** `json_t *`.
 
-**Call shape [`json_vsprintf`](../document.lm2#L64289):**
+**Call shape [`json_vsprintf`](../document.lm2#L64288):**
 
 ```lm2
 document.json\jansson\vsprintf(input_fmt input_ap)
@@ -3191,7 +3191,7 @@ document.json\jansson\vsprintf(input_fmt input_ap)
 
 **C implementation:** [value.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-839)
 
-Source: [jansson.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-344) · [LMX adapter: document.lm2:64282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64282)
+Source: [jansson.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-344) · [LMX adapter: document.lm2:64281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64281)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3217,7 +3217,7 @@ int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , cons
 
 **Native result:** `int`.
 
-**Call shape [`json_vunpack_ex`](../document.lm2#L64749):**
+**Call shape [`json_vunpack_ex`](../document.lm2#L64748):**
 
 ```lm2
 document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
@@ -3225,6 +3225,6 @@ document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt in
 
 **C implementation:** [pack_unpack.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-896)
 
-Source: [jansson.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-337) · [LMX adapter: document.lm2:64736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64736)
+Source: [jansson.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-337) · [LMX adapter: document.lm2:64735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64735)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)

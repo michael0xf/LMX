@@ -55,15 +55,15 @@ int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes ,
 
 **Результат:** количество выборок PCM на канал или 0 при ошибке/EOF
 
-**Форма вызова [`mp3dec_decode_frame`](../audio.lm2#L55677):**
+**Форма вызова [`mp3dec_decode_frame`](../audio.lm2#L55676):**
 
 ```lm2
 audio.minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
-**Реализация в заголовке:** [minimp3.h:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1802) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55661)
+**Реализация в заголовке:** [minimp3.h:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1802) · [LMX adapter: audio.lm2:55660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55660)
 
-Источник: [minimp3.h:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1791) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55661) · [minimp3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-36) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55661)
+Источник: [minimp3.h:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1791) · [LMX adapter: audio.lm2:55660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55660) · [minimp3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-36) · [LMX adapter: audio.lm2:55660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55660)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -87,15 +87,15 @@ int mp3dec_detect ( const char * file_name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect`](../audio.lm2#L55402):**
+**Форма вызова [`mp3dec_detect`](../audio.lm2#L55401):**
 
 ```lm2
 audio.minimp3\mp3dec_detect(input_file_name)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1429) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55396)
+**Реализация в заголовке:** [minimp3_ex.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1429) · [LMX adapter: audio.lm2:55395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55395)
 
-Источник: [minimp3_ex.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-128) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55396) · [minimp3_ex.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-129) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55396)
+Источник: [minimp3_ex.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-128) · [LMX adapter: audio.lm2:55395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55395) · [minimp3_ex.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-129) · [LMX adapter: audio.lm2:55395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55395)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -120,15 +120,15 @@ int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_buf`](../audio.lm2#L55453):**
+**Форма вызова [`mp3dec_detect_buf`](../audio.lm2#L55452):**
 
 ```lm2
 audio.minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-285) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55445)
+**Реализация в заголовке:** [minimp3_ex.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-285) · [LMX adapter: audio.lm2:55444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55444)
 
-Источник: [minimp3_ex.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-111) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55445) · [minimp3_ex.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-112) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55445)
+Источник: [minimp3_ex.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-111) · [LMX adapter: audio.lm2:55444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55444) · [minimp3_ex.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-112) · [LMX adapter: audio.lm2:55444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55444)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -152,15 +152,15 @@ int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_cb`](../audio.lm2#L55617):**
+**Форма вызова [`mp3dec_detect_cb`](../audio.lm2#L55616):**
 
 ```lm2
 audio.minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-290) · [LMX adapter: audio.lm2:55608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55608)
+**Реализация в заголовке:** [minimp3_ex.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-290) · [LMX adapter: audio.lm2:55607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55607)
 
-Источник: [minimp3_ex.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-113) · [LMX adapter: audio.lm2:55608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55608)
+Источник: [minimp3_ex.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-113) · [LMX adapter: audio.lm2:55607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55607)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -182,15 +182,15 @@ int mp3dec_detect_w ( const wchar_t * file_name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_w`](../audio.lm2#L55412):**
+**Форма вызова [`mp3dec_detect_w`](../audio.lm2#L55411):**
 
 ```lm2
 audio.minimp3\mp3dec_detect_w(input_file_name)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1483) · [LMX adapter: audio.lm2:55407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55407)
+**Реализация в заголовке:** [minimp3_ex.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1483) · [LMX adapter: audio.lm2:55406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55406)
 
-Источник: [minimp3_ex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-134) · [LMX adapter: audio.lm2:55407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55407)
+Источник: [minimp3_ex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-134) · [LMX adapter: audio.lm2:55406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55406)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -210,15 +210,15 @@ void mp3dec_ex_close ( mp3dec_ex_t * dec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_ex_close`](../audio.lm2#L55754):**
+**Форма вызова [`mp3dec_ex_close`](../audio.lm2#L55753):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_close(input_dec)
 ```
 
-**Реализация в заголовке — варианты исходников:** [minimp3_ex.h:1466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1466) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55749) · [minimp3_ex.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1519) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55749)
+**Реализация в заголовке — варианты исходников:** [minimp3_ex.h:1466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1466) · [LMX adapter: audio.lm2:55748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55748) · [minimp3_ex.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1519) · [LMX adapter: audio.lm2:55748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55748)
 
-Источник: [minimp3_ex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-123) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55749)
+Источник: [minimp3_ex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-123) · [LMX adapter: audio.lm2:55748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55748)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -242,15 +242,15 @@ int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open`](../audio.lm2#L55502):**
+**Форма вызова [`mp3dec_ex_open`](../audio.lm2#L55501):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1456) · [LMX adapter: audio.lm2:55491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55491)
+**Реализация в заголовке:** [minimp3_ex.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1456) · [LMX adapter: audio.lm2:55490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55490)
 
-Источник: [minimp3_ex.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-132) · [LMX adapter: audio.lm2:55491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55491)
+Источник: [minimp3_ex.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-132) · [LMX adapter: audio.lm2:55490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55490)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -277,15 +277,15 @@ int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_si
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_buf`](../audio.lm2#L55521):**
+**Форма вызова [`mp3dec_ex_open_buf`](../audio.lm2#L55520):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-737) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55507)
+**Реализация в заголовке:** [minimp3_ex.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-737) · [LMX adapter: audio.lm2:55506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55506)
 
-Источник: [minimp3_ex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-120) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55507) · [minimp3_ex.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-121) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55507)
+Источник: [minimp3_ex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-120) · [LMX adapter: audio.lm2:55506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55506) · [minimp3_ex.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-121) · [LMX adapter: audio.lm2:55506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55506)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -309,15 +309,15 @@ int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_cb`](../audio.lm2#L55569):**
+**Форма вызова [`mp3dec_ex_open_cb`](../audio.lm2#L55568):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1064) · [LMX adapter: audio.lm2:55558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55558)
+**Реализация в заголовке:** [minimp3_ex.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1064) · [LMX adapter: audio.lm2:55557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55557)
 
-Источник: [minimp3_ex.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-122) · [LMX adapter: audio.lm2:55558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55558)
+Источник: [minimp3_ex.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-122) · [LMX adapter: audio.lm2:55557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55557)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -341,15 +341,15 @@ int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_w`](../audio.lm2#L55537):**
+**Форма вызова [`mp3dec_ex_open_w`](../audio.lm2#L55536):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1510) · [LMX adapter: audio.lm2:55526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55526)
+**Реализация в заголовке:** [minimp3_ex.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1510) · [LMX adapter: audio.lm2:55525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55525)
 
-Источник: [minimp3_ex.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-137) · [LMX adapter: audio.lm2:55526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55526)
+Источник: [minimp3_ex.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-137) · [LMX adapter: audio.lm2:55525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55525)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -373,15 +373,15 @@ size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mp3dec_ex_read`](../audio.lm2#L55553):**
+**Форма вызова [`mp3dec_ex_read`](../audio.lm2#L55552):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1037) · [LMX adapter: audio.lm2:55542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55542)
+**Реализация в заголовке:** [minimp3_ex.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1037) · [LMX adapter: audio.lm2:55541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55541)
 
-Источник: [minimp3_ex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-126) · [LMX adapter: audio.lm2:55542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55542)
+Источник: [minimp3_ex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-126) · [LMX adapter: audio.lm2:55541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55541)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -406,15 +406,15 @@ size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mp3dec_ex_read_frame`](../audio.lm2#L55589):**
+**Форма вызова [`mp3dec_ex_read_frame`](../audio.lm2#L55588):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-937) · [LMX adapter: audio.lm2:55574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55574)
+**Реализация в заголовке:** [minimp3_ex.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-937) · [LMX adapter: audio.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55573)
 
-Источник: [minimp3_ex.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-125) · [LMX adapter: audio.lm2:55574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55574)
+Источник: [minimp3_ex.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-125) · [LMX adapter: audio.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55573)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -437,15 +437,15 @@ int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_seek`](../audio.lm2#L55603):**
+**Форма вызова [`mp3dec_ex_seek`](../audio.lm2#L55602):**
 
 ```lm2
 audio.minimp3\mp3dec_ex_seek(input_dec input_position)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-781) · [LMX adapter: audio.lm2:55594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55594)
+**Реализация в заголовке:** [minimp3_ex.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-781) · [LMX adapter: audio.lm2:55593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55593)
 
-Источник: [minimp3_ex.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-124) · [LMX adapter: audio.lm2:55594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55594)
+Источник: [minimp3_ex.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-124) · [LMX adapter: audio.lm2:55593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55593)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -467,15 +467,15 @@ void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_f32_to_s16`](../audio.lm2#L55440):**
+**Форма вызова [`mp3dec_f32_to_s16`](../audio.lm2#L55439):**
 
 ```lm2
 audio.minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
-**Реализация в заголовке:** [minimp3.h:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1899) · [LMX adapter: audio.lm2:55432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55432)
+**Реализация в заголовке:** [minimp3.h:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1899) · [LMX adapter: audio.lm2:55431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55431)
 
-Источник: [minimp3.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-34) · [LMX adapter: audio.lm2:55432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55432)
+Источник: [minimp3.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-34) · [LMX adapter: audio.lm2:55431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55431)
 
 [По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
@@ -495,15 +495,15 @@ void mp3dec_init ( mp3dec_t * dec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_init`](../audio.lm2#L55763):**
+**Форма вызова [`mp3dec_init`](../audio.lm2#L55762):**
 
 ```lm2
 audio.minimp3\mp3dec_init(input_dec)
 ```
 
-**Реализация в заголовке:** [minimp3.h:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1786) · [LMX adapter: audio.lm2:55759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55759)
+**Реализация в заголовке:** [minimp3.h:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-1786) · [LMX adapter: audio.lm2:55758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55758)
 
-Источник: [minimp3.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-29) · [LMX adapter: audio.lm2:55759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55759)
+Источник: [minimp3.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=ru#line-29) · [LMX adapter: audio.lm2:55758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55758)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -520,7 +520,7 @@ MoreSystemsMp3SilentFrame:
     return: int
     run:
         frame :[417]uchar
-        Standard\memset(@frame[0] 0 417)
+        standard.memset(@frame[0] 0 417)
         frame[0] := 0xff
         frame[1] := 0xfb
         frame[2] := 0x90
@@ -529,13 +529,13 @@ MoreSystemsMp3SilentFrame:
         pcm :[2304]short
         audio.minimp3\mp3dec_init(@decoder)
         samples :int audio.minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
-        Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
-        Standard\assert(info\frame_bytes = 417)
+        standard.assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
+        standard.assert(info\frame_bytes = 417)
         i :int 0
         while: i < samples * info\channels
-            Standard\assert(pcm[i] = 0)
+            standard.assert(pcm[i] = 0)
             i += 1
-        Standard\puts("MP3: 1152 silent stereo samples at 44100 Hz")
+        standard.puts("MP3: 1152 silent stereo samples at 44100 Hz")
         return: 0
 ```
 
@@ -563,15 +563,15 @@ int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate`](../audio.lm2#L55427):**
+**Форма вызова [`mp3dec_iterate`](../audio.lm2#L55426):**
 
 ```lm2
 audio.minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1447) · [LMX adapter: audio.lm2:55417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55417)
+**Реализация в заголовке:** [minimp3_ex.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1447) · [LMX adapter: audio.lm2:55416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55416)
 
-Источник: [minimp3_ex.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-131) · [LMX adapter: audio.lm2:55417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55417)
+Источник: [minimp3_ex.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-131) · [LMX adapter: audio.lm2:55416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55416)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -598,15 +598,15 @@ int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_buf`](../audio.lm2#L55471):**
+**Форма вызова [`mp3dec_iterate_buf`](../audio.lm2#L55470):**
 
 ```lm2
 audio.minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-557) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55458)
+**Реализация в заголовке:** [minimp3_ex.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-557) · [LMX adapter: audio.lm2:55457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55457)
 
-Источник: [minimp3_ex.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-117) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55458) · [minimp3_ex.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-118) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55458)
+Источник: [minimp3_ex.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-117) · [LMX adapter: audio.lm2:55457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55457) · [minimp3_ex.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-118) · [LMX adapter: audio.lm2:55457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55457)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -632,15 +632,15 @@ int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_cb`](../audio.lm2#L55636):**
+**Форма вызова [`mp3dec_iterate_cb`](../audio.lm2#L55635):**
 
 ```lm2
 audio.minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-597) · [LMX adapter: audio.lm2:55622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55622)
+**Реализация в заголовке:** [minimp3_ex.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-597) · [LMX adapter: audio.lm2:55621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55621)
 
-Источник: [minimp3_ex.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-119) · [LMX adapter: audio.lm2:55622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55622)
+Источник: [minimp3_ex.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-119) · [LMX adapter: audio.lm2:55621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55621)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -664,15 +664,15 @@ int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , vo
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_w`](../audio.lm2#L55486):**
+**Форма вызова [`mp3dec_iterate_w`](../audio.lm2#L55485):**
 
 ```lm2
 audio.minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1501) · [LMX adapter: audio.lm2:55476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55476)
+**Реализация в заголовке:** [minimp3_ex.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1501) · [LMX adapter: audio.lm2:55475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55475)
 
-Источник: [minimp3_ex.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-136) · [LMX adapter: audio.lm2:55476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55476)
+Источник: [minimp3_ex.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-136) · [LMX adapter: audio.lm2:55475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55475)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -698,15 +698,15 @@ int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load`](../audio.lm2#L55656):**
+**Форма вызова [`mp3dec_load`](../audio.lm2#L55655):**
 
 ```lm2
 audio.minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1438) · [LMX adapter: audio.lm2:55641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55641)
+**Реализация в заголовке:** [minimp3_ex.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1438) · [LMX adapter: audio.lm2:55640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55640)
 
-Источник: [minimp3_ex.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-130) · [LMX adapter: audio.lm2:55641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55641)
+Источник: [minimp3_ex.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-130) · [LMX adapter: audio.lm2:55640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55640)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -735,15 +735,15 @@ int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , m
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_buf`](../audio.lm2#L55700):**
+**Форма вызова [`mp3dec_load_buf`](../audio.lm2#L55699):**
 
 ```lm2
 audio.minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-329) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55682)
+**Реализация в заголовке:** [minimp3_ex.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-329) · [LMX adapter: audio.lm2:55681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55681)
 
-Источник: [minimp3_ex.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-114) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55682) · [minimp3_ex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-115) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55682)
+Источник: [minimp3_ex.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-114) · [LMX adapter: audio.lm2:55681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55681) · [minimp3_ex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-115) · [LMX adapter: audio.lm2:55681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55681)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -771,15 +771,15 @@ int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_cb`](../audio.lm2#L55744):**
+**Форма вызова [`mp3dec_load_cb`](../audio.lm2#L55743):**
 
 ```lm2
 audio.minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-334) · [LMX adapter: audio.lm2:55725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55725)
+**Реализация в заголовке:** [minimp3_ex.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-334) · [LMX adapter: audio.lm2:55724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55724)
 
-Источник: [minimp3_ex.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-116) · [LMX adapter: audio.lm2:55725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55725)
+Источник: [minimp3_ex.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-116) · [LMX adapter: audio.lm2:55724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55724)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -805,14 +805,14 @@ int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_inf
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_w`](../audio.lm2#L55720):**
+**Форма вызова [`mp3dec_load_w`](../audio.lm2#L55719):**
 
 ```lm2
 audio.minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
-**Реализация в заголовке:** [minimp3_ex.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1492) · [LMX adapter: audio.lm2:55705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55705)
+**Реализация в заголовке:** [minimp3_ex.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-1492) · [LMX adapter: audio.lm2:55704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55704)
 
-Источник: [minimp3_ex.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-135) · [LMX adapter: audio.lm2:55705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55705)
+Источник: [minimp3_ex.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-135) · [LMX adapter: audio.lm2:55704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55704)
 
 [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)

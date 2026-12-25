@@ -2,11 +2,10 @@ include: "../image.lm2"
 include: "qrcodegen.h"
 include: "quirc.h"
 
-QuircNative:
-    QUIRC_SUCCESSCall:
-        return: image\code\quirc\quirc_decode_error_t
-        run:
-            return: c.QUIRC_SUCCESS
-    ---
-    QUIRC_SUCCESSCallSignature :: QUIRC_SUCCESSCall
-    QUIRC_SUCCESS :@QUIRC_SUCCESSCallSignature @(QUIRC_SUCCESSCall\run)
+QUIRC_SUCCESSCall:
+    return: image.code\quirc\quirc_decode_error_t
+    run:
+        return: c.QUIRC_SUCCESS
+---
+QUIRC_SUCCESSCallSignature :: QUIRC_SUCCESSCall
+QUIRC_SUCCESS :@QUIRC_SUCCESSCallSignature @(QUIRC_SUCCESSCall\run)

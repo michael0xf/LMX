@@ -57,7 +57,7 @@ char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`codepage_decode`](../document.lm2#L102896):**
+**Форма вызова [`codepage_decode`](../document.lm2#L102895):**
 
 ```lm2
 document.sheet\libxls\codepage_decode(input_s input_len input_pWB)
@@ -65,7 +65,7 @@ document.sheet\libxls\codepage_decode(input_s input_len input_pWB)
 
 **Реализация C:** [xlstool.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-327)
 
-Источник: [xlstool.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-325) · [xlstool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-42) · [LMX adapter: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102884)
+Источник: [xlstool.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-325) · [xlstool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-42) · [LMX adapter: document.lm2:102883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102883)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -92,7 +92,7 @@ char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`get_string`](../document.lm2#L102879):**
+**Форма вызова [`get_string`](../document.lm2#L102878):**
 
 ```lm2
 document.sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
@@ -100,7 +100,7 @@ document.sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 
 **Реализация C:** [xlstool.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-392)
 
-Источник: [xlstool.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-391) · [xlstool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-45) · [LMX adapter: document.lm2:102866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102866)
+Источник: [xlstool.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-391) · [xlstool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-45) · [LMX adapter: document.lm2:102865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102865)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -125,7 +125,7 @@ char * transcode_utf16_to_utf8 ( const char * s , size_t len )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`transcode_utf16_to_utf8`](../document.lm2#L102861):**
+**Форма вызова [`transcode_utf16_to_utf8`](../document.lm2#L102860):**
 
 ```lm2
 document.sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
@@ -133,7 +133,7 @@ document.sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 
 **Реализация C:** [xlstool.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-353)
 
-Источник: [xlstool.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-352) · [xlstool.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-44) · [LMX adapter: document.lm2:102853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102853)
+Источник: [xlstool.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-352) · [xlstool.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-44) · [LMX adapter: document.lm2:102852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102852)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -159,7 +159,7 @@ char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`unicode_decode`](../document.lm2#L102905):**
+**Форма вызова [`unicode_decode`](../document.lm2#L102904):**
 
 ```lm2
 document.sheet\libxls\unicode_decode(input_s input_len input_pWB)
@@ -167,7 +167,7 @@ document.sheet\libxls\unicode_decode(input_s input_len input_pWB)
 
 **Реализация C:** [xlstool.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-361)
 
-Источник: [xlstool.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-360) · [xlstool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-43) · [LMX adapter: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102884)
+Источник: [xlstool.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-360) · [xlstool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-43) · [LMX adapter: document.lm2:102883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102883)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -189,7 +189,7 @@ void verbose ( char * str )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`verbose`](../document.lm2#L103012):**
+**Форма вызова [`verbose`](../document.lm2#L103011):**
 
 ```lm2
 document.sheet\libxls\verbose(input_str)
@@ -197,7 +197,7 @@ document.sheet\libxls\verbose(input_str)
 
 **Реализация C:** [xlstool.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-141)
 
-Источник: [xlstool.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-140) · [xlstool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-40) · [LMX adapter: document.lm2:103007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103007)
+Источник: [xlstool.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-140) · [xlstool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-40) · [LMX adapter: document.lm2:103006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103006)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -219,7 +219,7 @@ int xls ( int debug )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`xls`](../document.lm2#L102822):**
+**Форма вызова [`xls`](../document.lm2#L102821):**
 
 ```lm2
 document.sheet\libxls\xls(input_debug)
@@ -227,7 +227,7 @@ document.sheet\libxls\xls(input_debug)
 
 **Реализация C:** [xls.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-121)
 
-Источник: [xls.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-69) · [LMX adapter: document.lm2:102817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102817)
+Источник: [xls.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-69) · [LMX adapter: document.lm2:102816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102816)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -251,7 +251,7 @@ xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
 
 **Нативный результат:** `xlsCell *`.
 
-**Форма вызова [`xls_cell`](../document.lm2#L102975):**
+**Форма вызова [`xls_cell`](../document.lm2#L102974):**
 
 ```lm2
 document.sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
@@ -259,7 +259,7 @@ document.sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 
 **Реализация C:** [xls.c:1616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1616)
 
-Источник: [xls.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-94) · [LMX adapter: document.lm2:102967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102967)
+Источник: [xls.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-94) · [LMX adapter: document.lm2:102966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102966)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -279,7 +279,7 @@ void xls_close_WB ( xlsWorkBook * pWB )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_close_WB`](../document.lm2#L103099):**
+**Форма вызова [`xls_close_WB`](../document.lm2#L103098):**
 
 ```lm2
 document.sheet\libxls\xls_close_WB(input_pWB)
@@ -287,7 +287,7 @@ document.sheet\libxls\xls_close_WB(input_pWB)
 
 **Реализация C:** [xls.c:1629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1629)
 
-Источник: [xls.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-80) · [LMX adapter: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103094)
+Источник: [xls.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-80) · [LMX adapter: document.lm2:103093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103093)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -307,7 +307,7 @@ void xls_close_WS ( xlsWorkSheet * pWS )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_close_WS`](../document.lm2#L103124):**
+**Форма вызова [`xls_close_WS`](../document.lm2#L103123):**
 
 ```lm2
 document.sheet\libxls\xls_close_WS(input_pWS)
@@ -315,7 +315,7 @@ document.sheet\libxls\xls_close_WS(input_pWS)
 
 **Реализация C:** [xls.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1708)
 
-Источник: [xls.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-87) · [LMX adapter: document.lm2:103120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103120)
+Источник: [xls.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-87) · [LMX adapter: document.lm2:103119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103119)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -335,7 +335,7 @@ void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_close_summaryInfo`](../document.lm2#L103067):**
+**Форма вызова [`xls_close_summaryInfo`](../document.lm2#L103066):**
 
 ```lm2
 document.sheet\libxls\xls_close_summaryInfo(input_pSI)
@@ -343,7 +343,7 @@ document.sheet\libxls\xls_close_summaryInfo(input_pSI)
 
 **Реализация C:** [xls.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1775)
 
-Источник: [xls.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-90) · [LMX adapter: document.lm2:103062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103062)
+Источник: [xls.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-90) · [LMX adapter: document.lm2:103061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103061)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -365,7 +365,7 @@ char * xls_getCSS ( xlsWorkBook * pWB )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`xls_getCSS`](../document.lm2#L103078):**
+**Форма вызова [`xls_getCSS`](../document.lm2#L103077):**
 
 ```lm2
 document.sheet\libxls\xls_getCSS(input_pWB)
@@ -373,7 +373,7 @@ document.sheet\libxls\xls_getCSS(input_pWB)
 
 **Реализация C:** [xlstool.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-737)
 
-Источник: [xlstool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-56) · [LMX adapter: document.lm2:103072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103072)
+Источник: [xlstool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-56) · [LMX adapter: document.lm2:103071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103071)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -396,7 +396,7 @@ DWORD xls_getColor ( const WORD color , WORD def )
 
 **Нативный результат:** `DWORD`.
 
-**Форма вызова [`xls_getColor`](../document.lm2#L102834):**
+**Форма вызова [`xls_getColor`](../document.lm2#L102833):**
 
 ```lm2
 document.sheet\libxls\xls_getColor(input_color input_def)
@@ -404,7 +404,7 @@ document.sheet\libxls\xls_getColor(input_color input_def)
 
 **Реализация C:** [xlstool.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-465)
 
-Источник: [xlstool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-46) · [LMX adapter: document.lm2:102827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102827)
+Источник: [xlstool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-46) · [LMX adapter: document.lm2:102826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102826)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -426,7 +426,7 @@ const char * xls_getError ( xls_error_t code )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`xls_getError`](../document.lm2#L103143):**
+**Форма вызова [`xls_getError`](../document.lm2#L103142):**
 
 ```lm2
 document.sheet\libxls\xls_getError(input_code)
@@ -434,7 +434,7 @@ document.sheet\libxls\xls_getError(input_code)
 
 **Реализация C:** [xls.c:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1738)
 
-Источник: [xls.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-67) · [LMX adapter: document.lm2:103138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103138)
+Источник: [xls.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-67) · [LMX adapter: document.lm2:103137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103137)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -454,7 +454,7 @@ const char * xls_getVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`xls_getVersion`](../document.lm2#L102984):**
+**Форма вызова [`xls_getVersion`](../document.lm2#L102983):**
 
 ```lm2
 document.sheet\libxls\xls_getVersion()
@@ -474,7 +474,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [xls.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1733)
 
-Источник: [xls.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-66) · [LMX adapter: document.lm2:102979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102979)
+Источник: [xls.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-66) · [LMX adapter: document.lm2:102978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102978)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -497,7 +497,7 @@ xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
 
 **Нативный результат:** `xlsWorkSheet *`.
 
-**Форма вызова [`xls_getWorkSheet`](../document.lm2#L102934):**
+**Форма вызова [`xls_getWorkSheet`](../document.lm2#L102933):**
 
 ```lm2
 document.sheet\libxls\xls_getWorkSheet(input_pWB input_num)
@@ -505,7 +505,7 @@ document.sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 
 **Реализация C:** [xls.c:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1445)
 
-Источник: [xls.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-86) · [LMX adapter: document.lm2:102926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102926)
+Источник: [xls.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-86) · [LMX adapter: document.lm2:102925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102925)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -529,7 +529,7 @@ char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * la
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`xls_getfcell`](../document.lm2#L102949):**
+**Форма вызова [`xls_getfcell`](../document.lm2#L102948):**
 
 ```lm2
 document.sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
@@ -537,7 +537,7 @@ document.sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 
 **Реализация C:** [xlstool.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-650)
 
-Источник: [xlstool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-55) · [LMX adapter: document.lm2:102939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102939)
+Источник: [xlstool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-55) · [LMX adapter: document.lm2:102938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102938)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -562,7 +562,7 @@ xlsWorkBook * xls_open ( const char * file , const char * charset )
 
 **Нативный результат:** `xlsWorkBook *`.
 
-**Форма вызова [`xls_open`](../document.lm2#L102812):**
+**Форма вызова [`xls_open`](../document.lm2#L102811):**
 
 ```lm2
 document.sheet\libxls\xls_open(input_file input_charset)
@@ -570,7 +570,7 @@ document.sheet\libxls\xls_open(input_file input_charset)
 
 **Реализация C:** [xls.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1574)
 
-Источник: [xls.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-82) · [LMX adapter: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102805) · [xls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-83) · [LMX adapter: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102805)
+Источник: [xls.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-82) · [LMX adapter: document.lm2:102804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102804) · [xls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-83) · [LMX adapter: document.lm2:102804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102804)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -595,7 +595,7 @@ xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , c
 
 **Нативный результат:** `xlsWorkBook *`.
 
-**Форма вызова [`xls_open_buffer`](../document.lm2#L102921):**
+**Форма вызова [`xls_open_buffer`](../document.lm2#L102920):**
 
 ```lm2
 document.sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
@@ -603,7 +603,7 @@ document.sheet\libxls\xls_open_buffer(input_data input_data_len input_charset in
 
 **Реализация C:** [xls.c:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1592)
 
-Источник: [xls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-78) · [LMX adapter: document.lm2:102910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102910)
+Источник: [xls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-78) · [LMX adapter: document.lm2:102909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102909)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -621,19 +621,19 @@ include: "fixtures/more_data_xls_cells.lm3"
 XlsCells:
     return: int
     run:
-        error :document.sheet\libxls\xls_error_t XlsNative.LIBXLS_OK()
-        book :@document.sheet\libxls\xlsWorkBook document.sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
-        Standard\assert(book != 0 && error = XlsNative.LIBXLS_OK() && book\sheets\count > 0)
+        error :document.sheet\libxls\xls_error_t knowledge_extra_libxls.LIBXLS_OK()
+        book :@document.sheet\libxls\xlsWorkBook document.sheet\xls_open_buffer(@(more_data_xls_cells.XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
+        standard.assert(book != 0 && error = knowledge_extra_libxls.LIBXLS_OK() && book\sheets\count > 0)
         worksheet :@document.sheet\libxls\xlsWorkSheet document.sheet\xls_getWorkSheet(book, 0)
-        Standard\assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = XlsNative.LIBXLS_OK())
+        standard.assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = knowledge_extra_libxls.LIBXLS_OK())
         @document.sheet\libxls\xlsCell:
             first := document.sheet\xls_cell(worksheet, 0, 0)
             eighth := document.sheet\xls_cell(worksheet, 0, 7)
-        Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
-        Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
+        standard.assert(first != 0 && first\str != 0 && standard.strcmp(first\str, "a") = 0)
+        standard.assert(eighth != 0 && eighth\str != 0 && standard.strcmp(eighth\str, "h") = 0)
         document.sheet\xls_close_WS(worksheet)
         document.sheet\xls_close_WB(book)
-        Standard\puts("XLS cells: A1=a, H1=h")
+        standard.puts("XLS cells: A1=a, H1=h")
         return: 0
 ```
 
@@ -663,7 +663,7 @@ xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_err
 
 **Нативный результат:** `xlsWorkBook *`.
 
-**Форма вызова [`xls_open_file`](../document.lm2#L102848):**
+**Форма вызова [`xls_open_file`](../document.lm2#L102847):**
 
 ```lm2
 document.sheet\libxls\xls_open_file(input_file input_charset input_outError)
@@ -671,7 +671,7 @@ document.sheet\libxls\xls_open_file(input_file input_charset input_outError)
 
 **Реализация C:** [xls.c:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1579)
 
-Источник: [xls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-75) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839) · [xls.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-77) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839) · [xls.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-76) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839)
+Источник: [xls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-75) · [LMX adapter: document.lm2:102838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102838) · [xls.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-77) · [LMX adapter: document.lm2:102838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102838) · [xls.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-76) · [LMX adapter: document.lm2:102838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102838)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -693,7 +693,7 @@ xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
 
 **Нативный результат:** `xls_error_t`.
 
-**Форма вызова [`xls_parseWorkBook`](../document.lm2#L103115):**
+**Форма вызова [`xls_parseWorkBook`](../document.lm2#L103114):**
 
 ```lm2
 document.sheet\libxls\xls_parseWorkBook(input_pWB)
@@ -701,7 +701,7 @@ document.sheet\libxls\xls_parseWorkBook(input_pWB)
 
 **Реализация C:** [xls.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-863)
 
-Источник: [xls.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-72) · [LMX adapter: document.lm2:103109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103109)
+Источник: [xls.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-72) · [LMX adapter: document.lm2:103108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103108)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -723,7 +723,7 @@ xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
 
 **Нативный результат:** `xls_error_t`.
 
-**Форма вызова [`xls_parseWorkSheet`](../document.lm2#L103133):**
+**Форма вызова [`xls_parseWorkSheet`](../document.lm2#L103132):**
 
 ```lm2
 document.sheet\libxls\xls_parseWorkSheet(input_pWS)
@@ -731,7 +731,7 @@ document.sheet\libxls\xls_parseWorkSheet(input_pWS)
 
 **Реализация C:** [xls.c:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1268)
 
-Источник: [xls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-73) · [LMX adapter: document.lm2:103128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103128)
+Источник: [xls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-73) · [LMX adapter: document.lm2:103127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103127)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -756,7 +756,7 @@ xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
 
 **Нативный результат:** `xlsRow *`.
 
-**Форма вызова [`xls_row`](../document.lm2#L102962):**
+**Форма вызова [`xls_row`](../document.lm2#L102961):**
 
 ```lm2
 document.sheet\libxls\xls_row(input_pWS input_cellRow)
@@ -764,7 +764,7 @@ document.sheet\libxls\xls_row(input_pWS input_cellRow)
 
 **Реализация C:** [xls.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1605)
 
-Источник: [xls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-92) · [LMX adapter: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102954) · [xls.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-93) · [LMX adapter: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102954)
+Источник: [xls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-92) · [LMX adapter: document.lm2:102953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102953) · [xls.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-93) · [LMX adapter: document.lm2:102953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102953)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -784,7 +784,7 @@ void xls_set_formula_hander ( xls_formula_handler handler )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_set_formula_hander`](../document.lm2#L103152):**
+**Форма вызова [`xls_set_formula_hander`](../document.lm2#L103151):**
 
 ```lm2
 document.sheet\libxls\xls_set_formula_hander(input_handler)
@@ -792,7 +792,7 @@ document.sheet\libxls\xls_set_formula_hander(input_handler)
 
 **Реализация C:** [xls.c:1912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1912)
 
-Источник: [xls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-70) · [LMX adapter: document.lm2:103148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103148)
+Источник: [xls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-70) · [LMX adapter: document.lm2:103147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103147)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -812,7 +812,7 @@ void xls_showBOF ( BOF * bof )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showBOF`](../document.lm2#L102993):**
+**Форма вызова [`xls_showBOF`](../document.lm2#L102992):**
 
 ```lm2
 document.sheet\libxls\xls_showBOF(input_bof)
@@ -820,7 +820,7 @@ document.sheet\libxls\xls_showBOF(input_bof)
 
 **Реализация C:** [xlstool.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-513)
 
-Источник: [xlstool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-57) · [LMX adapter: document.lm2:102989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102989)
+Источник: [xlstool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-57) · [LMX adapter: document.lm2:102988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102988)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -840,7 +840,7 @@ void xls_showBookInfo ( xlsWorkBook * pWB )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showBookInfo`](../document.lm2#L103105):**
+**Форма вызова [`xls_showBookInfo`](../document.lm2#L103104):**
 
 ```lm2
 document.sheet\libxls\xls_showBookInfo(input_pWB)
@@ -848,7 +848,7 @@ document.sheet\libxls\xls_showBookInfo(input_pWB)
 
 **Реализация C:** [xlstool.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-482)
 
-Источник: [xlstool.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-48) · [LMX adapter: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103094)
+Источник: [xlstool.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-48) · [LMX adapter: document.lm2:103093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103093)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -868,7 +868,7 @@ void xls_showCell ( struct st_cell_data * cell )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showCell`](../document.lm2#L103021):**
+**Форма вызова [`xls_showCell`](../document.lm2#L103020):**
 
 ```lm2
 document.sheet\libxls\xls_showCell(input_cell)
@@ -876,7 +876,7 @@ document.sheet\libxls\xls_showCell(input_cell)
 
 **Реализация C:** [xlstool.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-581)
 
-Источник: [xlstool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-51) · [LMX adapter: document.lm2:103017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103017)
+Источник: [xlstool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-51) · [LMX adapter: document.lm2:103016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103016)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -896,7 +896,7 @@ void xls_showColinfo ( struct st_colinfo_data * col )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showColinfo`](../document.lm2#L103030):**
+**Форма вызова [`xls_showColinfo`](../document.lm2#L103029):**
 
 ```lm2
 document.sheet\libxls\xls_showColinfo(input_col)
@@ -904,7 +904,7 @@ document.sheet\libxls\xls_showColinfo(input_col)
 
 **Реализация C:** [xlstool.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-563)
 
-Источник: [xlstool.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-50) · [LMX adapter: document.lm2:103026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103026)
+Источник: [xlstool.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-50) · [LMX adapter: document.lm2:103025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103025)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -924,7 +924,7 @@ void xls_showFont ( struct st_font_data * font )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showFont`](../document.lm2#L103039):**
+**Форма вызова [`xls_showFont`](../document.lm2#L103038):**
 
 ```lm2
 document.sheet\libxls\xls_showFont(input_font)
@@ -932,7 +932,7 @@ document.sheet\libxls\xls_showFont(input_font)
 
 **Реализация C:** [xlstool.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-599)
 
-Источник: [xlstool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-52) · [LMX adapter: document.lm2:103035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103035)
+Источник: [xlstool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-52) · [LMX adapter: document.lm2:103034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103034)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -952,7 +952,7 @@ void xls_showFormat ( struct st_format_data * format )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showFormat`](../document.lm2#L103048):**
+**Форма вызова [`xls_showFormat`](../document.lm2#L103047):**
 
 ```lm2
 document.sheet\libxls\xls_showFormat(input_format)
@@ -960,7 +960,7 @@ document.sheet\libxls\xls_showFormat(input_format)
 
 **Реализация C:** [xlstool.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-627)
 
-Источник: [xlstool.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-54) · [LMX adapter: document.lm2:103044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103044)
+Источник: [xlstool.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-54) · [LMX adapter: document.lm2:103043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103043)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -980,7 +980,7 @@ void xls_showROW ( struct st_row_data * row )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showROW`](../document.lm2#L103057):**
+**Форма вызова [`xls_showROW`](../document.lm2#L103056):**
 
 ```lm2
 document.sheet\libxls\xls_showROW(input_row)
@@ -988,7 +988,7 @@ document.sheet\libxls\xls_showROW(input_row)
 
 **Реализация C:** [xlstool.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-551)
 
-Источник: [xlstool.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-49) · [LMX adapter: document.lm2:103053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103053)
+Источник: [xlstool.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-49) · [LMX adapter: document.lm2:103052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103052)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -1008,7 +1008,7 @@ void xls_showXF ( XF8 * xf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xls_showXF`](../document.lm2#L103002):**
+**Форма вызова [`xls_showXF`](../document.lm2#L103001):**
 
 ```lm2
 document.sheet\libxls\xls_showXF(input_xf)
@@ -1016,7 +1016,7 @@ document.sheet\libxls\xls_showXF(input_xf)
 
 **Реализация C:** [xlstool.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-633)
 
-Источник: [xlstool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-53) · [LMX adapter: document.lm2:102998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102998)
+Источник: [xlstool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-53) · [LMX adapter: document.lm2:102997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102997)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
@@ -1040,7 +1040,7 @@ xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
 
 **Нативный результат:** `xlsSummaryInfo *`.
 
-**Форма вызова [`xls_summaryInfo`](../document.lm2#L103090):**
+**Форма вызова [`xls_summaryInfo`](../document.lm2#L103089):**
 
 ```lm2
 document.sheet\libxls\xls_summaryInfo(input_pWB)
@@ -1048,6 +1048,6 @@ document.sheet\libxls\xls_summaryInfo(input_pWB)
 
 **Реализация C:** [xls.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1762)
 
-Источник: [xls.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1757) · [xls.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-89) · [LMX adapter: document.lm2:103082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103082)
+Источник: [xls.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1757) · [xls.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-89) · [LMX adapter: document.lm2:103081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103081)
 
 [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)

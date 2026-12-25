@@ -12,7 +12,7 @@ I/O connects a program to a stream or device. Open the source or destination, th
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L4159) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L4158) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -38,14 +38,14 @@ Reading returns data and the length actually received; handle end of input and e
 | `value` | Output for one number. U/S selects signedness, the number is the bit width, and BE/LE is input byte order. |
 | `queue`, `userdata` | Queue receives the asynchronous result together with userdata; keep the output buffer alive until completion. |
 
-- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
+- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4483)
 
   Start an async read.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484):**
+  **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4483):**
 
   ```lm2
   io.sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -81,7 +81,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_asyncio.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-143)
 
-  Source: [SDL_asyncio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-243) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4468) · [SDL_asyncio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-279) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4468)
+  Source: [SDL_asyncio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-243) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4467) · [SDL_asyncio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-279) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11cc620499327d45).
 
@@ -89,14 +89,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
+- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4900)
 
   Read from a data source.
 
   **Result:** the number of bytes read, or 0 on end of file or other failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901):**
+  **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4900):**
 
   ```lm2
   io.sdl\ReadIO(input_context input_ptr input_size)
@@ -128,7 +128,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1438)
 
-  Source: [SDL_iostream.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-576) · [LMX adapter: io.lm2:4889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4889) · [SDL_iostream.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-604) · [LMX adapter: io.lm2:4889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4889)
+  Source: [SDL_iostream.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-576) · [LMX adapter: io.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4888) · [SDL_iostream.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-604) · [LMX adapter: io.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dedba7e0bab4929f).
 
@@ -136,14 +136,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
+- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4737)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738):**
+  **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4737):**
 
   ```lm2
   io.sdl\ReadS16BE(input_src input_value)
@@ -168,7 +168,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1602)
 
-  Source: [SDL_iostream.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-906) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4729) · [SDL_iostream.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-927) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4729)
+  Source: [SDL_iostream.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-906) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4728) · [SDL_iostream.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-927) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4728)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd037440135c9859).
 
@@ -176,14 +176,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
+- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4745)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746):**
+  **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4745):**
 
   ```lm2
   io.sdl\ReadS16LE(input_src input_value)
@@ -208,7 +208,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1583)
 
-  Source: [SDL_iostream.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-860) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4729) · [SDL_iostream.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-881) · [LMX adapter: io.lm2:4729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4729)
+  Source: [SDL_iostream.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-860) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4728) · [SDL_iostream.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-881) · [LMX adapter: io.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4728)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d68c60bf8f91db9c).
 
@@ -216,14 +216,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
+- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4759)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760):**
+  **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4759):**
 
   ```lm2
   io.sdl\ReadS32BE(input_src input_value)
@@ -248,7 +248,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1640)
 
-  Source: [SDL_iostream.h:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-998) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4751) · [SDL_iostream.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1019) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4751)
+  Source: [SDL_iostream.h:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-998) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4750) · [SDL_iostream.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1019) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c720c815ef896f8).
 
@@ -256,14 +256,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
+- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4767)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768):**
+  **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4767):**
 
   ```lm2
   io.sdl\ReadS32LE(input_src input_value)
@@ -288,7 +288,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1621)
 
-  Source: [SDL_iostream.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-952) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4751) · [SDL_iostream.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-973) · [LMX adapter: io.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4751)
+  Source: [SDL_iostream.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-952) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4750) · [SDL_iostream.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-973) · [LMX adapter: io.lm2:4750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b992e9f88aa2de).
 
@@ -296,14 +296,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
+- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4781)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782):**
+  **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4781):**
 
   ```lm2
   io.sdl\ReadS64BE(input_src input_value)
@@ -328,7 +328,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1678)
 
-  Source: [SDL_iostream.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1090) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4773) · [SDL_iostream.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1111) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4773)
+  Source: [SDL_iostream.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1090) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4772) · [SDL_iostream.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1111) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1f3ddc584bb9621).
 
@@ -336,14 +336,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
+- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4789)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790):**
+  **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4789):**
 
   ```lm2
   io.sdl\ReadS64LE(input_src input_value)
@@ -368,7 +368,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1659)
 
-  Source: [SDL_iostream.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1044) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4773) · [SDL_iostream.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1065) · [LMX adapter: io.lm2:4773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4773)
+  Source: [SDL_iostream.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1044) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4772) · [SDL_iostream.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1065) · [LMX adapter: io.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_649f94bfa68e4eac).
 
@@ -376,14 +376,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
+- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4803)
 
   Use this function to read a signed byte from an SDL_IOStream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804):**
+  **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4803):**
 
   ```lm2
   io.sdl\ReadS8(input_src input_value)
@@ -419,7 +419,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1555)
 
-  Source: [SDL_iostream.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-818) · [LMX adapter: io.lm2:4795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4795) · [SDL_iostream.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-835) · [LMX adapter: io.lm2:4795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4795)
+  Source: [SDL_iostream.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-818) · [LMX adapter: io.lm2:4794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4794) · [SDL_iostream.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-835) · [LMX adapter: io.lm2:4794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88633d986700ea3c).
 
@@ -427,14 +427,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
+- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4817)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818):**
+  **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4817):**
 
   ```lm2
   io.sdl\ReadU16BE(input_src input_value)
@@ -459,7 +459,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1588)
 
-  Source: [SDL_iostream.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-883) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4809) · [SDL_iostream.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-904) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4809)
+  Source: [SDL_iostream.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-883) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4808) · [SDL_iostream.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-904) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94624282ec7bc239).
 
@@ -467,14 +467,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
+- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4825)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826):**
+  **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4825):**
 
   ```lm2
   io.sdl\ReadU16LE(input_src input_value)
@@ -499,7 +499,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1569)
 
-  Source: [SDL_iostream.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-837) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4809) · [SDL_iostream.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-858) · [LMX adapter: io.lm2:4809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4809)
+  Source: [SDL_iostream.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-837) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4808) · [SDL_iostream.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-858) · [LMX adapter: io.lm2:4808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4bbed713f68a7d61).
 
@@ -507,14 +507,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
+- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4839)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840):**
+  **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4839):**
 
   ```lm2
   io.sdl\ReadU32BE(input_src input_value)
@@ -539,7 +539,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1626)
 
-  Source: [SDL_iostream.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-975) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4831) · [SDL_iostream.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-996) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4831)
+  Source: [SDL_iostream.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-975) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4830) · [SDL_iostream.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-996) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c0d467cfcd67a76).
 
@@ -547,14 +547,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
+- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4847)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848):**
+  **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4847):**
 
   ```lm2
   io.sdl\ReadU32LE(input_src input_value)
@@ -579,7 +579,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1607)
 
-  Source: [SDL_iostream.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-929) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4831) · [SDL_iostream.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-950) · [LMX adapter: io.lm2:4831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4831)
+  Source: [SDL_iostream.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-929) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4830) · [SDL_iostream.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-950) · [LMX adapter: io.lm2:4830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37193cbd9f7fc12c).
 
@@ -587,14 +587,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
+- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4861)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862):**
+  **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4861):**
 
   ```lm2
   io.sdl\ReadU64BE(input_src input_value)
@@ -619,7 +619,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1664)
 
-  Source: [SDL_iostream.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1067) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4853) · [SDL_iostream.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1088) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4853)
+  Source: [SDL_iostream.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1067) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4852) · [SDL_iostream.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1088) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43b21d739d06e989).
 
@@ -627,14 +627,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
+- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4869)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870):**
+  **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4869):**
 
   ```lm2
   io.sdl\ReadU64LE(input_src input_value)
@@ -659,7 +659,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1645)
 
-  Source: [SDL_iostream.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1021) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4853) · [SDL_iostream.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1042) · [LMX adapter: io.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4853)
+  Source: [SDL_iostream.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1021) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4852) · [SDL_iostream.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1042) · [LMX adapter: io.lm2:4852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4852)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2caa22f9a1394211).
 
@@ -667,14 +667,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
+- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4883)
 
   Use this function to read a byte from an SDL_IOStream.
 
   **Result:** true on success or false on failure or EOF; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884):**
+  **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4883):**
 
   ```lm2
   io.sdl\ReadU8(input_src input_value)
@@ -698,7 +698,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_iostream.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1541)
 
-  Source: [SDL_iostream.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1539) · [SDL_iostream.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-799) · [LMX adapter: io.lm2:4875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4875)
+  Source: [SDL_iostream.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1539) · [SDL_iostream.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-799) · [LMX adapter: io.lm2:4874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ecd003aa03a96df).
 
@@ -718,14 +718,14 @@ Writing sends prepared data and reports how much of the operation completed.
 | `value` | The number to write is passed by value; U/S, the width and BE/LE in the name select its binary representation. |
 | `queue`, `userdata` | Queue receives the result and userdata. Keep ptr alive until the asynchronous write completes. |
 
-- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
+- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5056)
 
   Flush any buffered data in the stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057):**
+  **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5056):**
 
   ```lm2
   io.sdl\FlushIO(input_context)
@@ -763,7 +763,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1519)
 
-  Source: [SDL_iostream.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-683) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5043) · [SDL_iostream.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-701) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5043)
+  Source: [SDL_iostream.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-683) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5042) · [SDL_iostream.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-701) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ab739bef53a8ca6).
 
@@ -771,14 +771,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
+- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4495)
 
   Start an async write.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496):**
+  **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4495):**
 
   ```lm2
   io.sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -813,7 +813,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_asyncio.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-148)
 
-  Source: [SDL_asyncio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-281) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4468) · [SDL_asyncio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-316) · [LMX adapter: io.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4468)
+  Source: [SDL_asyncio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-281) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4467) · [SDL_asyncio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-316) · [LMX adapter: io.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52b4af241f4bee64).
 
@@ -821,14 +821,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
+- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4689)
 
   Write to an SDL_IOStream data stream.
 
   **Result:** the number of bytes written, which will be less than `size` on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690):**
+  **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4689):**
 
   ```lm2
   io.sdl\WriteIO(input_context input_ptr input_size)
@@ -866,7 +866,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1461)
 
-  Source: [SDL_iostream.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-606) · [LMX adapter: io.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4678) · [SDL_iostream.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-640) · [LMX adapter: io.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4678)
+  Source: [SDL_iostream.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-606) · [LMX adapter: io.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4677) · [SDL_iostream.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-640) · [LMX adapter: io.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7a2c024a8dd7a77).
 
@@ -874,14 +874,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
+- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4509)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510):**
+  **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4509):**
 
   ```lm2
   io.sdl\WriteS16BE(input_dst input_value)
@@ -901,7 +901,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1710)
 
-  Source: [SDL_iostream.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1205) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4501) · [SDL_iostream.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1221) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4501)
+  Source: [SDL_iostream.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1205) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4500) · [SDL_iostream.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1221) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8518e7b86c48efd8).
 
@@ -909,14 +909,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
+- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4517)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518):**
+  **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4517):**
 
   ```lm2
   io.sdl\WriteS16LE(input_dst input_value)
@@ -937,7 +937,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1699)
 
-  Source: [SDL_iostream.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1168) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4501) · [SDL_iostream.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1185) · [LMX adapter: io.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4501)
+  Source: [SDL_iostream.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1168) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4500) · [SDL_iostream.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1185) · [LMX adapter: io.lm2:4500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87fa3289010eeea2).
 
@@ -945,14 +945,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
+- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4531)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532):**
+  **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4531):**
 
   ```lm2
   io.sdl\WriteS32BE(input_dst input_value)
@@ -972,7 +972,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1732)
 
-  Source: [SDL_iostream.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1279) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4523) · [SDL_iostream.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1295) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4523)
+  Source: [SDL_iostream.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1279) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4522) · [SDL_iostream.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1295) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46c12011a1ad195d).
 
@@ -980,14 +980,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
+- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4539)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540):**
+  **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4539):**
 
   ```lm2
   io.sdl\WriteS32LE(input_dst input_value)
@@ -1008,7 +1008,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1721)
 
-  Source: [SDL_iostream.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1242) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4523) · [SDL_iostream.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1259) · [LMX adapter: io.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4523)
+  Source: [SDL_iostream.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1242) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4522) · [SDL_iostream.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1259) · [LMX adapter: io.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b53546b00ac1af6).
 
@@ -1016,14 +1016,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
+- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4553)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554):**
+  **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4553):**
 
   ```lm2
   io.sdl\WriteS64BE(input_dst input_value)
@@ -1043,7 +1043,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1754)
 
-  Source: [SDL_iostream.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1353) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4545) · [SDL_iostream.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1369) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4545)
+  Source: [SDL_iostream.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1353) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4544) · [SDL_iostream.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1369) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afe0cb5cb3b31f8).
 
@@ -1051,14 +1051,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
+- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4561)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562):**
+  **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4561):**
 
   ```lm2
   io.sdl\WriteS64LE(input_dst input_value)
@@ -1079,7 +1079,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1743)
 
-  Source: [SDL_iostream.h:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1316) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4545) · [SDL_iostream.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1333) · [LMX adapter: io.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4545)
+  Source: [SDL_iostream.h:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1316) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4544) · [SDL_iostream.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1333) · [LMX adapter: io.lm2:4544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80c80556ccff45f8).
 
@@ -1087,14 +1087,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
+- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4592)
 
   Use this function to write a signed byte to an SDL_IOStream.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593):**
+  **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4592):**
 
   ```lm2
   io.sdl\WriteS8(input_dst input_value)
@@ -1111,7 +1111,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1688)
 
-  Source: [SDL_iostream.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1135) · [LMX adapter: io.lm2:4584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4584) · [SDL_iostream.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1147) · [LMX adapter: io.lm2:4584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4584)
+  Source: [SDL_iostream.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1135) · [LMX adapter: io.lm2:4583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4583) · [SDL_iostream.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1147) · [LMX adapter: io.lm2:4583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c919777218a34b19).
 
@@ -1119,14 +1119,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
+- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4606)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607):**
+  **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4606):**
 
   ```lm2
   io.sdl\WriteU16BE(input_dst input_value)
@@ -1146,7 +1146,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1704)
 
-  Source: [SDL_iostream.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1187) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4598) · [SDL_iostream.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1203) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4598)
+  Source: [SDL_iostream.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1187) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4597) · [SDL_iostream.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1203) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_454dd80b3b660f6c).
 
@@ -1154,14 +1154,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
+- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4614)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615):**
+  **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4614):**
 
   ```lm2
   io.sdl\WriteU16LE(input_dst input_value)
@@ -1182,7 +1182,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1693)
 
-  Source: [SDL_iostream.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1149) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4598) · [SDL_iostream.h:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1166) · [LMX adapter: io.lm2:4598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4598)
+  Source: [SDL_iostream.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1149) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4597) · [SDL_iostream.h:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1166) · [LMX adapter: io.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3099b9412f0c01f5).
 
@@ -1190,14 +1190,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
+- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4628)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629):**
+  **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4628):**
 
   ```lm2
   io.sdl\WriteU32BE(input_dst input_value)
@@ -1217,7 +1217,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1726)
 
-  Source: [SDL_iostream.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1261) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4620) · [SDL_iostream.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1277) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4620)
+  Source: [SDL_iostream.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1261) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4619) · [SDL_iostream.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1277) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f65ea4d2c6d3d241).
 
@@ -1225,14 +1225,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
+- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4636)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637):**
+  **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4636):**
 
   ```lm2
   io.sdl\WriteU32LE(input_dst input_value)
@@ -1253,7 +1253,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1715)
 
-  Source: [SDL_iostream.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1223) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4620) · [SDL_iostream.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1240) · [LMX adapter: io.lm2:4620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4620)
+  Source: [SDL_iostream.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1223) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4619) · [SDL_iostream.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1240) · [LMX adapter: io.lm2:4619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57eb469431f940ad).
 
@@ -1261,14 +1261,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
+- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4650)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651):**
+  **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4650):**
 
   ```lm2
   io.sdl\WriteU64BE(input_dst input_value)
@@ -1288,7 +1288,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1748)
 
-  Source: [SDL_iostream.h:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1335) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4642) · [SDL_iostream.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1351) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4642)
+  Source: [SDL_iostream.h:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1335) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4641) · [SDL_iostream.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1351) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6010b3f05944bf7).
 
@@ -1296,14 +1296,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
+- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4658)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659):**
+  **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4658):**
 
   ```lm2
   io.sdl\WriteU64LE(input_dst input_value)
@@ -1324,7 +1324,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1737)
 
-  Source: [SDL_iostream.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1297) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4642) · [SDL_iostream.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1314) · [LMX adapter: io.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4642)
+  Source: [SDL_iostream.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1297) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4641) · [SDL_iostream.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1314) · [LMX adapter: io.lm2:4641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90d504700062861e).
 
@@ -1332,14 +1332,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
+- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4672)
 
   Use this function to write a byte to an SDL_IOStream.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673):**
+  **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4672):**
 
   ```lm2
   io.sdl\WriteU8(input_dst input_value)
@@ -1356,7 +1356,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_iostream.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1683)
 
-  Source: [SDL_iostream.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1121) · [LMX adapter: io.lm2:4664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4664) · [SDL_iostream.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1133) · [LMX adapter: io.lm2:4664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4664)
+  Source: [SDL_iostream.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1121) · [LMX adapter: io.lm2:4663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4663) · [SDL_iostream.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-1133) · [LMX adapter: io.lm2:4663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76f33f7d79d038c0).
 
@@ -1376,14 +1376,14 @@ Opening selects a source or destination and creates state for subsequent operati
 | `offset`, `whence` | SeekIO moves by offset bytes relative to the start, current position or end selected by whence. |
 | `flush`, `queue` | CloseAsyncIO sends the close result to queue; flush requests flushing data to persistent storage before closing. |
 
-- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
+- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4462)
 
   Close and free any allocated resources for an async I/O object.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463):**
+  **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4462):**
 
   ```lm2
   io.sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
@@ -1432,7 +1432,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_asyncio.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-153)
 
-  Source: [SDL_asyncio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-318) · [LMX adapter: io.lm2:4450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4450) · [SDL_asyncio.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-365) · [LMX adapter: io.lm2:4450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4450)
+  Source: [SDL_asyncio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-318) · [LMX adapter: io.lm2:4449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4449) · [SDL_asyncio.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-365) · [LMX adapter: io.lm2:4449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3e9ba91043c221).
 
@@ -1440,14 +1440,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
+- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5049)
 
   Close and free an allocated SDL_IOStream structure.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050):**
+  **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5049):**
 
   ```lm2
   io.sdl\CloseIO(input_context)
@@ -1483,7 +1483,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_iostream.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1235)
 
-  Source: [SDL_iostream.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-448) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5043) · [SDL_iostream.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-478) · [LMX adapter: io.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5043)
+  Source: [SDL_iostream.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-448) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5042) · [SDL_iostream.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-478) · [LMX adapter: io.lm2:5042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2891f35ac4ebef56).
 
@@ -1491,7 +1491,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
+- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4980)
 
   Use this function to get the size of the data stream in an SDL_AsyncIO.
 
@@ -1499,7 +1499,7 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981):**
+  **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4980):**
 
   ```lm2
   io.sdl\GetAsyncIOSize(input_asyncio)
@@ -1519,7 +1519,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_asyncio.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-86)
 
-  Source: [SDL_asyncio.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-226) · [LMX adapter: io.lm2:4973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4973) · [SDL_asyncio.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-241) · [LMX adapter: io.lm2:4973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4973)
+  Source: [SDL_asyncio.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-226) · [LMX adapter: io.lm2:4972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4972) · [SDL_asyncio.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-241) · [LMX adapter: io.lm2:4972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eb2ae2a864f6af).
 
@@ -1527,7 +1527,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
+- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5031)
 
   Use this function to get the size of the data stream in an SDL_IOStream.
 
@@ -1535,7 +1535,7 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032):**
+  **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5031):**
 
   ```lm2
   io.sdl\GetIOSize(input_context)
@@ -1568,7 +1568,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_iostream.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1397)
 
-  Source: [SDL_iostream.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-513) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5024) · [SDL_iostream.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-525) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5024)
+  Source: [SDL_iostream.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-513) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5023) · [SDL_iostream.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-525) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9582f3383d9db7d).
 
@@ -1576,14 +1576,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
+- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4946)
 
   Create a custom SDL_IOStream.
 
   **Result:** a pointer to the allocated memory on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947):**
+  **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4946):**
 
   ```lm2
   io.sdl\OpenIO(input_iface input_userdata)
@@ -1614,7 +1614,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_iostream.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1215)
 
-  Source: [SDL_iostream.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-419) · [LMX adapter: io.lm2:4936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4936) · [SDL_iostream.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-446) · [LMX adapter: io.lm2:4936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4936)
+  Source: [SDL_iostream.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-419) · [LMX adapter: io.lm2:4935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4935) · [SDL_iostream.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-446) · [LMX adapter: io.lm2:4935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d90f2b80ca07355).
 
@@ -1622,14 +1622,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
+- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4578)
 
   Seek within an SDL_IOStream data stream.
 
   **Result:** the final offset in the data stream after the seek or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579):**
+  **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4578):**
 
   ```lm2
   io.sdl\SeekIO(input_context input_offset input_whence)
@@ -1658,7 +1658,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_iostream.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1419)
 
-  Source: [SDL_iostream.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-527) · [LMX adapter: io.lm2:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4567) · [SDL_iostream.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-554) · [LMX adapter: io.lm2:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4567)
+  Source: [SDL_iostream.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-527) · [LMX adapter: io.lm2:4566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4566) · [SDL_iostream.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-554) · [LMX adapter: io.lm2:4566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fee001105d4a0842).
 
@@ -1666,14 +1666,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
+- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5038)
 
   Determine the current read/write offset in an SDL_IOStream data stream.
 
   **Result:** the current offset in the stream, or -1 if the information can not
   be determined.
 
-  **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039):**
+  **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5038):**
 
   ```lm2
   io.sdl\TellIO(input_context)
@@ -1696,7 +1696,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   **C implementation:** [SDL_iostream.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1433)
 
-  Source: [SDL_iostream.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-556) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5024) · [SDL_iostream.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-574) · [LMX adapter: io.lm2:5024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5024)
+  Source: [SDL_iostream.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-556) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5023) · [SDL_iostream.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-574) · [LMX adapter: io.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2ff8a689e6ec3a1).
 
@@ -1722,14 +1722,14 @@ The following methods operate on the selected family’s state and data.
 | `datasize`, `data` | In SaveFile, data and datasize are input bytes and their count. In LoadFile, datasize is an output pointer receiving the new buffer length. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | The queue receives asynchronous operations; outcome receives a waited-for result, including userdata. TimeoutMS is milliseconds; -1 waits indefinitely. SignalAsyncIOQueue interrupts a wait. |
 
-- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
+- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4341)
 
   Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
 
   **Result:** a pointer to the SDL_AsyncIO structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342):**
+  **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4341):**
 
   ```lm2
   io.sdl\AsyncIOFromFile(input_file input_mode)
@@ -1771,7 +1771,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_asyncio.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-46)
 
-  Source: [SDL_asyncio.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-185) · [LMX adapter: io.lm2:4333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4333) · [SDL_asyncio.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-224) · [LMX adapter: io.lm2:4333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4333)
+  Source: [SDL_asyncio.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-185) · [LMX adapter: io.lm2:4332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4332) · [SDL_asyncio.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-224) · [LMX adapter: io.lm2:4332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57c4c4a7748c39e1).
 
@@ -1779,14 +1779,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
+- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4414)
 
   Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415):**
+  **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4414):**
 
   ```lm2
   io.sdl\IOFromConstMem(input_mem input_size)
@@ -1835,7 +1835,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1065)
 
-  Source: [SDL_iostream.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-336) · [LMX adapter: io.lm2:4406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4406) · [SDL_iostream.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-381) · [LMX adapter: io.lm2:4406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4406)
+  Source: [SDL_iostream.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-336) · [LMX adapter: io.lm2:4405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4405) · [SDL_iostream.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-381) · [LMX adapter: io.lm2:4405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17c9c5cb28f93785).
 
@@ -1843,14 +1843,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
+- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4967)
 
   Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968):**
+  **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4967):**
 
   ```lm2
   io.sdl\IOFromDynamicMem()
@@ -1884,7 +1884,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1182)
 
-  Source: [SDL_iostream.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-383) · [LMX adapter: io.lm2:4961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4961) · [SDL_iostream.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-411) · [LMX adapter: io.lm2:4961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4961)
+  Source: [SDL_iostream.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-383) · [LMX adapter: io.lm2:4960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4960) · [SDL_iostream.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-411) · [LMX adapter: io.lm2:4960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9318dfcf68c9ca56).
 
@@ -1892,14 +1892,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
+- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4354)
 
   Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
 
   **Result:** a pointer to the SDL_IOStream structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355):**
+  **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4354):**
 
   ```lm2
   io.sdl\IOFromFile(input_file input_mode)
@@ -1988,7 +1988,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-873)
 
-  Source: [SDL_iostream.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-192) · [LMX adapter: io.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4346) · [SDL_iostream.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-278) · [LMX adapter: io.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4346)
+  Source: [SDL_iostream.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-192) · [LMX adapter: io.lm2:4345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4345) · [SDL_iostream.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-278) · [LMX adapter: io.lm2:4345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4345)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32e1add7349b3f3d).
 
@@ -1996,14 +1996,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
+- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4930)
 
   Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931):**
+  **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4930):**
 
   ```lm2
   io.sdl\IOFromMem(input_mem input_size)
@@ -2052,7 +2052,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1027)
 
-  Source: [SDL_iostream.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-285) · [LMX adapter: io.lm2:4922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4922) · [SDL_iostream.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-330) · [LMX adapter: io.lm2:4922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4922)
+  Source: [SDL_iostream.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-285) · [LMX adapter: io.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4921) · [SDL_iostream.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-330) · [LMX adapter: io.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42dcd98a93f814d5).
 
@@ -2096,14 +2096,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
+- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4723)
 
   Print to an SDL_IOStream data stream.
 
   **Result:** the number of bytes written or 0 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724):**
+  **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4723):**
 
   ```lm2
   io.sdl\IOvprintf(input_context input_fmt input_ap)
@@ -2125,7 +2125,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1503)
 
-  Source: [SDL_iostream.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-663) · [LMX adapter: io.lm2:4713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4713) · [SDL_iostream.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-681) · [LMX adapter: io.lm2:4713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4713)
+  Source: [SDL_iostream.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-663) · [LMX adapter: io.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4712) · [SDL_iostream.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-681) · [LMX adapter: io.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4712)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e52326aac0c4136).
 
@@ -2133,14 +2133,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
+- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4400)
 
   Load all the data from a file path.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401):**
+  **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4400):**
 
   ```lm2
   io.sdl\LoadFile(input_file input_datasize)
@@ -2166,7 +2166,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1320)
 
-  Source: [SDL_iostream.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-729) · [LMX adapter: io.lm2:4392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4392) · [SDL_iostream.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-750) · [LMX adapter: io.lm2:4392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4392)
+  Source: [SDL_iostream.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-729) · [LMX adapter: io.lm2:4391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4391) · [SDL_iostream.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-750) · [LMX adapter: io.lm2:4391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d06c86e278006736).
 
@@ -2174,14 +2174,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
+- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4386)
 
   Load all the data from a file path, asynchronously.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387):**
+  **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4386):**
 
   ```lm2
   io.sdl\LoadFileAsync(input_file input_queue input_userdata)
@@ -2216,7 +2216,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_asyncio.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-310)
 
-  Source: [SDL_asyncio.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-510) · [LMX adapter: io.lm2:4376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4376) · [SDL_asyncio.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-542) · [LMX adapter: io.lm2:4376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4376)
+  Source: [SDL_asyncio.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-510) · [LMX adapter: io.lm2:4375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4375) · [SDL_asyncio.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-542) · [LMX adapter: io.lm2:4375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_427e13d6d7ec9b70).
 
@@ -2224,14 +2224,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
+- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4916)
 
   Load all the data from an SDL data stream.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917):**
+  **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4916):**
 
   ```lm2
   io.sdl\LoadFile_IO(input_src input_datasize input_closeio)
@@ -2259,7 +2259,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1249)
 
-  Source: [SDL_iostream.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1248) · [SDL_iostream.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-703) · [LMX adapter: io.lm2:4906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4906)
+  Source: [SDL_iostream.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1248) · [SDL_iostream.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-703) · [LMX adapter: io.lm2:4905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f5f4773057cae72).
 
@@ -2267,14 +2267,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
+- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4370)
 
   Save all the data into a file path.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371):**
+  **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4370):**
 
   ```lm2
   io.sdl\SaveFile(input_file input_data input_datasize)
@@ -2308,7 +2308,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1375)
 
-  Source: [SDL_iostream.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-773) · [LMX adapter: io.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4360) · [SDL_iostream.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-790) · [LMX adapter: io.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4360)
+  Source: [SDL_iostream.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-773) · [LMX adapter: io.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4359) · [SDL_iostream.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-790) · [LMX adapter: io.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e68a64e18b96cb39).
 
@@ -2316,14 +2316,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
+- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4707)
 
   Save all the data into an SDL data stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708):**
+  **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4707):**
 
   ```lm2
   io.sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
@@ -2343,7 +2343,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_iostream.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1332)
 
-  Source: [SDL_iostream.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-752) · [LMX adapter: io.lm2:4695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4695) · [SDL_iostream.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-771) · [LMX adapter: io.lm2:4695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4695)
+  Source: [SDL_iostream.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-752) · [LMX adapter: io.lm2:4694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4694) · [SDL_iostream.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-771) · [LMX adapter: io.lm2:4694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3bde34c37628f5b).
 
@@ -2351,11 +2351,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
+- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4996)
 
   Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
 
-  **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997):**
+  **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4996):**
 
   ```lm2
   io.sdl\SignalAsyncIOQueue(input_queue)
@@ -2385,7 +2385,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_asyncio.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-277)
 
-  Source: [SDL_asyncio.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-486) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4986) · [SDL_asyncio.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-508) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4986)
+  Source: [SDL_asyncio.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-486) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4985) · [SDL_asyncio.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-508) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4985)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_340ba8b975637818).
 
@@ -2393,13 +2393,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
+- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4444)
 
   Block until an async I/O task queue has a completed task.
 
   **Result:** true if task has completed, false otherwise.
 
-  **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445):**
+  **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4444):**
 
   ```lm2
   io.sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
@@ -2444,7 +2444,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_asyncio.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-269)
 
-  Source: [SDL_asyncio.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-442) · [LMX adapter: io.lm2:4434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4434) · [SDL_asyncio.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-484) · [LMX adapter: io.lm2:4434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4434)
+  Source: [SDL_asyncio.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-442) · [LMX adapter: io.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4433) · [SDL_asyncio.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-484) · [LMX adapter: io.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdfb6343e805a832).
 
@@ -2458,14 +2458,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Creates an AsyncIO queue for submitting operations and receiving their results.
 
-- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
+- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4957)
 
   Create a task queue for tracking multiple I/O operations.
 
   **Result:** a new task queue object or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958):**
+  **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4957):**
 
   ```lm2
   io.sdl\CreateAsyncIOQueue()
@@ -2501,7 +2501,7 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
 
   **C implementation:** [SDL_asyncio.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-196)
 
-  Source: [SDL_asyncio.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-367) · [LMX adapter: io.lm2:4951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4951) · [SDL_asyncio.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-384) · [LMX adapter: io.lm2:4951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4951)
+  Source: [SDL_asyncio.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-367) · [LMX adapter: io.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4950) · [SDL_asyncio.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-384) · [LMX adapter: io.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbc4643890281145).
 
@@ -2515,11 +2515,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases it.
 
-- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
+- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4990)
 
   Destroy a previously-created async I/O task queue.
 
-  **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991):**
+  **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4990):**
 
   ```lm2
   io.sdl\DestroyAsyncIOQueue(input_queue)
@@ -2568,7 +2568,7 @@ Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases
 
   **C implementation:** [SDL_asyncio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-284)
 
-  Source: [SDL_asyncio.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-386) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4986) · [SDL_asyncio.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-414) · [LMX adapter: io.lm2:4986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4986)
+  Source: [SDL_asyncio.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-386) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4985) · [SDL_asyncio.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-414) · [LMX adapter: io.lm2:4985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4985)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48f81222c30eb0b6).
 
@@ -2585,13 +2585,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context` | The IOStream whose properties or last-operation status is queried. |
 | `queue`, `outcome` | GetAsyncIOResult retrieves a completed result from queue without waiting and writes outcome; the bool result reports whether one was obtained. |
 
-- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
+- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4428)
 
   Query an async I/O task queue for completed tasks.
 
   **Result:** true if a task has completed, false otherwise.
 
-  **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429):**
+  **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4428):**
 
   ```lm2
   io.sdl\GetAsyncIOResult(input_queue input_outcome)
@@ -2634,7 +2634,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_asyncio.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-261)
 
-  Source: [SDL_asyncio.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-416) · [LMX adapter: io.lm2:4420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4420) · [SDL_asyncio.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-440) · [LMX adapter: io.lm2:4420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4420)
+  Source: [SDL_asyncio.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-416) · [LMX adapter: io.lm2:4419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4419) · [SDL_asyncio.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_asyncio.h&lang=en#line-440) · [LMX adapter: io.lm2:4419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-4419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_518a57dd33e01ea1).
 
@@ -2642,14 +2642,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
+- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5019)
 
   Get the properties associated with an SDL_IOStream.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020):**
+  **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5019):**
 
   ```lm2
   io.sdl\GetIOProperties(input_context)
@@ -2666,7 +2666,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_iostream.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1384)
 
-  Source: [SDL_iostream.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-480) · [LMX adapter: io.lm2:5013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5013) · [SDL_iostream.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-491) · [LMX adapter: io.lm2:5013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5013)
+  Source: [SDL_iostream.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-480) · [LMX adapter: io.lm2:5012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5012) · [SDL_iostream.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-491) · [LMX adapter: io.lm2:5012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bc748c494dd7282).
 
@@ -2674,13 +2674,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
+- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5008)
 
   Query the stream status of an SDL_IOStream.
 
   **Result:** an SDL_IOStatus enum with the current state.
 
-  **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009):**
+  **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5008):**
 
   ```lm2
   io.sdl\GetIOStatus(input_context)
@@ -2705,7 +2705,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_iostream.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1206)
 
-  Source: [SDL_iostream.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-493) · [LMX adapter: io.lm2:5002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5002) · [SDL_iostream.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-511) · [LMX adapter: io.lm2:5002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5002)
+  Source: [SDL_iostream.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-493) · [LMX adapter: io.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5001) · [SDL_iostream.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_iostream.h&lang=en#line-511) · [LMX adapter: io.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-5001)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da3536255ef7cc1f).
 

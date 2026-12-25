@@ -55,7 +55,7 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_correct`](../math.lm2#L1658):**
+**Форма вызова [`kalman_correct`](../math.lm2#L1657):**
 
 ```lm2
 math.filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -63,7 +63,7 @@ math.filter\fixkalman\kalman_correct(input_kf input_kfm)
 
 **Реализация C:** [fixkalman.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-680)
 
-Источник: [fixkalman.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-675) · [fixkalman.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-263) · [LMX adapter: math.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1649) · [fixkalman.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-268) · [LMX adapter: math.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1649)
+Источник: [fixkalman.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-675) · [fixkalman.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-263) · [LMX adapter: math.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1648) · [fixkalman.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-268) · [LMX adapter: math.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1648)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -84,16 +84,16 @@ ScalarMeasurementUpdate:
         observation :math.filter\fixkalman\kalman16_observation_t
         math.filter\kalman_filter_initialize(@filter 1 0)
         math.filter\kalman_observation_initialize(@observation 1 1)
-        filter\x\data[0][0] := 10 * LibFixMathNative.one()
-        filter\P\data[0][0] := 4 * LibFixMathNative.one()
-        observation\z\data[0][0] := 14 * LibFixMathNative.one()
-        observation\H\data[0][0] := LibFixMathNative.one()
-        observation\R\data[0][0] := 4 * LibFixMathNative.one()
+        filter\x\data[0][0] := 10 * numeric_extra_libfixmath.one()
+        filter\P\data[0][0] := 4 * numeric_extra_libfixmath.one()
+        observation\z\data[0][0] := 14 * numeric_extra_libfixmath.one()
+        observation\H\data[0][0] := numeric_extra_libfixmath.one()
+        observation\R\data[0][0] := 4 * numeric_extra_libfixmath.one()
         math.filter\kalman_correct(@filter @observation)
-        Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
-        Standard\puts("Kalman estimate = 12; variance = 2")
+        standard.assert(filter\x\errors = 0 && filter\P\errors = 0)
+        standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+        standard.assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+        standard.puts("Kalman estimate = 12; variance = 2")
         return: 0
 ```
 
@@ -122,15 +122,15 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 
 **Нативный результат:** `HOT NONNULL STATIC_INLINE void`.
 
-**Форма вызова [`kalman_correct_uc`](../math.lm2#L1700):**
+**Форма вызова [`kalman_correct_uc`](../math.lm2#L1699):**
 
 ```lm2
 math.filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
+**Реализация в заголовке:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1690)
 
-Источник: [fixkalman.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-545) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691) · [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
+Источник: [fixkalman.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-545) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1690) · [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1690)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -155,7 +155,7 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1596):**
+**Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1595):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -173,7 +173,7 @@ math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 
 **Реализация C:** [fixkalman.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-552)
 
-Источник: [fixkalman.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-546) · [fixkalman.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-432) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588) · [fixkalman.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-441) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588)
+Источник: [fixkalman.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-546) · [fixkalman.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-432) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1587) · [fixkalman.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-441) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1587)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -198,7 +198,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 
 **Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1672):**
+**Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1671):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -212,9 +212,9 @@ math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
+**Реализация в заголовке:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1662)
 
-Источник: [fixkalman.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-485) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663) · [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
+Источник: [fixkalman.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-485) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1662) · [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1662)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -239,7 +239,7 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1603):**
+**Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1602):**
 
 ```lm2
 math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -257,7 +257,7 @@ math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 
 **Реализация C:** [fixkalman.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-459)
 
-Источник: [fixkalman.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-454) · [fixkalman.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-411) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588) · [fixkalman.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-420) · [LMX adapter: math.lm2:1588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588)
+Источник: [fixkalman.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-454) · [fixkalman.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-411) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1587) · [fixkalman.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-420) · [LMX adapter: math.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1587)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -283,7 +283,7 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 
 **Нативный результат:** `COLD NONNULL void`.
 
-**Форма вызова [`kalman_filter_initialize`](../math.lm2#L1583):**
+**Форма вызова [`kalman_filter_initialize`](../math.lm2#L1582):**
 
 ```lm2
 math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -291,7 +291,7 @@ math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_n
 
 **Реализация C:** [fixkalman.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-297)
 
-Источник: [fixkalman.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-158) · [LMX adapter: math.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1574) · [fixkalman.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-165) · [LMX adapter: math.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1574)
+Источник: [fixkalman.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-158) · [LMX adapter: math.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1573) · [fixkalman.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-165) · [LMX adapter: math.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1573)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -316,7 +316,7 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 
 **Нативный результат:** `COLD NONNULL void`.
 
-**Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1629):**
+**Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1628):**
 
 ```lm2
 math.filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -337,7 +337,7 @@ if: settingsChanged
 
 **Реализация C:** [fixkalman.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-350)
 
-Источник: [fixkalman.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-393) · [LMX adapter: math.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1621) · [fixkalman.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-399) · [LMX adapter: math.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1621)
+Источник: [fixkalman.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-393) · [LMX adapter: math.lm2:1620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1620) · [fixkalman.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-399) · [LMX adapter: math.lm2:1620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1620)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -361,15 +361,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная ковариационная матрица.
 
-**Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1752):**
+**Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1751):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
-Источник: [fixkalman.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-327) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+Источник: [fixkalman.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-327) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744) · [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -393,15 +393,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная матрица перехода B.
 
-**Форма вызова [`kalman_get_input_transition`](../math.lm2#L1759):**
+**Форма вызова [`kalman_get_input_transition`](../math.lm2#L1758):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
-Источник: [fixkalman.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-316) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+Источник: [fixkalman.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-316) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744) · [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -425,7 +425,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входной вектор u.
 
-**Форма вызова [`kalman_get_input_vector`](../math.lm2#L1766):**
+**Форма вызова [`kalman_get_input_vector`](../math.lm2#L1765):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -443,9 +443,9 @@ hasAddress :int (address != 0)
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
-Источник: [fixkalman.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-305) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+Источник: [fixkalman.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-305) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744) · [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -469,15 +469,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Матрица шума процесса R.
 
-**Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1712):**
+**Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1711):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+**Реализация в заголовке:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704)
 
-Источник: [fixkalman.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-376) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705) · [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+Источник: [fixkalman.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-376) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704) · [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -501,15 +501,15 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 
 **Результат:** Матрица преобразования измерений H.
 
-**Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1730):**
+**Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1729):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
+**Реализация в заголовке:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1722)
 
-Источник: [fixkalman.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-365) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723) · [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
+Источник: [fixkalman.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-365) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1722) · [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1722)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -533,15 +533,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Вектор измерения z.
 
-**Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1719):**
+**Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1718):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+**Реализация в заголовке:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704)
 
-Источник: [fixkalman.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-354) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705) · [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+Источник: [fixkalman.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-354) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704) · [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1704)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -565,15 +565,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова [`kalman_get_state_transition`](../math.lm2#L1773):**
+**Форма вызова [`kalman_get_state_transition`](../math.lm2#L1772):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
-Источник: [fixkalman.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-283) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+Источник: [fixkalman.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-283) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744) · [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -597,15 +597,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1813):**
+**Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1812):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805)
 
-Источник: [fixkalman.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-567) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806) · [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+Источник: [fixkalman.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-567) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805) · [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -629,15 +629,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова [`kalman_get_state_vector`](../math.lm2#L1780):**
+**Форма вызова [`kalman_get_state_vector`](../math.lm2#L1779):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
-Источник: [fixkalman.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-272) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+Источник: [fixkalman.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-272) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744) · [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -661,15 +661,15 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1820):**
+**Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1819):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805)
 
-Источник: [fixkalman.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-556) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806) · [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+Источник: [fixkalman.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-556) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805) · [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1805)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -693,15 +693,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1791):**
+**Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1790):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
+**Реализация в заголовке:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1783)
 
-Источник: [fixkalman.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-294) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784) · [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
+Источник: [fixkalman.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-294) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1783) · [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1783)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -725,15 +725,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1831):**
+**Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1830):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+**Реализация в заголовке:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823)
 
-Источник: [fixkalman.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-578) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824) · [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+Источник: [fixkalman.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-578) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823) · [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -757,15 +757,15 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Вектор шума процесса.
 
-**Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1838):**
+**Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1837):**
 
 ```lm2
 math.filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+**Реализация в заголовке:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823)
 
-Источник: [fixkalman.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-589) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824) · [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+Источник: [fixkalman.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-589) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823) · [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1823)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -791,7 +791,7 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 
 **Нативный результат:** `COLD LEAF NONNULL void`.
 
-**Форма вызова [`kalman_observation_initialize`](../math.lm2#L1555):**
+**Форма вызова [`kalman_observation_initialize`](../math.lm2#L1554):**
 
 ```lm2
 math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -799,7 +799,7 @@ math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states i
 
 **Реализация C:** [fixkalman.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-381)
 
-Источник: [fixkalman.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-344) · [LMX adapter: math.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1546) · [fixkalman.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-351) · [LMX adapter: math.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1546)
+Источник: [fixkalman.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-344) · [LMX adapter: math.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1545) · [fixkalman.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-351) · [LMX adapter: math.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1545)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -823,7 +823,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Форма вызова [`kalman_predict`](../math.lm2#L1741):**
+**Форма вызова [`kalman_predict`](../math.lm2#L1740):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict(input_kf)
@@ -837,9 +837,9 @@ math.filter\fixkalman\kalman_predict(input_kf)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
+**Реализация в заголовке:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1734)
 
-Источник: [fixkalman.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-201) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735) · [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
+Источник: [fixkalman.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-201) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1734) · [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1734)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -863,7 +863,7 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_P`](../math.lm2#L1518):**
+**Форма вызова [`kalman_predict_P`](../math.lm2#L1517):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P(input_kf)
@@ -879,7 +879,7 @@ math.filter\fixkalman\kalman_predict_P(input_kf)
 
 **Реализация C:** [fixkalman.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-489)
 
-Источник: [fixkalman.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-177) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512) · [fixkalman.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-185) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512)
+Источник: [fixkalman.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-177) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1511) · [fixkalman.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-185) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1511)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -904,7 +904,7 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1569):**
+**Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1568):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -920,7 +920,7 @@ math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 
 **Реализация C:** [fixkalman.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-580)
 
-Источник: [fixkalman.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-575) · [fixkalman.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-189) · [LMX adapter: math.lm2:1560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1560) · [fixkalman.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-197) · [LMX adapter: math.lm2:1560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1560)
+Источник: [fixkalman.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-575) · [fixkalman.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-189) · [LMX adapter: math.lm2:1559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1559) · [fixkalman.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-197) · [LMX adapter: math.lm2:1559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1559)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -945,7 +945,7 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1616):**
+**Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1615):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -961,7 +961,7 @@ math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 
 **Реализация C:** [fixkalman.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-637)
 
-Источник: [fixkalman.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-632) · [fixkalman.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-445) · [LMX adapter: math.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1607) · [fixkalman.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-453) · [LMX adapter: math.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1607)
+Источник: [fixkalman.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-632) · [fixkalman.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-445) · [LMX adapter: math.lm2:1606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1606) · [fixkalman.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-453) · [LMX adapter: math.lm2:1606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1606)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -985,7 +985,7 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1535):**
+**Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1534):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -1001,7 +1001,7 @@ math.filter\fixkalman\kalman_predict_P_uc(input_kf)
 
 **Реализация C:** [fixkalman.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-529)
 
-Источник: [fixkalman.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-422) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529) · [fixkalman.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-430) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529)
+Источник: [fixkalman.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-422) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1528) · [fixkalman.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-430) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1528)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1026,7 +1026,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Форма вызова [`kalman_predict_tuned`](../math.lm2#L1644):**
+**Форма вызова [`kalman_predict_tuned`](../math.lm2#L1643):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -1040,9 +1040,9 @@ math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
+**Реализация в заголовке:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1633)
 
-Источник: [fixkalman.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-231) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634) · [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
+Источник: [fixkalman.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-231) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1633) · [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1633)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1067,7 +1067,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1686):**
+**Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1685):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -1081,9 +1081,9 @@ math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
+**Реализация в заголовке:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1675)
 
-Источник: [fixkalman.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-515) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676) · [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
+Источник: [fixkalman.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-515) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1675) · [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1675)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1107,7 +1107,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 
 **Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
-**Форма вызова [`kalman_predict_uc`](../math.lm2#L1802):**
+**Форма вызова [`kalman_predict_uc`](../math.lm2#L1801):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_uc(input_kf)
@@ -1121,9 +1121,9 @@ math.filter\fixkalman\kalman_predict_uc(input_kf)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
+**Реализация в заголовке:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1795)
 
-Источник: [fixkalman.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-457) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796) · [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
+Источник: [fixkalman.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-457) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1795) · [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1795)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1147,7 +1147,7 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_x`](../math.lm2#L1524):**
+**Форма вызова [`kalman_predict_x`](../math.lm2#L1523):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_x(input_kf)
@@ -1176,7 +1176,7 @@ if: hasItem
 
 **Реализация C:** [fixkalman.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-406)
 
-Источник: [fixkalman.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-167) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512) · [fixkalman.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-175) · [LMX adapter: math.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512)
+Источник: [fixkalman.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-167) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1511) · [fixkalman.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-175) · [LMX adapter: math.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1511)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1200,7 +1200,7 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 
 **Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1541):**
+**Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1540):**
 
 ```lm2
 math.filter\fixkalman\kalman_predict_x_uc(input_kf)
@@ -1216,6 +1216,6 @@ math.filter\fixkalman\kalman_predict_x_uc(input_kf)
 
 **Реализация C:** [fixkalman.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-439)
 
-Источник: [fixkalman.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-401) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529) · [fixkalman.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-409) · [LMX adapter: math.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529)
+Источник: [fixkalman.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-401) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1528) · [fixkalman.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-409) · [LMX adapter: math.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1528)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)

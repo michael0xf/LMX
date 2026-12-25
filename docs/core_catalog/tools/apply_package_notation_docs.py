@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from package_notation import PACKAGE_ROOTS, package_code, package_path
+from package_notation import PACKAGE_ROOTS, package_code, package_path, rewrite_roots
 
 ROOT = Path(__file__).resolve().parents[3]
 LOG = ROOT / ".cursor/log"
@@ -130,13 +130,9 @@ def collect_targets() -> list[Path]:
     ]
     skip_parts = {
         "bindings/source",
-        "bindings/extensions",
         "bindings/index",
-        "bindings/standard.lm2",
     }
-    skip_names = frozenset({
-        "standard.lm2",
-    })
+    skip_names = frozenset()
     files: list[Path] = []
     for pattern in patterns:
         for path in ROOT.glob(pattern):
@@ -170,7 +166,140 @@ def _log_excerpt(before: str, after: str, *, limit: int = 40) -> str:
     return body.strip() + "\n"
 
 
+def migrate_typed_sources(catalog: Path) -> None:
+    """Group the previous typed files by the first coordinate in the manifest."""
+    directory = catalog / "bindings/typed"
+    manifest = catalog / "help/typed_adapters.json"
+    if not manifest.is_file():
+        return
+    rows = json.loads(manifest.read_text(encoding="utf-8"))
+    files = {}
+    for row in rows.values():
+        package = row["path"].split("\\", 1)[0]
+        name = row["file"]
+        if files.setdefault(name, package) != package:
+            raise ValueError("Multiple packages in " + name)
+        row["file"] = package + ".lm2"
+    if all(name == package + ".lm2" for name, package in files.items()):
+        return
+    headers, bodies = {}, {}
+    # Retain the original package fields first when moving in another library.
+    for name, package in sorted(files.items(), key=lambda pair: (Path(pair[0]).stem != pair[1], pair[0])):
+        path = directory / name
+        head, separator, body = path.read_text(encoding="utf-8").partition("\n" + package + ":\n")
+        if not separator or any(not line.startswith("include: ") for line in head.strip().splitlines()):
+            raise ValueError("Unexpected typed adapter header in " + name)
+        if any(line.strip() and not line.startswith("    ") for line in body.splitlines()):
+            raise ValueError("Unexpected typed adapter fields in " + name)
+        headers.setdefault(package, set()).update(head.strip().splitlines())
+        body = re.sub("^    ", "", body, flags=re.M)
+        bodies.setdefault(package, []).append(rewrite_roots(body, {package: package}))
+    targets = {package + ".lm2" for package in bodies}
+    for name in targets - files.keys():
+        if (directory / name).exists():
+            raise ValueError("Typed adapter already exists: " + name)
+    for package, fields in bodies.items():
+        text = "\n".join(sorted(headers[package])) + "\n\n" + "---\n".join(fields)
+        (directory / (package + ".lm2")).write_text(text, encoding="utf-8")
+    manifest.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for name in files.keys() - targets:
+        (directory / name).unlink()
+
+
+def migrate_file_roots(catalog: Path) -> None:
+    """Migrate authored sources. Generated packages are emitted by render_package.
+
+    Capture extension names before removing wrappers. Fixture Structures are
+    actual data and remain named fields of the file. Keep index coordinates
+    separate from source expressions. A second run must leave them unchanged.
+    """
+    migrate_typed_sources(catalog)
+    bindings = catalog / "bindings"
+    extensions = bindings / "extensions"
+    examples = catalog / "examples"
+    names, files = {}, {}
+    for path in [bindings / "standard.lm2", *sorted(extensions.glob("*.lm2"))]:
+        text = path.read_text(encoding="utf-8")
+        match = re.search(r"^(Standard|[A-Za-z0-9_]+Native):\n", text, re.M)
+        if not match:
+            continue
+        root = match[1]
+        if root in names:
+            raise ValueError("Duplicate old adapter name " + root)
+        names[root] = path.stem.lower()
+        lines = text[match.end():].splitlines(keepends=True)
+        if any(line.strip() and not line.startswith("    ") for line in lines):
+            raise ValueError("Additional root declaration in " + str(path))
+        files[path] = text[:match.start()] + "".join(line.removeprefix("    ") for line in lines)
+    if not files:
+        return
+
+    old_names = {p.name: p.name.lower() for p in files if p.name != p.name.lower()}
+    fixtures = {}
+    for path in (examples / "fixtures").glob("*.lm3"):
+        for root in re.findall(r"^(\w+):$", path.read_text(encoding="utf-8"), re.M):
+            fixtures[root] = path.stem + "." + root + "\\"
+    fixture_ref = re.compile(r"(?<![\w.\\])(" + "|".join(map(re.escape, fixtures)) + r")\\")
+    for path in examples.glob("*.lm3"):
+        files[path] = path.read_text(encoding="utf-8")
+    for path, text in files.items():
+        new = path.with_name(old_names.get(path.name, path.name))
+        if new != path and new.exists() and not path.samefile(new):
+            raise ValueError("Ambiguous file name " + str(new))
+        for old, name in old_names.items():
+            text = text.replace("/extensions/" + old, "/extensions/" + name)
+        text = text.replace("L3 callers use Standard methods.", "L3 callers use standard.*.")
+        text = rewrite_roots(text, names)
+        text = fixture_ref.sub(lambda m: fixtures[m[1]], text)
+        text = package_code(text, local_roots=FILE_LOCAL_ROOTS.get(path.relative_to(ROOT).as_posix(), ()))
+        if new != path:
+            path.rename(new)
+        if text != new.read_text(encoding="utf-8"):
+            new.write_text(text, encoding="utf-8")
+
+    def update(value):
+        if isinstance(value, list):
+            for child in value:
+                update(child)
+        if not isinstance(value, dict):
+            return
+        for key, item in value.items():
+            if key == "code":
+                def spell(code):
+                    code = fixture_ref.sub(lambda m: fixtures[m[1]], rewrite_roots(code, names))
+                    return package_code(code, local_roots=value.get("local_roots", ()))
+                value[key] = [spell(line) for line in item] if isinstance(item, list) else spell(item)
+            elif key == "path" and isinstance(item, str) and item.startswith("docs/core_catalog/bindings/"):
+                file = Path(item)
+                if file.suffix == ".lm2" and file.parent.name in {"bindings", "extensions"}:
+                    if value.get("line", 0) > 1:
+                        value["line"] -= 1
+                    value[key] = str(file.with_name(old_names.get(file.name, file.name)))
+            else:
+                update(item)
+
+    for path in [catalog / "help/group_examples.json", *sorted((catalog / "reading").glob("content_*.json"))]:
+        original = path.read_text(encoding="utf-8")
+        data = json.loads(original)
+        update(data)
+        if data != json.loads(original):
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    index = extensions / "README.ru.md"
+    text = index.read_text(encoding="utf-8").replace("[Standard]", "[standard]")
+    for old, new in old_names.items():
+        text = text.replace(old, new).replace("[" + Path(old).stem + "]", "[" + Path(new).stem + "]")
+    for old, new in names.items():
+        text = text.replace("`" + old + "`", "`" + new + "`")
+    index.write_text(text, encoding="utf-8")
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--file-roots"]:
+        migrate_file_roots(ROOT / "docs/core_catalog")
+        return 0
+    if sys.argv[1:]:
+        raise SystemExit("usage: apply_package_notation_docs.py [--file-roots]")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     changed: list[tuple[str, str]] = []
     for path in collect_targets():

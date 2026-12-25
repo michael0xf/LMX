@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26222) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3641) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18606) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_enet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8192) | Надёжная передача пакетов по UDP и управление соединениями. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26221) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3640) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18605) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_enet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8191) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 ## Связанные группы
 
@@ -67,15 +67,15 @@
 | `recv`, `recv_arg`, `apiflags` | Recv устанавливает callback и передаваемые ему данные recv_arg. Apiflags управляет получением netbuf, например ожиданием данных. |
 | `have_chksum`, `chksum` | Have_chksum сообщает, что контрольная сумма payload уже вычислена; chksum передаёт её значение. |
 
-- [`net.netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20432)
+- [`net.netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20431)
 
-  **Форма вызова [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20432):**
+  **Форма вызова [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20431):**
 
   ```lm2
   net.lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
   ```
 
-  Источник: [api.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-335) · [LMX adapter: net.lm2:20419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20419)
+  Источник: [api.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-335) · [LMX adapter: net.lm2:20418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6728fa767630c70f).
 
@@ -83,15 +83,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20447)
+- [`net.netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20446)
 
-  **Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20447):**
+  **Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20446):**
 
   ```lm2
   net.lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
-  Источник: [api.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-336) · [LMX adapter: net.lm2:20437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20437)
+  Источник: [api.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-336) · [LMX adapter: net.lm2:20436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39fa1bc4a67904cf).
 
@@ -99,13 +99,13 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22444)
+- [`net.udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22443)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
   - ERR_USE. Указанный ipaddr и порт уже привязаны к другому UDP PCB..
 
-  **Форма вызова [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22444):**
+  **Форма вызова [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22443):**
 
   ```lm2
   net.lwip\udp_bind(input_pcb input_ipaddr input_port)
@@ -120,7 +120,7 @@
 
   **Реализация C:** [udp.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-935)
 
-  Источник: [udp.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-914) · [udp.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-122) · [LMX adapter: net.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22431)
+  Источник: [udp.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-914) · [udp.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-122) · [LMX adapter: net.lm2:22430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e96c949063a35562).
 
@@ -128,7 +128,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22453)
+- [`net.udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22452)
 
   **Результат:** error code lwIP
 
@@ -136,7 +136,7 @@
 
   Плата udp привязана к случайному локальному порту, если она еще не привязана.
 
-  **Форма вызова [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22453):**
+  **Форма вызова [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22452):**
 
   ```lm2
   net.lwip\udp_connect(input_pcb input_ipaddr input_port)
@@ -151,7 +151,7 @@
 
   **Реализация C:** [udp.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1078)
 
-  Источник: [udp.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1060) · [udp.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-125) · [LMX adapter: net.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22431)
+  Источник: [udp.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1060) · [udp.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-125) · [LMX adapter: net.lm2:22430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f09cdadf09fb4ec6).
 
@@ -159,11 +159,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24163)
+- [`net.udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24162)
 
   Распечатайте информацию заголовка UDP для целей отладки.
 
-  **Форма вызова [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24163):**
+  **Форма вызова [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24162):**
 
   ```lm2
   net.lwip\udp_debug_print(input_udphdr)
@@ -184,7 +184,7 @@
 
   **Реализация C:** [udp.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1311)
 
-  Источник: [udp.c:1305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1305) · [udp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-182) · [LMX adapter: net.lm2:24158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24158)
+  Источник: [udp.c:1305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1305) · [udp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-182) · [LMX adapter: net.lm2:24157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2bf2071efba9a608).
 
@@ -192,9 +192,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24183)
+- [`net.udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24182)
 
-  **Форма вызова [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24183):**
+  **Форма вызова [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24182):**
 
   ```lm2
   net.lwip\udp_disconnect(input_pcb)
@@ -202,7 +202,7 @@
 
   **Реализация C:** [udp.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1133)
 
-  Источник: [udp.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1125) · [udp.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-127) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24168)
+  Источник: [udp.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1125) · [udp.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-127) · [LMX adapter: net.lm2:24167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6c50bb06dc7e4bbf).
 
@@ -210,11 +210,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_input`](../../docs/core_catalog/bindings/net.lm2#L21680)
+- [`net.udp_input`](../../docs/core_catalog/bindings/net.lm2#L21679)
 
   Следующие function представляют собой интерфейс нижнего уровня для UDP.
 
-  **Форма вызова [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L21680):**
+  **Форма вызова [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L21679):**
 
   ```lm2
   net.lwip\udp_input(input_p input_inp)
@@ -231,7 +231,7 @@
 
   **Реализация C:** [udp.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-194)
 
-  Источник: [udp.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-181) · [udp.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-162) · [LMX adapter: net.lm2:21645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21645)
+  Источник: [udp.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-181) · [udp.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-162) · [LMX adapter: net.lm2:21644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f0d4ff27fdfa45a1).
 
@@ -239,9 +239,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22635)
+- [`net.udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22634)
 
-  **Форма вызова [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22635):**
+  **Форма вызова [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22634):**
 
   ```lm2
   net.lwip\udp_recv(input_pcb input_recv input_recv_arg)
@@ -249,7 +249,7 @@
 
   **Реализация C:** [udp.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1165)
 
-  Источник: [udp.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1155) · [udp.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-128) · [LMX adapter: net.lm2:22627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22627)
+  Источник: [udp.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1155) · [udp.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-128) · [LMX adapter: net.lm2:22626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e558485fcdcbeccc).
 
@@ -257,9 +257,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24189)
+- [`net.udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24188)
 
-  **Форма вызова [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24189):**
+  **Форма вызова [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24188):**
 
   ```lm2
   net.lwip\udp_remove(input_pcb)
@@ -274,7 +274,7 @@
 
   **Реализация C:** [udp.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1186)
 
-  Источник: [udp.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1176) · [udp.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-121) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24168)
+  Источник: [udp.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1176) · [udp.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-121) · [LMX adapter: net.lm2:24167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8ab36ff27849b98).
 
@@ -282,7 +282,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_send`](../../docs/core_catalog/bindings/net.lm2#L22480)
+- [`net.udp_send`](../../docs/core_catalog/bindings/net.lm2#L22479)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
@@ -291,7 +291,7 @@
   - ERR_VAL. Никакие PCB или PCB не являются двухстековыми.
   - Больше ошибок может быть возвращено нижними уровнями протокола.
 
-  **Форма вызова [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L22480):**
+  **Форма вызова [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L22479):**
 
   ```lm2
   net.lwip\udp_send(input_pcb input_p)
@@ -306,7 +306,7 @@
 
   **Реализация C:** [udp.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-470)
 
-  Источник: [udp.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-448) · [udp.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-138) · [LMX adapter: net.lm2:22469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22469)
+  Источник: [udp.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-448) · [udp.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-138) · [LMX adapter: net.lm2:22468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fba1e764bd9b8982).
 
@@ -314,9 +314,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22622)
+- [`net.udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22621)
 
-  **Форма вызова [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22622):**
+  **Форма вызова [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22621):**
 
   ```lm2
   net.lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
@@ -324,7 +324,7 @@
 
   **Реализация C:** [udp.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-488)
 
-  Источник: [udp.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-148) · [LMX adapter: net.lm2:22611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22611)
+  Источник: [udp.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-148) · [LMX adapter: net.lm2:22610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8cdb8831a351295).
 
@@ -332,11 +332,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22498)
+- [`net.udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22497)
 
   **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-  **Форма вызова [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22498):**
+  **Форма вызова [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22497):**
 
   ```lm2
   net.lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
@@ -351,7 +351,7 @@
 
   **Реализация C:** [udp.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-523)
 
-  Источник: [udp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-504) · [udp.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-136) · [LMX adapter: net.lm2:22485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22485)
+  Источник: [udp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-504) · [udp.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-136) · [LMX adapter: net.lm2:22484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_12c93c42cc5730e9).
 
@@ -359,9 +359,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22606)
+- [`net.udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22605)
 
-  **Форма вызова [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22606):**
+  **Форма вызова [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22605):**
 
   ```lm2
   net.lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
@@ -369,7 +369,7 @@
 
   **Реализация C:** [udp.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-533)
 
-  Источник: [udp.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-145) · [LMX adapter: net.lm2:22591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22591)
+  Источник: [udp.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-145) · [LMX adapter: net.lm2:22590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d5b6ee42e005a972).
 
@@ -377,11 +377,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22586)
+- [`net.udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22585)
 
   **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-  **Форма вызова [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22586):**
+  **Форма вызова [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22585):**
 
   ```lm2
   net.lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
@@ -396,7 +396,7 @@
 
   **Реализация C:** [udp.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-627)
 
-  Источник: [udp.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-606) · [udp.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-130) · [LMX adapter: net.lm2:22571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22571)
+  Источник: [udp.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-606) · [udp.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-130) · [LMX adapter: net.lm2:22570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_705dcf3a60ad77b5).
 
@@ -404,11 +404,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22521)
+- [`net.udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22520)
 
   То же, что udp_sendto_if(), но с контрольной суммой.
 
-  **Форма вызова [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22521):**
+  **Форма вызова [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22520):**
 
   ```lm2
   net.lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
@@ -416,7 +416,7 @@
 
   **Реализация C:** [udp.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-636)
 
-  Источник: [udp.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-634) · [udp.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-141) · [LMX adapter: net.lm2:22503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22503)
+  Источник: [udp.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-634) · [udp.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-141) · [LMX adapter: net.lm2:22502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2d2902bc5ddf8dad).
 
@@ -424,9 +424,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22566)
+- [`net.udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22565)
 
-  **Форма вызова [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22566):**
+  **Форма вызова [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22565):**
 
   ```lm2
   net.lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
@@ -434,7 +434,7 @@
 
   **Реализация C:** [udp.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-702)
 
-  Источник: [udp.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-133) · [LMX adapter: net.lm2:22551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22551)
+  Источник: [udp.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-133) · [LMX adapter: net.lm2:22550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_114f3e69e2b9cf65).
 
@@ -442,11 +442,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22546)
+- [`net.udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22545)
 
   То же, что udp_sendto_if_src(), но с контрольной суммой.
 
-  **Форма вызова [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22546):**
+  **Форма вызова [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22545):**
 
   ```lm2
   net.lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
@@ -454,7 +454,7 @@
 
   **Реализация C:** [udp.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-711)
 
-  Источник: [udp.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-709) · [udp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-150) · [LMX adapter: net.lm2:22526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22526)
+  Источник: [udp.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-709) · [udp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-150) · [LMX adapter: net.lm2:22525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4081ea1c771b898).
 
@@ -468,11 +468,11 @@
 
 Аргументов нет: udp_init подготавливает подсистему UDP, udp_new возвращает новый UDP PCB.
 
-- [`net.udp_init`](../../docs/core_catalog/bindings/net.lm2#L23302)
+- [`net.udp_init`](../../docs/core_catalog/bindings/net.lm2#L23301)
 
   Инициализируйте этот модуль.
 
-  **Форма вызова [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L23302):**
+  **Форма вызова [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L23301):**
 
   ```lm2
   net.lwip\udp_init()
@@ -480,7 +480,7 @@
 
   **Реализация C:** [udp.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-87)
 
-  Источник: [udp.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-83) · [udp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-165) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
+  Источник: [udp.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-83) · [udp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-165) · [LMX adapter: net.lm2:23114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_01a3a4a6f191116d).
 
@@ -488,11 +488,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.udp_new`](../../docs/core_catalog/bindings/net.lm2#L23069)
+- [`net.udp_new`](../../docs/core_catalog/bindings/net.lm2#L23068)
 
   Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
 
-  **Форма вызова [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L23069):**
+  **Форма вызова [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L23068):**
 
   ```lm2
   net.lwip\udp_new()
@@ -512,7 +512,7 @@
 
   **Реализация C:** [udp.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1226)
 
-  Источник: [udp.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-117) · [LMX adapter: net.lm2:23063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23063) · [udp.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-119) · [LMX adapter: net.lm2:23063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23063)
+  Источник: [udp.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-117) · [LMX adapter: net.lm2:23062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23062) · [udp.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-119) · [LMX adapter: net.lm2:23062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2e8dccff359f2ffa).
 
@@ -532,11 +532,11 @@
 | `iface`, `netif_addr`, `if_idx` | Интерфейс участия в группе: адрес интерфейса либо его индекс. |
 | `ttl`, `opt`, `join_or_leave` | Ttl ограничивает число переходов пакета; opt включает loopback multicast. Join_or_leave выбирает вступление в группу или выход. |
 
-- [`net.mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L274)
+- [`net.mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L273)
 
   Установите время жизни многоадресной рассылки (ttl) для многоадресной передачи. Если TTL равен 0, packet будут видны только socket на локальном компьютере и только тогда, когда включена многоадресная обратная связь.
 
-  **Форма вызова [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L274):**
+  **Форма вызова [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L273):**
 
   ```lm2
   net.apr\mcast_hops(input_sock input_ttl)
@@ -544,7 +544,7 @@
 
   **Реализация C:** [multicast.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=ru#line-265)
 
-  Источник: [apr_network_io.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-917) · [LMX adapter: net.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-265) · [apr_network_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-924) · [LMX adapter: net.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-265)
+  Источник: [apr_network_io.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-917) · [LMX adapter: net.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-264) · [apr_network_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-924) · [LMX adapter: net.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_48b2b3ca93f52e41).
 
@@ -552,11 +552,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L442)
+- [`net.mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L441)
 
   Установите интерфейс, который будет использоваться для исходящих многоадресных передач.
 
-  **Форма вызова [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L442):**
+  **Форма вызова [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L441):**
 
   ```lm2
   net.apr\mcast_interface(input_sock input_iface)
@@ -564,7 +564,7 @@
 
   **Реализация C:** [multicast.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=ru#line-284)
 
-  Источник: [apr_network_io.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-936) · [LMX adapter: net.lm2:434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-434) · [apr_network_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-941) · [LMX adapter: net.lm2:434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-434)
+  Источник: [apr_network_io.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-936) · [LMX adapter: net.lm2:433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-433) · [apr_network_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-941) · [LMX adapter: net.lm2:433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dae6b0fe645c8d5b).
 
@@ -572,11 +572,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.mcast_join`](../../docs/core_catalog/bindings/net.lm2#L513)
+- [`net.mcast_join`](../../docs/core_catalog/bindings/net.lm2#L512)
 
   Присоединяйтесь к группе многоадресной рассылки
 
-  **Форма вызова [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L513):**
+  **Форма вызова [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L512):**
 
   ```lm2
   net.apr\mcast_join(input_sock input_join input_iface input_source)
@@ -584,7 +584,7 @@
 
   **Реализация C:** [multicast.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=ru#line-241)
 
-  Источник: [apr_network_io.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-888) · [LMX adapter: net.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-501) · [apr_network_io.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-897) · [LMX adapter: net.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-501)
+  Источник: [apr_network_io.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-888) · [LMX adapter: net.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-500) · [apr_network_io.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-897) · [LMX adapter: net.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8c5fc94e10bc8139).
 
@@ -592,11 +592,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L497)
+- [`net.mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L496)
 
   Выйдите из многоадресной группы. Все argument должны быть такими же, как apr_mcast_join.
 
-  **Форма вызова [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L497):**
+  **Форма вызова [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L496):**
 
   ```lm2
   net.apr\mcast_leave(input_sock input_addr input_iface input_source)
@@ -604,7 +604,7 @@
 
   **Реализация C:** [multicast.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=ru#line-253)
 
-  Источник: [apr_network_io.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-902) · [LMX adapter: net.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-485) · [apr_network_io.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-912) · [LMX adapter: net.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-485)
+  Источник: [apr_network_io.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-902) · [LMX adapter: net.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-484) · [apr_network_io.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-912) · [LMX adapter: net.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98b532e76cbbeb59).
 
@@ -612,11 +612,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L261)
+- [`net.mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L260)
 
   Toggle IP Многоадресная петля
 
-  **Форма вызова [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L261):**
+  **Форма вызова [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L260):**
 
   ```lm2
   net.apr\mcast_loopback(input_sock input_opt)
@@ -636,7 +636,7 @@
 
   **Реализация C:** [multicast.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=ru#line-274)
 
-  Источник: [apr_network_io.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-927) · [LMX adapter: net.lm2:253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-253) · [apr_network_io.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-932) · [LMX adapter: net.lm2:253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-253)
+  Источник: [apr_network_io.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-927) · [LMX adapter: net.lm2:252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-252) · [apr_network_io.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-932) · [LMX adapter: net.lm2:252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba2ca022e9b87077).
 
@@ -644,15 +644,15 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20360)
+- [`net.netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20359)
 
-  **Форма вызова [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20360):**
+  **Форма вызова [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20359):**
 
   ```lm2
   net.lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
   ```
 
-  Источник: [api.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-354) · [LMX adapter: net.lm2:20350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20350)
+  Источник: [api.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-354) · [LMX adapter: net.lm2:20349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20349)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_077b6ee95632a86f).
 
@@ -660,15 +660,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20397)
+- [`net.netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20396)
 
-  **Форма вызова [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20397):**
+  **Форма вызова [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20396):**
 
   ```lm2
   net.lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
   ```
 
-  Источник: [api.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-356) · [LMX adapter: net.lm2:20386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20386)
+  Источник: [api.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-356) · [LMX adapter: net.lm2:20385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5ff804526499c886).
 
@@ -692,11 +692,11 @@
 | `privkey`, `privkey_len`, `privkey_pass`, `privkey_pass_len` | Закрытый ключ и его длина; пароль зашифрованного ключа передаётся отдельным массивом байтов с длиной. |
 | `cert_count`, `dest`, `ctx` | Cert_count задаёт число пар ключ/сертификат в серверной конфигурации. Dest — инициализируемая TLS session; ctx — инициализируемый сетевой контекст Mbed TLS. |
 
-- [`net.altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19653)
+- [`net.altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19652)
 
   altcp_allocator_t / `altcp_new`. 'arg'  должен содержать структуру altcp_tls_config *.
 
-  **Форма вызова [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19653):**
+  **Форма вызова [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19652):**
 
   ```lm2
   net.lwip\altcp_tls_alloc(input_arg input_ip_type)
@@ -711,7 +711,7 @@
 
   **Реализация C:** [altcp_alloc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-80)
 
-  Источник: [altcp_alloc.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-77) · [altcp_tls.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-139) · [LMX adapter: net.lm2:19638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19638)
+  Источник: [altcp_alloc.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-77) · [altcp_tls.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-139) · [LMX adapter: net.lm2:19637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ccbf318900e82b72).
 
@@ -719,15 +719,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19921)
+- [`net.altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19920)
 
-  **Форма вызова [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19921):**
+  **Форма вызова [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19920):**
 
   ```lm2
   net.lwip\altcp_tls_create_config_client(input_cert input_cert_len)
   ```
 
-  Источник: [altcp_tls.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-92) · [LMX adapter: net.lm2:19913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19913) · [altcp_tls.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-95) · [LMX adapter: net.lm2:19913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19913)
+  Источник: [altcp_tls.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-92) · [LMX adapter: net.lm2:19912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19912) · [altcp_tls.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-95) · [LMX adapter: net.lm2:19912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fcefb326e4b4cf56).
 
@@ -735,15 +735,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19947)
+- [`net.altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19946)
 
-  **Форма вызова [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19947):**
+  **Форма вызова [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19946):**
 
   ```lm2
   net.lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
-  Источник: [altcp_tls.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-97) · [LMX adapter: net.lm2:19926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19926) · [altcp_tls.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-100) · [LMX adapter: net.lm2:19926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19926)
+  Источник: [altcp_tls.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-97) · [LMX adapter: net.lm2:19925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19925) · [altcp_tls.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-100) · [LMX adapter: net.lm2:19925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0829e8439f9b638c).
 
@@ -751,15 +751,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24368)
+- [`net.altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24367)
 
-  **Форма вызова [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24368):**
+  **Форма вызова [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24367):**
 
   ```lm2
   net.lwip\altcp_tls_create_config_server(input_cert_count)
   ```
 
-  Источник: [altcp_tls.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-70) · [LMX adapter: net.lm2:24363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24363) · [altcp_tls.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-73) · [LMX adapter: net.lm2:24363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24363)
+  Источник: [altcp_tls.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-70) · [LMX adapter: net.lm2:24362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24362) · [altcp_tls.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-73) · [LMX adapter: net.lm2:24362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6bf686c183d2aad).
 
@@ -767,17 +767,17 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19969)
+- [`net.altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19968)
 
   altcp_tls_config_server_add_privkey_cert)
 
-  **Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19969):**
+  **Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19968):**
 
   ```lm2
   net.lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
-  Источник: [altcp_tls.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-83) · [LMX adapter: net.lm2:19952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19952) · [altcp_tls.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-88) · [LMX adapter: net.lm2:19952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19952)
+  Источник: [altcp_tls.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-83) · [LMX adapter: net.lm2:19951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19951) · [altcp_tls.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-88) · [LMX adapter: net.lm2:19951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39413472d0a59ea1).
 
@@ -785,15 +785,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23663)
+- [`net.altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23662)
 
-  **Форма вызова [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23663):**
+  **Форма вызова [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23662):**
 
   ```lm2
   net.lwip\altcp_tls_init_session(input_dest)
   ```
 
-  Источник: [altcp_tls.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-164) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23652) · [altcp_tls.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-168) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23652)
+  Источник: [altcp_tls.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-164) · [LMX adapter: net.lm2:23651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23651) · [altcp_tls.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-168) · [LMX adapter: net.lm2:23651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0881a614d35461ad).
 
@@ -801,11 +801,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20286)
+- [`net.altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20285)
 
   Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
-  **Форма вызова [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20286):**
+  **Форма вызова [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20285):**
 
   ```lm2
   net.lwip\altcp_tls_new(input_config input_ip_type)
@@ -813,7 +813,7 @@
 
   **Реализация C:** [altcp_alloc.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-61)
 
-  Источник: [altcp_alloc.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-58) · [altcp_tls.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-134) · [LMX adapter: net.lm2:20277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20277)
+  Источник: [altcp_alloc.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-58) · [altcp_tls.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-134) · [LMX adapter: net.lm2:20276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f6dab84e2a4e7cda).
 
@@ -821,11 +821,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26392)
+- [`net.mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26391)
 
   Инициализировать context. Просто подготавливает context к безопасному использованию или освобождению.
 
-  **Форма вызова [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26392):**
+  **Форма вызова [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26391):**
 
   ```lm2
   net.mbedtls\mbedtls_net_init(input_ctx)
@@ -853,7 +853,7 @@
 
   **Реализация C:** [net_sockets.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-148)
 
-  Источник: [net_sockets.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-145) · [net_sockets.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-94) · [LMX adapter: net.lm2:26375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26375)
+  Источник: [net_sockets.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-145) · [net_sockets.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-94) · [LMX adapter: net.lm2:26374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8cd877f4e5b94e37).
 
@@ -872,15 +872,15 @@
 | `conn`, `from` | Conn — TLS-соединение ALTCP; from содержит сохранённую session для возобновления. |
 | `ctx` | Сетевой контекст Mbed TLS, переводимый в блокирующий или неблокирующий режим. |
 
-- [`net.altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20258)
+- [`net.altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20257)
 
-  **Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20258):**
+  **Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20257):**
 
   ```lm2
   net.lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
-  Источник: [altcp_tls.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-75) · [LMX adapter: net.lm2:20239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20239) · [altcp_tls.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-78) · [LMX adapter: net.lm2:20239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20239)
+  Источник: [altcp_tls.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-75) · [LMX adapter: net.lm2:20238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20238) · [altcp_tls.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-78) · [LMX adapter: net.lm2:20238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d6f4dec4153c00cf).
 
@@ -888,15 +888,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20234)
+- [`net.altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20233)
 
-  **Форма вызова [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20234):**
+  **Форма вызова [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20233):**
 
   ```lm2
   net.lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
   ```
 
-  Источник: [altcp_tls.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-104) · [LMX adapter: net.lm2:20226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20226) · [altcp_tls.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-111) · [LMX adapter: net.lm2:20226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20226)
+  Источник: [altcp_tls.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-104) · [LMX adapter: net.lm2:20225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20225) · [altcp_tls.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-111) · [LMX adapter: net.lm2:20225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1eda2fe7a4e9d468).
 
@@ -904,15 +904,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20171)
+- [`net.altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20170)
 
-  **Форма вызова [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20171):**
+  **Форма вызова [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20170):**
 
   ```lm2
   net.lwip\altcp_tls_set_session(input_conn input_from)
   ```
 
-  Источник: [altcp_tls.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-177) · [LMX adapter: net.lm2:20164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20164) · [altcp_tls.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-182) · [LMX adapter: net.lm2:20164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20164)
+  Источник: [altcp_tls.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-177) · [LMX adapter: net.lm2:20163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20163) · [altcp_tls.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-182) · [LMX adapter: net.lm2:20163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7fe033d1045c6b).
 
@@ -920,13 +920,13 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26364)
+- [`net.mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26363)
 
   Установить блокировку socket
 
   **Результат:** 0 в случае успеха или ненулевой error code.
 
-  **Форма вызова [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26364):**
+  **Форма вызова [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26363):**
 
   ```lm2
   net.mbedtls\mbedtls_net_set_block(input_ctx)
@@ -952,7 +952,7 @@
 
   **Реализация C:** [net_sockets.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-425)
 
-  Источник: [net_sockets.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-422) · [net_sockets.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-188) · [LMX adapter: net.lm2:26357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26357)
+  Источник: [net_sockets.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-422) · [net_sockets.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-188) · [LMX adapter: net.lm2:26356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d04b65ac68cfe7e).
 
@@ -960,13 +960,13 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26371)
+- [`net.mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26370)
 
   Установить socket неблокирующим
 
   **Результат:** 0 в случае успеха или ненулевой error code.
 
-  **Форма вызова [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26371):**
+  **Форма вызова [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26370):**
 
   ```lm2
   net.mbedtls\mbedtls_net_set_nonblock(input_ctx)
@@ -974,7 +974,7 @@
 
   **Реализация C:** [net_sockets.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-436)
 
-  Источник: [net_sockets.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-197) · [LMX adapter: net.lm2:26357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26357) · [net_sockets.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-204) · [LMX adapter: net.lm2:26357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26357)
+  Источник: [net_sockets.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-197) · [LMX adapter: net.lm2:26356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26356) · [net_sockets.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-204) · [LMX adapter: net.lm2:26356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7828e60ef93aeca).
 
@@ -995,15 +995,15 @@
 | `rw`, `timeout`, `usec` | Rw выбирает ожидание чтения/записи. Timeout у poll и recv_timeout измеряется в миллисекундах; usec у net_usleep — в микросекундах. |
 | `public_key`, `secret_key` | Выходные объекты пары ключей подписи Cute Net; sign_keygen заполняет оба. |
 
-- [`net.altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23595)
+- [`net.altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23594)
 
-  **Форма вызова [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23595):**
+  **Форма вызова [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23594):**
 
   ```lm2
   net.lwip\altcp_tls_context(input_conn)
   ```
 
-  Источник: [altcp_tls.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-147) · [LMX adapter: net.lm2:23590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23590) · [altcp_tls.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-151) · [LMX adapter: net.lm2:23590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23590)
+  Источник: [altcp_tls.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-147) · [LMX adapter: net.lm2:23589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23589) · [altcp_tls.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-151) · [LMX adapter: net.lm2:23589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d84052a48628292d).
 
@@ -1011,15 +1011,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20272)
+- [`net.altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20271)
 
-  **Форма вызова [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20272):**
+  **Форма вызова [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20271):**
 
   ```lm2
   net.lwip\altcp_tls_wrap(input_config input_inner_pcb)
   ```
 
-  Источник: [altcp_tls.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-129) · [LMX adapter: net.lm2:20263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20263) · [altcp_tls.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-132) · [LMX adapter: net.lm2:20263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20263)
+  Источник: [altcp_tls.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-129) · [LMX adapter: net.lm2:20262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20262) · [altcp_tls.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-132) · [LMX adapter: net.lm2:20262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_feac1cc97b36d2fd).
 
@@ -1043,19 +1043,19 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3831)
+- [`net.cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3830)
 
   Создает криптографически безопасную пару ключей, используемую для облегчения использования token подключения.
 
-  **Форма вызова [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3831):**
+  **Форма вызова [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3830):**
 
   ```lm2
   net.cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
   ```
 
-  **Реализация в заголовке:** [cute_net.h:5402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5402) · [LMX adapter: net.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
+  **Реализация в заголовке:** [cute_net.h:5402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5402) · [LMX adapter: net.lm2:3822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3822)
 
-  Источник: [cute_net.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [LMX adapter: net.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823) · [cute_net.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [LMX adapter: net.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
+  Источник: [cute_net.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [LMX adapter: net.lm2:3822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3822) · [cute_net.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [LMX adapter: net.lm2:3822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_5fd95a1d11d639ca).
 
@@ -1063,7 +1063,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26332)
+- [`net.mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26331)
 
   Принять соединение от удаленного клиента
 
@@ -1071,7 +1071,7 @@
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_ACCEPT_FAILED, или MBEDTLS_ERR_NET_BUFFER_TOO_SMALL, если buf_size слишком мал, MBEDTLS_ERR_SSL_WANT_READ, если для bind_fd установлено значение неблокировки, и метод Accept() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26332):**
+  **Форма вызова [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26331):**
 
   ```lm2
   net.mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
@@ -1079,7 +1079,7 @@
 
   **Реализация C:** [net_sockets.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-315)
 
-  Источник: [net_sockets.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-139) · [LMX adapter: net.lm2:26316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26316) · [net_sockets.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-157) · [LMX adapter: net.lm2:26316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26316)
+  Источник: [net_sockets.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-139) · [LMX adapter: net.lm2:26315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26315) · [net_sockets.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-157) · [LMX adapter: net.lm2:26315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a973079749e50d31).
 
@@ -1087,7 +1087,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26294)
+- [`net.mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26293)
 
   Создайте принимающий socket на порту bind_ip:port в выбранном протоколе. Если bind_ip == NULL, all связаны интерфейсы.
 
@@ -1097,7 +1097,7 @@
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_LISTEN_FAILED
 
-  **Форма вызова [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26294):**
+  **Форма вызова [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26293):**
 
   ```lm2
   net.mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
@@ -1115,7 +1115,7 @@
 
   **Реализация C:** [net_sockets.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-203)
 
-  Источник: [net_sockets.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-200) · [net_sockets.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-119) · [LMX adapter: net.lm2:26281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26281)
+  Источник: [net_sockets.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-200) · [net_sockets.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-119) · [LMX adapter: net.lm2:26280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_debfc513d1a2f0f0).
 
@@ -1123,7 +1123,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26311)
+- [`net.mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26310)
 
   Инициировать соединение с хостом: портом в данном протоколе.
 
@@ -1132,7 +1132,7 @@
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_CONNECT_FAILED
 
-  **Форма вызова [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26311):**
+  **Форма вызова [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26310):**
 
   ```lm2
   net.mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
@@ -1149,7 +1149,7 @@
 
   **Реализация C:** [net_sockets.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-156)
 
-  Источник: [net_sockets.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-153) · [net_sockets.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-102) · [LMX adapter: net.lm2:26298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26298)
+  Источник: [net_sockets.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-153) · [net_sockets.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-102) · [LMX adapter: net.lm2:26297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_42573b1194730912).
 
@@ -1157,14 +1157,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26352)
+- [`net.mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26351)
 
   Проверьте и подождите, пока context будет готов для чтения/записи.
 
   **Результат:** bitmask, состоящая из MBEDTLS_NET_POLL_READ/WRITE
   on, успеха или timeout, или отрицательного кода возврата в противном случае.
 
-  **Форма вызова [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26352):**
+  **Форма вызова [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26351):**
 
   ```lm2
   net.mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
@@ -1194,7 +1194,7 @@
 
   **Реализация C:** [net_sockets.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-451)
 
-  Источник: [net_sockets.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-447) · [net_sockets.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-161) · [LMX adapter: net.lm2:26337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26337)
+  Источник: [net_sockets.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-447) · [net_sockets.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-161) · [LMX adapter: net.lm2:26336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_413f233c225db932).
 
@@ -1202,13 +1202,13 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26255)
+- [`net.mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26254)
 
   Прочитайте не более символов 'len'. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
   **Результат:** количество полученных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_READ указывает, что read() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26255):**
+  **Форма вызова [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26254):**
 
   ```lm2
   net.mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
@@ -1223,7 +1223,7 @@
 
   **Реализация C:** [net_sockets.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-538)
 
-  Источник: [net_sockets.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-535) · [net_sockets.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-216) · [LMX adapter: net.lm2:26243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26243)
+  Источник: [net_sockets.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-535) · [net_sockets.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-216) · [LMX adapter: net.lm2:26242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d512b3e29e5dd99b).
 
@@ -1231,7 +1231,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26276)
+- [`net.mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275)
 
   Прочитайте не более символов 'len', блокируя не более 'timeout' секунд. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
@@ -1240,7 +1240,7 @@
   MBEDTLS_ERR_SSL_WANT_READ, если прерывается сигналом.
   Еще один отрицательный error code (MBEDTLS_ERR_NET_xxx) для других сбоев.
 
-  **Форма вызова [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26276):**
+  **Форма вызова [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275):**
 
   ```lm2
   net.mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
@@ -1259,7 +1259,7 @@
 
   **Реализация C:** [net_sockets.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-579)
 
-  Источник: [net_sockets.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-576) · [net_sockets.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-244) · [LMX adapter: net.lm2:26260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26260)
+  Источник: [net_sockets.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-576) · [net_sockets.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-244) · [LMX adapter: net.lm2:26259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_70a01f87cb518a1c).
 
@@ -1267,13 +1267,13 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26238)
+- [`net.mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26237)
 
   Введите не более символов 'len'. Если ошибок не возникает, возвращается фактическая записанная сумма.
 
   **Результат:** количество отправленных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_WRITE указывает, что write() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26238):**
+  **Форма вызова [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26237):**
 
   ```lm2
   net.mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
@@ -1288,7 +1288,7 @@
 
   **Реализация C:** [net_sockets.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-627)
 
-  Источник: [net_sockets.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-624) · [net_sockets.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-230) · [LMX adapter: net.lm2:26226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26226)
+  Источник: [net_sockets.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-624) · [net_sockets.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-230) · [LMX adapter: net.lm2:26225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5fbedf1fd49f124c).
 
@@ -1296,11 +1296,11 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26402)
+- [`net.mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26401)
 
   Портативный помощник для сна
 
-  **Форма вызова [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26402):**
+  **Форма вызова [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26401):**
 
   ```lm2
   net.mbedtls\mbedtls_net_usleep(input_usec)
@@ -1315,7 +1315,7 @@
 
   **Реализация C:** [net_sockets.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-518)
 
-  Источник: [net_sockets.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-206) · [LMX adapter: net.lm2:26397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26397) · [net_sockets.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-214) · [LMX adapter: net.lm2:26397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26397)
+  Источник: [net_sockets.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-206) · [LMX adapter: net.lm2:26396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26396) · [net_sockets.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-214) · [LMX adapter: net.lm2:26396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_78e24bf05d300383).
 
@@ -1329,15 +1329,15 @@
 
 `conf` — ALT TCP TLS config, `dest` — сохранённая TLS session, `ctx` — Mbed TLS network context. Соответствующая free/close-функция завершает работу выбранного объекта.
 
-- [`net.altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23647)
+- [`net.altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23646)
 
-  **Форма вызова [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23647):**
+  **Форма вызова [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23646):**
 
   ```lm2
   net.lwip\altcp_tls_free_config(input_conf)
   ```
 
-  Источник: [altcp_tls.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-113) · [LMX adapter: net.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23642) · [altcp_tls.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-116) · [LMX adapter: net.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23642)
+  Источник: [altcp_tls.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-113) · [LMX adapter: net.lm2:23641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23641) · [altcp_tls.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-116) · [LMX adapter: net.lm2:23641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d2c8dc56eaa9a276).
 
@@ -1345,15 +1345,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23125)
+- [`net.altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23124)
 
-  **Форма вызова [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23125):**
+  **Форма вызова [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23124):**
 
   ```lm2
   net.lwip\altcp_tls_free_entropy()
   ```
 
-  Источник: [altcp_tls.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-118) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115) · [altcp_tls.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-127) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
+  Источник: [altcp_tls.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-118) · [LMX adapter: net.lm2:23114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23114) · [altcp_tls.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-127) · [LMX adapter: net.lm2:23114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_761a3fc95ad5e325).
 
@@ -1361,15 +1361,15 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23657)
+- [`net.altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23656)
 
-  **Форма вызова [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23657):**
+  **Форма вызова [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23656):**
 
   ```lm2
   net.lwip\altcp_tls_free_session(input_dest)
   ```
 
-  Источник: [altcp_tls.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-184) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23652) · [altcp_tls.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-188) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23652)
+  Источник: [altcp_tls.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-184) · [LMX adapter: net.lm2:23651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23651) · [altcp_tls.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-188) · [LMX adapter: net.lm2:23651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f87be717a1d614d2).
 
@@ -1377,11 +1377,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26380)
+- [`net.mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26379)
 
   Закрывает соединение и освобождает связанные данные
 
-  **Форма вызова [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26380):**
+  **Форма вызова [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26379):**
 
   ```lm2
   net.mbedtls\mbedtls_net_close(input_ctx)
@@ -1398,7 +1398,7 @@
 
   **Реализация C:** [net_sockets.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-668)
 
-  Источник: [net_sockets.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-665) · [net_sockets.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-273) · [LMX adapter: net.lm2:26375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26375)
+  Источник: [net_sockets.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-665) · [net_sockets.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-273) · [LMX adapter: net.lm2:26374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad7d4e7f6446a0bb).
 
@@ -1406,11 +1406,11 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net.mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26386)
+- [`net.mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26385)
 
   Грамотно закройте соединение и освободите связанные данные.
 
-  **Форма вызова [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26386):**
+  **Форма вызова [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26385):**
 
   ```lm2
   net.mbedtls\mbedtls_net_free(input_ctx)
@@ -1440,7 +1440,7 @@
 
   **Реализация C:** [net_sockets.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-682)
 
-  Источник: [net_sockets.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-679) · [net_sockets.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-284) · [LMX adapter: net.lm2:26375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26375)
+  Источник: [net_sockets.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-679) · [net_sockets.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnet_sockets.h&lang=ru#line-284) · [LMX adapter: net.lm2:26374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6007b5bdcced1ee3).
 
@@ -1457,15 +1457,15 @@
 | `conn`, `dest` | Conn — действующее TLS-соединение ALTCP; get_session записывает его session в dest. |
 | `data`, `byte_count` | Random_bytes заполняет data указанным числом случайных байтов. |
 
-- [`net.altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20160)
+- [`net.altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20159)
 
-  **Форма вызова [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20160):**
+  **Форма вызова [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20159):**
 
   ```lm2
   net.lwip\altcp_tls_get_session(input_conn input_dest)
   ```
 
-  Источник: [altcp_tls.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-170) · [LMX adapter: net.lm2:20152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20152) · [altcp_tls.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-175) · [LMX adapter: net.lm2:20152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20152)
+  Источник: [altcp_tls.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-170) · [LMX adapter: net.lm2:20151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20151) · [altcp_tls.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=ru#line-175) · [LMX adapter: net.lm2:20151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b1ba81215c310ac0).
 
@@ -1473,11 +1473,11 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3717)
+- [`net.cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3716)
 
   Заполняет buffer криптографически безопасным способом (т. е. медленным способом).
 
-  **Форма вызова [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3717):**
+  **Форма вызова [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3716):**
 
   ```lm2
   net.cute_net\cn_crypto_random_bytes(input_data input_byte_count)
@@ -1496,9 +1496,9 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке:** [cute_net.h:5396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5396) · [LMX adapter: net.lm2:3710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
+  **Реализация в заголовке:** [cute_net.h:5396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5396) · [LMX adapter: net.lm2:3709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3709)
 
-  Источник: [cute_net.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [LMX adapter: net.lm2:3710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710) · [cute_net.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [LMX adapter: net.lm2:3710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
+  Источник: [cute_net.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [LMX adapter: net.lm2:3709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3709) · [cute_net.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [LMX adapter: net.lm2:3709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_289e8abe792de50c).
 
@@ -1519,9 +1519,9 @@
 | `outData`, `outLimit` | Выходная память и её ёмкость в байтах. Результат compress/decompress сообщает записанную длину. |
 | `commandNumber` | Код команды ENet, размер протокольного представления которой запрашивается. |
 
-- [`net.enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9098)
+- [`net.enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9097)
 
-  **Форма вызова [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9098):**
+  **Форма вызова [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9097):**
 
   ```lm2
   net.enet\enet_crc32(input_arg1 input_arg2)
@@ -1529,7 +1529,7 @@
 
   **Реализация C:** [packet.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=ru#line-138)
 
-  Источник: [enet.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-565) · [LMX adapter: net.lm2:9091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9091) · [packet.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=ru#line-138)
+  Источник: [enet.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-565) · [LMX adapter: net.lm2:9090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9090) · [packet.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=ru#line-138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b3a8b3aa63ccd350).
 
@@ -1537,9 +1537,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8450)
+- [`net.enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8449)
 
-  **Форма вызова [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8450):**
+  **Форма вызова [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8449):**
 
   ```lm2
   net.enet\enet_protocol_command_size(input_arg1)
@@ -1559,7 +1559,7 @@
 
   **Реализация C:** [protocol.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=ru#line-30)
 
-  Источник: [enet.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-609) · [LMX adapter: net.lm2:8445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8445) · [protocol.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=ru#line-30)
+  Источник: [enet.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-609) · [LMX adapter: net.lm2:8444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8444) · [protocol.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=ru#line-30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b5516530af5164eb).
 
@@ -1567,9 +1567,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9021)
+- [`net.enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9020)
 
-  **Форма вызова [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9021):**
+  **Форма вызова [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9020):**
 
   ```lm2
   net.enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1577,7 +1577,7 @@
 
   **Реализация C:** [compress.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-247)
 
-  Источник: [enet.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-606) · [LMX adapter: net.lm2:9006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9006)
+  Источник: [enet.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-606) · [LMX adapter: net.lm2:9005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b2897c3dec76974c).
 
@@ -1585,9 +1585,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9141)
+- [`net.enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9140)
 
-  **Форма вызова [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9141):**
+  **Форма вызова [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9140):**
 
   ```lm2
   net.enet\enet_range_coder_create()
@@ -1595,7 +1595,7 @@
 
   **Реализация C:** [compress.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-49)
 
-  Источник: [enet.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-604) · [LMX adapter: net.lm2:9136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9136)
+  Источник: [enet.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-604) · [LMX adapter: net.lm2:9135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_dec1cb83e989efbe).
 
@@ -1603,9 +1603,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9039)
+- [`net.enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9038)
 
-  **Форма вызова [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9039):**
+  **Форма вызова [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9038):**
 
   ```lm2
   net.enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1613,7 +1613,7 @@
 
   **Реализация C:** [compress.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-499)
 
-  Источник: [enet.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-607) · [LMX adapter: net.lm2:9026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9026) · [compress.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-499)
+  Источник: [enet.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-607) · [LMX adapter: net.lm2:9025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9025) · [compress.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-499)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_4d9398543313e134).
 
@@ -1621,9 +1621,9 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9163)
+- [`net.enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9162)
 
-  **Форма вызова [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9163):**
+  **Форма вызова [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9162):**
 
   ```lm2
   net.enet\enet_range_coder_destroy(input_arg1)
@@ -1631,7 +1631,7 @@
 
   **Реализация C:** [compress.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-59)
 
-  Источник: [enet.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-605) · [LMX adapter: net.lm2:9154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9154) · [compress.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-59)
+  Источник: [enet.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-605) · [LMX adapter: net.lm2:9153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9153) · [compress.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=ru#line-59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b425c33a8661a454).
 

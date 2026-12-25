@@ -548,7 +548,7 @@ pdf и page — созданные PDFGen document и page; label — C string M
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdf)
 label :[]char "Moon\0"
-document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 documents_pdfgen.PDF_BLACK())
 ```
 
 Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.
@@ -568,7 +568,7 @@ Coordinates указывают место; размер font определяе�
 ```lmx
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())
 ```
 
 У обоих концов `y = 40`, поэтому [отрезок](../read.html?doc=html/operators/document-pdf.ru.md&lang=ru#purpose-drawing) горизонтальный. Его длина равна `150 − 50 = 100` пунктам, ровно половине ширины страницы. До каждого бокового края остаётся по 50 пунктов. Параметр `2.0` задаёт толщину линии.

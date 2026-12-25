@@ -60,7 +60,7 @@ ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostNa
 0 on success
 < 0 on failure
 
-**Call shape [`enet_address_get_host`](../net.lm2#L9055):**
+**Call shape [`enet_address_get_host`](../net.lm2#L9054):**
 
 ```lm2
 net.enet\enet_address_get_host(input_address input_hostName input_nameLength)
@@ -68,7 +68,7 @@ net.enet\enet_address_get_host(input_address input_hostName input_nameLength)
 
 **C implementation — source variants:** [unix.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-192) · [win32.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-121)
 
-Source: [enet.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-550) · [LMX adapter: net.lm2:9044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044) · [enet.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-558) · [LMX adapter: net.lm2:9044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044)
+Source: [enet.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-550) · [LMX adapter: net.lm2:9043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9043) · [enet.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-558) · [LMX adapter: net.lm2:9043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9043)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -96,7 +96,7 @@ ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hos
 0 on success
 < 0 on failure
 
-**Call shape [`enet_address_get_host_ip`](../net.lm2#L9064):**
+**Call shape [`enet_address_get_host_ip`](../net.lm2#L9063):**
 
 ```lm2
 net.enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
@@ -104,7 +104,7 @@ net.enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 
 **C implementation — source variants:** [unix.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-172) · [win32.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-105)
 
-Source: [enet.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-540) · [LMX adapter: net.lm2:9044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044) · [enet.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-548) · [LMX adapter: net.lm2:9044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044)
+Source: [enet.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-540) · [LMX adapter: net.lm2:9043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9043) · [enet.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-548) · [LMX adapter: net.lm2:9043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9043)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -131,7 +131,7 @@ ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostNa
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape [`enet_address_set_host`](../net.lm2#L8680):**
+**Call shape [`enet_address_set_host`](../net.lm2#L8679):**
 
 ```lm2
 net.enet\enet_address_set_host(input_address input_hostName)
@@ -139,7 +139,7 @@ net.enet\enet_address_set_host(input_address input_hostName)
 
 **C implementation — source variants:** [unix.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-117) · [win32.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-90)
 
-Source: [enet.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-530) · [LMX adapter: net.lm2:8670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670) · [enet.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-538) · [LMX adapter: net.lm2:8670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670)
+Source: [enet.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-530) · [LMX adapter: net.lm2:8669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8669) · [enet.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-538) · [LMX adapter: net.lm2:8669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8669)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -166,7 +166,7 @@ ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hos
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape [`enet_address_set_host_ip`](../net.lm2#L8689):**
+**Call shape [`enet_address_set_host_ip`](../net.lm2#L8688):**
 
 ```lm2
 net.enet\enet_address_set_host_ip(input_address input_hostName)
@@ -174,7 +174,7 @@ net.enet\enet_address_set_host_ip(input_address input_hostName)
 
 **C implementation — source variants:** [unix.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-104) · [win32.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-64)
 
-Source: [enet.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-520) · [LMX adapter: net.lm2:8670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670) · [enet.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-528) · [LMX adapter: net.lm2:8670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670)
+Source: [enet.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-520) · [LMX adapter: net.lm2:8669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8669) · [enet.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-528) · [LMX adapter: net.lm2:8669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8669)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -197,7 +197,7 @@ ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_crc32`](../net.lm2#L9098):**
+**Call shape [`enet_crc32`](../net.lm2#L9097):**
 
 ```lm2
 net.enet\enet_crc32(input_arg1 input_arg2)
@@ -205,7 +205,7 @@ net.enet\enet_crc32(input_arg1 input_arg2)
 
 **C implementation:** [packet.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-138)
 
-Source: [enet.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-565) · [LMX adapter: net.lm2:9091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9091) · [packet.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-138)
+Source: [enet.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-565) · [LMX adapter: net.lm2:9090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9090) · [packet.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-138)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -225,7 +225,7 @@ ENET_API void enet_deinitialize ( void )
 
 **Native result:** `void`.
 
-**Call shape [`enet_deinitialize`](../net.lm2#L9149):**
+**Call shape [`enet_deinitialize`](../net.lm2#L9148):**
 
 ```lm2
 net.enet\enet_deinitialize()
@@ -233,7 +233,7 @@ net.enet\enet_deinitialize()
 
 **C implementation — source variants:** [unix.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-73) · [win32.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-38)
 
-Source: [enet.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-470) · [LMX adapter: net.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9144) · [enet.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-474) · [LMX adapter: net.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9144)
+Source: [enet.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-470) · [LMX adapter: net.lm2:9143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9143) · [enet.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-474) · [LMX adapter: net.lm2:9143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9143)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -253,7 +253,7 @@ extern void enet_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_free`](../net.lm2#L9158):**
+**Call shape [`enet_free`](../net.lm2#L9157):**
 
 ```lm2
 net.enet\enet_free(input_arg1)
@@ -261,7 +261,7 @@ net.enet\enet_free(input_arg1)
 
 **C implementation:** [callbacks.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-49)
 
-Source: [callbacks.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-22) · [LMX adapter: net.lm2:9154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9154) · [callbacks.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-49)
+Source: [callbacks.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-22) · [LMX adapter: net.lm2:9153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9153) · [callbacks.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-49)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -285,7 +285,7 @@ ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_bandwidth_limit`](../net.lm2#L8703):**
+**Call shape [`enet_host_bandwidth_limit`](../net.lm2#L8702):**
 
 ```lm2
 net.enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
@@ -293,7 +293,7 @@ net.enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [host.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-331)
 
-Source: [host.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-323) · [enet.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-577) · [LMX adapter: net.lm2:8694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8694)
+Source: [host.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-323) · [enet.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-577) · [LMX adapter: net.lm2:8693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8693)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -313,7 +313,7 @@ extern void enet_host_bandwidth_throttle ( ENetHost * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L9183):**
+**Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L9182):**
 
 ```lm2
 net.enet\enet_host_bandwidth_throttle(input_arg1)
@@ -321,7 +321,7 @@ net.enet\enet_host_bandwidth_throttle(input_arg1)
 
 **C implementation:** [host.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-339)
 
-Source: [enet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-578) · [LMX adapter: net.lm2:9178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178) · [host.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-339)
+Source: [enet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-578) · [LMX adapter: net.lm2:9177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9177) · [host.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-339)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -345,7 +345,7 @@ ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_broadcast`](../net.lm2#L8717):**
+**Call shape [`enet_host_broadcast`](../net.lm2#L8716):**
 
 ```lm2
 net.enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
@@ -353,7 +353,7 @@ net.enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [host.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-272)
 
-Source: [host.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-266) · [enet.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-573) · [LMX adapter: net.lm2:8708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8708)
+Source: [host.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-266) · [enet.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-573) · [LMX adapter: net.lm2:8707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8707)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -376,7 +376,7 @@ ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_channel_limit`](../net.lm2#L8792):**
+**Call shape [`enet_host_channel_limit`](../net.lm2#L8791):**
 
 ```lm2
 net.enet\enet_host_channel_limit(input_arg1 input_arg2)
@@ -397,7 +397,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [host.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-311)
 
-Source: [host.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-306) · [enet.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-576) · [LMX adapter: net.lm2:8784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8784)
+Source: [host.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-306) · [enet.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-576) · [LMX adapter: net.lm2:8783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8783)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -424,7 +424,7 @@ ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 0 if no events are available
 < 0 on failure
 
-**Call shape [`enet_host_check_events`](../net.lm2#L8731):**
+**Call shape [`enet_host_check_events`](../net.lm2#L8730):**
 
 ```lm2
 net.enet\enet_host_check_events(input_arg1 input_arg2)
@@ -432,7 +432,7 @@ net.enet\enet_host_check_events(input_arg1 input_arg2)
 
 **C implementation:** [protocol.c:1769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1769)
 
-Source: [protocol.c:1759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1759) · [enet.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-570) · [LMX adapter: net.lm2:8722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8722)
+Source: [protocol.c:1759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1759) · [enet.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-570) · [LMX adapter: net.lm2:8721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8721)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -455,7 +455,7 @@ ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_compress`](../net.lm2#L8779):**
+**Call shape [`enet_host_compress`](../net.lm2#L8778):**
 
 ```lm2
 net.enet\enet_host_compress(input_arg1 input_arg2)
@@ -463,7 +463,7 @@ net.enet\enet_host_compress(input_arg1 input_arg2)
 
 **C implementation:** [host.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-295)
 
-Source: [host.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-290) · [enet.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-574) · [LMX adapter: net.lm2:8772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8772)
+Source: [host.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-290) · [enet.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-574) · [LMX adapter: net.lm2:8771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8771)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -487,7 +487,7 @@ ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L9206):**
+**Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L9205):**
 
 ```lm2
 net.enet\enet_host_compress_with_range_coder(input_host)
@@ -495,7 +495,7 @@ net.enet\enet_host_compress_with_range_coder(input_host)
 
 **C implementation:** [compress.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-638)
 
-Source: [compress.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-633) · [enet.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-575) · [LMX adapter: net.lm2:9199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9199)
+Source: [compress.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-633) · [enet.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-575) · [LMX adapter: net.lm2:9198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9198)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -522,7 +522,7 @@ ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_
 
 **Result:** a peer representing the foreign host on success, NULL on failure
 
-**Call shape [`enet_host_connect`](../net.lm2#L8767):**
+**Call shape [`enet_host_connect`](../net.lm2#L8766):**
 
 ```lm2
 net.enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -530,7 +530,7 @@ net.enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [host.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-184)
 
-Source: [host.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-174) · [enet.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-569) · [LMX adapter: net.lm2:8753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8753)
+Source: [host.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-174) · [enet.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-569) · [LMX adapter: net.lm2:8752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8752)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -558,7 +558,7 @@ ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , e
 
 **Result:** the host on success and NULL on failure
 
-**Call shape [`enet_host_create`](../net.lm2#L9086):**
+**Call shape [`enet_host_create`](../net.lm2#L9085):**
 
 ```lm2
 net.enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -576,7 +576,7 @@ at any given time.
 
 **C implementation:** [host.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-29)
 
-Source: [host.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-13) · [enet.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-567) · [LMX adapter: net.lm2:9069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9069)
+Source: [host.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-13) · [enet.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-567) · [LMX adapter: net.lm2:9068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9068)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -598,7 +598,7 @@ ENET_API void enet_host_destroy ( ENetHost * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_destroy`](../net.lm2#L9189):**
+**Call shape [`enet_host_destroy`](../net.lm2#L9188):**
 
 ```lm2
 net.enet\enet_host_destroy(input_arg1)
@@ -606,7 +606,7 @@ net.enet\enet_host_destroy(input_arg1)
 
 **C implementation:** [host.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-141)
 
-Source: [host.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-137) · [enet.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-568) · [LMX adapter: net.lm2:9178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178)
+Source: [host.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-137) · [enet.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-568) · [LMX adapter: net.lm2:9177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9177)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -628,7 +628,7 @@ ENET_API void enet_host_flush ( ENetHost * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_flush`](../net.lm2#L9195):**
+**Call shape [`enet_host_flush`](../net.lm2#L9194):**
 
 ```lm2
 net.enet\enet_host_flush(input_arg1)
@@ -643,7 +643,7 @@ this function need only be used in circumstances where one wishes to send queued
 
 **C implementation:** [protocol.c:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1752)
 
-Source: [protocol.c:1745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1745) · [enet.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-572) · [LMX adapter: net.lm2:9178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178)
+Source: [protocol.c:1745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1745) · [enet.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-572) · [LMX adapter: net.lm2:9177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9177)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -665,7 +665,7 @@ extern enet_uint32 enet_host_random ( ENetHost * )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_host_random`](../net.lm2#L9174):**
+**Call shape [`enet_host_random`](../net.lm2#L9173):**
 
 ```lm2
 net.enet\enet_host_random(input_arg1)
@@ -673,7 +673,7 @@ net.enet\enet_host_random(input_arg1)
 
 **C implementation:** [host.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-165)
 
-Source: [enet.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-580) · [LMX adapter: net.lm2:9168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9168) · [host.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-165)
+Source: [enet.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-580) · [LMX adapter: net.lm2:9167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9167) · [host.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-165)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -693,7 +693,7 @@ extern enet_uint32 enet_host_random_seed ( void )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_host_random_seed`](../net.lm2#L9117):**
+**Call shape [`enet_host_random_seed`](../net.lm2#L9116):**
 
 ```lm2
 net.enet\enet_host_random_seed()
@@ -701,7 +701,7 @@ net.enet\enet_host_random_seed()
 
 **C implementation — source variants:** [unix.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-78) · [win32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-46)
 
-Source: [enet.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-579) · [LMX adapter: net.lm2:9112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9112)
+Source: [enet.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-579) · [LMX adapter: net.lm2:9111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9111)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -729,7 +729,7 @@ ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
 0 if no event occurred
 < 0 on failure
 
-**Call shape [`enet_host_service`](../net.lm2#L8748):**
+**Call shape [`enet_host_service`](../net.lm2#L8747):**
 
 ```lm2
 net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
@@ -757,7 +757,7 @@ enet_host_service should be called fairly regularly for adequate performance
 
 **C implementation:** [protocol.c:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1794)
 
-Source: [protocol.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1780) · [enet.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-571) · [LMX adapter: net.lm2:8736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8736)
+Source: [protocol.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1780) · [enet.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-571) · [LMX adapter: net.lm2:8735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8735)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -779,7 +779,7 @@ ENET_API int enet_initialize ( void )
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_initialize`](../net.lm2#L9133):**
+**Call shape [`enet_initialize`](../net.lm2#L9132):**
 
 ```lm2
 net.enet\enet_initialize()
@@ -787,7 +787,7 @@ net.enet\enet_initialize()
 
 **C implementation — source variants:** [unix.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-67) · [win32.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-16)
 
-Source: [enet.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-454) · [LMX adapter: net.lm2:9126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9126) · [enet.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-459) · [LMX adapter: net.lm2:9126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9126)
+Source: [enet.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-454) · [LMX adapter: net.lm2:9125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9125) · [enet.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-459) · [LMX adapter: net.lm2:9125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9125)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -812,7 +812,7 @@ ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCa
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_initialize_with_callbacks`](../net.lm2#L8648):**
+**Call shape [`enet_initialize_with_callbacks`](../net.lm2#L8647):**
 
 ```lm2
 net.enet\enet_initialize_with_callbacks(input_version input_inits)
@@ -820,7 +820,7 @@ net.enet\enet_initialize_with_callbacks(input_version input_inits)
 
 **C implementation:** [callbacks.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-11)
 
-Source: [enet.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-461) · [LMX adapter: net.lm2:8636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8636) · [enet.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-468) · [LMX adapter: net.lm2:8636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8636)
+Source: [enet.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-461) · [LMX adapter: net.lm2:8635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8635) · [enet.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-468) · [LMX adapter: net.lm2:8635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8635)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -842,7 +842,7 @@ ENET_API ENetVersion enet_linked_version ( void )
 
 **Result:** the version number
 
-**Call shape [`enet_linked_version`](../net.lm2#L9109):**
+**Call shape [`enet_linked_version`](../net.lm2#L9108):**
 
 ```lm2
 net.enet\enet_linked_version()
@@ -864,7 +864,7 @@ Calling `run` yields a `ENetVersion` value that another method of the same input
 
 **C implementation:** [callbacks.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-32)
 
-Source: [enet.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-476) · [LMX adapter: net.lm2:9102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9102) · [enet.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-480) · [LMX adapter: net.lm2:9102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9102)
+Source: [enet.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-476) · [LMX adapter: net.lm2:9101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9101) · [enet.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-480) · [LMX adapter: net.lm2:9101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9101)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -884,7 +884,7 @@ extern void enet_list_clear ( ENetList * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_list_clear`](../net.lm2#L9224):**
+**Call shape [`enet_list_clear`](../net.lm2#L9223):**
 
 ```lm2
 net.enet\enet_list_clear(input_arg1)
@@ -892,7 +892,7 @@ net.enet\enet_list_clear(input_arg1)
 
 **C implementation:** [list.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-14)
 
-Source: [list.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-23) · [LMX adapter: net.lm2:9220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9220) · [list.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-14)
+Source: [list.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-23) · [LMX adapter: net.lm2:9219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9219) · [list.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-14)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -915,7 +915,7 @@ extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape [`enet_list_insert`](../net.lm2#L8462):**
+**Call shape [`enet_list_insert`](../net.lm2#L8461):**
 
 ```lm2
 net.enet\enet_list_insert(input_arg1 input_arg2)
@@ -923,7 +923,7 @@ net.enet\enet_list_insert(input_arg1 input_arg2)
 
 **C implementation:** [list.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-21)
 
-Source: [list.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-25) · [LMX adapter: net.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8455) · [list.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-21)
+Source: [list.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-25) · [LMX adapter: net.lm2:8454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8454) · [list.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-21)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -947,7 +947,7 @@ extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape [`enet_list_move`](../net.lm2#L8475):**
+**Call shape [`enet_list_move`](../net.lm2#L8474):**
 
 ```lm2
 net.enet\enet_list_move(input_arg1 input_arg2 input_arg3)
@@ -955,7 +955,7 @@ net.enet\enet_list_move(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [list.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-44)
 
-Source: [list.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-27) · [LMX adapter: net.lm2:8467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8467) · [list.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-44)
+Source: [list.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-27) · [LMX adapter: net.lm2:8466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8466) · [list.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-44)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -977,7 +977,7 @@ extern void * enet_list_remove ( ENetListIterator )
 
 **Native result:** `void *`.
 
-**Call shape [`enet_list_remove`](../net.lm2#L8411):**
+**Call shape [`enet_list_remove`](../net.lm2#L8410):**
 
 ```lm2
 net.enet\enet_list_remove(input_arg1)
@@ -985,7 +985,7 @@ net.enet\enet_list_remove(input_arg1)
 
 **C implementation:** [list.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-35)
 
-Source: [list.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-26) · [LMX adapter: net.lm2:8406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8406) · [list.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-35)
+Source: [list.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-26) · [LMX adapter: net.lm2:8405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8405) · [list.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-35)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1007,7 +1007,7 @@ extern size_t enet_list_size ( ENetList * )
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_list_size`](../net.lm2#L9216):**
+**Call shape [`enet_list_size`](../net.lm2#L9215):**
 
 ```lm2
 net.enet\enet_list_size(input_arg1)
@@ -1015,7 +1015,7 @@ net.enet\enet_list_size(input_arg1)
 
 **C implementation:** [list.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62)
 
-Source: [list.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-29) · [LMX adapter: net.lm2:9211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9211) · [list.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62)
+Source: [list.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=en#line-29) · [LMX adapter: net.lm2:9210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9210) · [list.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1037,7 +1037,7 @@ extern void * enet_malloc ( size_t )
 
 **Native result:** `void *`.
 
-**Call shape [`enet_malloc`](../net.lm2#L9291):**
+**Call shape [`enet_malloc`](../net.lm2#L9290):**
 
 ```lm2
 net.enet\enet_malloc(input_arg1)
@@ -1045,7 +1045,7 @@ net.enet\enet_malloc(input_arg1)
 
 **C implementation:** [callbacks.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-38)
 
-Source: [callbacks.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-17) · [LMX adapter: net.lm2:9286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9286) · [callbacks.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-21) · [LMX adapter: net.lm2:9286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9286) · [callbacks.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-17) · [LMX adapter: net.lm2:9286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9286) · [callbacks.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-38)
+Source: [callbacks.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-17) · [LMX adapter: net.lm2:9285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9285) · [callbacks.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-21) · [LMX adapter: net.lm2:9285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9285) · [callbacks.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=en#line-17) · [LMX adapter: net.lm2:9285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9285) · [callbacks.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-38)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1071,7 +1071,7 @@ ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 
 **Result:** the packet on success, NULL on failure
 
-**Call shape [`enet_packet_create`](../net.lm2#L8665):**
+**Call shape [`enet_packet_create`](../net.lm2#L8664):**
 
 ```lm2
 net.enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
@@ -1079,7 +1079,7 @@ net.enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [packet.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-20)
 
-Source: [packet.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-13) · [enet.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-562) · [LMX adapter: net.lm2:8653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8653)
+Source: [packet.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-13) · [enet.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-562) · [LMX adapter: net.lm2:8652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8652)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1097,16 +1097,16 @@ MoreSystemsEnetPacketResize:
     return: int
     run:
         first :[]uchar [1 2 3 4]
-        packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 EnetNative.ENET_PACKET_FLAG_RELIABLE())
-        Standard\assert(packet != 0 && packet\dataLength = 4)
-        Standard\assert(net.enet\enet_packet_resize(packet 6) = 0)
-        Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
+        packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 systems_enet.ENET_PACKET_FLAG_RELIABLE())
+        standard.assert(packet != 0 && packet\dataLength = 4)
+        standard.assert(net.enet\enet_packet_resize(packet 6) = 0)
+        standard.assert(packet\dataLength = 6 && standard.memcmp(packet\data @first[0] 4) = 0)
         packet\data[4] := 5
         packet\data[5] := 6
-        Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
-        Standard\assert(packet\flags & EnetNative.ENET_PACKET_FLAG_RELIABLE())
+        standard.assert(packet\data[0] = 1 && packet\data[5] = 6)
+        standard.assert(packet\flags & systems_enet.ENET_PACKET_FLAG_RELIABLE())
         net.enet\enet_packet_destroy(packet)
-        Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
+        standard.puts("ENet packet: 6 bytes, reliable flag preserved")
         return: 0
 ```
 
@@ -1132,7 +1132,7 @@ ENET_API void enet_packet_destroy ( ENetPacket * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_packet_destroy`](../net.lm2#L9234):**
+**Call shape [`enet_packet_destroy`](../net.lm2#L9233):**
 
 ```lm2
 net.enet\enet_packet_destroy(input_arg1)
@@ -1140,7 +1140,7 @@ net.enet\enet_packet_destroy(input_arg1)
 
 **C implementation:** [packet.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-57)
 
-Source: [packet.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-53) · [enet.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-563) · [LMX adapter: net.lm2:9229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9229)
+Source: [packet.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-53) · [enet.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-563) · [LMX adapter: net.lm2:9228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9228)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1165,7 +1165,7 @@ ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_packet_resize`](../net.lm2#L8806):**
+**Call shape [`enet_packet_resize`](../net.lm2#L8805):**
 
 ```lm2
 net.enet\enet_packet_resize(input_arg1 input_arg2)
@@ -1186,7 +1186,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [packet.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-77)
 
-Source: [packet.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-70) · [enet.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-564) · [LMX adapter: net.lm2:8797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8797)
+Source: [packet.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-70) · [enet.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-564) · [LMX adapter: net.lm2:8796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8796)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1209,7 +1209,7 @@ ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect`](../net.lm2#L8831):**
+**Call shape [`enet_peer_disconnect`](../net.lm2#L8830):**
 
 ```lm2
 net.enet\enet_peer_disconnect(input_arg1 input_arg2)
@@ -1217,7 +1217,7 @@ net.enet\enet_peer_disconnect(input_arg1 input_arg2)
 
 **C implementation:** [peer.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-538)
 
-Source: [peer.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-531) · [enet.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-588) · [LMX adapter: net.lm2:8823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+Source: [peer.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-531) · [enet.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-588) · [LMX adapter: net.lm2:8822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8822)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1240,7 +1240,7 @@ ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect_later`](../net.lm2#L8839):**
+**Call shape [`enet_peer_disconnect_later`](../net.lm2#L8838):**
 
 ```lm2
 net.enet\enet_peer_disconnect_later(input_arg1 input_arg2)
@@ -1248,7 +1248,7 @@ net.enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 
 **C implementation:** [peer.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-592)
 
-Source: [peer.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-585) · [enet.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-590) · [LMX adapter: net.lm2:8823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+Source: [peer.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-585) · [enet.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-590) · [LMX adapter: net.lm2:8822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8822)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1271,7 +1271,7 @@ ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect_now`](../net.lm2#L8848):**
+**Call shape [`enet_peer_disconnect_now`](../net.lm2#L8847):**
 
 ```lm2
 net.enet\enet_peer_disconnect_now(input_arg1 input_arg2)
@@ -1279,7 +1279,7 @@ net.enet\enet_peer_disconnect_now(input_arg1 input_arg2)
 
 **C implementation:** [peer.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-507)
 
-Source: [peer.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-499) · [enet.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-589) · [LMX adapter: net.lm2:8823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+Source: [peer.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-499) · [enet.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-589) · [LMX adapter: net.lm2:8822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8822)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1301,7 +1301,7 @@ extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetCha
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L8909):**
+**Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L8908):**
 
 ```lm2
 net.enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1309,7 +1309,7 @@ net.enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 inp
 
 **C implementation:** [peer.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-808)
 
-Source: [enet.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-600) · [LMX adapter: net.lm2:8900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8900) · [peer.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-808)
+Source: [enet.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-600) · [LMX adapter: net.lm2:8899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8899) · [peer.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-808)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1331,7 +1331,7 @@ extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetC
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L8917):**
+**Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L8916):**
 
 ```lm2
 net.enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1339,7 +1339,7 @@ net.enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 i
 
 **C implementation:** [peer.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-725)
 
-Source: [enet.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-599) · [LMX adapter: net.lm2:8900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8900) · [peer.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-725)
+Source: [enet.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-599) · [LMX adapter: net.lm2:8899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8899) · [peer.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-725)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1361,7 +1361,7 @@ extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L9245):**
+**Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L9244):**
 
 ```lm2
 net.enet\enet_peer_has_outgoing_commands(input_arg1)
@@ -1369,7 +1369,7 @@ net.enet\enet_peer_has_outgoing_commands(input_arg1)
 
 **C implementation:** [peer.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-575)
 
-Source: [enet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-594) · [LMX adapter: net.lm2:9239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9239) · [peer.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-575)
+Source: [enet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-594) · [LMX adapter: net.lm2:9238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9238) · [peer.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-575)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1389,7 +1389,7 @@ extern void enet_peer_on_connect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_on_connect`](../net.lm2#L9254):**
+**Call shape [`enet_peer_on_connect`](../net.lm2#L9253):**
 
 ```lm2
 net.enet\enet_peer_on_connect(input_arg1)
@@ -1397,7 +1397,7 @@ net.enet\enet_peer_on_connect(input_arg1)
 
 **C implementation:** [peer.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-353)
 
-Source: [enet.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-601) · [LMX adapter: net.lm2:9249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249) · [peer.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-353)
+Source: [enet.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-601) · [LMX adapter: net.lm2:9248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9248) · [peer.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-353)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1417,7 +1417,7 @@ extern void enet_peer_on_disconnect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_on_disconnect`](../net.lm2#L9260):**
+**Call shape [`enet_peer_on_disconnect`](../net.lm2#L9259):**
 
 ```lm2
 net.enet\enet_peer_on_disconnect(input_arg1)
@@ -1425,7 +1425,7 @@ net.enet\enet_peer_on_disconnect(input_arg1)
 
 **C implementation:** [peer.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-365)
 
-Source: [enet.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-602) · [LMX adapter: net.lm2:9249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249) · [peer.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-365)
+Source: [enet.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-602) · [LMX adapter: net.lm2:9248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9248) · [peer.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-365)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1447,7 +1447,7 @@ ENET_API void enet_peer_ping ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_ping`](../net.lm2#L9268):**
+**Call shape [`enet_peer_ping`](../net.lm2#L9267):**
 
 ```lm2
 net.enet\enet_peer_ping(input_arg1)
@@ -1455,7 +1455,7 @@ net.enet\enet_peer_ping(input_arg1)
 
 **C implementation:** [peer.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-446)
 
-Source: [peer.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-438) · [enet.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-584) · [LMX adapter: net.lm2:9249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+Source: [peer.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-438) · [enet.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-584) · [LMX adapter: net.lm2:9248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9248)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1478,7 +1478,7 @@ ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_ping_interval`](../net.lm2#L8855):**
+**Call shape [`enet_peer_ping_interval`](../net.lm2#L8854):**
 
 ```lm2
 net.enet\enet_peer_ping_interval(input_arg1 input_arg2)
@@ -1495,7 +1495,7 @@ responsiveness during traffic spikes.
 
 **C implementation:** [peer.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-469)
 
-Source: [peer.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-459) · [enet.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-585) · [LMX adapter: net.lm2:8823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+Source: [peer.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-459) · [enet.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-585) · [LMX adapter: net.lm2:8822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8822)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1519,7 +1519,7 @@ extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , cons
 
 **Native result:** `ENetAcknowledgement *`.
 
-**Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L8967):**
+**Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L8966):**
 
 ```lm2
 net.enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
@@ -1527,7 +1527,7 @@ net.enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [peer.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-605)
 
-Source: [enet.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-598) · [LMX adapter: net.lm2:8956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8956) · [peer.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-605)
+Source: [enet.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-598) · [LMX adapter: net.lm2:8955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8955) · [peer.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-605)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1554,7 +1554,7 @@ extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , con
 
 **Native result:** `ENetIncomingCommand *`.
 
-**Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L8951):**
+**Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L8950):**
 
 ```lm2
 net.enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1562,7 +1562,7 @@ net.enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [peer.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-847)
 
-Source: [enet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-597) · [LMX adapter: net.lm2:8935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8935) · [peer.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-847)
+Source: [enet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-597) · [LMX adapter: net.lm2:8934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8934) · [peer.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-847)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1588,7 +1588,7 @@ extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , con
 
 **Native result:** `ENetOutgoingCommand *`.
 
-**Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L8987):**
+**Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L8986):**
 
 ```lm2
 net.enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1596,7 +1596,7 @@ net.enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [peer.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-706)
 
-Source: [enet.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-596) · [LMX adapter: net.lm2:8972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8972) · [peer.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-706)
+Source: [enet.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-596) · [LMX adapter: net.lm2:8971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8971) · [peer.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-706)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1621,7 +1621,7 @@ ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 
 **Result:** a pointer to the packet, or NULL if there are no available incoming queued packets
 
-**Call shape [`enet_peer_receive`](../net.lm2#L9001):**
+**Call shape [`enet_peer_receive`](../net.lm2#L9000):**
 
 ```lm2
 net.enet\enet_peer_receive(input_arg1 input_channelID)
@@ -1641,7 +1641,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [peer.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-230)
 
-Source: [peer.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-224) · [enet.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-583) · [LMX adapter: net.lm2:8992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8992)
+Source: [peer.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-224) · [enet.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-583) · [LMX adapter: net.lm2:8991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8991)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1663,7 +1663,7 @@ ENET_API void enet_peer_reset ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_reset`](../net.lm2#L9275):**
+**Call shape [`enet_peer_reset`](../net.lm2#L9274):**
 
 ```lm2
 net.enet\enet_peer_reset(input_arg1)
@@ -1671,7 +1671,7 @@ net.enet\enet_peer_reset(input_arg1)
 
 **C implementation:** [peer.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-382)
 
-Source: [peer.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-376) · [enet.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-587) · [LMX adapter: net.lm2:9249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+Source: [peer.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-376) · [enet.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-587) · [LMX adapter: net.lm2:9248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9248)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1691,7 +1691,7 @@ extern void enet_peer_reset_queues ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_reset_queues`](../net.lm2#L9281):**
+**Call shape [`enet_peer_reset_queues`](../net.lm2#L9280):**
 
 ```lm2
 net.enet\enet_peer_reset_queues(input_arg1)
@@ -1699,7 +1699,7 @@ net.enet\enet_peer_reset_queues(input_arg1)
 
 **C implementation:** [peer.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-316)
 
-Source: [enet.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-593) · [LMX adapter: net.lm2:9249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249) · [peer.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-316)
+Source: [enet.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-593) · [LMX adapter: net.lm2:9248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9248) · [peer.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-316)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1726,7 +1726,7 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 **Result:** 0 on success
 < 0 on failure
 
-**Call shape [`enet_peer_send`](../net.lm2#L8895):**
+**Call shape [`enet_peer_send`](../net.lm2#L8894):**
 
 ```lm2
 net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
@@ -1758,7 +1758,7 @@ the packet and thus incremented the referenceCount.
 
 **C implementation:** [peer.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-107)
 
-Source: [peer.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-92) · [enet.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-582) · [LMX adapter: net.lm2:8884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8884)
+Source: [peer.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-92) · [enet.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-582) · [LMX adapter: net.lm2:8883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8883)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1779,7 +1779,7 @@ extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand 
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L8930):**
+**Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L8929):**
 
 ```lm2
 net.enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
@@ -1787,7 +1787,7 @@ net.enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
 
 **C implementation:** [peer.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-637)
 
-Source: [enet.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-595) · [LMX adapter: net.lm2:8922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8922) · [peer.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-637)
+Source: [enet.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-595) · [LMX adapter: net.lm2:8921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8921) · [peer.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-637)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1810,7 +1810,7 @@ extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape [`enet_peer_throttle`](../net.lm2#L8819):**
+**Call shape [`enet_peer_throttle`](../net.lm2#L8818):**
 
 ```lm2
 net.enet\enet_peer_throttle(input_arg1 input_arg2)
@@ -1818,7 +1818,7 @@ net.enet\enet_peer_throttle(input_arg1 input_arg2)
 
 **C implementation:** [peer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-62)
 
-Source: [enet.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-592) · [LMX adapter: net.lm2:8811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8811) · [peer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-62)
+Source: [enet.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-592) · [LMX adapter: net.lm2:8810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8810) · [peer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-62)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1843,7 +1843,7 @@ ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uin
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_throttle_configure`](../net.lm2#L8870):**
+**Call shape [`enet_peer_throttle_configure`](../net.lm2#L8869):**
 
 ```lm2
 net.enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1883,7 +1883,7 @@ the best of conditions.
 
 **C implementation:** [peer.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-43)
 
-Source: [peer.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-13) · [enet.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-591) · [LMX adapter: net.lm2:8860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8860)
+Source: [peer.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-13) · [enet.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-591) · [LMX adapter: net.lm2:8859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8859)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1908,7 +1908,7 @@ ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_timeout`](../net.lm2#L8879):**
+**Call shape [`enet_peer_timeout`](../net.lm2#L8878):**
 
 ```lm2
 net.enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1930,7 +1930,7 @@ of the current timeout limit value.
 
 **C implementation:** [peer.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-492)
 
-Source: [peer.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-474) · [enet.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-586) · [LMX adapter: net.lm2:8860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8860)
+Source: [peer.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-474) · [enet.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-586) · [LMX adapter: net.lm2:8859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8859)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1952,7 +1952,7 @@ extern size_t enet_protocol_command_size ( enet_uint8 )
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_protocol_command_size`](../net.lm2#L8450):**
+**Call shape [`enet_protocol_command_size`](../net.lm2#L8449):**
 
 ```lm2
 net.enet\enet_protocol_command_size(input_arg1)
@@ -1972,7 +1972,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [protocol.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-30)
 
-Source: [enet.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-609) · [LMX adapter: net.lm2:8445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8445) · [protocol.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-30)
+Source: [enet.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-609) · [LMX adapter: net.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8444) · [protocol.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-30)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1999,7 +1999,7 @@ ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_range_coder_compress`](../net.lm2#L9021):**
+**Call shape [`enet_range_coder_compress`](../net.lm2#L9020):**
 
 ```lm2
 net.enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -2007,7 +2007,7 @@ net.enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 **C implementation:** [compress.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-247)
 
-Source: [enet.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-606) · [LMX adapter: net.lm2:9006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9006)
+Source: [enet.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-606) · [LMX adapter: net.lm2:9005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9005)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2027,7 +2027,7 @@ ENET_API void * enet_range_coder_create ( void )
 
 **Native result:** `void *`.
 
-**Call shape [`enet_range_coder_create`](../net.lm2#L9141):**
+**Call shape [`enet_range_coder_create`](../net.lm2#L9140):**
 
 ```lm2
 net.enet\enet_range_coder_create()
@@ -2035,7 +2035,7 @@ net.enet\enet_range_coder_create()
 
 **C implementation:** [compress.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-49)
 
-Source: [enet.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-604) · [LMX adapter: net.lm2:9136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9136)
+Source: [enet.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-604) · [LMX adapter: net.lm2:9135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9135)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2061,7 +2061,7 @@ ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_range_coder_decompress`](../net.lm2#L9039):**
+**Call shape [`enet_range_coder_decompress`](../net.lm2#L9038):**
 
 ```lm2
 net.enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2069,7 +2069,7 @@ net.enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4
 
 **C implementation:** [compress.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-499)
 
-Source: [enet.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-607) · [LMX adapter: net.lm2:9026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9026) · [compress.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-499)
+Source: [enet.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-607) · [LMX adapter: net.lm2:9025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9025) · [compress.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-499)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2089,7 +2089,7 @@ ENET_API void enet_range_coder_destroy ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_range_coder_destroy`](../net.lm2#L9163):**
+**Call shape [`enet_range_coder_destroy`](../net.lm2#L9162):**
 
 ```lm2
 net.enet\enet_range_coder_destroy(input_arg1)
@@ -2097,7 +2097,7 @@ net.enet\enet_range_coder_destroy(input_arg1)
 
 **C implementation:** [compress.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-59)
 
-Source: [enet.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-605) · [LMX adapter: net.lm2:9154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9154) · [compress.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-59)
+Source: [enet.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-605) · [LMX adapter: net.lm2:9153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9153) · [compress.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-59)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2120,7 +2120,7 @@ ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 
 **Native result:** `ENetSocket`.
 
-**Call shape [`enet_socket_accept`](../net.lm2#L8539):**
+**Call shape [`enet_socket_accept`](../net.lm2#L8538):**
 
 ```lm2
 net.enet\enet_socket_accept(input_arg1 input_arg2)
@@ -2128,7 +2128,7 @@ net.enet\enet_socket_accept(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-404) · [win32.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-287)
 
-Source: [enet.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-503) · [LMX adapter: net.lm2:8532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8532) · [unix.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-404)
+Source: [enet.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-503) · [LMX adapter: net.lm2:8531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8531) · [unix.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-404)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2151,7 +2151,7 @@ ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_bind`](../net.lm2#L8594):**
+**Call shape [`enet_socket_bind`](../net.lm2#L8593):**
 
 ```lm2
 net.enet\enet_socket_bind(input_arg1 input_arg2)
@@ -2159,7 +2159,7 @@ net.enet\enet_socket_bind(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-248) · [win32.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-143)
 
-Source: [enet.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-500) · [LMX adapter: net.lm2:8587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8587) · [unix.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-248)
+Source: [enet.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-500) · [LMX adapter: net.lm2:8586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8586) · [unix.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-248)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2182,7 +2182,7 @@ ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_connect`](../net.lm2#L8600):**
+**Call shape [`enet_socket_connect`](../net.lm2#L8599):**
 
 ```lm2
 net.enet\enet_socket_connect(input_arg1 input_arg2)
@@ -2190,7 +2190,7 @@ net.enet\enet_socket_connect(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-385) · [win32.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-268)
 
-Source: [enet.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-504) · [LMX adapter: net.lm2:8587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8587) · [unix.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-385)
+Source: [enet.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-504) · [LMX adapter: net.lm2:8586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8586) · [unix.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-385)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2212,7 +2212,7 @@ ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 
 **Native result:** `ENetSocket`.
 
-**Call shape [`enet_socket_create`](../net.lm2#L8421):**
+**Call shape [`enet_socket_create`](../net.lm2#L8420):**
 
 ```lm2
 net.enet\enet_socket_create(input_arg1)
@@ -2220,7 +2220,7 @@ net.enet\enet_socket_create(input_arg1)
 
 **C implementation — source variants:** [unix.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-294) · [win32.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-189)
 
-Source: [enet.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-496) · [LMX adapter: net.lm2:8416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8416) · [enet.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-499) · [LMX adapter: net.lm2:8416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8416) · [enet.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-496) · [LMX adapter: net.lm2:8416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8416) · [unix.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-294)
+Source: [enet.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-496) · [LMX adapter: net.lm2:8415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8415) · [enet.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-499) · [LMX adapter: net.lm2:8415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8415) · [enet.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-496) · [LMX adapter: net.lm2:8415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8415) · [unix.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-294)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2240,7 +2240,7 @@ ENET_API void enet_socket_destroy ( ENetSocket )
 
 **Native result:** `void`.
 
-**Call shape [`enet_socket_destroy`](../net.lm2#L8430):**
+**Call shape [`enet_socket_destroy`](../net.lm2#L8429):**
 
 ```lm2
 net.enet\enet_socket_destroy(input_arg1)
@@ -2248,7 +2248,7 @@ net.enet\enet_socket_destroy(input_arg1)
 
 **C implementation — source variants:** [unix.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-433) · [win32.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-316)
 
-Source: [enet.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-511) · [LMX adapter: net.lm2:8426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8426) · [unix.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-433)
+Source: [enet.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-511) · [LMX adapter: net.lm2:8425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8425) · [unix.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-433)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2271,7 +2271,7 @@ ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_get_address`](../net.lm2#L8550):**
+**Call shape [`enet_socket_get_address`](../net.lm2#L8549):**
 
 ```lm2
 net.enet\enet_socket_get_address(input_arg1 input_arg2)
@@ -2279,7 +2279,7 @@ net.enet\enet_socket_get_address(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-273) · [win32.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-168)
 
-Source: [enet.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-501) · [LMX adapter: net.lm2:8543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8543) · [unix.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-273)
+Source: [enet.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-501) · [LMX adapter: net.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8542) · [unix.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-273)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2303,7 +2303,7 @@ ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_get_option`](../net.lm2#L8503):**
+**Call shape [`enet_socket_get_option`](../net.lm2#L8502):**
 
 ```lm2
 net.enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
@@ -2311,7 +2311,7 @@ net.enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
 
 **C implementation — source variants:** [unix.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-362) · [win32.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-246)
 
-Source: [enet.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-509) · [LMX adapter: net.lm2:8494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8494) · [unix.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-362)
+Source: [enet.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-509) · [LMX adapter: net.lm2:8493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8493) · [unix.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-362)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2334,7 +2334,7 @@ ENET_API int enet_socket_listen ( ENetSocket , int )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_listen`](../net.lm2#L8527):**
+**Call shape [`enet_socket_listen`](../net.lm2#L8526):**
 
 ```lm2
 net.enet\enet_socket_listen(input_arg1 input_arg2)
@@ -2342,7 +2342,7 @@ net.enet\enet_socket_listen(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-288) · [win32.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-183)
 
-Source: [enet.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-502) · [LMX adapter: net.lm2:8520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8520) · [unix.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-288)
+Source: [enet.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-502) · [LMX adapter: net.lm2:8519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8519) · [unix.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-288)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2367,7 +2367,7 @@ ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , s
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_receive`](../net.lm2#L8567):**
+**Call shape [`enet_socket_receive`](../net.lm2#L8566):**
 
 ```lm2
 net.enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2375,7 +2375,7 @@ net.enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation — source variants:** [unix.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-480) · [win32.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-360)
 
-Source: [enet.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-506) · [LMX adapter: net.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8555) · [unix.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-480)
+Source: [enet.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-506) · [LMX adapter: net.lm2:8554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8554) · [unix.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-480)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2400,7 +2400,7 @@ ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuf
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_send`](../net.lm2#L8617):**
+**Call shape [`enet_socket_send`](../net.lm2#L8616):**
 
 ```lm2
 net.enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2408,7 +2408,7 @@ net.enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation — source variants:** [unix.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-440) · [win32.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-323)
 
-Source: [enet.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-505) · [LMX adapter: net.lm2:8605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8605) · [unix.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-440)
+Source: [enet.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-505) · [LMX adapter: net.lm2:8604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8604) · [unix.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-440)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2432,7 +2432,7 @@ ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_set_option`](../net.lm2#L8489):**
+**Call shape [`enet_socket_set_option`](../net.lm2#L8488):**
 
 ```lm2
 net.enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
@@ -2440,7 +2440,7 @@ net.enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
 
 **C implementation — source variants:** [unix.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-300) · [win32.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-195)
 
-Source: [enet.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-508) · [LMX adapter: net.lm2:8480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8480) · [unix.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-300)
+Source: [enet.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-508) · [LMX adapter: net.lm2:8479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8479) · [unix.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-300)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2463,7 +2463,7 @@ ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_shutdown`](../net.lm2#L8515):**
+**Call shape [`enet_socket_shutdown`](../net.lm2#L8514):**
 
 ```lm2
 net.enet\enet_socket_shutdown(input_arg1 input_arg2)
@@ -2471,7 +2471,7 @@ net.enet\enet_socket_shutdown(input_arg1 input_arg2)
 
 **C implementation — source variants:** [unix.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-427) · [win32.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-310)
 
-Source: [enet.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-510) · [LMX adapter: net.lm2:8508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8508) · [unix.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-427)
+Source: [enet.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-510) · [LMX adapter: net.lm2:8507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8507) · [unix.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-427)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2495,7 +2495,7 @@ ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_wait`](../net.lm2#L8631):**
+**Call shape [`enet_socket_wait`](../net.lm2#L8630):**
 
 ```lm2
 net.enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
@@ -2503,7 +2503,7 @@ net.enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
 
 **C implementation — source variants:** [unix.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-536) · [win32.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-416)
 
-Source: [enet.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-507) · [LMX adapter: net.lm2:8622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8622) · [unix.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-536)
+Source: [enet.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-507) · [LMX adapter: net.lm2:8621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8621) · [unix.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-536)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2528,7 +2528,7 @@ ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSe
 
 **Native result:** `int`.
 
-**Call shape [`enet_socketset_select`](../net.lm2#L8582):**
+**Call shape [`enet_socketset_select`](../net.lm2#L8581):**
 
 ```lm2
 net.enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2536,7 +2536,7 @@ net.enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation — source variants:** [unix.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-525) · [win32.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-405)
 
-Source: [enet.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-512) · [LMX adapter: net.lm2:8572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8572) · [unix.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-525)
+Source: [enet.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-512) · [LMX adapter: net.lm2:8571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8571) · [unix.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-525)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2558,7 +2558,7 @@ ENET_API enet_uint32 enet_time_get ( void )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_time_get`](../net.lm2#L9123):**
+**Call shape [`enet_time_get`](../net.lm2#L9122):**
 
 ```lm2
 net.enet\enet_time_get()
@@ -2580,7 +2580,7 @@ Calling `run` yields a `enet_uint32` value that another method of the same input
 
 **C implementation — source variants:** [unix.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-84) · [win32.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-52)
 
-Source: [enet.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-486) · [LMX adapter: net.lm2:9112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9112) · [enet.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-490) · [LMX adapter: net.lm2:9112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9112)
+Source: [enet.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-486) · [LMX adapter: net.lm2:9111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9111) · [enet.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-490) · [LMX adapter: net.lm2:9111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9111)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2602,7 +2602,7 @@ ENET_API void enet_time_set ( enet_uint32 )
 
 **Native result:** `void`.
 
-**Call shape [`enet_time_set`](../net.lm2#L8440):**
+**Call shape [`enet_time_set`](../net.lm2#L8439):**
 
 ```lm2
 net.enet\enet_time_set(input_arg1)
@@ -2610,6 +2610,6 @@ net.enet\enet_time_set(input_arg1)
 
 **C implementation — source variants:** [unix.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-94) · [win32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-58)
 
-Source: [enet.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-491) · [LMX adapter: net.lm2:8435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8435) · [enet.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-494) · [LMX adapter: net.lm2:8435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8435) · [enet.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-491) · [LMX adapter: net.lm2:8435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8435) · [unix.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-94)
+Source: [enet.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-491) · [LMX adapter: net.lm2:8434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8434) · [enet.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-494) · [LMX adapter: net.lm2:8434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8434) · [enet.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-491) · [LMX adapter: net.lm2:8434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8434) · [unix.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-94)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)

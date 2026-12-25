@@ -107,8 +107,8 @@ Control array хранит координаты двух двумерных то
 spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
 net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
 control :[4]double [0, 0, 4, 8]
-Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())
-Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
+standard.assert(math.spline\ts_bspline_new(2 2 1 base_tinyspline.clampedSpline() @spline 0) = base_tinyspline.success())
+standard.assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = base_tinyspline.success())
 ```
 
 Degree 1 и закреплённые концы дают отрезок от (0, 0) до (4, 8). Здесь подготовлена форма; точку на ней вычислит следующий фрагмент.
@@ -134,9 +134,9 @@ Evaluation, вычисление точки, создаёт результат �
 Используется spline из предыдущего фрагмента; net уже инициализирован для результата вычисления.
 
 ```lmx
-Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
+standard.assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = base_tinyspline.success())
 const: point :@double math.spline\ts_deboornet_result_ptr(@net)
-Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+standard.assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
 math.spline\ts_deboornet_free(@net)
 math.spline\ts_bspline_free(@spline)
 ```
@@ -173,8 +173,8 @@ float:
     duration := 4.0
     fraction := math.linear\smoothstep(0.0 1.0 elapsed / duration)
     position := math.linear\lerp(10.0 30.0 fraction)
-Standard\assert(fraction = 0.15625)
-Standard\assert(position = 13.125)
+standard.assert(fraction = 0.15625)
+standard.assert(position = 13.125)
 ```
 
 Lerp переносит долю 0.15625 на отрезок от 10 до 30 и получает 13.125.

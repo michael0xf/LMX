@@ -9,9 +9,9 @@ LinmathReflection:
             normal := [0.0, 1.0, 0.0]
             reflected := [0.0, 0.0, 0.0]
         math.linear\linmath\vec3_reflect(reflected incoming normal)
-        Standard\assert(reflected[0] = 3.0)
-        Standard\assert(reflected[1] = 4.0)
-        Standard\assert(reflected[2] = 0.0)
-        Standard\assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
-        Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
+        standard.assert(reflected[0] = 3.0)
+        standard.assert(reflected[1] = 4.0)
+        standard.assert(reflected[2] = 0.0)
+        standard.assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
+        standard.puts("reflected velocity = (3, 4, 0); speed = 5")
         return: 0

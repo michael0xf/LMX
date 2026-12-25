@@ -76,7 +76,7 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1919):**
+**Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1918):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -95,7 +95,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-832)
 
-Source: [qrcodegen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-831) · [qrcodegen.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-321) · [LMX adapter: image.lm2:1907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1907) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1907) · [qrcodegen-demo.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-144) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1907)
+Source: [qrcodegen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-831) · [qrcodegen.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-321) · [LMX adapter: image.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1906) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1906) · [qrcodegen-demo.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-144) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1906)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -126,7 +126,7 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_encodeBinary`](../image.lm2#L1958):**
+**Call shape [`qrcodegen_encodeBinary`](../image.lm2#L1957):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -171,7 +171,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-167)
 
-Source: [qrcodegen.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-166) · [qrcodegen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-191) · [LMX adapter: image.lm2:1938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1938) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:1938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1938) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:1938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1938)
+Source: [qrcodegen.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-166) · [qrcodegen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-191) · [LMX adapter: image.lm2:1937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1937) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:1937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1937) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:1937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1937)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -188,25 +188,25 @@ include: "../bindings/extensions/qrcodegen.lm2"
 QrBinaryCapacity:
     return: int
     run:
-        data :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        data :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        code :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
         i :int 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_1() 0) != 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_1() 0) != 0
             return: 1
         i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 4 qrcodegen.qrcodegen_Mask_1() 0) = 0
             return: 1
         if: image.code\qrcodegen_getSize(@code[0]) != 29
             return: 1
         if: image.code\qrcodegen_getModule(@code[0] 28 0) = 0 || image.code\qrcodegen_getModule(@code[0] 27 1) != 0
             return: 1
-        Standard\puts("qr-binary-capacity: ok")
+        standard.puts("qr-binary-capacity: ok")
         return: 0
 ```
 
@@ -258,7 +258,7 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1870):**
+**Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1869):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -299,7 +299,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-196)
 
-Source: [qrcodegen.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-195) · [qrcodegen.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-232) · [LMX adapter: image.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1856) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1856) · [qrcodegen-demo.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-154) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1856)
+Source: [qrcodegen.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-195) · [qrcodegen.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-232) · [LMX adapter: image.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1855) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1855) · [qrcodegen-demo.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-154) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1855)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -331,7 +331,7 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1851):**
+**Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1850):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -376,7 +376,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-204)
 
-Source: [qrcodegen.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-203) · [qrcodegen.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-267) · [LMX adapter: image.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1830) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1830) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1830)
+Source: [qrcodegen.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-203) · [qrcodegen.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-267) · [LMX adapter: image.lm2:1829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1829) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1829) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1829)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -427,7 +427,7 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_encodeText`](../image.lm2#L1825):**
+**Call shape [`qrcodegen_encodeText`](../image.lm2#L1824):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -474,7 +474,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-129)
 
-Source: [qrcodegen.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-128) · [qrcodegen.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-150) · [LMX adapter: image.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1806) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1806) · [qrcodegen-demo.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-64) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1806)
+Source: [qrcodegen.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-128) · [qrcodegen.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-150) · [LMX adapter: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1805) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1805) · [qrcodegen-demo.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-64) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1805)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -492,9 +492,9 @@ QrTextGrid:
     return: int
     run:
         payload :[]char "HELLO WORLD\0"
-        work :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
+        work :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        code :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0
             return: 1
         size :int image.code\qrcodegen_getSize(@code[0])
         if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -512,7 +512,7 @@ QrTextGrid:
             y += 1
         if: dark <= 0 || dark >= size * size
             return: 1
-        Standard\puts("qr-text-grid: ok")
+        standard.puts("qr-text-grid: ok")
         return: 0
 ```
 
@@ -560,7 +560,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_getModule`](../image.lm2#L1886):**
+**Call shape [`qrcodegen_getModule`](../image.lm2#L1885):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -575,7 +575,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-762)
 
-Source: [qrcodegen.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-761) · [qrcodegen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-375) · [LMX adapter: image.lm2:1875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1875) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1875) · [qrcodegen-demo.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-330) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1875)
+Source: [qrcodegen.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-761) · [qrcodegen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-375) · [LMX adapter: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1874) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1874) · [qrcodegen-demo.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-330) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1874)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -619,7 +619,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_getSize`](../image.lm2#L1775):**
+**Call shape [`qrcodegen_getSize`](../image.lm2#L1774):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -647,7 +647,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-752)
 
-Source: [qrcodegen.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-751) · [qrcodegen.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-366) · [LMX adapter: image.lm2:1767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1767) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1767) · [qrcodegen-demo.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-326) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1767)
+Source: [qrcodegen.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-751) · [qrcodegen.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-366) · [LMX adapter: image.lm2:1766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1766) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1766) · [qrcodegen-demo.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-326) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1766)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -671,7 +671,7 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1755):**
+**Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1754):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -686,7 +686,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-821)
 
-Source: [qrcodegen.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-820) · [qrcodegen.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-313) · [LMX adapter: image.lm2:1747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747) · [qrcodegen.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-318) · [LMX adapter: image.lm2:1747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747)
+Source: [qrcodegen.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-820) · [qrcodegen.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-313) · [LMX adapter: image.lm2:1746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1746) · [qrcodegen.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-318) · [LMX adapter: image.lm2:1746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1746)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -710,7 +710,7 @@ bool qrcodegen_isNumeric ( const char * text )
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_isNumeric`](../image.lm2#L1762):**
+**Call shape [`qrcodegen_isNumeric`](../image.lm2#L1761):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -725,7 +725,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810)
 
-Source: [qrcodegen.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-809) · [qrcodegen.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-306) · [LMX adapter: image.lm2:1747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747) · [qrcodegen.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-310) · [LMX adapter: image.lm2:1747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747)
+Source: [qrcodegen.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-809) · [qrcodegen.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-306) · [LMX adapter: image.lm2:1746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1746) · [qrcodegen.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-310) · [LMX adapter: image.lm2:1746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1746)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -770,7 +770,7 @@ if (ok)
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1801):**
+**Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1800):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -785,7 +785,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-925)
 
-Source: [qrcodegen.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-924) · [qrcodegen.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-349) · [LMX adapter: image.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1792) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1792) · [qrcodegen-demo.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-151) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1792)
+Source: [qrcodegen.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-924) · [qrcodegen.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-349) · [LMX adapter: image.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1791) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1791) · [qrcodegen-demo.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-151) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1791)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -831,7 +831,7 @@ free(segBuf1);
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_makeBytes`](../image.lm2#L1902):**
+**Call shape [`qrcodegen_makeBytes`](../image.lm2#L1901):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -846,7 +846,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-876)
 
-Source: [qrcodegen.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-875) · [qrcodegen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-335) · [LMX adapter: image.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1891) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1891) · [qrcodegen-demo.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-200) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1891)
+Source: [qrcodegen.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-875) · [qrcodegen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-335) · [LMX adapter: image.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1890) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1890) · [qrcodegen-demo.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-200) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1890)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -871,7 +871,7 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 
 **Native result:** `struct qrcodegen_Segment`.
 
-**Call shape [`qrcodegen_makeEci`](../image.lm2#L1933):**
+**Call shape [`qrcodegen_makeEci`](../image.lm2#L1932):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -886,7 +886,7 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-959)
 
-Source: [qrcodegen.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-958) · [qrcodegen.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-357) · [LMX adapter: image.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1924) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1924) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1924)
+Source: [qrcodegen.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-958) · [qrcodegen.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-357) · [LMX adapter: image.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1923) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1923) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1923)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -931,7 +931,7 @@ struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t b
 
 The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-**Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1788):**
+**Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1787):**
 
 ```lm2
 image.code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -962,6 +962,6 @@ Public function - see documentation comment in header file.
 
 **C implementation:** [qrcodegen.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-891)
 
-Source: [qrcodegen.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-890) · [qrcodegen.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-343) · [LMX adapter: image.lm2:1780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1780) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1780) · [qrcodegen-demo.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-152) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1780)
+Source: [qrcodegen.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-890) · [qrcodegen.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-343) · [LMX adapter: image.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1779) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1779) · [qrcodegen-demo.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=en#line-152) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1779)
 
 [Explore: How a square barcode stores a message in light and dark cells](../../../../html/read.html?doc=html/reading/barcodes.en.md&lang=en)

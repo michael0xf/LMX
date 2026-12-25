@@ -64,7 +64,7 @@ int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evalu
 
 **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
-**Форма вызова [`lbfgs`](../math.lm2#L36547):**
+**Форма вызова [`lbfgs`](../math.lm2#L36546):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -72,7 +72,7 @@ math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 
 **Реализация C:** [lbfgs.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
 
-Источник: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
+Источник: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [LMX adapter: math.lm2:36515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36515) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [LMX adapter: math.lm2:36515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36515)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -90,17 +90,17 @@ QuadraticMinimum:
     run:
         x :@math.optimize\liblbfgs\lbfgsfloatval_t math.optimize\lbfgs_malloc(2)
         value :math.optimize\liblbfgs\lbfgsfloatval_t
-        Standard\assert(x != 0)
+        standard.assert(x != 0)
         x[0] := 0
         x[1] := 0
         parameters :math.optimize\liblbfgs\lbfgs_parameter_t
         math.optimize\lbfgs_parameter_init(@parameters)
-        status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
-        Standard\assert(status = LbfgsNative.success())
-        Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
-        Standard\assert(value < 1e-12)
+        status :int math.optimize\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)
+        standard.assert(status = knowledge_extra_liblbfgs.success())
+        standard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
+        standard.assert(value < 1e-12)
         math.optimize\lbfgs_free(x)
-        Standard\puts("minimum = (3, -2); objective < 1e-12")
+        standard.puts("minimum = (3, -2); objective < 1e-12")
         return: 0
 ```
 
@@ -126,7 +126,7 @@ void lbfgs_free ( lbfgsfloatval_t * x )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lbfgs_free`](../math.lm2#L36567):**
+**Форма вызова [`lbfgs_free`](../math.lm2#L36566):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_free(input_x)
@@ -134,7 +134,7 @@ math.optimize\liblbfgs\lbfgs_free(input_x)
 
 **Реализация C:** [lbfgs.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
 
-Источник: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
+Источник: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [LMX adapter: math.lm2:36561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36561) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [LMX adapter: math.lm2:36561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36561)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -158,7 +158,7 @@ lbfgsfloatval_t * lbfgs_malloc ( int n )
 
 **Нативный результат:** `lbfgsfloatval_t *`.
 
-**Форма вызова [`lbfgs_malloc`](../math.lm2#L36511):**
+**Форма вызова [`lbfgs_malloc`](../math.lm2#L36510):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -186,7 +186,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
-Источник: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
+Источник: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [LMX adapter: math.lm2:36504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36504) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [LMX adapter: math.lm2:36504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36504)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -208,7 +208,7 @@ void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lbfgs_parameter_init`](../math.lm2#L36557):**
+**Форма вызова [`lbfgs_parameter_init`](../math.lm2#L36556):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -223,7 +223,7 @@ math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
 
 **Реализация C:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 
-Источник: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
+Источник: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [LMX adapter: math.lm2:36551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36551) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [LMX adapter: math.lm2:36551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36551)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -247,7 +247,7 @@ const char * lbfgs_strerror ( int err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`lbfgs_strerror`](../math.lm2#L36501):**
+**Форма вызова [`lbfgs_strerror`](../math.lm2#L36500):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_strerror(input_err)
@@ -255,6 +255,6 @@ math.optimize\liblbfgs\lbfgs_strerror(input_err)
 
 **Реализация C:** [lbfgs.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)
 
-Источник: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
+Источник: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [LMX adapter: math.lm2:36494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36494) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [LMX adapter: math.lm2:36494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36494)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)

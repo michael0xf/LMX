@@ -58,7 +58,7 @@ extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output ,
 
 **Native result:** `bool`.
 
-**Call shape [`jo_read_mp1`](../audio.lm2#L39568):**
+**Call shape [`jo_read_mp1`](../audio.lm2#L39567):**
 
 ```lm2
 audio.jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
@@ -96,7 +96,7 @@ MoreSystemsMp1SilentFrame:
     return: int
     run:
         frame :[136]uchar
-        Standard\memset(@frame[0] 0 136)
+        standard.memset(@frame[0] 0 136)
         frame[0] := 0xff
         frame[1] := 0xff
         frame[2] := 0x40
@@ -105,14 +105,14 @@ MoreSystemsMp1SilentFrame:
             count := 0
             rate := 0
             channels := 0
-        Standard\assert(audio.jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
-        Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
+        standard.assert(audio.jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+        standard.assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
         i :int 0
         while: i < count
-            Standard\assert(pcm[i] = 0)
+            standard.assert(pcm[i] = 0)
             i += 1
-        Standard\free(pcm)
-        Standard\puts("MPEG Layer I: 384 silent stereo samples at 44100 Hz")
+        standard.free(pcm)
+        standard.puts("MPEG Layer I: 384 silent stereo samples at 44100 Hz")
         return: 0
 ```
 

@@ -924,7 +924,9 @@ A method entry matches C parameters to LMX declarations. Find the inputs first, 
 
 When a function writes to a buffer, allocate space first and check the units. An element count equals a byte count only for one-byte elements. Each function specifies how to recognise errors and who releases memory.
 
-A call needs the definitions from `bindings/` and the library itself. Methods with matching inputs and results can share a DATA description. This is why the short path `math.sdl\sqrt` leads to `math.sdl\double\x\sqrt`.
+A call needs the definitions from `bindings/` and the library itself. In `math.sdl\sqrt`, `math` comes from the file name [math.lm2](../docs/core_catalog/bindings/math.lm2). The file declares `sdl` at the top level. The [first dot](LMX_grammar.en.md#field-paths-and-updates) separates the package name from the library name. The path stays the same whether you use `include` or access the kernel package directly.
+
+Methods with matching inputs and results can share a DATA description. The public reference `math.sdl\sqrt` points to the method body at `math.sdl\case\double\x\sqrt`.
 
 The examples below put these rules together. A numeric function may need only a value. Compression also needs a destination for the result.
 

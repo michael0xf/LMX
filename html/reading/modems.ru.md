@@ -425,9 +425,9 @@ eo и decoder_options получены из одного audible profile, сог
 ```lmx
 encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
 decoder :@audio.modem\quiet\quiet_decoder audio.modem\quiet_decoder_create(decoder_options 44100)
-Standard\assert(encoder != 0 && decoder != 0)
+standard.assert(encoder != 0 && decoder != 0)
 audio.modem\quiet_decoder_set_nonblocking(decoder)
-Standard\assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+standard.assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
 audio.modem\quiet_encoder_close(encoder)
 ```
 
@@ -465,8 +465,8 @@ PCM blocks и завершающая тишина уже переданы decode
 ```lmx
 audio.modem\quiet_decoder_flush(decoder)
 message :[16]uint8_t
-Standard\assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
-Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+standard.assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+standard.assert(standard.memcmp(@message[0] "LMX" 3) = 0)
 audio.modem\quiet_decoder_destroy(decoder)
 audio.modem\quiet_encoder_destroy(encoder)
 ```
@@ -498,11 +498,11 @@ audio.modem\quiet_encoder_destroy(encoder)
 Codec настроен на 247 data bytes и 8 parity bytes. Buffers уже выделены для исходного и закодированного блока.
 
 ```lmx
-Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+standard.assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
 encoded[1] := encoded[1] ^ 0x55
 encoded[249] := encoded[249] ^ 0xa3
-Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
-Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+standard.assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+standard.assert(standard.memcmp(@message[0] @restored[0] 247) = 0)
 code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 ```
 

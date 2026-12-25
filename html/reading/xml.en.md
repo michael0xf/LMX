@@ -147,7 +147,7 @@ root is the parsed XML element `<sky><moon name="Io"/></sky>`; child_name is the
 ```lmx
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
 child_name :[]char "moon\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 document.markup\ezxml\ezxml_child(root @child_name[0])
 ```
 
@@ -169,7 +169,7 @@ moon is the non-null child from the previous step; attribute_name is the C strin
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
 child_name :[]char "moon\0"
 attribute_name :[]char "name\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 moon :document.markup\ezxml\ezxml_t document.markup\ezxml_child(root @child_name[0])
 document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 ```
@@ -202,7 +202,7 @@ root is the handle returned by the parser; error checking happens before tree co
 
 ```lmx
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 document.markup\ezxml\ezxml_error(root)
 ```
 

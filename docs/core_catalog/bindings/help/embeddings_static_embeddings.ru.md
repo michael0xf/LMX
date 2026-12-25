@@ -57,7 +57,7 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L221):**
+**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L220):**
 
 ```lm2
 ml.embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -77,7 +77,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-64)
 
-Источник: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [LMX adapter: ml.lm2:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-216)
+Источник: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [LMX adapter: ml.lm2:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-215)
 
 [По теме: Как embeddings и vector search находят похожие слова и объекты](../../../../html/read.html?doc=html/reading/embeddings.ru.md&lang=ru)
 
@@ -106,7 +106,7 @@ lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_tabl
 
 **Нативный результат:** `lmx_embedding_status`.
 
-**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L244):**
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L243):**
 
 ```lm2
 ml.embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -127,7 +127,7 @@ output_count должен быть не меньше table->dimensions; лишн
 
 **Реализация C:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 
-Источник: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [LMX adapter: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [LMX adapter: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226)
+Источник: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [LMX adapter: ml.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-225) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [LMX adapter: ml.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-225)
 
 [По теме: Как embeddings и vector search находят похожие слова и объекты](../../../../html/read.html?doc=html/reading/embeddings.ru.md&lang=ru)
 
@@ -147,17 +147,17 @@ MeanTokenVector:
         values :[4]float [3, 0, 0, 3]
         ids :[2]uint32_t [0, 1]
         # Vocabulary table with two vectors, each containing two coordinates.
-        StaticEmbeddingsNative.Table: table
+        embeddings_static_embeddings.Table: table
         table\values := @values[0]
         table\value_count := 4
         table\vocabulary_size := 2
         table\dimensions := 2
         out :[2]float
-        Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
-        Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-        Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-        Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
-        Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
+        standard.assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())
+        standard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+        standard.assert(math.fabsf(out[1] - out[0]) < 1e-6)
+        standard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+        standard.puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
         return: 0
 ```
 

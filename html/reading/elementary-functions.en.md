@@ -194,8 +194,8 @@ double:
     relativeChange := 1e-12
     logarithmicChange := math.log1p(relativeChange)
     recovered := math.expm1(logarithmicChange)
-Standard\assert(logarithmicChange > 0.0)
-Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
+standard.assert(logarithmicChange > 0.0)
+standard.assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```
 
 The inverse pair log1p/expm1 preserves the small change within the stated tolerance; the comparison checks the recovered increment itself.
@@ -227,7 +227,7 @@ The array [2, −3, 5] represents 2x² − 3x + 5 in descending degree order.
 ```lmx
 coefficients :[3]double [2.0, -3.0, 5.0]
 measurement :double math.polevl(3.0 @coefficients[0] 2)
-Standard\assert(measurement = 14.0)
+standard.assert(measurement = 14.0)
 ```
 
 At x = 3 the result is 18 − 9 + 5 = 14. This simple input also checks the coefficient order.
@@ -264,9 +264,9 @@ axis = (0, 0, 1), direction = (1, 0, 0); turned is allocated to hold the rotated
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
 math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
 math.linear\quat_mul_vec3(turned rotation direction)
-Standard\assert(math.fabs(turned[0]) < 1e-6)
-Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
-Standard\assert(math.fabs(turned[2]) < 1e-6)
+standard.assert(math.fabs(turned[0]) < 1e-6)
+standard.assert(math.fabs(turned[1] - 1.0) < 1e-6)
+standard.assert(math.fabs(turned[2]) < 1e-6)
 ```
 
 The value 1.570796… specifies π/2 radians, or 90°. Together the three checks establish the expected direction (0, 1, 0).

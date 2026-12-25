@@ -54,7 +54,7 @@ struct rtree * rtree_clone ( struct rtree * tr )
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_clone`](../geo.lm2#L4247):**
+**Форма вызова [`rtree_clone`](../geo.lm2#L4246):**
 
 ```lm2
 geo.rtree\rtree_clone(input_tr)
@@ -69,7 +69,7 @@ geo.rtree\rtree_clone(input_tr)
 
 **Реализация C:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-792)
 
-Источник: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-25) · [LMX adapter: geo.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4241) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-28) · [LMX adapter: geo.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4241)
+Источник: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-25) · [LMX adapter: geo.lm2:4240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4240) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-28) · [LMX adapter: geo.lm2:4240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4240)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -93,7 +93,7 @@ size_t rtree_count ( const struct rtree * tr )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`rtree_count`](../geo.lm2#L4236):**
+**Форма вызова [`rtree_count`](../geo.lm2#L4235):**
 
 ```lm2
 geo.rtree\rtree_count(input_tr)
@@ -101,7 +101,7 @@ geo.rtree\rtree_count(input_tr)
 
 **Реализация C:** [rtree.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-627)
 
-Источник: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-77) · [LMX adapter: geo.lm2:4229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4229) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-78) · [LMX adapter: geo.lm2:4229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4229)
+Источник: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-77) · [LMX adapter: geo.lm2:4228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4228) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-78) · [LMX adapter: geo.lm2:4228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4228)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -128,7 +128,7 @@ bool rtree_delete ( struct rtree * tr , const double * min , const double * max 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete`](../geo.lm2#L4163):**
+**Форма вызова [`rtree_delete`](../geo.lm2#L4162):**
 
 ```lm2
 geo.rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -159,7 +159,7 @@ if: flag
 
 **Реализация C:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-778)
 
-Источник: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-80) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-87) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151)
+Источник: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-80) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4150) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-87) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4150)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -188,7 +188,7 @@ bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , con
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4146):**
+**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4145):**
 
 ```lm2
 geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -203,7 +203,7 @@ geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 
 **Реализация C:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-784)
 
-Источник: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-89) · [LMX adapter: geo.lm2:4127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4127) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-95) · [LMX adapter: geo.lm2:4127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4127)
+Источник: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-89) · [LMX adapter: geo.lm2:4126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4126) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-95) · [LMX adapter: geo.lm2:4126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4126)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -225,7 +225,7 @@ void rtree_free ( struct rtree * tr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_free`](../geo.lm2#L4256):**
+**Форма вызова [`rtree_free`](../geo.lm2#L4255):**
 
 ```lm2
 geo.rtree\rtree_free(input_tr)
@@ -233,7 +233,7 @@ geo.rtree\rtree_free(input_tr)
 
 **Реализация C:** [rtree.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-544)
 
-Источник: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-22) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-23) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251)
+Источник: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-22) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4250) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-23) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4250)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -260,7 +260,7 @@ bool rtree_insert ( struct rtree * tr , const double * min , const double * max 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_insert`](../geo.lm2#L4172):**
+**Форма вызова [`rtree_insert`](../geo.lm2#L4171):**
 
 ```lm2
 geo.rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -279,7 +279,7 @@ geo.rtree\rtree_insert(input_tr input_min input_max input_data)
 
 **Реализация C:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-482)
 
-Источник: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-48) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-59) · [LMX adapter: geo.lm2:4151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151)
+Источник: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-48) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4150) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-59) · [LMX adapter: geo.lm2:4150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4150)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -301,7 +301,7 @@ struct rtree * rtree_new ( void )
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new`](../geo.lm2#L4224):**
+**Форма вызова [`rtree_new`](../geo.lm2#L4223):**
 
 ```lm2
 geo.rtree\rtree_new()
@@ -316,7 +316,7 @@ geo.rtree\rtree_new()
 
 **Реализация C:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-470)
 
-Источник: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-11) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-14) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218)
+Источник: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-11) · [LMX adapter: geo.lm2:4217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4217) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-14) · [LMX adapter: geo.lm2:4217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4217)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -341,7 +341,7 @@ struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void 
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4087):**
+**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4086):**
 
 ```lm2
 geo.rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -356,7 +356,7 @@ geo.rtree\rtree_new_with_allocator(input_malloc input_free)
 
 **Реализация C:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-457)
 
-Источник: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-17) · [LMX adapter: geo.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4079) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-20) · [LMX adapter: geo.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4079)
+Источник: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-17) · [LMX adapter: geo.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4078) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-20) · [LMX adapter: geo.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4078)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -378,7 +378,7 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L4262):**
+**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L4261):**
 
 ```lm2
 geo.rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -386,7 +386,7 @@ geo.rtree\rtree_opt_relaxed_atomics(input_tr)
 
 **Реализация C:** [rtree.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-809)
 
-Источник: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-105) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-106) · [LMX adapter: geo.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251)
+Источник: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-105) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4250) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-106) · [LMX adapter: geo.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4250)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -410,7 +410,7 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_rect`](../geo.lm2#L4197):**
+**Форма вызова [`rtree_rect`](../geo.lm2#L4196):**
 
 ```lm2
 geo.rtree\rtree_rect(input_tr input_min input_max)
@@ -418,7 +418,7 @@ geo.rtree\rtree_rect(input_tr input_min input_max)
 
 **Реализация C:** [rtree.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-801)
 
-Источник: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-101) · [LMX adapter: geo.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4189) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-102) · [LMX adapter: geo.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4189)
+Источник: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-101) · [LMX adapter: geo.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4188) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-102) · [LMX adapter: geo.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4188)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -442,7 +442,7 @@ void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_scan`](../geo.lm2#L4122):**
+**Форма вызова [`rtree_scan`](../geo.lm2#L4121):**
 
 ```lm2
 geo.rtree\rtree_scan(input_tr input_iter input_udata)
@@ -457,7 +457,7 @@ geo.rtree\rtree_scan(input_tr input_iter input_udata)
 
 **Реализация C:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-617)
 
-Источник: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-70) · [LMX adapter: geo.lm2:4111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4111) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-73) · [LMX adapter: geo.lm2:4111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4111)
+Источник: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-70) · [LMX adapter: geo.lm2:4110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4110) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-73) · [LMX adapter: geo.lm2:4110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4110)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -483,7 +483,7 @@ void rtree_search ( const struct rtree * tr , const double * min , const double 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_search`](../geo.lm2#L4106):**
+**Форма вызова [`rtree_search`](../geo.lm2#L4105):**
 
 ```lm2
 geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -498,7 +498,7 @@ geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 
 **Реализация C:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-578)
 
-Источник: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-62) · [LMX adapter: geo.lm2:4092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4092) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-66) · [LMX adapter: geo.lm2:4092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4092)
+Источник: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-62) · [LMX adapter: geo.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4091) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-66) · [LMX adapter: geo.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4091)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -515,7 +515,7 @@ RectangleSearch:
     return: int
     run:
         tree :@geo.rtree\struct_rtree geo.rtree_new()
-        Standard\assert(tree != 0)
+        standard.assert(tree != 0)
         [2]double:
             amin := [0, 0]
             amax := [1, 1]
@@ -527,13 +527,13 @@ RectangleSearch:
             first := 7
             second := 9
         result :[2]int [0, 0]
-        Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
-        Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
-        Standard\assert(geo.rtree_count(tree) = 2)
-        geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
-        Standard\assert(result[0] = 1 && result[1] = 7)
+        standard.assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+        standard.assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+        standard.assert(geo.rtree_count(tree) = 2)
+        geo.rtree_search(tree @qmin[0] @qmax[0] geospatial_rtree.collectMatchedIds() @result[0])
+        standard.assert(result[0] = 1 && result[1] = 7)
         geo.rtree_free(tree)
-        Standard\puts("R-tree: 2 objects; query matched ID 7")
+        standard.puts("R-tree: 2 objects; query matched ID 7")
         return: 0
 ```
 
@@ -561,7 +561,7 @@ void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const voi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4214):**
+**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4213):**
 
 ```lm2
 geo.rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -578,7 +578,7 @@ function клонирования должна возвращать true, есл
 
 **Реализация C:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-474)
 
-Источник: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-30) · [LMX adapter: geo.lm2:4202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4202) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-38) · [LMX adapter: geo.lm2:4202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4202)
+Источник: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-30) · [LMX adapter: geo.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4201) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-38) · [LMX adapter: geo.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4201)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -601,7 +601,7 @@ void rtree_set_udata ( struct rtree * tr , void * udata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_udata`](../geo.lm2#L4184):**
+**Форма вызова [`rtree_set_udata`](../geo.lm2#L4183):**
 
 ```lm2
 geo.rtree\rtree_set_udata(input_tr input_udata)
@@ -616,6 +616,6 @@ geo.rtree\rtree_set_udata(input_tr input_udata)
 
 **Реализация C:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-131)
 
-Источник: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-42) · [LMX adapter: geo.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4177) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-46) · [LMX adapter: geo.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4177)
+Источник: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-42) · [LMX adapter: geo.lm2:4176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4176) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-46) · [LMX adapter: geo.lm2:4176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4176)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)

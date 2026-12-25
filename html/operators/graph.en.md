@@ -76,8 +76,12 @@ A structure holds fields. A [path](#base-field-paths) selects a field, and `pare
 | --- | --- |
 | `object\field` | Select a field by name. For single `x :int 5` in `S` use `S\x`; a multi-variable `int:` group retains the type step. |
 | `object\(n)field` | Select zero-based occurrence `n` of `field`. The name immediately follows `)`. |
+| `parts.limit` | Read the top-level field `limit` of the file made available by `include: "parts.lm2"`. |
+| `parts.const\size` | Select `size` from the `const` block in the same file. |
 
-[Paths](../LMX_semantics.en.md#references)
+The included file supplies the name of the structure. If you declare `Parser` in the current source, use `Parser\read` to reach its method. If you declare it at the top level of `parts.lm2`, use `parts.Parser\read` in the source that includes it. The dot separates the file name from the first field. Both paths use `\` to reach the method.
+
+[Example with an included file](../LMX_grammar.en.md#field-paths-and-updates) · [Paths](../LMX_semantics.en.md#references)
 
 <a id="base-graph-composition"></a>
 ### Composition and inspection

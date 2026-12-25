@@ -57,7 +57,7 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi27`](../code.lm2#L169):**
+**Форма вызова [`chainback_viterbi27`](../code.lm2#L168):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -65,7 +65,7 @@ code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 **Реализация C:** [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179)
 
-Источник: [fec_shim.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -90,7 +90,7 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi29`](../code.lm2#L178):**
+**Форма вызова [`chainback_viterbi29`](../code.lm2#L177):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -98,7 +98,7 @@ code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 **Реализация C:** [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203)
 
-Источник: [fec_shim.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -123,7 +123,7 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi39`](../code.lm2#L187):**
+**Форма вызова [`chainback_viterbi39`](../code.lm2#L186):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -131,7 +131,7 @@ code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 **Реализация C:** [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227)
 
-Источник: [fec_shim.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -156,7 +156,7 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi615`](../code.lm2#L196):**
+**Форма вызова [`chainback_viterbi615`](../code.lm2#L195):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -164,7 +164,7 @@ code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 **Реализация C:** [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
-Источник: [fec_shim.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -190,7 +190,7 @@ correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t 
 
 **Нативный результат:** `correct_convolutional *`.
 
-**Форма вызова [`correct_convolutional_create`](../code.lm2#L421):**
+**Форма вызова [`correct_convolutional_create`](../code.lm2#L420):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -205,7 +205,7 @@ code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order 
 
 **Реализация C:** [convolutional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-34)
 
-Источник: [correct.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-36) · [LMX adapter: code.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-409) · [correct.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [LMX adapter: code.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-409)
+Источник: [correct.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-36) · [LMX adapter: code.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-408) · [correct.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [LMX adapter: code.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-408)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -232,7 +232,7 @@ ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_decode`](../code.lm2#L218):**
+**Форма вызова [`correct_convolutional_decode`](../code.lm2#L217):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -254,7 +254,7 @@ num_encoded_bits должен содержать длину, закодиров�
 
 **Реализация C:** [decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-294)
 
-Источник: [decode.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-292) · [correct.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-76) · [LMX adapter: code.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-201) · [correct.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-99) · [LMX adapter: code.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-201)
+Источник: [decode.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-292) · [correct.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-76) · [LMX adapter: code.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-200) · [correct.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-99) · [LMX adapter: code.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-200)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -281,7 +281,7 @@ ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L259):**
+**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L258):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -301,7 +301,7 @@ num_encoded_bits должен содержать длину, закодиров�
 
 **Реализация C:** [decode.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-309)
 
-Источник: [correct.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-102) · [LMX adapter: code.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-242) · [correct.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [LMX adapter: code.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-242)
+Источник: [correct.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-102) · [LMX adapter: code.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-241) · [correct.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [LMX adapter: code.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-241)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -323,7 +323,7 @@ void correct_convolutional_destroy ( correct_convolutional * conv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`correct_convolutional_destroy`](../code.lm2#L498):**
+**Форма вызова [`correct_convolutional_destroy`](../code.lm2#L497):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -331,7 +331,7 @@ code.channel\libcorrect\correct_convolutional_destroy(input_conv)
 
 **Реализация C:** [convolutional.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-56)
 
-Источник: [correct.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-47) · [LMX adapter: code.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-491) · [correct.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [LMX adapter: code.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-491)
+Источник: [correct.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-47) · [LMX adapter: code.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-490) · [correct.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [LMX adapter: code.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-490)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -358,7 +358,7 @@ size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_encode`](../code.lm2#L237):**
+**Форма вызова [`correct_convolutional_encode`](../code.lm2#L236):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -377,7 +377,7 @@ code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_
 
 **Реализация C:** [encode.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-14)
 
-Источник: [encode.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-9) · [correct.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-62) · [LMX adapter: code.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-222) · [correct.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-73) · [LMX adapter: code.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-222)
+Источник: [encode.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-9) · [correct.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-62) · [LMX adapter: code.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-221) · [correct.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-73) · [LMX adapter: code.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-221)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -402,7 +402,7 @@ size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_encode_len`](../code.lm2#L275):**
+**Форма вызова [`correct_convolutional_encode_len`](../code.lm2#L274):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -422,7 +422,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-3)
 
-Источник: [correct.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-53) · [LMX adapter: code.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-264) · [correct.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [LMX adapter: code.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-264)
+Источник: [correct.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-53) · [LMX adapter: code.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-263) · [correct.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [LMX adapter: code.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-263)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -448,13 +448,13 @@ correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , siz
 
 **Нативный результат:** `correct_convolutional_sse *`.
 
-**Форма вызова [`correct_convolutional_sse_create`](../code.lm2#L436):**
+**Форма вызова [`correct_convolutional_sse_create`](../code.lm2#L435):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
 ```
 
-Источник: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425)
+Источник: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [LMX adapter: code.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-424) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [LMX adapter: code.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-424)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -479,13 +479,13 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_sse_decode`](../code.lm2#L293):**
+**Форма вызова [`correct_convolutional_sse_decode`](../code.lm2#L292):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Источник: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [LMX adapter: code.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-280)
+Источник: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [LMX adapter: code.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-279)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -510,13 +510,13 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_sse_decode_soft`](../code.lm2#L328):**
+**Форма вызова [`correct_convolutional_sse_decode_soft`](../code.lm2#L327):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Источник: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [LMX adapter: code.lm2:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-314)
+Источник: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [LMX adapter: code.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-313)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -536,13 +536,13 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`correct_convolutional_sse_destroy`](../code.lm2#L508):**
+**Форма вызова [`correct_convolutional_sse_destroy`](../code.lm2#L507):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 ```
 
-Источник: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [LMX adapter: code.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-503)
+Источник: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [LMX adapter: code.lm2:502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-502)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -567,13 +567,13 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_sse_encode`](../code.lm2#L309):**
+**Форма вызова [`correct_convolutional_sse_encode`](../code.lm2#L308):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
-Источник: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [LMX adapter: code.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-297)
+Источник: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [LMX adapter: code.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-296)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -596,13 +596,13 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_sse_encode_len`](../code.lm2#L341):**
+**Форма вызова [`correct_convolutional_sse_encode_len`](../code.lm2#L340):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
 ```
 
-Источник: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [LMX adapter: code.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-333)
+Источник: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [LMX adapter: code.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-332)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -629,7 +629,7 @@ correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomi
 
 **Нативный результат:** `correct_reed_solomon *`.
 
-**Форма вызова [`correct_reed_solomon_create`](../code.lm2#L453):**
+**Форма вызова [`correct_reed_solomon_create`](../code.lm2#L452):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -646,7 +646,7 @@ primitive_polynomial должно быть одним из заданных зн
 
 **Реализация C:** [reed-solomon.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-14)
 
-Источник: [correct.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-183) · [LMX adapter: code.lm2:441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-441) · [correct.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [LMX adapter: code.lm2:441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-441)
+Источник: [correct.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-183) · [LMX adapter: code.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-440) · [correct.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [LMX adapter: code.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-440)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -670,15 +670,15 @@ MoreSystemsReedSolomonRepair:
             i += 1
         encoded :[255]uchar
         restored :[247]uchar
-        codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative.correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
-        Standard\assert(codec != 0)
-        Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+        codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(channel_codes_libcorrect.correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+        standard.assert(codec != 0)
+        standard.assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
         encoded[1] := encoded[1] ^ 0x55
         encoded[249] := encoded[249] ^ 0xa3
-        Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
-        Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+        standard.assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+        standard.assert(standard.memcmp(@message[0] @restored[0] 247) = 0)
         code.channel\libcorrect\correct_reed_solomon_destroy(codec)
-        Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
+        standard.puts("Reed-Solomon: 2 corrupted bytes repaired")
         return: 0
 ```
 
@@ -709,7 +709,7 @@ ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t 
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_decode`](../code.lm2#L385):**
+**Форма вызова [`correct_reed_solomon_decode`](../code.lm2#L384):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -746,7 +746,7 @@ msg должно быть достаточно длинным, чтобы сод
 
 **Реализация C:** [decode.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-299)
 
-Источник: [correct.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-220) · [LMX adapter: code.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-371) · [correct.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [LMX adapter: code.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-371)
+Источник: [correct.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-220) · [LMX adapter: code.lm2:370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-370) · [correct.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [LMX adapter: code.lm2:370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-370)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -775,7 +775,7 @@ ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , 
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L366):**
+**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L365):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -799,7 +799,7 @@ msg должно быть достаточно длинным, чтобы сод
 
 **Реализация C:** [decode.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-381)
 
-Источник: [correct.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-238) · [LMX adapter: code.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-346) · [correct.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [LMX adapter: code.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-346)
+Источник: [correct.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-238) · [LMX adapter: code.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-345) · [correct.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [LMX adapter: code.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-345)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -821,7 +821,7 @@ void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`correct_reed_solomon_destroy`](../code.lm2#L520):**
+**Форма вызова [`correct_reed_solomon_destroy`](../code.lm2#L519):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -842,7 +842,7 @@ if: releasePending
 
 **Реализация C:** [reed-solomon.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-37)
 
-Источник: [correct.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-270) · [LMX adapter: code.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-513) · [correct.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [LMX adapter: code.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-513)
+Источник: [correct.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-270) · [LMX adapter: code.lm2:512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-512) · [correct.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [LMX adapter: code.lm2:512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-512)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -869,7 +869,7 @@ ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t 
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L404):**
+**Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L403):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -888,7 +888,7 @@ code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg
 
 **Реализация C:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=ru#line-3)
 
-Источник: [correct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-203) · [LMX adapter: code.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-389) · [correct.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [LMX adapter: code.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-389)
+Источник: [correct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-203) · [LMX adapter: code.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-388) · [correct.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [LMX adapter: code.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-388)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -912,7 +912,7 @@ void * create_viterbi27 ( int num_decoded_bits )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi27`](../code.lm2#L17):**
+**Форма вызова [`create_viterbi27`](../code.lm2#L16):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -939,7 +939,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [fec_shim.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-162)
 
-Источник: [fec_shim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-161) · [fec_shim.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-39) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-11) · [fec_shim.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-40) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-11)
+Источник: [fec_shim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-161) · [fec_shim.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-39) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-10) · [fec_shim.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-40) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-10)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -963,7 +963,7 @@ void * create_viterbi29 ( int num_decoded_bits )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi29`](../code.lm2#L23):**
+**Форма вызова [`create_viterbi29`](../code.lm2#L22):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -971,7 +971,7 @@ code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 
 **Реализация C:** [fec_shim.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-186)
 
-Источник: [fec_shim.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-185) · [fec_shim.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-11)
+Источник: [fec_shim.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-185) · [fec_shim.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-10)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -995,7 +995,7 @@ void * create_viterbi39 ( int num_decoded_bits )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi39`](../code.lm2#L29):**
+**Форма вызова [`create_viterbi39`](../code.lm2#L28):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -1003,7 +1003,7 @@ code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 
 **Реализация C:** [fec_shim.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-210)
 
-Источник: [fec_shim.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-209) · [fec_shim.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-11)
+Источник: [fec_shim.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-209) · [fec_shim.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-10)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1027,7 +1027,7 @@ void * create_viterbi615 ( int num_decoded_bits )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi615`](../code.lm2#L35):**
+**Форма вызова [`create_viterbi615`](../code.lm2#L34):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -1035,7 +1035,7 @@ code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 
 **Реализация C:** [fec_shim.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-234)
 
-Источник: [fec_shim.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-233) · [fec_shim.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-11)
+Источник: [fec_shim.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-233) · [fec_shim.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-10)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1058,7 +1058,7 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decode_rs_char`](../code.lm2#L153):**
+**Форма вызова [`decode_rs_char`](../code.lm2#L152):**
 
 ```lm2
 code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -1066,7 +1066,7 @@ code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 
 **Реализация C:** [fec_shim.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-51)
 
-Источник: [fec_shim.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [LMX adapter: code.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-140)
+Источник: [fec_shim.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [LMX adapter: code.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-139)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1086,7 +1086,7 @@ void delete_viterbi27 ( void * vit )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi27`](../code.lm2#L471):**
+**Форма вызова [`delete_viterbi27`](../code.lm2#L470):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi27(input_vit)
@@ -1107,7 +1107,7 @@ if: releasePending
 
 **Реализация C:** [fec_shim.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-166)
 
-Источник: [fec_shim.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-467)
+Источник: [fec_shim.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-466)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1127,7 +1127,7 @@ void delete_viterbi29 ( void * vit )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi29`](../code.lm2#L476):**
+**Форма вызова [`delete_viterbi29`](../code.lm2#L475):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi29(input_vit)
@@ -1135,7 +1135,7 @@ code.channel\libcorrect\delete_viterbi29(input_vit)
 
 **Реализация C:** [fec_shim.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-190)
 
-Источник: [fec_shim.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-467)
+Источник: [fec_shim.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-466)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1155,7 +1155,7 @@ void delete_viterbi39 ( void * vit )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi39`](../code.lm2#L481):**
+**Форма вызова [`delete_viterbi39`](../code.lm2#L480):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi39(input_vit)
@@ -1163,7 +1163,7 @@ code.channel\libcorrect\delete_viterbi39(input_vit)
 
 **Реализация C:** [fec_shim.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-214)
 
-Источник: [fec_shim.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-467)
+Источник: [fec_shim.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-466)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1183,7 +1183,7 @@ void delete_viterbi615 ( void * vit )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi615`](../code.lm2#L486):**
+**Форма вызова [`delete_viterbi615`](../code.lm2#L485):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi615(input_vit)
@@ -1191,7 +1191,7 @@ code.channel\libcorrect\delete_viterbi615(input_vit)
 
 **Реализация C:** [fec_shim.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-238)
 
-Источник: [fec_shim.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-467)
+Источник: [fec_shim.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-466)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1213,7 +1213,7 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`encode_rs_char`](../code.lm2#L66):**
+**Форма вызова [`encode_rs_char`](../code.lm2#L65):**
 
 ```lm2
 code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -1221,7 +1221,7 @@ code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 
 **Реализация C:** [fec_shim.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-45)
 
-Источник: [fec_shim.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [LMX adapter: code.lm2:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-57)
+Источник: [fec_shim.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [LMX adapter: code.lm2:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-56)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1241,7 +1241,7 @@ void free_rs_char ( void * rs )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`free_rs_char`](../code.lm2#L463):**
+**Форма вызова [`free_rs_char`](../code.lm2#L462):**
 
 ```lm2
 code.channel\libcorrect\free_rs_char(input_rs)
@@ -1249,7 +1249,7 @@ code.channel\libcorrect\free_rs_char(input_rs)
 
 **Реализация C:** [fec_shim.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-37)
 
-Источник: [fec_shim.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [LMX adapter: code.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-458)
+Источник: [fec_shim.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [LMX adapter: code.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-457)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1278,7 +1278,7 @@ void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_con
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`init_rs_char`](../code.lm2#L52):**
+**Форма вызова [`init_rs_char`](../code.lm2#L51):**
 
 ```lm2
 code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -1286,7 +1286,7 @@ code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomia
 
 **Реализация C:** [fec_shim.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-16)
 
-Источник: [fec_shim.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-8) · [LMX adapter: code.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-40) · [fec_shim.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [LMX adapter: code.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-40)
+Источник: [fec_shim.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-8) · [LMX adapter: code.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-39) · [fec_shim.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [LMX adapter: code.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-39)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1309,7 +1309,7 @@ int init_viterbi27 ( void * vit , int _mystery )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi27`](../code.lm2#L78):**
+**Форма вызова [`init_viterbi27`](../code.lm2#L77):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -1317,7 +1317,7 @@ code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 **Реализация C:** [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
-Источник: [fec_shim.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1340,7 +1340,7 @@ int init_viterbi29 ( void * vit , int _mystery )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi29`](../code.lm2#L84):**
+**Форма вызова [`init_viterbi29`](../code.lm2#L83):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -1348,7 +1348,7 @@ code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 **Реализация C:** [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192)
 
-Источник: [fec_shim.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1371,7 +1371,7 @@ int init_viterbi39 ( void * vit , int _mystery )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi39`](../code.lm2#L90):**
+**Форма вызова [`init_viterbi39`](../code.lm2#L89):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -1379,7 +1379,7 @@ code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 **Реализация C:** [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216)
 
-Источник: [fec_shim.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1402,7 +1402,7 @@ int init_viterbi615 ( void * vit , int _mystery )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi615`](../code.lm2#L96):**
+**Форма вызова [`init_viterbi615`](../code.lm2#L95):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -1410,7 +1410,7 @@ code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 **Реализация C:** [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240)
 
-Источник: [fec_shim.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
+Источник: [fec_shim.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1442,15 +1442,15 @@ code.channel\libcorrect\parity(7)
 
 Ожидаемый результат — `1`.
 
-**Форма вызова [`parity`](../code.lm2#L531):**
+**Форма вызова [`parity`](../code.lm2#L530):**
 
 ```lm2
 code.channel\libcorrect\parity(input_x)
 ```
 
-**Реализация в заголовке:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
+**Реализация в заголовке:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
 
-Источник: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-64) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
+Источник: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-64) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1474,7 +1474,7 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi27_blk`](../code.lm2#L111):**
+**Форма вызова [`update_viterbi27_blk`](../code.lm2#L110):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1482,7 +1482,7 @@ code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 
 **Реализация C:** [fec_shim.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-173)
 
-Источник: [fec_shim.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-101)
+Источник: [fec_shim.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-100)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1506,7 +1506,7 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi29_blk`](../code.lm2#L119):**
+**Форма вызова [`update_viterbi29_blk`](../code.lm2#L118):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1514,7 +1514,7 @@ code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 
 **Реализация C:** [fec_shim.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-197)
 
-Источник: [fec_shim.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-101)
+Источник: [fec_shim.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-100)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1538,7 +1538,7 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi39_blk`](../code.lm2#L127):**
+**Форма вызова [`update_viterbi39_blk`](../code.lm2#L126):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1546,7 +1546,7 @@ code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 
 **Реализация C:** [fec_shim.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-221)
 
-Источник: [fec_shim.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-101)
+Источник: [fec_shim.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-100)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)
 
@@ -1570,7 +1570,7 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi615_blk`](../code.lm2#L135):**
+**Форма вызова [`update_viterbi615_blk`](../code.lm2#L134):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1578,6 +1578,6 @@ code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input
 
 **Реализация C:** [fec_shim.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-245)
 
-Источник: [fec_shim.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-101)
+Источник: [fec_shim.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-100)
 
 [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../../../../html/read.html?doc=html/reading/modems.ru.md&lang=ru)

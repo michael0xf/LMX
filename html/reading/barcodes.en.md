@@ -302,7 +302,7 @@ This teaching example repeats a bit three times and takes the majority: 101 reco
 payload contains text. Two buffers, the work and code memory regions, use qrcodegen_BUFFER_LEN_MAX capacity: one is working storage and the other holds the result.
 
 ```lmx
-if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
+if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0
     return: 1
 size :int image.code\qrcodegen_getSize(@code[0])
 if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -345,7 +345,7 @@ Reduce the scale from four to two [pixels](../read.html?doc=html/reading/pixels.
 data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers. Only the first forty data bytes are the message; the remaining capacity is required by encoding.
 
 ```lmx
-if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
+if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 4 qrcodegen.qrcodegen_Mask_1() 0) = 0
     return: 1
 if: image.code\qrcodegen_getSize(@code[0]) != 29
     return: 1
@@ -379,10 +379,10 @@ input contains the six bytes of `box-42`. This payload is now encoded using Data
 
 ```lmx
 encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
-Standard\assert(encoder != 0)
-Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative.DmtxFalse()) = DmtxNative.DmtxPass())
+standard.assert(encoder != 0)
+standard.assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), knowledge_extra_libdmtx.DmtxFalse()) = knowledge_extra_libdmtx.DmtxPass())
 decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
-Standard\assert(decoder != 0)
+standard.assert(decoder != 0)
 ```
 
 Data Matrix creates its own symbol; the full example decodes it back.

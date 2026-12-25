@@ -53,7 +53,7 @@ void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L25721):**
+**Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L25720):**
 
 ```lm2
 crypto.monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
@@ -61,7 +61,7 @@ crypto.monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 
 **Реализация C:** [monocypher.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2915)
 
-Источник: [monocypher.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-105) · [LMX adapter: crypto.lm2:25714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25714)
+Источник: [monocypher.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-105) · [LMX adapter: crypto.lm2:25713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25713)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -83,7 +83,7 @@ void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L25733):**
+**Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L25732):**
 
 ```lm2
 crypto.monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
@@ -91,7 +91,7 @@ crypto.monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 
 **Реализация C:** [monocypher.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2923)
 
-Источник: [monocypher.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-107) · [LMX adapter: crypto.lm2:25726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25726)
+Источник: [monocypher.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-107) · [LMX adapter: crypto.lm2:25725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25725)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -113,7 +113,7 @@ void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , con
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L25709):**
+**Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L25708):**
 
 ```lm2
 crypto.monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
@@ -121,7 +121,7 @@ crypto.monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 
 **Реализация C:** [monocypher.c:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2907)
 
-Источник: [monocypher.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-103) · [LMX adapter: crypto.lm2:25702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25702)
+Источник: [monocypher.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-103) · [LMX adapter: crypto.lm2:25701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25701)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -148,7 +148,7 @@ void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_lock`](../crypto.lm2#L26156):**
+**Форма вызова [`crypto_aead_lock`](../crypto.lm2#L26155):**
 
 ```lm2
 crypto.monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
@@ -156,7 +156,7 @@ crypto.monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_n
 
 **Реализация C:** [monocypher.c:2963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2963)
 
-Источник: [monocypher.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-82) · [LMX adapter: crypto.lm2:26138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26138)
+Источник: [monocypher.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-82) · [LMX adapter: crypto.lm2:26137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26137)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -184,7 +184,7 @@ int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_read`](../crypto.lm2#L25756):**
+**Форма вызова [`crypto_aead_read`](../crypto.lm2#L25755):**
 
 ```lm2
 crypto.monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
@@ -192,7 +192,7 @@ crypto.monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad
 
 **Реализация C:** [monocypher.c:2944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2944)
 
-Источник: [monocypher.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-115) · [LMX adapter: crypto.lm2:25738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25738)
+Источник: [monocypher.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-115) · [LMX adapter: crypto.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25737)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -221,7 +221,7 @@ int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L25959):**
+**Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L25958):**
 
 ```lm2
 crypto.monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
@@ -229,7 +229,7 @@ crypto.monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_
 
 **Реализация C:** [monocypher.c:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2974)
 
-Источник: [monocypher.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:25941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25941)
+Источник: [monocypher.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:25940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25940)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -263,7 +263,7 @@ MonocypherAuthenticatedMessage:
         crypto.crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
         ok :int (crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
         if: ok != 0
-            ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
+            ok := standard.memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
         if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
@@ -275,7 +275,7 @@ MonocypherAuthenticatedMessage:
         crypto.crypto_wipe(@restored[0] 14)
         if: ok = 0
             return: 1
-        Standard\puts("monocypher-authenticated-message: ok")
+        standard.puts("monocypher-authenticated-message: ok")
         return: 0
 ```
 
@@ -305,7 +305,7 @@ void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_write`](../crypto.lm2#L25778):**
+**Форма вызова [`crypto_aead_write`](../crypto.lm2#L25777):**
 
 ```lm2
 crypto.monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
@@ -313,7 +313,7 @@ crypto.monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_
 
 **Реализация C:** [monocypher.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2931)
 
-Источник: [monocypher.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-110) · [LMX adapter: crypto.lm2:25761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25761)
+Источник: [monocypher.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-110) · [LMX adapter: crypto.lm2:25760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25760)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -338,7 +338,7 @@ void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , cr
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_argon2`](../crypto.lm2#L26133):**
+**Форма вызова [`crypto_argon2`](../crypto.lm2#L26132):**
 
 ```lm2
 crypto.monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
@@ -346,7 +346,7 @@ crypto.monocypher\crypto_argon2(input_hash input_hash_size input_work_area input
 
 **Реализация C:** [monocypher.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-749)
 
-Источник: [monocypher.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-181) · [LMX adapter: crypto.lm2:26119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26119)
+Источник: [monocypher.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-181) · [LMX adapter: crypto.lm2:26118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26118)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -369,7 +369,7 @@ void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * messag
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b`](../crypto.lm2#L26053):**
+**Форма вызова [`crypto_blake2b`](../crypto.lm2#L26052):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
@@ -377,7 +377,7 @@ crypto.monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 
 **Реализация C:** [monocypher.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-650)
 
-Источник: [monocypher.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-126) · [LMX adapter: crypto.lm2:26042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26042)
+Источник: [monocypher.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-126) · [LMX adapter: crypto.lm2:26041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26041)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -407,7 +407,7 @@ MonocypherBlake2bStream:
             return: 1
         if: crypto.crypto_verify32(@streamed[0] @expected[0]) != 0
             return: 1
-        Standard\puts("monocypher-blake2b-stream: ok")
+        standard.puts("monocypher-blake2b-stream: ok")
         return: 0
 ```
 
@@ -432,7 +432,7 @@ void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L25805):**
+**Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L25804):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b_final(input_ctx input_hash)
@@ -440,7 +440,7 @@ crypto.monocypher\crypto_blake2b_final(input_ctx input_hash)
 
 **Реализация C:** [monocypher.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-628)
 
-Источник: [monocypher.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-149) · [LMX adapter: crypto.lm2:25798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25798)
+Источник: [monocypher.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-149) · [LMX adapter: crypto.lm2:25797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25797)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -461,7 +461,7 @@ void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L25817):**
+**Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L25816):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b_init(input_ctx input_hash_size)
@@ -469,7 +469,7 @@ crypto.monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 
 **Реализация C:** [monocypher.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-555)
 
-Источник: [monocypher.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-144) · [LMX adapter: crypto.lm2:25810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25810)
+Источник: [monocypher.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-144) · [LMX adapter: crypto.lm2:25809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25809)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -494,7 +494,7 @@ void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L26096):**
+**Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L26095):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
@@ -502,7 +502,7 @@ crypto.monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key inpu
 
 **Реализация C:** [monocypher.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-640)
 
-Источник: [monocypher.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-129) · [LMX adapter: crypto.lm2:26081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26081)
+Источник: [monocypher.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-129) · [LMX adapter: crypto.lm2:26080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26080)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -525,7 +525,7 @@ void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L25833):**
+**Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L25832):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
@@ -533,7 +533,7 @@ crypto.monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key 
 
 **Реализация C:** [monocypher.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-531)
 
-Источник: [monocypher.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-145) · [LMX adapter: crypto.lm2:25822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25822)
+Источник: [monocypher.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-145) · [LMX adapter: crypto.lm2:25821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25821)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -555,7 +555,7 @@ void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L25793):**
+**Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L25792):**
 
 ```lm2
 crypto.monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
@@ -563,7 +563,7 @@ crypto.monocypher\crypto_blake2b_update(input_ctx input_message input_message_si
 
 **Реализация C:** [monocypher.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-560)
 
-Источник: [monocypher.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-147) · [LMX adapter: crypto.lm2:25783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25783)
+Источник: [monocypher.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-147) · [LMX adapter: crypto.lm2:25782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25782)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -592,7 +592,7 @@ uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_tex
 
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
 
-**Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L26011):**
+**Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L26010):**
 
 ```lm2
 crypto.monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -607,7 +607,7 @@ crypto.monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_t
 
 **Реализация C:** [monocypher.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-220)
 
-Источник: [monocypher.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-220) · [monocypher.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-256) · [LMX adapter: crypto.lm2:25990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25990) · [monocypher.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-254) · [LMX adapter: crypto.lm2:25990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25990)
+Источник: [monocypher.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-220) · [monocypher.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-256) · [LMX adapter: crypto.lm2:25989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25989) · [monocypher.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-254) · [LMX adapter: crypto.lm2:25989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25989)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -631,7 +631,7 @@ void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const u
 
 **Результат:** Нет return value C; результат записывается в out.
 
-**Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L26309):**
+**Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L26308):**
 
 ```lm2
 crypto.monocypher\crypto_chacha20_h(input_out input_key input_in)
@@ -646,7 +646,7 @@ crypto.monocypher\crypto_chacha20_h(input_out input_key input_in)
 
 **Реализация C:** [monocypher.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-205)
 
-Источник: [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288) · [monocypher.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-205) · [monocypher.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-250) · [LMX adapter: crypto.lm2:26299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26299)
+Источник: [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288) · [monocypher.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-205) · [monocypher.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-250) · [LMX adapter: crypto.lm2:26298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26298)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -675,7 +675,7 @@ uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_te
 
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
 
-**Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L25985):**
+**Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L25984):**
 
 ```lm2
 crypto.monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -690,7 +690,7 @@ crypto.monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_
 
 **Реализация C:** [monocypher.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-279)
 
-Источник: [monocypher.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-279) · [monocypher.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-262) · [LMX adapter: crypto.lm2:25964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25964)
+Источник: [monocypher.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-279) · [monocypher.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-262) · [LMX adapter: crypto.lm2:25963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25963)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -719,7 +719,7 @@ uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text 
 
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
 
-**Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L26037):**
+**Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L26036):**
 
 ```lm2
 crypto.monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -734,7 +734,7 @@ crypto.monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_tex
 
 **Реализация C:** [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288)
 
-Источник: [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288) · [monocypher.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-268) · [LMX adapter: crypto.lm2:26016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26016)
+Источник: [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288) · [monocypher.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-268) · [LMX adapter: crypto.lm2:26015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26015)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -759,7 +759,7 @@ int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L25678):**
+**Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L25677):**
 
 ```lm2
 crypto.monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
@@ -767,7 +767,7 @@ crypto.monocypher\crypto_ed25519_check(input_signature input_public_key input_me
 
 **Реализация C:** [monocypher-ed25519.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-475)
 
-Источник: [monocypher-ed25519.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-124) · [LMX adapter: crypto.lm2:25668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25668)
+Источник: [monocypher-ed25519.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-124) · [LMX adapter: crypto.lm2:25667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25667)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -789,7 +789,7 @@ void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L26414):**
+**Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L26413):**
 
 ```lm2
 crypto.monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
@@ -797,7 +797,7 @@ crypto.monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key inpu
 
 **Реализация C:** [monocypher-ed25519.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-417)
 
-Источник: [monocypher-ed25519.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-118) · [LMX adapter: crypto.lm2:26408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26408)
+Источник: [monocypher-ed25519.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-118) · [LMX adapter: crypto.lm2:26407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26407)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -821,7 +821,7 @@ int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t pub
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L25650):**
+**Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L25649):**
 
 ```lm2
 crypto.monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
@@ -829,7 +829,7 @@ crypto.monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 
 **Реализация C:** [monocypher-ed25519.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-492)
 
-Источник: [monocypher-ed25519.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-132) · [LMX adapter: crypto.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25642)
+Источник: [monocypher-ed25519.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-132) · [LMX adapter: crypto.lm2:25641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25641)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -853,7 +853,7 @@ void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_ke
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L26371):**
+**Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L26370):**
 
 ```lm2
 crypto.monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
@@ -861,7 +861,7 @@ crypto.monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_
 
 **Реализация C:** [monocypher-ed25519.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-485)
 
-Источник: [monocypher-ed25519.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:26362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26362) · [monocypher-ed25519.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-129) · [LMX adapter: crypto.lm2:26362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26362)
+Источник: [monocypher-ed25519.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:26361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26361) · [monocypher-ed25519.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-129) · [LMX adapter: crypto.lm2:26361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26361)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -884,7 +884,7 @@ void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L26349):**
+**Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L26348):**
 
 ```lm2
 crypto.monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
@@ -892,7 +892,7 @@ crypto.monocypher\crypto_ed25519_sign(input_signature input_secret_key input_mes
 
 **Реализация C:** [monocypher-ed25519.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-469)
 
-Источник: [monocypher-ed25519.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:26339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26339)
+Источник: [monocypher-ed25519.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:26338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26338)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -917,7 +917,7 @@ int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_k
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L25686):**
+**Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L25685):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
@@ -925,7 +925,7 @@ crypto.monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 
 **Реализация C:** [monocypher.c:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2363)
 
-Источник: [monocypher.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-225) · [LMX adapter: crypto.lm2:25668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25668)
+Источник: [monocypher.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-225) · [LMX adapter: crypto.lm2:25667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25667)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -964,7 +964,7 @@ MonocypherSignedMessage:
         crypto.crypto_wipe(@seed[0] 32)
         if: ok = 0
             return: 1
-        Standard\puts("monocypher-signed-message: ok")
+        standard.puts("monocypher-signed-message: ok")
         return: 0
 ```
 
@@ -992,7 +992,7 @@ int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L25663):**
+**Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L25662):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
@@ -1000,7 +1000,7 @@ crypto.monocypher\crypto_eddsa_check_equation(input_signature input_public_key i
 
 **Реализация C:** [monocypher.c:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2000)
 
-Источник: [monocypher.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-240) · [LMX adapter: crypto.lm2:25655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25655)
+Источник: [monocypher.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-240) · [LMX adapter: crypto.lm2:25654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25654)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1022,7 +1022,7 @@ void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L26421):**
+**Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L26420):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
@@ -1030,7 +1030,7 @@ crypto.monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_
 
 **Реализация C:** [monocypher.c:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2248)
 
-Источник: [monocypher.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-219) · [LMX adapter: crypto.lm2:26408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26408)
+Источник: [monocypher.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-219) · [LMX adapter: crypto.lm2:26407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26407)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1053,7 +1053,7 @@ void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const ui
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L26294):**
+**Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L26293):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
@@ -1061,7 +1061,7 @@ crypto.monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 
 **Реализация C:** [monocypher.c:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1699)
 
-Источник: [monocypher.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-235) · [LMX adapter: crypto.lm2:26286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26286)
+Источник: [monocypher.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-235) · [LMX adapter: crypto.lm2:26285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26285)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1082,7 +1082,7 @@ void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L26334):**
+**Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L26333):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
@@ -1090,7 +1090,7 @@ crypto.monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 
 **Реализация C:** [monocypher.c:1690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1690)
 
-Источник: [monocypher.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-234) · [LMX adapter: crypto.lm2:26328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26328)
+Источник: [monocypher.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-234) · [LMX adapter: crypto.lm2:26327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26327)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1111,7 +1111,7 @@ void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L26234):**
+**Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L26233):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
@@ -1119,7 +1119,7 @@ crypto.monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 
 **Реализация C:** [monocypher.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2240)
 
-Источник: [monocypher.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-239) · [LMX adapter: crypto.lm2:26227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26227)
+Источник: [monocypher.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-239) · [LMX adapter: crypto.lm2:26226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26226)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1142,7 +1142,7 @@ void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 6
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L26357):**
+**Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L26356):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
@@ -1150,7 +1150,7 @@ crypto.monocypher\crypto_eddsa_sign(input_signature input_secret_key input_messa
 
 **Реализация C:** [monocypher.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2335)
 
-Источник: [monocypher.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-222) · [LMX adapter: crypto.lm2:26339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26339)
+Источник: [monocypher.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-222) · [LMX adapter: crypto.lm2:26338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26338)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1173,7 +1173,7 @@ void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ]
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L26256):**
+**Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L26255):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
@@ -1181,7 +1181,7 @@ crypto.monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 
 **Реализация C:** [monocypher.c:2374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2374)
 
-Источник: [monocypher.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-229) · [LMX adapter: crypto.lm2:26249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26249) · [monocypher.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-230) · [LMX adapter: crypto.lm2:26249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26249)
+Источник: [monocypher.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-229) · [LMX adapter: crypto.lm2:26248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26248) · [monocypher.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-230) · [LMX adapter: crypto.lm2:26248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26248)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1204,7 +1204,7 @@ void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L26206):**
+**Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L26205):**
 
 ```lm2
 crypto.monocypher\crypto_eddsa_trim_scalar(input_out input_in)
@@ -1212,7 +1212,7 @@ crypto.monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 
 **Реализация C:** [monocypher.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1501)
 
-Источник: [monocypher.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-232) · [LMX adapter: crypto.lm2:26199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26199) · [monocypher.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-233) · [LMX adapter: crypto.lm2:26199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26199)
+Источник: [monocypher.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-232) · [LMX adapter: crypto.lm2:26198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26198) · [monocypher.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-233) · [LMX adapter: crypto.lm2:26198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26198)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1236,7 +1236,7 @@ void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L26445):**
+**Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L26444):**
 
 ```lm2
 crypto.monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
@@ -1244,7 +1244,7 @@ crypto.monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_
 
 **Реализация C:** [monocypher.c:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2746)
 
-Источник: [monocypher.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-313) · [LMX adapter: crypto.lm2:26437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26437) · [monocypher.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-314) · [LMX adapter: crypto.lm2:26437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26437)
+Источник: [monocypher.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-313) · [LMX adapter: crypto.lm2:26436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26436) · [monocypher.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-314) · [LMX adapter: crypto.lm2:26436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26436)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1265,7 +1265,7 @@ void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_elligator_map`](../crypto.lm2#L26184):**
+**Форма вызова [`crypto_elligator_map`](../crypto.lm2#L26183):**
 
 ```lm2
 crypto.monocypher\crypto_elligator_map(input_curve input_hidden)
@@ -1273,7 +1273,7 @@ crypto.monocypher\crypto_elligator_map(input_curve input_hidden)
 
 **Реализация C:** [monocypher.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2655)
 
-Источник: [monocypher.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-309) · [LMX adapter: crypto.lm2:26178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26178)
+Источник: [monocypher.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-309) · [LMX adapter: crypto.lm2:26177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26177)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1297,7 +1297,7 @@ int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L26323):**
+**Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L26322):**
 
 ```lm2
 crypto.monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
@@ -1305,7 +1305,7 @@ crypto.monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 
 **Реализация C:** [monocypher.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2715)
 
-Источник: [monocypher.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-310) · [LMX adapter: crypto.lm2:26314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26314)
+Источник: [monocypher.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-310) · [LMX adapter: crypto.lm2:26313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26313)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1330,7 +1330,7 @@ void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t mes
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305`](../crypto.lm2#L26173):**
+**Форма вызова [`crypto_poly1305`](../crypto.lm2#L26172):**
 
 ```lm2
 crypto.monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
@@ -1349,7 +1349,7 @@ crypto.monocypher\crypto_poly1305(input_mac input_message input_message_size inp
 
 **Реализация C:** [monocypher.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-443)
 
-Источник: [monocypher.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-276) · [LMX adapter: crypto.lm2:26161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161) · [monocypher.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-284) · [LMX adapter: crypto.lm2:26161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
+Источник: [monocypher.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-276) · [LMX adapter: crypto.lm2:26160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26160) · [monocypher.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-284) · [LMX adapter: crypto.lm2:26160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26160)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1370,7 +1370,7 @@ void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L25872):**
+**Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L25871):**
 
 ```lm2
 crypto.monocypher\crypto_poly1305_final(input_ctx input_mac)
@@ -1378,7 +1378,7 @@ crypto.monocypher\crypto_poly1305_final(input_ctx input_mac)
 
 **Реализация C:** [monocypher.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-414)
 
-Источник: [monocypher.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-302) · [LMX adapter: crypto.lm2:25865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
+Источник: [monocypher.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-302) · [LMX adapter: crypto.lm2:25864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25864)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1399,7 +1399,7 @@ void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ]
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L25845):**
+**Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L25844):**
 
 ```lm2
 crypto.monocypher\crypto_poly1305_init(input_ctx input_key)
@@ -1407,7 +1407,7 @@ crypto.monocypher\crypto_poly1305_init(input_ctx input_key)
 
 **Реализация C:** [monocypher.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-367)
 
-Источник: [monocypher.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-299) · [LMX adapter: crypto.lm2:25838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
+Источник: [monocypher.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-299) · [LMX adapter: crypto.lm2:25837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25837)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1429,7 +1429,7 @@ void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * messag
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L25860):**
+**Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L25859):**
 
 ```lm2
 crypto.monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
@@ -1437,7 +1437,7 @@ crypto.monocypher\crypto_poly1305_update(input_ctx input_message input_message_s
 
 **Реализация C:** [monocypher.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-378)
 
-Источник: [monocypher.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-300) · [LMX adapter: crypto.lm2:25850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
+Источник: [monocypher.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-300) · [LMX adapter: crypto.lm2:25849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25849)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1459,7 +1459,7 @@ void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t mess
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512`](../crypto.lm2#L26385):**
+**Форма вызова [`crypto_sha512`](../crypto.lm2#L26384):**
 
 ```lm2
 crypto.monocypher\crypto_sha512(input_hash input_message input_message_size)
@@ -1467,7 +1467,7 @@ crypto.monocypher\crypto_sha512(input_hash input_message input_message_size)
 
 **Реализация C:** [monocypher-ed25519.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-304)
 
-Источник: [monocypher-ed25519.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:26376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26376)
+Источник: [monocypher-ed25519.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:26375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26375)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1488,7 +1488,7 @@ void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_final`](../crypto.lm2#L25899):**
+**Форма вызова [`crypto_sha512_final`](../crypto.lm2#L25898):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_final(input_ctx input_hash)
@@ -1496,7 +1496,7 @@ crypto.monocypher\crypto_sha512_final(input_ctx input_hash)
 
 **Реализация C:** [monocypher-ed25519.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-275)
 
-Источник: [monocypher-ed25519.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:25892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25892)
+Источник: [monocypher-ed25519.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:25891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25891)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1523,7 +1523,7 @@ void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L26076):**
+**Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L26075):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
@@ -1531,7 +1531,7 @@ crypto.monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ik
 
 **Реализация C:** [monocypher-ed25519.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-399)
 
-Источник: [monocypher-ed25519.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109) · [LMX adapter: crypto.lm2:26058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26058)
+Источник: [monocypher-ed25519.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109) · [LMX adapter: crypto.lm2:26057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26057)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -1556,7 +1556,7 @@ void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L26114):**
+**Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L26113):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
@@ -1564,7 +1564,7 @@ crypto.monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk i
 
 **Реализация C:** [monocypher-ed25519.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-366)
 
-Источник: [monocypher-ed25519.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106) · [LMX adapter: crypto.lm2:26100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26100)
+Источник: [monocypher-ed25519.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106) · [LMX adapter: crypto.lm2:26099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26099)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -1588,7 +1588,7 @@ void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L26403):**
+**Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L26402):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
@@ -1596,7 +1596,7 @@ crypto.monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_m
 
 **Реализация C:** [monocypher-ed25519.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-354)
 
-Источник: [monocypher-ed25519.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:26390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26390)
+Источник: [monocypher-ed25519.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:26389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26389)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1617,7 +1617,7 @@ void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L25936):**
+**Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L25935):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
@@ -1625,7 +1625,7 @@ crypto.monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 
 **Реализация C:** [monocypher-ed25519.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-338)
 
-Источник: [monocypher-ed25519.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-99) · [LMX adapter: crypto.lm2:25930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25930)
+Источник: [monocypher-ed25519.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-99) · [LMX adapter: crypto.lm2:25929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25929)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1647,7 +1647,7 @@ void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * ke
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L25912):**
+**Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L25911):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
@@ -1655,7 +1655,7 @@ crypto.monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
 
 **Реализация C:** [monocypher-ed25519.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-315)
 
-Источник: [monocypher-ed25519.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-95) · [LMX adapter: crypto.lm2:25904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25904)
+Источник: [monocypher-ed25519.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-95) · [LMX adapter: crypto.lm2:25903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25903)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1677,7 +1677,7 @@ void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L25925):**
+**Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L25924):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
@@ -1685,7 +1685,7 @@ crypto.monocypher\crypto_sha512_hmac_update(input_ctx input_message input_messag
 
 **Реализация C:** [monocypher-ed25519.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-332)
 
-Источник: [monocypher-ed25519.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:25916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25916)
+Источник: [monocypher-ed25519.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:25915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25915)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1707,7 +1707,7 @@ void crypto_sha512_init ( crypto_sha512_ctx * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_init`](../crypto.lm2#L26432):**
+**Форма вызова [`crypto_sha512_init`](../crypto.lm2#L26431):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_init(input_ctx)
@@ -1715,7 +1715,7 @@ crypto.monocypher\crypto_sha512_init(input_ctx)
 
 **Реализация C:** [monocypher-ed25519.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-196)
 
-Источник: [monocypher-ed25519.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:26426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26426) · [monocypher-ed25519.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-86) · [LMX adapter: crypto.lm2:26426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26426)
+Источник: [monocypher-ed25519.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:26425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26425) · [monocypher-ed25519.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-86) · [LMX adapter: crypto.lm2:26425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26425)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1737,7 +1737,7 @@ void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_update`](../crypto.lm2#L25887):**
+**Форма вызова [`crypto_sha512_update`](../crypto.lm2#L25886):**
 
 ```lm2
 crypto.monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
@@ -1745,7 +1745,7 @@ crypto.monocypher\crypto_sha512_update(input_ctx input_message input_message_siz
 
 **Реализация C:** [monocypher-ed25519.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-212)
 
-Источник: [monocypher-ed25519.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:25877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25877)
+Источник: [monocypher-ed25519.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:25876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25876)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -1768,7 +1768,7 @@ int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify16`](../crypto.lm2#L25615):**
+**Форма вызова [`crypto_verify16`](../crypto.lm2#L25614):**
 
 ```lm2
 crypto.monocypher\crypto_verify16(input_a input_b)
@@ -1776,7 +1776,7 @@ crypto.monocypher\crypto_verify16(input_a input_b)
 
 **Реализация C:** [monocypher.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-160)
 
-Источник: [monocypher.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:25609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25609)
+Источник: [monocypher.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:25608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25608)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1799,7 +1799,7 @@ int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify32`](../crypto.lm2#L25626):**
+**Форма вызова [`crypto_verify32`](../crypto.lm2#L25625):**
 
 ```lm2
 crypto.monocypher\crypto_verify32(input_a input_b)
@@ -1807,7 +1807,7 @@ crypto.monocypher\crypto_verify32(input_a input_b)
 
 **Реализация C:** [monocypher.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-161)
 
-Источник: [monocypher.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:25620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25620)
+Источник: [monocypher.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:25619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25619)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1830,7 +1830,7 @@ int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify64`](../crypto.lm2#L25637):**
+**Форма вызова [`crypto_verify64`](../crypto.lm2#L25636):**
 
 ```lm2
 crypto.monocypher\crypto_verify64(input_a input_b)
@@ -1838,7 +1838,7 @@ crypto.monocypher\crypto_verify64(input_a input_b)
 
 **Реализация C:** [monocypher.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-162)
 
-Источник: [monocypher.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:25631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25631)
+Источник: [monocypher.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:25630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25630)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1859,7 +1859,7 @@ void crypto_wipe ( void * secret , size_t size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_wipe`](../crypto.lm2#L25697):**
+**Форма вызова [`crypto_wipe`](../crypto.lm2#L25696):**
 
 ```lm2
 crypto.monocypher\crypto_wipe(input_secret input_size)
@@ -1867,7 +1867,7 @@ crypto.monocypher\crypto_wipe(input_secret input_size)
 
 **Реализация C:** [monocypher.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-164)
 
-Источник: [monocypher.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:25691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25691)
+Источник: [monocypher.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:25690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25690)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1889,7 +1889,7 @@ void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secre
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519`](../crypto.lm2#L26281):**
+**Форма вызова [`crypto_x25519`](../crypto.lm2#L26280):**
 
 ```lm2
 crypto.monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
@@ -1897,7 +1897,7 @@ crypto.monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 
 **Реализация C:** [monocypher.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1578)
 
-Источник: [monocypher.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-194) · [LMX adapter: crypto.lm2:26274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26274)
+Источник: [monocypher.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-194) · [LMX adapter: crypto.lm2:26273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26273)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1937,7 +1937,7 @@ MonocypherSharedSecret:
         crypto.crypto_wipe(@rightKey[0] 32)
         if: ok = 0 || crypto.crypto_verify32(@alice[0] @zero[0]) != 0
             return: 1
-        Standard\puts("monocypher-shared-secret: ok")
+        standard.puts("monocypher-shared-secret: ok")
         return: 0
 ```
 
@@ -1962,7 +1962,7 @@ void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L26216):**
+**Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L26215):**
 
 ```lm2
 crypto.monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
@@ -1970,7 +1970,7 @@ crypto.monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 
 **Реализация C:** [monocypher.c:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2558)
 
-Источник: [monocypher.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-212) · [LMX adapter: crypto.lm2:26210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26210)
+Источник: [monocypher.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-212) · [LMX adapter: crypto.lm2:26209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26209)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -1993,7 +1993,7 @@ void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L26223):**
+**Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L26222):**
 
 ```lm2
 crypto.monocypher\crypto_x25519_dirty_small(input_pk input_sk)
@@ -2001,7 +2001,7 @@ crypto.monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 
 **Реализация C:** [monocypher.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2477)
 
-Источник: [monocypher.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-208) · [LMX adapter: crypto.lm2:26210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26210) · [monocypher.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-211) · [LMX adapter: crypto.lm2:26210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26210)
+Источник: [monocypher.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-208) · [LMX adapter: crypto.lm2:26209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26209) · [monocypher.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-211) · [LMX adapter: crypto.lm2:26209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26209)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -2025,7 +2025,7 @@ void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_k
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L26270):**
+**Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L26269):**
 
 ```lm2
 crypto.monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
@@ -2033,7 +2033,7 @@ crypto.monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input
 
 **Реализация C:** [monocypher.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2822)
 
-Источник: [monocypher.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-201) · [LMX adapter: crypto.lm2:26261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26261) · [monocypher.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-204) · [LMX adapter: crypto.lm2:26261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26261)
+Источник: [monocypher.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-201) · [LMX adapter: crypto.lm2:26260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26260) · [monocypher.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-204) · [LMX adapter: crypto.lm2:26260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26260)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -2056,7 +2056,7 @@ void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L26245):**
+**Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L26244):**
 
 ```lm2
 crypto.monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
@@ -2072,7 +2072,7 @@ crypto.monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 
 **Реализация C:** [monocypher.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1589)
 
-Источник: [monocypher.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-187) · [LMX adapter: crypto.lm2:26238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26238) · [monocypher.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-192) · [LMX adapter: crypto.lm2:26238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26238)
+Источник: [monocypher.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-187) · [LMX adapter: crypto.lm2:26237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26237) · [monocypher.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-192) · [LMX adapter: crypto.lm2:26237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26237)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -2095,7 +2095,7 @@ void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ]
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L26195):**
+**Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L26194):**
 
 ```lm2
 crypto.monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
@@ -2103,6 +2103,6 @@ crypto.monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
 
 **Реализация C:** [monocypher.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2389)
 
-Источник: [monocypher.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-198) · [LMX adapter: crypto.lm2:26188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26188) · [monocypher.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-199) · [LMX adapter: crypto.lm2:26188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26188)
+Источник: [monocypher.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-198) · [LMX adapter: crypto.lm2:26187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26187) · [monocypher.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-199) · [LMX adapter: crypto.lm2:26187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26187)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)

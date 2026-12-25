@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26492) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26491) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 ## Операции по назначению
 
@@ -40,13 +40,13 @@
 | `data` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | Парсер и порция входного текста с длиной в байтах; params/enc задают настройки и кодировку, fragment выбирает создание фрагмента документа. |
 
-- [`document.dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33570)
+- [`document.dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33569)
 
   Создайте instance parser Hubbub для фрагмента документа.
 
   **Результат:** error code
 
-  **Форма вызова [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33570):**
+  **Форма вызова [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33569):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
@@ -61,7 +61,7 @@
 
   **Реализация C:** [parser.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-877)
 
-  Источник: [parser.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-868) · [parser.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-73) · [LMX adapter: document.lm2:33557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33557)
+  Источник: [parser.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-868) · [parser.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-73) · [LMX adapter: document.lm2:33556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c8fe2ca89d9eb33).
 
@@ -69,13 +69,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35846)
+- [`document.dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35845)
 
   Сообщите parser, что поток данных пуст.
 
   **Результат:** DOM_HUBBUB_OK в случае успеха, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on сбой базового parser DOMHUBBUB_UNKNOWN | <lwc_error>        on сбой libwapcaplet
 
-  **Форма вызова [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35846):**
+  **Форма вызова [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35845):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_completed(input_parser)
@@ -90,7 +90,7 @@
 
   **Реализация C:** [parser.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1039)
 
-  Источник: [parser.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1031) · [parser.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-90) · [LMX adapter: document.lm2:35838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35838)
+  Источник: [parser.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1031) · [parser.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-90) · [LMX adapter: document.lm2:35837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ab9d6a0f807683ea).
 
@@ -98,13 +98,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33586)
+- [`document.dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33585)
 
   Создайте instance parser Hubbub
 
   **Результат:** error code
 
-  **Форма вызова [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33586):**
+  **Форма вызова [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33585):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
@@ -112,7 +112,7 @@
 
   **Реализация C:** [parser.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-750)
 
-  Источник: [parser.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-741) · [parser.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-68) · [LMX adapter: document.lm2:33575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33575)
+  Источник: [parser.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-741) · [parser.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-68) · [LMX adapter: document.lm2:33574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_22dd82d4acca2ccb).
 
@@ -120,11 +120,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35855)
+- [`document.dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35854)
 
   Уничтожить instance parser Hubbub
 
-  **Форма вызова [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35855):**
+  **Форма вызова [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35854):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_destroy(input_parser)
@@ -132,7 +132,7 @@
 
   **Реализация C:** [parser.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-997)
 
-  Источник: [parser.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-992) · [parser.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-79) · [LMX adapter: document.lm2:35850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35850)
+  Источник: [parser.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-992) · [parser.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-79) · [LMX adapter: document.lm2:35849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0df3eae5fc69d9d3).
 
@@ -140,13 +140,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33600)
+- [`document.dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33599)
 
   Получить кодировку документа
 
   **Результат:** имя кодировки
 
-  **Форма вызова [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33600):**
+  **Форма вызова [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33599):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
@@ -161,7 +161,7 @@
 
   **Реализация C:** [parser.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1062)
 
-  Источник: [parser.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1055) · [parser.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-93) · [LMX adapter: document.lm2:33591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33591)
+  Источник: [parser.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1055) · [parser.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-93) · [LMX adapter: document.lm2:33590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bf9fbe7b242b8392).
 
@@ -169,11 +169,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33538)
+- [`document.dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33537)
 
   вставить данные в stream анализа, но не анализировать его
 
-  **Форма вызова [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33538):**
+  **Форма вызова [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33537):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
@@ -181,7 +181,7 @@
 
   **Реализация C:** [parser.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-982)
 
-  Источник: [parser.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-86) · [LMX adapter: document.lm2:33528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33528) · [parser.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-87) · [LMX adapter: document.lm2:33528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33528)
+  Источник: [parser.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-86) · [LMX adapter: document.lm2:33527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33527) · [parser.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-87) · [LMX adapter: document.lm2:33527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c371a6fadd00e001).
 
@@ -189,13 +189,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33524)
+- [`document.dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33523)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33524):**
+  **Форма вызова [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33523):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -210,7 +210,7 @@
 
   **Реализация C:** [parser.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1019)
 
-  Источник: [parser.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1010) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-82) · [LMX adapter: document.lm2:33513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33513)
+  Источник: [parser.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1010) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-82) · [LMX adapter: document.lm2:33512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b50c667beada9fea).
 
@@ -218,13 +218,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33552)
+- [`document.dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33551)
 
   Установите состояние паузы анализа.
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33552):**
+  **Форма вызова [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33551):**
 
   ```lm2
   document.dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
@@ -232,7 +232,7 @@
 
   **Реализация C:** [parser.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1079)
 
-  Источник: [parser.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-97) · [LMX adapter: document.lm2:33543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33543) · [parser.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-105) · [LMX adapter: document.lm2:33543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33543)
+  Источник: [parser.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-97) · [LMX adapter: document.lm2:33542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33542) · [parser.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=ru#line-105) · [LMX adapter: document.lm2:33542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_20f78fe091e31cbc).
 
@@ -240,7 +240,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35943)
+- [`document.dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35942)
 
   Сообщите parser, что поток данных пуст.
 
@@ -248,7 +248,7 @@
 
   Это заставит все оставшиеся данные пройти через parser.
 
-  **Форма вызова [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35943):**
+  **Форма вызова [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35942):**
 
   ```lm2
   document.dom\libdom\dom_xml_parser_completed(input_parser)
@@ -271,7 +271,7 @@
 
   **Реализация C:** [expat_xmlparser.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-607)
 
-  Источник: [expat_xmlparser.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-598) · [xmlparser.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-31) · [LMX adapter: document.lm2:35935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35935)
+  Источник: [expat_xmlparser.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-598) · [xmlparser.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-31) · [LMX adapter: document.lm2:35934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35934)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_76fc9df448c63c6b).
 
@@ -279,7 +279,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26529)
+- [`document.dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26528)
 
   Создайте instance parser XML.
 
@@ -287,7 +287,7 @@
 
   int_enc игнорируется, поскольку он сделан из пчел.
 
-  **Форма вызова [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26529):**
+  **Форма вызова [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26528):**
 
   ```lm2
   document.dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
@@ -295,7 +295,7 @@
 
   **Реализация C:** [expat_xmlparser.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-479)
 
-  Источник: [expat_xmlparser.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-466) · [xmlparser.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-20) · [LMX adapter: document.lm2:26515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26515)
+  Источник: [expat_xmlparser.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-466) · [xmlparser.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-20) · [LMX adapter: document.lm2:26514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0540ac296697a9b0).
 
@@ -303,11 +303,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35952)
+- [`document.dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35951)
 
   Уничтожить instance parser XML.
 
-  **Форма вызова [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35952):**
+  **Форма вызова [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35951):**
 
   ```lm2
   document.dom\libdom\dom_xml_parser_destroy(input_parser)
@@ -315,7 +315,7 @@
 
   **Реализация C:** [expat_xmlparser.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-566)
 
-  Источник: [expat_xmlparser.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-560) · [xmlparser.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-24) · [LMX adapter: document.lm2:35947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35947)
+  Источник: [expat_xmlparser.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-560) · [xmlparser.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-24) · [LMX adapter: document.lm2:35946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0b769c88be061e49).
 
@@ -323,13 +323,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33772)
+- [`document.dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33771)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
-  **Форма вызова [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33772):**
+  **Форма вызова [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33771):**
 
   ```lm2
   document.dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
@@ -337,7 +337,7 @@
 
   **Реализация C:** [expat_xmlparser.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-584)
 
-  Источник: [expat_xmlparser.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-575) · [xmlparser.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-27) · [LMX adapter: document.lm2:33761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33761)
+  Источник: [expat_xmlparser.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-575) · [xmlparser.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=ru#line-27) · [LMX adapter: document.lm2:33760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_44c49a2d77b62056).
 
@@ -355,13 +355,13 @@
 | `a`, `attr` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `value`, `result` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 
-- [`document.dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26703)
+- [`document.dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26702)
 
   Получите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool.
 
-  **Форма вызова [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26703):**
+  **Форма вызова [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26702):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_bool(input_a input_value)
@@ -369,7 +369,7 @@
 
   **Реализация C:** [attr.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-341)
 
-  Источник: [attr.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-332) · [attr.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-142) · [LMX adapter: document.lm2:26694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26694)
+  Источник: [attr.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-332) · [attr.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-142) · [LMX adapter: document.lm2:26693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_26eda91c0dfe246a).
 
@@ -377,13 +377,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26717)
+- [`document.dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26716)
 
   Получить integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом.
 
-  **Форма вызова [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26717):**
+  **Форма вызова [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26716):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_integer(input_a input_value)
@@ -391,7 +391,7 @@
 
   **Реализация C:** [attr.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-207)
 
-  Источник: [attr.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-198) · [attr.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-138) · [LMX adapter: document.lm2:26708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26708)
+  Источник: [attr.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-198) · [attr.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-138) · [LMX adapter: document.lm2:26707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3d8a68f74dfa1983).
 
@@ -399,17 +399,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33818)
+- [`document.dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33817)
 
-  **Форма вызова [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33818):**
+  **Форма вызова [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33817):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_name(input_attr input_result)
   ```
 
-  **Реализация в заголовке:** [attr.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+  **Реализация в заголовке:** [attr.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33809)
 
-  Источник: [attr.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+  Источник: [attr.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e566f430eee3ffd6).
 
@@ -417,17 +417,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33852)
+- [`document.dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33851)
 
-  **Форма вызова [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33852):**
+  **Форма вызова [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33851):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
   ```
 
-  **Реализация в заголовке:** [attr.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33844)
+  **Реализация в заголовке:** [attr.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33843)
 
-  Источник: [attr.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33844)
+  Источник: [attr.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33843)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95c13a912ab02a0f).
 
@@ -435,13 +435,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26731)
+- [`document.dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26730)
 
   Получить короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом.
 
-  **Форма вызова [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26731):**
+  **Форма вызова [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26730):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_short(input_a input_value)
@@ -449,7 +449,7 @@
 
   **Реализация C:** [attr.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-274)
 
-  Источник: [attr.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-265) · [attr.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-140) · [LMX adapter: document.lm2:26722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26722)
+  Источник: [attr.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-265) · [attr.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-140) · [LMX adapter: document.lm2:26721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c5182171d499ee1).
 
@@ -457,17 +457,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33798)
+- [`document.dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33797)
 
-  **Форма вызова [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33798):**
+  **Форма вызова [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33797):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_specified(input_attr input_result)
   ```
 
-  **Реализация в заголовке:** [attr.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+  **Реализация в заголовке:** [attr.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33789)
 
-  Источник: [attr.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+  Источник: [attr.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6862d2f09e1f662a).
 
@@ -475,13 +475,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35638)
+- [`document.dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35637)
 
   Ниже приведены API-интерфейсы нашей реализации.
 
   **Результат:** type
 
-  **Форма вызова [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35638):**
+  **Форма вызова [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35637):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_type(input_a)
@@ -524,7 +524,7 @@
 
   **Реализация C:** [attr.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-193)
 
-  Источник: [attr.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-187) · [attr.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-113) · [LMX adapter: document.lm2:35631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35631)
+  Источник: [attr.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-187) · [attr.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-113) · [LMX adapter: document.lm2:35630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35630)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_122ba09db486eb7e).
 
@@ -532,17 +532,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33825)
+- [`document.dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33824)
 
-  **Форма вызова [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33825):**
+  **Форма вызова [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33824):**
 
   ```lm2
   document.dom\libdom\dom_attr_get_value(input_attr input_result)
   ```
 
-  **Реализация в заголовке:** [attr.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+  **Реализация в заголовке:** [attr.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33809)
 
-  Источник: [attr.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+  Источник: [attr.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_db536aeacf2af203).
 
@@ -550,17 +550,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33805)
+- [`document.dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33804)
 
-  **Форма вызова [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33805):**
+  **Форма вызова [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33804):**
 
   ```lm2
   document.dom\libdom\dom_attr_is_id(input_attr input_result)
   ```
 
-  **Реализация в заголовке:** [attr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+  **Реализация в заголовке:** [attr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33789)
 
-  Источник: [attr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+  Источник: [attr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_091c9d78e3d5f3a2).
 
@@ -568,11 +568,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35647)
+- [`document.dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35646)
 
   Сделать узел атрибута доступным только для чтения
 
-  **Форма вызова [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35647):**
+  **Форма вызова [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35646):**
 
   ```lm2
   document.dom\libdom\dom_attr_mark_readonly(input_a)
@@ -587,7 +587,7 @@
 
   **Реализация C:** [attr.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-404)
 
-  Источник: [attr.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-399) · [attr.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-144) · [LMX adapter: document.lm2:35642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35642)
+  Источник: [attr.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-399) · [attr.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-144) · [LMX adapter: document.lm2:35641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1845c03f8e4e9029).
 
@@ -595,13 +595,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26689)
+- [`document.dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26688)
 
   Установите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26689):**
+  **Форма вызова [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26688):**
 
   ```lm2
   document.dom\libdom\dom_attr_set_bool(input_a input_value)
@@ -609,7 +609,7 @@
 
   **Реализация C:** [attr.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-361)
 
-  Источник: [attr.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-351) · [attr.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-143) · [LMX adapter: document.lm2:26679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26679)
+  Источник: [attr.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-351) · [attr.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-143) · [LMX adapter: document.lm2:26678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9769bedb3c881030).
 
@@ -617,13 +617,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26746)
+- [`document.dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26745)
 
   Установите integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26746):**
+  **Форма вызова [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26745):**
 
   ```lm2
   document.dom\libdom\dom_attr_set_integer(input_a input_value)
@@ -631,7 +631,7 @@
 
   **Реализация C:** [attr.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-227)
 
-  Источник: [attr.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-217) · [attr.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-139) · [LMX adapter: document.lm2:26736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26736)
+  Источник: [attr.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-217) · [attr.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-139) · [LMX adapter: document.lm2:26735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_492120e30e7467f5).
 
@@ -639,13 +639,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26761)
+- [`document.dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26760)
 
   Установите короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26761):**
+  **Форма вызова [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26760):**
 
   ```lm2
   document.dom\libdom\dom_attr_set_short(input_a input_value)
@@ -653,7 +653,7 @@
 
   **Реализация C:** [attr.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-294)
 
-  Источник: [attr.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-284) · [attr.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-141) · [LMX adapter: document.lm2:26751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26751)
+  Источник: [attr.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-284) · [attr.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-141) · [LMX adapter: document.lm2:26750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_06a654ef9aee50c1).
 
@@ -661,17 +661,17 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33785)
+- [`document.dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33784)
 
-  **Форма вызова [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33785):**
+  **Форма вызова [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33784):**
 
   ```lm2
   document.dom\libdom\dom_attr_set_value(input_attr input_value)
   ```
 
-  **Реализация в заголовке:** [attr.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33777)
+  **Реализация в заголовке:** [attr.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33776)
 
-  Источник: [attr.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33777)
+  Источник: [attr.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c632eba367b2900d).
 
@@ -679,13 +679,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35584)
+- [`document.dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35583)
 
   Дополнительная function очистки namespace, вызываемая клиентом
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35584):**
+  **Форма вызова [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35583):**
 
   ```lm2
   document.dom\libdom\dom_namespace_finalise()
@@ -700,7 +700,7 @@
 
   **Реализация C:** [namespace.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=ru#line-85)
 
-  Источник: [namespace.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=ru#line-80) · [dom.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fdom.h&lang=ru#line-121) · [LMX adapter: document.lm2:35577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35577)
+  Источник: [namespace.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=ru#line-80) · [dom.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fdom.h&lang=ru#line-121) · [LMX adapter: document.lm2:35576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e1105d10562346f1).
 
@@ -720,13 +720,13 @@
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM-строки и диапазоны сравнения/копирования. Операции utf8 и substring используют единицы, заданные конкретным строковым методом; ascii_only ограничивает преобразование регистра ASCII. |
 | `list`, `col`, `index`, `name`, `length` | Коллекция, индекс/имя элемента и место для её длины. Classes с n_classes представляет массив имён классов элемента. |
 
-- [`document.dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28108)
+- [`document.dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28107)
 
   Получите длину этого dom_html_collection
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28108):**
+  **Форма вызова [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28107):**
 
   ```lm2
   document.dom\libdom\dom_html_collection_get_length(input_col input_len)
@@ -734,7 +734,7 @@
 
   **Реализация C:** [html_collection.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-116)
 
-  Источник: [html_collection.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-109) · [html_collection.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-18) · [LMX adapter: document.lm2:28099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28099)
+  Источник: [html_collection.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-109) · [html_collection.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-18) · [LMX adapter: document.lm2:28098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e5ac8d8709e7ed8b).
 
@@ -742,13 +742,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28124)
+- [`document.dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28123)
 
   Получить узел с определенным index
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28124):**
+  **Форма вызова [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28123):**
 
   ```lm2
   document.dom\libdom\dom_html_collection_item(input_col input_index input_node)
@@ -756,7 +756,7 @@
 
   **Реализация C:** [html_collection.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-160)
 
-  Источник: [html_collection.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-152) · [html_collection.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-20) · [LMX adapter: document.lm2:28113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28113)
+  Источник: [html_collection.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-152) · [html_collection.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-20) · [LMX adapter: document.lm2:28112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8b80a3f693bf0f14).
 
@@ -764,13 +764,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28094)
+- [`document.dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28093)
 
   Получить узел в коллекции по имени
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28094):**
+  **Форма вызова [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28093):**
 
   ```lm2
   document.dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
@@ -778,7 +778,7 @@
 
   **Реализация C:** [html_collection.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-212)
 
-  Источник: [html_collection.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-204) · [html_collection.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-22) · [LMX adapter: document.lm2:28083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28083)
+  Источник: [html_collection.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-204) · [html_collection.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-22) · [LMX adapter: document.lm2:28082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28082)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5771697c4bcef093).
 
@@ -786,11 +786,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35692)
+- [`document.dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35691)
 
   Запросить ссылку на эту коллекцию
 
-  **Форма вызова [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35692):**
+  **Форма вызова [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35691):**
 
   ```lm2
   document.dom\libdom\dom_html_collection_ref(input_col)
@@ -798,7 +798,7 @@
 
   **Реализация C:** [html_collection.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-292)
 
-  Источник: [html_collection.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-287) · [html_collection.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-25) · [LMX adapter: document.lm2:35687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35687)
+  Источник: [html_collection.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-287) · [html_collection.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-25) · [LMX adapter: document.lm2:35686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a7deca7081003c9e).
 
@@ -806,11 +806,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35698)
+- [`document.dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35697)
 
   Выпустите ссылку на эту коллекцию
 
-  **Форма вызова [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35698):**
+  **Форма вызова [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35697):**
 
   ```lm2
   document.dom\libdom\dom_html_collection_unref(input_col)
@@ -818,7 +818,7 @@
 
   **Реализация C:** [html_collection.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-305)
 
-  Источник: [html_collection.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-300) · [html_collection.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-26) · [LMX adapter: document.lm2:35687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35687)
+  Источник: [html_collection.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-300) · [html_collection.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=ru#line-26) · [LMX adapter: document.lm2:35686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_be6f5ab1bcc698e1).
 
@@ -826,13 +826,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33738)
+- [`document.dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33737)
 
   Получите символ UCS-4  по index позиции, index должен быть в [0, длина), а длину можно получить, вызвав dom_string_length.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33738):**
+  **Форма вызова [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33737):**
 
   ```lm2
   document.dom\libdom\dom_string_at(input_str input_index input_ch)
@@ -847,7 +847,7 @@
 
   **Реализация C:** [string.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-493)
 
-  Источник: [string.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-486) · [string.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-81) · [LMX adapter: document.lm2:33726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33726)
+  Источник: [string.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-486) · [string.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-81) · [LMX adapter: document.lm2:33725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d1441c5225c1e03f).
 
@@ -855,11 +855,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35626)
+- [`document.dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35625)
 
   Получите длину этого dom_string в byte.
 
-  **Форма вызова [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35626):**
+  **Форма вызова [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35625):**
 
   ```lm2
   document.dom\libdom\dom_string_byte_length(input_str)
@@ -867,7 +867,7 @@
 
   **Реализация C:** [string.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-910)
 
-  Источник: [string.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-906) · [string.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-78) · [LMX adapter: document.lm2:35620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35620)
+  Источник: [string.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-906) · [string.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-78) · [LMX adapter: document.lm2:35619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_faf6f2a2f9a6c60e).
 
@@ -875,13 +875,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35597)
+- [`document.dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35596)
 
   Без учета регистра сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35597):**
+  **Форма вызова [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35596):**
 
   ```lm2
   document.dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
@@ -889,7 +889,7 @@
 
   **Реализация C:** [string.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-254)
 
-  Источник: [string.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-247) · [string.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-55) · [LMX adapter: document.lm2:35589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35589)
+  Источник: [string.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-247) · [string.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-55) · [LMX adapter: document.lm2:35588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f84968ec22e590a1).
 
@@ -897,7 +897,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26637)
+- [`document.dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26636)
 
   Сравнение string DOM и lwc_string без учета регистра
 
@@ -905,7 +905,7 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26637):**
+  **Форма вызова [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26636):**
 
   ```lm2
   document.dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
@@ -920,7 +920,7 @@
 
   **Реализация C:** [string.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-344)
 
-  Источник: [string.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-335) · [string.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-60) · [LMX adapter: document.lm2:26628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26628)
+  Источник: [string.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-335) · [string.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-60) · [LMX adapter: document.lm2:26627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d6c081f872517652).
 
@@ -928,7 +928,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33647)
+- [`document.dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33646)
 
   Объединить две string dom
 
@@ -936,7 +936,7 @@
 
   На возвращенную string будет сделана ссылка. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33647):**
+  **Форма вызова [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33646):**
 
   ```lm2
   document.dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
@@ -944,7 +944,7 @@
 
   **Реализация C:** [string.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-544)
 
-  Источник: [string.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-533) · [string.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-87) · [LMX adapter: document.lm2:33636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33636)
+  Источник: [string.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-533) · [string.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-87) · [LMX adapter: document.lm2:33635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_af30744b5e0f119f).
 
@@ -966,15 +966,15 @@
       return: int
       run:
           @document.dom\libdom\dom_string: first second joined
-          Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative.DOM_NO_ERR())
-          Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative.DOM_NO_ERR())
-          Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative.DOM_NO_ERR())
-          Standard\assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
-          Standard\assert(Standard\memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
+          standard.assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = netsurf_extra_libdom.DOM_NO_ERR())
+          standard.assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = netsurf_extra_libdom.DOM_NO_ERR())
+          standard.assert(document.dom\dom_string_concat(first, second, @joined) = netsurf_extra_libdom.DOM_NO_ERR())
+          standard.assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
+          standard.assert(standard.memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
           document.dom\dom_string_unref(joined)
           document.dom\dom_string_unref(second)
           document.dom\dom_string_unref(first)
-          Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
+          standard.puts("DOM string: 5 characters, 6 UTF-8 bytes")
           return: 0
   ```
 
@@ -982,7 +982,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.lm3&lang=ru&ref=main#line-1)
 
-- [`document.dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26578)
+- [`document.dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26577)
 
   Создайте string DOM из string символов.
 
@@ -992,7 +992,7 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26578):**
+  **Форма вызова [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26577):**
 
   ```lm2
   document.dom\libdom\dom_string_create(input_ptr input_len input_str)
@@ -1000,7 +1000,7 @@
 
   **Реализация C:** [string.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-89)
 
-  Источник: [string.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-75) · [string.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-43) · [LMX adapter: document.lm2:26565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26565)
+  Источник: [string.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-75) · [string.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-43) · [LMX adapter: document.lm2:26564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cc2e0c17fd035f7c).
 
@@ -1008,7 +1008,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26589)
+- [`document.dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26588)
 
   Создайте внутреннюю string DOM из string символов.
 
@@ -1018,7 +1018,7 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26589):**
+  **Форма вызова [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26588):**
 
   ```lm2
   document.dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
@@ -1026,7 +1026,7 @@
 
   **Реализация C:** [string.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-137)
 
-  Источник: [string.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-123) · [string.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-46) · [LMX adapter: document.lm2:26565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26565)
+  Источник: [string.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-123) · [string.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-46) · [LMX adapter: document.lm2:26564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cdab38d0e4071443).
 
@@ -1034,13 +1034,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35616)
+- [`document.dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35615)
 
   Получите необработанные данные символов dom_string.
 
   **Результат:** pointer string C
 
-  **Форма вызова [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35616):**
+  **Форма вызова [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35615):**
 
   ```lm2
   document.dom\libdom\dom_string_data(input_str)
@@ -1048,7 +1048,7 @@
 
   **Реализация C:** [string.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-896)
 
-  Источник: [string.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-887) · [string.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-71) · [LMX adapter: document.lm2:35609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35609)
+  Источник: [string.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-887) · [string.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-71) · [LMX adapter: document.lm2:35608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e3d8eec69efbb889).
 
@@ -1056,11 +1056,11 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35924)
+- [`document.dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35923)
 
   Уничтожить string DOM.
 
-  **Форма вызова [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35924):**
+  **Форма вызова [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35923):**
 
   ```lm2
   document.dom\libdom\dom_string_destroy(input_str)
@@ -1068,7 +1068,7 @@
 
   **Реализация C:** [string.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-57)
 
-  Источник: [string.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-32) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919) · [string.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-33) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919)
+  Источник: [string.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-32) · [LMX adapter: document.lm2:35918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35918) · [string.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-33) · [LMX adapter: document.lm2:35918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bc4cc39fb54a9833).
 
@@ -1076,13 +1076,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35908)
+- [`document.dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35907)
 
   Вычислить хеш-значение из string dom
 
   **Результат:** Хэш-значение, связанное со string
 
-  **Форма вызова [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35908):**
+  **Форма вызова [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35907):**
 
   ```lm2
   document.dom\libdom\dom_string_hash(input_str)
@@ -1090,7 +1090,7 @@
 
   **Реализация C:** [string.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-850)
 
-  Источник: [string.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-844) · [string.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-113) · [LMX adapter: document.lm2:35901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35901)
+  Источник: [string.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-844) · [string.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-113) · [LMX adapter: document.lm2:35900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d7c906152f506317).
 
@@ -1098,13 +1098,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33713)
+- [`document.dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33712)
 
   Получить index первого вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33713):**
+  **Форма вызова [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33712):**
 
   ```lm2
   document.dom\libdom\dom_string_index(input_str input_chr)
@@ -1112,7 +1112,7 @@
 
   **Реализация C:** [string.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-391)
 
-  Источник: [string.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-384) · [string.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-63) · [LMX adapter: document.lm2:33704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33704)
+  Источник: [string.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-384) · [string.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-63) · [LMX adapter: document.lm2:33703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_07ca2307c14f2321).
 
@@ -1120,7 +1120,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33666)
+- [`document.dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33665)
 
   Вставьте данные в string dom в заданном месте.
 
@@ -1128,7 +1128,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33666):**
+  **Форма вызова [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33665):**
 
   ```lm2
   document.dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
@@ -1136,7 +1136,7 @@
 
   **Реализация C:** [string.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-661)
 
-  Источник: [string.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-647) · [string.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-95) · [LMX adapter: document.lm2:33652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33652)
+  Источник: [string.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-647) · [string.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-95) · [LMX adapter: document.lm2:33651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_113604229fad01e0).
 
@@ -1144,13 +1144,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33699)
+- [`document.dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33698)
 
   Получить внутреннее представление string dom
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33699):**
+  **Форма вызова [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33698):**
 
   ```lm2
   document.dom\libdom\dom_string_intern(input_str input_lwcstr)
@@ -1165,7 +1165,7 @@
 
   **Реализация C:** [string.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-173)
 
-  Источник: [string.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-166) · [string.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-49) · [LMX adapter: document.lm2:33690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33690)
+  Источник: [string.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-166) · [string.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-49) · [LMX adapter: document.lm2:33689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33689)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95246c1e7b569256).
 
@@ -1173,13 +1173,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35605)
+- [`document.dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35604)
 
   Чувствительно к регистру сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35605):**
+  **Форма вызова [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35604):**
 
   ```lm2
   document.dom\libdom\dom_string_isequal(input_s1 input_s2)
@@ -1187,7 +1187,7 @@
 
   **Реализация C:** [string.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-207)
 
-  Источник: [string.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-200) · [string.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-53) · [LMX adapter: document.lm2:35589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35589)
+  Источник: [string.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-200) · [string.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-53) · [LMX adapter: document.lm2:35588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_456e4765f59dd6fd).
 
@@ -1195,13 +1195,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35915)
+- [`document.dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35914)
 
   Получить длину в символах string dom
 
   **Результат:** Длина string, в символах
 
-  **Форма вызова [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35915):**
+  **Форма вызова [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35914):**
 
   ```lm2
   document.dom\libdom\dom_string_length(input_str)
@@ -1221,7 +1221,7 @@
 
   **Реализация C:** [string.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-469)
 
-  Источник: [string.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-463) · [string.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-68) · [LMX adapter: document.lm2:35901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35901)
+  Источник: [string.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-463) · [string.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-68) · [LMX adapter: document.lm2:35900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5d0f532024de640c).
 
@@ -1229,7 +1229,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26645)
+- [`document.dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26644)
 
   Чувствительно к регистру сравнивайте string DOM и lwc_string.
 
@@ -1237,7 +1237,7 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26645):**
+  **Форма вызова [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26644):**
 
   ```lm2
   document.dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
@@ -1252,7 +1252,7 @@
 
   **Реализация C:** [string.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-309)
 
-  Источник: [string.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-300) · [string.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-58) · [LMX adapter: document.lm2:26628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26628)
+  Источник: [string.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-300) · [string.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-58) · [LMX adapter: document.lm2:26627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f696c731d25c8f1e).
 
@@ -1260,19 +1260,19 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35897)
+- [`document.dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35896)
 
   Заявить ссылку на string DOM
 
-  **Форма вызова [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35897):**
+  **Форма вызова [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35896):**
 
   ```lm2
   document.dom\libdom\dom_string_ref(input_str)
   ```
 
-  **Реализация в заголовке:** [string.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891)
+  **Реализация в заголовке:** [string.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35890)
 
-  Источник: [string.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-24) · [LMX adapter: document.lm2:35891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891) · [string.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891)
+  Источник: [string.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-24) · [LMX adapter: document.lm2:35890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35890) · [string.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_00e39f5757f8ffa0).
 
@@ -1280,7 +1280,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33685)
+- [`document.dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33684)
 
   Заменить часть string dom
 
@@ -1288,7 +1288,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33685):**
+  **Форма вызова [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33684):**
 
   ```lm2
   document.dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
@@ -1296,7 +1296,7 @@
 
   **Реализация C:** [string.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-754)
 
-  Источник: [string.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-741) · [string.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-100) · [LMX adapter: document.lm2:33671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33671)
+  Источник: [string.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-741) · [string.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-100) · [LMX adapter: document.lm2:33670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e879e4f0e423a822).
 
@@ -1304,13 +1304,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33721)
+- [`document.dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33720)
 
   Получить index последнего вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33721):**
+  **Форма вызова [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33720):**
 
   ```lm2
   document.dom\libdom\dom_string_rindex(input_str input_chr)
@@ -1318,7 +1318,7 @@
 
   **Реализация C:** [string.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-428)
 
-  Источник: [string.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-421) · [string.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-65) · [LMX adapter: document.lm2:33704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33704)
+  Источник: [string.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-421) · [string.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-65) · [LMX adapter: document.lm2:33703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2777e29a91c328b2).
 
@@ -1326,7 +1326,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33756)
+- [`document.dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33755)
 
   Извлечь подстроку из string dom
 
@@ -1334,7 +1334,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33756):**
+  **Форма вызова [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33755):**
 
   ```lm2
   document.dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
@@ -1342,7 +1342,7 @@
 
   **Реализация C:** [string.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-600)
 
-  Источник: [string.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-588) · [string.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-91) · [LMX adapter: document.lm2:33743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33743)
+  Источник: [string.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-588) · [string.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-91) · [LMX adapter: document.lm2:33742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33742)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_02a86612b8add1fc).
 
@@ -1350,13 +1350,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33616)
+- [`document.dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33615)
 
   Создать строчную версию данной string
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33616):**
+  **Форма вызова [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33615):**
 
   ```lm2
   document.dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
@@ -1373,7 +1373,7 @@
 
   **Реализация C:** [string.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-977)
 
-  Источник: [string.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-966) · [string.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-109) · [LMX adapter: document.lm2:33605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33605)
+  Источник: [string.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-966) · [string.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-109) · [LMX adapter: document.lm2:33604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0f06760317d0337b).
 
@@ -1381,13 +1381,13 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33631)
+- [`document.dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33630)
 
   Создать версию заданной string в верхнем регистре
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33631):**
+  **Форма вызова [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33630):**
 
   ```lm2
   document.dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
@@ -1404,7 +1404,7 @@
 
   **Реализация C:** [string.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-931)
 
-  Источник: [string.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-920) · [string.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-105) · [LMX adapter: document.lm2:33620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33620)
+  Источник: [string.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-920) · [string.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-105) · [LMX adapter: document.lm2:33619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_48bd23621b97dfda).
 
@@ -1412,19 +1412,19 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35930)
+- [`document.dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35929)
 
   Освободите ссылку на string DOM.
 
-  **Форма вызова [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35930):**
+  **Форма вызова [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35929):**
 
   ```lm2
   document.dom\libdom\dom_string_unref(input_str)
   ```
 
-  **Реализация в заголовке:** [string.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919)
+  **Реализация в заголовке:** [string.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35918)
 
-  Источник: [string.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-35) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919) · [string.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919)
+  Источник: [string.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-35) · [LMX adapter: document.lm2:35918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35918) · [string.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa4f38dd0dab1857).
 
@@ -1432,9 +1432,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35502)
+- [`document.dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35501)
 
-  **Форма вызова [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35502):**
+  **Форма вызова [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35501):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_add(input_list input_value)
@@ -1442,7 +1442,7 @@
 
   **Реализация C:** [tokenlist.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-490)
 
-  Источник: [tokenlist.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-39) · [LMX adapter: document.lm2:35494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35494) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [tokenlist.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-39) · [LMX adapter: document.lm2:35493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35493) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f3345fb6d84dfe3b).
 
@@ -1450,9 +1450,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35530)
+- [`document.dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35529)
 
-  **Форма вызова [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35530):**
+  **Форма вызова [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35529):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
@@ -1460,7 +1460,7 @@
 
   **Реализация C:** [tokenlist.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-460)
 
-  Источник: [tokenlist.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-37) · [LMX adapter: document.lm2:35520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35520) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [tokenlist.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-37) · [LMX adapter: document.lm2:35519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35519) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3e428d7161f9f2d4).
 
@@ -1468,9 +1468,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34788)
+- [`document.dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34787)
 
-  **Форма вызова [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34788):**
+  **Форма вызова [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34787):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
@@ -1478,7 +1478,7 @@
 
   **Реализация C:** [tokenlist.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-284)
 
-  Источник: [tokenlist.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-21) · [LMX adapter: document.lm2:34777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34777) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [tokenlist.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-21) · [LMX adapter: document.lm2:34776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34776) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9686a29f5088d874).
 
@@ -1486,9 +1486,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35542)
+- [`document.dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35541)
 
-  **Форма вызова [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35542):**
+  **Форма вызова [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35541):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_get_length(input_list input_length)
@@ -1496,7 +1496,7 @@
 
   **Реализация C:** [tokenlist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-381)
 
-  Источник: [tokenlist.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-23) · [LMX adapter: document.lm2:35535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35535)
+  Источник: [tokenlist.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-23) · [LMX adapter: document.lm2:35534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_83bfb8584b05765b).
 
@@ -1504,9 +1504,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35489)
+- [`document.dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35488)
 
-  **Форма вызова [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35489):**
+  **Форма вызова [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35488):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_get_value(input_list input_value)
@@ -1514,7 +1514,7 @@
 
   **Реализация C:** [tokenlist.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-429)
 
-  Источник: [tokenlist.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-31) · [LMX adapter: document.lm2:35482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35482)
+  Источник: [tokenlist.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-31) · [LMX adapter: document.lm2:35481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b730f70316d7ff2d).
 
@@ -1522,9 +1522,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36030)
+- [`document.dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36029)
 
-  **Форма вызова [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36030):**
+  **Форма вызова [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36029):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_ref(input_list)
@@ -1532,7 +1532,7 @@
 
   **Реализация C:** [tokenlist.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-331)
 
-  Источник: [tokenlist.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-18) · [LMX adapter: document.lm2:36026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36026)
+  Источник: [tokenlist.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-18) · [LMX adapter: document.lm2:36025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_530eef5206da1e52).
 
@@ -1540,9 +1540,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35509)
+- [`document.dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35508)
 
-  **Форма вызова [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35509):**
+  **Форма вызова [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35508):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_remove(input_list input_value)
@@ -1550,7 +1550,7 @@
 
   **Реализация C:** [tokenlist.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-522)
 
-  Источник: [tokenlist.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-41) · [LMX adapter: document.lm2:35494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35494) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [tokenlist.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-41) · [LMX adapter: document.lm2:35493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35493) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ac9ab0a116bb9364).
 
@@ -1558,9 +1558,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35515)
+- [`document.dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35514)
 
-  **Форма вызова [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35515):**
+  **Форма вызова [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35514):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_set_value(input_list input_value)
@@ -1568,7 +1568,7 @@
 
   **Реализация C:** [tokenlist.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-444)
 
-  Источник: [tokenlist.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-34) · [LMX adapter: document.lm2:35494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35494)
+  Источник: [tokenlist.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-34) · [LMX adapter: document.lm2:35493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d5388a42dd20bc23).
 
@@ -1576,9 +1576,9 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36035)
+- [`document.dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36034)
 
-  **Форма вызова [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36035):**
+  **Форма вызова [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36034):**
 
   ```lm2
   document.dom\libdom\dom_tokenlist_unref(input_list)
@@ -1586,7 +1586,7 @@
 
   **Реализация C:** [tokenlist.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-344)
 
-  Источник: [tokenlist.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-19) · [LMX adapter: document.lm2:36026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36026)
+  Источник: [tokenlist.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=ru#line-19) · [LMX adapter: document.lm2:36025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_14d39661644dd59e).
 
@@ -1626,13 +1626,13 @@ Listener хранит обработчик события. Его регистр
 | `namespace` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | Event target, listener и тип события. Capture выбирает фазу; handler получает событие и pw, success принимает результат dispatch. |
 
-- [`document.dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26623)
+- [`document.dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26622)
 
   Создать EventListener.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
-  **Форма вызова [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26623):**
+  **Форма вызова [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26622):**
 
   ```lm2
   document.dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
@@ -1640,7 +1640,7 @@ Listener хранит обработчик события. Его регистр
 
   **Реализация C:** [event_listener.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-22)
 
-  Источник: [event_listener.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-13) · [event_listener.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-20) · [LMX adapter: document.lm2:26612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26612)
+  Источник: [event_listener.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-13) · [event_listener.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-20) · [LMX adapter: document.lm2:26611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_536dc7fd13111ce2).
 
@@ -1648,11 +1648,11 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35657)
+- [`document.dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35656)
 
   Заявить новую ссылку на object прослушивателя
 
-  **Форма вызова [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35657):**
+  **Форма вызова [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35656):**
 
   ```lm2
   document.dom\libdom\dom_event_listener_ref(input_listener)
@@ -1673,7 +1673,7 @@ Listener хранит обработчик события. Его регистр
 
   **Реализация C:** [event_listener.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-43)
 
-  Источник: [event_listener.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-38) · [event_listener.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-23) · [LMX adapter: document.lm2:35652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35652)
+  Источник: [event_listener.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-38) · [event_listener.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-23) · [LMX adapter: document.lm2:35651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c9fc7253b6267b89).
 
@@ -1681,11 +1681,11 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35663)
+- [`document.dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35662)
 
   Освободите ссылку на object прослушивателя
 
-  **Форма вызова [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35663):**
+  **Форма вызова [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35662):**
 
   ```lm2
   document.dom\libdom\dom_event_listener_unref(input_listener)
@@ -1693,7 +1693,7 @@ Listener хранит обработчик события. Его регистр
 
   **Реализация C:** [event_listener.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-53)
 
-  Источник: [event_listener.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-48) · [event_listener.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-24) · [LMX adapter: document.lm2:35652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35652)
+  Источник: [event_listener.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-48) · [event_listener.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=ru#line-24) · [LMX adapter: document.lm2:35651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_37f3be83ffb6c985).
 
@@ -1701,17 +1701,17 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26881)
+- [`document.dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26880)
 
-  **Форма вызова [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26881):**
+  **Форма вызова [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26880):**
 
   ```lm2
   document.dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
   ```
 
-  **Реализация в заголовке:** [event_target.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
+  **Реализация в заголовке:** [event_target.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26868)
 
-  Источник: [event_target.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [event_target.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26868) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cd975816a48092a8).
 
@@ -1719,17 +1719,17 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26853)
+- [`document.dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26852)
 
-  **Форма вызова [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26853):**
+  **Форма вызова [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26852):**
 
   ```lm2
   document.dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
-  **Реализация в заголовке:** [event_target.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
+  **Реализация в заголовке:** [event_target.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26838)
 
-  Источник: [event_target.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [event_target.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26838) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e055b1cdb3d84e96).
 
@@ -1737,17 +1737,17 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26904)
+- [`document.dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26903)
 
-  **Форма вызова [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26904):**
+  **Форма вызова [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26903):**
 
   ```lm2
   document.dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
   ```
 
-  **Реализация в заголовке:** [event_target.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26895)
+  **Реализация в заголовке:** [event_target.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26894)
 
-  Источник: [event_target.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26895)
+  Источник: [event_target.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26894)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_96ff3a9d04ae7e04).
 
@@ -1755,17 +1755,17 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26890)
+- [`document.dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26889)
 
-  **Форма вызова [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26890):**
+  **Форма вызова [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26889):**
 
   ```lm2
   document.dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
   ```
 
-  **Реализация в заголовке:** [event_target.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
+  **Реализация в заголовке:** [event_target.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26868)
 
-  Источник: [event_target.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [event_target.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26868) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_292c257040ea58cb).
 
@@ -1773,17 +1773,17 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26864)
+- [`document.dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26863)
 
-  **Форма вызова [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26864):**
+  **Форма вызова [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26863):**
 
   ```lm2
   document.dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
-  **Реализация в заголовке:** [event_target.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
+  **Реализация в заголовке:** [event_target.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26838)
 
-  Источник: [event_target.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
+  Источник: [event_target.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26838) · [string.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_34c6d13115e62a69).
 
@@ -1791,9 +1791,9 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31619)
+- [`document.dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31618)
 
-  **Форма вызова [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31619):**
+  **Форма вызова [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31618):**
 
   ```lm2
   document.dom\libdom\dom_html_script_element_get_event(input_element input_event)
@@ -1801,7 +1801,7 @@ Listener хранит обработчик события. Его регистр
 
   **Реализация через макрос:** [html_script_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-190) · [тело макроса: html_script_element.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
 
-  Источник: [html_script_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:31612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31612)
+  Источник: [html_script_element.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:31611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50e8ebaebb4186e0).
 
@@ -1809,9 +1809,9 @@ Listener хранит обработчик события. Его регистр
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31501)
+- [`document.dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31500)
 
-  **Форма вызова [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31501):**
+  **Форма вызова [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31500):**
 
   ```lm2
   document.dom\libdom\dom_html_script_element_set_event(input_ele input_event)
@@ -1819,7 +1819,7 @@ Listener хранит обработчик события. Его регистр
 
   **Реализация через макрос:** [html_script_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-190) · [тело макроса: html_script_element.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
 
-  Источник: [html_script_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:31494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31494)
+  Источник: [html_script_element.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=ru#line-60) · [LMX adapter: document.lm2:31493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-31493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_09a5bb87eae0c804).
 

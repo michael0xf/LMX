@@ -16,10 +16,10 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_cephes.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L22) | Элементарные и специальные математические функции, вероятностные распределения. |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38863) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1257) | Строки, память и переносимые операции стандартной библиотеки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L36625) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_cephes.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L21) | Элементарные и специальные математические функции, вероятностные распределения. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38862) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1256) | Строки, память и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L36624) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="adapter-examples"></a>
 <a id="примеры-адаптеров-на-lmx"></a>
@@ -111,9 +111,9 @@ SqrtExampleClient:
 
 **Аргументы:** `v`, `x` — Порядок `v` и вещественный аргумент `x` функции Struve.
 
-- [`math.struve`](../../docs/core_catalog/bindings/math.lm2#L221)
+- [`math.struve`](../../docs/core_catalog/bindings/math.lm2#L220)
 
-  **Форма вызова [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L221):**
+  **Форма вызова [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L220):**
 
   ```lm2
   math.cephes\struve(input_v input_x)
@@ -132,7 +132,7 @@ SqrtExampleClient:
 
   **Реализация C:** [struve.c:217 (struve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-217)
 
-  Источник: [lmx_cephes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [LMX adapter: math.lm2:209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6aa6da07e327a33).
 
@@ -150,13 +150,13 @@ SqrtExampleClient:
 | `x` | Число для проверки конечности, NaN или знака. В `copysign` из `x` берётся модуль. |
 | `y` | В `copysign` из `y` берётся знак результата. |
 
-- [`math.copysign`](../../docs/core_catalog/bindings/math.lm2#L36808)
+- [`math.copysign`](../../docs/core_catalog/bindings/math.lm2#L36807)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
   **Результат:** значение с плавающей запятой со знаком y и величиной x.
 
-  **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L36808):**
+  **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L36807):**
 
   ```lm2
   math.sdl\copysign(input_x input_y)
@@ -199,7 +199,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-137)
 
-  Источник: [SDL_stdinc.h:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4807) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800) · [SDL_stdinc.h:4831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4831) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800)
+  Источник: [SDL_stdinc.h:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4807) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799) · [SDL_stdinc.h:4831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4831) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed9461aaa7f3b238).
 
@@ -207,13 +207,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
+- [`math.copysignf`](../../docs/core_catalog/bindings/math.lm2#L36987)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
   **Результат:** значение с плавающей запятой со знаком y и величиной x.
 
-  **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988):**
+  **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L36987):**
 
   ```lm2
   math.sdl\copysignf(input_x input_y)
@@ -241,7 +241,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-148)
 
-  Источник: [SDL_stdinc.h:4833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4833) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980) · [SDL_stdinc.h:4857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4857) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980)
+  Источник: [SDL_stdinc.h:4833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4833) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979) · [SDL_stdinc.h:4857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4857) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1034248652ff335d).
 
@@ -249,13 +249,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
+- [`math.isinf`](../../docs/core_catalog/bindings/math.lm2#L36777)
 
   Возвращает значение, равное бесконечности.
 
   **Результат:** ненулевое значение, если значение равно бесконечности, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L36778):**
+  **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L36777):**
 
   ```lm2
   math.sdl\isinf(input_x)
@@ -274,7 +274,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-269)
 
-  Источник: [SDL_stdinc.h:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5195) · [LMX adapter: math.lm2:36771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36771) · [SDL_stdinc.h:5207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5207) · [LMX adapter: math.lm2:36771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36771)
+  Источник: [SDL_stdinc.h:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5195) · [LMX adapter: math.lm2:36770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36770) · [SDL_stdinc.h:5207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5207) · [LMX adapter: math.lm2:36770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afb5d42bf1013bce).
 
@@ -282,13 +282,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
+- [`math.isinff`](../../docs/core_catalog/bindings/math.lm2#L36957)
 
   Возвращает значение, равное бесконечности.
 
   **Результат:** ненулевое значение, если значение равно бесконечности, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L36958):**
+  **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L36957):**
 
   ```lm2
   math.sdl\isinff(input_x)
@@ -307,7 +307,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-278)
 
-  Источник: [SDL_stdinc.h:5209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5209) · [LMX adapter: math.lm2:36951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36951) · [SDL_stdinc.h:5221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5221) · [LMX adapter: math.lm2:36951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36951)
+  Источник: [SDL_stdinc.h:5209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5209) · [LMX adapter: math.lm2:36950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36950) · [SDL_stdinc.h:5221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5221) · [LMX adapter: math.lm2:36950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ac31f8a0580bfdb9).
 
@@ -315,13 +315,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
+- [`math.isnan`](../../docs/core_catalog/bindings/math.lm2#L36784)
 
   Возвращает значение, является ли значение NaN.
 
   **Результат:** ненулевое значение, если значение равно NaN, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L36785):**
+  **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L36784):**
 
   ```lm2
   math.sdl\isnan(input_x)
@@ -355,7 +355,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-289)
 
-  Источник: [SDL_stdinc.h:5223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5223) · [LMX adapter: math.lm2:36771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36771) · [SDL_stdinc.h:5235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5235) · [LMX adapter: math.lm2:36771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36771)
+  Источник: [SDL_stdinc.h:5223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5223) · [LMX adapter: math.lm2:36770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36770) · [SDL_stdinc.h:5235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5235) · [LMX adapter: math.lm2:36770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44585ec9065a82ba).
 
@@ -363,13 +363,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
+- [`math.isnanf`](../../docs/core_catalog/bindings/math.lm2#L36964)
 
   Возвращает значение, является ли значение NaN.
 
   **Результат:** ненулевое значение, если значение равно NaN, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965):**
+  **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L36964):**
 
   ```lm2
   math.sdl\isnanf(input_x)
@@ -388,7 +388,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-298)
 
-  Источник: [SDL_stdinc.h:5237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5237) · [LMX adapter: math.lm2:36951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36951) · [SDL_stdinc.h:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5249) · [LMX adapter: math.lm2:36951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36951)
+  Источник: [SDL_stdinc.h:5237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5237) · [LMX adapter: math.lm2:36950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36950) · [SDL_stdinc.h:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5249) · [LMX adapter: math.lm2:36950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_436f4a655c5e9282).
 
@@ -396,9 +396,9 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
+- [`math.isfinite`](../../docs/core_catalog/bindings/math.lm2#L474)
 
-  **Форма вызова [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L475):**
+  **Форма вызова [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L474):**
 
   ```lm2
   math.cephes\isfinite(input_x)
@@ -421,7 +421,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:188 (isfinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-188)
 
-  Источник: [lmx_cephes.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [LMX adapter: math.lm2:470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_df723c3806466f09).
 
@@ -429,9 +429,9 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
+- [`math.cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L479)
 
-  **Форма вызова [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L480):**
+  **Форма вызова [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L479):**
 
   ```lm2
   math.cephes\isnan(input_x)
@@ -439,7 +439,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-119)
 
-  Источник: [lmx_cephes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [LMX adapter: math.lm2:470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fb1d2f31c3d08586).
 
@@ -447,9 +447,9 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
+- [`math.signbit`](../../docs/core_catalog/bindings/math.lm2#L484)
 
-  **Форма вызова [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L485):**
+  **Форма вызова [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L484):**
 
   ```lm2
   math.cephes\signbit(input_x)
@@ -457,7 +457,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-78)
 
-  Источник: [lmx_cephes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [LMX adapter: math.lm2:470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_48b8519ef3f82eda).
 
@@ -475,13 +475,13 @@ SqrtExampleClient:
 | `a`, `b` | Целочисленные делимое `a` и делитель `b`; формы `div` возвращают частное и остаток. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` и `bb` — положительные параметры beta-распределения; `xx` — точка [0, 1] для `incbet`, `yy0` — вероятность [0, 1] для обратной `incbi`. |
 
-- [`math.abs`](../../docs/core_catalog/bindings/math.lm2#L37029)
+- [`math.abs`](../../docs/core_catalog/bindings/math.lm2#L37028)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение х.
 
-  **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L37029):**
+  **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L37028):**
 
   ```lm2
   math.sdl\abs(input_x)
@@ -513,7 +513,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-502)
 
-  Источник: [SDL_stdinc.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2111) · [LMX adapter: math.lm2:37022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37022) · [SDL_stdinc.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2121) · [LMX adapter: math.lm2:37022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37022)
+  Источник: [SDL_stdinc.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2111) · [LMX adapter: math.lm2:37021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37021) · [SDL_stdinc.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2121) · [LMX adapter: math.lm2:37021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fb4d4a0b7cbe300).
 
@@ -521,13 +521,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
+- [`math.fabs`](../../docs/core_catalog/bindings/math.lm2#L36710)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение `x`.
 
-  **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L36711):**
+  **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L36710):**
 
   ```lm2
   math.sdl\fabs(input_x)
@@ -567,7 +567,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-193)
 
-  Источник: [SDL_stdinc.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4979) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4998) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4979) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4998) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6199f465e4bc162).
 
@@ -575,13 +575,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
+- [`math.fabsf`](../../docs/core_catalog/bindings/math.lm2#L36890)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение `x`.
 
-  **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891):**
+  **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L36890):**
 
   ```lm2
   math.sdl\fabsf(input_x)
@@ -606,7 +606,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-202)
 
-  Источник: [SDL_stdinc.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5000) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5019) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5000) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5019) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db8f72160ab1d118).
 
@@ -614,13 +614,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
+- [`math.fmod`](../../docs/core_catalog/bindings/math.lm2#L36815)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
   **Результат:** остаток `x / y`.
 
-  **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L36816):**
+  **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L36815):**
 
   ```lm2
   math.sdl\fmod(input_x input_y)
@@ -668,7 +668,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-251)
 
-  Источник: [SDL_stdinc.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5135) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800) · [SDL_stdinc.h:5163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5163) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800)
+  Источник: [SDL_stdinc.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5135) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799) · [SDL_stdinc.h:5163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5163) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_611bc1b2246ea11b).
 
@@ -676,13 +676,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
+- [`math.fmodf`](../../docs/core_catalog/bindings/math.lm2#L36995)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
   **Результат:** остаток `x / y`.
 
-  **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996):**
+  **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L36995):**
 
   ```lm2
   math.sdl\fmodf(input_x input_y)
@@ -715,7 +715,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-260)
 
-  Источник: [SDL_stdinc.h:5165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5165) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980) · [SDL_stdinc.h:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5193) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980)
+  Источник: [SDL_stdinc.h:5165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5165) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979) · [SDL_stdinc.h:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5193) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_967f83e3c689939f).
 
@@ -723,13 +723,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
+- [`math.modf`](../../docs/core_catalog/bindings/math.lm2#L37056)
 
   Разделить `x` на целую и дробную части
 
   **Результат:** дробная часть `x`.
 
-  **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L37057):**
+  **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L37056):**
 
   ```lm2
   math.sdl\modf(input_x input_y)
@@ -752,7 +752,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-345)
 
-  Источник: [SDL_stdinc.h:5370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5370) · [LMX adapter: math.lm2:37048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37048) · [SDL_stdinc.h:5388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5388) · [LMX adapter: math.lm2:37048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37048)
+  Источник: [SDL_stdinc.h:5370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5370) · [LMX adapter: math.lm2:37047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37047) · [SDL_stdinc.h:5388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5388) · [LMX adapter: math.lm2:37047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e8bcaf8eb46d4bb).
 
@@ -760,13 +760,13 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
+- [`math.modff`](../../docs/core_catalog/bindings/math.lm2#L37084)
 
   Разделить `x` на целую и дробную части
 
   **Результат:** дробная часть `x`.
 
-  **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L37085):**
+  **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L37084):**
 
   ```lm2
   math.sdl\modff(input_x input_y)
@@ -789,7 +789,7 @@ SqrtExampleClient:
 
   **Реализация C:** [SDL_stdlib.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-354)
 
-  Источник: [SDL_stdinc.h:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5390) · [LMX adapter: math.lm2:37076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37076) · [SDL_stdinc.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5408) · [LMX adapter: math.lm2:37076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37076)
+  Источник: [SDL_stdinc.h:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5390) · [LMX adapter: math.lm2:37075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37075) · [SDL_stdinc.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5408) · [LMX adapter: math.lm2:37075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_261d3eec35aceebd).
 
@@ -797,9 +797,9 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
+- [`math.cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L325)
 
-  **Форма вызова [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L326):**
+  **Форма вызова [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L325):**
 
   ```lm2
   math.cephes\fabs(input_x)
@@ -807,7 +807,7 @@ SqrtExampleClient:
 
   **Реализация C:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=ru#line-32)
 
-  Источник: [lmx_cephes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2603c5b1ed9f2fc2).
 
@@ -815,9 +815,9 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
+- [`math.incbet`](../../docs/core_catalog/bindings/math.lm2#L56)
 
-  **Форма вызова [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L57):**
+  **Форма вызова [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L56):**
 
   ```lm2
   math.cephes\incbet(input_aa input_bb input_xx)
@@ -825,7 +825,7 @@ SqrtExampleClient:
 
   **Реализация C:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=ru#line-90)
 
-  Источник: [lmx_cephes.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [LMX adapter: math.lm2:50](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [LMX adapter: math.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-49) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_be93f7badc87f7dd).
 
@@ -833,9 +833,9 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
+- [`math.incbi`](../../docs/core_catalog/bindings/math.lm2#L67)
 
-  **Форма вызова [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L68):**
+  **Форма вызова [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L67):**
 
   ```lm2
   math.cephes\incbi(input_aa input_bb input_yy0)
@@ -843,7 +843,7 @@ SqrtExampleClient:
 
   **Реализация C:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=ru#line-62)
 
-  Источник: [lmx_cephes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [LMX adapter: math.lm2:61](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-61) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [LMX adapter: math.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-60) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_58112c544d8114ce).
 
@@ -851,7 +851,7 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
+- [`math.lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1295)
 
   **Пример LMX:**
 
@@ -861,7 +861,7 @@ SqrtExampleClient:
 
   Ожидаемый результат — `17`.
 
-  **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296):**
+  **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1295):**
 
   ```lm2
   math.ea_libc\lmx_ea_abs(input_value)
@@ -869,7 +869,7 @@ SqrtExampleClient:
 
   **Реализация C:** [abs.c:32 (abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
 
-  Источник: [lmx_ea_libc.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-64) · [LMX adapter: math.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1291)
+  Источник: [lmx_ea_libc.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-64) · [LMX adapter: math.lm2:1290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_611d815c6d5a9e84).
 
@@ -877,9 +877,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
+- [`math.lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1286)
 
-  **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287):**
+  **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1286):**
 
   ```lm2
   math.ea_libc\lmx_ea_div(input_a input_b)
@@ -887,7 +887,7 @@ SqrtExampleClient:
 
   **Реализация C:** [div.c:35 (div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
 
-  Источник: [lmx_ea_libc.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-68) · [LMX adapter: math.lm2:1281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1281)
+  Источник: [lmx_ea_libc.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-68) · [LMX adapter: math.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7a9c6b5ec7388ce2).
 
@@ -895,9 +895,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
+- [`math.lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1265)
 
-  **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266):**
+  **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1265):**
 
   ```lm2
   math.ea_libc\lmx_ea_fabs(input_value)
@@ -905,7 +905,7 @@ SqrtExampleClient:
 
   **Реализация C:** [fabs.c:4 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
 
-  Источник: [lmx_ea_libc.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-81) · [LMX adapter: math.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1261)
+  Источник: [lmx_ea_libc.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-81) · [LMX adapter: math.lm2:1260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_81358cc9833f4734).
 
@@ -913,9 +913,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
+- [`math.lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1275)
 
-  **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276):**
+  **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1275):**
 
   ```lm2
   math.ea_libc\lmx_ea_fabsf(input_value)
@@ -923,7 +923,7 @@ SqrtExampleClient:
 
   **Реализация C:** [fabsf.c:4 (fabsf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
 
-  Источник: [lmx_ea_libc.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-80) · [LMX adapter: math.lm2:1271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1271)
+  Источник: [lmx_ea_libc.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-80) · [LMX adapter: math.lm2:1270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_deabe52783243778).
 
@@ -931,9 +931,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
+- [`math.lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1320)
 
-  **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321):**
+  **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1320):**
 
   ```lm2
   math.ea_libc\lmx_ea_imaxabs(input_value)
@@ -941,7 +941,7 @@ SqrtExampleClient:
 
   **Реализация C:** [imaxabs.c:29 (imaxabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
 
-  Источник: [lmx_ea_libc.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-67) · [LMX adapter: math.lm2:1316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1316)
+  Источник: [lmx_ea_libc.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-67) · [LMX adapter: math.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2948e57fe591eb2).
 
@@ -949,9 +949,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
+- [`math.lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1311)
 
-  **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312):**
+  **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1311):**
 
   ```lm2
   math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -959,7 +959,7 @@ SqrtExampleClient:
 
   **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
 
-  Источник: [lmx_ea_libc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-71) · [LMX adapter: math.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1306)
+  Источник: [lmx_ea_libc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-71) · [LMX adapter: math.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_23d06dff8a7bf394).
 
@@ -967,9 +967,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
+- [`math.lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1340)
 
-  **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341):**
+  **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1340):**
 
   ```lm2
   math.ea_libc\lmx_ea_labs(input_value)
@@ -977,7 +977,7 @@ SqrtExampleClient:
 
   **Реализация C:** [labs.c:32 (labs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
 
-  Источник: [lmx_ea_libc.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-65) · [LMX adapter: math.lm2:1336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1336)
+  Источник: [lmx_ea_libc.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-65) · [LMX adapter: math.lm2:1335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b72175bf5ca4bcf3).
 
@@ -985,9 +985,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
+- [`math.lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1331)
 
-  **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332):**
+  **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1331):**
 
   ```lm2
   math.ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -995,7 +995,7 @@ SqrtExampleClient:
 
   **Реализация C:** [ldiv.c:35 (ldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
 
-  Источник: [lmx_ea_libc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-69) · [LMX adapter: math.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1326)
+  Источник: [lmx_ea_libc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-69) · [LMX adapter: math.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5988ffbe970a835a).
 
@@ -1003,9 +1003,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
+- [`math.lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1369)
 
-  **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370):**
+  **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1369):**
 
   ```lm2
   math.ea_libc\lmx_ea_llabs(input_value)
@@ -1013,7 +1013,7 @@ SqrtExampleClient:
 
   **Реализация C:** [llabs.c:29 (llabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
 
-  Источник: [lmx_ea_libc.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-66) · [LMX adapter: math.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1365)
+  Источник: [lmx_ea_libc.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-66) · [LMX adapter: math.lm2:1364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_50165eb495cd789e).
 
@@ -1021,9 +1021,9 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
+- [`math.lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1360)
 
-  **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361):**
+  **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1360):**
 
   ```lm2
   math.ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1031,7 +1031,7 @@ SqrtExampleClient:
 
   **Реализация C:** [lldiv.c:30 (lldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)
 
-  Источник: [lmx_ea_libc.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-70) · [LMX adapter: math.lm2:1355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1355)
+  Источник: [lmx_ea_libc.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-70) · [LMX adapter: math.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_8d958d9728488890).
 
@@ -1065,13 +1065,13 @@ DistanceFromOrigin:
 
 **Аргументы:** `value`, `x` — Целочисленное слово: функция подсчитывает биты либо находит ближайшую степень двойки.
 
-- [`math.HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657)
+- [`math.HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36656)
 
   Определите, имеет ли unsigned значение 32-bit ровно один установленный bit.
 
   **Результат:** true, если в `x` установлен ровно один bit, в противном случае — false.
 
-  **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657):**
+  **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36656):**
 
   ```lm2
   math.sdl\HasExactlyOneBitSet32(input_x)
@@ -1104,9 +1104,9 @@ DistanceFromOrigin:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-132) · [LMX adapter: math.lm2:36650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36650)
+  **Реализация в заголовке:** [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-132) · [LMX adapter: math.lm2:36649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36649)
 
-  Источник: [SDL_bits.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-114) · [LMX adapter: math.lm2:36650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36650) · [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-132) · [LMX adapter: math.lm2:36650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36650)
+  Источник: [SDL_bits.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-114) · [LMX adapter: math.lm2:36649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36649) · [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-132) · [LMX adapter: math.lm2:36649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26e10e247ede6e87).
 
@@ -1114,13 +1114,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
+- [`math.MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36645)
 
   Получите index старшего (установленного) bit в битовом номере 32.
 
   **Результат:** index старшего bit или -1, если значение равно 0.
 
-  **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646):**
+  **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36645):**
 
   ```lm2
   math.sdl\MostSignificantBitIndex32(input_x)
@@ -1139,9 +1139,9 @@ DistanceFromOrigin:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-65) · [LMX adapter: math.lm2:36639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36639)
+  **Реализация в заголовке:** [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-65) · [LMX adapter: math.lm2:36638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36638)
 
-  Источник: [SDL_bits.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-48) · [LMX adapter: math.lm2:36639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36639) · [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-65) · [LMX adapter: math.lm2:36639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36639)
+  Источник: [SDL_bits.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-48) · [LMX adapter: math.lm2:36638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36638) · [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-65) · [LMX adapter: math.lm2:36638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df7ad6531c06b3bc).
 
@@ -1149,9 +1149,9 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
+- [`math.lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1300)
 
-  **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301):**
+  **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1300):**
 
   ```lm2
   math.ea_libc\lmx_ea_fls(input_value)
@@ -1159,7 +1159,7 @@ DistanceFromOrigin:
 
   **Реализация C — варианты исходников:** [fls.c:36 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
 
-  Источник: [lmx_ea_libc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-77) · [LMX adapter: math.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1291)
+  Источник: [lmx_ea_libc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-77) · [LMX adapter: math.lm2:1290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f11f474f4e7dff2e).
 
@@ -1167,9 +1167,9 @@ DistanceFromOrigin:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
+- [`math.lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1349)
 
-  **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350):**
+  **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1349):**
 
   ```lm2
   math.ea_libc\lmx_ea_flsl(input_value)
@@ -1177,7 +1177,7 @@ DistanceFromOrigin:
 
   **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
 
-  Источник: [lmx_ea_libc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-78) · [LMX adapter: math.lm2:1345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1345)
+  Источник: [lmx_ea_libc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-78) · [LMX adapter: math.lm2:1344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_2d108501493de904).
 
@@ -1185,9 +1185,9 @@ DistanceFromOrigin:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math.lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
+- [`math.lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1378)
 
-  **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379):**
+  **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1378):**
 
   ```lm2
   math.ea_libc\lmx_ea_flsll(input_value)
@@ -1195,7 +1195,7 @@ DistanceFromOrigin:
 
   **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
 
-  Источник: [lmx_ea_libc.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-79) · [LMX adapter: math.lm2:1374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1374)
+  Источник: [lmx_ea_libc.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-79) · [LMX adapter: math.lm2:1373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e92da7a5a91c5453).
 
@@ -1213,13 +1213,13 @@ DistanceFromOrigin:
 | `x` | Округляемое число. |
 | `n`, `pw2` | Целый показатель степени двойки в `ldexp`: результат равен `x × 2^n`. |
 
-- [`math.ceil`](../../docs/core_catalog/bindings/math.lm2#L36690)
+- [`math.ceil`](../../docs/core_catalog/bindings/math.lm2#L36689)
 
   Вычислите потолок `x`.
 
   **Результат:** потолок `x`.
 
-  **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L36690):**
+  **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L36689):**
 
   ```lm2
   math.sdl\ceil(input_x)
@@ -1265,7 +1265,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-114)
 
-  Источник: [SDL_stdinc.h:4751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4751) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4777) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4751) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4777) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_917272fa6c63ad0c).
 
@@ -1273,13 +1273,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
+- [`math.ceilf`](../../docs/core_catalog/bindings/math.lm2#L36869)
 
   Вычислите потолок `x`.
 
   **Результат:** потолок `x`.
 
-  **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870):**
+  **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L36869):**
 
   ```lm2
   math.sdl\ceilf(input_x)
@@ -1310,7 +1310,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-128)
 
-  Источник: [SDL_stdinc.h:4779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4779) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4805) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4779) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4805) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faf8650655693c2e).
 
@@ -1318,13 +1318,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
+- [`math.floor`](../../docs/core_catalog/bindings/math.lm2#L36717)
 
   Вычислите пол `x`.
 
   **Результат:** пол `x`.
 
-  **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L36718):**
+  **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L36717):**
 
   ```lm2
   math.sdl\floor(input_x)
@@ -1370,7 +1370,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-211)
 
-  Источник: [SDL_stdinc.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5021) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5047) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5021) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5047) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9f89a07fda81d6d).
 
@@ -1378,13 +1378,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
+- [`math.floorf`](../../docs/core_catalog/bindings/math.lm2#L36897)
 
   Вычислите пол `x`.
 
   **Результат:** пол `x`.
 
-  **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L36898):**
+  **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L36897):**
 
   ```lm2
   math.sdl\floorf(input_x)
@@ -1415,7 +1415,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-220)
 
-  Источник: [SDL_stdinc.h:5049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5049) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5075) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5049) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5075) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b112b4894c72a85).
 
@@ -1423,13 +1423,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
+- [`math.lround`](../../docs/core_catalog/bindings/math.lm2#L36795)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L36796):**
+  **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L36795):**
 
   ```lm2
   math.sdl\lround(input_x)
@@ -1460,7 +1460,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-406)
 
-  Источник: [SDL_stdinc.h:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5532) · [LMX adapter: math.lm2:36789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36789) · [SDL_stdinc.h:5559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5559) · [LMX adapter: math.lm2:36789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36789)
+  Источник: [SDL_stdinc.h:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5532) · [LMX adapter: math.lm2:36788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36788) · [SDL_stdinc.h:5559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5559) · [LMX adapter: math.lm2:36788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29c63771af579090).
 
@@ -1468,13 +1468,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
+- [`math.lroundf`](../../docs/core_catalog/bindings/math.lm2#L36975)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976):**
+  **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L36975):**
 
   ```lm2
   math.sdl\lroundf(input_x)
@@ -1505,7 +1505,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-415)
 
-  Источник: [SDL_stdinc.h:5561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5561) · [LMX adapter: math.lm2:36969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36969) · [SDL_stdinc.h:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5588) · [LMX adapter: math.lm2:36969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36969)
+  Источник: [SDL_stdinc.h:5561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5561) · [LMX adapter: math.lm2:36968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36968) · [SDL_stdinc.h:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5588) · [LMX adapter: math.lm2:36968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36968)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbb5349e84ecf1).
 
@@ -1513,13 +1513,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.round`](../../docs/core_catalog/bindings/math.lm2#L36739)
+- [`math.round`](../../docs/core_catalog/bindings/math.lm2#L36738)
 
   Округлите `x` до ближайшего integer.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L36739):**
+  **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L36738):**
 
   ```lm2
   math.sdl\round(input_x)
@@ -1565,7 +1565,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-384)
 
-  Источник: [SDL_stdinc.h:5474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5474) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5501) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5474) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5501) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0647afa0df71da8).
 
@@ -1573,13 +1573,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
+- [`math.roundf`](../../docs/core_catalog/bindings/math.lm2#L36918)
 
   Округлите `x` до ближайшего integer.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L36919):**
+  **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L36918):**
 
   ```lm2
   math.sdl\roundf(input_x)
@@ -1610,7 +1610,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-397)
 
-  Источник: [SDL_stdinc.h:5503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5503) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5530) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5503) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5530) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8fcd70bc14a5757).
 
@@ -1618,13 +1618,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
+- [`math.scalbn`](../../docs/core_catalog/bindings/math.lm2#L37042)
 
   Масштабируйте `x` на целую степень двойки.
 
   **Результат:** `x * 2^n`.
 
-  **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043):**
+  **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L37042):**
 
   ```lm2
   math.sdl\scalbn(input_x input_n)
@@ -1668,7 +1668,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-424)
 
-  Источник: [SDL_stdinc.h:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5590) · [LMX adapter: math.lm2:37034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37034) · [SDL_stdinc.h:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5613) · [LMX adapter: math.lm2:37034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37034)
+  Источник: [SDL_stdinc.h:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5590) · [LMX adapter: math.lm2:37033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37033) · [SDL_stdinc.h:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5613) · [LMX adapter: math.lm2:37033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93f288959ec9b25e).
 
@@ -1676,13 +1676,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
+- [`math.scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37070)
 
   Масштабируйте `x` на целую степень двойки.
 
   **Результат:** `x * 2^n`.
 
-  **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071):**
+  **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37070):**
 
   ```lm2
   math.sdl\scalbnf(input_x input_n)
@@ -1710,7 +1710,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-439)
 
-  Источник: [SDL_stdinc.h:5615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5615) · [LMX adapter: math.lm2:37062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37062) · [SDL_stdinc.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5638) · [LMX adapter: math.lm2:37062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37062)
+  Источник: [SDL_stdinc.h:5615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5615) · [LMX adapter: math.lm2:37061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37061) · [SDL_stdinc.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5638) · [LMX adapter: math.lm2:37061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37061)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d49cf4bb74b9998).
 
@@ -1718,13 +1718,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
+- [`math.trunc`](../../docs/core_catalog/bindings/math.lm2#L36766)
 
   Усеките `x` до integer.
 
   **Результат:** `x` усекается до integer.
 
-  **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L36767):**
+  **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L36766):**
 
   ```lm2
   math.sdl\trunc(input_x)
@@ -1771,7 +1771,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-229)
 
-  Источник: [SDL_stdinc.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5077) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5104) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5077) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5104) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eddaa15f2df2010e).
 
@@ -1779,13 +1779,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
+- [`math.truncf`](../../docs/core_catalog/bindings/math.lm2#L36946)
 
   Усеките `x` до integer.
 
   **Результат:** `x` усекается до integer.
 
-  **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L36947):**
+  **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L36946):**
 
   ```lm2
   math.sdl\truncf(input_x)
@@ -1817,7 +1817,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-242)
 
-  Источник: [SDL_stdinc.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5106) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5133) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5106) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5133) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3da1f4c6885b59d).
 
@@ -1825,9 +1825,9 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
+- [`math.cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L265)
 
-  **Форма вызова [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L266):**
+  **Форма вызова [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L265):**
 
   ```lm2
   math.cephes\ceil(input_x)
@@ -1835,7 +1835,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-109)
 
-  Источник: [lmx_cephes.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_33f193c05b17ea37).
 
@@ -1843,9 +1843,9 @@ DistanceFromOrigin:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`math.cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
+- [`math.cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L330)
 
-  **Форма вызова [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L331):**
+  **Форма вызова [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L330):**
 
   ```lm2
   math.cephes\floor(input_x)
@@ -1853,7 +1853,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-166)
 
-  Источник: [lmx_cephes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4865d2fab3cdfd57).
 
@@ -1861,9 +1861,9 @@ DistanceFromOrigin:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`math.frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
+- [`math.frexp`](../../docs/core_catalog/bindings/math.lm2#L683)
 
-  **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L684):**
+  **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L683):**
 
   ```lm2
   math.cephes\frexp(input_x input_pw2)
@@ -1871,7 +1871,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-252)
 
-  Источник: [lmx_cephes.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [LMX adapter: math.lm2:676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-676) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [LMX adapter: math.lm2:675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-675) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0fe0ddce9b8a55e6).
 
@@ -1879,9 +1879,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
+- [`math.ldexp`](../../docs/core_catalog/bindings/math.lm2#L610)
 
-  **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L611):**
+  **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L610):**
 
   ```lm2
   math.cephes\ldexp(input_x input_pw2)
@@ -1905,7 +1905,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:359 (ldexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-359)
 
-  Источник: [lmx_cephes.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [LMX adapter: math.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-603) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [LMX adapter: math.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-602) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_5a478906bb005183).
 
@@ -1913,9 +1913,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
+- [`math.cephes\round`](../../docs/core_catalog/bindings/math.lm2#L420)
 
-  **Форма вызова [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L421):**
+  **Форма вызова [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L420):**
 
   ```lm2
   math.cephes\round(input_x)
@@ -1923,7 +1923,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=ru#line-42)
 
-  Источник: [lmx_cephes.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3290dcc3350c1ec6).
 
@@ -1940,13 +1940,13 @@ DistanceFromOrigin:
 | `y` | В `atan2(y, x)` — координата y; в `hypot(x, y)` — длина второго катета. |
 | `d`, `m`, `s` | Градусы, угловые минуты и секунды для перевода в радианы методом `radian`. |
 
-- [`math.acos`](../../docs/core_catalog/bindings/math.lm2#L36669)
+- [`math.acos`](../../docs/core_catalog/bindings/math.lm2#L36668)
 
   Вычислите арккосинус `x`.
 
   **Результат:** арккосинус `x` в радианах.
 
-  **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L36669):**
+  **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L36668):**
 
   ```lm2
   math.sdl\acos(input_x)
@@ -1992,7 +1992,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-63)
 
-  Источник: [SDL_stdinc.h:4495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4495) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4523) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4495) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4523) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee6b6391b1d342b7).
 
@@ -2000,13 +2000,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
+- [`math.acosf`](../../docs/core_catalog/bindings/math.lm2#L36848)
 
   Вычислите арккосинус `x`.
 
   **Результат:** арккосинус `x` в радианах.
 
-  **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L36849):**
+  **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L36848):**
 
   ```lm2
   math.sdl\acosf(input_x)
@@ -2037,7 +2037,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-81)
 
-  Источник: [SDL_stdinc.h:4525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4525) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4553) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4525) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4553) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17363e900b48ad1f).
 
@@ -2045,13 +2045,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
+- [`math.asin`](../../docs/core_catalog/bindings/math.lm2#L36675)
 
   Вычислите арксинус `x`.
 
   **Результат:** арксинус `x`, в радианах.
 
-  **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L36676):**
+  **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L36675):**
 
   ```lm2
   math.sdl\asin(input_x)
@@ -2097,7 +2097,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-90)
 
-  Источник: [SDL_stdinc.h:4555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4555) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4583) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4555) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4583) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff02207003697789).
 
@@ -2105,13 +2105,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
+- [`math.asinf`](../../docs/core_catalog/bindings/math.lm2#L36855)
 
   Вычислите арксинус `x`.
 
   **Результат:** арксинус `x`, в радианах.
 
-  **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L36856):**
+  **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L36855):**
 
   ```lm2
   math.sdl\asinf(input_x)
@@ -2142,7 +2142,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-105)
 
-  Источник: [SDL_stdinc.h:4585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4585) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4613) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4585) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4613) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e628fb9435d7ed95).
 
@@ -2150,13 +2150,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
+- [`math.atan`](../../docs/core_catalog/bindings/math.lm2#L36682)
 
   Вычислить арктангенс `x`.
 
   **Результат:** Арктангенс `x` в радианах или 0, если `x = 0`.
 
-  **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L36683):**
+  **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L36682):**
 
   ```lm2
   math.sdl\atan(input_x)
@@ -2206,7 +2206,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-27)
 
-  Источник: [SDL_stdlib.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-23) · [SDL_stdinc.h:4615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4615) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdlib.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-23) · [SDL_stdinc.h:4615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4615) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8373998da5266bba).
 
@@ -2214,13 +2214,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
+- [`math.atan2`](../../docs/core_catalog/bindings/math.lm2#L36836)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
   **Результат:** арктангенс `y / x` в радианах или, если `x = 0`, либо `-Pi/2`, `0`, , либо `Pi/2`, в зависимости от значения `y`.
 
-  **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L36837):**
+  **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L36836):**
 
   ```lm2
   math.sdl\atan2(input_y input_x)
@@ -2268,7 +2268,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-45)
 
-  Источник: [SDL_stdinc.h:4679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4679) · [LMX adapter: math.lm2:36828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36828) · [SDL_stdinc.h:4713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4713) · [LMX adapter: math.lm2:36828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36828)
+  Источник: [SDL_stdinc.h:4679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4679) · [LMX adapter: math.lm2:36827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36827) · [SDL_stdinc.h:4713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4713) · [LMX adapter: math.lm2:36827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c1b6e066586510d).
 
@@ -2276,13 +2276,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
+- [`math.atan2f`](../../docs/core_catalog/bindings/math.lm2#L37016)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
   **Результат:** арктангенс `y / x` в радианах или, если `x = 0`, либо `-Pi/2`, `0`, , либо `Pi/2`, в зависимости от значения `y`.
 
-  **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017):**
+  **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L37016):**
 
   ```lm2
   math.sdl\atan2f(input_y input_x)
@@ -2315,7 +2315,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-54)
 
-  Источник: [SDL_stdinc.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4715) · [LMX adapter: math.lm2:37008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37008) · [SDL_stdinc.h:4749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4749) · [LMX adapter: math.lm2:37008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37008)
+  Источник: [SDL_stdinc.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4715) · [LMX adapter: math.lm2:37007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37007) · [SDL_stdinc.h:4749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4749) · [LMX adapter: math.lm2:37007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df00d4294977000).
 
@@ -2323,13 +2323,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
+- [`math.atanf`](../../docs/core_catalog/bindings/math.lm2#L36862)
 
   Вычислить арктангенс `x`.
 
   **Результат:** Арктангенс `x` в радианах или 0, если `x = 0`.
 
-  **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L36863):**
+  **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L36862):**
 
   ```lm2
   math.sdl\atanf(input_x)
@@ -2362,7 +2362,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-36)
 
-  Источник: [SDL_stdinc.h:4647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4647) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4677) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4647) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4677) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d7cca72ee289d82).
 
@@ -2370,13 +2370,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
+- [`math.cos`](../../docs/core_catalog/bindings/math.lm2#L36696)
 
   Вычислите косинус `x`.
 
   **Результат:** косинус `x`.
 
-  **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L36697):**
+  **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L36696):**
 
   ```lm2
   math.sdl\cos(input_x)
@@ -2416,7 +2416,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-157)
 
-  Источник: [SDL_stdinc.h:4859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4859) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4885) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4859) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4885) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_05ceb9666eb3abe4).
 
@@ -2424,13 +2424,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
+- [`math.cosf`](../../docs/core_catalog/bindings/math.lm2#L36876)
 
   Вычислите косинус `x`.
 
   **Результат:** косинус `x`.
 
-  **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L36877):**
+  **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L36876):**
 
   ```lm2
   math.sdl\cosf(input_x)
@@ -2459,7 +2459,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-166)
 
-  Источник: [SDL_stdinc.h:4887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4887) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4913) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4887) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4913) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fe87ea73a1263b8).
 
@@ -2467,13 +2467,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
+- [`math.sin`](../../docs/core_catalog/bindings/math.lm2#L36745)
 
   Вычислите синус `x`.
 
   **Результат:** синус `x`.
 
-  **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L36746):**
+  **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L36745):**
 
   ```lm2
   math.sdl\sin(input_x)
@@ -2502,7 +2502,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-448)
 
-  Источник: [SDL_stdinc.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5640) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5666) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5640) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5666) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b173df46fb211d1f).
 
@@ -2510,13 +2510,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
+- [`math.sinf`](../../docs/core_catalog/bindings/math.lm2#L36925)
 
   Вычислите синус `x`.
 
   **Результат:** синус `x`.
 
-  **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L36926):**
+  **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L36925):**
 
   ```lm2
   math.sdl\sinf(input_x)
@@ -2545,7 +2545,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-457)
 
-  Источник: [SDL_stdinc.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5668) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5694) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5668) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5694) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b4214873e771f1).
 
@@ -2553,13 +2553,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
+- [`math.tan`](../../docs/core_catalog/bindings/math.lm2#L36759)
 
   Вычислите тангенс `x`.
 
   **Результат:** тангенс `x`.
 
-  **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L36760):**
+  **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L36759):**
 
   ```lm2
   math.sdl\tan(input_x)
@@ -2590,7 +2590,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-484)
 
-  Источник: [SDL_stdinc.h:5748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5748) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5776) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5748) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5776) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_256735740e1c4b47).
 
@@ -2598,13 +2598,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
+- [`math.tanf`](../../docs/core_catalog/bindings/math.lm2#L36939)
 
   Вычислите тангенс `x`.
 
   **Результат:** тангенс `x`.
 
-  **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L36940):**
+  **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L36939):**
 
   ```lm2
   math.sdl\tanf(input_x)
@@ -2635,7 +2635,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-493)
 
-  Источник: [SDL_stdinc.h:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5778) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5806) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5778) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5806) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c20da37238de5b1).
 
@@ -2643,9 +2643,9 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
+- [`math.cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L235)
 
-  **Форма вызова [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L236):**
+  **Форма вызова [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L235):**
 
   ```lm2
   math.cephes\acos(input_x)
@@ -2653,7 +2653,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-306)
 
-  Источник: [lmx_cephes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d0f76abc823ccaa5).
 
@@ -2661,9 +2661,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
+- [`math.acosh`](../../docs/core_catalog/bindings/math.lm2#L240)
 
-  **Форма вызова [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L241):**
+  **Форма вызова [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L240):**
 
   ```lm2
   math.cephes\acosh(input_x)
@@ -2671,7 +2671,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_35a9f3429093c77c).
 
@@ -2679,9 +2679,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
+- [`math.cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L245)
 
-  **Форма вызова [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L246):**
+  **Форма вызова [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L245):**
 
   ```lm2
   math.cephes\asin(input_x)
@@ -2689,7 +2689,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-255)
 
-  Источник: [lmx_cephes.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_23f162730a07fe23).
 
@@ -2697,9 +2697,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
+- [`math.asinh`](../../docs/core_catalog/bindings/math.lm2#L493)
 
-  **Форма вызова [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L494):**
+  **Форма вызова [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L493):**
 
   ```lm2
   math.cephes\asinh(input_xx)
@@ -2707,7 +2707,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=ru#line-123)
 
-  Источник: [lmx_cephes.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [LMX adapter: math.lm2:489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-489) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [LMX adapter: math.lm2:488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-488) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4145cc15c4127cb7).
 
@@ -2715,9 +2715,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
+- [`math.cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L250)
 
-  **Форма вызова [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L251):**
+  **Форма вызова [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L250):**
 
   ```lm2
   math.cephes\atan(input_x)
@@ -2725,7 +2725,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-191)
 
-  Источник: [lmx_cephes.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a40fe436376db8ab).
 
@@ -2733,9 +2733,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
+- [`math.cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L537)
 
-  **Форма вызова [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L538):**
+  **Форма вызова [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L537):**
 
   ```lm2
   math.cephes\atan2(input_y input_x)
@@ -2743,7 +2743,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-250)
 
-  Источник: [lmx_cephes.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [LMX adapter: math.lm2:532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-532) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [LMX adapter: math.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-531) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24adec162d878b0d).
 
@@ -2751,9 +2751,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
+- [`math.atanh`](../../docs/core_catalog/bindings/math.lm2#L255)
 
-  **Форма вызова [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L256):**
+  **Форма вызова [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L255):**
 
   ```lm2
   math.cephes\atanh(input_x)
@@ -2761,7 +2761,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=ru#line-125)
 
-  Источник: [lmx_cephes.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978f960de1e59f21).
 
@@ -2769,9 +2769,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
+- [`math.cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L270)
 
-  **Форма вызова [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L271):**
+  **Форма вызова [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L270):**
 
   ```lm2
   math.cephes\cos(input_x)
@@ -2779,7 +2779,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-297)
 
-  Источник: [lmx_cephes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_103ea02e017b27e8).
 
@@ -2787,9 +2787,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
+- [`math.cosdg`](../../docs/core_catalog/bindings/math.lm2#L275)
 
-  **Форма вызова [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L276):**
+  **Форма вызова [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L275):**
 
   ```lm2
   math.cephes\cosdg(input_x)
@@ -2812,7 +2812,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sindg.c:251 (cosdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-251)
 
-  Источник: [lmx_cephes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3b1a44b875dcf302).
 
@@ -2820,9 +2820,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
+- [`math.cosh`](../../docs/core_catalog/bindings/math.lm2#L280)
 
-  **Форма вызова [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L281):**
+  **Форма вызова [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L280):**
 
   ```lm2
   math.cephes\cosh(input_x)
@@ -2830,7 +2830,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=ru#line-58)
 
-  Источник: [lmx_cephes.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_762e6f1f1531a4a1).
 
@@ -2838,9 +2838,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
+- [`math.cosm1`](../../docs/core_catalog/bindings/math.lm2#L285)
 
-  **Форма вызова [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L286):**
+  **Форма вызова [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L285):**
 
   ```lm2
   math.cephes\cosm1(input_x)
@@ -2848,7 +2848,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-128)
 
-  Источник: [lmx_cephes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_800edf20ab65f556).
 
@@ -2856,9 +2856,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cot`](../../docs/core_catalog/bindings/math.lm2#L291)
+- [`math.cot`](../../docs/core_catalog/bindings/math.lm2#L290)
 
-  **Форма вызова [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L291):**
+  **Форма вызова [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L290):**
 
   ```lm2
   math.cephes\cot(input_x)
@@ -2866,7 +2866,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-219)
 
-  Источник: [lmx_cephes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20613088699937fa).
 
@@ -2874,9 +2874,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
+- [`math.cotdg`](../../docs/core_catalog/bindings/math.lm2#L295)
 
-  **Форма вызова [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L296):**
+  **Форма вызова [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L295):**
 
   ```lm2
   math.cephes\cotdg(input_x)
@@ -2884,7 +2884,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-171)
 
-  Источник: [lmx_cephes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac1e6f999e920703).
 
@@ -2892,9 +2892,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
+- [`math.hypot`](../../docs/core_catalog/bindings/math.lm2#L503)
 
-  **Форма вызова [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L504):**
+  **Форма вызова [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L503):**
 
   ```lm2
   math.cephes\hypot(input_x input_y)
@@ -2917,7 +2917,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cmplx.c:453 (hypot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-453)
 
-  Источник: [lmx_cephes.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [LMX adapter: math.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20a89ab2d387434d).
 
@@ -2925,9 +2925,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.radian`](../../docs/core_catalog/bindings/math.lm2#L186)
+- [`math.radian`](../../docs/core_catalog/bindings/math.lm2#L185)
 
-  **Форма вызова [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L186):**
+  **Форма вызова [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L185):**
 
   ```lm2
   math.cephes\radian(input_d input_m input_s)
@@ -2953,7 +2953,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:382 (radian)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-382)
 
-  Источник: [lmx_cephes.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [LMX adapter: math.lm2:179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-179) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [LMX adapter: math.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-178) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b34f901217b6203d).
 
@@ -2961,9 +2961,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
+- [`math.cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L425)
 
-  **Форма вызова [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L426):**
+  **Форма вызова [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L425):**
 
   ```lm2
   math.cephes\sin(input_x)
@@ -2971,7 +2971,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-217)
 
-  Источник: [lmx_cephes.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_094c01a96c8b3ba0).
 
@@ -2979,9 +2979,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
+- [`math.sindg`](../../docs/core_catalog/bindings/math.lm2#L430)
 
-  **Форма вызова [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L431):**
+  **Форма вызова [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L430):**
 
   ```lm2
   math.cephes\sindg(input_x)
@@ -3004,7 +3004,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sindg.c:186 (sindg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-186)
 
-  Источник: [lmx_cephes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e5fb67267e74e3fb).
 
@@ -3012,9 +3012,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
+- [`math.sinh`](../../docs/core_catalog/bindings/math.lm2#L435)
 
-  **Форма вызова [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L436):**
+  **Форма вызова [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L435):**
 
   ```lm2
   math.cephes\sinh(input_x)
@@ -3022,7 +3022,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=ru#line-111)
 
-  Источник: [lmx_cephes.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e158425d03ad201f).
 
@@ -3030,9 +3030,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
+- [`math.cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L445)
 
-  **Форма вызова [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L446):**
+  **Форма вызова [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L445):**
 
   ```lm2
   math.cephes\tan(input_x)
@@ -3040,7 +3040,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-199)
 
-  Источник: [lmx_cephes.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3ae68267f3453f3f).
 
@@ -3048,9 +3048,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
+- [`math.tandg`](../../docs/core_catalog/bindings/math.lm2#L450)
 
-  **Форма вызова [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L451):**
+  **Форма вызова [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L450):**
 
   ```lm2
   math.cephes\tandg(input_x)
@@ -3073,7 +3073,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tandg.c:163 (tandg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-163)
 
-  Источник: [lmx_cephes.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7997c922227d0171).
 
@@ -3081,9 +3081,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
+- [`math.tanh`](../../docs/core_catalog/bindings/math.lm2#L455)
 
-  **Форма вызова [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L456):**
+  **Форма вызова [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L455):**
 
   ```lm2
   math.cephes\tanh(input_x)
@@ -3091,7 +3091,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=ru#line-107)
 
-  Источник: [lmx_cephes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3f7b99dcac384602).
 
@@ -3110,13 +3110,13 @@ DistanceFromOrigin:
 | `ret`, `err` | `ret` получает результат сложения или умножения с проверкой переполнения; `err` — оценку ошибки гипергеометрической функции. |
 | `sign`, `type` | В `expx2` отрицательный `sign` выбирает `exp(−x²)`, иначе вычисляется `exp(x²)`. `type` выбирает поправку сходимости в `hyp2f0`. |
 
-- [`math.exp`](../../docs/core_catalog/bindings/math.lm2#L36704)
+- [`math.exp`](../../docs/core_catalog/bindings/math.lm2#L36703)
 
   Вычислите экспоненту `x`.
 
   **Результат:** значение `e^x`.
 
-  **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L36704):**
+  **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L36703):**
 
   ```lm2
   math.sdl\exp(input_x)
@@ -3163,7 +3163,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-175)
 
-  Источник: [SDL_stdinc.h:4915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4915) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:4945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4945) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:4915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4915) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:4945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4945) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a35528d0998d0fe).
 
@@ -3171,13 +3171,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
+- [`math.expf`](../../docs/core_catalog/bindings/math.lm2#L36883)
 
   Вычислите экспоненту `x`.
 
   **Результат:** значение `e^x`.
 
-  **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L36884):**
+  **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L36883):**
 
   ```lm2
   math.sdl\expf(input_x)
@@ -3209,7 +3209,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-184)
 
-  Источник: [SDL_stdinc.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4947) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:4977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4977) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4947) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:4977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4977) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_662b52111ee7bb69).
 
@@ -3217,13 +3217,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.log`](../../docs/core_catalog/bindings/math.lm2#L36725)
+- [`math.log`](../../docs/core_catalog/bindings/math.lm2#L36724)
 
   Вычислите натуральный логарифм `x`.
 
   **Результат:** натуральный логарифм `x`.
 
-  **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L36725):**
+  **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L36724):**
 
   ```lm2
   math.sdl\log(input_x)
@@ -3269,7 +3269,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-309)
 
-  Источник: [SDL_stdinc.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5251) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5279) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5251) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5279) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_825ccdf3542c4810).
 
@@ -3277,13 +3277,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
+- [`math.log10`](../../docs/core_catalog/bindings/math.lm2#L36731)
 
   Вычислите логарифм по основанию 10 от `x`.
 
   **Результат:** логарифм `x`.
 
-  **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L36732):**
+  **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L36731):**
 
   ```lm2
   math.sdl\log10(input_x)
@@ -3314,7 +3314,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-327)
 
-  Источник: [SDL_stdinc.h:5310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5310) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5338) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5310) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5338) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb6c2e16ee969c36).
 
@@ -3322,13 +3322,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
+- [`math.log10f`](../../docs/core_catalog/bindings/math.lm2#L36904)
 
   Вычислите логарифм по основанию 10 от `x`.
 
   **Результат:** логарифм `x`.
 
-  **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L36905):**
+  **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L36904):**
 
   ```lm2
   math.sdl\log10f(input_x)
@@ -3359,7 +3359,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-336)
 
-  Источник: [SDL_stdinc.h:5340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5340) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5368) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5340) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5368) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_517d3d24100297d0).
 
@@ -3367,13 +3367,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
+- [`math.logf`](../../docs/core_catalog/bindings/math.lm2#L36911)
 
   Вычислите натуральный логарифм `x`.
 
   **Результат:** натуральный логарифм `x`.
 
-  **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L36912):**
+  **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L36911):**
 
   ```lm2
   math.sdl\logf(input_x)
@@ -3403,7 +3403,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-318)
 
-  Источник: [SDL_stdinc.h:5281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5281) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5308) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5281) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5308) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80a7b2204e2fa6c8).
 
@@ -3411,13 +3411,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
+- [`math.pow`](../../docs/core_catalog/bindings/math.lm2#L36823)
 
   Возведите `x` в степень `y`.
 
   **Результат:** `x` возведен в степень `y`.
 
-  **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L36824):**
+  **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L36823):**
 
   ```lm2
   math.sdl\pow(input_x input_y)
@@ -3463,7 +3463,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-366)
 
-  Источник: [SDL_stdinc.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5410) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800) · [SDL_stdinc.h:5440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5440) · [LMX adapter: math.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36800)
+  Источник: [SDL_stdinc.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5410) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799) · [SDL_stdinc.h:5440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5440) · [LMX adapter: math.lm2:36799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9cb8ccd0e102ae).
 
@@ -3471,13 +3471,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
+- [`math.powf`](../../docs/core_catalog/bindings/math.lm2#L37003)
 
   Возведите `x` в степень `y`.
 
   **Результат:** `x` возведен в степень `y`.
 
-  **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L37004):**
+  **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L37003):**
 
   ```lm2
   math.sdl\powf(input_x input_y)
@@ -3508,7 +3508,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-375)
 
-  Источник: [SDL_stdinc.h:5442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5442) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980) · [SDL_stdinc.h:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5472) · [LMX adapter: math.lm2:36980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36980)
+  Источник: [SDL_stdinc.h:5442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5442) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979) · [SDL_stdinc.h:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5472) · [LMX adapter: math.lm2:36979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb339d9740740de7).
 
@@ -3516,13 +3516,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
+- [`math.size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37099)
 
   Добавьте два integer, проверив переполнение.
 
   **Результат:** false при переполнении, true, если результат добавляется без переполнения.
 
-  **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100):**
+  **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37099):**
 
   ```lm2
   math.sdl\size_add_check_overflow(input_a input_b input_ret)
@@ -3541,9 +3541,9 @@ DistanceFromOrigin:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6134) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  **Реализация в заголовке:** [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6134) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
-  Источник: [SDL_stdinc.h:6117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6117) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090) · [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6134) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  Источник: [SDL_stdinc.h:6117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6117) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089) · [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6134) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e49291e35864a44).
 
@@ -3551,19 +3551,19 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
+- [`math.size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37108)
 
   Это необходимо обернуть строкой, а не прямым #define, как и вызов __builtin_mul_overflow() выше.
 
-  **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109):**
+  **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37108):**
 
   ```lm2
   math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
 
-  **Реализация в заголовке:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  **Реализация в заголовке:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
-  Источник: [SDL_stdinc.h:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6145) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090) · [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  Источник: [SDL_stdinc.h:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6145) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089) · [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcd709730f631ad8).
 
@@ -3571,13 +3571,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
+- [`math.size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37117)
 
   Умножьте два integer, проверив на переполнение.
 
   **Результат:** false при переполнении, true, если результат умножается без переполнения.
 
-  **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118):**
+  **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37117):**
 
   ```lm2
   math.sdl\size_mul_check_overflow(input_a input_b input_ret)
@@ -3596,9 +3596,9 @@ DistanceFromOrigin:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6095) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  **Реализация в заголовке:** [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6095) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
-  Источник: [SDL_stdinc.h:6078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6078) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090) · [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6095) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  Источник: [SDL_stdinc.h:6078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6078) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089) · [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6095) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b3c71e9704cbe86).
 
@@ -3606,19 +3606,19 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
+- [`math.size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37126)
 
   Это необходимо обернуть строкой, а не прямым #define, поскольку __builtin_mul_overflow() является универсальным по type, но мы хотим быть последовательными в интерпретации a и b как size_t.
 
-  **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127):**
+  **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37126):**
 
   ```lm2
   math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
 
-  **Реализация в заголовке:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  **Реализация в заголовке:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
-  Источник: [SDL_stdinc.h:6106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6106) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090) · [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
+  Источник: [SDL_stdinc.h:6106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6106) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089) · [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [LMX adapter: math.lm2:37089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0cdbe3944ea49f52).
 
@@ -3626,7 +3626,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
+- [`math.sqrt`](../../docs/core_catalog/bindings/math.lm2#L36752)
 
   Вычислить квадратный корень из `x`.
 
@@ -3640,7 +3640,7 @@ DistanceFromOrigin:
 
   Ожидаемый результат — `9.0`.
 
-  **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753):**
+  **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L36752):**
 
   ```lm2
   math.sdl\sqrt(input_x)
@@ -3667,7 +3667,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-466)
 
-  Источник: [SDL_stdinc.h:5696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5696) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662) · [SDL_stdinc.h:5720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5720) · [LMX adapter: math.lm2:36662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36662)
+  Источник: [SDL_stdinc.h:5696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5696) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661) · [SDL_stdinc.h:5720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5720) · [LMX adapter: math.lm2:36661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7cd9ed001749fd0e).
 
@@ -3675,13 +3675,13 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
+- [`math.sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36932)
 
   Вычислить квадратный корень из `x`.
 
   **Результат:** Квадратный корень из `x`.
 
-  **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933):**
+  **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36932):**
 
   ```lm2
   math.sdl\sqrtf(input_x)
@@ -3708,7 +3708,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [SDL_stdlib.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-475)
 
-  Источник: [SDL_stdinc.h:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5722) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842) · [SDL_stdinc.h:5746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5746) · [LMX adapter: math.lm2:36842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36842)
+  Источник: [SDL_stdinc.h:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5722) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841) · [SDL_stdinc.h:5746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-5746) · [LMX adapter: math.lm2:36841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_187058960e793da9).
 
@@ -3716,9 +3716,9 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math.airy`](../../docs/core_catalog/bindings/math.lm2#L671)
+- [`math.airy`](../../docs/core_catalog/bindings/math.lm2#L670)
 
-  **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L671):**
+  **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L670):**
 
   ```lm2
   math.cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -3726,7 +3726,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=ru#line-838)
 
-  Источник: [lmx_cephes.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [LMX adapter: math.lm2:661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-661) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [LMX adapter: math.lm2:660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-660) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4471672649e43562).
 
@@ -3734,9 +3734,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.beta`](../../docs/core_catalog/bindings/math.lm2#L78)
+- [`math.beta`](../../docs/core_catalog/bindings/math.lm2#L77)
 
-  **Форма вызова [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L78):**
+  **Форма вызова [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L77):**
 
   ```lm2
   math.cephes\beta(input_a input_b)
@@ -3759,7 +3759,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [beta.c:80 (beta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-80)
 
-  Источник: [lmx_cephes.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [LMX adapter: math.lm2:72](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3d4cb6851988156f).
 
@@ -3767,9 +3767,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
+- [`math.cbrt`](../../docs/core_catalog/bindings/math.lm2#L260)
 
-  **Форма вызова [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L261):**
+  **Форма вызова [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L260):**
 
   ```lm2
   math.cephes\cbrt(input_x)
@@ -3792,7 +3792,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cbrt.c:61 (cbrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcbrt.c&lang=ru#line-61)
 
-  Источник: [lmx_cephes.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_86d2aa733a3ead84).
 
@@ -3800,7 +3800,7 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.erf`](../../docs/core_catalog/bindings/math.lm2#L301)
+- [`math.erf`](../../docs/core_catalog/bindings/math.lm2#L300)
 
   **Пример LMX:**
 
@@ -3810,7 +3810,7 @@ DistanceFromOrigin:
 
   Ожидаемый результат — `0.0`.
 
-  **Форма вызова [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L301):**
+  **Форма вызова [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L300):**
 
   ```lm2
   math.cephes\erf(input_x)
@@ -3818,7 +3818,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513)
 
-  Источник: [lmx_cephes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24f08cafb8396540).
 
@@ -3826,9 +3826,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
+- [`math.erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
 
-  **Форма вызова [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L31):**
+  **Форма вызова [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L30):**
 
   ```lm2
   math.cephes\erfc(input_a)
@@ -3836,7 +3836,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-435)
 
-  Источник: [lmx_cephes.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [LMX adapter: math.lm2:26](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2244a9b566f386bc).
 
@@ -3844,9 +3844,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
+- [`math.cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L305)
 
-  **Форма вызова [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L306):**
+  **Форма вызова [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L305):**
 
   ```lm2
   math.cephes\exp(input_x)
@@ -3854,7 +3854,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=ru#line-154)
 
-  Источник: [lmx_cephes.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3a27dd670e4aa6a9).
 
@@ -3862,9 +3862,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
+- [`math.exp10`](../../docs/core_catalog/bindings/math.lm2#L310)
 
-  **Форма вызова [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L311):**
+  **Форма вызова [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L310):**
 
   ```lm2
   math.cephes\exp10(input_x)
@@ -3887,7 +3887,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp10.c:173 (exp10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp10.c&lang=ru#line-173)
 
-  Источник: [lmx_cephes.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97202826a3bde671).
 
@@ -3895,9 +3895,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
+- [`math.exp2`](../../docs/core_catalog/bindings/math.lm2#L315)
 
-  **Форма вызова [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L316):**
+  **Форма вызова [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L315):**
 
   ```lm2
   math.cephes\exp2(input_x)
@@ -3920,7 +3920,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp2.c:137 (exp2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp2.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c88e9af4ff5e26f6).
 
@@ -3928,9 +3928,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
+- [`math.expm1`](../../docs/core_catalog/bindings/math.lm2#L320)
 
-  **Форма вызова [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L321):**
+  **Форма вызова [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L320):**
 
   ```lm2
   math.cephes\expm1(input_x)
@@ -3938,7 +3938,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-89)
 
-  Источник: [lmx_cephes.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_967acf6696dc27a8).
 
@@ -3946,9 +3946,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
+- [`math.expx2`](../../docs/core_catalog/bindings/math.lm2#L621)
 
-  **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L622):**
+  **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L621):**
 
   ```lm2
   math.cephes\expx2(input_x input_sign)
@@ -3956,7 +3956,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=ru#line-61)
 
-  Источник: [lmx_cephes.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [LMX adapter: math.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-615) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [LMX adapter: math.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-614) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0bbde0c5eb7d50c6).
 
@@ -3964,9 +3964,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
+- [`math.gamma`](../../docs/core_catalog/bindings/math.lm2#L335)
 
-  **Форма вызова [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L336):**
+  **Форма вызова [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L335):**
 
   ```lm2
   math.cephes\gamma(input_x)
@@ -3989,7 +3989,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [gamma.c:324 (gamma)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-324)
 
-  Источник: [lmx_cephes.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_6bf54a6c5d8fab87).
 
@@ -4012,9 +4012,9 @@ DistanceFromOrigin:
           double:
               orders := math.gamma(6.0)
               half := math.gamma(0.5)
-          Standard\assert(orders = 120.0)
-          Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
-          Standard\puts("permutations of five tasks = 120")
+          standard.assert(orders = 120.0)
+          standard.assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
+          standard.puts("permutations of five tasks = 120")
           return: 0
   ```
 
@@ -4022,9 +4022,9 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru&ref=main#line-1)
 
-- [`math.hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587)
+- [`math.hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L586)
 
-  **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587):**
+  **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L586):**
 
   ```lm2
   math.cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -4032,7 +4032,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-288)
 
-  Источник: [lmx_cephes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [LMX adapter: math.lm2:573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-573) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [LMX adapter: math.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-572) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c15fae9fbbe95bd2).
 
@@ -4040,9 +4040,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
+- [`math.hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L98)
 
-  **Форма вызова [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99):**
+  **Форма вызова [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L98):**
 
   ```lm2
   math.cephes\hyp2f1(input_a input_b input_c input_x)
@@ -4050,7 +4050,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=ru#line-111)
 
-  Источник: [lmx_cephes.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [LMX adapter: math.lm2:88](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-88) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [LMX adapter: math.lm2:87](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-87) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_50287f84c7eb321c).
 
@@ -4058,9 +4058,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
+- [`math.hyperg`](../../docs/core_catalog/bindings/math.lm2#L132)
 
-  **Форма вызова [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L133):**
+  **Форма вызова [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L132):**
 
   ```lm2
   math.cephes\hyperg(input_a input_b input_x)
@@ -4068,7 +4068,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-87)
 
-  Источник: [lmx_cephes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [LMX adapter: math.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2ab82dd99bb7d232).
 
@@ -4076,9 +4076,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.i0`](../../docs/core_catalog/bindings/math.lm2#L341)
+- [`math.i0`](../../docs/core_catalog/bindings/math.lm2#L340)
 
-  **Форма вызова [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L341):**
+  **Форма вызова [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L340):**
 
   ```lm2
   math.cephes\i0(input_x)
@@ -4086,7 +4086,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-362)
 
-  Источник: [lmx_cephes.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7b69cf027ab912fc).
 
@@ -4094,9 +4094,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
+- [`math.i0e`](../../docs/core_catalog/bindings/math.lm2#L345)
 
-  **Форма вызова [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L346):**
+  **Форма вызова [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L345):**
 
   ```lm2
   math.cephes\i0e(input_x)
@@ -4104,7 +4104,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-382)
 
-  Источник: [lmx_cephes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_59ef14d2fa826279).
 
@@ -4112,9 +4112,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.i1`](../../docs/core_catalog/bindings/math.lm2#L351)
+- [`math.i1`](../../docs/core_catalog/bindings/math.lm2#L350)
 
-  **Форма вызова [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L351):**
+  **Форма вызова [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L350):**
 
   ```lm2
   math.cephes\i1(input_x)
@@ -4122,7 +4122,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-362)
 
-  Источник: [lmx_cephes.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b394033154b56874).
 
@@ -4130,9 +4130,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
+- [`math.i1e`](../../docs/core_catalog/bindings/math.lm2#L355)
 
-  **Форма вызова [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L356):**
+  **Форма вызова [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L355):**
 
   ```lm2
   math.cephes\i1e(input_x)
@@ -4140,7 +4140,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-384)
 
-  Источник: [lmx_cephes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f40f329e00ddff66).
 
@@ -4148,9 +4148,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.igam`](../../docs/core_catalog/bindings/math.lm2#L143)
+- [`math.igam`](../../docs/core_catalog/bindings/math.lm2#L142)
 
-  **Форма вызова [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L143):**
+  **Форма вызова [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L142):**
 
   ```lm2
   math.cephes\igam(input_a input_x)
@@ -4158,7 +4158,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-176)
 
-  Источник: [lmx_cephes.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [LMX adapter: math.lm2:137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ed9f71827176b4eb).
 
@@ -4166,9 +4166,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
+- [`math.igamc`](../../docs/core_catalog/bindings/math.lm2#L148)
 
-  **Форма вызова [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L149):**
+  **Форма вызова [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L148):**
 
   ```lm2
   math.cephes\igamc(input_a input_x)
@@ -4176,7 +4176,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-101)
 
-  Источник: [lmx_cephes.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [LMX adapter: math.lm2:137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ff5664c65ac90418).
 
@@ -4184,9 +4184,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.igami`](../../docs/core_catalog/bindings/math.lm2#L46)
+- [`math.igami`](../../docs/core_catalog/bindings/math.lm2#L45)
 
-  **Форма вызова [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
+  **Форма вызова [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L45):**
 
   ```lm2
   math.cephes\igami(input_a input_y0)
@@ -4194,7 +4194,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=ru#line-66)
 
-  Источник: [lmx_cephes.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [LMX adapter: math.lm2:40](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [LMX adapter: math.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_30214e8682b4a6d1).
 
@@ -4202,9 +4202,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.iv`](../../docs/core_catalog/bindings/math.lm2#L215)
+- [`math.iv`](../../docs/core_catalog/bindings/math.lm2#L214)
 
-  **Форма вызова [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L215):**
+  **Форма вызова [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L214):**
 
   ```lm2
   math.cephes\iv(input_v input_x)
@@ -4212,7 +4212,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=ru#line-68)
 
-  Источник: [lmx_cephes.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [LMX adapter: math.lm2:209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4c2d3f6dc47dd96f).
 
@@ -4220,9 +4220,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.j0`](../../docs/core_catalog/bindings/math.lm2#L361)
+- [`math.j0`](../../docs/core_catalog/bindings/math.lm2#L360)
 
-  **Форма вызова [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L361):**
+  **Форма вызова [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L360):**
 
   ```lm2
   math.cephes\j0(input_x)
@@ -4230,7 +4230,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-475)
 
-  Источник: [lmx_cephes.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_616cc384f435c862).
 
@@ -4251,11 +4251,11 @@ DistanceFromOrigin:
       return: int
       run:
           node :double 2.4048255576957728
-          Standard\assert(math.j0(0.0) = 1.0)
-          Standard\assert(math.fabs(math.j0(node)) < 1e-12)
-          Standard\assert(math.j0(2.0) > 0.0)
-          Standard\assert(math.j0(3.0) < 0.0)
-          Standard\puts("first radial node = 2.4048255577")
+          standard.assert(math.j0(0.0) = 1.0)
+          standard.assert(math.fabs(math.j0(node)) < 1e-12)
+          standard.assert(math.j0(2.0) > 0.0)
+          standard.assert(math.j0(3.0) < 0.0)
+          standard.puts("first radial node = 2.4048255577")
           return: 0
   ```
 
@@ -4263,9 +4263,9 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru&ref=main#line-1)
 
-- [`math.j1`](../../docs/core_catalog/bindings/math.lm2#L366)
+- [`math.j1`](../../docs/core_catalog/bindings/math.lm2#L365)
 
-  **Форма вызова [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L366):**
+  **Форма вызова [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L365):**
 
   ```lm2
   math.cephes\j1(input_x)
@@ -4273,7 +4273,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-461)
 
-  Источник: [lmx_cephes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fde57f70be327a65).
 
@@ -4281,9 +4281,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.jn`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math.jn`](../../docs/core_catalog/bindings/math.lm2#L778)
 
-  **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L779):**
+  **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L778):**
 
   ```lm2
   math.cephes\jn(input_n input_x)
@@ -4291,7 +4291,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=ru#line-58)
 
-  Источник: [lmx_cephes.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [LMX adapter: math.lm2:772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_017328047092df67).
 
@@ -4299,9 +4299,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.jv`](../../docs/core_catalog/bindings/math.lm2#L196)
+- [`math.jv`](../../docs/core_catalog/bindings/math.lm2#L195)
 
-  **Форма вызова [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L196):**
+  **Форма вызова [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L195):**
 
   ```lm2
   math.cephes\jv(input_n input_x)
@@ -4309,7 +4309,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=ru#line-92)
 
-  Источник: [lmx_cephes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [LMX adapter: math.lm2:190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-190) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [LMX adapter: math.lm2:189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-189) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fbe34eb57b8fec77).
 
@@ -4317,9 +4317,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.k0`](../../docs/core_catalog/bindings/math.lm2#L371)
+- [`math.k0`](../../docs/core_catalog/bindings/math.lm2#L370)
 
-  **Форма вызова [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L371):**
+  **Форма вызова [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L370):**
 
   ```lm2
   math.cephes\k0(input_x)
@@ -4327,7 +4327,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-288)
 
-  Источник: [lmx_cephes.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8a8f219dc59e0f23).
 
@@ -4335,9 +4335,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
+- [`math.k0e`](../../docs/core_catalog/bindings/math.lm2#L375)
 
-  **Форма вызова [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L376):**
+  **Форма вызова [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L375):**
 
   ```lm2
   math.cephes\k0e(input_x)
@@ -4345,7 +4345,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-313)
 
-  Источник: [lmx_cephes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7783b2f99901ada6).
 
@@ -4353,9 +4353,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.k1`](../../docs/core_catalog/bindings/math.lm2#L381)
+- [`math.k1`](../../docs/core_catalog/bindings/math.lm2#L380)
 
-  **Форма вызова [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L381):**
+  **Форма вызова [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L380):**
 
   ```lm2
   math.cephes\k1(input_x)
@@ -4363,7 +4363,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-291)
 
-  Источник: [lmx_cephes.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_082329147ff27dab).
 
@@ -4371,9 +4371,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
+- [`math.k1e`](../../docs/core_catalog/bindings/math.lm2#L385)
 
-  **Форма вызова [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L386):**
+  **Форма вызова [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L385):**
 
   ```lm2
   math.cephes\k1e(input_x)
@@ -4381,7 +4381,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-316)
 
-  Источник: [lmx_cephes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fe3606bfbf803200).
 
@@ -4389,9 +4389,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.kn`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math.kn`](../../docs/core_catalog/bindings/math.lm2#L756)
 
-  **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L757):**
+  **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L756):**
 
   ```lm2
   math.cephes\kn(input_nn input_x)
@@ -4399,7 +4399,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=ru#line-94)
 
-  Источник: [lmx_cephes.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [LMX adapter: math.lm2:750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-750) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [LMX adapter: math.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-749) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1f8627eb51453e62).
 
@@ -4407,9 +4407,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
+- [`math.lbeta`](../../docs/core_catalog/bindings/math.lm2#L83)
 
-  **Форма вызова [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L84):**
+  **Форма вызова [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L83):**
 
   ```lm2
   math.cephes\lbeta(input_a input_b)
@@ -4417,7 +4417,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-140)
 
-  Источник: [lmx_cephes.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [LMX adapter: math.lm2:72](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c9fb036b4deff8fa).
 
@@ -4425,9 +4425,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
+- [`math.lgam`](../../docs/core_catalog/bindings/math.lm2#L390)
 
-  **Форма вызова [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L391):**
+  **Форма вызова [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L390):**
 
   ```lm2
   math.cephes\lgam(input_x)
@@ -4435,7 +4435,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-577)
 
-  Источник: [lmx_cephes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_80a79e8e9c782b07).
 
@@ -4443,9 +4443,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
+- [`math.cephes\log`](../../docs/core_catalog/bindings/math.lm2#L395)
 
-  **Форма вызова [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L396):**
+  **Форма вызова [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L395):**
 
   ```lm2
   math.cephes\log(input_x)
@@ -4453,7 +4453,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=ru#line-209)
 
-  Источник: [lmx_cephes.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b3a357fa97b30a34).
 
@@ -4461,9 +4461,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
+- [`math.cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L400)
 
-  **Форма вызова [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L401):**
+  **Форма вызова [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L400):**
 
   ```lm2
   math.cephes\log10(input_x)
@@ -4486,7 +4486,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log10.c:157 (log10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog10.c&lang=ru#line-157)
 
-  Источник: [lmx_cephes.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_edf5bff2e4c2e8d0).
 
@@ -4494,9 +4494,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
+- [`math.log1p`](../../docs/core_catalog/bindings/math.lm2#L405)
 
-  **Форма вызова [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L406):**
+  **Форма вызова [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L405):**
 
   ```lm2
   math.cephes\log1p(input_x)
@@ -4504,7 +4504,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-56)
 
-  Источник: [lmx_cephes.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac06760dd65e0edb).
 
@@ -4528,9 +4528,9 @@ DistanceFromOrigin:
               relativeChange := 1e-12
               logarithmicChange := math.log1p(relativeChange)
               recovered := math.expm1(logarithmicChange)
-          Standard\assert(logarithmicChange > 0.0)
-          Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
-          Standard\puts("relative change recovered = 1e-12")
+          standard.assert(logarithmicChange > 0.0)
+          standard.assert(math.fabs(recovered - relativeChange) < 1e-27)
+          standard.puts("relative change recovered = 1e-12")
           return: 0
   ```
 
@@ -4538,9 +4538,9 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru&ref=main#line-1)
 
-- [`math.log2`](../../docs/core_catalog/bindings/math.lm2#L411)
+- [`math.log2`](../../docs/core_catalog/bindings/math.lm2#L410)
 
-  **Форма вызова [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L411):**
+  **Форма вызова [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L410):**
 
   ```lm2
   math.cephes\log2(input_x)
@@ -4563,7 +4563,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log2.c:218 (log2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog2.c&lang=ru#line-218)
 
-  Источник: [lmx_cephes.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8e816e1b7f7cfe00).
 
@@ -4571,9 +4571,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
+- [`math.onef2`](../../docs/core_catalog/bindings/math.lm2#L555)
 
-  **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L556):**
+  **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L555):**
 
   ```lm2
   math.cephes\onef2(input_a input_b input_c input_x input_err)
@@ -4581,7 +4581,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-60)
 
-  Источник: [lmx_cephes.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [LMX adapter: math.lm2:543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3887f01ee3306290).
 
@@ -4589,9 +4589,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
+- [`math.cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L509)
 
-  **Форма вызова [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L510):**
+  **Форма вызова [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L509):**
 
   ```lm2
   math.cephes\pow(input_x input_y)
@@ -4599,7 +4599,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=ru#line-366)
 
-  Источник: [lmx_cephes.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [LMX adapter: math.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6847b79377ea5d9).
 
@@ -4607,9 +4607,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.powi`](../../docs/core_catalog/bindings/math.lm2#L599)
+- [`math.powi`](../../docs/core_catalog/bindings/math.lm2#L598)
 
-  **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L599):**
+  **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L598):**
 
   ```lm2
   math.cephes\powi(input_x input_nn)
@@ -4633,7 +4633,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [powi.c:57 (powi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpowi.c&lang=ru#line-57)
 
-  Источник: [lmx_cephes.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [LMX adapter: math.lm2:592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-592) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [LMX adapter: math.lm2:591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-591) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3e15da4c096424a9).
 
@@ -4641,9 +4641,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.psi`](../../docs/core_catalog/bindings/math.lm2#L416)
+- [`math.psi`](../../docs/core_catalog/bindings/math.lm2#L415)
 
-  **Форма вызова [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L416):**
+  **Форма вызова [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L415):**
 
   ```lm2
   math.cephes\psi(input_x)
@@ -4651,7 +4651,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=ru#line-122)
 
-  Источник: [lmx_cephes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9c1524978f2145f9).
 
@@ -4659,9 +4659,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
+- [`math.cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L440)
 
-  **Форма вызова [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L441):**
+  **Форма вызова [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L440):**
 
   ```lm2
   math.cephes\sqrt(input_x)
@@ -4684,7 +4684,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sqrt.c:57 (sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsqrt.c&lang=ru#line-57)
 
-  Источник: [lmx_cephes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea061486af6a4996).
 
@@ -4692,9 +4692,9 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
+- [`math.threef0`](../../docs/core_catalog/bindings/math.lm2#L567)
 
-  **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L568):**
+  **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L567):**
 
   ```lm2
   math.cephes\threef0(input_a input_b input_c input_x input_err)
@@ -4702,7 +4702,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-129)
 
-  Источник: [lmx_cephes.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [LMX adapter: math.lm2:543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b682b2a0c3c3a97c).
 
@@ -4710,9 +4710,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.y0`](../../docs/core_catalog/bindings/math.lm2#L461)
+- [`math.y0`](../../docs/core_catalog/bindings/math.lm2#L460)
 
-  **Форма вызова [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L461):**
+  **Форма вызова [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L460):**
 
   ```lm2
   math.cephes\y0(input_x)
@@ -4720,7 +4720,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-518)
 
-  Источник: [lmx_cephes.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_85e7ada6e657044e).
 
@@ -4728,9 +4728,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.y1`](../../docs/core_catalog/bindings/math.lm2#L466)
+- [`math.y1`](../../docs/core_catalog/bindings/math.lm2#L465)
 
-  **Форма вызова [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L466):**
+  **Форма вызова [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L465):**
 
   ```lm2
   math.cephes\y1(input_x)
@@ -4738,7 +4738,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-490)
 
-  Источник: [lmx_cephes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [LMX adapter: math.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978dd0d6fe5fa5f7).
 
@@ -4746,9 +4746,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.yn`](../../docs/core_catalog/bindings/math.lm2#L785)
+- [`math.yn`](../../docs/core_catalog/bindings/math.lm2#L784)
 
-  **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L785):**
+  **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L784):**
 
   ```lm2
   math.cephes\yn(input_n input_x)
@@ -4756,7 +4756,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=ru#line-65)
 
-  Источник: [lmx_cephes.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [LMX adapter: math.lm2:772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a8eb03180ce9191b).
 
@@ -4764,9 +4764,9 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.yv`](../../docs/core_catalog/bindings/math.lm2#L227)
+- [`math.yv`](../../docs/core_catalog/bindings/math.lm2#L226)
 
-  **Форма вызова [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L227):**
+  **Форма вызова [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L226):**
 
   ```lm2
   math.cephes\yv(input_v input_x)
@@ -4774,7 +4774,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-280)
 
-  Источник: [lmx_cephes.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [LMX adapter: math.lm2:209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8c7bbe4f67ddc74f).
 
@@ -4841,9 +4841,9 @@ NormalMidpoint:
 | `z`, `a`, `b` | Комплексные числа с действительной и мнимой частями. В `cmov(a, b)` копирование идёт из `a` в `b`; `cneg(a)` меняет `a` на месте. |
 | `w`, `c` | Место для комплексного результата. Для `csub`/`cdiv` порядок в Cephes — `b−a` и `b/a`. |
 
-- [`math.cabs`](../../docs/core_catalog/bindings/math.lm2#L960)
+- [`math.cabs`](../../docs/core_catalog/bindings/math.lm2#L959)
 
-  **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L960):**
+  **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L959):**
 
   ```lm2
   math.cephes\cabs(input_z)
@@ -4862,7 +4862,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:276 (cabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-276)
 
-  Источник: [lmx_cephes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [LMX adapter: math.lm2:955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-955) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [LMX adapter: math.lm2:954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-954) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c97bb84f7b8a882e).
 
@@ -4870,9 +4870,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
+- [`math.cacos`](../../docs/core_catalog/bindings/math.lm2#L968)
 
-  **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L969):**
+  **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L968):**
 
   ```lm2
   math.cephes\cacos(input_z input_w)
@@ -4880,7 +4880,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-642)
 
-  Источник: [lmx_cephes.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b1dc55e36f737b4).
 
@@ -4888,9 +4888,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
+- [`math.cacosh`](../../docs/core_catalog/bindings/math.lm2#L974)
 
-  **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L975):**
+  **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L974):**
 
   ```lm2
   math.cephes\cacosh(input_z input_w)
@@ -4898,7 +4898,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-887)
 
-  Источник: [lmx_cephes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_039f19eaace562ba).
 
@@ -4906,9 +4906,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
+- [`math.cadd`](../../docs/core_catalog/bindings/math.lm2#L919)
 
-  **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L920):**
+  **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L919):**
 
   ```lm2
   math.cephes\cadd(input_a input_b input_c)
@@ -4916,7 +4916,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-109)
 
-  Источник: [lmx_cephes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [LMX adapter: math.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1891ff982e551417).
 
@@ -4924,9 +4924,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.casin`](../../docs/core_catalog/bindings/math.lm2#L981)
+- [`math.casin`](../../docs/core_catalog/bindings/math.lm2#L980)
 
-  **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L981):**
+  **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L980):**
 
   ```lm2
   math.cephes\casin(input_z input_w)
@@ -4934,7 +4934,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-524)
 
-  Источник: [lmx_cephes.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a4023a9b571e4acf).
 
@@ -4942,9 +4942,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
+- [`math.casinh`](../../docs/core_catalog/bindings/math.lm2#L986)
 
-  **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L987):**
+  **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L986):**
 
   ```lm2
   math.cephes\casinh(input_z input_w)
@@ -4952,7 +4952,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-805)
 
-  Источник: [lmx_cephes.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8db993ade65f90c8).
 
@@ -4960,9 +4960,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.catan`](../../docs/core_catalog/bindings/math.lm2#L993)
+- [`math.catan`](../../docs/core_catalog/bindings/math.lm2#L992)
 
-  **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L993):**
+  **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L992):**
 
   ```lm2
   math.cephes\catan(input_z input_w)
@@ -4970,7 +4970,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-697)
 
-  Источник: [lmx_cephes.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_780145de0f7f77a2).
 
@@ -4978,9 +4978,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
+- [`math.catanh`](../../docs/core_catalog/bindings/math.lm2#L998)
 
-  **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L999):**
+  **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L998):**
 
   ```lm2
   math.cephes\catanh(input_z input_w)
@@ -4988,7 +4988,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-971)
 
-  Источник: [lmx_cephes.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9d6ff6c332ef7299).
 
@@ -4996,9 +4996,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
+- [`math.ccos`](../../docs/core_catalog/bindings/math.lm2#L1004)
 
-  **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1005):**
+  **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1004):**
 
   ```lm2
   math.cephes\ccos(input_z input_w)
@@ -5006,7 +5006,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-255)
 
-  Источник: [lmx_cephes.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9f23fa66d705619d).
 
@@ -5014,9 +5014,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
+- [`math.ccosh`](../../docs/core_catalog/bindings/math.lm2#L1010)
 
-  **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011):**
+  **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1010):**
 
   ```lm2
   math.cephes\ccosh(input_z input_w)
@@ -5024,7 +5024,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-847)
 
-  Источник: [lmx_cephes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f4edcf6aa4e1abbb).
 
@@ -5032,9 +5032,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
+- [`math.ccot`](../../docs/core_catalog/bindings/math.lm2#L1016)
 
-  **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1017):**
+  **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1016):**
 
   ```lm2
   math.cephes\ccot(input_z input_w)
@@ -5042,7 +5042,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-365)
 
-  Источник: [lmx_cephes.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_21d837b2e725e75e).
 
@@ -5050,9 +5050,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
+- [`math.cdiv`](../../docs/core_catalog/bindings/math.lm2#L926)
 
-  **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L927):**
+  **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L926):**
 
   ```lm2
   math.cephes\cdiv(input_a input_b input_c)
@@ -5060,7 +5060,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-147)
 
-  Источник: [lmx_cephes.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [LMX adapter: math.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_849cbfc54ee1a1ad).
 
@@ -5068,9 +5068,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
+- [`math.cexp`](../../docs/core_catalog/bindings/math.lm2#L1022)
 
-  **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1023):**
+  **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1022):**
 
   ```lm2
   math.cephes\cexp(input_z input_w)
@@ -5078,7 +5078,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-142)
 
-  Источник: [lmx_cephes.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_64ce623adcbb719c).
 
@@ -5086,9 +5086,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
+- [`math.clog`](../../docs/core_catalog/bindings/math.lm2#L1028)
 
-  **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1029):**
+  **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1028):**
 
   ```lm2
   math.cephes\clog(input_z input_w)
@@ -5096,7 +5096,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-86)
 
-  Источник: [lmx_cephes.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1bd2a7b9cb6cd14d).
 
@@ -5104,9 +5104,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
+- [`math.cmov`](../../docs/core_catalog/bindings/math.lm2#L890)
 
-  **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L891):**
+  **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L890):**
 
   ```lm2
   math.cephes\cmov(input_a input_b)
@@ -5114,7 +5114,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-177)
 
-  Источник: [lmx_cephes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [LMX adapter: math.lm2:886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-886) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [LMX adapter: math.lm2:885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-885) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b0d7f99d1ecf9620).
 
@@ -5122,9 +5122,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
+- [`math.cmul`](../../docs/core_catalog/bindings/math.lm2#L933)
 
-  **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L934):**
+  **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L933):**
 
   ```lm2
   math.cephes\cmul(input_a input_b input_c)
@@ -5132,7 +5132,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-132)
 
-  Источник: [lmx_cephes.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [LMX adapter: math.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4a7215282768c204).
 
@@ -5140,9 +5140,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
+- [`math.cneg`](../../docs/core_catalog/bindings/math.lm2#L909)
 
-  **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L910):**
+  **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L909):**
 
   ```lm2
   math.cephes\cneg(input_a)
@@ -5150,7 +5150,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-192)
 
-  Источник: [lmx_cephes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [LMX adapter: math.lm2:906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-906) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [LMX adapter: math.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-905) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_38193f032414c977).
 
@@ -5158,9 +5158,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
+- [`math.cpow`](../../docs/core_catalog/bindings/math.lm2#L950)
 
-  **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L951):**
+  **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L950):**
 
   ```lm2
   math.cephes\cpow(input_a input_z input_w)
@@ -5168,7 +5168,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-1018)
 
-  Источник: [lmx_cephes.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [LMX adapter: math.lm2:945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-945) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [LMX adapter: math.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-944) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2cdb10261f5d1854).
 
@@ -5176,9 +5176,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
+- [`math.csin`](../../docs/core_catalog/bindings/math.lm2#L1034)
 
-  **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1035):**
+  **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1034):**
 
   ```lm2
   math.cephes\csin(input_z input_w)
@@ -5186,7 +5186,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_27e9f2e9c2935760).
 
@@ -5194,9 +5194,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
+- [`math.csinh`](../../docs/core_catalog/bindings/math.lm2#L1040)
 
-  **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1041):**
+  **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1040):**
 
   ```lm2
   math.cephes\csinh(input_z input_w)
@@ -5204,7 +5204,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-765)
 
-  Источник: [lmx_cephes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_87b33880182eb270).
 
@@ -5212,9 +5212,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
+- [`math.csqrt`](../../docs/core_catalog/bindings/math.lm2#L1046)
 
-  **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047):**
+  **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1046):**
 
   ```lm2
   math.cephes\csqrt(input_z input_w)
@@ -5222,7 +5222,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-390)
 
-  Источник: [lmx_cephes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fa5883bd46bf232c).
 
@@ -5230,9 +5230,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.csub`](../../docs/core_catalog/bindings/math.lm2#L941)
+- [`math.csub`](../../docs/core_catalog/bindings/math.lm2#L940)
 
-  **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L941):**
+  **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L940):**
 
   ```lm2
   math.cephes\csub(input_a input_b input_c)
@@ -5240,7 +5240,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
 
-  Источник: [lmx_cephes.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [LMX adapter: math.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_476aee6ffab92ca6).
 
@@ -5248,9 +5248,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
+- [`math.ctan`](../../docs/core_catalog/bindings/math.lm2#L1052)
 
-  **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1053):**
+  **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1052):**
 
   ```lm2
   math.cephes\ctan(input_z input_w)
@@ -5258,7 +5258,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-304)
 
-  Источник: [lmx_cephes.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a0e696bf7526bb41).
 
@@ -5266,9 +5266,9 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math.ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
+- [`math.ctanh`](../../docs/core_catalog/bindings/math.lm2#L1058)
 
-  **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059):**
+  **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1058):**
 
   ```lm2
   math.cephes\ctanh(input_z input_w)
@@ -5276,7 +5276,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-929)
 
-  Источник: [lmx_cephes.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [LMX adapter: math.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d851703cf6a9eb23).
 
@@ -5295,9 +5295,9 @@ NormalMidpoint:
 | `coef`, `N` | Коэффициенты Horner по убыванию степени и степень N: `polevl` читает N+1 коэффициент; `p1evl` подразумевает старший коэффициент 1. |
 | `array`, `n` | Коэффициенты ряда Chebyshev и их число. |
 
-- [`math.chbevl`](../../docs/core_catalog/bindings/math.lm2#L636)
+- [`math.chbevl`](../../docs/core_catalog/bindings/math.lm2#L635)
 
-  **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L636):**
+  **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L635):**
 
   ```lm2
   math.cephes\chbevl(input_x input_array input_n)
@@ -5305,7 +5305,7 @@ NormalMidpoint:
 
   **Реализация C:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=ru#line-60)
 
-  Источник: [lmx_cephes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [LMX adapter: math.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-627) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [LMX adapter: math.lm2:626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-626) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_66074631b0733a60).
 
@@ -5313,9 +5313,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
+- [`math.p1evl`](../../docs/core_catalog/bindings/math.lm2#L648)
 
-  **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L649):**
+  **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L648):**
 
   ```lm2
   math.cephes\p1evl(input_x input_coef input_N)
@@ -5336,7 +5336,7 @@ NormalMidpoint:
 
   **Реализация C:** [polevl.c:79 (p1evl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-79)
 
-  Источник: [lmx_cephes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [LMX adapter: math.lm2:640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a055bd6490b30c33).
 
@@ -5344,9 +5344,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
+- [`math.polevl`](../../docs/core_catalog/bindings/math.lm2#L655)
 
-  **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L656):**
+  **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L655):**
 
   ```lm2
   math.cephes\polevl(input_x input_coef input_N)
@@ -5354,7 +5354,7 @@ NormalMidpoint:
 
   **Реализация C:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-53)
 
-  Источник: [lmx_cephes.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [LMX adapter: math.lm2:640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_36c7d9582c3b9667).
 
@@ -5376,8 +5376,8 @@ NormalMidpoint:
       run:
           coefficients :[3]double [2.0, -3.0, 5.0]
           measurement :double math.polevl(3.0 @coefficients[0] 2)
-          Standard\assert(measurement = 14.0)
-          Standard\puts("calibrated = 14")
+          standard.assert(measurement = 14.0)
+          standard.puts("calibrated = 14")
           return: 0
   ```
 
@@ -5394,9 +5394,9 @@ NormalMidpoint:
 | `x`, `y`, `y0` | Точка вычисления функции распределения либо вероятность для обратной функции. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Параметры формы, степени свободы или среднее соответствующего распределения. |
 
-- [`math.bdtr`](../../docs/core_catalog/bindings/math.lm2#L829)
+- [`math.bdtr`](../../docs/core_catalog/bindings/math.lm2#L828)
 
-  **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L829):**
+  **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L828):**
 
   ```lm2
   math.cephes\bdtr(input_k input_n input_p)
@@ -5404,7 +5404,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-198)
 
-  Источник: [lmx_cephes.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [LMX adapter: math.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_944098d887a1b712).
 
@@ -5427,9 +5427,9 @@ NormalMidpoint:
           double:
               accepted := math.bdtr(1 10 0.1)
               rejected := math.bdtrc(1 10 0.1)
-          Standard\assert(math.fabs(accepted - 0.7360989291) < 1e-12)
-          Standard\assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
-          Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
+          standard.assert(math.fabs(accepted - 0.7360989291) < 1e-12)
+          standard.assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
+          standard.puts("accept = 0.7360989291; reject = 0.2639010709")
           return: 0
   ```
 
@@ -5437,9 +5437,9 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm3&lang=ru&ref=main#line-1)
 
-- [`math.bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836)
+- [`math.bdtrc`](../../docs/core_catalog/bindings/math.lm2#L835)
 
-  **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836):**
+  **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L835):**
 
   ```lm2
   math.cephes\bdtrc(input_k input_n input_p)
@@ -5447,7 +5447,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-160)
 
-  Источник: [lmx_cephes.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [LMX adapter: math.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_cade60fb8ada0294).
 
@@ -5455,9 +5455,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
+- [`math.bdtri`](../../docs/core_catalog/bindings/math.lm2#L868)
 
-  **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L869):**
+  **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L868):**
 
   ```lm2
   math.cephes\bdtri(input_k input_n input_y)
@@ -5465,7 +5465,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-230)
 
-  Источник: [lmx_cephes.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [LMX adapter: math.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-861) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [LMX adapter: math.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b89a6ce7ab3a785c).
 
@@ -5473,9 +5473,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
+- [`math.btdtr`](../../docs/core_catalog/bindings/math.lm2#L109)
 
-  **Форма вызова [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L110):**
+  **Форма вызова [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L109):**
 
   ```lm2
   math.cephes\btdtr(input_a input_b input_x)
@@ -5483,7 +5483,7 @@ NormalMidpoint:
 
   **Реализация C:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=ru#line-59)
 
-  Источник: [lmx_cephes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [LMX adapter: math.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97ca91320d4524d0).
 
@@ -5491,9 +5491,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
+- [`math.chdtr`](../../docs/core_catalog/bindings/math.lm2#L158)
 
-  **Форма вызова [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L159):**
+  **Форма вызова [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L158):**
 
   ```lm2
   math.cephes\chdtr(input_df input_x)
@@ -5501,7 +5501,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-173)
 
-  Источник: [lmx_cephes.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [LMX adapter: math.lm2:153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b624741c193ecc4).
 
@@ -5509,9 +5509,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
+- [`math.chdtrc`](../../docs/core_catalog/bindings/math.lm2#L164)
 
-  **Форма вызова [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165):**
+  **Форма вызова [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L164):**
 
   ```lm2
   math.cephes\chdtrc(input_df input_x)
@@ -5519,7 +5519,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-159)
 
-  Источник: [lmx_cephes.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [LMX adapter: math.lm2:153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7bd4717bd33137aa).
 
@@ -5527,9 +5527,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
+- [`math.chdtri`](../../docs/core_catalog/bindings/math.lm2#L174)
 
-  **Форма вызова [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L175):**
+  **Форма вызова [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L174):**
 
   ```lm2
   math.cephes\chdtri(input_df input_y)
@@ -5537,7 +5537,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [LMX adapter: math.lm2:169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-169) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [LMX adapter: math.lm2:168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-168) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_604d86165337f9ca).
 
@@ -5545,9 +5545,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.drand`](../../docs/core_catalog/bindings/math.lm2#L901)
+- [`math.drand`](../../docs/core_catalog/bindings/math.lm2#L900)
 
-  **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L901):**
+  **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L900):**
 
   ```lm2
   math.cephes\drand(input_a)
@@ -5555,7 +5555,7 @@ NormalMidpoint:
 
   **Реализация C:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=ru#line-106)
 
-  Источник: [lmx_cephes.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [LMX adapter: math.lm2:896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-896) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [LMX adapter: math.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-895) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_abc34594e0e81356).
 
@@ -5563,9 +5563,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
+- [`math.fdtr`](../../docs/core_catalog/bindings/math.lm2#L797)
 
-  **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L798):**
+  **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L797):**
 
   ```lm2
   math.cephes\fdtr(input_ia input_ib input_x)
@@ -5573,7 +5573,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-190)
 
-  Источник: [lmx_cephes.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [LMX adapter: math.lm2:790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c453e31f54c0feda).
 
@@ -5581,9 +5581,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
+- [`math.fdtrc`](../../docs/core_catalog/bindings/math.lm2#L804)
 
-  **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805):**
+  **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L804):**
 
   ```lm2
   math.cephes\fdtrc(input_ia input_ib input_x)
@@ -5591,7 +5591,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-171)
 
-  Источник: [lmx_cephes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [LMX adapter: math.lm2:790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_996fbef5919c8956).
 
@@ -5599,9 +5599,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
+- [`math.fdtri`](../../docs/core_catalog/bindings/math.lm2#L816)
 
-  **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L817):**
+  **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L816):**
 
   ```lm2
   math.cephes\fdtri(input_ia input_ib input_y)
@@ -5609,7 +5609,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-209)
 
-  Источник: [lmx_cephes.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [LMX adapter: math.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [LMX adapter: math.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-808) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_dcae7805832092b5).
 
@@ -5617,9 +5617,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
+- [`math.gdtr`](../../docs/core_catalog/bindings/math.lm2#L116)
 
-  **Форма вызова [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
+  **Форма вызова [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L116):**
 
   ```lm2
   math.cephes\gdtr(input_a input_b input_x)
@@ -5627,7 +5627,7 @@ NormalMidpoint:
 
   **Реализация C:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-106)
 
-  Источник: [lmx_cephes.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [LMX adapter: math.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_41ebe945bc9f9968).
 
@@ -5635,9 +5635,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
+- [`math.gdtrc`](../../docs/core_catalog/bindings/math.lm2#L123)
 
-  **Форма вызова [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124):**
+  **Форма вызова [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L123):**
 
   ```lm2
   math.cephes\gdtrc(input_a input_b input_x)
@@ -5645,7 +5645,7 @@ NormalMidpoint:
 
   **Реализация C:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-120)
 
-  Источник: [lmx_cephes.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [LMX adapter: math.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_566a23eb87d7595d).
 
@@ -5653,9 +5653,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
+- [`math.kolmogi`](../../docs/core_catalog/bindings/math.lm2#L204)
 
-  **Форма вызова [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205):**
+  **Форма вызова [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L204):**
 
   ```lm2
   math.cephes\kolmogi(input_p)
@@ -5663,7 +5663,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-160)
 
-  Источник: [lmx_cephes.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [LMX adapter: math.lm2:200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-200) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [LMX adapter: math.lm2:199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-199) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8d0c572c6f8a0a5f).
 
@@ -5671,9 +5671,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
+- [`math.kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L518)
 
-  **Форма вызова [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519):**
+  **Форма вызова [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L518):**
 
   ```lm2
   math.cephes\kolmogorov(input_y)
@@ -5681,7 +5681,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-93)
 
-  Источник: [lmx_cephes.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [LMX adapter: math.lm2:514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-514) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [LMX adapter: math.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-513) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_352d21b2df962a7b).
 
@@ -5689,9 +5689,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
+- [`math.nbdtr`](../../docs/core_catalog/bindings/math.lm2#L842)
 
-  **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
+  **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L842):**
 
   ```lm2
   math.cephes\nbdtr(input_k input_n input_p)
@@ -5699,7 +5699,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-147)
 
-  Источник: [lmx_cephes.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [LMX adapter: math.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea507ad91d925964).
 
@@ -5707,9 +5707,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
+- [`math.nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L849)
 
-  **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
+  **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L849):**
 
   ```lm2
   math.cephes\nbdtrc(input_k input_n input_p)
@@ -5717,7 +5717,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-125)
 
-  Источник: [lmx_cephes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [LMX adapter: math.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7807d590b7e6205e).
 
@@ -5725,9 +5725,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
+- [`math.nbdtri`](../../docs/core_catalog/bindings/math.lm2#L856)
 
-  **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857):**
+  **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L856):**
 
   ```lm2
   math.cephes\nbdtri(input_k input_n input_p)
@@ -5735,7 +5735,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-168)
 
-  Источник: [lmx_cephes.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [LMX adapter: math.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b073c73baa3ee385).
 
@@ -5743,9 +5743,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
+- [`math.ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
 
-  **Форма вызова [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L36):**
+  **Форма вызова [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L35):**
 
   ```lm2
   math.cephes\ndtr(input_a)
@@ -5768,7 +5768,7 @@ NormalMidpoint:
 
   **Реализация C:** [ndtr.c:404 (ndtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-404)
 
-  Источник: [lmx_cephes.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [LMX adapter: math.lm2:26](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b6c2d7ef91645c69).
 
@@ -5791,8 +5791,8 @@ NormalMidpoint:
           double:
               sigma := 0.5
               probability := math.ndtr(1.0 / sigma) - math.ndtr(-1.0 / sigma)
-          Standard\assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
-          Standard\puts("within tolerance = 95.45%")
+          standard.assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
+          standard.puts("within tolerance = 95.45%")
           return: 0
   ```
 
@@ -5800,9 +5800,9 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm3&lang=ru&ref=main#line-1)
 
-- [`math.ndtri`](../../docs/core_catalog/bindings/math.lm2#L528)
+- [`math.ndtri`](../../docs/core_catalog/bindings/math.lm2#L527)
 
-  **Форма вызова [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L528):**
+  **Форма вызова [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L527):**
 
   ```lm2
   math.cephes\ndtri(input_y0)
@@ -5825,7 +5825,7 @@ NormalMidpoint:
 
   **Реализация C:** [ndtri.c:372 (ndtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtri.c&lang=ru#line-372)
 
-  Источник: [lmx_cephes.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [LMX adapter: math.lm2:523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-523) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [LMX adapter: math.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-522) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f95e398fdfa64a9a).
 
@@ -5848,9 +5848,9 @@ NormalMidpoint:
           double:
               z := math.ndtri(0.95)
               cutoff := 100.0 + 15.0 * z
-          Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
-          Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
-          Standard\puts("95th percentile = 124.673")
+          standard.assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+          standard.assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
+          standard.puts("95th percentile = 124.673")
           return: 0
   ```
 
@@ -5858,9 +5858,9 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru&ref=main#line-1)
 
-- [`math.pdtr`](../../docs/core_catalog/bindings/math.lm2#L696)
+- [`math.pdtr`](../../docs/core_catalog/bindings/math.lm2#L695)
 
-  **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L696):**
+  **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L695):**
 
   ```lm2
   math.cephes\pdtr(input_k input_m)
@@ -5868,7 +5868,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-154)
 
-  Источник: [lmx_cephes.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [LMX adapter: math.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_16fdb4ea79d2f459).
 
@@ -5876,9 +5876,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
+- [`math.pdtrc`](../../docs/core_catalog/bindings/math.lm2#L701)
 
-  **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702):**
+  **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L701):**
 
   ```lm2
   math.cephes\pdtrc(input_k input_m)
@@ -5886,7 +5886,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [LMX adapter: math.lm2:689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_091c70c14424b659).
 
@@ -5909,9 +5909,9 @@ NormalMidpoint:
           double:
               overload := math.pdtrc(4 2.0)
               withinCapacity := math.pdtr(4 2.0)
-          Standard\assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
-          Standard\assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
-          Standard\puts("overload probability = 0.0526530173")
+          standard.assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
+          standard.assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
+          standard.puts("overload probability = 0.0526530173")
           return: 0
   ```
 
@@ -5919,9 +5919,9 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm3&lang=ru&ref=main#line-1)
 
-- [`math.pdtri`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math.pdtri`](../../docs/core_catalog/bindings/math.lm2#L734)
 
-  **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L735):**
+  **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L734):**
 
   ```lm2
   math.cephes\pdtri(input_k input_y)
@@ -5929,7 +5929,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-170)
 
-  Источник: [lmx_cephes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [LMX adapter: math.lm2:728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-728) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [LMX adapter: math.lm2:727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-727) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a5ad1332305dd793).
 
@@ -5937,9 +5937,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math.smirnov`](../../docs/core_catalog/bindings/math.lm2#L745)
 
-  **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L746):**
+  **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L745):**
 
   ```lm2
   math.cephes\smirnov(input_n input_e)
@@ -5947,7 +5947,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-41)
 
-  Источник: [lmx_cephes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [LMX adapter: math.lm2:739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-739) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [LMX adapter: math.lm2:738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-738) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a81ee6f87fe5c0a3).
 
@@ -5955,9 +5955,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math.smirnovi`](../../docs/core_catalog/bindings/math.lm2#L767)
 
-  **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768):**
+  **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L767):**
 
   ```lm2
   math.cephes\smirnovi(input_n input_p)
@@ -5965,7 +5965,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-118)
 
-  Источник: [lmx_cephes.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [LMX adapter: math.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-761) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [LMX adapter: math.lm2:760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-760) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_63f7fc0bed4fb38b).
 
@@ -5973,9 +5973,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math.stdtr`](../../docs/core_catalog/bindings/math.lm2#L723)
 
-  **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L724):**
+  **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L723):**
 
   ```lm2
   math.cephes\stdtr(input_k input_t)
@@ -5983,7 +5983,7 @@ NormalMidpoint:
 
   **Реализация C:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-100)
 
-  Источник: [lmx_cephes.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [LMX adapter: math.lm2:717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-717) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [LMX adapter: math.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-716) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_bf6f05ddc57f5e64).
 
@@ -5991,9 +5991,9 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math.stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math.stdtri`](../../docs/core_catalog/bindings/math.lm2#L712)
 
-  **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L713):**
+  **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L712):**
 
   ```lm2
   math.cephes\stdtri(input_k input_p)
@@ -6001,7 +6001,7 @@ NormalMidpoint:
 
   **Реализация C:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [LMX adapter: math.lm2:706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-706) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [LMX adapter: math.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-705) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e26c6f443f5d18d0).
 
@@ -6019,17 +6019,17 @@ NormalMidpoint:
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Изменение частоты и амплитуды между октавами, число октав, смещение ridge и seed. |
 | `dx`, `dy`, `dz` | Места для производных шума по координатам. |
 
-- [`math.stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895)
+- [`math.stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38894)
 
-  **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895):**
+  **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38894):**
 
   ```lm2
   math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+  **Реализация в заголовке:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883)
 
-  Источник: [stb_perlin.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+  Источник: [stb_perlin.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883) · [stb_perlin.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f1c35c9c4e3f33b4).
 
@@ -6037,17 +6037,17 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
+- [`math.stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38920)
 
-  **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921):**
+  **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38920):**
 
   ```lm2
   math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [LMX adapter: math.lm2:38910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
+  **Реализация в заголовке:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [LMX adapter: math.lm2:38909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38909)
 
-  Источник: [stb_perlin.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910) · [stb_perlin.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
+  Источник: [stb_perlin.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38909) · [stb_perlin.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_43db81fc6c524cbf).
 
@@ -6055,17 +6055,17 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
+- [`math.stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38958)
 
-  **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959):**
+  **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38958):**
 
   ```lm2
   math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [LMX adapter: math.lm2:38943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
+  **Реализация в заголовке:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [LMX adapter: math.lm2:38942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38942)
 
-  Источник: [stb_perlin.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943) · [stb_perlin.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
+  Источник: [stb_perlin.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38942) · [stb_perlin.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31e77bc04acc5963).
 
@@ -6073,17 +6073,17 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
+- [`math.stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38937)
 
-  **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938):**
+  **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38937):**
 
   ```lm2
   math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [LMX adapter: math.lm2:38926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
+  **Реализация в заголовке:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [LMX adapter: math.lm2:38925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38925)
 
-  Источник: [stb_perlin.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926) · [stb_perlin.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
+  Источник: [stb_perlin.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38925) · [stb_perlin.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ce1760ce1111811).
 
@@ -6091,17 +6091,17 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
+- [`math.stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38976)
 
-  **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977):**
+  **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38976):**
 
   ```lm2
   math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [LMX adapter: math.lm2:38964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
+  **Реализация в заголовке:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [LMX adapter: math.lm2:38963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38963)
 
-  Источник: [stb_perlin.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964) · [stb_perlin.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
+  Источник: [stb_perlin.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38963) · [stb_perlin.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38963)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_83d6ee6775c718ed).
 
@@ -6109,17 +6109,17 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
+- [`math.stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38878)
 
-  **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879):**
+  **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38878):**
 
   ```lm2
   math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
 
-  **Реализация в заголовке:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [LMX adapter: math.lm2:38867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
+  **Реализация в заголовке:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [LMX adapter: math.lm2:38866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38866)
 
-  Источник: [stb_perlin.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867) · [stb_perlin.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
+  Источник: [stb_perlin.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38866) · [stb_perlin.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6193233e15f55521).
 
@@ -6127,9 +6127,9 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math.stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
+- [`math.stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38904)
 
-  **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905):**
+  **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38904):**
 
   ```lm2
   math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -6148,9 +6148,9 @@ NormalMidpoint:
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-  **Реализация в заголовке:** [stb_perlin.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-460) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+  **Реализация в заголовке:** [stb_perlin.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-460) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883)
 
-  Источник: [stb_perlin.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+  Источник: [stb_perlin.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883) · [stb_perlin.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8740dbae905613df).
 
@@ -6163,9 +6163,9 @@ NormalMidpoint:
 
 **Аргументы:** `name`, `code` — Имя математической функции и код ошибки для обработчика диагностики Cephes.
 
-- [`math.mtherr`](../../docs/core_catalog/bindings/math.lm2#L881)
+- [`math.mtherr`](../../docs/core_catalog/bindings/math.lm2#L880)
 
-  **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L881):**
+  **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L880):**
 
   ```lm2
   math.cephes\mtherr(input_name input_code)
@@ -6184,7 +6184,7 @@ NormalMidpoint:
 
   **Реализация C:** [mtherr.c:77 (mtherr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fmtherr.c&lang=ru#line-77)
 
-  Источник: [lmx_cephes.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [LMX adapter: math.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-874) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [LMX adapter: math.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-873) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2a187df77e099022).
 
@@ -6255,7 +6255,7 @@ Power:
         return: (2 ** 3) ** 2
 ```
 
-В `Power.run()` в квадрат возводится результат `2 ** 3`, то есть 8. Метод возвращает 64.
+В `Power\run()` в квадрат возводится результат `2 ** 3`, то есть 8. Метод возвращает 64.
 
 ![Степени справа налево дают 512. Группировка слева даёт 64.](../figures/math-power.ru.svg)
 
@@ -6292,7 +6292,7 @@ Advance:
         return: 10 * before + after
 ```
 
-Выражение `i++` даёт прежнюю тройку и увеличивает `i` до 4. Выражение `++i` увеличивает 4 до 5 и даёт пятёрку. Поэтому `Advance.run()` возвращает 35. См. [правила изменения места](../LMX_semantics.ru.md#compound-assign) и [шаг индекса в цикле](seq.ru.md#operator-index).
+Выражение `i++` даёт прежнюю тройку и увеличивает `i` до 4. Выражение `++i` увеличивает 4 до 5 и даёт пятёрку. Поэтому `Advance\run()` возвращает 35. См. [правила изменения места](../LMX_semantics.ru.md#compound-assign) и [шаг индекса в цикле](seq.ru.md#operator-index).
 
 <a id="base-array-operations"></a>
 ### Массивные и матричные формы

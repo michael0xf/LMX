@@ -29,6 +29,29 @@ modifier or proof of the C pointee's qualification.
 Write fresh reports to new paths. Older validation receipts remain evidence
 for their original inputs and must not be relabelled as runs of new sources.
 
+## File roots and lookup coordinates
+
+Each package file contains its fields directly. `render_package` emits those
+fields, and `source_locations(text, filename)` takes the first component from
+the filename without shifting source lines. The machine index keeps its
+existing component separator. Only LMX expressions use a dot at the first
+step. `standard.lm2` and the files in `extensions/` are authored sources.
+
+To migrate a checkout that still has the former wrappers, run these commands
+before rebuilding method help and its links. The first command updates the
+authored sources and their callers together. It leaves the C headers alone.
+
+```sh
+python3 docs/core_catalog/tools/apply_package_notation_docs.py --file-roots
+python3 docs/core_catalog/tools/refresh_readable_types.py --generate
+python3 docs/core_catalog/tools/refresh_binding_aliases.py --generate
+python3 docs/core_catalog/tools/build_library_help.py --refresh-binding-sources
+python3 docs/core_catalog/tools/render_type_table.py --generate
+python3 docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --generate
+python3 tools/build_site_index.py --refresh-adapter-help
+python3 docs/core_catalog/tools/build_reading_pages.py --write
+```
+
 ## Retained-input help generation
 
 `build_method_help.py` renders both English and Russian full help from

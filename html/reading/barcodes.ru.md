@@ -302,7 +302,7 @@ QR, quick-response code, и Data Matrix — разные форматы двум
 payload содержит текст. Два buffers, области памяти work и code, выделены по qrcodegen_BUFFER_LEN_MAX: один нужен для работы, другой для результата.
 
 ```lmx
-if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
+if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0
     return: 1
 size :int image.code\qrcodegen_getSize(@code[0])
 if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -345,7 +345,7 @@ Module относится к самому знаку, а pixel — к сетке
 data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX. Только первые 40 bytes data являются сообщением; оставшаяся ёмкость нужна операции encoding.
 
 ```lmx
-if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
+if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 4 qrcodegen.qrcodegen_Mask_1() 0) = 0
     return: 1
 if: image.code\qrcodegen_getSize(@code[0]) != 29
     return: 1
@@ -379,10 +379,10 @@ input содержит шесть bytes строки `box-42`. Этот payload 
 
 ```lmx
 encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
-Standard\assert(encoder != 0)
-Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative.DmtxFalse()) = DmtxNative.DmtxPass())
+standard.assert(encoder != 0)
+standard.assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), knowledge_extra_libdmtx.DmtxFalse()) = knowledge_extra_libdmtx.DmtxPass())
 decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
-Standard\assert(decoder != 0)
+standard.assert(decoder != 0)
 ```
 
 Data Matrix создаёт собственный symbol; полный пример читает его обратно.

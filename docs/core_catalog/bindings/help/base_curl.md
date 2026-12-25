@@ -100,7 +100,7 @@ CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_cleanup`](../net.lm2#L3104):**
+**Call shape [`curl_easy_cleanup`](../net.lm2#L3103):**
 
 ```lm2
 net.curl\curl_easy_cleanup(input_curl)
@@ -122,7 +122,7 @@ Cleanup releases the handle. Received application data have their own ownership;
 
 **C implementation:** [easy.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
 
-Source: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-59)
+Source: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3098) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-59)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -146,7 +146,7 @@ CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 
 **Native result:** `CURL *`.
 
-**Call shape [`curl_easy_duphandle`](../net.lm2#L3069):**
+**Call shape [`curl_easy_duphandle`](../net.lm2#L3068):**
 
 ```lm2
 net.curl\curl_easy_duphandle(input_curl)
@@ -172,7 +172,7 @@ with all options set exactly as the input source handle.
 
 **C implementation:** [easy.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1002)
 
-Source: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-61) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3063) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-73) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3063)
+Source: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-61) · [LMX adapter: net.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3062) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-73) · [LMX adapter: net.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3062)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -198,7 +198,7 @@ CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int le
 
 **Native result:** `char *`.
 
-**Call shape [`curl_easy_escape`](../net.lm2#L2570):**
+**Call shape [`curl_easy_escape`](../net.lm2#L2569):**
 
 ```lm2
 net.curl\curl_easy_escape(input_curl input_string input_length)
@@ -220,7 +220,7 @@ Escapes for URL the given unescaped string of given length.
 
 **C implementation:** [escape.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-156)
 
-Source: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2719) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2560) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2728) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2560)
+Source: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2719) · [LMX adapter: net.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2559) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2728) · [LMX adapter: net.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2559)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -310,7 +310,7 @@ Stores the active connection socket or CURL_SOCKET_BAD if no socket is available
 curl_easy_getinfo(easy, CURLINFO_ACTIVESOCKET, socket);
 ```
 
-**Call shape [`curl_easy_getinfo_activesocket`](../typed/curl.lm2#L425):**
+**Call shape [`curl_easy_getinfo_activesocket`](../typed/net.lm2#L501):**
 
 ```lm2
 net.curl\curl_easy_getinfo_activesocket(input_easy input_socket)
@@ -324,7 +324,7 @@ After the transfer, check whether the connection has an active socket.
 ```lm2
 socket :net.curl\curl_socket_t
 status :net.curl\CURLcode net.curl\curl_easy_getinfo_activesocket(easy, @socket)
-connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
+connected :int (status = 0 && socket != base_curl.CURL_SOCKET_BAD())
 ```
 
 A successful query may still return `CURL_SOCKET_BAD`. In that case there is no socket for the event loop to monitor.
@@ -352,7 +352,7 @@ Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO befo
 curl_easy_getinfo(easy, CURLINFO_CERTINFO, certificates);
 ```
 
-**Call shape [`curl_easy_getinfo_certinfo`](../typed/curl.lm2#L401):**
+**Call shape [`curl_easy_getinfo_certinfo`](../typed/net.lm2#L477):**
 
 ```lm2
 net.curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
@@ -394,7 +394,7 @@ Writes the list of known cookies to cookies. The caller releases the list with c
 curl_easy_getinfo(easy, CURLINFO_COOKIELIST, cookies);
 ```
 
-**Call shape [`curl_easy_getinfo_cookielist`](../typed/curl.lm2#L417):**
+**Call shape [`curl_easy_getinfo_cookielist`](../typed/net.lm2#L493):**
 
 ```lm2
 net.curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
@@ -438,7 +438,7 @@ Stores a pointer to the last requested URL after redirects. The string belongs t
 curl_easy_getinfo(easy, CURLINFO_EFFECTIVE_URL, url);
 ```
 
-**Call shape [`curl_easy_getinfo_effective_url`](../typed/curl.lm2#L457):**
+**Call shape [`curl_easy_getinfo_effective_url`](../typed/net.lm2#L533):**
 
 ```lm2
 net.curl\curl_easy_getinfo_effective_url(input_easy input_url)
@@ -480,7 +480,7 @@ Stores the last server response code. The field is zero if no response has arriv
 curl_easy_getinfo(easy, CURLINFO_RESPONSE_CODE, status);
 ```
 
-**Call shape [`curl_easy_getinfo_response_code`](../typed/curl.lm2#L449):**
+**Call shape [`curl_easy_getinfo_response_code`](../typed/net.lm2#L525):**
 
 ```lm2
 net.curl\curl_easy_getinfo_response_code(input_easy input_status)
@@ -522,7 +522,7 @@ Stores the size of the downloaded data in bytes, excluding headers.
 curl_easy_getinfo(easy, CURLINFO_SIZE_DOWNLOAD_T, bytes);
 ```
 
-**Call shape [`curl_easy_getinfo_size_download_t`](../typed/curl.lm2#L409):**
+**Call shape [`curl_easy_getinfo_size_download_t`](../typed/net.lm2#L485):**
 
 ```lm2
 net.curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
@@ -564,7 +564,7 @@ Provides details of the current TLS session through a pointer owned by libcurl.
 curl_easy_getinfo(easy, CURLINFO_TLS_SSL_PTR, session);
 ```
 
-**Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../typed/curl.lm2#L433):**
+**Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../typed/net.lm2#L509):**
 
 ```lm2
 net.curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
@@ -606,7 +606,7 @@ Stores the total duration of the last transfer in seconds, including connection 
 curl_easy_getinfo(easy, CURLINFO_TOTAL_TIME, seconds);
 ```
 
-**Call shape [`curl_easy_getinfo_total_time`](../typed/curl.lm2#L441):**
+**Call shape [`curl_easy_getinfo_total_time`](../typed/net.lm2#L517):**
 
 ```lm2
 net.curl\curl_easy_getinfo_total_time(input_easy input_seconds)
@@ -674,7 +674,7 @@ printf("All server headers:\n");
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_header`](../net.lm2#L2610):**
+**Call shape [`curl_easy_header`](../net.lm2#L2609):**
 
 ```lm2
 net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -682,7 +682,7 @@ net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 **C implementation — source variants:** [headers.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-56) · [headers.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-485)
 
-Source: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-58) · [LMX adapter: net.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2592) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-65)
+Source: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-58) · [LMX adapter: net.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2591) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-65)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -724,7 +724,7 @@ if(curl) {
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_init`](../net.lm2#L3004):**
+**Call shape [`curl_easy_init`](../net.lm2#L3003):**
 
 ```lm2
 net.curl\curl_easy_init()
@@ -744,7 +744,7 @@ A non-null handle receives its URL, callbacks and other options before perform. 
 
 **C implementation:** [easy.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
 
-Source: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2997) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-43)
+Source: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:2996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2996) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-43)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -791,7 +791,7 @@ curl_easy_cleanup(curl);
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_nextheader`](../net.lm2#L2747):**
+**Call shape [`curl_easy_nextheader`](../net.lm2#L2746):**
 
 ```lm2
 net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -799,7 +799,7 @@ net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 **C implementation — source variants:** [headers.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-218) · [headers.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-501)
 
-Source: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-65) · [LMX adapter: net.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2734) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-74)
+Source: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-65) · [LMX adapter: net.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2733) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-74)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -821,7 +821,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_by_id`](../net.lm2#L2104):**
+**Call shape [`curl_easy_option_by_id`](../net.lm2#L2103):**
 
 ```lm2
 net.curl\curl_easy_option_by_id(input_id)
@@ -829,7 +829,7 @@ net.curl\curl_easy_option_by_id(input_id)
 
 **C implementation — source variants:** [easygetopt.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-59) · [easygetopt.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-85)
 
-Source: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-62) · [LMX adapter: net.lm2:2099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2099)
+Source: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-62) · [LMX adapter: net.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2098)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -851,7 +851,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_by_name`](../net.lm2#L2145):**
+**Call shape [`curl_easy_option_by_name`](../net.lm2#L2144):**
 
 ```lm2
 net.curl\curl_easy_option_by_name(input_name)
@@ -859,7 +859,7 @@ net.curl\curl_easy_option_by_name(input_name)
 
 **C implementation — source variants:** [easygetopt.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-53) · [easygetopt.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-79)
 
-Source: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-59) · [LMX adapter: net.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2140)
+Source: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-59) · [LMX adapter: net.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2139)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -883,7 +883,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_next`](../net.lm2#L3196):**
+**Call shape [`curl_easy_option_next`](../net.lm2#L3195):**
 
 ```lm2
 net.curl\curl_easy_option_next(input_prev)
@@ -891,7 +891,7 @@ net.curl\curl_easy_option_next(input_prev)
 
 **C implementation — source variants:** [easygetopt.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-65) · [easygetopt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-91)
 
-Source: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-65) · [LMX adapter: net.lm2:3190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3190)
+Source: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-65) · [LMX adapter: net.lm2:3189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3189)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -916,7 +916,7 @@ CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_pause`](../net.lm2#L2661):**
+**Call shape [`curl_easy_pause`](../net.lm2#L2660):**
 
 ```lm2
 net.curl\curl_easy_pause(input_curl input_action)
@@ -946,7 +946,7 @@ within a callback.
 
 **C implementation:** [easy.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1194)
 
-Source: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3273) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2653) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3282) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2653)
+Source: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3273) · [LMX adapter: net.lm2:2652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2652) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3282) · [LMX adapter: net.lm2:2652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2652)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -990,7 +990,7 @@ curl_easy_cleanup(curl);
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_perform`](../net.lm2#L3079):**
+**Call shape [`curl_easy_perform`](../net.lm2#L3078):**
 
 ```lm2
 net.curl\curl_easy_perform(input_curl)
@@ -1011,7 +1011,7 @@ This interface blocks the caller until it returns. CURLcode describes transfer s
 
 **C implementation:** [easy.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
 
-Source: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-43) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-52)
+Source: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-43) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3072) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-52)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -1038,7 +1038,7 @@ CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t bufle
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_recv`](../net.lm2#L2678):**
+**Call shape [`curl_easy_recv`](../net.lm2#L2677):**
 
 ```lm2
 net.curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1056,7 +1056,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **C implementation:** [easy.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1300)
 
-Source: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-88) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2666) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-96) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2666)
+Source: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-88) · [LMX adapter: net.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2665) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-96) · [LMX adapter: net.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2665)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -1078,7 +1078,7 @@ CURL_EXTERN void curl_easy_reset ( CURL * curl )
 
 **Native result:** `void`.
 
-**Call shape [`curl_easy_reset`](../net.lm2#L3110):**
+**Call shape [`curl_easy_reset`](../net.lm2#L3109):**
 
 ```lm2
 net.curl\curl_easy_reset(input_curl)
@@ -1102,7 +1102,7 @@ initialize a session handle to the default values.
 
 **C implementation:** [easy.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1142)
 
-Source: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-75) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-86) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099)
+Source: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-75) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3098) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-86) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3098)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -1129,7 +1129,7 @@ CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_send`](../net.lm2#L2627):**
+**Call shape [`curl_easy_send`](../net.lm2#L2626):**
 
 ```lm2
 net.curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1150,7 +1150,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **C implementation:** [easy.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1371)
 
-Source: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-99) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2615) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-107) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2615)
+Source: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-99) · [LMX adapter: net.lm2:2614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2614) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-107) · [LMX adapter: net.lm2:2614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2614)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -1223,7 +1223,7 @@ Installs a callback for the start of each file in a wildcard transfer.
 curl_easy_setopt(easy, CURLOPT_CHUNK_BGN_FUNCTION, onBegin);
 ```
 
-**Call shape [`curl_easy_setopt_chunk_bgn_function`](../typed/curl.lm2#L489):**
+**Call shape [`curl_easy_setopt_chunk_bgn_function`](../typed/net.lm2#L565):**
 
 ```lm2
 net.curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
@@ -1264,7 +1264,7 @@ Installs a callback for the end of each file in a wildcard transfer.
 curl_easy_setopt(easy, CURLOPT_CHUNK_END_FUNCTION, onEnd);
 ```
 
-**Call shape [`curl_easy_setopt_chunk_end_function`](../typed/curl.lm2#L497):**
+**Call shape [`curl_easy_setopt_chunk_end_function`](../typed/net.lm2#L573):**
 
 ```lm2
 net.curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
@@ -1305,7 +1305,7 @@ Asks the application to close sockets that libcurl no longer needs.
 curl_easy_setopt(easy, CURLOPT_CLOSESOCKETFUNCTION, closeSocket);
 ```
 
-**Call shape [`curl_easy_setopt_closesocketfunction`](../typed/curl.lm2#L505):**
+**Call shape [`curl_easy_setopt_closesocketfunction`](../typed/net.lm2#L581):**
 
 ```lm2
 net.curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
@@ -1346,7 +1346,7 @@ Passes the legacy network character conversion callback. This libcurl version re
 curl_easy_setopt(easy, CURLOPT_CONV_FROM_NETWORK_FUNCTION, convert);
 ```
 
-**Call shape [`curl_easy_setopt_conv_from_network_function`](../typed/curl.lm2#L513):**
+**Call shape [`curl_easy_setopt_conv_from_network_function`](../typed/net.lm2#L589):**
 
 ```lm2
 net.curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
@@ -1359,7 +1359,7 @@ Check whether the legacy `convert` callback can convert incoming data.
 
 ```lm2
 status :net.curl\CURLcode net.curl\curl_easy_setopt_conv_from_network_function(easy convert)
-unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
+unsupported :int (status = base_curl.CURLE_UNKNOWN_OPTION())
 ```
 
 This library returns `CURLE_UNKNOWN_OPTION`. The application must convert the received bytes itself.
@@ -1387,7 +1387,7 @@ Sets the request address from an existing CURLU handle.
 curl_easy_setopt(easy, CURLOPT_CURLU, address);
 ```
 
-**Call shape [`curl_easy_setopt_curlu`](../typed/curl.lm2#L560):**
+**Call shape [`curl_easy_setopt_curlu`](../typed/net.lm2#L636):**
 
 ```lm2
 net.curl\curl_easy_setopt_curlu(input_easy input_address)
@@ -1428,7 +1428,7 @@ Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is 
 curl_easy_setopt(easy, CURLOPT_DEBUGFUNCTION, onDebug);
 ```
 
-**Call shape [`curl_easy_setopt_debugfunction`](../typed/curl.lm2#L568):**
+**Call shape [`curl_easy_setopt_debugfunction`](../typed/net.lm2#L644):**
 
 ```lm2
 net.curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
@@ -1469,7 +1469,7 @@ Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it vali
 curl_easy_setopt(easy, CURLOPT_ERRORBUFFER, buffer);
 ```
 
-**Call shape [`curl_easy_setopt_errorbuffer`](../typed/curl.lm2#L576):**
+**Call shape [`curl_easy_setopt_errorbuffer`](../typed/net.lm2#L652):**
 
 ```lm2
 net.curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
@@ -1511,7 +1511,7 @@ Supplies the filename matcher for wildcard transfers.
 curl_easy_setopt(easy, CURLOPT_FNMATCH_FUNCTION, match);
 ```
 
-**Call shape [`curl_easy_setopt_fnmatch_function`](../typed/curl.lm2#L584):**
+**Call shape [`curl_easy_setopt_fnmatch_function`](../typed/net.lm2#L660):**
 
 ```lm2
 net.curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
@@ -1552,7 +1552,7 @@ Tells libcurl how to read stored HTTP Strict Transport Security rules one entry 
 curl_easy_setopt(easy, CURLOPT_HSTSREADFUNCTION, readEntry);
 ```
 
-**Call shape [`curl_easy_setopt_hstsreadfunction`](../typed/curl.lm2#L592):**
+**Call shape [`curl_easy_setopt_hstsreadfunction`](../typed/net.lm2#L668):**
 
 ```lm2
 net.curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
@@ -1593,7 +1593,7 @@ Installs a callback to save HTTP Strict Transport Security rules from the libcur
 curl_easy_setopt(easy, CURLOPT_HSTSWRITEFUNCTION, writeEntry);
 ```
 
-**Call shape [`curl_easy_setopt_hstswritefunction`](../typed/curl.lm2#L600):**
+**Call shape [`curl_easy_setopt_hstswritefunction`](../typed/net.lm2#L676):**
 
 ```lm2
 net.curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
@@ -1634,7 +1634,7 @@ Supplies HTTP request headers. Keep the list alive while a transfer uses it.
 curl_easy_setopt(easy, CURLOPT_HTTPHEADER, headers);
 ```
 
-**Call shape [`curl_easy_setopt_httpheader`](../typed/curl.lm2#L552):**
+**Call shape [`curl_easy_setopt_httpheader`](../typed/net.lm2#L628):**
 
 ```lm2
 net.curl\curl_easy_setopt_httpheader(input_easy input_headers)
@@ -1675,7 +1675,7 @@ Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl
 curl_easy_setopt(easy, CURLOPT_HTTPPOST, form);
 ```
 
-**Call shape [`curl_easy_setopt_httppost`](../typed/curl.lm2#L528):**
+**Call shape [`curl_easy_setopt_httppost`](../typed/net.lm2#L604):**
 
 ```lm2
 net.curl\curl_easy_setopt_httppost(input_easy input_form)
@@ -1716,7 +1716,7 @@ Specifies the upload file size in bytes. The curl_off_t type accommodates large 
 curl_easy_setopt(easy, CURLOPT_INFILESIZE_LARGE, bytes);
 ```
 
-**Call shape [`curl_easy_setopt_infilesize_large`](../typed/curl.lm2#L544):**
+**Call shape [`curl_easy_setopt_infilesize_large`](../typed/net.lm2#L620):**
 
 ```lm2
 net.curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
@@ -1758,7 +1758,7 @@ Delivers RTP data interleaved with RTSP commands on the same connection.
 curl_easy_setopt(easy, CURLOPT_INTERLEAVEFUNCTION, receiveFrame);
 ```
 
-**Call shape [`curl_easy_setopt_interleavefunction`](../typed/curl.lm2#L608):**
+**Call shape [`curl_easy_setopt_interleavefunction`](../typed/net.lm2#L684):**
 
 ```lm2
 net.curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
@@ -1799,7 +1799,7 @@ Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTI
 curl_easy_setopt(easy, CURLOPT_IOCTLFUNCTION, onControl);
 ```
 
-**Call shape [`curl_easy_setopt_ioctlfunction`](../typed/curl.lm2#L616):**
+**Call shape [`curl_easy_setopt_ioctlfunction`](../typed/net.lm2#L692):**
 
 ```lm2
 net.curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
@@ -1840,7 +1840,7 @@ Sets the MIME parts to send. Keep the form alive until the transfer ends.
 curl_easy_setopt(easy, CURLOPT_MIMEPOST, form);
 ```
 
-**Call shape [`curl_easy_setopt_mimepost`](../typed/curl.lm2#L536):**
+**Call shape [`curl_easy_setopt_mimepost`](../typed/net.lm2#L612):**
 
 ```lm2
 net.curl\curl_easy_setopt_mimepost(input_easy input_form)
@@ -1881,7 +1881,7 @@ Asks the application to create a socket for a connection to the given address.
 curl_easy_setopt(easy, CURLOPT_OPENSOCKETFUNCTION, openSocket);
 ```
 
-**Call shape [`curl_easy_setopt_opensocketfunction`](../typed/curl.lm2#L632):**
+**Call shape [`curl_easy_setopt_opensocketfunction`](../typed/net.lm2#L708):**
 
 ```lm2
 net.curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
@@ -1922,7 +1922,7 @@ Supplies a POST body without copying it. Keep the buffer alive through the trans
 curl_easy_setopt(easy, CURLOPT_POSTFIELDS, body);
 ```
 
-**Call shape [`curl_easy_setopt_postfields`](../typed/curl.lm2#L640):**
+**Call shape [`curl_easy_setopt_postfields`](../typed/net.lm2#L716):**
 
 ```lm2
 net.curl\curl_easy_setopt_postfields(input_easy input_body)
@@ -1963,7 +1963,7 @@ Installs a callback that runs after connection setup and before the request is s
 curl_easy_setopt(easy, CURLOPT_PREREQFUNCTION, beforeRequest);
 ```
 
-**Call shape [`curl_easy_setopt_prereqfunction`](../typed/curl.lm2#L648):**
+**Call shape [`curl_easy_setopt_prereqfunction`](../typed/net.lm2#L724):**
 
 ```lm2
 net.curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
@@ -2004,7 +2004,7 @@ Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFO
 curl_easy_setopt(easy, CURLOPT_PROGRESSFUNCTION, onProgress);
 ```
 
-**Call shape [`curl_easy_setopt_progressfunction`](../typed/curl.lm2#L656):**
+**Call shape [`curl_easy_setopt_progressfunction`](../typed/net.lm2#L732):**
 
 ```lm2
 net.curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
@@ -2045,7 +2045,7 @@ Installs a callback to fill the upload buffer with data to send.
 curl_easy_setopt(easy, CURLOPT_READFUNCTION, readBody);
 ```
 
-**Call shape [`curl_easy_setopt_readfunction`](../typed/curl.lm2#L664):**
+**Call shape [`curl_easy_setopt_readfunction`](../typed/net.lm2#L740):**
 
 ```lm2
 net.curl\curl_easy_setopt_readfunction(input_easy input_readBody)
@@ -2086,7 +2086,7 @@ Sets the callback that runs before a host name is resolved to a network address.
 curl_easy_setopt(easy, CURLOPT_RESOLVER_START_FUNCTION, beforeResolve);
 ```
 
-**Call shape [`curl_easy_setopt_resolver_start_function`](../typed/curl.lm2#L672):**
+**Call shape [`curl_easy_setopt_resolver_start_function`](../typed/net.lm2#L748):**
 
 ```lm2
 net.curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
@@ -2127,7 +2127,7 @@ Allows libcurl to reposition the upload source when it needs to resend data.
 curl_easy_setopt(easy, CURLOPT_SEEKFUNCTION, seek);
 ```
 
-**Call shape [`curl_easy_setopt_seekfunction`](../typed/curl.lm2#L680):**
+**Call shape [`curl_easy_setopt_seekfunction`](../typed/net.lm2#L756):**
 
 ```lm2
 net.curl\curl_easy_setopt_seekfunction(input_easy input_seek)
@@ -2168,7 +2168,7 @@ Attaches a shared data handle to a transfer. Several transfers can use the same 
 curl_easy_setopt(easy, CURLOPT_SHARE, share);
 ```
 
-**Call shape [`curl_easy_setopt_share`](../typed/curl.lm2#L465):**
+**Call shape [`curl_easy_setopt_share`](../typed/net.lm2#L541):**
 
 ```lm2
 net.curl\curl_easy_setopt_share(input_easy input_share)
@@ -2209,7 +2209,7 @@ Installs a socket setup callback that runs after socket creation and before conn
 curl_easy_setopt(easy, CURLOPT_SOCKOPTFUNCTION, configureSocket);
 ```
 
-**Call shape [`curl_easy_setopt_sockoptfunction`](../typed/curl.lm2#L688):**
+**Call shape [`curl_easy_setopt_sockoptfunction`](../typed/net.lm2#L764):**
 
 ```lm2
 net.curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
@@ -2250,7 +2250,7 @@ Asks the application to check an SSH server key before the connection proceeds.
 curl_easy_setopt(easy, CURLOPT_SSH_HOSTKEYFUNCTION, checkHostKey);
 ```
 
-**Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../typed/curl.lm2#L696):**
+**Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../typed/net.lm2#L772):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
@@ -2291,7 +2291,7 @@ Installs a callback to compare an SSH server key against the known-host record.
 curl_easy_setopt(easy, CURLOPT_SSH_KEYFUNCTION, compareKeys);
 ```
 
-**Call shape [`curl_easy_setopt_ssh_keyfunction`](../typed/curl.lm2#L704):**
+**Call shape [`curl_easy_setopt_ssh_keyfunction`](../typed/net.lm2#L780):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
@@ -2332,7 +2332,7 @@ Allows the application to configure the TLS context before the handshake.
 curl_easy_setopt(easy, CURLOPT_SSL_CTX_FUNCTION, configureTls);
 ```
 
-**Call shape [`curl_easy_setopt_ssl_ctx_function`](../typed/curl.lm2#L712):**
+**Call shape [`curl_easy_setopt_ssl_ctx_function`](../typed/net.lm2#L788):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
@@ -2373,7 +2373,7 @@ Directs libcurl diagnostics to an open stream.
 curl_easy_setopt(easy, CURLOPT_STDERR, stream);
 ```
 
-**Call shape [`curl_easy_setopt_stderr`](../typed/curl.lm2#L473):**
+**Call shape [`curl_easy_setopt_stderr`](../typed/net.lm2#L549):**
 
 ```lm2
 net.curl\curl_easy_setopt_stderr(input_easy input_stream)
@@ -2414,7 +2414,7 @@ Passes the former dependency on another transfer. This version accepts the optio
 curl_easy_setopt(easy, CURLOPT_STREAM_DEPENDS, parentTransfer);
 ```
 
-**Call shape [`curl_easy_setopt_stream_depends`](../typed/curl.lm2#L520):**
+**Call shape [`curl_easy_setopt_stream_depends`](../typed/net.lm2#L596):**
 
 ```lm2
 net.curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
@@ -2455,7 +2455,7 @@ Sets the time limit for the entire transfer in milliseconds. Zero removes this l
 curl_easy_setopt(easy, CURLOPT_TIMEOUT_MS, milliseconds);
 ```
 
-**Call shape [`curl_easy_setopt_timeout_ms`](../typed/curl.lm2#L624):**
+**Call shape [`curl_easy_setopt_timeout_ms`](../typed/net.lm2#L700):**
 
 ```lm2
 net.curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
@@ -2497,7 +2497,7 @@ Supplies a callback to build trailing headers sent after the request body.
 curl_easy_setopt(easy, CURLOPT_TRAILERFUNCTION, appendHeaders);
 ```
 
-**Call shape [`curl_easy_setopt_trailerfunction`](../typed/curl.lm2#L728):**
+**Call shape [`curl_easy_setopt_trailerfunction`](../typed/net.lm2#L804):**
 
 ```lm2
 net.curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
@@ -2538,7 +2538,7 @@ Sets the URL for the next transfer. Libcurl copies the null-terminated string.
 curl_easy_setopt(easy, CURLOPT_URL, url);
 ```
 
-**Call shape [`curl_easy_setopt_url`](../typed/curl.lm2#L720):**
+**Call shape [`curl_easy_setopt_url`](../typed/net.lm2#L796):**
 
 ```lm2
 net.curl\curl_easy_setopt_url(input_easy input_url)
@@ -2580,7 +2580,7 @@ Supplies application data to the write callback. Keep the context alive while th
 curl_easy_setopt(easy, CURLOPT_WRITEDATA, context);
 ```
 
-**Call shape [`curl_easy_setopt_writedata`](../typed/curl.lm2#L481):**
+**Call shape [`curl_easy_setopt_writedata`](../typed/net.lm2#L557):**
 
 ```lm2
 net.curl\curl_easy_setopt_writedata(input_easy input_context)
@@ -2621,7 +2621,7 @@ Installs the callback that receives each block of downloaded data.
 curl_easy_setopt(easy, CURLOPT_WRITEFUNCTION, receiveBody);
 ```
 
-**Call shape [`curl_easy_setopt_writefunction`](../typed/curl.lm2#L736):**
+**Call shape [`curl_easy_setopt_writefunction`](../typed/net.lm2#L812):**
 
 ```lm2
 net.curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
@@ -2662,7 +2662,7 @@ Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to
 curl_easy_setopt(easy, CURLOPT_XFERINFOFUNCTION, onProgress);
 ```
 
-**Call shape [`curl_easy_setopt_xferinfofunction`](../typed/curl.lm2#L744):**
+**Call shape [`curl_easy_setopt_xferinfofunction`](../typed/net.lm2#L820):**
 
 ```lm2
 net.curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
@@ -2706,7 +2706,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb *
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_ssls_export`](../net.lm2#L2714):**
+**Call shape [`curl_easy_ssls_export`](../net.lm2#L2713):**
 
 ```lm2
 net.curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -2725,7 +2725,7 @@ callback.
 
 **C implementation:** [easy.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1437)
 
-Source: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3322) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2703) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3332) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2703)
+Source: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3322) · [LMX adapter: net.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2702) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3332) · [LMX adapter: net.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2702)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -2754,7 +2754,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_ssls_import`](../net.lm2#L2555):**
+**Call shape [`curl_easy_ssls_import`](../net.lm2#L2554):**
 
 ```lm2
 net.curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -2772,7 +2772,7 @@ to the SSL session cache of the easy handle (or the underlying share).
 
 **C implementation:** [easy.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1409)
 
-Source: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3293) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2539) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3301) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2539)
+Source: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3293) · [LMX adapter: net.lm2:2538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2538) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3301) · [LMX adapter: net.lm2:2538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2538)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -2816,7 +2816,7 @@ CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_easy_strerror`](../net.lm2#L2094):**
+**Call shape [`curl_easy_strerror`](../net.lm2#L2093):**
 
 ```lm2
 net.curl\curl_easy_strerror(input_error)
@@ -2847,7 +2847,7 @@ for printing meaningful error messages.
 
 **C implementation:** [strerror.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-34)
 
-Source: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3251) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2088) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3260) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2088) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-56)
+Source: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3251) · [LMX adapter: net.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2087) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3260) · [LMX adapter: net.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2087) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-56)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -2874,7 +2874,7 @@ CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int 
 
 **Native result:** `char *`.
 
-**Call shape [`curl_easy_unescape`](../net.lm2#L2587):**
+**Call shape [`curl_easy_unescape`](../net.lm2#L2586):**
 
 ```lm2
 net.curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -2903,7 +2903,7 @@ If olen == NULL, no output length is stored.
 
 **C implementation:** [escape.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-312)
 
-Source: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2736) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2575) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2747) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2575)
+Source: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2736) · [LMX adapter: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2574) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2747) · [LMX adapter: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2574)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -2927,7 +2927,7 @@ CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_upkeep`](../net.lm2#L3085):**
+**Call shape [`curl_easy_upkeep`](../net.lm2#L3084):**
 
 ```lm2
 net.curl\curl_easy_upkeep(input_curl)
@@ -2946,7 +2946,7 @@ Performs connection upkeep for the given session handle.
 
 **C implementation:** [easy.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1396)
 
-Source: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-110) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-117) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073)
+Source: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-110) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3072) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-117) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3072)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -2971,7 +2971,7 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 
 **Native result:** `char *`.
 
-**Call shape [`curl_escape`](../net.lm2#L2216):**
+**Call shape [`curl_escape`](../net.lm2#L2215):**
 
 ```lm2
 net.curl\curl_escape(input_string input_length)
@@ -2986,7 +2986,7 @@ for ABI-compatibility with previous versions
 
 **C implementation:** [escape.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-36)
 
-Source: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2732) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2733) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208)
+Source: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2732) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2207) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2733) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2207)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3090,7 +3090,7 @@ CURL_EXTERN void curl_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`curl_free`](../net.lm2#L3058):**
+**Call shape [`curl_free`](../net.lm2#L3057):**
 
 ```lm2
 net.curl\curl_free(input_p)
@@ -3125,7 +3125,7 @@ the library's memory system
 
 **C implementation:** [escape.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-339)
 
-Source: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2756) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3053) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2764) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3053)
+Source: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2756) · [LMX adapter: net.lm2:3052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3052) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2764) · [LMX adapter: net.lm2:3052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3052)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3150,7 +3150,7 @@ CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 
 **Native result:** `time_t`.
 
-**Call shape [`curl_getdate`](../net.lm2#L2237):**
+**Call shape [`curl_getdate`](../net.lm2#L2236):**
 
 ```lm2
 net.curl\curl_getdate(input_p input_unused)
@@ -3169,7 +3169,7 @@ and should be set to NULL.
 
 **C implementation:** [parsedate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=en#line-718)
 
-Source: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2890) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2228) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2899) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2228)
+Source: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2890) · [LMX adapter: net.lm2:2227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2227) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2899) · [LMX adapter: net.lm2:2227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2227)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3193,7 +3193,7 @@ CURL_EXTERN char * curl_getenv ( const char * variable )
 
 **Native result:** `char *`.
 
-**Call shape [`curl_getenv`](../net.lm2#L2166):**
+**Call shape [`curl_getenv`](../net.lm2#L2165):**
 
 ```lm2
 net.curl\curl_getenv(input_variable)
@@ -3211,7 +3211,7 @@ complete. DEPRECATED - see lib/README.curlx
 
 **C implementation:** [getenv.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=en#line-26)
 
-Source: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2700) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2160) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2708) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2160)
+Source: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2700) · [LMX adapter: net.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2159) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2708) · [LMX adapter: net.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2159)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3246,7 +3246,7 @@ CURL_EXTERN void curl_global_cleanup ( void )
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_global_cleanup`](../net.lm2#L3048):**
+**Call shape [`curl_global_cleanup`](../net.lm2#L3047):**
 
 ```lm2
 net.curl\curl_global_cleanup()
@@ -3266,7 +3266,7 @@ curl_global_cleanup() globally cleanups curl.
 
 **C implementation:** [easy.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-289)
 
-Source: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2799) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3043) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2807) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3043) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-61)
+Source: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2799) · [LMX adapter: net.lm2:3042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3042) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2807) · [LMX adapter: net.lm2:3042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3042) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-61)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3310,7 +3310,7 @@ CURL_EXTERN CURLcode curl_global_init ( long flags )
 
 Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-**Call shape [`curl_global_init`](../net.lm2#L2177):**
+**Call shape [`curl_global_init`](../net.lm2#L2176):**
 
 ```lm2
 net.curl\curl_global_init(input_flags)
@@ -3334,7 +3334,7 @@ different features of what to initialize.
 
 **C implementation:** [easy.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-233)
 
-Source: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2766) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2171) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2777) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2171) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-38)
+Source: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2766) · [LMX adapter: net.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2170) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2777) · [LMX adapter: net.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2170) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-38)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3363,7 +3363,7 @@ CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m 
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_global_init_mem`](../net.lm2#L2311):**
+**Call shape [`curl_global_init_mem`](../net.lm2#L2310):**
 
 ```lm2
 net.curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -3389,7 +3389,7 @@ user provided callback routines.
 
 **C implementation:** [easy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-249)
 
-Source: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2779) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2295) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2792) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2295)
+Source: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2779) · [LMX adapter: net.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2294) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2792) · [LMX adapter: net.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2294)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3415,7 +3415,7 @@ CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * na
 
 **Native result:** `CURLsslset`.
 
-**Call shape [`curl_global_sslset`](../net.lm2#L2290):**
+**Call shape [`curl_global_sslset`](../net.lm2#L2289):**
 
 ```lm2
 net.curl\curl_global_sslset(input_id input_name input_avail)
@@ -3423,7 +3423,7 @@ net.curl\curl_global_sslset(input_id input_name input_avail)
 
 **C implementation:** [easy.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-350)
 
-Source: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2867) · [LMX adapter: net.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2280)
+Source: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2867) · [LMX adapter: net.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2279)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3447,7 +3447,7 @@ CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_global_trace`](../net.lm2#L2136):**
+**Call shape [`curl_global_trace`](../net.lm2#L2135):**
 
 ```lm2
 net.curl\curl_global_trace(input_config)
@@ -3470,7 +3470,7 @@ curl_global_trace() globally initializes curl logging.
 
 **C implementation:** [easy.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-330)
 
-Source: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2809) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2130) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2820) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2130)
+Source: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2809) · [LMX adapter: net.lm2:2129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2129) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2820) · [LMX adapter: net.lm2:2129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2129)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3553,7 +3553,7 @@ CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 
 **Native result:** `curl_mimepart *`.
 
-**Call shape [`curl_mime_addpart`](../net.lm2#L3207):**
+**Call shape [`curl_mime_addpart`](../net.lm2#L3206):**
 
 ```lm2
 net.curl\curl_mime_addpart(input_mime)
@@ -3573,7 +3573,7 @@ Create a mime part and append it to a mime handle's part list.
 
 **C implementation — source variants:** [mime.c:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1278) · [mime.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2245)
 
-Source: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2482) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3201) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2490) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3201)
+Source: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2482) · [LMX adapter: net.lm2:3200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3200) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2490) · [LMX adapter: net.lm2:3200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3200)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3599,7 +3599,7 @@ CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data ,
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_data`](../net.lm2#L2902):**
+**Call shape [`curl_mime_data`](../net.lm2#L2901):**
 
 ```lm2
 net.curl\curl_mime_data(input_part input_data input_datasize)
@@ -3618,7 +3618,7 @@ Set mime part content from memory data.
 
 **C implementation — source variants:** [mime.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1337) · [mime.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2279)
 
-Source: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2530) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2891) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2537) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2891)
+Source: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2530) · [LMX adapter: net.lm2:2890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2890) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2537) · [LMX adapter: net.lm2:2890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2890)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3647,7 +3647,7 @@ CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datas
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_data_cb`](../net.lm2#L2925):**
+**Call shape [`curl_mime_data_cb`](../net.lm2#L2924):**
 
 ```lm2
 net.curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -3666,7 +3666,7 @@ Set mime part content from callback.
 
 **C implementation — source variants:** [mime.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1479) · [mime.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2294)
 
-Source: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2550) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2907) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2557) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2907)
+Source: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2550) · [LMX adapter: net.lm2:2906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2906) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2557) · [LMX adapter: net.lm2:2906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2906)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3691,7 +3691,7 @@ CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * enc
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_encoder`](../net.lm2#L2839):**
+**Call shape [`curl_mime_encoder`](../net.lm2#L2838):**
 
 ```lm2
 net.curl\curl_mime_encoder(input_part input_encoding)
@@ -3710,7 +3710,7 @@ Set mime data transfer encoder.
 
 **C implementation — source variants:** [mime.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1438) · [mime.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2272)
 
-Source: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2520) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2830) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2527) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2830)
+Source: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2520) · [LMX adapter: net.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2829) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2527) · [LMX adapter: net.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2829)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3735,7 +3735,7 @@ CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * fi
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_filedata`](../net.lm2#L2852):**
+**Call shape [`curl_mime_filedata`](../net.lm2#L2851):**
 
 ```lm2
 net.curl\curl_mime_filedata(input_part input_filename)
@@ -3754,7 +3754,7 @@ Set mime part content from named local file.
 
 **C implementation — source variants:** [mime.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1364) · [mime.c:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2287)
 
-Source: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2540) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2547) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
+Source: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2540) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2842) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2547) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2842)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3779,7 +3779,7 @@ CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * fi
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_filename`](../net.lm2#L2860):**
+**Call shape [`curl_mime_filename`](../net.lm2#L2859):**
 
 ```lm2
 net.curl\curl_mime_filename(input_part input_filename)
@@ -3814,7 +3814,7 @@ Set mime part remote filename.
 
 **C implementation — source variants:** [mime.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1320) · [mime.c:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2258)
 
-Source: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2501) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2508) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
+Source: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2501) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2842) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2508) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2842)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3836,7 +3836,7 @@ CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 
 **Native result:** `void`.
 
-**Call shape [`curl_mime_free`](../net.lm2#L3216):**
+**Call shape [`curl_mime_free`](../net.lm2#L3215):**
 
 ```lm2
 net.curl\curl_mime_free(input_mime)
@@ -3855,7 +3855,7 @@ Non-recursively delete a mime handle and its parts.
 
 **C implementation — source variants:** [mime.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1094) · [mime.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2240)
 
-Source: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2473) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3211) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2480) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3211)
+Source: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2473) · [LMX adapter: net.lm2:3210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3210) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2480) · [LMX adapter: net.lm2:3210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3210)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3881,7 +3881,7 @@ CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slis
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_headers`](../net.lm2#L2955):**
+**Call shape [`curl_mime_headers`](../net.lm2#L2954):**
 
 ```lm2
 net.curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -3900,7 +3900,7 @@ Set mime part headers.
 
 **C implementation — source variants:** [mime.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1461) · [mime.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2316)
 
-Source: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2573) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2944) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2580) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2944)
+Source: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2573) · [LMX adapter: net.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2943) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2580) · [LMX adapter: net.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2943)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3924,7 +3924,7 @@ CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 
 **Native result:** `curl_mime *`.
 
-**Call shape [`curl_mime_init`](../net.lm2#L3120):**
+**Call shape [`curl_mime_init`](../net.lm2#L3119):**
 
 ```lm2
 net.curl\curl_mime_init(input_easy)
@@ -3944,7 +3944,7 @@ Mime not compiled in: define stubs for externally-referenced functions.
 
 **C implementation — source variants:** [mime.c:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1246) · [mime.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2234)
 
-Source: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2463) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3114) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2471) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3114)
+Source: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2463) · [LMX adapter: net.lm2:3113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3113) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2471) · [LMX adapter: net.lm2:3113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3113)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -3969,7 +3969,7 @@ CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_name`](../net.lm2#L2886):**
+**Call shape [`curl_mime_name`](../net.lm2#L2885):**
 
 ```lm2
 net.curl\curl_mime_name(input_part input_name)
@@ -3988,7 +3988,7 @@ Set mime part name.
 
 **C implementation — source variants:** [mime.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1303) · [mime.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2251)
 
-Source: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2492) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2877) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2499) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2877)
+Source: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2492) · [LMX adapter: net.lm2:2876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2876) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2499) · [LMX adapter: net.lm2:2876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2876)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4013,7 +4013,7 @@ CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * sub
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_subparts`](../net.lm2#L2939):**
+**Call shape [`curl_mime_subparts`](../net.lm2#L2938):**
 
 ```lm2
 net.curl\curl_mime_subparts(input_part input_subparts)
@@ -4030,7 +4030,7 @@ Set mime part data source from subparts.
 
 **C implementation — source variants:** [mime.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1553) · [mime.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2309)
 
-Source: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2564) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2930) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2571) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2930)
+Source: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2564) · [LMX adapter: net.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2929) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2571) · [LMX adapter: net.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2929)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4055,7 +4055,7 @@ CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimety
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_type`](../net.lm2#L2873):**
+**Call shape [`curl_mime_type`](../net.lm2#L2872):**
 
 ```lm2
 net.curl\curl_mime_type(input_part input_mimetype)
@@ -4074,7 +4074,7 @@ Set mime part type.
 
 **C implementation — source variants:** [mime.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1412) · [mime.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2265)
 
-Source: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2511) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2864) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2518) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2864)
+Source: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2511) · [LMX adapter: net.lm2:2863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2863) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2518) · [LMX adapter: net.lm2:2863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2863)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4209,7 +4209,7 @@ if(multi) {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_add_handle`](../net.lm2#L2373):**
+**Call shape [`curl_multi_add_handle`](../net.lm2#L2372):**
 
 ```lm2
 net.curl\curl_multi_add_handle(input_m input_curl)
@@ -4224,7 +4224,7 @@ Desc:    add a standard curl handle to the multi stack
 
 **C implementation:** [multi.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-573)
 
-Source: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-128) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-135) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-59)
+Source: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-128) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2363) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-135) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2363) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-59)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4250,7 +4250,7 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 
 **Result:** CURLM error code.
 
-**Call shape [`curl_multi_assign`](../net.lm2#L2359):**
+**Call shape [`curl_multi_assign`](../net.lm2#L2358):**
 
 ```lm2
 net.curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -4267,7 +4267,7 @@ given socket and a private pointer of the application. This is
 
 **C implementation:** [multi.c:3835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3835)
 
-Source: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-441) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2348) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-450) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2348)
+Source: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-441) · [LMX adapter: net.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2347) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-450) · [LMX adapter: net.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2347)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4311,7 +4311,7 @@ curl_global_cleanup();
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_cleanup`](../net.lm2#L3132):**
+**Call shape [`curl_multi_cleanup`](../net.lm2#L3131):**
 
 ```lm2
 net.curl\curl_multi_cleanup(input_m)
@@ -4329,7 +4329,7 @@ called in the middle of a transfer.
 
 **C implementation:** [multi.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2984)
 
-Source: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-219) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-229) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-78)
+Source: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-219) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3124) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-229) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3124) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-78)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4357,7 +4357,7 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_fdset`](../net.lm2#L2402):**
+**Call shape [`curl_multi_fdset`](../net.lm2#L2401):**
 
 ```lm2
 net.curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -4374,7 +4374,7 @@ them are ready.
 
 **C implementation:** [multi.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1240)
 
-Source: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-148) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2386) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-157) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2386)
+Source: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-148) · [LMX adapter: net.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2385) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-157) · [LMX adapter: net.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2385)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4398,7 +4398,7 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 
 **Result:** NULL on failure, otherwise a CURL **array pointer
 
-**Call shape [`curl_multi_get_handles`](../net.lm2#L3150):**
+**Call shape [`curl_multi_get_handles`](../net.lm2#L3149):**
 
 ```lm2
 net.curl\curl_multi_get_handles(input_m)
@@ -4428,7 +4428,7 @@ returns an array with the first entry as a NULL pointer.
 
 **C implementation:** [multi.c:3916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3916)
 
-Source: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-453) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3143) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-463) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3143)
+Source: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-453) · [LMX adapter: net.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3142) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-463) · [LMX adapter: net.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3142)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4454,7 +4454,7 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 
 **Result:** CULRM_OK or error when value could not be obtained.
 
-**Call shape [`curl_multi_get_offt`](../net.lm2#L2327):**
+**Call shape [`curl_multi_get_offt`](../net.lm2#L2326):**
 
 ```lm2
 net.curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -4469,7 +4469,7 @@ Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
 
 **C implementation:** [multi.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3946)
 
-Source: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-485) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2316) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-492) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2316)
+Source: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-485) · [LMX adapter: net.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2315) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-492) · [LMX adapter: net.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2315)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4497,7 +4497,7 @@ of structs. It also writes the number of messages left in the
 queue (after this read) in the integer the second argument points
 to.
 
-**Call shape [`curl_multi_info_read`](../net.lm2#L2417):**
+**Call shape [`curl_multi_info_read`](../net.lm2#L2416):**
 
 ```lm2
 net.curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -4535,7 +4535,7 @@ figure out if a transfer has ended.
 
 **C implementation:** [multi.c:3094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3094)
 
-Source: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-231) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2407) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-259) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2407)
+Source: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-231) · [LMX adapter: net.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2406) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-259) · [LMX adapter: net.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2406)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4577,7 +4577,7 @@ if(multi) {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_init`](../net.lm2#L3014):**
+**Call shape [`curl_multi_init`](../net.lm2#L3013):**
 
 ```lm2
 net.curl\curl_multi_init()
@@ -4592,7 +4592,7 @@ Desc:    initialize multi-style curl usage
 
 **C implementation:** [multi.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-377)
 
-Source: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-119) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-126) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-55)
+Source: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-119) · [LMX adapter: net.lm2:3006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3006) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-126) · [LMX adapter: net.lm2:3006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3006) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-55)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4615,7 +4615,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_notify_disable`](../net.lm2#L2510):**
+**Call shape [`curl_multi_notify_disable`](../net.lm2#L2509):**
 
 ```lm2
 net.curl\curl_multi_notify_disable(input_m input_notification)
@@ -4623,7 +4623,7 @@ net.curl\curl_multi_notify_disable(input_m input_notification)
 
 **C implementation:** [multi.c:4226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4226)
 
-Source: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-551) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2503)
+Source: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-551) · [LMX adapter: net.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2502)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4646,7 +4646,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_notify_enable`](../net.lm2#L2516):**
+**Call shape [`curl_multi_notify_enable`](../net.lm2#L2515):**
 
 ```lm2
 net.curl\curl_multi_notify_enable(input_m input_notification)
@@ -4654,7 +4654,7 @@ net.curl\curl_multi_notify_enable(input_m input_notification)
 
 **C implementation:** [multi.c:4214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4214)
 
-Source: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-554) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2503)
+Source: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-554) · [LMX adapter: net.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2502)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4702,7 +4702,7 @@ do {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_perform`](../net.lm2#L2431):**
+**Call shape [`curl_multi_perform`](../net.lm2#L2430):**
 
 ```lm2
 net.curl\curl_multi_perform(input_m input_running_handles)
@@ -4723,7 +4723,7 @@ integer-pointer.
 
 **C implementation:** [multi.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2972)
 
-Source: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-200) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2421) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-216) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2421) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-62)
+Source: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-200) · [LMX adapter: net.lm2:2420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2420) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-216) · [LMX adapter: net.lm2:2420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2420) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-62)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4771,7 +4771,7 @@ do {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_poll`](../net.lm2#L2486):**
+**Call shape [`curl_multi_poll`](../net.lm2#L2485):**
 
 ```lm2
 net.curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -4787,7 +4787,7 @@ additional fds passed to the function.
 
 **C implementation:** [multi.c:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1660)
 
-Source: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-177) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-185) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-66)
+Source: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-177) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2469) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-185) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2469) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-66)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4832,7 +4832,7 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_multi_remove_handle`](../net.lm2#L2381):**
+**Call shape [`curl_multi_remove_handle`](../net.lm2#L2380):**
 
 ```lm2
 net.curl\curl_multi_remove_handle(input_m input_curl)
@@ -4847,7 +4847,7 @@ Desc:    removes a curl handle from the multi stack again
 
 **C implementation:** [multi.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-884)
 
-Source: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-138) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-145) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-76)
+Source: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-138) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2363) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-145) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2363) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-76)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -4909,7 +4909,7 @@ Passes the former HTTP pipelining response size threshold. This option has no sc
 curl_multi_setopt(multi, CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE, bytes);
 ```
 
-**Call shape [`curl_multi_setopt_content_length_penalty_size`](../typed/curl.lm2#L768):**
+**Call shape [`curl_multi_setopt_content_length_penalty_size`](../typed/net.lm2#L844):**
 
 ```lm2
 net.curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
@@ -4950,7 +4950,7 @@ Limits the total number of simultaneous connections for a transfer group. Zero r
 curl_multi_setopt(multi, CURLMOPT_MAX_TOTAL_CONNECTIONS, limit);
 ```
 
-**Call shape [`curl_multi_setopt_max_total_connections`](../typed/curl.lm2#L776):**
+**Call shape [`curl_multi_setopt_max_total_connections`](../typed/net.lm2#L852):**
 
 ```lm2
 net.curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
@@ -4992,7 +4992,7 @@ Registers a notification callback for the transfer group. Select the events of i
 curl_multi_setopt(multi, CURLMOPT_NOTIFYFUNCTION, onNotify);
 ```
 
-**Call shape [`curl_multi_setopt_notifyfunction`](../typed/curl.lm2#L784):**
+**Call shape [`curl_multi_setopt_notifyfunction`](../typed/net.lm2#L860):**
 
 ```lm2
 net.curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
@@ -5033,7 +5033,7 @@ Passes the former HTTP pipelining exclusion list. This version accepts the list 
 curl_multi_setopt(multi, CURLMOPT_PIPELINING_SITE_BL, sites);
 ```
 
-**Call shape [`curl_multi_setopt_pipelining_site_bl`](../typed/curl.lm2#L760):**
+**Call shape [`curl_multi_setopt_pipelining_site_bl`](../typed/net.lm2#L836):**
 
 ```lm2
 net.curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
@@ -5074,7 +5074,7 @@ Lets the application accept or decline a transfer offered by an HTTP/2 server.
 curl_multi_setopt(multi, CURLMOPT_PUSHFUNCTION, onPush);
 ```
 
-**Call shape [`curl_multi_setopt_pushfunction`](../typed/curl.lm2#L792):**
+**Call shape [`curl_multi_setopt_pushfunction`](../typed/net.lm2#L868):**
 
 ```lm2
 net.curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
@@ -5115,7 +5115,7 @@ Supplies the socket callback with application data shared by the transfer group.
 curl_multi_setopt(multi, CURLMOPT_SOCKETDATA, context);
 ```
 
-**Call shape [`curl_multi_setopt_socketdata`](../typed/curl.lm2#L752):**
+**Call shape [`curl_multi_setopt_socketdata`](../typed/net.lm2#L828):**
 
 ```lm2
 net.curl\curl_multi_setopt_socketdata(input_multi input_context)
@@ -5156,7 +5156,7 @@ Tells the event loop when to start or stop monitoring a socket.
 curl_multi_setopt(multi, CURLMOPT_SOCKETFUNCTION, onSocket);
 ```
 
-**Call shape [`curl_multi_setopt_socketfunction`](../typed/curl.lm2#L800):**
+**Call shape [`curl_multi_setopt_socketfunction`](../typed/net.lm2#L876):**
 
 ```lm2
 net.curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
@@ -5197,7 +5197,7 @@ Tells the event loop when to schedule the timer for its next call to libcurl.
 curl_multi_setopt(multi, CURLMOPT_TIMERFUNCTION, onTimer);
 ```
 
-**Call shape [`curl_multi_setopt_timerfunction`](../typed/curl.lm2#L808):**
+**Call shape [`curl_multi_setopt_timerfunction`](../typed/net.lm2#L884):**
 
 ```lm2
 net.curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
@@ -5268,7 +5268,7 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_socket_action`](../net.lm2#L2343):**
+**Call shape [`curl_multi_socket_action`](../net.lm2#L2342):**
 
 ```lm2
 net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -5276,7 +5276,7 @@ net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 **C implementation:** [multi.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3476)
 
-Source: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-319) · [LMX adapter: net.lm2:2332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2332)
+Source: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-319) · [LMX adapter: net.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2331)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5325,7 +5325,7 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 
 **Result:** A pointer to a null-terminated error message.
 
-**Call shape [`curl_multi_strerror`](../net.lm2#L2060):**
+**Call shape [`curl_multi_strerror`](../net.lm2#L2059):**
 
 ```lm2
 net.curl\curl_multi_strerror(input_error)
@@ -5342,7 +5342,7 @@ useful for printing meaningful error messages.
 
 **C implementation:** [strerror.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-326)
 
-Source: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-262) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2053) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-271) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2053)
+Source: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-262) · [LMX adapter: net.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2052) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-271) · [LMX adapter: net.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2052)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5367,7 +5367,7 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 
 **Result:** CURLM error code.
 
-**Call shape [`curl_multi_timeout`](../net.lm2#L2446):**
+**Call shape [`curl_multi_timeout`](../net.lm2#L2445):**
 
 ```lm2
 net.curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -5384,7 +5384,7 @@ called (to allow libcurl's timed events to take place).
 
 **C implementation:** [multi.c:3562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3562)
 
-Source: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-334) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2436) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-343) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2436)
+Source: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-334) · [LMX adapter: net.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2435) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-343) · [LMX adapter: net.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2435)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5412,7 +5412,7 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_wait`](../net.lm2#L2498):**
+**Call shape [`curl_multi_wait`](../net.lm2#L2497):**
 
 ```lm2
 net.curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -5428,7 +5428,7 @@ additional fds passed to the function.
 
 **C implementation:** [multi.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1644)
 
-Source: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-163) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-171) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470)
+Source: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-163) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2469) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-171) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2469)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5455,7 +5455,7 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_waitfds`](../net.lm2#L2465):**
+**Call shape [`curl_multi_waitfds`](../net.lm2#L2464):**
 
 ```lm2
 net.curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -5472,7 +5472,7 @@ ready. Passing zero size allows to get a number of fds.
 
 **C implementation:** [multi.c:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1295)
 
-Source: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-522) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2451) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-531) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2451)
+Source: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-522) · [LMX adapter: net.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2450) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-531) · [LMX adapter: net.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2450)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5496,7 +5496,7 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_wakeup`](../net.lm2#L3139):**
+**Call shape [`curl_multi_wakeup`](../net.lm2#L3138):**
 
 ```lm2
 net.curl\curl_multi_wakeup(input_m)
@@ -5511,7 +5511,7 @@ Desc:     wakes up a sleeping curl_multi_poll call.
 
 **C implementation:** [multi.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1676)
 
-Source: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-191) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-198) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125)
+Source: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-191) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3124) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-198) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3124)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5534,7 +5534,7 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 
 **Native result:** `char *`.
 
-**Call shape [`curl_mvaprintf`](../net.lm2#L2260):**
+**Call shape [`curl_mvaprintf`](../net.lm2#L2259):**
 
 ```lm2
 net.curl\curl_mvaprintf(input_format input_args)
@@ -5542,7 +5542,7 @@ net.curl\curl_mvaprintf(input_format input_args)
 
 **C implementation:** [mprintf.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1395)
 
-Source: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-76) · [LMX adapter: net.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2253)
+Source: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-76) · [LMX adapter: net.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2252)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5566,7 +5566,7 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvfprintf`](../net.lm2#L2761):**
+**Call shape [`curl_mvfprintf`](../net.lm2#L2760):**
 
 ```lm2
 net.curl\curl_mvfprintf(input_fd input_format input_args)
@@ -5574,7 +5574,7 @@ net.curl\curl_mvfprintf(input_fd input_format input_args)
 
 **C implementation:** [mprintf.c:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1476)
 
-Source: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-67) · [LMX adapter: net.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2752)
+Source: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-67) · [LMX adapter: net.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2751)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5597,7 +5597,7 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvprintf`](../net.lm2#L2249):**
+**Call shape [`curl_mvprintf`](../net.lm2#L2248):**
 
 ```lm2
 net.curl\curl_mvprintf(input_format input_args)
@@ -5605,7 +5605,7 @@ net.curl\curl_mvprintf(input_format input_args)
 
 **C implementation:** [mprintf.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1515)
 
-Source: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-65) · [LMX adapter: net.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2242)
+Source: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-65) · [LMX adapter: net.lm2:2241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2241)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5630,7 +5630,7 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvsnprintf`](../net.lm2#L2806):**
+**Call shape [`curl_mvsnprintf`](../net.lm2#L2805):**
 
 ```lm2
 net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -5638,7 +5638,7 @@ net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 **C implementation:** [mprintf.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1247)
 
-Source: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-71) · [LMX adapter: net.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2795)
+Source: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-71) · [LMX adapter: net.lm2:2794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2794)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5662,7 +5662,7 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvsprintf`](../net.lm2#L2790):**
+**Call shape [`curl_mvsprintf`](../net.lm2#L2789):**
 
 ```lm2
 net.curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -5670,7 +5670,7 @@ net.curl\curl_mvsprintf(input_buffer input_format input_args)
 
 **C implementation:** [mprintf.c:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1508)
 
-Source: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-69) · [LMX adapter: net.lm2:2781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2781)
+Source: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-69) · [LMX adapter: net.lm2:2780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2780)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5695,7 +5695,7 @@ CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const 
 
 **Native result:** `char *`.
 
-**Call shape [`curl_pushheader_byname`](../net.lm2#L2968):**
+**Call shape [`curl_pushheader_byname`](../net.lm2#L2967):**
 
 ```lm2
 net.curl\curl_pushheader_byname(input_h input_name)
@@ -5703,7 +5703,7 @@ net.curl\curl_pushheader_byname(input_h input_name)
 
 **C implementation — source variants:** [http2.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-696) · [http2.c:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3009)
 
-Source: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-513) · [LMX adapter: net.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2960)
+Source: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-513) · [LMX adapter: net.lm2:2959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2959)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5726,7 +5726,7 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 
 **Native result:** `char *`.
 
-**Call shape [`curl_pushheader_bynum`](../net.lm2#L2980):**
+**Call shape [`curl_pushheader_bynum`](../net.lm2#L2979):**
 
 ```lm2
 net.curl\curl_pushheader_bynum(input_h input_num)
@@ -5746,7 +5746,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation — source variants:** [http2.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-680) · [http2.c:3002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3002)
 
-Source: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-511) · [LMX adapter: net.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2973)
+Source: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-511) · [LMX adapter: net.lm2:2972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2972)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5768,7 +5768,7 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 
 **Native result:** `CURLSHcode`.
 
-**Call shape [`curl_share_cleanup`](../net.lm2#L3161):**
+**Call shape [`curl_share_cleanup`](../net.lm2#L3160):**
 
 ```lm2
 net.curl\curl_share_cleanup(input_sh)
@@ -5776,7 +5776,7 @@ net.curl\curl_share_cleanup(input_sh)
 
 **C implementation:** [curl_share.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-359)
 
-Source: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3111) · [LMX adapter: net.lm2:3155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3155)
+Source: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3111) · [LMX adapter: net.lm2:3154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3154)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5796,7 +5796,7 @@ CURL_EXTERN CURLSH * curl_share_init ( void )
 
 **Native result:** `CURLSH *`.
 
-**Call shape [`curl_share_init`](../net.lm2#L3022):**
+**Call shape [`curl_share_init`](../net.lm2#L3021):**
 
 ```lm2
 net.curl\curl_share_init()
@@ -5804,7 +5804,7 @@ net.curl\curl_share_init()
 
 **C implementation:** [curl_share.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-71)
 
-Source: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3109) · [LMX adapter: net.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3017)
+Source: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3109) · [LMX adapter: net.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3016)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5858,7 +5858,7 @@ CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 
 **Native result:** `const char *`.
 
-**Call shape [`curl_share_strerror`](../net.lm2#L2071):**
+**Call shape [`curl_share_strerror`](../net.lm2#L2070):**
 
 ```lm2
 net.curl\curl_share_strerror(input_error)
@@ -5889,7 +5889,7 @@ for printing meaningful error messages.
 
 **C implementation:** [strerror.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-385)
 
-Source: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3262) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2065) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3271) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2065)
+Source: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3262) · [LMX adapter: net.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2064) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3271) · [LMX adapter: net.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2064)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5934,7 +5934,7 @@ if(curl) {
 
 Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
-**Call shape [`curl_slist_append`](../net.lm2#L2993):**
+**Call shape [`curl_slist_append`](../net.lm2#L2992):**
 
 ```lm2
 net.curl\curl_slist_append(input_list input_data)
@@ -5958,7 +5958,7 @@ appropriately from within the program.
 
 **C implementation:** [slist.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-85)
 
-Source: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2870) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2985) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2878) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2985) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-45)
+Source: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2870) · [LMX adapter: net.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2984) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2878) · [LMX adapter: net.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2984) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-45)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -5997,7 +5997,7 @@ CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
 
 Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
-**Call shape [`curl_slist_free_all`](../net.lm2#L3226):**
+**Call shape [`curl_slist_free_all`](../net.lm2#L3225):**
 
 ```lm2
 net.curl\curl_slist_free_all(input_list)
@@ -6016,7 +6016,7 @@ be nice and clean up resources
 
 **C implementation:** [slist.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-124)
 
-Source: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2881) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3221) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2888) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3221) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-73)
+Source: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2881) · [LMX adapter: net.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3220) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2888) · [LMX adapter: net.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3220) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-73)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6041,7 +6041,7 @@ CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 
 **Native result:** `int`.
 
-**Call shape [`curl_strequal`](../net.lm2#L2156):**
+**Call shape [`curl_strequal`](../net.lm2#L2155):**
 
 ```lm2
 net.curl\curl_strequal(input_s1 input_s2)
@@ -6056,7 +6056,7 @@ net.curl\curl_strequal(input_s1 input_s2)
 
 **C implementation:** [strequal.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76)
 
-Source: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2451) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2149) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2453) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2149)
+Source: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2451) · [LMX adapter: net.lm2:2148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2148) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2453) · [LMX adapter: net.lm2:2148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2148)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6082,7 +6082,7 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`curl_strnequal`](../net.lm2#L2203):**
+**Call shape [`curl_strnequal`](../net.lm2#L2202):**
 
 ```lm2
 net.curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -6090,7 +6090,7 @@ net.curl\curl_strnequal(input_s1 input_s2 input_n)
 
 **C implementation:** [strequal.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-87)
 
-Source: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2454) · [LMX adapter: net.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2194)
+Source: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2454) · [LMX adapter: net.lm2:2193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2193)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6115,7 +6115,7 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 
 **Native result:** `char *`.
 
-**Call shape [`curl_unescape`](../net.lm2#L2223):**
+**Call shape [`curl_unescape`](../net.lm2#L2222):**
 
 ```lm2
 net.curl\curl_unescape(input_string input_length)
@@ -6130,7 +6130,7 @@ for ABI-compatibility with previous versions
 
 **C implementation:** [escape.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-42)
 
-Source: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2752) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2753) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208)
+Source: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2752) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2207) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2753) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2207)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6172,7 +6172,7 @@ if(uc) {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_url`](../net.lm2#L3031):**
+**Call shape [`curl_url`](../net.lm2#L3030):**
 
 ```lm2
 net.curl\curl_url()
@@ -6180,7 +6180,7 @@ net.curl\curl_url()
 
 **C implementation:** [urlapi.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1412)
 
-Source: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-110) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3025) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-114) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3025) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-46)
+Source: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-110) · [LMX adapter: net.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3024) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-114) · [LMX adapter: net.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3024) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-46)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6198,20 +6198,20 @@ MoreSystemsCurlUrlParts:
     return: int
     run:
         url :@net.curl\CURLU net.curl\curl_url()
-        Standard\assert(url != 0)
-        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative.CURLUE_OK())
+        standard.assert(url != 0)
+        standard.assert(net.curl\curl_url_set(url base_curl.CURLUPART_URL() "https://example.test/a/../b" 0) = base_curl.CURLUE_OK())
         text :@char 0
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text 0) = CurlNative.CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_PATH() @text 0) = base_curl.CURLUE_OK() && standard.strcmp(text "/b") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_PATH() "/red blue" CurlNative.CURLU_URLENCODE()) = CurlNative.CURLUE_OK())
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_URL() @text 0) = CurlNative.CURLUE_OK())
-        Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+        standard.assert(net.curl\curl_url_set(url base_curl.CURLUPART_PATH() "/red blue" base_curl.CURLU_URLENCODE()) = base_curl.CURLUE_OK())
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_URL() @text 0) = base_curl.CURLUE_OK())
+        standard.assert(standard.strcmp(text "https://example.test/red%20blue") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text CurlNative.CURLU_URLDECODE()) = CurlNative.CURLUE_OK())
-        Standard\assert(Standard\strcmp(text "/red blue") = 0)
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_PATH() @text base_curl.CURLU_URLDECODE()) = base_curl.CURLUE_OK())
+        standard.assert(standard.strcmp(text "/red blue") = 0)
         net.curl\curl_free(text)
         net.curl\curl_url_cleanup(url)
-        Standard\puts("URL = https://example.test/red%20blue")
+        standard.puts("URL = https://example.test/red%20blue")
         return: 0
 ```
 
@@ -6254,7 +6254,7 @@ cleanup:
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_url_cleanup`](../net.lm2#L3172):**
+**Call shape [`curl_url_cleanup`](../net.lm2#L3171):**
 
 ```lm2
 net.curl\curl_url_cleanup(input_u)
@@ -6262,7 +6262,7 @@ net.curl\curl_url_cleanup(input_u)
 
 **C implementation:** [urlapi.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1417)
 
-Source: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-116) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3166) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-121) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3166) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-73)
+Source: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-116) · [LMX adapter: net.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3165) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-121) · [LMX adapter: net.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3165) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-73)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6286,7 +6286,7 @@ CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 
 **Native result:** `CURLU *`.
 
-**Call shape [`curl_url_dup`](../net.lm2#L3185):**
+**Call shape [`curl_url_dup`](../net.lm2#L3184):**
 
 ```lm2
 net.curl\curl_url_dup(input_in)
@@ -6294,7 +6294,7 @@ net.curl\curl_url_dup(input_in)
 
 **C implementation:** [urlapi.c:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1434)
 
-Source: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-123) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3177) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-127) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3177)
+Source: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-123) · [LMX adapter: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3176) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-127) · [LMX adapter: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3176)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6321,7 +6321,7 @@ CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * *
 
 **Native result:** `CURLUcode`.
 
-**Call shape [`curl_url_get`](../net.lm2#L2825):**
+**Call shape [`curl_url_get`](../net.lm2#L2824):**
 
 ```lm2
 net.curl\curl_url_get(input_u input_what input_part input_flags)
@@ -6329,7 +6329,7 @@ net.curl\curl_url_get(input_u input_what input_part input_flags)
 
 **C implementation:** [urlapi.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1682)
 
-Source: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-129) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2811) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-134) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2811)
+Source: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-129) · [LMX adapter: net.lm2:2810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2810) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-134) · [LMX adapter: net.lm2:2810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2810)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6376,7 +6376,7 @@ if(uc) {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_url_set`](../net.lm2#L2534):**
+**Call shape [`curl_url_set`](../net.lm2#L2533):**
 
 ```lm2
 net.curl\curl_url_set(input_u input_what input_part input_flags)
@@ -6384,7 +6384,7 @@ net.curl\curl_url_set(input_u input_what input_part input_flags)
 
 **C implementation:** [urlapi.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-2090)
 
-Source: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-137) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2521) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-142) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2521) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-47)
+Source: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-137) · [LMX adapter: net.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2520) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-142) · [LMX adapter: net.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2520) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-47)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6428,7 +6428,7 @@ if(curl) {
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-**Call shape [`curl_url_strerror`](../net.lm2#L2083):**
+**Call shape [`curl_url_strerror`](../net.lm2#L2082):**
 
 ```lm2
 net.curl\curl_url_strerror(input_error)
@@ -6436,7 +6436,7 @@ net.curl\curl_url_strerror(input_error)
 
 **C implementation:** [strerror.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-420)
 
-Source: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-145) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2076) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-150) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2076) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-51)
+Source: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-145) · [LMX adapter: net.lm2:2075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2075) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-150) · [LMX adapter: net.lm2:2075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2075) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-51)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6458,7 +6458,7 @@ CURL_EXTERN char * curl_version ( void )
 
 **Native result:** `char *`.
 
-**Call shape [`curl_version`](../net.lm2#L3040):**
+**Call shape [`curl_version`](../net.lm2#L3039):**
 
 ```lm2
 net.curl\curl_version()
@@ -6481,7 +6481,7 @@ zeros in the data.
 
 **C implementation:** [version.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-140)
 
-Source: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2710) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2717) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034)
+Source: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2710) · [LMX adapter: net.lm2:3033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3033) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2717) · [LMX adapter: net.lm2:3033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3033)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6505,7 +6505,7 @@ CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 
 **Native result:** `curl_version_info_data *`.
 
-**Call shape [`curl_version_info`](../net.lm2#L2115):**
+**Call shape [`curl_version_info`](../net.lm2#L2114):**
 
 ```lm2
 net.curl\curl_version_info(input_stamp)
@@ -6535,7 +6535,7 @@ struct. See above.
 
 **C implementation:** [version.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-574)
 
-Source: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3241) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2109) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3249) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2109)
+Source: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3241) · [LMX adapter: net.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2108) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3249) · [LMX adapter: net.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2108)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6559,7 +6559,7 @@ CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 
 **Native result:** `const struct curl_ws_frame *`.
 
-**Call shape [`curl_ws_meta`](../net.lm2#L3095):**
+**Call shape [`curl_ws_meta`](../net.lm2#L3094):**
 
 ```lm2
 net.curl\curl_ws_meta(input_curl)
@@ -6579,7 +6579,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation — source variants:** [ws.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1948) · [ws.c:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2060)
 
-Source: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-88) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3089) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-92) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3089)
+Source: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-88) · [LMX adapter: net.lm2:3088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3088) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-92) · [LMX adapter: net.lm2:3088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3088)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6607,7 +6607,7 @@ CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen 
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_recv`](../net.lm2#L2698):**
+**Call shape [`curl_ws_recv`](../net.lm2#L2697):**
 
 ```lm2
 net.curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -6625,7 +6625,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **C implementation — source variants:** [ws.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1596) · [ws.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2034)
 
-Source: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-47) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2683) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-55) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2683)
+Source: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-47) · [LMX adapter: net.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2682) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-55) · [LMX adapter: net.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2682)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6654,7 +6654,7 @@ CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_send`](../net.lm2#L2648):**
+**Call shape [`curl_ws_send`](../net.lm2#L2647):**
 
 ```lm2
 net.curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -6672,7 +6672,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **C implementation — source variants:** [ws.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1855) · [ws.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2046)
 
-Source: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-62) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2632) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-70) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2632)
+Source: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-62) · [LMX adapter: net.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2631) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-70) · [LMX adapter: net.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2631)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6698,7 +6698,7 @@ CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , cu
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_start_frame`](../net.lm2#L2729):**
+**Call shape [`curl_ws_start_frame`](../net.lm2#L2728):**
 
 ```lm2
 net.curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -6717,7 +6717,7 @@ payload has been added.
 
 **C implementation — source variants:** [ws.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1963) · [ws.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2066)
 
-Source: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-75) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2719) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-84) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2719)
+Source: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-75) · [LMX adapter: net.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2718) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-84) · [LMX adapter: net.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2718)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6742,13 +6742,13 @@ size_t fread ( void * , size_t , size_t , FILE * )
 
 **Native result:** `size_t`.
 
-**Call shape [`fread`](../net.lm2#L2776):**
+**Call shape [`fread`](../net.lm2#L2775):**
 
 ```lm2
 net.curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Source: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2766)
+Source: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2765)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6793,13 +6793,13 @@ int main(void)
 
 Use an SSH/SFTP server, an account and an SSH agent holding a key supported by libssh2. Example license — curl; COPYING retained.
 
-**Call shape [`fwrite`](../net.lm2#L2275):**
+**Call shape [`fwrite`](../net.lm2#L2274):**
 
 ```lm2
 net.curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Source: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2265) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
+Source: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2264) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6822,13 +6822,13 @@ int strcasecmp ( const char * , const char * )
 
 **Native result:** `int`.
 
-**Call shape [`strcasecmp`](../net.lm2#L2126):**
+**Call shape [`strcasecmp`](../net.lm2#L2125):**
 
 ```lm2
 net.curl\strcasecmp(input_arg1 input_arg2)
 ```
 
-Source: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2120)
+Source: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2119)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -6852,12 +6852,12 @@ int strncasecmp ( const char * , const char * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`strncasecmp`](../net.lm2#L2190):**
+**Call shape [`strncasecmp`](../net.lm2#L2189):**
 
 ```lm2
 net.curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 ```
 
-Source: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2182)
+Source: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2181)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)

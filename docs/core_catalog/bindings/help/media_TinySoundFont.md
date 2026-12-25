@@ -55,15 +55,15 @@ TMLDEF void tml_free ( tml_message * f )
 
 **Native result:** `TMLDEF void`.
 
-**Call shape [`tml_free`](../audio.lm2#L652):**
+**Call shape [`tml_free`](../audio.lm2#L651):**
 
 ```lm2
 audio.TinySoundFont\tml_free(input_f)
 ```
 
-**Implementation in header:** [tml.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-522) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646)
+**Implementation in header:** [tml.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-522) · [LMX adapter: audio.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-645)
 
-Source: [tml.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-140) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646) · [tml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-141) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646)
+Source: [tml.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-140) · [LMX adapter: audio.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-645) · [tml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-141) · [LMX adapter: audio.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-645)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -92,15 +92,15 @@ TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , in
 
 **Native result:** `TMLDEF int`.
 
-**Call shape [`tml_get_info`](../audio.lm2#L199):**
+**Call shape [`tml_get_info`](../audio.lm2#L198):**
 
 ```lm2
 audio.TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
 ```
 
-**Implementation in header:** [tml.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-491) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184)
+**Implementation in header:** [tml.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-491) · [LMX adapter: audio.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-183)
 
-Source: [tml.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-127) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184) · [tml.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-135) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184)
+Source: [tml.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-127) · [LMX adapter: audio.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-183) · [tml.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-135) · [LMX adapter: audio.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-183)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -124,15 +124,15 @@ TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 
 **Native result:** `TMLDEF int`.
 
-**Call shape [`tml_get_tempo_value`](../audio.lm2#L663):**
+**Call shape [`tml_get_tempo_value`](../audio.lm2#L662):**
 
 ```lm2
 audio.TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```
 
-**Implementation in header:** [tml.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-514) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656)
+**Implementation in header:** [tml.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-514) · [LMX adapter: audio.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-655)
 
-Source: [tml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-137) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656) · [tml.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-138) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656)
+Source: [tml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-137) · [LMX adapter: audio.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-655) · [tml.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-138) · [LMX adapter: audio.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-655)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -156,15 +156,15 @@ TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load`](../audio.lm2#L619):**
+**Call shape [`tml_load`](../audio.lm2#L618):**
 
 ```lm2
 audio.TinySoundFont\tml_load(input_stream)
 ```
 
-**Implementation in header:** [tml.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-384) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613)
+**Implementation in header:** [tml.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-384) · [LMX adapter: audio.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-612)
 
-Source: [tml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-153) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613) · [tml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-154) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613)
+Source: [tml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-153) · [LMX adapter: audio.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-612) · [tml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-154) · [LMX adapter: audio.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-612)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -188,7 +188,7 @@ TMLDEF tml_message * tml_load_filename ( const char * filename )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_filename`](../audio.lm2#L104):**
+**Call shape [`tml_load_filename`](../audio.lm2#L103):**
 
 ```lm2
 audio.TinySoundFont\tml_load_filename(input_filename)
@@ -206,9 +206,9 @@ hasAddress :int (address != 0)
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-**Implementation in header:** [tml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-210) · [LMX adapter: audio.lm2:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-98)
+**Implementation in header:** [tml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-210) · [LMX adapter: audio.lm2:97](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-97)
 
-Source: [tml.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-120) · [LMX adapter: audio.lm2:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-98) · [tml.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-121) · [LMX adapter: audio.lm2:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-98)
+Source: [tml.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-120) · [LMX adapter: audio.lm2:97](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-97) · [tml.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-121) · [LMX adapter: audio.lm2:97](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-97)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -233,15 +233,15 @@ TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_memory`](../audio.lm2#L127):**
+**Call shape [`tml_load_memory`](../audio.lm2#L126):**
 
 ```lm2
 audio.TinySoundFont\tml_load_memory(input_buffer input_size)
 ```
 
-**Implementation in header:** [tml.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-229) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119)
+**Implementation in header:** [tml.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-229) · [LMX adapter: audio.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-118)
 
-Source: [tml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-124) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119) · [tml.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-125) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119)
+Source: [tml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-124) · [LMX adapter: audio.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-118) · [tml.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-125) · [LMX adapter: audio.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-118)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -253,17 +253,17 @@ MIDI stores note events rather than a waveform. Load one C4 note: on at time zer
 ```lm3
 include: "../bindings/audio.lm2"
 include: "../bindings/standard.lm2"
-include: "../bindings/extensions/media_TinySoundFont.lm2"
+include: "../bindings/extensions/media_tinysoundfont.lm2"
 include: "fixtures/more_systems_media.lm3"
 
 MoreSystemsMidiNoteDuration:
     return: int
     run:
-        first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
-        Standard\assert(first != 0 && first\type = TinySoundFontNative.TML_NOTE_ON() && first\time = 0)
-        Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
-        Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative.TML_NOTE_OFF() && first\next\time = 500)
-        Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+        first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(more_systems_media.SystemsFixtures\midi[0]) length(more_systems_media.SystemsFixtures\midi))
+        standard.assert(first != 0 && first\type = media_tinysoundfont.TML_NOTE_ON() && first\time = 0)
+        standard.assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+        standard.assert(first\next != 0 && first\next\type = media_tinysoundfont.TML_NOTE_OFF() && first\next\time = 500)
+        standard.assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
         int:
             channels := 0
             programs := 0
@@ -271,10 +271,10 @@ MoreSystemsMidiNoteDuration:
         uint:
             start := 99
             duration := 0
-        Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
-        Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+        standard.assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+        standard.assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
         audio.TinySoundFont\tml_free(first)
-        Standard\puts("MIDI: note 60 lasts 500 ms")
+        standard.puts("MIDI: note 60 lasts 500 ms")
         return: 0
 ```
 
@@ -300,15 +300,15 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_tsf_stream`](../audio.lm2#L630):**
+**Call shape [`tml_load_tsf_stream`](../audio.lm2#L629):**
 
 ```lm2
 audio.TinySoundFont\tml_load_tsf_stream(input_stream)
 ```
 
-**Implementation in header:** [tml.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-486) · [LMX adapter: audio.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-624)
+**Implementation in header:** [tml.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-486) · [LMX adapter: audio.lm2:623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-623)
 
-Source: [tml.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-158) · [LMX adapter: audio.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-624)
+Source: [tml.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-158) · [LMX adapter: audio.lm2:623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-623)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -332,15 +332,15 @@ TSFDEF int tsf_active_voice_count ( tsf * f )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_active_voice_count`](../audio.lm2#L674):**
+**Call shape [`tsf_active_voice_count`](../audio.lm2#L673):**
 
 ```lm2
 audio.TinySoundFont\tsf_active_voice_count(input_f)
 ```
 
-**Implementation in header:** [tsf.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1702) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668)
+**Implementation in header:** [tsf.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1702) · [LMX adapter: audio.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-667)
 
-Source: [tsf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-186) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668) · [tsf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-187) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668)
+Source: [tsf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-186) · [LMX adapter: audio.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-667) · [tsf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-187) · [LMX adapter: audio.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-667)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -366,15 +366,15 @@ TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int pre
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape [`tsf_bank_get_presetname`](../audio.lm2#L179):**
+**Call shape [`tsf_bank_get_presetname`](../audio.lm2#L178):**
 
 ```lm2
 audio.TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
 ```
 
-**Implementation in header:** [tsf.h:1523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1523) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170)
+**Implementation in header:** [tsf.h:1523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1523) · [LMX adapter: audio.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-169)
 
-Source: [tsf.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-113) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170) · [tsf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-114) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170)
+Source: [tsf.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-113) · [LMX adapter: audio.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-169) · [tsf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-114) · [LMX adapter: audio.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-169)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -399,15 +399,15 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_bank_note_off`](../audio.lm2#L500):**
+**Call shape [`tsf_bank_note_off`](../audio.lm2#L499):**
 
 ```lm2
 audio.TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
 ```
 
-**Implementation in header:** [tsf.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1687) · [LMX adapter: audio.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-491)
+**Implementation in header:** [tsf.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1687) · [LMX adapter: audio.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-490)
 
-Source: [tsf.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-181) · [LMX adapter: audio.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-491)
+Source: [tsf.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-181) · [LMX adapter: audio.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-490)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -433,15 +433,15 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_bank_note_on`](../audio.lm2#L558):**
+**Call shape [`tsf_bank_note_on`](../audio.lm2#L557):**
 
 ```lm2
 audio.TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
 ```
 
-**Implementation in header:** [tsf.h:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1660) · [LMX adapter: audio.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-547)
+**Implementation in header:** [tsf.h:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1660) · [LMX adapter: audio.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-546)
 
-Source: [tsf.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-176) · [LMX adapter: audio.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-547)
+Source: [tsf.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-176) · [LMX adapter: audio.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-546)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -464,15 +464,15 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_pan`](../audio.lm2#L242):**
+**Call shape [`tsf_channel_get_pan`](../audio.lm2#L241):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2050) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+**Implementation in header:** [tsf.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2050) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
-Source: [tsf.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-241) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+Source: [tsf.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-241) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -495,15 +495,15 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L248):**
+**Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L247):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2065) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+**Implementation in header:** [tsf.h:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2065) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
-Source: [tsf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-244) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+Source: [tsf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-244) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -526,15 +526,15 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L271):**
+**Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L270):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2060) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+**Implementation in header:** [tsf.h:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2060) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
-Source: [tsf.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-243) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+Source: [tsf.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-243) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -557,15 +557,15 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L277):**
+**Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L276):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2040) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+**Implementation in header:** [tsf.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2040) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
-Source: [tsf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-239) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+Source: [tsf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-239) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -590,15 +590,15 @@ TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L284):**
+**Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L283):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2035) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+**Implementation in header:** [tsf.h:2035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2035) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
-Source: [tsf.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-237) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264) · [tsf.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-238) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+Source: [tsf.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-237) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263) · [tsf.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-238) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -621,15 +621,15 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L290):**
+**Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L289):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2045) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+**Implementation in header:** [tsf.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2045) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
-Source: [tsf.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-240) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
+Source: [tsf.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-240) · [LMX adapter: audio.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-263)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -652,15 +652,15 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_tuning`](../audio.lm2#L254):**
+**Call shape [`tsf_channel_get_tuning`](../audio.lm2#L253):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2070) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+**Implementation in header:** [tsf.h:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2070) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
-Source: [tsf.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-245) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+Source: [tsf.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-245) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -683,15 +683,15 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_volume`](../audio.lm2#L260):**
+**Call shape [`tsf_channel_get_volume`](../audio.lm2#L259):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2055) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+**Implementation in header:** [tsf.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2055) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
-Source: [tsf.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-242) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
+Source: [tsf.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-242) · [LMX adapter: audio.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-234)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -716,15 +716,15 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_midi_control`](../audio.lm2#L526):**
+**Call shape [`tsf_channel_midi_control`](../audio.lm2#L525):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
 ```
 
-**Implementation in header:** [tsf.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1985) · [LMX adapter: audio.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-517)
+**Implementation in header:** [tsf.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1985) · [LMX adapter: audio.lm2:516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-516)
 
-Source: [tsf.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-235) · [LMX adapter: audio.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-517)
+Source: [tsf.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-235) · [LMX adapter: audio.lm2:516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-516)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -748,15 +748,15 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_note_off`](../audio.lm2#L411):**
+**Call shape [`tsf_channel_note_off`](../audio.lm2#L410):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 ```
 
-**Implementation in header:** [tsf.h:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1943) · [LMX adapter: audio.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-403)
+**Implementation in header:** [tsf.h:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1943) · [LMX adapter: audio.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-402)
 
-Source: [tsf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-229) · [LMX adapter: audio.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-403)
+Source: [tsf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-229) · [LMX adapter: audio.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-402)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -779,15 +779,15 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_note_off_all`](../audio.lm2#L301):**
+**Call shape [`tsf_channel_note_off_all`](../audio.lm2#L300):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1968) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
+**Implementation in header:** [tsf.h:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1968) · [LMX adapter: audio.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-293)
 
-Source: [tsf.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-230) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
+Source: [tsf.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-230) · [LMX adapter: audio.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-293)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -814,15 +814,15 @@ TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_note_on`](../audio.lm2#L469):**
+**Call shape [`tsf_channel_note_on`](../audio.lm2#L468):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
 ```
 
-**Implementation in header:** [tsf.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1931) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457)
+**Implementation in header:** [tsf.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1931) · [LMX adapter: audio.lm2:456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-456)
 
-Source: [tsf.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-223) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457) · [tsf.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-228) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457)
+Source: [tsf.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-223) · [LMX adapter: audio.lm2:456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-456) · [tsf.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-228) · [LMX adapter: audio.lm2:456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-456)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -846,15 +846,15 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_bank`](../audio.lm2#L387):**
+**Call shape [`tsf_channel_set_bank`](../audio.lm2#L386):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 ```
 
-**Implementation in header:** [tsf.h:1834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1834) · [LMX adapter: audio.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-379)
+**Implementation in header:** [tsf.h:1834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1834) · [LMX adapter: audio.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-378)
 
-Source: [tsf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-214) · [LMX adapter: audio.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-379)
+Source: [tsf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-214) · [LMX adapter: audio.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-378)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -879,15 +879,15 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L513):**
+**Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L512):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
 ```
 
-**Implementation in header:** [tsf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1842) · [LMX adapter: audio.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-504)
+**Implementation in header:** [tsf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1842) · [LMX adapter: audio.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-503)
 
-Source: [tsf.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-215) · [LMX adapter: audio.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-504)
+Source: [tsf.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-215) · [LMX adapter: audio.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-503)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -911,15 +911,15 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pan`](../audio.lm2#L335):**
+**Call shape [`tsf_channel_set_pan`](../audio.lm2#L334):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 ```
 
-**Implementation in header:** [tsf.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1854) · [LMX adapter: audio.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-326)
+**Implementation in header:** [tsf.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1854) · [LMX adapter: audio.lm2:325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-325)
 
-Source: [tsf.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-216) · [LMX adapter: audio.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-326)
+Source: [tsf.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-216) · [LMX adapter: audio.lm2:325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-325)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -943,15 +943,15 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L348):**
+**Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L347):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
 ```
 
-**Implementation in header:** [tsf.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1895) · [LMX adapter: audio.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-339)
+**Implementation in header:** [tsf.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1895) · [LMX adapter: audio.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-338)
 
-Source: [tsf.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-219) · [LMX adapter: audio.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-339)
+Source: [tsf.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-219) · [LMX adapter: audio.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-338)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -975,15 +975,15 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L423):**
+**Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L422):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
 ```
 
-**Implementation in header:** [tsf.h:1885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1885) · [LMX adapter: audio.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-415)
+**Implementation in header:** [tsf.h:1885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1885) · [LMX adapter: audio.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-414)
 
-Source: [tsf.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-218) · [LMX adapter: audio.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-415)
+Source: [tsf.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-218) · [LMX adapter: audio.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-414)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1009,7 +1009,7 @@ TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_inde
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L439):**
+**Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L438):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
@@ -1022,9 +1022,9 @@ Higher level channel based functions, set up channel parameters preset_number: p
 
 </details>
 
-**Implementation in header:** [tsf.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1804) · [LMX adapter: audio.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-427)
+**Implementation in header:** [tsf.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1804) · [LMX adapter: audio.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-426)
 
-Source: [tsf.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-198) · [LMX adapter: audio.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-427) · [tsf.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-212) · [LMX adapter: audio.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-427)
+Source: [tsf.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-198) · [LMX adapter: audio.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-426) · [tsf.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-212) · [LMX adapter: audio.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-426)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1049,15 +1049,15 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L542):**
+**Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L541):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
 ```
 
-**Implementation in header:** [tsf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1812) · [LMX adapter: audio.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-531)
+**Implementation in header:** [tsf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1812) · [LMX adapter: audio.lm2:530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-530)
 
-Source: [tsf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-213) · [LMX adapter: audio.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-531)
+Source: [tsf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-213) · [LMX adapter: audio.lm2:530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-530)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1081,15 +1081,15 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_sustain`](../audio.lm2#L399):**
+**Call shape [`tsf_channel_set_sustain`](../audio.lm2#L398):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
 ```
 
-**Implementation in header:** [tsf.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1915) · [LMX adapter: audio.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-391)
+**Implementation in header:** [tsf.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1915) · [LMX adapter: audio.lm2:390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-390)
 
-Source: [tsf.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-221) · [LMX adapter: audio.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-391)
+Source: [tsf.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-221) · [LMX adapter: audio.lm2:390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-390)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1113,15 +1113,15 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_tuning`](../audio.lm2#L361):**
+**Call shape [`tsf_channel_set_tuning`](../audio.lm2#L360):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 ```
 
-**Implementation in header:** [tsf.h:1905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1905) · [LMX adapter: audio.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-352)
+**Implementation in header:** [tsf.h:1905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1905) · [LMX adapter: audio.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-351)
 
-Source: [tsf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-220) · [LMX adapter: audio.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-352)
+Source: [tsf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-220) · [LMX adapter: audio.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-351)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1145,15 +1145,15 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_volume`](../audio.lm2#L374):**
+**Call shape [`tsf_channel_set_volume`](../audio.lm2#L373):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 ```
 
-**Implementation in header:** [tsf.h:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1871) · [LMX adapter: audio.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-365)
+**Implementation in header:** [tsf.h:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1871) · [LMX adapter: audio.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-364)
 
-Source: [tsf.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-217) · [LMX adapter: audio.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-365)
+Source: [tsf.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-217) · [LMX adapter: audio.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-364)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1176,15 +1176,15 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L307):**
+**Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L306):**
 
 ```lm2
 audio.TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```
 
-**Implementation in header:** [tsf.h:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1977) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
+**Implementation in header:** [tsf.h:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1977) · [LMX adapter: audio.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-293)
 
-Source: [tsf.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-231) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
+Source: [tsf.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-231) · [LMX adapter: audio.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-293)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1208,15 +1208,15 @@ TSFDEF void tsf_close ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_close`](../audio.lm2#L684):**
+**Call shape [`tsf_close`](../audio.lm2#L683):**
 
 ```lm2
 audio.TinySoundFont\tsf_close(input_f)
 ```
 
-**Implementation in header:** [tsf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1478) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+**Implementation in header:** [tsf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1478) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
-Source: [tsf.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-98) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-99) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+Source: [tsf.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-98) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677) · [tsf.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-99) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1240,15 +1240,15 @@ TSFDEF tsf * tsf_copy ( tsf * f )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_copy`](../audio.lm2#L708):**
+**Call shape [`tsf_copy`](../audio.lm2#L707):**
 
 ```lm2
 audio.TinySoundFont\tsf_copy(input_f)
 ```
 
-**Implementation in header:** [tsf.h:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1458) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700)
+**Implementation in header:** [tsf.h:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1458) · [LMX adapter: audio.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-699)
 
-Source: [tsf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-92) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700) · [tsf.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-96) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700)
+Source: [tsf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-92) · [LMX adapter: audio.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-699) · [tsf.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-96) · [LMX adapter: audio.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-699)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1272,7 +1272,7 @@ TSFDEF int tsf_get_presetcount ( const tsf * f )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_get_presetcount`](../audio.lm2#L608):**
+**Call shape [`tsf_get_presetcount`](../audio.lm2#L607):**
 
 ```lm2
 audio.TinySoundFont\tsf_get_presetcount(input_f)
@@ -1293,9 +1293,9 @@ ReadTsfGetPresetcount:
 
 Calling `run` yields a `TSFDEF_int` value that another method of the same input type can receive.
 
-**Implementation in header:** [tsf.h:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1513) · [LMX adapter: audio.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-602)
+**Implementation in header:** [tsf.h:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1513) · [LMX adapter: audio.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-601)
 
-Source: [tsf.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-107) · [LMX adapter: audio.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-602) · [tsf.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-108) · [LMX adapter: audio.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-602)
+Source: [tsf.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-107) · [LMX adapter: audio.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-601) · [tsf.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-108) · [LMX adapter: audio.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-601)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1321,15 +1321,15 @@ TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_get_presetindex`](../audio.lm2#L166):**
+**Call shape [`tsf_get_presetindex`](../audio.lm2#L165):**
 
 ```lm2
 audio.TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```
 
-**Implementation in header:** [tsf.h:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1503) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157)
+**Implementation in header:** [tsf.h:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1503) · [LMX adapter: audio.lm2:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-156)
 
-Source: [tsf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-104) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157) · [tsf.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-105) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157)
+Source: [tsf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-104) · [LMX adapter: audio.lm2:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-156) · [tsf.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-105) · [LMX adapter: audio.lm2:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-156)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1354,15 +1354,15 @@ TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape [`tsf_get_presetname`](../audio.lm2#L152):**
+**Call shape [`tsf_get_presetname`](../audio.lm2#L151):**
 
 ```lm2
 audio.TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```
 
-**Implementation in header:** [tsf.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1518) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144)
+**Implementation in header:** [tsf.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1518) · [LMX adapter: audio.lm2:143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-143)
 
-Source: [tsf.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-110) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144) · [tsf.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-111) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144)
+Source: [tsf.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-110) · [LMX adapter: audio.lm2:143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-143) · [tsf.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-111) · [LMX adapter: audio.lm2:143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-143)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1386,15 +1386,15 @@ TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load`](../audio.lm2#L641):**
+**Call shape [`tsf_load`](../audio.lm2#L640):**
 
 ```lm2
 audio.TinySoundFont\tsf_load(input_stream)
 ```
 
-**Implementation in header:** [tsf.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1361) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634)
+**Implementation in header:** [tsf.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1361) · [LMX adapter: audio.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-633)
 
-Source: [tsf.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-89) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634) · [tsf.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-90) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634)
+Source: [tsf.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-89) · [LMX adapter: audio.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-633) · [tsf.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-90) · [LMX adapter: audio.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-633)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1418,15 +1418,15 @@ TSFDEF tsf * tsf_load_filename ( const char * filename )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load_filename`](../audio.lm2#L114):**
+**Call shape [`tsf_load_filename`](../audio.lm2#L113):**
 
 ```lm2
 audio.TinySoundFont\tsf_load_filename(input_filename)
 ```
 
-**Implementation in header:** [tsf.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-351) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108)
+**Implementation in header:** [tsf.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-351) · [LMX adapter: audio.lm2:107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-107)
 
-Source: [tsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-69) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108) · [tsf.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-70) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108)
+Source: [tsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-69) · [LMX adapter: audio.lm2:107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-107) · [tsf.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-70) · [LMX adapter: audio.lm2:107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-107)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1451,15 +1451,15 @@ TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load_memory`](../audio.lm2#L139):**
+**Call shape [`tsf_load_memory`](../audio.lm2#L138):**
 
 ```lm2
 audio.TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```
 
-**Implementation in header:** [tsf.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-375) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131)
+**Implementation in header:** [tsf.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-375) · [LMX adapter: audio.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-130)
 
-Source: [tsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-73) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131) · [tsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-74) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131)
+Source: [tsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-73) · [LMX adapter: audio.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-130) · [tsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-74) · [LMX adapter: audio.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-130)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1485,15 +1485,15 @@ TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_note_off`](../audio.lm2#L452):**
+**Call shape [`tsf_note_off`](../audio.lm2#L451):**
 
 ```lm2
 audio.TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```
 
-**Implementation in header:** [tsf.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1667) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443)
+**Implementation in header:** [tsf.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1667) · [LMX adapter: audio.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-442)
 
-Source: [tsf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-178) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443) · [tsf.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-180) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443)
+Source: [tsf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-178) · [LMX adapter: audio.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-442) · [tsf.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-180) · [LMX adapter: audio.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-442)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1517,15 +1517,15 @@ TSFDEF void tsf_note_off_all ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_note_off_all`](../audio.lm2#L690):**
+**Call shape [`tsf_note_off_all`](../audio.lm2#L689):**
 
 ```lm2
 audio.TinySoundFont\tsf_note_off_all(input_f)
 ```
 
-**Implementation in header:** [tsf.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1695) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+**Implementation in header:** [tsf.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1695) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
-Source: [tsf.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-183) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-184) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+Source: [tsf.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-183) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677) · [tsf.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-184) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1552,15 +1552,15 @@ TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_note_on`](../audio.lm2#L486):**
+**Call shape [`tsf_note_on`](../audio.lm2#L485):**
 
 ```lm2
 audio.TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 ```
 
-**Implementation in header:** [tsf.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1553) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473)
+**Implementation in header:** [tsf.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1553) · [LMX adapter: audio.lm2:472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-472)
 
-Source: [tsf.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-167) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473) · [tsf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-175) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473)
+Source: [tsf.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-167) · [LMX adapter: audio.lm2:472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-472) · [tsf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-175) · [LMX adapter: audio.lm2:472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-472)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1585,15 +1585,15 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_render_float`](../audio.lm2#L577):**
+**Call shape [`tsf_render_float`](../audio.lm2#L576):**
 
 ```lm2
 audio.TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
-**Implementation in header:** [tsf.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1738) · [LMX adapter: audio.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-563)
+**Implementation in header:** [tsf.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1738) · [LMX adapter: audio.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-562)
 
-Source: [tsf.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-196) · [LMX adapter: audio.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-563)
+Source: [tsf.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-196) · [LMX adapter: audio.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-562)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1620,15 +1620,15 @@ TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_render_short`](../audio.lm2#L597):**
+**Call shape [`tsf_render_short`](../audio.lm2#L596):**
 
 ```lm2
 audio.TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
-**Implementation in header:** [tsf.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1710) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582)
+**Implementation in header:** [tsf.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1710) · [LMX adapter: audio.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-581)
 
-Source: [tsf.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-189) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582) · [tsf.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-195) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582)
+Source: [tsf.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-189) · [LMX adapter: audio.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-581) · [tsf.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-195) · [LMX adapter: audio.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-581)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1652,15 +1652,15 @@ TSFDEF void tsf_reset ( tsf * f )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_reset`](../audio.lm2#L696):**
+**Call shape [`tsf_reset`](../audio.lm2#L695):**
 
 ```lm2
 audio.TinySoundFont\tsf_reset(input_f)
 ```
 
-**Implementation in header:** [tsf.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1494) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+**Implementation in header:** [tsf.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1494) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
-Source: [tsf.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-101) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-102) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
+Source: [tsf.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-101) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677) · [tsf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-102) · [LMX adapter: audio.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-677)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1685,15 +1685,15 @@ TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_set_max_voices`](../audio.lm2#L321):**
+**Call shape [`tsf_set_max_voices`](../audio.lm2#L320):**
 
 ```lm2
 audio.TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 ```
 
-**Implementation in header:** [tsf.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1540) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311)
+**Implementation in header:** [tsf.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1540) · [LMX adapter: audio.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-310)
 
-Source: [tsf.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-160) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311) · [tsf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-165) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311)
+Source: [tsf.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-160) · [LMX adapter: audio.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-310) · [tsf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-165) · [LMX adapter: audio.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-310)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1720,7 +1720,7 @@ TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int sampl
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_set_output`](../audio.lm2#L217):**
+**Call shape [`tsf_set_output`](../audio.lm2#L216):**
 
 ```lm2
 audio.TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
@@ -1755,9 +1755,9 @@ global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 
 </details>
 
-**Implementation in header:** [tsf.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1528) · [LMX adapter: audio.lm2:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-204)
+**Implementation in header:** [tsf.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1528) · [LMX adapter: audio.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-203)
 
-Source: [tsf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-127) · [LMX adapter: audio.lm2:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-204) · [tsf.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-154) · [LMX adapter: audio.lm2:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-204)
+Source: [tsf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-127) · [LMX adapter: audio.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-203) · [tsf.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-154) · [LMX adapter: audio.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-203)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
@@ -1782,14 +1782,14 @@ TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_set_volume`](../audio.lm2#L230):**
+**Call shape [`tsf_set_volume`](../audio.lm2#L229):**
 
 ```lm2
 audio.TinySoundFont\tsf_set_volume(input_f input_global_gain)
 ```
 
-**Implementation in header:** [tsf.h:1535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1535) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222)
+**Implementation in header:** [tsf.h:1535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1535) · [LMX adapter: audio.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-221)
 
-Source: [tsf.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-156) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222) · [tsf.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-158) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222)
+Source: [tsf.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-156) · [LMX adapter: audio.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-221) · [tsf.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-158) · [LMX adapter: audio.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-221)
 
 [Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)

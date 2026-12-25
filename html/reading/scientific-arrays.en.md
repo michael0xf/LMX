@@ -226,7 +226,7 @@ Open `readings.nc` for reading. Look up variable `temperature` by name and recei
 file_id :int 0
 variable_out :int 0
 name :[]char "temperature\0"
-document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
@@ -246,7 +246,7 @@ The file contract defines dimensions `[time,row,column]`. `start = [2,0,0]`, `co
 
 ```lmx
 file_id :int
-document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 name :[]char "temperature\0"
 variable_id :int
 document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
@@ -288,7 +288,7 @@ Once reading ends, close the open `file_id`. This fragment shows the beginning a
 
 ```lmx
 file_id :int 0
-document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 document.netcdf\nc_close(file_id)
 ```
 

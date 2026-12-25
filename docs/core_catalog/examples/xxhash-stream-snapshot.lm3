@@ -22,5 +22,5 @@ XxhashStreamSnapshot:
             failed := hash.XXH64_digest(state) != hash.XXH64(@whole[0] 12 42)
         if: hash.XXH64_freeState(state) != 0 || failed != 0
             return: 1
-        Standard\puts("xxhash-stream-snapshot: ok")
+        standard.puts("xxhash-stream-snapshot: ok")
         return: 0

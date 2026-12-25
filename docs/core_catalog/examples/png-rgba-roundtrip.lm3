@@ -14,16 +14,16 @@ PngRgbaRoundtrip:
             height := 0
             error := image.lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
-            Standard\free(png)
+            standard.free(png)
             return: 1
         error := image.lodepng_decode32(@restored @width @height png size)
-        Standard\free(png)
+        standard.free(png)
         if: error != 0
-            Standard\free(restored)
+            standard.free(restored)
             return: 1
-        ok :int (width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0)
-        Standard\free(restored)
+        ok :int (width = 2 && height = 2 && standard.memcmp(restored @pixels[0] 16) = 0)
+        standard.free(restored)
         if: ok = 0
             return: 1
-        Standard\puts("png-rgba-roundtrip: ok")
+        standard.puts("png-rgba-roundtrip: ok")
         return: 0

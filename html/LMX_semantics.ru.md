@@ -2254,6 +2254,8 @@ light\(choose(type(pixel)))\white()
 <a id="choose-type-branch"></a>
 #### Ветви `case` и выбор реализации
 
+В этом примере `math` — обычная структура, объявленная в том же тексте. Её ветвь выбирают по пути `math\case\double`. При обращении к одноимённому пакету ядра после `math` ставят точку, как в `math.cephes\sqrt`.
+
 ```lmx
 math:
     case:

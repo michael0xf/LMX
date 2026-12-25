@@ -11,9 +11,9 @@ PcgRepeatableSequence:
         i :int 0
         while: i < 6
             sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)
-            Standard\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
+            standard.assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
             i := i + 1
-        Standard\assert(sequence[0] = 2707161783)
-        Standard\assert(sequence[1] = 2068313097)
-        Standard\puts("repeatable prefix = 2707161783, 2068313097")
+        standard.assert(sequence[0] = 2707161783)
+        standard.assert(sequence[1] = 2068313097)
+        standard.puts("repeatable prefix = 2707161783, 2068313097")
         return: 0

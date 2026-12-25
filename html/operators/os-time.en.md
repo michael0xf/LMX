@@ -12,10 +12,10 @@ Measure a duration from clock differences and represent a date with calendar fie
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13897) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13611) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13845) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13920) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13896) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13610) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13844) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13919) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -38,14 +38,14 @@ Counter differences and frequency determine elapsed time.
 
 Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return milliseconds/nanoseconds since SDL initialization. Divide the difference between SDL_GetPerformanceCounter readings by SDL_GetPerformanceFrequency to obtain seconds. apr_time_now returns microseconds since the Unix epoch; gb_time_now returns a high-resolution clock reading in seconds, suitable for measuring an interval by subtraction.
 
-- [`os.time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14141)
+- [`os.time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14140)
 
   Call a callback function at a future time.
 
   **Result:** a timer ID or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14141):**
+  **Call shape [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14140):**
 
   ```lm2
   os.time\sdl\AddTimer(input_interval input_callback input_userdata)
@@ -82,7 +82,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation — source variants:** [SDL_timer.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-361) · [SDL_timer.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-495)
 
-  Source: [SDL_timer.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-334) · [LMX adapter: os.lm2:14130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14130) · [SDL_timer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-368) · [LMX adapter: os.lm2:14130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14130)
+  Source: [SDL_timer.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-334) · [LMX adapter: os.lm2:14129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14129) · [SDL_timer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-368) · [LMX adapter: os.lm2:14129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3bf12b1989356ab).
 
@@ -90,14 +90,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14157)
+- [`os.time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14156)
 
   Call a callback function at a future time.
 
   **Result:** a timer ID or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14157):**
+  **Call shape [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14156):**
 
   ```lm2
   os.time\sdl\AddTimerNS(input_interval input_callback input_userdata)
@@ -134,7 +134,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation — source variants:** [SDL_timer.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-366) · [SDL_timer.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-500)
 
-  Source: [SDL_timer.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-396) · [LMX adapter: os.lm2:14146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14146) · [SDL_timer.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-430) · [LMX adapter: os.lm2:14146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14146)
+  Source: [SDL_timer.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-396) · [LMX adapter: os.lm2:14145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14145) · [SDL_timer.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-430) · [LMX adapter: os.lm2:14145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f4d504457f74755).
 
@@ -142,11 +142,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14043)
+- [`os.time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14042)
 
   Wait a specified number of milliseconds before returning.
 
-  **Call shape [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14043):**
+  **Call shape [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14042):**
 
   ```lm2
   os.time\sdl\Delay(input_ms)
@@ -170,7 +170,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation:** [SDL_timer.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-676)
 
-  Source: [SDL_timer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-247) · [LMX adapter: os.lm2:14038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14038) · [SDL_timer.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-263) · [LMX adapter: os.lm2:14038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14038)
+  Source: [SDL_timer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-247) · [LMX adapter: os.lm2:14037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14037) · [SDL_timer.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-263) · [LMX adapter: os.lm2:14037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2b23fe8bba21011).
 
@@ -178,11 +178,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14053)
+- [`os.time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14052)
 
   Wait a specified number of nanoseconds before returning.
 
-  **Call shape [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14053):**
+  **Call shape [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14052):**
 
   ```lm2
   os.time\sdl\DelayNS(input_ns)
@@ -206,7 +206,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation:** [SDL_timer.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-681)
 
-  Source: [SDL_timer.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-265) · [LMX adapter: os.lm2:14048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14048) · [SDL_timer.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-281) · [LMX adapter: os.lm2:14048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14048)
+  Source: [SDL_timer.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-265) · [LMX adapter: os.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14047) · [SDL_timer.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-281) · [LMX adapter: os.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c6747d77230be93).
 
@@ -214,11 +214,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14059)
+- [`os.time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14058)
 
   Wait a specified number of nanoseconds before returning.
 
-  **Call shape [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14059):**
+  **Call shape [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14058):**
 
   ```lm2
   os.time\sdl\DelayPrecise(input_ns)
@@ -242,7 +242,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation:** [SDL_timer.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-686)
 
-  Source: [SDL_timer.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-283) · [LMX adapter: os.lm2:14048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14048) · [SDL_timer.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-299) · [LMX adapter: os.lm2:14048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14048)
+  Source: [SDL_timer.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-283) · [LMX adapter: os.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14047) · [SDL_timer.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-299) · [LMX adapter: os.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_973e356b3d09498b).
 
@@ -250,13 +250,13 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14196)
+- [`os.time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14195)
 
   Get the current value of the high resolution counter.
 
   **Result:** the current counter value.
 
-  **Call shape [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14196):**
+  **Call shape [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14195):**
 
   ```lm2
   os.time\sdl\GetPerformanceCounter()
@@ -306,7 +306,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   </details>
 
-  Source: [SDL_timer.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-215) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189) · [SDL_timer.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-232) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189)
+  Source: [SDL_timer.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-215) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188) · [SDL_timer.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-232) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bb413ce873e9c02).
 
@@ -314,13 +314,13 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14203)
+- [`os.time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14202)
 
   Get the count per second of the high resolution counter.
 
   **Result:** a platform-specific count per second.
 
-  **Call shape [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14203):**
+  **Call shape [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14202):**
 
   ```lm2
   os.time\sdl\GetPerformanceFrequency()
@@ -350,7 +350,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   </details>
 
-  Source: [SDL_timer.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-234) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189) · [SDL_timer.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-245) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189)
+  Source: [SDL_timer.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-234) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188) · [SDL_timer.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-245) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2819ceea3baf7ee2).
 
@@ -358,7 +358,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14211)
+- [`os.time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14210)
 
   Get the number of milliseconds that have elapsed since the SDL library initialization.
 
@@ -366,7 +366,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   milliseconds that have elapsed since the SDL library was
   initialized (typically via a call to SDL_Init).
 
-  **Call shape [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14211):**
+  **Call shape [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14210):**
 
   ```lm2
   os.time\sdl\GetTicks()
@@ -385,7 +385,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation:** [SDL_timer.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-658)
 
-  Source: [SDL_timer.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-187) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189) · [SDL_timer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-201) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189)
+  Source: [SDL_timer.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-187) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188) · [SDL_timer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-201) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b2f3e40e04eb624).
 
@@ -393,14 +393,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14218)
+- [`os.time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14217)
 
   Get the number of nanoseconds since SDL library initialization.
 
   **Result:** an unsigned 64-bit value representing the number of nanoseconds
   since the SDL library initialized.
 
-  **Call shape [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14218):**
+  **Call shape [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14217):**
 
   ```lm2
   os.time\sdl\GetTicksNS()
@@ -417,7 +417,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation:** [SDL_timer.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-640)
 
-  Source: [SDL_timer.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-203) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189) · [SDL_timer.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-213) · [LMX adapter: os.lm2:14189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14189)
+  Source: [SDL_timer.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-203) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188) · [SDL_timer.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-213) · [LMX adapter: os.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3fde2fa3172db35).
 
@@ -425,14 +425,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14021)
+- [`os.time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14020)
 
   Remove a timer created with SDL_AddTimer().
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14021):**
+  **Call shape [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14020):**
 
   ```lm2
   os.time\sdl\RemoveTimer(input_id)
@@ -451,7 +451,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation — source variants:** [SDL_timer.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-371) · [SDL_timer.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=en#line-505)
 
-  Source: [SDL_timer.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-432) · [LMX adapter: os.lm2:14014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14014) · [SDL_timer.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-445) · [LMX adapter: os.lm2:14014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14014)
+  Source: [SDL_timer.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-432) · [LMX adapter: os.lm2:14013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14013) · [SDL_timer.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=en#line-445) · [LMX adapter: os.lm2:14013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d29de24a6119a60).
 
@@ -459,11 +459,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13821)
+- [`os.time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13820)
 
   Improve the clock resolution for the lifetime of the given pool. Generally this is only desirable on benchmarking and other very time-sensitive applications, and has no impact on most platforms.
 
-  **Call shape [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13821):**
+  **Call shape [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13820):**
 
   ```lm2
   os.time\apr\time_clock_hires(input_p)
@@ -471,7 +471,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation — source variants:** [unix/time.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-347) · [win32/time.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-322) · [win32/time.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-334)
 
-  Source: [apr_time.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-223) · [LMX adapter: os.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13815) · [apr_time.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-229) · [LMX adapter: os.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13815)
+  Source: [apr_time.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-223) · [LMX adapter: os.lm2:13814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13814) · [apr_time.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-229) · [LMX adapter: os.lm2:13814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13814)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ed2162fe7a0e0f9e).
 
@@ -479,11 +479,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13810)
+- [`os.time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13809)
 
   **Result:** the current time
 
-  **Call shape [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13810):**
+  **Call shape [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13809):**
 
   ```lm2
   os.time\apr\time_now()
@@ -491,7 +491,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   **C implementation — source variants:** [unix/time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-74) · [win32/time.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-90)
 
-  Source: [apr_time.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-84) · [LMX adapter: os.lm2:13804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13804) · [apr_time.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-87) · [LMX adapter: os.lm2:13804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13804)
+  Source: [apr_time.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-84) · [LMX adapter: os.lm2:13803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13803) · [apr_time.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-87) · [LMX adapter: os.lm2:13803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec5bf39100b0e76b).
 
@@ -499,17 +499,17 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L13905)
+- [`os.time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L13904)
 
-  **Call shape [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L13905):**
+  **Call shape [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L13904):**
 
   ```lm2
   os.time\gb\time_now()
   ```
 
-  **Implementation in header — source variants:** [gb.h:8719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8719) · [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900) · [gb.h:8752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8752) · [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900)
+  **Implementation in header — source variants:** [gb.h:8719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8719) · [LMX adapter: os.lm2:13899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13899) · [gb.h:8752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8752) · [LMX adapter: os.lm2:13899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13899)
 
-  Source: [gb.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2119) · [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900)
+  Source: [gb.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2119) · [LMX adapter: os.lm2:13899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe7bf01dad07fbb7).
 
@@ -533,14 +533,14 @@ A calendar representation splits time into a date and time of day under the sele
 | `date` | Input string for apr_date_parse_http or apr_date_parse_rfc. The result is APR time in microseconds; 0 indicates an invalid or out-of-range date. |
 | `data`, `mask` | The input string and apr_date_checkmask pattern: @ means uppercase letter, $ lowercase letter, & hexadecimal digit, # digit, ~ digit or space, and * the remaining text. Other characters match literally; the result is 1 for a match and 0 otherwise. |
 
-- [`os.time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14185)
+- [`os.time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14184)
 
   Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14185):**
+  **Call shape [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14184):**
 
   ```lm2
   os.time\sdl\DateTimeToTime(input_dt input_ticks)
@@ -560,7 +560,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation:** [SDL_time.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-164)
 
-  Source: [SDL_time.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-147) · [LMX adapter: os.lm2:14176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14176) · [SDL_time.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-162) · [LMX adapter: os.lm2:14176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14176)
+  Source: [SDL_time.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-147) · [LMX adapter: os.lm2:14175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14175) · [SDL_time.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-162) · [LMX adapter: os.lm2:14175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f331d2e63dcccbe8).
 
@@ -568,14 +568,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14171)
+- [`os.time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14170)
 
   Gets the current preferred date and time format for the system locale.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14171):**
+  **Call shape [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14170):**
 
   ```lm2
   os.time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
@@ -611,7 +611,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation:** [SDL_time.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-59)
 
-  Source: [SDL_time.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-94) · [LMX adapter: os.lm2:14162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14162) · [SDL_time.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-113) · [LMX adapter: os.lm2:14162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14162)
+  Source: [SDL_time.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-94) · [LMX adapter: os.lm2:14161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14161) · [SDL_time.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-113) · [LMX adapter: os.lm2:14161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babd77ff8381c511).
 
@@ -619,14 +619,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14112)
+- [`os.time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14111)
 
   Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14112):**
+  **Call shape [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14111):**
 
   ```lm2
   os.time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
@@ -653,7 +653,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   </details>
 
-  Source: [SDL_time.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-129) · [LMX adapter: os.lm2:14100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14100) · [SDL_time.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-145) · [LMX adapter: os.lm2:14100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14100)
+  Source: [SDL_time.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-129) · [LMX adapter: os.lm2:14099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14099) · [SDL_time.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-145) · [LMX adapter: os.lm2:14099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c549fd1ba9cd3131).
 
@@ -661,11 +661,11 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13773)
+- [`os.time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13772)
 
   apr_ctime formats dates in the ctime() format in an efficient manner. It is a fixed length format and requires APR_CTIME_LEN bytes of storage including the trailing NUL terminator. Unlike ANSI/ISO C ctime(), apr_ctime() does not include a \\n at the end of the string.
 
-  **Call shape [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13773):**
+  **Call shape [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13772):**
 
   ```lm2
   os.time\apr\ctime(input_date_str input_t)
@@ -673,7 +673,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation — source variants:** [unix/timestr.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-90) · [win32/timestr.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-82)
 
-  Source: [apr_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-199) · [LMX adapter: os.lm2:13763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763) · [apr_time.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-209) · [LMX adapter: os.lm2:13763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763)
+  Source: [apr_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-199) · [LMX adapter: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13762) · [apr_time.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-209) · [LMX adapter: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb65e57320ae16da).
 
@@ -681,13 +681,13 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13868)
+- [`os.time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13867)
 
   Compare a string to a mask The mask tests for an exact match for any other character
 
   **Result:** 1 if the string matches, 0 otherwise
 
-  **Call shape [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13868):**
+  **Call shape [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13867):**
 
   ```lm2
   os.time\apr_util\date_checkmask(input_data input_mask)
@@ -695,7 +695,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation:** [apr_date.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-55)
 
-  Source: [apr_date.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-45) · [LMX adapter: os.lm2:13859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13859) · [apr_date.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-60) · [LMX adapter: os.lm2:13859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13859)
+  Source: [apr_date.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-45) · [LMX adapter: os.lm2:13858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13858) · [apr_date.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-60) · [LMX adapter: os.lm2:13858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c811f3898dfb9c57).
 
@@ -703,14 +703,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13880)
+- [`os.time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13879)
 
   Parses an HTTP date in one of three standard forms:
 
   **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
   0 if this would be out of range or if the date is invalid.
 
-  **Call shape [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13880):**
+  **Call shape [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13879):**
 
   ```lm2
   os.time\apr_util\date_parse_http(input_date)
@@ -727,7 +727,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation:** [apr_date.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-145)
 
-  Source: [apr_date.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-62) · [LMX adapter: os.lm2:13872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13872) · [apr_date.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-73) · [LMX adapter: os.lm2:13872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13872)
+  Source: [apr_date.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-62) · [LMX adapter: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13871) · [apr_date.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-73) · [LMX adapter: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b368021b454eb48).
 
@@ -735,14 +735,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13889)
+- [`os.time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13888)
 
   Parses a string resembling an RFC 822 date. This is meant to be leinent in its parsing of dates. Hence, this will parse a wider range of dates than apr_date_parse_http.
 
   **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
   0 if this would be out of range or if the date is invalid.
 
-  **Call shape [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13889):**
+  **Call shape [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13888):**
 
   ```lm2
   os.time\apr_util\date_parse_rfc(input_date)
@@ -769,7 +769,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation:** [apr_date.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-319)
 
-  Source: [apr_date.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-75) · [LMX adapter: os.lm2:13872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13872) · [apr_date.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-99) · [LMX adapter: os.lm2:13872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13872)
+  Source: [apr_date.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-75) · [LMX adapter: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13871) · [apr_date.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-99) · [LMX adapter: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6bc8f1e28e0ba5d1).
 
@@ -777,11 +777,11 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13781)
+- [`os.time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13780)
 
   apr_rfc822_date formats dates in the RFC822 format in an efficient manner. It is a fixed length format which requires APR_RFC822_DATA_LEN bytes of storage, including the trailing NUL terminator.
 
-  **Call shape [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13781):**
+  **Call shape [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13780):**
 
   ```lm2
   os.time\apr\rfc822_date(input_date_str input_t)
@@ -789,7 +789,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation — source variants:** [unix/timestr.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-42) · [win32/timestr.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-34)
 
-  Source: [apr_time.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-187) · [LMX adapter: os.lm2:13763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763) · [apr_time.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-195) · [LMX adapter: os.lm2:13763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763)
+  Source: [apr_time.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-187) · [LMX adapter: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13762) · [apr_time.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-195) · [LMX adapter: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3376efedcb637eec).
 
@@ -797,11 +797,11 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13800)
+- [`os.time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13799)
 
   Formats the exploded time according to the format specified
 
-  **Call shape [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13800):**
+  **Call shape [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13799):**
 
   ```lm2
   os.time\apr\strftime(input_s input_retsize input_max input_format input_tm)
@@ -809,7 +809,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation — source variants:** [unix/timestr.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-132) · [win32/timestr.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-199)
 
-  Source: [apr_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-211) · [LMX adapter: os.lm2:13786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13786) · [apr_time.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-219) · [LMX adapter: os.lm2:13786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13786)
+  Source: [apr_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-211) · [LMX adapter: os.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13785) · [apr_time.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-219) · [LMX adapter: os.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e56d70812d582f8).
 
@@ -817,11 +817,11 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os.time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13703)
+- [`os.time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13702)
 
   Convert a time to its human readable components (GMT).
 
-  **Call shape [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13703):**
+  **Call shape [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13702):**
 
   ```lm2
   os.time\apr\time_exp_gmt(input_result input_input)
@@ -829,7 +829,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation — source variants:** [unix/time.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-120) · [win32/time.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-105)
 
-  Source: [apr_time.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-144) · [LMX adapter: os.lm2:13695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695) · [apr_time.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-149) · [LMX adapter: os.lm2:13695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695)
+  Source: [apr_time.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-144) · [LMX adapter: os.lm2:13694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13694) · [apr_time.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-149) · [LMX adapter: os.lm2:13694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_adc89d8f25415d8c).
 
@@ -837,11 +837,11 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13745)
+- [`os.time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13744)
 
   Convert time value from human readable format to a numeric apr_time_t that always represents GMT.
 
-  **Call shape [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13745):**
+  **Call shape [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13744):**
 
   ```lm2
   os.time\apr\time_exp_gmt_get(input_result input_input)
@@ -849,7 +849,7 @@ A calendar representation splits time into a date and time of day under the sele
 
   **C implementation — source variants:** [unix/time.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-167) · [win32/time.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-257)
 
-  Source: [apr_time.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-169) · [LMX adapter: os.lm2:13730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730) · [apr_time.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-175) · [LMX adapter: os.lm2:13730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730)
+  Source: [apr_time.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-169) · [LMX adapter: os.lm2:13729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13729) · [apr_time.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-175) · [LMX adapter: os.lm2:13729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f84c73a934ea3e9).
 
@@ -871,14 +871,14 @@ Waiting pauses work for an interval or until a specified condition.
 | `input`, `result` | apr_time_ansi_put reads time_t and writes APR time. apr_time_exp_get reads calendar fields and writes numeric time; apr_time_exp_lt and apr_time_exp_tz read numeric time and fill calendar fields. result always denotes the output location; numeric APR time uses microseconds since the Unix epoch. |
 | `offs` | The offset from GMT in seconds for apr_time_exp_tz; a positive value denotes a timezone east of UTC. apr_time_exp_lt selects the local timezone without this argument. |
 
-- [`os.time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14231)
+- [`os.time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14230)
 
   Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14231):**
+  **Call shape [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14230):**
 
   ```lm2
   os.time\sdl\GetCurrentTime(input_ticks)
@@ -919,7 +919,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   </details>
 
-  Source: [SDL_time.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-115) · [LMX adapter: os.lm2:14223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14223) · [SDL_time.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-127) · [LMX adapter: os.lm2:14223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14223)
+  Source: [SDL_time.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-115) · [LMX adapter: os.lm2:14222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14222) · [SDL_time.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-127) · [LMX adapter: os.lm2:14222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58c79cf81c6945f7).
 
@@ -927,14 +927,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14086)
+- [`os.time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14085)
 
   Get the day of week for a calendar date.
 
   **Result:** a value between 0 and 6 (0 being Sunday) if the date is valid or
   -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14086):**
+  **Call shape [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14085):**
 
   ```lm2
   os.time\sdl\GetDayOfWeek(input_year input_month input_day)
@@ -951,7 +951,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation:** [SDL_time.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-115)
 
-  Source: [SDL_time.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-228) · [LMX adapter: os.lm2:14076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14076) · [SDL_time.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-241) · [LMX adapter: os.lm2:14076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14076)
+  Source: [SDL_time.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-228) · [LMX adapter: os.lm2:14075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14075) · [SDL_time.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-241) · [LMX adapter: os.lm2:14075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23a8169279f48bde).
 
@@ -959,14 +959,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14095)
+- [`os.time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14094)
 
   Get the day of year for a calendar date.
 
   **Result:** the day of year [0-365] if the date is valid or -1 on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14095):**
+  **Call shape [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14094):**
 
   ```lm2
   os.time\sdl\GetDayOfYear(input_year input_month input_day)
@@ -983,7 +983,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation:** [SDL_time.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-98)
 
-  Source: [SDL_time.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-213) · [LMX adapter: os.lm2:14076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14076) · [SDL_time.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-226) · [LMX adapter: os.lm2:14076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14076)
+  Source: [SDL_time.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-213) · [LMX adapter: os.lm2:14075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14075) · [SDL_time.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-226) · [LMX adapter: os.lm2:14075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12f235b24ecd6e20).
 
@@ -991,14 +991,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14072)
+- [`os.time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14071)
 
   Get the number of days in a month for a given year.
 
   **Result:** the number of days in the requested month or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14072):**
+  **Call shape [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14071):**
 
   ```lm2
   os.time\sdl\GetDaysInMonth(input_year input_month)
@@ -1015,7 +1015,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation:** [SDL_time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-74)
 
-  Source: [SDL_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-199) · [LMX adapter: os.lm2:14064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14064) · [SDL_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-211) · [LMX adapter: os.lm2:14064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14064)
+  Source: [SDL_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-199) · [LMX adapter: os.lm2:14063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14063) · [SDL_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-211) · [LMX adapter: os.lm2:14063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b6b34a096f4c7c7).
 
@@ -1023,13 +1023,13 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14034)
+- [`os.time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14033)
 
   Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time.
 
   **Result:** the converted SDL time.
 
-  **Call shape [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14034):**
+  **Call shape [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14033):**
 
   ```lm2
   os.time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
@@ -1049,7 +1049,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation:** [SDL_time.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-210)
 
-  Source: [SDL_time.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-182) · [LMX adapter: os.lm2:14026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14026) · [SDL_time.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-197) · [LMX adapter: os.lm2:14026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14026)
+  Source: [SDL_time.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-182) · [LMX adapter: os.lm2:14025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14025) · [SDL_time.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-197) · [LMX adapter: os.lm2:14025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce8458c3fc93a838).
 
@@ -1057,11 +1057,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14125)
+- [`os.time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14124)
 
   Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601).
 
-  **Call shape [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14125):**
+  **Call shape [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14124):**
 
   ```lm2
   os.time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
@@ -1080,7 +1080,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation:** [SDL_time.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=en#line-194)
 
-  Source: [SDL_time.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-164) · [LMX adapter: os.lm2:14117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14117) · [SDL_time.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-180) · [LMX adapter: os.lm2:14117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14117)
+  Source: [SDL_time.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-164) · [LMX adapter: os.lm2:14116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14116) · [SDL_time.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=en#line-180) · [LMX adapter: os.lm2:14116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a60710deae84b656).
 
@@ -1088,11 +1088,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os.time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13690)
+- [`os.time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13689)
 
   Sleep for the specified number of micro-seconds.
 
-  **Call shape [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13690):**
+  **Call shape [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13689):**
 
   ```lm2
   os.time\apr\sleep(input_t)
@@ -1107,7 +1107,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation — source variants:** [unix/time.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-237) · [win32/time.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-312)
 
-  Source: [apr_time.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-178) · [LMX adapter: os.lm2:13685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13685) · [apr_time.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-183) · [LMX adapter: os.lm2:13685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13685)
+  Source: [apr_time.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-178) · [LMX adapter: os.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13684) · [apr_time.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-183) · [LMX adapter: os.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_157454e1a40ae3f8).
 
@@ -1115,11 +1115,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13758)
+- [`os.time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13757)
 
   Convert an ansi time_t to an apr_time_t
 
-  **Call shape [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13758):**
+  **Call shape [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13757):**
 
   ```lm2
   os.time\apr\time_ansi_put(input_result input_input)
@@ -1127,7 +1127,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation — source variants:** [unix/time.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-66) · [win32/time.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-82)
 
-  Source: [apr_time.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-125) · [LMX adapter: os.lm2:13750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13750) · [apr_time.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-130) · [LMX adapter: os.lm2:13750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13750)
+  Source: [apr_time.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-125) · [LMX adapter: os.lm2:13749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13749) · [apr_time.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-130) · [LMX adapter: os.lm2:13749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4e36f93219853dcb).
 
@@ -1135,11 +1135,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13738)
+- [`os.time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13737)
 
   Convert time value from human readable format to a numeric apr_time_t (elapsed microseconds since the epoch).
 
-  **Call shape [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13738):**
+  **Call shape [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13737):**
 
   ```lm2
   os.time\apr\time_exp_get(input_result input_input)
@@ -1147,7 +1147,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation — source variants:** [unix/time.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-138) · [win32/time.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-226)
 
-  Source: [apr_time.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-160) · [LMX adapter: os.lm2:13730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730) · [apr_time.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-166) · [LMX adapter: os.lm2:13730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730)
+  Source: [apr_time.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-160) · [LMX adapter: os.lm2:13729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13729) · [apr_time.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-166) · [LMX adapter: os.lm2:13729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc31fd26b23c19cf).
 
@@ -1155,11 +1155,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13710)
+- [`os.time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13709)
 
   Convert a time to its human readable components in the local timezone.
 
-  **Call shape [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13710):**
+  **Call shape [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13709):**
 
   ```lm2
   os.time\apr\time_exp_lt(input_result input_input)
@@ -1167,7 +1167,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation — source variants:** [unix/time.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-126) · [win32/time.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-139)
 
-  Source: [apr_time.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-152) · [LMX adapter: os.lm2:13695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695) · [apr_time.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-157) · [LMX adapter: os.lm2:13695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695)
+  Source: [apr_time.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-152) · [LMX adapter: os.lm2:13694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13694) · [apr_time.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-157) · [LMX adapter: os.lm2:13694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f0d846bd4809ec2f).
 
@@ -1175,11 +1175,11 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os.time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13725)
+- [`os.time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13724)
 
   Convert a time to its human readable components using an offset from GMT.
 
-  **Call shape [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13725):**
+  **Call shape [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13724):**
 
   ```lm2
   os.time\apr\time_exp_tz(input_result input_input input_offs)
@@ -1187,7 +1187,7 @@ Waiting pauses work for an interval or until a specified condition.
 
   **C implementation — source variants:** [unix/time.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-112) · [win32/time.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-121)
 
-  Source: [apr_time.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-133) · [LMX adapter: os.lm2:13715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13715) · [apr_time.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-140) · [LMX adapter: os.lm2:13715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13715)
+  Source: [apr_time.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-133) · [LMX adapter: os.lm2:13714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13714) · [apr_time.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-140) · [LMX adapter: os.lm2:13714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_84a38d165422abb1).
 

@@ -112,7 +112,7 @@ LMX/C99, а не из случайных свойств инструкции п�
 SLJIT предоставляет выдачу машинных операций, переходов и вызовов для
 поддерживаемых целей. Распределение переменных по регистрам и стеку остаётся
 за генератором LMX; это прямо оговорено в
-[его интерфейсе](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru&ref=main#line-55) ([Адаптер LMX: code.lm2:1168](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru&ref=main#line-1168)).
+[его интерфейсе](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru&ref=main#line-55) ([Адаптер LMX: code.lm2:1167](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru&ref=main#line-1167)).
 
 ## 4. Генерация ветки отличается от её исполнения
 

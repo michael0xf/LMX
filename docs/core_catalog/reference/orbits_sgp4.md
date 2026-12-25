@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/orbits_sgp4.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [orbit](../bindings/orbit.lm2#L4).
+Адаптеры: [orbit](../bindings/orbit.lm2#L3).
 
 Версия: `pinned upstream snapshot 2025-10-03`.
 Записей: **14**; кандидатов вызова: **14**; scalar prototypes: **1**.

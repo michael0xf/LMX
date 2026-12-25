@@ -12,7 +12,7 @@ A spline is defined by degree, dimension, knots and control points. Create or in
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| TinySpline | [Help](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_tinyspline.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37204) | B-spline construction, evaluation and knot/control-point operations. |
+| TinySpline | [Help](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_tinyspline.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37203) | B-spline construction, evaluation and knot/control-point operations. |
 
 ## Contents
 
@@ -34,7 +34,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 | `index`, `value`, `epsilon`, `persnickety`, `ascending`, `max_iter` | Coordinate and search target, tolerance, monotonic direction and search stopping conditions. |
 | `status` | Destination for error code and message. |
 
-- [`math.spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L37765)
+- [`math.spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L37764)
 
   Tries to find a point P on `spline` such that:
 
@@ -48,7 +48,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L37765):**
+  **Call shape [`ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L37764):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -82,7 +82,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1419)
 
-  Source: [tinyspline.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1817) · [LMX adapter: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37739) · [tinyspline.h:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1873) · [LMX adapter: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37739)
+  Source: [tinyspline.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1817) · [LMX adapter: math.lm2:37738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37738) · [tinyspline.h:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1873) · [LMX adapter: math.lm2:37738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a837e2c0527b211c).
 
@@ -90,7 +90,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L37708)
+- [`math.spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L37707)
 
   Evaluates `spline` at `knot` and stores the result (see ::tsDeBoorNet) in net.
 
@@ -101,7 +101,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L37708):**
+  **Call shape [`ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L37707):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -127,7 +127,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1338)
 
-  Source: [tinyspline.h:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1721) · [LMX adapter: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37694) · [tinyspline.h:1741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1741) · [LMX adapter: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37694)
+  Source: [tinyspline.h:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1721) · [LMX adapter: math.lm2:37693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37693) · [tinyspline.h:1741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1741) · [LMX adapter: math.lm2:37693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_37afc99e7f92c7fc).
 
@@ -150,14 +150,14 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
           spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
           net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
           control :[4]double [0, 0, 4, 8]
-          Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())
-          Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
-          Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
+          standard.assert(math.spline\ts_bspline_new(2 2 1 base_tinyspline.clampedSpline() @spline 0) = base_tinyspline.success())
+          standard.assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = base_tinyspline.success())
+          standard.assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = base_tinyspline.success())
           const: point :@double math.spline\ts_deboornet_result_ptr(@net)
-          Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+          standard.assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
           math.spline\ts_deboornet_free(@net)
           math.spline\ts_bspline_free(@spline)
-          Standard\puts("spline(0.25) = (1, 2)")
+          standard.puts("spline(0.25) = (1, 2)")
           return: 0
   ```
 
@@ -165,7 +165,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en&ref=main#line-1)
 
-- [`math.spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L37362)
+- [`math.spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L37361)
 
   Evaluates `spline` at each knot in `knots` and stores the evaluated points (see ::ts_deboornet_result) in `points.` If `knots` contains one or more knots where `spline` is discontinuous at, only the first point of the corresponding evaluation result is taken. After calling this function \p points contains exactly \code num * ts_bspline_dimension(spline) \endcode values.
 
@@ -176,7 +176,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L37362):**
+  **Call shape [`ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L37361):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -194,7 +194,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1356)
 
-  Source: [tinyspline.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1746) · [LMX adapter: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37344) · [tinyspline.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1777) · [LMX adapter: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37344)
+  Source: [tinyspline.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1746) · [LMX adapter: math.lm2:37343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37343) · [tinyspline.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1777) · [LMX adapter: math.lm2:37343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a0ea985dde9d99b2).
 
@@ -202,7 +202,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L37557)
+- [`math.spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L37556)
 
   Returns the knot of `spline` at `index.`
 
@@ -211,7 +211,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L37557):**
+  **Call shape [`ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L37556):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -219,7 +219,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-294)
 
-  Source: [tinyspline.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-960) · [LMX adapter: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37544) · [tinyspline.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-977) · [LMX adapter: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37544)
+  Source: [tinyspline.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-960) · [LMX adapter: math.lm2:37543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37543) · [tinyspline.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-977) · [LMX adapter: math.lm2:37543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_5170e724aa0e6df2).
 
@@ -227,7 +227,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L37524)
+- [`math.spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L37523)
 
   Generates a sequence of `num` different knots, passes this sequence to ::ts_bspline_eval_all, and stores the resultant points in `points.` The sequence of knots is generated using ::ts_bspline_uniform_knot_seq. If \p num is 0, the default value `100` is used as fallback.
 
@@ -236,7 +236,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L37524):**
+  **Call shape [`ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L37523):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -256,7 +256,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1393)
 
-  Source: [tinyspline.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1783) · [LMX adapter: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37507) · [tinyspline.h:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1811) · [LMX adapter: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37507)
+  Source: [tinyspline.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1783) · [LMX adapter: math.lm2:37506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37506) · [tinyspline.h:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1811) · [LMX adapter: math.lm2:37506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_fac91a60d66a3c93).
 
@@ -273,7 +273,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 | `epsilon` | Tolerance for coincident point/knot checks. |
 | `deriv`, `status` | Output derivative spline and detailed status. |
 
-- [`math.spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L37627)
+- [`math.spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L37626)
 
   Returns the `n`'th derivative of `spline` as ::tsBSpline instance. The derivative of a spline `s` of degree `d` (`d` > 0) with `m` control points and `n` knots is another spline `s`' of degree `d`-1 with `m`-1 control points and `n`-2 knots, defined over `s` as:
 
@@ -285,7 +285,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L37627):**
+  **Call shape [`ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L37626):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -343,7 +343,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **C implementation:** [tinyspline.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1988)
 
-  Source: [tinyspline.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2175) · [LMX adapter: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37608) · [tinyspline.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2228) · [LMX adapter: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37608)
+  Source: [tinyspline.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2175) · [LMX adapter: math.lm2:37607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37607) · [tinyspline.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2228) · [LMX adapter: math.lm2:37607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_cc7b674cff9a5f6d).
 
@@ -368,7 +368,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `result`, `split`, `beziers` | Destination for the new spline/result of the selected transformation. |
 | `status` | File/JSON representation and detailed operation status. |
 
-- [`math.spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38158)
+- [`math.spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38157)
 
   Sets the knot of `spline` at `index.`
 
@@ -381,7 +381,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MULTIPLICITY
   If setting the knot at `index` results in a knot vector containing
 
-  **Call shape [`ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38158):**
+  **Call shape [`ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38157):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -396,7 +396,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-368)
 
-  Source: [tinyspline.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1039) · [LMX adapter: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38143) · [tinyspline.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1061) · [LMX adapter: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38143)
+  Source: [tinyspline.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1039) · [LMX adapter: math.lm2:38142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38142) · [tinyspline.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1061) · [LMX adapter: math.lm2:38142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_af9820033ee8c061).
 
@@ -404,7 +404,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L38138)
+- [`math.spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L38137)
 
   Sets the control point of `spline` at `index.` Creates a deep copy of ctrlp.
 
@@ -413,7 +413,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L38138):**
+  **Call shape [`ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L38137):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -430,7 +430,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-247)
 
-  Source: [tinyspline.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-874) · [LMX adapter: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38125) · [tinyspline.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-894) · [LMX adapter: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38125)
+  Source: [tinyspline.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-874) · [LMX adapter: math.lm2:38124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38124) · [tinyspline.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-894) · [LMX adapter: math.lm2:38124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_82a94117953eb0b9).
 
@@ -438,7 +438,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L37502)
+- [`math.spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L37501)
 
   Returns the pointer to the control point of `spline` at `index.` Note that the type of the out parameter `ctrlp` is `const` for a reason. Clients should only read the returned array. When suppressing the constness of \p ctrlp and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of \p spline. If one of the control points of a spline needs to be changed, use ::ts_bspline_set_control_points to copy the new control point to the spline.
 
@@ -447,7 +447,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L37502):**
+  **Call shape [`ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L37501):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -455,7 +455,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-220)
 
-  Source: [tinyspline.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-827) · [LMX adapter: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37487) · [tinyspline.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-850) · [LMX adapter: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37487)
+  Source: [tinyspline.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-827) · [LMX adapter: math.lm2:37486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37486) · [tinyspline.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-850) · [LMX adapter: math.lm2:37486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_e19fa71767afcd8f).
 
@@ -463,7 +463,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L37420)
+- [`math.spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L37419)
 
   Returns a deep copy of the control points of `spline.`
 
@@ -472,7 +472,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L37420):**
+  **Call shape [`ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L37419):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -480,7 +480,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-208)
 
-  Source: [tinyspline.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-807) · [LMX adapter: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37408) · [tinyspline.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-823) · [LMX adapter: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37408)
+  Source: [tinyspline.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-807) · [LMX adapter: math.lm2:37407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37407) · [tinyspline.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-823) · [LMX adapter: math.lm2:37407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_6f87a8888e8bc9cd).
 
@@ -488,13 +488,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38308)
+- [`math.spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38307)
 
   Returns the pointer to the control point array of `spline.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `spline.` If the control points of a spline need to be changed, use ::ts_bspline_control_points to obtain a copy of the control point array and ::ts_bspline_set_control_points to copy the changed values back to the spline.
 
   **Result:** Pointer to the control point array of `spline.`
 
-  **Call shape [`ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38308):**
+  **Call shape [`ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38307):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -502,7 +502,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-202)
 
-  Source: [tinyspline.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-789) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298) · [tinyspline.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-805) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298)
+  Source: [tinyspline.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-789) · [LMX adapter: math.lm2:38297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38297) · [tinyspline.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-805) · [LMX adapter: math.lm2:38297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_84de9b6415bcccab).
 
@@ -510,7 +510,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37579)
+- [`math.spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37578)
 
   Short-cut function for ::ts_chord_lengths_equidistant_knot_seq. The ordering of the parameters (in particular, `num_samples` after `knots`) is aligned to ::ts_bspline_uniform_knot_seq so that it is easier for users to replace one call with the other.
 
@@ -519,7 +519,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37579):**
+  **Call shape [`ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37578):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -536,7 +536,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1896)
 
-  Source: [tinyspline.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2094) · [LMX adapter: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37562) · [tinyspline.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2119) · [LMX adapter: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37562)
+  Source: [tinyspline.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2094) · [LMX adapter: math.lm2:37561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37561) · [tinyspline.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2119) · [LMX adapter: math.lm2:37561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_3187c083f3c9565d).
 
@@ -544,7 +544,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L37734)
+- [`math.spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L37733)
 
   Inserts `knot` `num` times into the knot vector of `spline.` The operation fails if `result` would have an invalid knot vector (i.e., multiplicity(knot) > order(result)). If `spline` != `result`, the internal state of `spline` is not modified, that is, `result` is a new, independent ::tsBSpline instance.
 
@@ -558,7 +558,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L37734):**
+  **Call shape [`ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L37733):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -566,7 +566,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2211)
 
-  Source: [tinyspline.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2234) · [LMX adapter: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37713) · [tinyspline.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2264) · [LMX adapter: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37713)
+  Source: [tinyspline.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2234) · [LMX adapter: math.lm2:37712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37712) · [tinyspline.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2264) · [LMX adapter: math.lm2:37712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37712)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0e97972d6b897f17).
 
@@ -574,7 +574,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L37436)
+- [`math.spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L37435)
 
   Returns a deep copy of the knots of `spline.`
 
@@ -583,7 +583,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L37436):**
+  **Call shape [`ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L37435):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -591,7 +591,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-282)
 
-  Source: [tinyspline.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-940) · [LMX adapter: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37424) · [tinyspline.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-956) · [LMX adapter: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37424)
+  Source: [tinyspline.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-940) · [LMX adapter: math.lm2:37423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37423) · [tinyspline.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-956) · [LMX adapter: math.lm2:37423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_522631c370b9ea3e).
 
@@ -599,13 +599,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L38317)
+- [`math.spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L38316)
 
   Returns the pointer to the knot vector of `spline.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `spline.` If the knot vector of a spline needs to be changed, use ::ts_bspline_knots to obtain a copy of the knot vector and ::ts_bspline_set_knots to copy the changed values back to the spline.
 
   **Result:** Pointer to the knot vector of `spline.`
 
-  **Call shape [`ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L38317):**
+  **Call shape [`ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L38316):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -613,7 +613,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-276)
 
-  Source: [tinyspline.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-922) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298) · [tinyspline.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-938) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298)
+  Source: [tinyspline.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-922) · [LMX adapter: math.lm2:38297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38297) · [tinyspline.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-938) · [LMX adapter: math.lm2:38297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d4dc7982c5ac9af7).
 
@@ -621,13 +621,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L38343)
+- [`math.spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L38342)
 
   Returns the length of the control point array of `spline.`
 
   **Result:** The length of the control point array of `spline.`
 
-  **Call shape [`ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L38343):**
+  **Call shape [`ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L38342):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -635,7 +635,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-183)
 
-  Source: [tinyspline.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-755) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-764) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-755) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-764) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_e52f4f9af1a708ed).
 
@@ -679,13 +679,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L38350)
+- [`math.spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L38349)
 
   Returns the number of control points of `spline.`
 
   **Result:** The number of control points of `spline.`
 
-  **Call shape [`ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L38350):**
+  **Call shape [`ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L38349):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -693,7 +693,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-190)
 
-  Source: [tinyspline.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-766) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-775) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-766) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-775) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7b197ea5261c1951).
 
@@ -701,13 +701,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L38357)
+- [`math.spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L38356)
 
   Returns the number of knots of `spline.`
 
   **Result:** The number of knots of `spline.`
 
-  **Call shape [`ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L38357):**
+  **Call shape [`ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L38356):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -727,7 +727,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-264)
 
-  Source: [tinyspline.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-899) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-908) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-899) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-908) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0e7bd610b395c7f5).
 
@@ -735,14 +735,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L38104)
+- [`math.spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L38103)
 
   Sets the control points of `spline.` Creates a deep copy of `ctrlp.`
 
   **Result:** TS_SUCCESS
   On success.
 
-  **Call shape [`ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L38104):**
+  **Call shape [`ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L38103):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -759,7 +759,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-237)
 
-  Source: [tinyspline.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-855) · [LMX adapter: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38093) · [tinyspline.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-870) · [LMX adapter: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38093)
+  Source: [tinyspline.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-855) · [LMX adapter: math.lm2:38092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38092) · [tinyspline.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-870) · [LMX adapter: math.lm2:38092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38092)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_6940683127885d1b).
 
@@ -767,7 +767,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L38120)
+- [`math.spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L38119)
 
   Sets the knots of `spline.` Creates a deep copy of `knots.`
 
@@ -778,7 +778,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MULTIPLICITY
   If there is a knot with multiplicity > order
 
-  **Call shape [`ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L38120):**
+  **Call shape [`ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L38119):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -795,7 +795,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-303)
 
-  Source: [tinyspline.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-982) · [LMX adapter: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38108) · [tinyspline.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1001) · [LMX adapter: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38108)
+  Source: [tinyspline.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-982) · [LMX adapter: math.lm2:38107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38107) · [tinyspline.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1001) · [LMX adapter: math.lm2:38107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8c03d25cc10c2567).
 
@@ -839,13 +839,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L38372)
+- [`math.spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L38371)
 
   Returns the size of the control point array of `spline.` This function may be useful when copying control points using `memcpy` or `memmove.`
 
   **Result:** The size of the control point array of `spline.`
 
-  **Call shape [`ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L38372):**
+  **Call shape [`ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L38371):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -853,7 +853,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-196)
 
-  Source: [tinyspline.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-777) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-787) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-777) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-787) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7a6f044689f7e607).
 
@@ -861,14 +861,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L38380)
+- [`math.spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L38379)
 
   Returns the size of the knot array of `spline.` This function may be useful when copying knots using `memcpy` or `memmove.`
 
   **Result:** TS_SUCCESS
   The size of the knot array of `spline.`
 
-  **Call shape [`ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L38380):**
+  **Call shape [`ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L38379):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -876,7 +876,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-270)
 
-  Source: [tinyspline.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-910) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-920) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-910) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-920) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0c096a11049bf1f0).
 
@@ -884,7 +884,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L37669)
+- [`math.spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L37668)
 
   Splits `spline` at `knot.` That is, `knot` is inserted into `spline` \c n times such that the multiplicity of `knot` is equal the spline's order. If `spline` != `split`, the internal state of `spline` is not modified, that is, `split` is a new, independent ::tsBSpline instance.
 
@@ -895,7 +895,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L37669):**
+  **Call shape [`ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L37668):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -903,7 +903,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2239)
 
-  Source: [tinyspline.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2270) · [LMX adapter: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37651) · [tinyspline.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2294) · [LMX adapter: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37651)
+  Source: [tinyspline.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2270) · [LMX adapter: math.lm2:37650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37650) · [tinyspline.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2294) · [LMX adapter: math.lm2:37650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37650)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_01f096ef287d5061).
 
@@ -911,7 +911,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L37454)
+- [`math.spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L37453)
 
   Decomposes `spline` into a sequence of Bezier curves by splitting it at each internal knot. If `spline` != `beziers`, the internal state of \p spline is not modified, that is, `beziers` is a new, independent ::tsBSpline instance.
 
@@ -920,7 +920,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L37454):**
+  **Call shape [`ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L37453):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -928,7 +928,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2306)
 
-  Source: [tinyspline.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2368) · [LMX adapter: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37441) · [tinyspline.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2386) · [LMX adapter: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37441)
+  Source: [tinyspline.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2368) · [LMX adapter: math.lm2:37440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37440) · [tinyspline.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2386) · [LMX adapter: math.lm2:37440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_916c92613fb4dca3).
 
@@ -936,11 +936,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37539)
+- [`math.spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37538)
 
   Generates a sequence of `num` knots with uniform distribution. `Uniform` means that consecutive knots in `knots` have the same distance.
 
-  **Call shape [`ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37539):**
+  **Call shape [`ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37538):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -948,7 +948,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1876)
 
-  Source: [tinyspline.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2078) · [LMX adapter: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37529) · [tinyspline.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2090) · [LMX adapter: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37529)
+  Source: [tinyspline.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2078) · [LMX adapter: math.lm2:37528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37528) · [tinyspline.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2090) · [LMX adapter: math.lm2:37528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7da49a458f204949).
 
@@ -965,7 +965,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `knot`, `len`, `t`, `knot_seq`, `num_knot_seq` | Sought parameter/length or normalized length fraction; output-parameter array and size. |
 | `x`, `y`, `status` | Input values to compare and destination for detailed status. |
 
-- [`math.spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37941)
+- [`math.spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37940)
 
   Generates a sequence of `num_knot_seq` knots with equidistant distribution. Equidistant means that the points evaluated from consecutive knots in \p knot_seq have the same distance along the spline. This is also known as 'reparametrization by arc length'.
 
@@ -974,7 +974,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37941):**
+  **Call shape [`ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37940):**
 
   ```lm2
   math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -992,7 +992,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3418)
 
-  Source: [tinyspline.h:3016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3016) · [LMX adapter: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37924) · [tinyspline.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3043) · [LMX adapter: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37924)
+  Source: [tinyspline.h:3016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3016) · [LMX adapter: math.lm2:37923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37923) · [tinyspline.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3043) · [LMX adapter: math.lm2:37923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ff2f536d6bf71f54).
 
@@ -1000,7 +1000,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37965)
+- [`math.spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37964)
 
   Maps `len` to a knot, `k`, such that <tt>ts_bspline_eval(..., k ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to len. Note that `len` is clamped to the domain of `lengths.` The domain of the result, `knot`, is <tt>[knots[0], knots[num-1]]</tt>.
 
@@ -1011,7 +1011,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37965):**
+  **Call shape [`ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37964):**
 
   ```lm2
   math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -1035,7 +1035,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3336)
 
-  Source: [tinyspline.h:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2935) · [LMX adapter: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37946) · [tinyspline.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2972) · [LMX adapter: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37946)
+  Source: [tinyspline.h:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2935) · [LMX adapter: math.lm2:37945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37945) · [tinyspline.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2972) · [LMX adapter: math.lm2:37945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_41cfd8d301e8c6d3).
 
@@ -1043,7 +1043,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37989)
+- [`math.spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37988)
 
   Same as ::ts_chord_lengths_length_to_knot, except that this function takes a chord length parameter, `t`, with domain [0, 1] (clamped), which indicates the to be evaluated relative proportion of the total length (<tt>lengths[num-1]</tt>).
 
@@ -1052,7 +1052,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37989):**
+  **Call shape [`ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37988):**
 
   ```lm2
   math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -1070,7 +1070,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3399)
 
-  Source: [tinyspline.h:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2979) · [LMX adapter: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37969) · [tinyspline.h:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3009) · [LMX adapter: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37969)
+  Source: [tinyspline.h:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2979) · [LMX adapter: math.lm2:37968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37968) · [tinyspline.h:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3009) · [LMX adapter: math.lm2:37968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_afc6e9ad862f41c0).
 
@@ -1078,7 +1078,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L38551)
+- [`math.spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L38550)
 
   Returns whether the knots `x` and `y` are equal with respect to the epsilon environment ::TS_KNOT_EPSILON (i.e., their distance is <u>less</u> than ::TS_KNOT_EPSILON).
 
@@ -1087,7 +1087,7 @@ Knots divide the parameter domain into spans, while control points determine the
   0
   If `x` and `y` are not equal.
 
-  **Call shape [`ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L38551):**
+  **Call shape [`ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L38550):**
 
   ```lm2
   math.spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -1108,7 +1108,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3451)
 
-  Source: [tinyspline.h:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3057) · [LMX adapter: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38542) · [tinyspline.h:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3072) · [LMX adapter: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38542)
+  Source: [tinyspline.h:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3057) · [LMX adapter: math.lm2:38541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38541) · [tinyspline.h:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3072) · [LMX adapter: math.lm2:38541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_469ec2746db6e862).
 
@@ -1125,13 +1125,13 @@ Knots divide the parameter domain into spans, while control points determine the
 | `points` | Copy destination or result array. `_ptr` forms return internal storage; copying getters allocate a separate array. |
 | `status` | Destination for error code and message. |
 
-- [`math.spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L38493)
+- [`math.spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L38492)
 
   Returns the knot (sometimes also referred to as `u` or `t`) of `net.`
 
   **Result:** The knot of `net.`
 
-  **Call shape [`ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L38493):**
+  **Call shape [`ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L38492):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_knot(input_net)
@@ -1139,7 +1139,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-582)
 
-  Source: [tinyspline.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1310) · [LMX adapter: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38486) · [tinyspline.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1319) · [LMX adapter: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38486)
+  Source: [tinyspline.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1310) · [LMX adapter: math.lm2:38485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38485) · [tinyspline.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1319) · [LMX adapter: math.lm2:38485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c8ff36c353804dc7).
 
@@ -1147,13 +1147,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L38431)
+- [`math.spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L38430)
 
   Returns the length of the point array of `net.`
 
   **Result:** The length of the point array of `net.`
 
-  **Call shape [`ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L38431):**
+  **Call shape [`ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L38430):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -1173,7 +1173,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-612)
 
-  Source: [tinyspline.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1370) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1379) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1370) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1379) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_bd316808e8f29b56).
 
@@ -1181,14 +1181,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L38452)
+- [`math.spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L38451)
 
   Returns the number of insertion that were necessary to evaluate the knot of net.
 
   **Result:** The number of insertions that were necessary to evaluate the knot of \p
   net.
 
-  **Call shape [`ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L38452):**
+  **Call shape [`ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L38451):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -1196,7 +1196,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-600)
 
-  Source: [tinyspline.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1343) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1354) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1343) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1354) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_9dea3e64d3857fc3).
 
@@ -1204,13 +1204,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L38459)
+- [`math.spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L38458)
 
   Returns the number of points of `net.`
 
   **Result:** The number of points of `net.`
 
-  **Call shape [`ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L38459):**
+  **Call shape [`ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L38458):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -1218,7 +1218,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-619)
 
-  Source: [tinyspline.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1381) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1390) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1381) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1390) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_af70ee10e6bb6d9a).
 
@@ -1226,7 +1226,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L37806)
+- [`math.spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L37805)
 
   Returns a deep copy of the points of `net.`
 
@@ -1235,7 +1235,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L37806):**
+  **Call shape [`ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L37805):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -1243,7 +1243,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-637)
 
-  Source: [tinyspline.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1420) · [LMX adapter: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37794) · [tinyspline.h:1436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1436) · [LMX adapter: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37794)
+  Source: [tinyspline.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1420) · [LMX adapter: math.lm2:37793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37793) · [tinyspline.h:1436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1436) · [LMX adapter: math.lm2:37793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37793)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_21321713ff2d87ff).
 
@@ -1251,13 +1251,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38395)
+- [`math.spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38394)
 
   Returns the pointer to the point array of `net.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `net.` To obtain a copy of the points of `net`, use ::ts_deboornet_points.
 
   **Result:** Pointer to the point array of `net.`
 
-  **Call shape [`ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38395):**
+  **Call shape [`ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38394):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -1265,7 +1265,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-631)
 
-  Source: [tinyspline.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1404) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385) · [tinyspline.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1418) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385)
+  Source: [tinyspline.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1404) · [LMX adapter: math.lm2:38384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38384) · [tinyspline.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1418) · [LMX adapter: math.lm2:38384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4ca3b621019c8fb2).
 
@@ -1273,13 +1273,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L38474)
+- [`math.spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L38473)
 
   Returns the size of the point array of `net.` This function may be useful when copying points using `memcpy` or `memmove.`
 
   **Result:** The size of the point array of `net.`
 
-  **Call shape [`ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L38474):**
+  **Call shape [`ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L38473):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -1287,7 +1287,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-625)
 
-  Source: [tinyspline.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1392) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1402) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1392) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1402) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_1fd79a9387494c7a).
 
@@ -1311,7 +1311,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `epsilon`, `alpha`, `amount` | Tolerance, interpolation parameter or change amount, as used by the operation. |
 | `path`, `json`, `status` | File/JSON representation and detailed operation status. |
 
-- [`math.spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L38037)
+- [`math.spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L38036)
 
   Interpolates a cubic spline with natural end conditions. For more details see:
 
@@ -1324,7 +1324,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L38037):**
+  **Call shape [`ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L38036):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -1353,7 +1353,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-946)
 
-  Source: [tinyspline.h:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1604) · [LMX adapter: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38021) · [tinyspline.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1645) · [LMX adapter: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38021)
+  Source: [tinyspline.h:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1604) · [LMX adapter: math.lm2:38020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38020) · [tinyspline.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1645) · [LMX adapter: math.lm2:38020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_22bf8697fa005b0a).
 
@@ -1361,7 +1361,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L38072)
+- [`math.spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L38071)
 
   Interpolates a piecewise cubic spline by translating the given catmull-rom control points into a sequence of bezier curves. In order to avoid division by zero, successive control points with distance less than or equal to \p epsilon are filtered out. If the resultant sequence contains only a single point, a cubic point (i.e., a spline with four times the same control point) is created. Optionally, the first and last control point can be specified (see `first` and `last`).
 
@@ -1374,7 +1374,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L38072):**
+  **Call shape [`ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L38071):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -1397,7 +1397,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1036)
 
-  Source: [tinyspline.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1651) · [LMX adapter: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38042) · [tinyspline.h:1702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1702) · [LMX adapter: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38042)
+  Source: [tinyspline.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1651) · [LMX adapter: math.lm2:38041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38041) · [tinyspline.h:1702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1702) · [LMX adapter: math.lm2:38041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_894237e6d03e2d01).
 
@@ -1405,7 +1405,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L37604)
+- [`math.spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L37603)
 
   Elevates the degree of `spline` by `amount` and stores the result in elevated. If `spline` != `elevated`, the internal state of `spline` is not modified, that is, `elevated` is a new, independent ::tsBSpline instance.
 
@@ -1414,7 +1414,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L37604):**
+  **Call shape [`ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L37603):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -1422,7 +1422,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2377)
 
-  Source: [tinyspline.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2390) · [LMX adapter: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37584) · [tinyspline.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2418) · [LMX adapter: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37584)
+  Source: [tinyspline.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2390) · [LMX adapter: math.lm2:37583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37583) · [tinyspline.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2418) · [LMX adapter: math.lm2:37583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d523bff22a06794d).
 
@@ -1430,7 +1430,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L37287)
+- [`math.spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L37286)
 
   Modifies the splines `s1` and `s2` such that they have same degree and number of control points/knots (without modifying the shape of `s1` and s2). The resulting splines are stored in `s1_out` and `s2_out.` If s1 != `s1_out`, the internal state of `s1` is not modified, that is, s1_out is a new, independent ::tsBSpline instance. The same is true for s2 and `s2_out.`
 
@@ -1439,7 +1439,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L37287):**
+  **Call shape [`ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L37286):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -1447,7 +1447,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2630)
 
-  Source: [tinyspline.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2424) · [LMX adapter: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37266) · [tinyspline.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2454) · [LMX adapter: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37266)
+  Source: [tinyspline.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2424) · [LMX adapter: math.lm2:37265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37265) · [tinyspline.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2454) · [LMX adapter: math.lm2:37265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7b6db2ab32a288d0).
 
@@ -1455,7 +1455,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L37387)
+- [`math.spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L37386)
 
   Computes the cumulative chord lengths of the points of the given knots. Note that the first length (i.e., <tt>lengths[0]</tt>) is always `0`, even if the minimum of the domain of `spline` is less than the first knot (i.e., <tt>knots[0]</tt>). Also, the returned lengths may be inaccurate if `spline` is discontinuous (i.e., the multiplicity of one of the interior knots is equal to the order of spline) with unequal evaluation points---in such case only the first result of the evaluation is included in the calculation.
 
@@ -1468,7 +1468,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L37387):**
+  **Call shape [`ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L37386):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -1483,7 +1483,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1691)
 
-  Source: [tinyspline.h:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2005) · [LMX adapter: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37367) · [tinyspline.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2037) · [LMX adapter: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37367)
+  Source: [tinyspline.h:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2005) · [LMX adapter: math.lm2:37366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37366) · [tinyspline.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2037) · [LMX adapter: math.lm2:37366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c5e2a8abe1aefce7).
 
@@ -1491,7 +1491,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L37339)
+- [`math.spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L37338)
 
   Computes a sequence of three-dimensional frames (see ::tsFrame) for the spline `spline.` The position of the frames corresponds to the knots in \p knots. The implementation is based on:
 
@@ -1500,7 +1500,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L37339):**
+  **Call shape [`ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L37338):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -1568,7 +1568,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1537)
 
-  Source: [tinyspline.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1922) · [LMX adapter: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37318) · [tinyspline.h:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1998) · [LMX adapter: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37318)
+  Source: [tinyspline.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1922) · [LMX adapter: math.lm2:37317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37317) · [tinyspline.h:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1998) · [LMX adapter: math.lm2:37317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b32bba86cf117101).
 
@@ -1576,7 +1576,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L37469)
+- [`math.spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L37468)
 
   Creates a deep copy of `src` and stores the copied data in `dest.` `src` and `dest` can be the same instance.
 
@@ -1585,7 +1585,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L37469):**
+  **Call shape [`ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L37468):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -1601,7 +1601,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-544)
 
-  Source: [tinyspline.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1179) · [LMX adapter: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37458) · [tinyspline.h:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1198) · [LMX adapter: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37458)
+  Source: [tinyspline.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1179) · [LMX adapter: math.lm2:37457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37457) · [tinyspline.h:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1198) · [LMX adapter: math.lm2:37457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0eae1124a01e6d90).
 
@@ -1609,13 +1609,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L38328)
+- [`math.spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L38327)
 
   Returns the degree of `spline.`
 
   **Result:** The degree of `spline.`
 
-  **Call shape [`ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L38328):**
+  **Call shape [`ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L38327):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_degree(input_spline)
@@ -1623,7 +1623,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165)
 
-  Source: [tinyspline.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-720) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-729) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-720) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-729) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b9568333041150bd).
 
@@ -1631,13 +1631,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L38336)
+- [`math.spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L38335)
 
   Returns the dimensionality of `spline`, that is, the number of components of its control points (::ts_bspline_control_points). One-dimensional splines are possible, albeit their benefit might be questionable.
 
   **Result:** The dimension of `spline` (>= 1).
 
-  **Call shape [`ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L38336):**
+  **Call shape [`ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L38335):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -1645,7 +1645,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-177)
 
-  Source: [tinyspline.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-742) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-753) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-742) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-753) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8404a984ba4244d3).
 
@@ -1653,11 +1653,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L37482)
+- [`math.spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L37481)
 
   Returns the domain of `spline.`
 
-  **Call shape [`ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L37482):**
+  **Call shape [`ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L37481):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -1665,7 +1665,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1482)
 
-  Source: [tinyspline.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1883) · [LMX adapter: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37474) · [tinyspline.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1894) · [LMX adapter: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37474)
+  Source: [tinyspline.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1883) · [LMX adapter: math.lm2:37473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37473) · [tinyspline.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1894) · [LMX adapter: math.lm2:37473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_72e6f7af0c67fd49).
 
@@ -1673,11 +1673,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L38503)
+- [`math.spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L38502)
 
   Releases the data of `spline.` After calling this function, the data of \p spline points to NULL.
 
-  **Call shape [`ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L38503):**
+  **Call shape [`ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L38502):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_free(input_spline)
@@ -1685,7 +1685,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-568)
 
-  Source: [tinyspline.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1217) · [LMX adapter: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38498) · [tinyspline.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1225) · [LMX adapter: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38498)
+  Source: [tinyspline.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1217) · [LMX adapter: math.lm2:38497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38497) · [tinyspline.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1225) · [LMX adapter: math.lm2:38497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8657027055ba7ff5).
 
@@ -1693,13 +1693,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L38283)
+- [`math.spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L38282)
 
   Creates a new spline whose data points to NULL.
 
   **Result:** A new spline whose data points to NULL.
 
-  **Call shape [`ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L38283):**
+  **Call shape [`ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L38282):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_init()
@@ -1707,7 +1707,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-401)
 
-  Source: [tinyspline.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1089) · [LMX adapter: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38276) · [tinyspline.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1096) · [LMX adapter: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38276)
+  Source: [tinyspline.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1089) · [LMX adapter: math.lm2:38275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38275) · [tinyspline.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1096) · [LMX adapter: math.lm2:38275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f4652f5971a4ed11).
 
@@ -1715,7 +1715,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L37646)
+- [`math.spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L37645)
 
   Checks whether the distance of the endpoints of `spline` is less than or equal to `epsilon` for the first 'ts_bspline_degree - 1' derivatives (starting with the zeroth derivative).
 
@@ -1724,7 +1724,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L37646):**
+  **Call shape [`ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L37645):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -1732,7 +1732,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1493)
 
-  Source: [tinyspline.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1898) · [LMX adapter: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37632) · [tinyspline.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1917) · [LMX adapter: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37632)
+  Source: [tinyspline.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1898) · [LMX adapter: math.lm2:37631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37631) · [tinyspline.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1917) · [LMX adapter: math.lm2:37631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a4d026b7b3872551).
 
@@ -1740,7 +1740,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L37244)
+- [`math.spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L37243)
 
   Loads `spline` from a JSON ASCII file.
 
@@ -1766,7 +1766,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L37244):**
+  **Call shape [`ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L37243):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -1774,7 +1774,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3112)
 
-  Source: [tinyspline.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2597) · [LMX adapter: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37228) · [tinyspline.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2629) · [LMX adapter: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37228)
+  Source: [tinyspline.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2597) · [LMX adapter: math.lm2:37227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37227) · [tinyspline.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2629) · [LMX adapter: math.lm2:37227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d30a210085c3ff5b).
 
@@ -1782,7 +1782,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L37313)
+- [`math.spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L37312)
 
   Interpolates between `origin` and `target` with respect to the time parameter `t` (domain: [0, 1]; clamped if necessary). The resulting spline is stored in `out.` Because it is to be expected that this function is called several times in a row (e.g., to have a smooth transition from one spline to another), memory for `out` is allocated only if it points to NULL or if it has to be enlarged to store the result of the interpolation (which can only happen if `origin` or `target`---or both---have been changed since the last call). This way, this function can be used as follows:
 
@@ -1791,7 +1791,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L37313):**
+  **Call shape [`ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L37312):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1818,7 +1818,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2730)
 
-  Source: [tinyspline.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2461) · [LMX adapter: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37292) · [tinyspline.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2504) · [LMX adapter: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37292)
+  Source: [tinyspline.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2461) · [LMX adapter: math.lm2:37291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37291) · [tinyspline.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2504) · [LMX adapter: math.lm2:37291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_1c956098b7f6f2cd).
 
@@ -1826,11 +1826,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L38515)
+- [`math.spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L38514)
 
   Moves the ownership of the data of `src` to `dest.` After calling this function, the data of `src` points to NULL. Does not release the data of \p dest. `src` and `dest` can be the same instance (in this case, the data of src remains).
 
-  **Call shape [`ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L38515):**
+  **Call shape [`ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L38514):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1838,7 +1838,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-559)
 
-  Source: [tinyspline.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1202) · [LMX adapter: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38507) · [tinyspline.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1214) · [LMX adapter: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38507)
+  Source: [tinyspline.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1202) · [LMX adapter: math.lm2:38506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38506) · [tinyspline.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1214) · [LMX adapter: math.lm2:38506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_503dc6452e631239).
 
@@ -1846,7 +1846,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L38272)
+- [`math.spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L38271)
 
   Creates a new spline and stores the result in `spline.`
 
@@ -1862,7 +1862,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L38272):**
+  **Call shape [`ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L38271):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1870,7 +1870,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-459)
 
-  Source: [tinyspline.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1098) · [LMX adapter: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38255) · [tinyspline.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1126) · [LMX adapter: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38255)
+  Source: [tinyspline.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1098) · [LMX adapter: math.lm2:38254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38254) · [tinyspline.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1126) · [LMX adapter: math.lm2:38254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_9764fc9f72f28155).
 
@@ -1878,13 +1878,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L38364)
+- [`math.spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L38363)
 
   Returns the order (degree + 1) of `spline.`
 
   **Result:** The order of `spline.`
 
-  **Call shape [`ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L38364):**
+  **Call shape [`ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L38363):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_order(input_spline)
@@ -1904,7 +1904,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-171)
 
-  Source: [tinyspline.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-731) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-740) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
+  Source: [tinyspline.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-731) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320) · [tinyspline.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-740) · [LMX adapter: math.lm2:38320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_69578d70d1f9f4d1).
 
@@ -1912,7 +1912,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L37224)
+- [`math.spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L37223)
 
   Parses `json` and stores the result in `spline.`
 
@@ -1936,7 +1936,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L37224):**
+  **Call shape [`ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L37223):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1944,7 +1944,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3074)
 
-  Source: [tinyspline.h:2542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2542) · [LMX adapter: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37208) · [tinyspline.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2572) · [LMX adapter: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37208)
+  Source: [tinyspline.h:2542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2542) · [LMX adapter: math.lm2:37207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37207) · [tinyspline.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2572) · [LMX adapter: math.lm2:37207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c87a34de1164300d).
 
@@ -1952,7 +1952,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L37261)
+- [`math.spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L37260)
 
   Saves `spline` as JSON ASCII file.
 
@@ -1963,7 +1963,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L37261):**
+  **Call shape [`ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L37260):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1971,7 +1971,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3096)
 
-  Source: [tinyspline.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2576) · [LMX adapter: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37249) · [tinyspline.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2593) · [LMX adapter: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37249)
+  Source: [tinyspline.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2576) · [LMX adapter: math.lm2:37248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37248) · [tinyspline.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2593) · [LMX adapter: math.lm2:37248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_204054b3e0e0b02f).
 
@@ -1979,7 +1979,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L37789)
+- [`math.spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L37788)
 
   Extracts a sub-spline from `spline` with respect to the given domain <tt>[knot0, knot1]</tt>. The knots `knot0` and `knot1` must lie within the domain of `spline` and must not be equal according to ::ts_knots_equal. However, `knot0` can be greater than `knot1.` In this case, the control points of the sub-spline are reversed.
 
@@ -1992,7 +1992,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L37789):**
+  **Call shape [`ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L37788):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -2000,7 +2000,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1743)
 
-  Source: [tinyspline.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2043) · [LMX adapter: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37770) · [tinyspline.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2072) · [LMX adapter: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37770)
+  Source: [tinyspline.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2043) · [LMX adapter: math.lm2:37769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37769) · [tinyspline.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2072) · [LMX adapter: math.lm2:37769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_cba29c1ba89ed05a).
 
@@ -2008,7 +2008,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L37689)
+- [`math.spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L37688)
 
   Straightens the control points of `spline` according to `beta` (0 yields a line connecting the first and the last control point; 1 keeps the original shape). The value of `beta` is clamped to [0, 1]. If `spline` != `out`, the internal state of `spline` is not modified, that is, `out` is a new, independent ::tsBSpline instance.
 
@@ -2017,7 +2017,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L37689):**
+  **Call shape [`ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L37688):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -2078,7 +2078,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2273)
 
-  Source: [tinyspline.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2300) · [LMX adapter: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37674) · [tinyspline.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2363) · [LMX adapter: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37674)
+  Source: [tinyspline.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2300) · [LMX adapter: math.lm2:37673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37673) · [tinyspline.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2363) · [LMX adapter: math.lm2:37673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37673)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7f3c3fef0d0b83dd).
 
@@ -2086,7 +2086,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L37403)
+- [`math.spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L37402)
 
   Serializes `spline` to a null-terminated JSON string and stores the result in `json.`
 
@@ -2095,7 +2095,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L37403):**
+  **Call shape [`ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L37402):**
 
   ```lm2
   math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -2103,7 +2103,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **C implementation:** [tinyspline.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3058)
 
-  Source: [tinyspline.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2522) · [LMX adapter: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37392) · [tinyspline.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2538) · [LMX adapter: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37392)
+  Source: [tinyspline.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2522) · [LMX adapter: math.lm2:37391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37391) · [tinyspline.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2538) · [LMX adapter: math.lm2:37391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b989097404b3469d).
 
@@ -2143,11 +2143,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 | `val`, `w` | Scalar multiplier or weight for the selected vector operation. |
 | `arr`, `num`, `buf` | Numeric array, its length and the auxiliary operation’s output buffer. |
 
-- [`math.spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L38208)
+- [`math.spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L38207)
 
   Fills the given array `arr` with `val.`
 
-  **Call shape [`ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L38208):**
+  **Call shape [`ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L38207):**
 
   ```lm2
   math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -2155,7 +2155,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3457)
 
-  Source: [tinyspline.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3075) · [LMX adapter: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38199) · [tinyspline.h:3086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3086) · [LMX adapter: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38199)
+  Source: [tinyspline.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3075) · [LMX adapter: math.lm2:38198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38198) · [tinyspline.h:3086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3086) · [LMX adapter: math.lm2:38198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_aefed93ad97c6831).
 
@@ -2163,13 +2163,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L37886)
+- [`math.spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
   Returns the euclidean distance of the points `x` and `y.`
 
   **Result:** The euclidean distance of the points `x` and `y.`
 
-  **Call shape [`ts_distance`](../../docs/core_catalog/bindings/math.lm2#L37886):**
+  **Call shape [`ts_distance`](../../docs/core_catalog/bindings/math.lm2#L37885):**
 
   ```lm2
   math.spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -2177,7 +2177,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3466)
 
-  Source: [tinyspline.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3090) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876) · [tinyspline.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3103) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876)
+  Source: [tinyspline.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3090) · [LMX adapter: math.lm2:37875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37875) · [tinyspline.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3103) · [LMX adapter: math.lm2:37875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_11cf973f7a63348a).
 
@@ -2185,11 +2185,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L38221)
+- [`math.spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L38220)
 
   Initializes vector `out` with `x` and `y.`
 
-  **Call shape [`ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L38221):**
+  **Call shape [`ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L38220):**
 
   ```lm2
   math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -2206,7 +2206,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3148)
 
-  Source: [tinyspline.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2646) · [LMX adapter: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38213) · [tinyspline.h:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2659) · [LMX adapter: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38213)
+  Source: [tinyspline.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2646) · [LMX adapter: math.lm2:38212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38212) · [tinyspline.h:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2659) · [LMX adapter: math.lm2:38212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_923e11b4323d2be7).
 
@@ -2214,11 +2214,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L38174)
+- [`math.spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L38173)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `2`). If `dim` is less than \c 2, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `2`) are ignored.
 
-  **Call shape [`ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L38174):**
+  **Call shape [`ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L38173):**
 
   ```lm2
   math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -2235,7 +2235,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3181)
 
-  Source: [tinyspline.h:2706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2706) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2722) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
+  Source: [tinyspline.h:2706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2706) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162) · [tinyspline.h:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2722) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_71da2152710458bf).
 
@@ -2243,11 +2243,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L37851)
+- [`math.spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
   Computes the cross product (also known as vector product or directed area product) of the vectors `x` and `y.`
 
-  **Call shape [`ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L37851):**
+  **Call shape [`ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L37850):**
 
   ```lm2
   math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -2262,7 +2262,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3278)
 
-  Source: [tinyspline.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2854) · [LMX adapter: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37843) · [tinyspline.h:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2868) · [LMX adapter: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37843)
+  Source: [tinyspline.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2854) · [LMX adapter: math.lm2:37842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37842) · [tinyspline.h:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2868) · [LMX adapter: math.lm2:37842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8519118d6296158d).
 
@@ -2270,11 +2270,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L38235)
+- [`math.spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L38234)
 
   Initializes vector `out` with `x`, `y`, and `z.`
 
-  **Call shape [`ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L38235):**
+  **Call shape [`ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L38234):**
 
   ```lm2
   math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -2291,7 +2291,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3157)
 
-  Source: [tinyspline.h:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2663) · [LMX adapter: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38226) · [tinyspline.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2678) · [LMX adapter: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38226)
+  Source: [tinyspline.h:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2663) · [LMX adapter: math.lm2:38225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38225) · [tinyspline.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2678) · [LMX adapter: math.lm2:38225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f378123879926c64).
 
@@ -2299,11 +2299,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L38184)
+- [`math.spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L38183)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `3`). If `dim` is less than \c 3, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `3`) are ignored.
 
-  **Call shape [`ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L38184):**
+  **Call shape [`ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L38183):**
 
   ```lm2
   math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -2320,7 +2320,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3192)
 
-  Source: [tinyspline.h:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2726) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2742) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
+  Source: [tinyspline.h:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2726) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162) · [tinyspline.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2742) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8a20ae5ad8133ebe).
 
@@ -2328,11 +2328,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L38250)
+- [`math.spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L38249)
 
   Initializes vector `out` with `x`, `y`, `z`, and `w.`
 
-  **Call shape [`ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L38250):**
+  **Call shape [`ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L38249):**
 
   ```lm2
   math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -2349,7 +2349,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3168)
 
-  Source: [tinyspline.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2683) · [LMX adapter: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38240) · [tinyspline.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2700) · [LMX adapter: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38240)
+  Source: [tinyspline.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2683) · [LMX adapter: math.lm2:38239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38239) · [tinyspline.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2700) · [LMX adapter: math.lm2:38239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_dbe6ab8567f68cdb).
 
@@ -2357,11 +2357,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L38194)
+- [`math.spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L38193)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `4`). If `dim` is less than \c 4, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `4`) are ignored.
 
-  **Call shape [`ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L38194):**
+  **Call shape [`ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L38193):**
 
   ```lm2
   math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -2378,7 +2378,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3203)
 
-  Source: [tinyspline.h:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2746) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2762) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
+  Source: [tinyspline.h:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2746) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162) · [tinyspline.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2762) · [LMX adapter: math.lm2:38162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_5b2487291c05da22).
 
@@ -2386,11 +2386,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L37910)
+- [`math.spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L37909)
 
   Adds vector `y` to vector `x` and stores the result in vector `out.`
 
-  **Call shape [`ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L37910):**
+  **Call shape [`ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L37909):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -2398,7 +2398,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3214)
 
-  Source: [tinyspline.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2766) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900) · [tinyspline.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2780) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900)
+  Source: [tinyspline.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2766) · [LMX adapter: math.lm2:37899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37899) · [tinyspline.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2780) · [LMX adapter: math.lm2:37899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b3777778aa982c37).
 
@@ -2406,13 +2406,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L37871)
+- [`math.spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L37870)
 
   Computes the angle in degrees between the vectors `x` and `y.` The angle returned is unsigned, that is, the smaller of the two possible angles is computed. The nullable parameter `buf` servers as a buffer in case `x` or y (or both) are not normalized. If `buf` is `NULL`, it is expected that x and `y` are already normalized. If `buf` is not `NULL`, a storage twice the size of `dim` is expected in which the normalized vectors of `x` and `y` are stored.
 
   **Result:** The angle between `x` and \y with <tt>0.0 <= angle <= 180.0</tt>.
 
-  **Call shape [`ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L37871):**
+  **Call shape [`ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L37870):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -2430,7 +2430,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3253)
 
-  Source: [tinyspline.h:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2825) · [LMX adapter: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37856) · [tinyspline.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2849) · [LMX adapter: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37856)
+  Source: [tinyspline.h:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2825) · [LMX adapter: math.lm2:37855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37855) · [tinyspline.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2849) · [LMX adapter: math.lm2:37855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_2cf94013f85c7b9c).
 
@@ -2438,13 +2438,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L37895)
+- [`math.spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L37894)
 
   Computes the dot product (also known as scalar product) of the vectors `x` and `y.`
 
   **Result:** The dot product of `x` and \y.
 
-  **Call shape [`ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L37895):**
+  **Call shape [`ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L37894):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -2478,7 +2478,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3241)
 
-  Source: [tinyspline.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2805) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876) · [tinyspline.h:2821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2821) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876)
+  Source: [tinyspline.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2805) · [LMX adapter: math.lm2:37875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37875) · [tinyspline.h:2821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2821) · [LMX adapter: math.lm2:37875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ad6807bb3254aaed).
 
@@ -2486,11 +2486,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38002)
+- [`math.spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38001)
 
   Determines the length of vector `x.`
 
-  **Call shape [`ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38002):**
+  **Call shape [`ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38001):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -2507,7 +2507,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3307)
 
-  Source: [tinyspline.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2891) · [LMX adapter: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37994) · [tinyspline.h:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2902) · [LMX adapter: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37994)
+  Source: [tinyspline.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2891) · [LMX adapter: math.lm2:37993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37993) · [tinyspline.h:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2902) · [LMX adapter: math.lm2:37993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f9d257dbf8abb87c).
 
@@ -2515,11 +2515,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L38088)
+- [`math.spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L38087)
 
   Multiplies vector `x` with scalar `val` and stores the result in vector \p out.
 
-  **Call shape [`ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L38088):**
+  **Call shape [`ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L38087):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -2527,7 +2527,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3318)
 
-  Source: [tinyspline.h:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2905) · [LMX adapter: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38077) · [tinyspline.h:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2920) · [LMX adapter: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38077)
+  Source: [tinyspline.h:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2905) · [LMX adapter: math.lm2:38076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38076) · [tinyspline.h:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2920) · [LMX adapter: math.lm2:38076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4cf8935b54fa8dfb).
 
@@ -2535,11 +2535,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38016)
+- [`math.spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38015)
 
   Normalizes vector `x.`
 
-  **Call shape [`ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38016):**
+  **Call shape [`ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38015):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -2557,7 +2557,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3292)
 
-  Source: [tinyspline.h:2872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2872) · [LMX adapter: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38007) · [tinyspline.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2887) · [LMX adapter: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38007)
+  Source: [tinyspline.h:2872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2872) · [LMX adapter: math.lm2:38006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38006) · [tinyspline.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2887) · [LMX adapter: math.lm2:38006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_36c6b931971c960a).
 
@@ -2565,11 +2565,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L37919)
+- [`math.spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L37918)
 
   Subtracts vector `y` from vector `x` and stores the result in vector \p out.
 
-  **Call shape [`ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L37919):**
+  **Call shape [`ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L37918):**
 
   ```lm2
   math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
@@ -2577,7 +2577,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3225)
 
-  Source: [tinyspline.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2785) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900) · [tinyspline.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2800) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900)
+  Source: [tinyspline.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2785) · [LMX adapter: math.lm2:37899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37899) · [tinyspline.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2800) · [LMX adapter: math.lm2:37899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_17a52aac4cc7c273).
 
@@ -2594,7 +2594,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 | `dest`, `result` | Copy destination or result array. `_ptr` forms return internal storage; copying getters allocate a separate array. |
 | `status` | Destination for error code and message. |
 
-- [`math.spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L37838)
+- [`math.spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L37837)
 
   Creates a deep copy of `src` and stores the copied data in `dest.` `src` and `dest` can be the same instance.
 
@@ -2603,7 +2603,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L37838):**
+  **Call shape [`ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L37837):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -2619,7 +2619,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-737)
 
-  Source: [tinyspline.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1543) · [LMX adapter: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37827) · [tinyspline.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1562) · [LMX adapter: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37827)
+  Source: [tinyspline.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1543) · [LMX adapter: math.lm2:37826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37826) · [tinyspline.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1562) · [LMX adapter: math.lm2:37826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0226c6eb97a130a3).
 
@@ -2627,13 +2627,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L38417)
+- [`math.spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L38416)
 
   Returns the dimensionality of `net`, that is, the number of components of its points (::ts_deboornet_points) and result (::ts_deboornet_result). One-dimensional nets are possible, albeit their benefit might be questionable.
 
   **Result:** The dimensionality of `net` (>= 1).
 
-  **Call shape [`ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L38417):**
+  **Call shape [`ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L38416):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -2641,7 +2641,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-606)
 
-  Source: [tinyspline.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1356) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1368) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1356) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1368) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4c3418ee73e68b5b).
 
@@ -2649,11 +2649,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L38525)
+- [`math.spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L38524)
 
   Releases the data of `net.` After calling this function, the data of `net` points to NULL.
 
-  **Call shape [`ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L38525):**
+  **Call shape [`ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L38524):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_free(input_net)
@@ -2661,7 +2661,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-730)
 
-  Source: [tinyspline.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1581) · [LMX adapter: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38520) · [tinyspline.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1589) · [LMX adapter: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38520)
+  Source: [tinyspline.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1581) · [LMX adapter: math.lm2:38519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38519) · [tinyspline.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1589) · [LMX adapter: math.lm2:38519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c122e749cb3877d8).
 
@@ -2669,13 +2669,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L38424)
+- [`math.spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L38423)
 
   Returns the index of the knot of `net.`
 
   **Result:** The index [u_k, u_k+1) with `u` being the knot of `net.`
 
-  **Call shape [`ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L38424):**
+  **Call shape [`ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L38423):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_index(input_net)
@@ -2683,7 +2683,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-588)
 
-  Source: [tinyspline.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1321) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1330) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1321) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1330) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_89c6be87f7acbfb0).
 
@@ -2691,13 +2691,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L38293)
+- [`math.spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L38292)
 
   Creates a new net whose data points to NULL.
 
   **Result:** A new net whose data points to NULL.
 
-  **Call shape [`ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L38293):**
+  **Call shape [`ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L38292):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_init()
@@ -2705,7 +2705,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-693)
 
-  Source: [tinyspline.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1534) · [LMX adapter: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38286) · [tinyspline.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1541) · [LMX adapter: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38286)
+  Source: [tinyspline.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1534) · [LMX adapter: math.lm2:38285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38285) · [tinyspline.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1541) · [LMX adapter: math.lm2:38285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b573617556259361).
 
@@ -2713,13 +2713,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L38438)
+- [`math.spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L38437)
 
   Returns the length of the result array of `net.`
 
   **Result:** The length of the result array of `net.`
 
-  **Call shape [`ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L38438):**
+  **Call shape [`ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L38437):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -2739,7 +2739,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-649)
 
-  Source: [tinyspline.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1440) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1449) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1440) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1449) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_82f91564951781e9).
 
@@ -2747,11 +2747,11 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L38537)
+- [`math.spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L38536)
 
   Moves the ownership of the data of `src` to `dest.` After calling this function, the data of `src` points to NULL. Does not release the data of \p dest. `src` and `dest` can be the same instance (in this case, the data of src remains).
 
-  **Call shape [`ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L38537):**
+  **Call shape [`ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L38536):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -2759,7 +2759,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-752)
 
-  Source: [tinyspline.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1566) · [LMX adapter: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38529) · [tinyspline.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1578) · [LMX adapter: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38529)
+  Source: [tinyspline.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1566) · [LMX adapter: math.lm2:38528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38528) · [tinyspline.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1578) · [LMX adapter: math.lm2:38528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b9943cd4b522823b).
 
@@ -2767,13 +2767,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L38445)
+- [`math.spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L38444)
 
   Returns the multiplicity of the knot of `net.`
 
   **Result:** The multiplicity of the knot of `net.`
 
-  **Call shape [`ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L38445):**
+  **Call shape [`ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L38444):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -2781,7 +2781,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-594)
 
-  Source: [tinyspline.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1332) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1341) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1332) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1341) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_327a15fa40419f0a).
 
@@ -2789,13 +2789,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L38466)
+- [`math.spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L38465)
 
   Returns the number of points in the result array of `net` (1 <= num_result <= 2).
 
   **Result:** The number of points in the result array of `net.`
 
-  **Call shape [`ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L38466):**
+  **Call shape [`ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L38465):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -2803,7 +2803,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-656)
 
-  Source: [tinyspline.h:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1451) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1461) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1451) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1461) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ae9eb1c9b5d8f34f).
 
@@ -2811,7 +2811,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L37822)
+- [`math.spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L37821)
 
   Returns a deep copy of the result of `net.`
 
@@ -2820,7 +2820,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L37822):**
+  **Call shape [`ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L37821):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -2828,7 +2828,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-674)
 
-  Source: [tinyspline.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1491) · [LMX adapter: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37810) · [tinyspline.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1507) · [LMX adapter: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37810)
+  Source: [tinyspline.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1491) · [LMX adapter: math.lm2:37809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37809) · [tinyspline.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1507) · [LMX adapter: math.lm2:37809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_12a3d0efd1a73671).
 
@@ -2836,13 +2836,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L38405)
+- [`math.spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L38404)
 
   Returns the pointer to the result array of `net.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `net.` To obtain a copy of the result of `net`, use ::ts_deboornet_result.
 
   **Result:** Pointer to the result array of `net.`
 
-  **Call shape [`ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L38405):**
+  **Call shape [`ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L38404):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -2850,7 +2850,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-668)
 
-  Source: [tinyspline.h:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1475) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385) · [tinyspline.h:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1489) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385)
+  Source: [tinyspline.h:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1475) · [LMX adapter: math.lm2:38384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38384) · [tinyspline.h:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1489) · [LMX adapter: math.lm2:38384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ee9a252266b30df6).
 
@@ -2858,14 +2858,14 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   [Explore: How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en)
 
-- [`math.spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L38482)
+- [`math.spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L38481)
 
   Returns the size of the result array of `net.` This function may be useful when copying results using `memcpy` or `memmove.`
 
   **Result:** TS_SUCCESS
   The size of the result array of `net.`
 
-  **Call shape [`ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L38482):**
+  **Call shape [`ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L38481):**
 
   ```lm2
   math.spline\tinyspline\ts_deboornet_sof_result(input_net)
@@ -2873,7 +2873,7 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   **C implementation:** [tinyspline.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-662)
 
-  Source: [tinyspline.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1463) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1473) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
+  Source: [tinyspline.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1463) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408) · [tinyspline.h:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1473) · [LMX adapter: math.lm2:38408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_5b523ea906c4d164).
 

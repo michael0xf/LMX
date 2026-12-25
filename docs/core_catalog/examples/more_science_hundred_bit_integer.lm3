@@ -6,10 +6,10 @@ HundredBitInteger:
     run:
         value :number.bigint\libtommath\mp_int
         text :[32]char
-        Standard\assert(number.bigint\init(@value) = LibTomMathNative.okay())
-        Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
-        Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
-        Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+        standard.assert(number.bigint\init(@value) = base_libtommath.okay())
+        standard.assert(number.bigint\op_2expt(@value 100) = base_libtommath.okay())
+        standard.assert(number.bigint\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())
+        standard.assert(standard.strcmp(@text[0] "1267650600228229401496703205376") = 0)
         number.bigint\clear(@value)
-        Standard\puts("2^100 = 1267650600228229401496703205376")
+        standard.puts("2^100 = 1267650600228229401496703205376")
         return: 0

@@ -56,7 +56,7 @@ static inline fix16_t fix16_abs ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_abs`](../number.lm2#L12558):**
+**Call shape [`fix16_abs`](../number.lm2#L12557):**
 
 ```lm2
 number.fixed\libfixmath\fix16_abs(input_x)
@@ -71,9 +71,9 @@ use the functions above.
 
 </details>
 
-**Implementation in header:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+**Implementation in header:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
-Source: [fix16.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-95) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550) · [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-95) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549) · [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -97,7 +97,7 @@ extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_acos`](../number.lm2#L12487):**
+**Call shape [`fix16_acos`](../number.lm2#L12486):**
 
 ```lm2
 number.fixed\libfixmath\fix16_acos(input_inValue)
@@ -105,7 +105,7 @@ number.fixed\libfixmath\fix16_acos(input_inValue)
 
 **C implementation:** [fix16_trig.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-156)
 
-Source: [fix16.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-188) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-190) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-188) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-190) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -130,7 +130,7 @@ extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_add`](../number.lm2#L12389):**
+**Call shape [`fix16_add`](../number.lm2#L12388):**
 
 ```lm2
 number.fixed\libfixmath\fix16_add(input_a input_b)
@@ -138,9 +138,9 @@ number.fixed\libfixmath\fix16_add(input_a input_b)
 
 **C implementation:** [fix16.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-9)
 
-**Implementation in header:** [fix16.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-122) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+**Implementation in header:** [fix16.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-122) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
-Source: [fix16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-5) · [fix16.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-127) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+Source: [fix16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-5) · [fix16.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-127) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -164,7 +164,7 @@ extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_asin`](../number.lm2#L12493):**
+**Call shape [`fix16_asin`](../number.lm2#L12492):**
 
 ```lm2
 number.fixed\libfixmath\fix16_asin(input_inValue)
@@ -172,7 +172,7 @@ number.fixed\libfixmath\fix16_asin(input_inValue)
 
 **C implementation:** [fix16_trig.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-134)
 
-Source: [fix16.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-184) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-186) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-184) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-186) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -196,7 +196,7 @@ extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_atan`](../number.lm2#L12499):**
+**Call shape [`fix16_atan`](../number.lm2#L12498):**
 
 ```lm2
 number.fixed\libfixmath\fix16_atan(input_inValue)
@@ -204,7 +204,7 @@ number.fixed\libfixmath\fix16_atan(input_inValue)
 
 **C implementation:** [fix16_trig.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-230)
 
-Source: [fix16.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-192) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-194) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-192) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-194) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -229,7 +229,7 @@ extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_atan2`](../number.lm2#L12528):**
+**Call shape [`fix16_atan2`](../number.lm2#L12527):**
 
 ```lm2
 number.fixed\libfixmath\fix16_atan2(input_inY input_inX)
@@ -237,7 +237,7 @@ number.fixed\libfixmath\fix16_atan2(input_inY input_inX)
 
 **C implementation:** [fix16_trig.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-161)
 
-Source: [fix16.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-196) · [LMX adapter: number.lm2:12521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12521) · [fix16.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-198) · [LMX adapter: number.lm2:12521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12521)
+Source: [fix16.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-196) · [LMX adapter: number.lm2:12520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12520) · [fix16.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-198) · [LMX adapter: number.lm2:12520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12520)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -259,7 +259,7 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_ceil`](../number.lm2#L12563):**
+**Call shape [`fix16_ceil`](../number.lm2#L12562):**
 
 ```lm2
 number.fixed\libfixmath\fix16_ceil(input_x)
@@ -280,9 +280,9 @@ ReadFix16Ceil:
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+**Implementation in header:** [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
-Source: [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -306,15 +306,15 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_clamp`](../number.lm2#L12597):**
+**Call shape [`fix16_clamp`](../number.lm2#L12596):**
 
 ```lm2
 number.fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```
 
-**Implementation in header:** [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116) · [LMX adapter: number.lm2:12590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12590)
+**Implementation in header:** [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116) · [LMX adapter: number.lm2:12589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12589)
 
-Source: [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116) · [LMX adapter: number.lm2:12590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12590)
+Source: [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116) · [LMX adapter: number.lm2:12589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12589)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -338,7 +338,7 @@ extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_cos`](../number.lm2#L12427):**
+**Call shape [`fix16_cos`](../number.lm2#L12426):**
 
 ```lm2
 number.fixed\libfixmath\fix16_cos(input_inAngle)
@@ -361,7 +361,7 @@ Calling `run` yields a `fix16_t` value that another method of the same input typ
 
 **C implementation:** [fix16_trig.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-118)
 
-Source: [fix16.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-176) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421) · [fix16.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-178) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
+Source: [fix16.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-176) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420) · [fix16.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-178) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -383,15 +383,15 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_deg_to_rad`](../number.lm2#L12417):**
+**Call shape [`fix16_deg_to_rad`](../number.lm2#L12416):**
 
 ```lm2
 number.fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 ```
 
-**Implementation in header:** [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205) · [LMX adapter: number.lm2:12412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12412)
+**Implementation in header:** [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205) · [LMX adapter: number.lm2:12411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12411)
 
-Source: [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205) · [LMX adapter: number.lm2:12412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12412)
+Source: [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205) · [LMX adapter: number.lm2:12411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12411)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -416,7 +416,7 @@ extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_div`](../number.lm2#L12456):**
+**Call shape [`fix16_div`](../number.lm2#L12455):**
 
 ```lm2
 number.fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
@@ -433,7 +433,7 @@ do not have hardware division.
 
 **C implementation — source variants:** [fix16.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-293) · [fix16.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-379)
 
-Source: [fix16.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-374) · [fix16.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-140) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449) · [fix16.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-142) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449)
+Source: [fix16.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-374) · [fix16.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-140) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448) · [fix16.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-142) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -457,7 +457,7 @@ extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_exp`](../number.lm2#L12505):**
+**Call shape [`fix16_exp`](../number.lm2#L12504):**
 
 ```lm2
 number.fixed\libfixmath\fix16_exp(input_inValue)
@@ -480,7 +480,7 @@ Calling `run` yields a `fix16_t` value that another method of the same input typ
 
 **C implementation:** [fix16_exp.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-17)
 
-Source: [fix16.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-219) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-221) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-219) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-221) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -502,15 +502,15 @@ static inline fix16_t fix16_floor ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_floor`](../number.lm2#L12568):**
+**Call shape [`fix16_floor`](../number.lm2#L12567):**
 
 ```lm2
 number.fixed\libfixmath\fix16_floor(input_x)
 ```
 
-**Implementation in header:** [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+**Implementation in header:** [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
-Source: [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -532,15 +532,15 @@ static inline fix16_t fix16_from_dbl ( double a )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_dbl`](../number.lm2#L12349):**
+**Call shape [`fix16_from_dbl`](../number.lm2#L12348):**
 
 ```lm2
 number.fixed\libfixmath\fix16_from_dbl(input_a)
 ```
 
-**Implementation in header:** [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85) · [LMX adapter: number.lm2:12344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12344)
+**Implementation in header:** [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85) · [LMX adapter: number.lm2:12343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12343)
 
-Source: [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85) · [LMX adapter: number.lm2:12344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12344)
+Source: [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85) · [LMX adapter: number.lm2:12343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12343)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -562,15 +562,15 @@ static inline fix16_t fix16_from_float ( float a )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_float`](../number.lm2#L12630):**
+**Call shape [`fix16_from_float`](../number.lm2#L12629):**
 
 ```lm2
 number.fixed\libfixmath\fix16_from_float(input_a)
 ```
 
-**Implementation in header:** [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76) · [LMX adapter: number.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12625)
+**Implementation in header:** [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76) · [LMX adapter: number.lm2:12624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12624)
 
-Source: [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76) · [LMX adapter: number.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12625)
+Source: [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76) · [LMX adapter: number.lm2:12624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12624)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -594,7 +594,7 @@ static inline fix16_t fix16_from_int ( int a )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_int`](../number.lm2#L12654):**
+**Call shape [`fix16_from_int`](../number.lm2#L12653):**
 
 ```lm2
 number.fixed\libfixmath\fix16_from_int(input_a)
@@ -615,9 +615,9 @@ ReadFix16FromInt:
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12647)
+**Implementation in header:** [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57) · [LMX adapter: number.lm2:12646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12646)
 
-Source: [fix16.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-54) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12647) · [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12647)
+Source: [fix16.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-54) · [LMX adapter: number.lm2:12646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12646) · [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57) · [LMX adapter: number.lm2:12646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12646)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -641,7 +641,7 @@ extern fix16_t fix16_from_str ( const char * buf )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_str`](../number.lm2#L12339):**
+**Call shape [`fix16_from_str`](../number.lm2#L12338):**
 
 ```lm2
 number.fixed\libfixmath\fix16_from_str(input_buf)
@@ -649,7 +649,7 @@ number.fixed\libfixmath\fix16_from_str(input_buf)
 
 **C implementation:** [fix16_str.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-76)
 
-Source: [fix16.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-240) · [LMX adapter: number.lm2:12332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12332) · [fix16.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-244) · [LMX adapter: number.lm2:12332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12332)
+Source: [fix16.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-240) · [LMX adapter: number.lm2:12331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12331) · [fix16.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-244) · [LMX adapter: number.lm2:12331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12331)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -673,7 +673,7 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp16`](../number.lm2#L12668):**
+**Call shape [`fix16_lerp16`](../number.lm2#L12667):**
 
 ```lm2
 number.fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
@@ -681,7 +681,7 @@ number.fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 
 **C implementation:** [fix16.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-510)
 
-Source: [fix16.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-163) · [LMX adapter: number.lm2:12659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12659)
+Source: [fix16.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-163) · [LMX adapter: number.lm2:12658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12658)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -705,7 +705,7 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp32`](../number.lm2#L12682):**
+**Call shape [`fix16_lerp32`](../number.lm2#L12681):**
 
 ```lm2
 number.fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
@@ -713,7 +713,7 @@ number.fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 
 **C implementation:** [fix16.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-518)
 
-Source: [fix16.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-164) · [LMX adapter: number.lm2:12673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12673)
+Source: [fix16.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-164) · [LMX adapter: number.lm2:12672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12672)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -739,7 +739,7 @@ extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp8`](../number.lm2#L12697):**
+**Call shape [`fix16_lerp8`](../number.lm2#L12696):**
 
 ```lm2
 number.fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
@@ -747,7 +747,7 @@ number.fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 
 **C implementation:** [fix16.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-502)
 
-Source: [fix16.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-160) · [LMX adapter: number.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12687) · [fix16.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-162) · [LMX adapter: number.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12687)
+Source: [fix16.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-160) · [LMX adapter: number.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12686) · [fix16.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-162) · [LMX adapter: number.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12686)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -771,7 +771,7 @@ extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_log`](../number.lm2#L12511):**
+**Call shape [`fix16_log`](../number.lm2#L12510):**
 
 ```lm2
 number.fixed\libfixmath\fix16_log(input_inValue)
@@ -779,7 +779,7 @@ number.fixed\libfixmath\fix16_log(input_inValue)
 
 **C implementation:** [fix16_exp.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-73)
 
-Source: [fix16.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-223) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-225) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-223) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-225) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -803,7 +803,7 @@ extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_log2`](../number.lm2#L12574):**
+**Call shape [`fix16_log2`](../number.lm2#L12573):**
 
 ```lm2
 number.fixed\libfixmath\fix16_log2(input_x)
@@ -825,7 +825,7 @@ This can be used as a helper function to calculate powers with non-integer power
 
 **C implementation:** [fix16_exp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-177)
 
-Source: [fix16_exp.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-167) · [fix16.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-227) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550) · [fix16.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-229) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16_exp.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-167) · [fix16.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-227) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549) · [fix16.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-229) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -848,7 +848,7 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_max`](../number.lm2#L12607):**
+**Call shape [`fix16_max`](../number.lm2#L12606):**
 
 ```lm2
 number.fixed\libfixmath\fix16_max(input_x input_y)
@@ -870,9 +870,9 @@ ReadFix16Max:
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
+**Implementation in header:** [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600)
 
-Source: [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
+Source: [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -895,15 +895,15 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_min`](../number.lm2#L12613):**
+**Call shape [`fix16_min`](../number.lm2#L12612):**
 
 ```lm2
 number.fixed\libfixmath\fix16_min(input_x input_y)
 ```
 
-**Implementation in header:** [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
+**Implementation in header:** [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600)
 
-Source: [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
+Source: [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -928,7 +928,7 @@ extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_mod`](../number.lm2#L12620):**
+**Call shape [`fix16_mod`](../number.lm2#L12619):**
 
 ```lm2
 number.fixed\libfixmath\fix16_mod(input_x input_y)
@@ -936,7 +936,7 @@ number.fixed\libfixmath\fix16_mod(input_x input_y)
 
 **C implementation:** [fix16.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-475)
 
-Source: [fix16.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-154) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601) · [fix16.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-156) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
+Source: [fix16.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-154) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600) · [fix16.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-156) · [LMX adapter: number.lm2:12600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12600)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -961,7 +961,7 @@ extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_mul`](../number.lm2#L12463):**
+**Call shape [`fix16_mul`](../number.lm2#L12462):**
 
 ```lm2
 number.fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
@@ -969,7 +969,7 @@ number.fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 
 **C implementation — source variants:** [fix16.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-71) · [fix16.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-116) · [fix16.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-177)
 
-Source: [fix16.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-136) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449) · [fix16.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-138) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449)
+Source: [fix16.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-136) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448) · [fix16.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-138) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -991,15 +991,15 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_rad_to_deg`](../number.lm2#L12546):**
+**Call shape [`fix16_rad_to_deg`](../number.lm2#L12545):**
 
 ```lm2
 number.fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```
 
-**Implementation in header:** [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201) · [LMX adapter: number.lm2:12541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12541)
+**Implementation in header:** [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201) · [LMX adapter: number.lm2:12540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12540)
 
-Source: [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201) · [LMX adapter: number.lm2:12541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12541)
+Source: [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201) · [LMX adapter: number.lm2:12540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12540)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1024,7 +1024,7 @@ extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sadd`](../number.lm2#L12396):**
+**Call shape [`fix16_sadd`](../number.lm2#L12395):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sadd(input_a input_b)
@@ -1032,7 +1032,7 @@ number.fixed\libfixmath\fix16_sadd(input_a input_b)
 
 **C implementation:** [fix16.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-40)
 
-Source: [fix16.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-39) · [fix16.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-130) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381) · [fix16.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-131) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+Source: [fix16.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-39) · [fix16.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-130) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380) · [fix16.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-131) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1057,7 +1057,7 @@ extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sdiv`](../number.lm2#L12470):**
+**Call shape [`fix16_sdiv`](../number.lm2#L12469):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
@@ -1072,7 +1072,7 @@ Wrapper around fix16_div to add saturating arithmetic.
 
 **C implementation:** [fix16.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-459)
 
-Source: [fix16.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-458) · [fix16.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-149) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449) · [fix16.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-151) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449)
+Source: [fix16.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-458) · [fix16.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-149) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448) · [fix16.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-151) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1096,7 +1096,7 @@ extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sin`](../number.lm2#L12433):**
+**Call shape [`fix16_sin`](../number.lm2#L12432):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sin(input_inAngle)
@@ -1104,7 +1104,7 @@ number.fixed\libfixmath\fix16_sin(input_inAngle)
 
 **C implementation:** [fix16_trig.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-56)
 
-Source: [fix16.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-172) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421) · [fix16.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-174) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
+Source: [fix16.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-172) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420) · [fix16.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-174) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1128,7 +1128,7 @@ extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sin_parabola`](../number.lm2#L12439):**
+**Call shape [`fix16_sin_parabola`](../number.lm2#L12438):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sin_parabola(input_inAngle)
@@ -1136,7 +1136,7 @@ number.fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 
 **C implementation:** [fix16_trig.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-23)
 
-Source: [fix16.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-168) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421) · [fix16.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-170) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
+Source: [fix16.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-168) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420) · [fix16.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-170) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1160,7 +1160,7 @@ extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_slog2`](../number.lm2#L12580):**
+**Call shape [`fix16_slog2`](../number.lm2#L12579):**
 
 ```lm2
 number.fixed\libfixmath\fix16_slog2(input_x)
@@ -1175,7 +1175,7 @@ This is a wrapper for fix16_log2 which implements saturation arithmetic.
 
 **C implementation:** [fix16_exp.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-204)
 
-Source: [fix16_exp.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-201) · [fix16.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-231) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550) · [fix16.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-233) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16_exp.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-201) · [fix16.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-231) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549) · [fix16.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-233) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1200,7 +1200,7 @@ extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_smul`](../number.lm2#L12477):**
+**Call shape [`fix16_smul`](../number.lm2#L12476):**
 
 ```lm2
 number.fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
@@ -1215,7 +1215,7 @@ Wrapper around fix16_mul to add saturating arithmetic.
 
 **C implementation:** [fix16.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-258)
 
-Source: [fix16.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-257) · [fix16.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-145) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449) · [fix16.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-147) · [LMX adapter: number.lm2:12449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12449)
+Source: [fix16.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-257) · [fix16.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-145) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448) · [fix16.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-147) · [LMX adapter: number.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12448)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1239,7 +1239,7 @@ static inline fix16_t fix16_sq ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sq`](../number.lm2#L12586):**
+**Call shape [`fix16_sq`](../number.lm2#L12585):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sq(input_x)
@@ -1260,9 +1260,9 @@ ReadFix16Sq:
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+**Implementation in header:** [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
-Source: [fix16.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-214) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550) · [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
+Source: [fix16.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-214) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549) · [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216) · [LMX adapter: number.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12549)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1286,7 +1286,7 @@ extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sqrt`](../number.lm2#L12517):**
+**Call shape [`fix16_sqrt`](../number.lm2#L12516):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sqrt(input_inValue)
@@ -1308,7 +1308,7 @@ to break it for now. It doesn't slow the code much overall.
 
 **C implementation:** [fix16_sqrt.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-12)
 
-Source: [fix16_sqrt.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-3) · [fix16.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-210) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481) · [fix16.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-212) · [LMX adapter: number.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
+Source: [fix16_sqrt.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-3) · [fix16.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-210) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480) · [fix16.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-212) · [LMX adapter: number.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12480)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1329,8 +1329,8 @@ FixedPointDistance:
             y := number.fixed\fix16_from_int(4)
             squared := number.fixed\fix16_add(number.fixed\fix16_mul(x x) number.fixed\fix16_mul(y y))
             length := number.fixed\fix16_sqrt(squared)
-        Standard\assert(number.fixed\fix16_to_float(length) = 5.0)
-        Standard\puts("Q16.16 vector length = 5")
+        standard.assert(number.fixed\fix16_to_float(length) = 5.0)
+        standard.puts("Q16.16 vector length = 5")
         return: 0
 ```
 
@@ -1357,7 +1357,7 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_ssub`](../number.lm2#L12402):**
+**Call shape [`fix16_ssub`](../number.lm2#L12401):**
 
 ```lm2
 number.fixed\libfixmath\fix16_ssub(input_a input_b)
@@ -1365,7 +1365,7 @@ number.fixed\libfixmath\fix16_ssub(input_a input_b)
 
 **C implementation:** [fix16.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-51)
 
-Source: [fix16.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-132) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+Source: [fix16.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-132) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1388,7 +1388,7 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sub`](../number.lm2#L12408):**
+**Call shape [`fix16_sub`](../number.lm2#L12407):**
 
 ```lm2
 number.fixed\libfixmath\fix16_sub(input_a input_b)
@@ -1396,9 +1396,9 @@ number.fixed\libfixmath\fix16_sub(input_a input_b)
 
 **C implementation:** [fix16.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-25)
 
-**Implementation in header:** [fix16.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-123) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+**Implementation in header:** [fix16.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-123) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
-Source: [fix16.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-128) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12381)
+Source: [fix16.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-128) · [LMX adapter: number.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12380)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1422,7 +1422,7 @@ extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_tan`](../number.lm2#L12445):**
+**Call shape [`fix16_tan`](../number.lm2#L12444):**
 
 ```lm2
 number.fixed\libfixmath\fix16_tan(input_inAngle)
@@ -1430,7 +1430,7 @@ number.fixed\libfixmath\fix16_tan(input_inAngle)
 
 **C implementation:** [fix16_trig.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-125)
 
-Source: [fix16.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-180) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421) · [fix16.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-182) · [LMX adapter: number.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
+Source: [fix16.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-180) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420) · [fix16.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-182) · [LMX adapter: number.lm2:12420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12420)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1452,15 +1452,15 @@ static inline double fix16_to_dbl ( fix16_t a )
 
 **Native result:** `double`.
 
-**Call shape [`fix16_to_dbl`](../number.lm2#L12359):**
+**Call shape [`fix16_to_dbl`](../number.lm2#L12358):**
 
 ```lm2
 number.fixed\libfixmath\fix16_to_dbl(input_a)
 ```
 
-**Implementation in header:** [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59) · [LMX adapter: number.lm2:12354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12354)
+**Implementation in header:** [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59) · [LMX adapter: number.lm2:12353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12353)
 
-Source: [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59) · [LMX adapter: number.lm2:12354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12354)
+Source: [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59) · [LMX adapter: number.lm2:12353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12353)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1482,15 +1482,15 @@ static inline float fix16_to_float ( fix16_t a )
 
 **Native result:** `float`.
 
-**Call shape [`fix16_to_float`](../number.lm2#L12368):**
+**Call shape [`fix16_to_float`](../number.lm2#L12367):**
 
 ```lm2
 number.fixed\libfixmath\fix16_to_float(input_a)
 ```
 
-**Implementation in header:** [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58) · [LMX adapter: number.lm2:12363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12363)
+**Implementation in header:** [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58) · [LMX adapter: number.lm2:12362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12362)
 
-Source: [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58) · [LMX adapter: number.lm2:12363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12363)
+Source: [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58) · [LMX adapter: number.lm2:12362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12362)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1512,15 +1512,15 @@ static inline int fix16_to_int ( fix16_t a )
 
 **Native result:** `int`.
 
-**Call shape [`fix16_to_int`](../number.lm2#L12377):**
+**Call shape [`fix16_to_int`](../number.lm2#L12376):**
 
 ```lm2
 number.fixed\libfixmath\fix16_to_int(input_a)
 ```
 
-**Implementation in header:** [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61) · [LMX adapter: number.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12372)
+**Implementation in header:** [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61) · [LMX adapter: number.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12371)
 
-Source: [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61) · [LMX adapter: number.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12372)
+Source: [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61) · [LMX adapter: number.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12371)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1544,7 +1544,7 @@ extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 
 **Native result:** `void`.
 
-**Call shape [`fix16_to_str`](../number.lm2#L12711):**
+**Call shape [`fix16_to_str`](../number.lm2#L12710):**
 
 ```lm2
 number.fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
@@ -1552,7 +1552,7 @@ number.fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 
 **C implementation:** [fix16_str.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-44)
 
-Source: [fix16.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-235) · [LMX adapter: number.lm2:12702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12702) · [fix16.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-238) · [LMX adapter: number.lm2:12702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12702)
+Source: [fix16.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-235) · [LMX adapter: number.lm2:12701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12701) · [fix16.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-238) · [LMX adapter: number.lm2:12701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12701)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1574,15 +1574,15 @@ static inline uint32_t fix_abs ( fix16_t in )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fix_abs`](../number.lm2#L12537):**
+**Call shape [`fix_abs`](../number.lm2#L12536):**
 
 ```lm2
 number.fixed\libfixmath\fix_abs(input_in)
 ```
 
-**Implementation in header:** [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246) · [LMX adapter: number.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12532)
+**Implementation in header:** [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246) · [LMX adapter: number.lm2:12531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12531)
 
-Source: [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246) · [LMX adapter: number.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12532)
+Source: [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246) · [LMX adapter: number.lm2:12531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12531)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1607,7 +1607,7 @@ extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator 
 
 **Result:** a fraction using the given numerator and denominator
 
-**Call shape [`fract32_create`](../number.lm2#L12754):**
+**Call shape [`fract32_create`](../number.lm2#L12753):**
 
 ```lm2
 number.fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
@@ -1630,7 +1630,7 @@ Calling `run` yields a `fract32_t` value that another method of the same input t
 
 **C implementation:** [fract32.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-5)
 
-Source: [fract32.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-17) · [LMX adapter: number.lm2:12746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12746) · [fract32.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-22) · [LMX adapter: number.lm2:12746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12746)
+Source: [fract32.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-17) · [LMX adapter: number.lm2:12745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12745) · [fract32.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-22) · [LMX adapter: number.lm2:12745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12745)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1654,7 +1654,7 @@ extern fract32_t fract32_invert ( fract32_t inFract )
 
 **Native result:** `fract32_t`.
 
-**Call shape [`fract32_invert`](../number.lm2#L12642):**
+**Call shape [`fract32_invert`](../number.lm2#L12641):**
 
 ```lm2
 number.fixed\libfixmath\fract32_invert(input_inFract)
@@ -1662,7 +1662,7 @@ number.fixed\libfixmath\fract32_invert(input_inFract)
 
 **C implementation:** [fract32.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-27)
 
-Source: [fract32.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-24) · [LMX adapter: number.lm2:12635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12635) · [fract32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-26) · [LMX adapter: number.lm2:12635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12635)
+Source: [fract32.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-24) · [LMX adapter: number.lm2:12634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12634) · [fract32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-26) · [LMX adapter: number.lm2:12634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12634)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1687,7 +1687,7 @@ extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 
 **Native result:** `int32_t`.
 
-**Call shape [`fract32_smul`](../number.lm2#L12726):**
+**Call shape [`fract32_smul`](../number.lm2#L12725):**
 
 ```lm2
 number.fixed\libfixmath\fract32_smul(input_inVal input_inFract)
@@ -1695,7 +1695,7 @@ number.fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 
 **C implementation:** [fract32.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-36)
 
-Source: [fract32.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-33) · [LMX adapter: number.lm2:12716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12716) · [fract32.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-35) · [LMX adapter: number.lm2:12716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12716)
+Source: [fract32.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-33) · [LMX adapter: number.lm2:12715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12715) · [fract32.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-35) · [LMX adapter: number.lm2:12715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12715)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1720,7 +1720,7 @@ extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fract32_usmul`](../number.lm2#L12741):**
+**Call shape [`fract32_usmul`](../number.lm2#L12740):**
 
 ```lm2
 number.fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
@@ -1728,7 +1728,7 @@ number.fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 
 **C implementation:** [fract32.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-32)
 
-Source: [fract32.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-29) · [LMX adapter: number.lm2:12731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12731) · [fract32.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-31) · [LMX adapter: number.lm2:12731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12731)
+Source: [fract32.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-29) · [LMX adapter: number.lm2:12730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12730) · [fract32.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.h&lang=en#line-31) · [LMX adapter: number.lm2:12730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12730)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1752,7 +1752,7 @@ extern uint32_t uint32_log2 ( uint32_t inVal )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`uint32_log2`](../number.lm2#L12764):**
+**Call shape [`uint32_log2`](../number.lm2#L12763):**
 
 ```lm2
 number.fixed\libfixmath\uint32_log2(input_inVal)
@@ -1772,6 +1772,6 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [uint32.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.c&lang=en#line-5)
 
-Source: [uint32.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.h&lang=en#line-15) · [LMX adapter: number.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12758) · [uint32.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.h&lang=en#line-17) · [LMX adapter: number.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12758)
+Source: [uint32.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.h&lang=en#line-15) · [LMX adapter: number.lm2:12757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12757) · [uint32.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.h&lang=en#line-17) · [LMX adapter: number.lm2:12757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12757)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)

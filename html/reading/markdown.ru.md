@@ -103,8 +103,8 @@ source содержит шесть bytes *moon*; output_callback принима�
 
 ```lmx
 source :[]char "*moon*\0"
-Md4cNative.OutputBuffer: output
-document.markup\md4c\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)
+documents_md4c.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 6 documents_md4c.outputCallback() @output 0 0)
 ```
 
 MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.
@@ -123,8 +123,8 @@ source содержит восемь bytes `*moon*`, включая два backt
 
 ```lmx
 source :[]char "`*moon*`\0"
-Md4cNative.OutputBuffer: output
-document.markup\md4c\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)
+documents_md4c.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 8 documents_md4c.outputCallback() @output 0 0)
 ```
 
 Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.

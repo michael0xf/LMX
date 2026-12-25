@@ -58,7 +58,7 @@ VTerm * vterm_build ( const struct VTermBuilder * builder )
 
 **Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_build`](../ui.lm2#L13063):**
+**Форма вызова [`vterm_build`](../ui.lm2#L13062):**
 
 ```lm2
 ui.terminal\libvterm\vterm_build(input_builder)
@@ -66,7 +66,7 @@ ui.terminal\libvterm\vterm_build(input_builder)
 
 **Реализация C:** [vterm.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-51)
 
-Источник: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-338) · [LMX adapter: ui.lm2:13056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13056)
+Источник: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-338) · [LMX adapter: ui.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13055)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -87,7 +87,7 @@ void vterm_check_version ( int major , int minor )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_check_version`](../ui.lm2#L12266):**
+**Форма вызова [`vterm_check_version`](../ui.lm2#L12265):**
 
 ```lm2
 ui.terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -95,7 +95,7 @@ ui.terminal\libvterm\vterm_check_version(input_major input_minor)
 
 **Реализация C:** [vterm.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-415)
 
-Источник: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-323) · [LMX adapter: ui.lm2:12261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12261)
+Источник: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-323) · [LMX adapter: ui.lm2:12260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12260)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -118,15 +118,15 @@ static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_indexed`](../ui.lm2#L12353):**
+**Форма вызова [`vterm_color_indexed`](../ui.lm2#L12352):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
 
-**Реализация в заголовке:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346)
+**Реализация в заголовке:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345)
 
-Источник: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-195) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346)
+Источник: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-195) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12345)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -151,7 +151,7 @@ int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L13051):**
+**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L13050):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -172,7 +172,7 @@ if: flag
 
 **Реализация C:** [pen.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-211)
 
-Источник: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-205) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13044) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-208) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13044)
+Источник: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-205) · [LMX adapter: ui.lm2:13043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13043) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-208) · [LMX adapter: ui.lm2:13043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13043)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -197,15 +197,15 @@ static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t gr
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_rgb`](../ui.lm2#L12367):**
+**Форма вызова [`vterm_color_rgb`](../ui.lm2#L12366):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
-**Реализация в заголовке:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358)
+**Реализация в заголовке:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357)
 
-Источник: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-183) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358)
+Источник: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-183) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12357)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -228,7 +228,7 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_copy_cells`](../ui.lm2#L12305):**
+**Форма вызова [`vterm_copy_cells`](../ui.lm2#L12304):**
 
 ```lm2
 ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -236,7 +236,7 @@ ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_
 
 **Реализация C:** [vterm.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-374)
 
-Источник: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-628) · [LMX adapter: ui.lm2:12295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12295)
+Источник: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-628) · [LMX adapter: ui.lm2:12294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12294)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -272,7 +272,7 @@ void vterm_free ( VTerm * vt )
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_free`](../ui.lm2#L12947):**
+**Форма вызова [`vterm_free`](../ui.lm2#L12946):**
 
 ```lm2
 ui.terminal\libvterm\vterm_free(input_vt)
@@ -280,7 +280,7 @@ ui.terminal\libvterm\vterm_free(input_vt)
 
 **Реализация C:** [vterm.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-84)
 
-Источник: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-345) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-242)
+Источник: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-345) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-242)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -302,7 +302,7 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L12233):**
+**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L12232):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -310,7 +310,7 @@ ui.terminal\libvterm\vterm_get_attr_type(input_attr)
 
 **Реализация C:** [vterm.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-266)
 
-Источник: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-618) · [LMX adapter: ui.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12228)
+Источник: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-618) · [LMX adapter: ui.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12227)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L12256):**
+**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L12255):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -340,7 +340,7 @@ ui.terminal\libvterm\vterm_get_prop_type(input_prop)
 
 **Реализация C:** [vterm.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-287)
 
-Источник: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-619) · [LMX adapter: ui.lm2:12250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12250)
+Источник: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-619) · [LMX adapter: ui.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12249)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -362,7 +362,7 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_get_size`](../ui.lm2#L12911):**
+**Форма вызова [`vterm_get_size`](../ui.lm2#L12910):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -370,7 +370,7 @@ ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 **Реализация C:** [vterm.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-108)
 
-Источник: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-347) · [LMX adapter: ui.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12904)
+Источник: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-347) · [LMX adapter: ui.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12903)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -392,7 +392,7 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_get_utf8`](../ui.lm2#L13018):**
+**Форма вызова [`vterm_get_utf8`](../ui.lm2#L13017):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_utf8(input_vt)
@@ -400,7 +400,7 @@ ui.terminal\libvterm\vterm_get_utf8(input_vt)
 
 **Реализация C:** [vterm.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-128)
 
-Источник: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-350) · [LMX adapter: ui.lm2:13013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13013)
+Источник: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-350) · [LMX adapter: ui.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13012)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -444,7 +444,7 @@ vterm_free(vt);
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_input_write`](../ui.lm2#L12611):**
+**Форма вызова [`vterm_input_write`](../ui.lm2#L12610):**
 
 ```lm2
 ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -452,7 +452,7 @@ ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 
 **Реализация C:** [parser.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-111)
 
-Источник: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-353) · [LMX adapter: ui.lm2:12602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12602) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-236)
+Источник: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-353) · [LMX adapter: ui.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12601) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-236)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -472,7 +472,7 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L12952):**
+**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L12951):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -493,7 +493,7 @@ if: hasItem
 
 **Реализация C:** [keyboard.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-222)
 
-Источник: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-372) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943)
+Источник: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-372) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -515,7 +515,7 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L12597):**
+**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L12596):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -523,7 +523,7 @@ ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 
 **Реализация C:** [keyboard.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-128)
 
-Источник: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-369) · [LMX adapter: ui.lm2:12589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12589)
+Источник: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-369) · [LMX adapter: ui.lm2:12588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12588)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -543,7 +543,7 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L12957):**
+**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L12956):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -551,7 +551,7 @@ ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 
 **Реализация C:** [keyboard.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-216)
 
-Источник: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-371) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12943)
+Источник: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-371) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12942)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -573,7 +573,7 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L12731):**
+**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L12730):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -581,7 +581,7 @@ ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 
 **Реализация C:** [keyboard.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-7)
 
-Источник: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-368) · [LMX adapter: ui.lm2:12723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12723)
+Источник: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-368) · [LMX adapter: ui.lm2:12722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12722)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -604,7 +604,7 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_button`](../ui.lm2#L12663):**
+**Форма вызова [`vterm_mouse_button`](../ui.lm2#L12662):**
 
 ```lm2
 ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -612,7 +612,7 @@ ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed inpu
 
 **Реализация C:** [mouse.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-73)
 
-Источник: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-375) · [LMX adapter: ui.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12653)
+Источник: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-375) · [LMX adapter: ui.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12652)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -635,7 +635,7 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_move`](../ui.lm2#L12648):**
+**Форма вызова [`vterm_mouse_move`](../ui.lm2#L12647):**
 
 ```lm2
 ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -643,7 +643,7 @@ ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 
 **Реализация C:** [mouse.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-54)
 
-Источник: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-374) · [LMX adapter: ui.lm2:12639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12639)
+Источник: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-374) · [LMX adapter: ui.lm2:12638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12638)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -688,7 +688,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_new`](../ui.lm2#L12277):**
+**Форма вызова [`vterm_new`](../ui.lm2#L12276):**
 
 ```lm2
 ui.terminal\libvterm\vterm_new(input_rows input_cols)
@@ -696,7 +696,7 @@ ui.terminal\libvterm\vterm_new(input_rows input_cols)
 
 **Реализация C:** [vterm.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-30)
 
-Источник: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-340) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12270) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-341) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12270) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-228)
+Источник: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-340) · [LMX adapter: ui.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12269) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-341) · [LMX adapter: ui.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12269) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-228)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -713,24 +713,24 @@ MoreSystemsTerminalCursor:
     return: int
     run:
         terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
-        Standard\assert(terminal != 0)
+        standard.assert(terminal != 0)
         screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
         ui.terminal\libvterm\vterm_screen_reset(screen 1)
-        Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+        standard.assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
         area :ui.terminal\libvterm\VTermRect
         area\start_row := 0
         area\end_row := 1
         area\start_col := 0
         area\end_col := 3
         text :[8]char
-        Standard\memset(@text[0] 0 8)
-        Standard\assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
-        Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+        standard.memset(@text[0] 0 8)
+        standard.assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+        standard.assert(standard.memcmp(@text[0] "Xbc" 3) = 0)
         cursor :ui.terminal\libvterm\VTermPos
         ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
-        Standard\assert(cursor\row = 0 && cursor\col = 1)
+        standard.assert(cursor\row = 0 && cursor\col = 1)
         ui.terminal\libvterm\vterm_free(terminal)
-        Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+        standard.puts("terminal text = Xbc; cursor = (0, 1)")
         return: 0
 ```
 
@@ -761,7 +761,7 @@ VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions
 
 **Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L12341):**
+**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L12340):**
 
 ```lm2
 ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -769,7 +769,7 @@ ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs 
 
 **Реализация C:** [vterm.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-38)
 
-Источник: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-342) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12330) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-343) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12330)
+Источник: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-342) · [LMX adapter: ui.lm2:12329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12329) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-343) · [LMX adapter: ui.lm2:12329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12329)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -791,7 +791,7 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Нативный результат:** `VTermScreen *`.
 
-**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L12930):**
+**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L12929):**
 
 ```lm2
 ui.terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -799,7 +799,7 @@ ui.terminal\libvterm\vterm_obtain_screen(input_vt)
 
 **Реализация C:** [screen.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1021)
 
-Источник: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-546) · [LMX adapter: ui.lm2:12925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12925)
+Источник: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-546) · [LMX adapter: ui.lm2:12924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12924)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -821,7 +821,7 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Нативный результат:** `VTermState *`.
 
-**Форма вызова [`vterm_obtain_state`](../ui.lm2#L12939):**
+**Форма вызова [`vterm_obtain_state`](../ui.lm2#L12938):**
 
 ```lm2
 ui.terminal\libvterm\vterm_obtain_state(input_vt)
@@ -829,7 +829,7 @@ ui.terminal\libvterm\vterm_obtain_state(input_vt)
 
 **Реализация C:** [state.c:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2059)
 
-Источник: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-457) · [LMX adapter: ui.lm2:12934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12934)
+Источник: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-457) · [LMX adapter: ui.lm2:12933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12933)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -851,7 +851,7 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L13027):**
+**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L13026):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -859,7 +859,7 @@ ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 **Реализация C:** [vterm.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-241)
 
-Источник: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-362) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+Источник: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-362) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -881,7 +881,7 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L13032):**
+**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L13031):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -889,7 +889,7 @@ ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 **Реализация C:** [vterm.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-246)
 
-Источник: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-363) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+Источник: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-363) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -913,7 +913,7 @@ size_t vterm_output_get_buffer_size ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L13039):**
+**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L13038):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -933,7 +933,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [vterm.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-236)
 
-Источник: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-359) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-361) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13022)
+Источник: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-359) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-361) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13021)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -959,7 +959,7 @@ size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_read`](../ui.lm2#L12704):**
+**Форма вызова [`vterm_output_read`](../ui.lm2#L12703):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -967,7 +967,7 @@ ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 
 **Реализация C:** [vterm.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-251)
 
-Источник: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-365) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12694) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-366) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12694)
+Источник: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-365) · [LMX adapter: ui.lm2:12693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12693) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-366) · [LMX adapter: ui.lm2:12693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12693)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -989,7 +989,7 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L12689):**
+**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L12688):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -1010,7 +1010,7 @@ if: settingsChanged
 
 **Реализация C:** [vterm.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-138)
 
-Источник: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-357) · [LMX adapter: ui.lm2:12681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12681)
+Источник: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-357) · [LMX adapter: ui.lm2:12680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12680)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1032,7 +1032,7 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L12921):**
+**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L12920):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -1040,7 +1040,7 @@ ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 
 **Реализация C:** [parser.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-394)
 
-Источник: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-416) · [LMX adapter: ui.lm2:12916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12916)
+Источник: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-416) · [LMX adapter: ui.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12915)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1082,7 +1082,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L12718):**
+**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L12717):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -1090,7 +1090,7 @@ ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 
 **Реализация C:** [parser.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-388)
 
-Источник: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-415) · [LMX adapter: ui.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12709) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-230)
+Источник: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-415) · [LMX adapter: ui.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12708) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-230)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1133,7 +1133,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L12676):**
+**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L12675):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -1141,7 +1141,7 @@ ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 
 **Реализация C:** [parser.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-399)
 
-Источник: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-418) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12668) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-421) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12668) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-231)
+Источник: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-418) · [LMX adapter: ui.lm2:12667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12667) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-421) · [LMX adapter: ui.lm2:12667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12667) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-231)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1166,15 +1166,15 @@ static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L12245):**
+**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L12244):**
 
 ```lm2
 ui.terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238)
+**Реализация в заголовке:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237)
 
-Источник: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-37) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238)
+Источник: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-37) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12237)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1199,15 +1199,15 @@ static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_rect_contains`](../ui.lm2#L12290):**
+**Форма вызова [`vterm_rect_contains`](../ui.lm2#L12289):**
 
 ```lm2
 ui.terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
-**Реализация в заголовке:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282)
+**Реализация в заголовке:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281)
 
-Источник: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-50) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282)
+Источник: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-50) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12281)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1231,15 +1231,15 @@ static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_rect_move`](../ui.lm2#L12380):**
+**Форма вызова [`vterm_rect_move`](../ui.lm2#L12379):**
 
 ```lm2
 ui.terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
-**Реализация в заголовке:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372)
+**Реализация в заголовке:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371)
 
-Источник: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-57) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372)
+Источник: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-57) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12371)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1262,7 +1262,7 @@ void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L12770):**
+**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L12769):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -1270,7 +1270,7 @@ ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 
 **Реализация C:** [screen.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1155)
 
-Источник: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-602) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12763) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-606) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12763)
+Источник: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-602) · [LMX adapter: ui.lm2:12762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12762) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-606) · [LMX adapter: ui.lm2:12762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12762)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1293,7 +1293,7 @@ void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L12403):**
+**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L12402):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -1301,7 +1301,7 @@ ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 
 **Реализация C:** [screen.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1043)
 
-Источник: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-556) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12396) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-559) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12396)
+Источник: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-556) · [LMX adapter: ui.lm2:12395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12395) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-559) · [LMX adapter: ui.lm2:12395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12395)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1322,7 +1322,7 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L12424):**
+**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L12423):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -1330,7 +1330,7 @@ ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 
 **Реализация C:** [screen.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1032)
 
-Источник: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-554) · [LMX adapter: ui.lm2:12418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12418)
+Источник: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-554) · [LMX adapter: ui.lm2:12417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12417)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1350,7 +1350,7 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L12980):**
+**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L12979):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1358,7 +1358,7 @@ ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 **Реализация C:** [screen.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1074)
 
-Источник: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-570) · [LMX adapter: ui.lm2:12976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12976)
+Источник: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-570) · [LMX adapter: ui.lm2:12975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12975)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1383,7 +1383,7 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L12786):**
+**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L12785):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -1391,7 +1391,7 @@ ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent inp
 
 **Реализация C:** [screen.c:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1127)
 
-Источник: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-596) · [LMX adapter: ui.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12775)
+Источник: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-596) · [LMX adapter: ui.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12774)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1413,7 +1413,7 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L12967):**
+**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L12966):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -1421,7 +1421,7 @@ ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 **Реализация C:** [screen.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1059)
 
-Источник: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-549) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12962)
+Источник: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-549) · [LMX adapter: ui.lm2:12961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12961)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1447,7 +1447,7 @@ int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L12758):**
+**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L12757):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1455,7 +1455,7 @@ ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 **Реализация C:** [screen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-971)
 
-Источник: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-598) · [LMX adapter: ui.lm2:12748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12748)
+Источник: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-598) · [LMX adapter: ui.lm2:12747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12747)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1482,7 +1482,7 @@ size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L12819):**
+**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L12818):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1490,7 +1490,7 @@ ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 **Реализация C:** [screen.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-960)
 
-Источник: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-575) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12807) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-576) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12807)
+Источник: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-575) · [LMX adapter: ui.lm2:12806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12806) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-576) · [LMX adapter: ui.lm2:12806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12806)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1515,7 +1515,7 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L12802):**
+**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L12801):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1523,7 +1523,7 @@ ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len inpu
 
 **Реализация C:** [screen.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-965)
 
-Источник: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-577) · [LMX adapter: ui.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12791)
+Источник: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-577) · [LMX adapter: ui.lm2:12790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12790)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1545,7 +1545,7 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L12972):**
+**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L12971):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -1553,7 +1553,7 @@ ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 **Реализация C:** [screen.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1069)
 
-Источник: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-552) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12962)
+Источник: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-552) · [LMX adapter: ui.lm2:12961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12961)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1576,7 +1576,7 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L12743):**
+**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L12742):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -1584,7 +1584,7 @@ ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 
 **Реализация C:** [screen.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1009)
 
-Источник: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-600) · [LMX adapter: ui.lm2:12736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12736)
+Источник: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-600) · [LMX adapter: ui.lm2:12735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12735)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1605,7 +1605,7 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_reset`](../ui.lm2#L12413):**
+**Форма вызова [`vterm_screen_reset`](../ui.lm2#L12412):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -1613,7 +1613,7 @@ ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 
 **Реализация C:** [screen.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-902)
 
-Источник: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-573) · [LMX adapter: ui.lm2:12407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12407)
+Источник: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-573) · [LMX adapter: ui.lm2:12406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12406)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1635,7 +1635,7 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L12451):**
+**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L12450):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -1643,7 +1643,7 @@ ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks inp
 
 **Реализация C:** [screen.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1053)
 
-Источник: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-548) · [LMX adapter: ui.lm2:12442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12442)
+Источник: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-548) · [LMX adapter: ui.lm2:12441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12441)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1664,7 +1664,7 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L12391):**
+**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L12390):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -1672,7 +1672,7 @@ ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 
 **Реализация C:** [screen.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1091)
 
-Источник: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-571) · [LMX adapter: ui.lm2:12385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12385)
+Источник: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-571) · [LMX adapter: ui.lm2:12384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12384)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1696,7 +1696,7 @@ void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L12437):**
+**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L12436):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -1704,7 +1704,7 @@ ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 
 **Реализация C:** [screen.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1172)
 
-Источник: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-608) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12429) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-612) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12429)
+Источник: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-608) · [LMX adapter: ui.lm2:12428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12428) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-612) · [LMX adapter: ui.lm2:12428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12428)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1726,7 +1726,7 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12465):**
+**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12464):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -1734,7 +1734,7 @@ ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_
 
 **Реализация C:** [screen.c:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1064)
 
-Источник: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-551) · [LMX adapter: ui.lm2:12456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12456)
+Источник: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-551) · [LMX adapter: ui.lm2:12455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12455)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1759,7 +1759,7 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L12325):**
+**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L12324):**
 
 ```lm2
 ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1767,7 +1767,7 @@ ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 
 **Реализация C:** [vterm.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-305)
 
-Источник: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-621) · [LMX adapter: ui.lm2:12310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12310)
+Источник: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-621) · [LMX adapter: ui.lm2:12309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12309)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1789,7 +1789,7 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_set_size`](../ui.lm2#L12634):**
+**Форма вызова [`vterm_set_size`](../ui.lm2#L12633):**
 
 ```lm2
 ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -1797,7 +1797,7 @@ ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 
 **Реализация C:** [vterm.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-116)
 
-Источник: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-348) · [LMX adapter: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12627)
+Источник: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-348) · [LMX adapter: ui.lm2:12626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12626)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1838,7 +1838,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_set_utf8`](../ui.lm2#L12622):**
+**Форма вызова [`vterm_set_utf8`](../ui.lm2#L12621):**
 
 ```lm2
 ui.terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1859,7 +1859,7 @@ if: settingsChanged
 
 **Реализация C:** [vterm.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-133)
 
-Источник: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-351) · [LMX adapter: ui.lm2:12616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12616) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-229)
+Источник: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-351) · [LMX adapter: ui.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12615) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-229)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1882,7 +1882,7 @@ void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L12874):**
+**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L12873):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -1890,7 +1890,7 @@ ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 
 **Реализация C:** [pen.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-263)
 
-Источник: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-478) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12866) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-488) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12866)
+Источник: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-478) · [LMX adapter: ui.lm2:12865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12865) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-488) · [LMX adapter: ui.lm2:12865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12865)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1910,7 +1910,7 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L13003):**
+**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L13002):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1918,7 +1918,7 @@ ui.terminal\libvterm\vterm_state_focus_in(input_state)
 
 **Реализация C:** [state.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2239)
 
-Источник: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-474) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12999)
+Источник: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-474) · [LMX adapter: ui.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12998)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1938,7 +1938,7 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L13008):**
+**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L13007):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1946,7 +1946,7 @@ ui.terminal\libvterm\vterm_state_focus_out(input_state)
 
 **Реализация C:** [state.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2245)
 
-Источник: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-475) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12999)
+Источник: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-475) · [LMX adapter: ui.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12998)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1968,7 +1968,7 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L12990):**
+**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L12989):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -1976,7 +1976,7 @@ ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 **Реализация C:** [state.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2159)
 
-Источник: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-460) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12985)
+Источник: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-460) · [LMX adapter: ui.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12984)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -1997,7 +1997,7 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L12899):**
+**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L12898):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -2018,7 +2018,7 @@ if: hasItem
 
 **Реализация C:** [state.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2139)
 
-Источник: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-466) · [LMX adapter: ui.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12892)
+Источник: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-466) · [LMX adapter: ui.lm2:12891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12891)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2040,7 +2040,7 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L12887):**
+**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L12886):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -2048,7 +2048,7 @@ ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 **Реализация C:** [pen.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-231)
 
-Источник: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-467) · [LMX adapter: ui.lm2:12879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12879)
+Источник: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-467) · [LMX adapter: ui.lm2:12878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12878)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2071,7 +2071,7 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Нативный результат:** `const VTermLineInfo *`.
 
-**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L12847):**
+**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L12846):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -2079,7 +2079,7 @@ ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 **Реализация C:** [state.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2251)
 
-Источник: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-476) · [LMX adapter: ui.lm2:12839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12839)
+Источник: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-476) · [LMX adapter: ui.lm2:12838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12838)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2101,7 +2101,7 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L12861):**
+**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L12860):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -2109,7 +2109,7 @@ ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 **Реализация C:** [pen.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-237)
 
-Источник: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-468) · [LMX adapter: ui.lm2:12852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12852)
+Источник: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-468) · [LMX adapter: ui.lm2:12851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12851)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2133,7 +2133,7 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L12834):**
+**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L12833):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -2141,7 +2141,7 @@ ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 
 **Реализация C:** [pen.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-551)
 
-Источник: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-472) · [LMX adapter: ui.lm2:12824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12824)
+Источник: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-472) · [LMX adapter: ui.lm2:12823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12823)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2163,7 +2163,7 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L12995):**
+**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L12994):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -2171,7 +2171,7 @@ ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 
 **Реализация C:** [state.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2176)
 
-Источник: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-463) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12985)
+Источник: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-463) · [LMX adapter: ui.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12984)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2192,7 +2192,7 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_reset`](../ui.lm2#L12514):**
+**Форма вызова [`vterm_state_reset`](../ui.lm2#L12513):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -2200,7 +2200,7 @@ ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
 
 **Реализация C:** [state.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2072)
 
-Источник: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-465) · [LMX adapter: ui.lm2:12508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12508)
+Источник: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-465) · [LMX adapter: ui.lm2:12507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12507)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2222,7 +2222,7 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L12493):**
+**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L12492):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2230,7 +2230,7 @@ ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_fra
 
 **Реализация C:** [state.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2268)
 
-Источник: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-493) · [LMX adapter: ui.lm2:12485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12485)
+Источник: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-493) · [LMX adapter: ui.lm2:12484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12484)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2251,7 +2251,7 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L12504):**
+**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L12503):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2259,7 +2259,7 @@ ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 
 **Реализация C:** [pen.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-271)
 
-Источник: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-471) · [LMX adapter: ui.lm2:12498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12498)
+Источник: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-471) · [LMX adapter: ui.lm2:12497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12497)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2281,7 +2281,7 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L12570):**
+**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L12569):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2289,7 +2289,7 @@ ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 
 **Реализация C:** [state.c:2144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2144)
 
-Источник: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-459) · [LMX adapter: ui.lm2:12561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12561)
+Источник: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-459) · [LMX adapter: ui.lm2:12560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12560)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2311,7 +2311,7 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L12539):**
+**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L12538):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -2319,7 +2319,7 @@ ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 
 **Реализация C:** [pen.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-242)
 
-Источник: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-469) · [LMX adapter: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12532)
+Источник: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-469) · [LMX adapter: ui.lm2:12531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12531)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2341,7 +2341,7 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L12527):**
+**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L12526):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -2349,7 +2349,7 @@ ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 
 **Реализация C:** [pen.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-257)
 
-Источник: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-470) · [LMX adapter: ui.lm2:12519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12519)
+Источник: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-470) · [LMX adapter: ui.lm2:12518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12518)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2373,7 +2373,7 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L12556):**
+**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L12555):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2381,7 +2381,7 @@ ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callb
 
 **Реализация C:** [state.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2256)
 
-Источник: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-490) · [LMX adapter: ui.lm2:12544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12544)
+Источник: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-490) · [LMX adapter: ui.lm2:12543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12543)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2405,7 +2405,7 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L12480):**
+**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L12479):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2413,7 +2413,7 @@ ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 
 **Реализация C:** [state.c:2181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2181)
 
-Источник: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-473) · [LMX adapter: ui.lm2:12470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12470)
+Источник: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-473) · [LMX adapter: ui.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12469)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
@@ -2435,7 +2435,7 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L12584):**
+**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L12583):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
@@ -2443,6 +2443,6 @@ ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fa
 
 **Реализация C:** [state.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2164)
 
-Источник: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-462) · [LMX adapter: ui.lm2:12575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12575)
+Источник: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-462) · [LMX adapter: ui.lm2:12574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12574)
 
 [По теме: Как terminal и command-line interface ведут диалог с программой](../../../../html/read.html?doc=html/reading/terminal.ru.md&lang=ru)

@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24209) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20878) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21515) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24208) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20877) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21514) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
 
 <a id="adapter-examples"></a>
 <a id="примеры-адаптеров-на-lmx"></a>
@@ -56,11 +56,11 @@
 | `nargs`, `args`, `nrows`, `res` | Аргументы запроса и места для результата: число изменённых строк, объект результата или плоская таблица SQLite с размерами. |
 | `prepFlags`, `callback`, `errmsg`, `pContext`, `xDestructor`, `label`, `random` | Флаги подготовки, обработчик строк и его состояние; errmsg получает текст ошибки. Label именует подготовленный запрос APR, random выбирает способ доступа к строкам. |
 
-- [`db.sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23378)
+- [`db.sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23377)
 
   PQcancelReset
 
-  **Форма вызова [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23378):**
+  **Форма вызова [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23377):**
 
   ```lm2
   db.sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -75,7 +75,7 @@
 
   **Реализация C:** [fe-cancel.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-337)
 
-  Источник: [fe-cancel.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [LMX adapter: db.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23367)
+  Источник: [fe-cancel.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [LMX adapter: db.lm2:23366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_607ebb38b6676160).
 
@@ -83,11 +83,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22355)
+- [`db.sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22354)
 
   Закрыть подготовленные заявления и порталы
 
-  **Форма вызова [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22355):**
+  **Форма вызова [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22354):**
 
   ```lm2
   db.sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -105,7 +105,7 @@
 
   **Реализация C:** [fe-exec.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2538)
 
-  Источник: [fe-exec.c:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [LMX adapter: db.lm2:22347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
+  Источник: [fe-exec.c:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [LMX adapter: db.lm2:22346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7fb238ddd3fa4ec1).
 
@@ -113,11 +113,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22362)
+- [`db.sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22361)
 
   Описать подготовленные заявления и порталы
 
-  **Форма вызова [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22362):**
+  **Форма вызова [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22361):**
 
   ```lm2
   db.sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -136,7 +136,7 @@
 
   **Реализация C:** [fe-exec.c:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2472)
 
-  Источник: [fe-exec.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [LMX adapter: db.lm2:22347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
+  Источник: [fe-exec.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [LMX adapter: db.lm2:22346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3017c31eab3c2758).
 
@@ -144,7 +144,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22322)
+- [`db.sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22321)
 
   Простой синхронный запрос
 
@@ -168,7 +168,7 @@
 
   Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Форма вызова [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22322):**
+  **Форма вызова [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22321):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -187,7 +187,7 @@
 
   **Реализация C:** [fe-exec.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2279)
 
-  Источник: [fe-exec.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [LMX adapter: db.lm2:22314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22314)
+  Источник: [fe-exec.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [LMX adapter: db.lm2:22313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d8646e2ff435cf8c).
 
@@ -195,11 +195,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22539)
+- [`db.sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22538)
 
   PQexecPrepared Как и PQexec, но выполняет заранее подготовленный оператор, используя расширенный протокол запросов, чтобы мы могли передавать parameter.
 
-  **Форма вызова [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22539):**
+  **Форма вызова [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22538):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -207,7 +207,7 @@
 
   **Реализация C:** [fe-exec.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2340)
 
-  Источник: [fe-exec.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [LMX adapter: db.lm2:22519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22519)
+  Источник: [fe-exec.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [LMX adapter: db.lm2:22518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_bb1789318fb9f97d).
 
@@ -215,11 +215,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22467)
+- [`db.sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22466)
 
   PQprepare Создает подготовленный оператор, отправляя сообщение синтаксического анализа.
 
-  **Форма вызова [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22467):**
+  **Форма вызова [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22466):**
 
   ```lm2
   db.sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -236,7 +236,7 @@
 
   **Реализация C:** [fe-exec.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2323)
 
-  Источник: [fe-exec.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [LMX adapter: db.lm2:22453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22453)
+  Источник: [fe-exec.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [LMX adapter: db.lm2:22452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22452)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_bc7928d0325a346f).
 
@@ -244,13 +244,13 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22335)
+- [`db.sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22334)
 
   PQsendClosePrepared Отправьте команду Close Statement, но не ждите ее завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22335):**
+  **Форма вызова [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22334):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -258,7 +258,7 @@
 
   **Реализация C:** [fe-exec.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2573)
 
-  Источник: [fe-exec.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [LMX adapter: db.lm2:22326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
+  Источник: [fe-exec.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [LMX adapter: db.lm2:22325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_18d98ab5b962c8d6).
 
@@ -266,13 +266,13 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22343)
+- [`db.sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22342)
 
   PQsendDescribePrepared Отправьте команду описания оператора, но не ждите ее завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22343):**
+  **Форма вызова [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22342):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -280,7 +280,7 @@
 
   **Реализация C:** [fe-exec.c:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2508)
 
-  Источник: [fe-exec.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [LMX adapter: db.lm2:22326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
+  Источник: [fe-exec.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [LMX adapter: db.lm2:22325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_45aaef07403f834e).
 
@@ -288,13 +288,13 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22449)
+- [`db.sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22448)
 
   PQsendPrepare Отправьте сообщение синтаксического анализа, но не ждите его завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22449):**
+  **Форма вызова [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22448):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -302,7 +302,7 @@
 
   **Реализация C:** [fe-exec.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1553)
 
-  Источник: [fe-exec.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [LMX adapter: db.lm2:22434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22434)
+  Источник: [fe-exec.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [LMX adapter: db.lm2:22433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f7b62e287666405b).
 
@@ -310,7 +310,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22310)
+- [`db.sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22309)
 
   Интерфейс для множественных результатов или асинхронных запросов
 
@@ -318,7 +318,7 @@
 
   PQsendQueryContinue — это неэкспортируемая версия, которая ведет себя идентично, за исключением того, что она не сбрасывает conn->errorMessage.
 
-  **Форма вызова [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22310):**
+  **Форма вызова [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22309):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -346,7 +346,7 @@
 
   **Реализация C:** [fe-exec.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1433)
 
-  Источник: [fe-exec.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [LMX adapter: db.lm2:22300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22300)
+  Источник: [fe-exec.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [LMX adapter: db.lm2:22299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_21d3c3e6b8fb80da).
 
@@ -354,11 +354,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22515)
+- [`db.sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22514)
 
   PQsendQueryPrepared Как и PQsendQuery, но выполняет заранее подготовленный оператор, используя расширенный протокол запроса, чтобы мы могли передавать parameter.
 
-  **Форма вызова [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22515):**
+  **Форма вызова [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22514):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -366,7 +366,7 @@
 
   **Реализация C:** [fe-exec.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1650)
 
-  Источник: [fe-exec.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [LMX adapter: db.lm2:22495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22495)
+  Источник: [fe-exec.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [LMX adapter: db.lm2:22494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_58f09a7b71f4a2ea).
 
@@ -374,13 +374,13 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21306)
+- [`db.sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21305)
 
   apr_dbd_pquery: запрос с использованием подготовленного оператора + аргументы
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21306):**
+  **Форма вызова [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21305):**
 
   ```lm2
   db.sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -388,7 +388,7 @@
 
   **Реализация C:** [apr_dbd.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-478)
 
-  Источник: [apr_dbd.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [LMX adapter: db.lm2:21287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21287) · [apr_dbd.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [LMX adapter: db.lm2:21287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21287)
+  Источник: [apr_dbd.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [LMX adapter: db.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21286) · [apr_dbd.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [LMX adapter: db.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4306b2ba5257e0f7).
 
@@ -396,13 +396,13 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db.sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21282)
+- [`db.sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21281)
 
   apr_dbd_prepare: подготовить заявление
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21282):**
+  **Форма вызова [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21281):**
 
   ```lm2
   db.sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -427,7 +427,7 @@
 
   **Реализация C:** [apr_dbd.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-367)
 
-  Источник: [apr_dbd.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [LMX adapter: db.lm2:21265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21265) · [apr_dbd.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [LMX adapter: db.lm2:21265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21265)
+  Источник: [apr_dbd.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [LMX adapter: db.lm2:21264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21264) · [apr_dbd.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [LMX adapter: db.lm2:21264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ca87bd9112208903).
 
@@ -435,13 +435,13 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db.sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21418)
+- [`db.sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21417)
 
   apr_dbd_pselect: выберите с помощью подготовленного оператора + аргументы
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21418):**
+  **Форма вызова [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21417):**
 
   ```lm2
   db.sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -449,7 +449,7 @@
 
   **Реализация C:** [apr_dbd.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-487)
 
-  Источник: [apr_dbd.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [LMX adapter: db.lm2:21398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21398) · [apr_dbd.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [LMX adapter: db.lm2:21398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21398)
+  Источник: [apr_dbd.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [LMX adapter: db.lm2:21397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21397) · [apr_dbd.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [LMX adapter: db.lm2:21397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21397)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_301b14438ea34b9d).
 
@@ -457,13 +457,13 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db.sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21120)
+- [`db.sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21119)
 
   apr_dbd_query: выполнить запрос SQL, который не возвращает набор результатов.
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21120):**
+  **Форма вызова [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21119):**
 
   ```lm2
   db.sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -471,7 +471,7 @@
 
   **Реализация C:** [apr_dbd.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-307)
 
-  Источник: [apr_dbd.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [LMX adapter: db.lm2:21107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21107) · [apr_dbd.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [LMX adapter: db.lm2:21107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21107)
+  Источник: [apr_dbd.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [LMX adapter: db.lm2:21106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21106) · [apr_dbd.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [LMX adapter: db.lm2:21106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2dfcaea9b96b059f).
 
@@ -479,11 +479,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db.sql\exec`](../../docs/core_catalog/bindings/db.lm2#L25844)
+- [`db.sql\exec`](../../docs/core_catalog/bindings/db.lm2#L25843)
 
   интерфейс одноэтапного выполнения запроса
 
-  **Форма вызова [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L25844):**
+  **Форма вызова [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L25843):**
 
   ```lm2
   db.sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
@@ -517,7 +517,7 @@
 
   **Реализация C:** [sqlite3.c:142838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-142838)
 
-  Источник: [sqlite3.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-366) · [LMX adapter: db.lm2:25827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25827) · [sqlite3.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-430) · [LMX adapter: db.lm2:25827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25827)
+  Источник: [sqlite3.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-366) · [LMX adapter: db.lm2:25826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25826) · [sqlite3.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-430) · [LMX adapter: db.lm2:25826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d4598a6a337d4a98).
 
@@ -525,11 +525,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29011)
+- [`db.sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29010)
 
   Уничтожить object подготовленного оператора
 
-  **Форма вызова [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29011):**
+  **Форма вызова [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29010):**
 
   ```lm2
   db.sql\sqlite3\finalize(input_pStmt)
@@ -560,7 +560,7 @@
 
   **Реализация C:** [sqlite3.c:93349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93349)
 
-  Источник: [sqlite3.c:93340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93340) · [sqlite3.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5640) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28982)
+  Источник: [sqlite3.c:93340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93340) · [sqlite3.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5640) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8067b64f25a36e2b).
 
@@ -568,11 +568,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26800)
+- [`db.sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26799)
 
   найти следующий подготовленный оператор
 
-  **Форма вызова [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26800):**
+  **Форма вызова [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26799):**
 
   ```lm2
   db.sql\sqlite3\next_stmt(input_pDb input_pStmt)
@@ -596,7 +596,7 @@
 
   **Реализация C:** [sqlite3.c:95438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95438)
 
-  Источник: [sqlite3.c:95432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95432) · [sqlite3.h:7148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7148) · [LMX adapter: db.lm2:26787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26787)
+  Источник: [sqlite3.c:95432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95432) · [sqlite3.h:7148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7148) · [LMX adapter: db.lm2:26786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c7cbab6993113a77).
 
@@ -604,11 +604,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25584)
+- [`db.sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25583)
 
   Компиляция operator SQL
 
-  **Форма вызова [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L25584):**
+  **Форма вызова [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L25583):**
 
   ```lm2
   db.sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -655,7 +655,7 @@
 
   **Реализация C:** [sqlite3.c:149376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149376)
 
-  Источник: [sqlite3.h:4537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4537) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25567) · [sqlite3.h:4644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4644) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25567)
+  Источник: [sqlite3.h:4537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4537) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25566) · [sqlite3.h:4644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4644) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c53574f474aa4a74).
 
@@ -663,9 +663,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L25951)
+- [`db.sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L25950)
 
-  **Форма вызова [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L25951):**
+  **Форма вызова [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L25950):**
 
   ```lm2
   db.sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -673,7 +673,7 @@
 
   **Реализация C:** [sqlite3.c:149504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149504)
 
-  Источник: [sqlite3.h:4666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4666) · [LMX adapter: db.lm2:25938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25938) · [sqlite3.c:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4988)
+  Источник: [sqlite3.h:4666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4666) · [LMX adapter: db.lm2:25937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25937) · [sqlite3.c:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_82c2148ebd0bdb9f).
 
@@ -681,9 +681,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25960)
+- [`db.sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25959)
 
-  **Форма вызова [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25960):**
+  **Форма вызова [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25959):**
 
   ```lm2
   db.sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -691,7 +691,7 @@
 
   **Реализация C:** [sqlite3.c:149516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149516)
 
-  Источник: [sqlite3.h:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4673) · [LMX adapter: db.lm2:25938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25938) · [sqlite3.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4995)
+  Источник: [sqlite3.h:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4673) · [LMX adapter: db.lm2:25937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25937) · [sqlite3.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a0f38d1799dc3709).
 
@@ -699,9 +699,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25980)
+- [`db.sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25979)
 
-  **Форма вызова [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25980):**
+  **Форма вызова [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25979):**
 
   ```lm2
   db.sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -709,7 +709,7 @@
 
   **Реализация C:** [sqlite3.c:149528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149528)
 
-  Источник: [sqlite3.h:4680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4680) · [LMX adapter: db.lm2:25965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25965) · [sqlite3.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5002)
+  Источник: [sqlite3.h:4680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4680) · [LMX adapter: db.lm2:25964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25964) · [sqlite3.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_504403d036672ca8).
 
@@ -717,9 +717,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25593)
+- [`db.sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25592)
 
-  **Форма вызова [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25593):**
+  **Форма вызова [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25592):**
 
   ```lm2
   db.sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -727,7 +727,7 @@
 
   **Реализация C:** [sqlite3.c:149388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149388)
 
-  Источник: [sqlite3.h:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4651) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25567) · [sqlite3.c:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4973)
+  Источник: [sqlite3.h:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4651) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25566) · [sqlite3.c:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_21c8419b9f214b37).
 
@@ -735,9 +735,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25613)
+- [`db.sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25612)
 
-  **Форма вызова [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25613):**
+  **Форма вызова [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25612):**
 
   ```lm2
   db.sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -745,7 +745,7 @@
 
   **Реализация C:** [sqlite3.c:149406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149406)
 
-  Источник: [sqlite3.h:4658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4658) · [LMX adapter: db.lm2:25598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25598) · [sqlite3.c:4980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4980)
+  Источник: [sqlite3.h:4658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4658) · [LMX adapter: db.lm2:25597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25597) · [sqlite3.c:4980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4980)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_807b9b2c6ae18481).
 
@@ -753,11 +753,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29021)
+- [`db.sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29020)
 
   Сброс object подготовленного оператора
 
-  **Форма вызова [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29021):**
+  **Форма вызова [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29020):**
 
   ```lm2
   db.sql\sqlite3\reset(input_pStmt)
@@ -791,7 +791,7 @@
 
   **Реализация C:** [sqlite3.c:93378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93378)
 
-  Источник: [sqlite3.c:93370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93370) · [sqlite3.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5668) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28982)
+  Источник: [sqlite3.c:93370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93370) · [sqlite3.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5668) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6a126a5f3df0195c).
 
@@ -799,11 +799,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25884)
+- [`db.sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25883)
 
   * Зарегистрируйте callback геометрии 2-го поколения с именем zScore, который можно * использовать как часть запроса геометрии R-Tree следующим образом: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zQueryFunc(... params ...)
 
-  **Форма вызова [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25884):**
+  **Форма вызова [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25883):**
 
   ```lm2
   db.sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
@@ -811,7 +811,7 @@
 
   **Реализация C:** [sqlite3.c:226051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226051)
 
-  Источник: [sqlite3.h:11529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11529) · [LMX adapter: db.lm2:25869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25869) · [sqlite3.h:11535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11535) · [LMX adapter: db.lm2:25869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25869)
+  Источник: [sqlite3.h:11529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11529) · [LMX adapter: db.lm2:25868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25868) · [sqlite3.h:11535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11535) · [LMX adapter: db.lm2:25868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25868)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_89cd9c108036fa3e).
 
@@ -819,11 +819,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\step`](../../docs/core_catalog/bindings/db.lm2#L28921)
+- [`db.sql\step`](../../docs/core_catalog/bindings/db.lm2#L28920)
 
   Оценка оператора SQL
 
-  **Форма вызова [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L28921):**
+  **Форма вызова [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L28920):**
 
   ```lm2
   db.sql\sqlite3\step(input_arg1)
@@ -866,7 +866,7 @@
 
   **Реализация C:** [sqlite3.c:94224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94224)
 
-  Источник: [sqlite3.c:94219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94219) · [sqlite3.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5279) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28882)
+  Источник: [sqlite3.c:94219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94219) · [sqlite3.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5279) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a529e58f3c6fcc32).
 
@@ -874,11 +874,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28931)
+- [`db.sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28930)
 
   определить, был ли сброшен подготовленный оператор
 
-  **Форма вызова [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28931):**
+  **Форма вызова [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28930):**
 
   ```lm2
   db.sql\sqlite3\stmt_busy(input_arg1)
@@ -899,7 +899,7 @@
 
   **Реализация C:** [sqlite3.c:95427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95427)
 
-  Источник: [sqlite3.c:95424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95424) · [sqlite3.h:4832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4832) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28882)
+  Источник: [sqlite3.c:95424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95424) · [sqlite3.h:4832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4832) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5dff6ca0edcdafbe).
 
@@ -907,11 +907,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27533)
+- [`db.sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27532)
 
   изменение настройки EXPLAIN для подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27533):**
+  **Форма вызова [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27532):**
 
   ```lm2
   db.sql\sqlite3\stmt_explain(input_pStmt input_eMode)
@@ -938,7 +938,7 @@
 
   **Реализация C:** [sqlite3.c:95391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95391)
 
-  Источник: [sqlite3.c:95388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95388) · [sqlite3.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4797) · [LMX adapter: db.lm2:27521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27521)
+  Источник: [sqlite3.c:95388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95388) · [sqlite3.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4797) · [LMX adapter: db.lm2:27520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_51056f5c6cb36146).
 
@@ -946,11 +946,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29031)
+- [`db.sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29030)
 
   Запрос настройки EXPLAIN для подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29031):**
+  **Форма вызова [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29030):**
 
   ```lm2
   db.sql\sqlite3\stmt_isexplain(input_pStmt)
@@ -970,7 +970,7 @@
 
   **Реализация C:** [sqlite3.c:95384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95384)
 
-  Источник: [sqlite3.c:95380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95380) · [sqlite3.h:4785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4785) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28982)
+  Источник: [sqlite3.c:95380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95380) · [sqlite3.h:4785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4785) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e478cab2baf1cc8c).
 
@@ -978,11 +978,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29041)
+- [`db.sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29040)
 
   Определить, записывает ли оператор SQL базу данных.
 
-  **Форма вызова [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29041):**
+  **Форма вызова [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29040):**
 
   ```lm2
   db.sql\sqlite3\stmt_readonly(input_pStmt)
@@ -1016,7 +1016,7 @@
 
   **Реализация C:** [sqlite3.c:95376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95376)
 
-  Источник: [sqlite3.c:95372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95372) · [sqlite3.h:4736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4736) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28982)
+  Источник: [sqlite3.c:95372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95372) · [sqlite3.h:4736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4736) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c1ea8e4fa8c2fa9e).
 
@@ -1024,11 +1024,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27733)
+- [`db.sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27732)
 
   Статус сканирования подготовленных операторов
 
-  **Форма вызова [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27733):**
+  **Форма вызова [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27732):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
@@ -1055,7 +1055,7 @@
 
   **Реализация C:** [sqlite3.c:95969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95969)
 
-  Источник: [sqlite3.h:10788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10788) · [LMX adapter: db.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27719) · [sqlite3.h:10826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10826) · [LMX adapter: db.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27719)
+  Источник: [sqlite3.h:10788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10788) · [LMX adapter: db.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27718) · [sqlite3.h:10826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10826) · [LMX adapter: db.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c112a505449d3779).
 
@@ -1063,11 +1063,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28957)
+- [`db.sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28956)
 
   нулевые счетчики состояния сканирования.
 
-  **Форма вызова [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28957):**
+  **Форма вызова [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28956):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus_reset(input_arg1)
@@ -1088,7 +1088,7 @@
 
   **Реализация C:** [sqlite3.c:95981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95981)
 
-  Источник: [sqlite3.c:95978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95978) · [sqlite3.h:10846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10846) · [LMX adapter: db.lm2:28949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28949)
+  Источник: [sqlite3.c:95978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95978) · [sqlite3.h:10846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10846) · [LMX adapter: db.lm2:28948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28948)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_be9efe1182b5deca).
 
@@ -1096,9 +1096,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27714)
+- [`db.sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27713)
 
-  **Форма вызова [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27714):**
+  **Форма вызова [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27713):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
@@ -1106,7 +1106,7 @@
 
   **Реализация C:** [sqlite3.c:95815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95815)
 
-  Источник: [sqlite3.h:10832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10832) · [LMX adapter: db.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27703) · [sqlite3.c:11157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11157)
+  Источник: [sqlite3.h:10832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10832) · [LMX adapter: db.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27702) · [sqlite3.c:11157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_13d40be35b8d9e79).
 
@@ -1114,11 +1114,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27698)
+- [`db.sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27697)
 
   Статус подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27698):**
+  **Форма вызова [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27697):**
 
   ```lm2
   db.sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
@@ -1141,7 +1141,7 @@
 
   **Реализация C:** [sqlite3.c:95459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95459)
 
-  Источник: [sqlite3.c:95456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95456) · [sqlite3.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9300) · [LMX adapter: db.lm2:27685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27685)
+  Источник: [sqlite3.c:95456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95456) · [sqlite3.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9300) · [LMX adapter: db.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_07fee3bab546c83b).
 
@@ -1149,9 +1149,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29107)
+- [`db.sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29106)
 
-  **Форма вызова [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29107):**
+  **Форма вызова [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29106):**
 
   ```lm2
   db.sql\sqlite3\str_reset(input_arg1)
@@ -1159,7 +1159,7 @@
 
   **Реализация C:** [sqlite3.c:34134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34134)
 
-  Источник: [sqlite3.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8971) · [LMX adapter: db.lm2:29097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29097)
+  Источник: [sqlite3.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8971) · [LMX adapter: db.lm2:29096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cde1da168cb4febf).
 
@@ -1181,11 +1181,11 @@
 | `pStmt`, `i`, `aData`, `nData`, `mFlags`, `xDel`, `paramName`, `param_num` | Имя или индекс выбирает привязываемый параметр; aData/nData задают данные и размер, а callback освобождения определяет время жизни переданной памяти. |
 | `from`, `from_length`, `to`, `to_length`, `str`, `len`, `string`, `retbuflen` | Исходная строка и её длина для экранирования, выходной буфер или полученная строка с длиной. Error сообщает ошибку экранирования. |
 
-- [`db.sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21930)
+- [`db.sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21929)
 
   PQconnectStartParams
 
-  **Форма вызова [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21930):**
+  **Форма вызова [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21929):**
 
   ```lm2
   db.sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -1206,7 +1206,7 @@
 
   **Реализация C:** [fe-connect.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-867)
 
-  Источник: [fe-connect.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [LMX adapter: db.lm2:21921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
+  Источник: [fe-connect.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [LMX adapter: db.lm2:21920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4b1e62b8ab47b6d0).
 
@@ -1214,11 +1214,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21938)
+- [`db.sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21937)
 
   PQconnectdbParams
 
-  **Форма вызова [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21938):**
+  **Форма вызова [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21937):**
 
   ```lm2
   db.sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -1246,7 +1246,7 @@
 
   **Реализация C:** [fe-connect.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-765)
 
-  Источник: [fe-connect.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [LMX adapter: db.lm2:21921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
+  Источник: [fe-connect.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [LMX adapter: db.lm2:21920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c898e74dc9435a92).
 
@@ -1254,9 +1254,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22008)
+- [`db.sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22007)
 
-  **Форма вызова [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22008):**
+  **Форма вызова [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22007):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -1264,7 +1264,7 @@
 
   **Реализация C:** [fe-exec.c:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4606)
 
-  Источник: [libpq-fe.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [LMX adapter: db.lm2:21999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21999)
+  Источник: [libpq-fe.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [LMX adapter: db.lm2:21998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4801a5bb6dee5f76).
 
@@ -1272,9 +1272,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22629)
+- [`db.sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22628)
 
-  **Форма вызова [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22629):**
+  **Форма вызова [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22628):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -1282,7 +1282,7 @@
 
   **Реализация C:** [fe-exec.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4590)
 
-  Источник: [libpq-fe.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [LMX adapter: db.lm2:22618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22618)
+  Источник: [libpq-fe.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [LMX adapter: db.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2dcf6f0593c42d6d).
 
@@ -1290,9 +1290,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22606)
+- [`db.sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22605)
 
-  **Форма вызова [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22606):**
+  **Форма вызова [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22605):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -1300,7 +1300,7 @@
 
   **Реализация C:** [fe-exec.c:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4419)
 
-  Источник: [libpq-fe.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [LMX adapter: db.lm2:22597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
+  Источник: [libpq-fe.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [LMX adapter: db.lm2:22596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fb072368b8ed0801).
 
@@ -1308,9 +1308,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22613)
+- [`db.sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22612)
 
-  **Форма вызова [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22613):**
+  **Форма вызова [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22612):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -1318,7 +1318,7 @@
 
   **Реализация C:** [fe-exec.c:4413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4413)
 
-  Источник: [libpq-fe.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [LMX adapter: db.lm2:22597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
+  Источник: [libpq-fe.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [LMX adapter: db.lm2:22596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_755f7e79098d9688).
 
@@ -1326,11 +1326,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23003)
+- [`db.sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23002)
 
   Эти формы устарели!
 
-  **Форма вызова [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23003):**
+  **Форма вызова [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23002):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -1338,7 +1338,7 @@
 
   **Реализация C:** [fe-exec.c:4230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4230)
 
-  Источник: [libpq-fe.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [LMX adapter: db.lm2:22993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993) · [libpq-fe.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [LMX adapter: db.lm2:22993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993)
+  Источник: [libpq-fe.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [LMX adapter: db.lm2:22992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22992) · [libpq-fe.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [LMX adapter: db.lm2:22992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_cb809d9831100d05).
 
@@ -1346,11 +1346,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22872)
+- [`db.sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22871)
 
   Заключение string в кавычки перед включением в запросы.
 
-  **Форма вызова [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22872):**
+  **Форма вызова [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22871):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -1358,7 +1358,7 @@
 
   **Реализация C:** [fe-exec.c:4208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4208)
 
-  Источник: [libpq-fe.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [LMX adapter: db.lm2:22858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858) · [libpq-fe.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [LMX adapter: db.lm2:22858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858)
+  Источник: [libpq-fe.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [LMX adapter: db.lm2:22857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22857) · [libpq-fe.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [LMX adapter: db.lm2:22857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7a104d6b4d9c65ba).
 
@@ -1366,7 +1366,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22592)
+- [`db.sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22591)
 
   PQexecParams Как и PQexec, но использует расширенный протокол запросов, чтобы мы могли передавать parameter.
 
@@ -1390,7 +1390,7 @@
 
   Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Форма вызова [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22592):**
+  **Форма вызова [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22591):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1398,7 +1398,7 @@
 
   **Реализация C:** [fe-exec.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2293)
 
-  Источник: [fe-exec.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [LMX adapter: db.lm2:22570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22570)
+  Источник: [fe-exec.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [LMX adapter: db.lm2:22569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7cca44c86807a073).
 
@@ -1406,11 +1406,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23829)
+- [`db.sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23828)
 
   PQnparams: возвращает количество входных parameter подготовленного оператора.
 
-  **Форма вызова [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23829):**
+  **Форма вызова [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23828):**
 
   ```lm2
   db.sql\postgresql_libpq\PQnparams(input_res)
@@ -1418,7 +1418,7 @@
 
   **Реализация C:** [fe-exec.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3946)
 
-  Источник: [fe-exec.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813)
+  Источник: [fe-exec.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [LMX adapter: db.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a14ba45879f8d0ca).
 
@@ -1426,9 +1426,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23044)
+- [`db.sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23043)
 
-  **Форма вызова [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23044):**
+  **Форма вызова [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23043):**
 
   ```lm2
   db.sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -1436,7 +1436,7 @@
 
   **Реализация C:** [fe-connect.c:7599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7599)
 
-  Источник: [libpq-fe.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [LMX adapter: db.lm2:23037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23037)
+  Источник: [libpq-fe.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [LMX adapter: db.lm2:23036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6a20c39eea6ac8ad).
 
@@ -1444,11 +1444,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23166)
+- [`db.sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23165)
 
   PQparamtype: возвращает type Oid указанного parameter оператора.
 
-  **Форма вызова [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23166):**
+  **Форма вызова [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23165):**
 
   ```lm2
   db.sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -1456,7 +1456,7 @@
 
   **Реализация C:** [fe-exec.c:3957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3957)
 
-  Источник: [fe-exec.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [LMX adapter: db.lm2:23158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23158)
+  Источник: [fe-exec.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [LMX adapter: db.lm2:23157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8b8b260757aca338).
 
@@ -1464,11 +1464,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21917)
+- [`db.sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21916)
 
   PQpingParams
 
-  **Форма вызова [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21917):**
+  **Форма вызова [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21916):**
 
   ```lm2
   db.sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -1483,7 +1483,7 @@
 
   **Реализация C:** [fe-connect.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-783)
 
-  Источник: [fe-connect.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [LMX adapter: db.lm2:21908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21908)
+  Источник: [fe-connect.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [LMX adapter: db.lm2:21907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f7efc3a945203fa4).
 
@@ -1491,11 +1491,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22566)
+- [`db.sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22565)
 
   PQsendQueryParams Как и PQsendQuery, но использует расширенный протокол запросов, чтобы можно было передавать parameter.
 
-  **Форма вызова [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22566):**
+  **Форма вызова [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22565):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1503,7 +1503,7 @@
 
   **Реализация C:** [fe-exec.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1509)
 
-  Источник: [fe-exec.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [LMX adapter: db.lm2:22544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22544)
+  Источник: [fe-exec.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [LMX adapter: db.lm2:22543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f666e02076d960fb).
 
@@ -1511,11 +1511,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21994)
+- [`db.sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21993)
 
   PQunescapeBytea — преобразует строковое представление байта с нулевым завершением, strtext, в двоичное, заполняя buffer. Он возвращает pointer на buffer (или NULL в случае ошибки) и размер buffer в retbuflen. pointer впоследствии может быть использован в качестве argument function PQfreemem.
 
-  **Форма вызова [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21994):**
+  **Форма вызова [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21993):**
 
   ```lm2
   db.sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -1531,7 +1531,7 @@
 
   **Реализация C:** [fe-exec.c:4631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4631)
 
-  Источник: [fe-exec.c:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [LMX adapter: db.lm2:21984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21984)
+  Источник: [fe-exec.c:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [LMX adapter: db.lm2:21983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21983)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6336daac7f012c89).
 
@@ -1539,13 +1539,13 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21168)
+- [`db.sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21167)
 
   apr_dbd_escape: экранируйте string, чтобы ее можно было безопасно использовать в запросе/выборе.
 
   **Результат:** сбежавшая, безопасная string
 
-  **Форма вызова [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21168):**
+  **Форма вызова [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21167):**
 
   ```lm2
   db.sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -1553,7 +1553,7 @@
 
   **Реализация C:** [apr_dbd.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-360)
 
-  Источник: [apr_dbd.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [LMX adapter: db.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21155) · [apr_dbd.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [LMX adapter: db.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21155)
+  Источник: [apr_dbd.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [LMX adapter: db.lm2:21154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21154) · [apr_dbd.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [LMX adapter: db.lm2:21154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_accc3489094b6d87).
 
@@ -1561,11 +1561,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db.sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27598)
+- [`db.sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27597)
 
   binding значений к подготовленным операторам
 
-  **Форма вызова [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27598):**
+  **Форма вызова [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27597):**
 
   ```lm2
   db.sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
@@ -1628,7 +1628,7 @@
 
   **Реализация C:** [sqlite3.c:95071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95071)
 
-  Источник: [sqlite3.c:95068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95068) · [sqlite3.h:4911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4911) · [LMX adapter: db.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27580)
+  Источник: [sqlite3.c:95068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95068) · [sqlite3.h:4911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4911) · [LMX adapter: db.lm2:27579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4b88e6185656bda2).
 
@@ -1636,9 +1636,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27638)
+- [`db.sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27637)
 
-  **Форма вызова [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27638):**
+  **Форма вызова [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27637):**
 
   ```lm2
   db.sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1646,7 +1646,7 @@
 
   **Реализация C:** [sqlite3.c:95083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95083)
 
-  Источник: [sqlite3.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5059) · [LMX adapter: db.lm2:27623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27623) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27623)
+  Источник: [sqlite3.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5059) · [LMX adapter: db.lm2:27622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27622) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2a6bd9ac6654fef6).
 
@@ -1654,9 +1654,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27653)
+- [`db.sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27652)
 
-  **Форма вызова [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L27653):**
+  **Форма вызова [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L27652):**
 
   ```lm2
   db.sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
@@ -1664,7 +1664,7 @@
 
   **Реализация C:** [sqlite3.c:95093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95093)
 
-  Источник: [sqlite3.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5061) · [LMX adapter: db.lm2:27643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27643) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27643)
+  Источник: [sqlite3.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5061) · [LMX adapter: db.lm2:27642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27642) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5fceffb6a8c90c8d).
 
@@ -1672,9 +1672,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27667)
+- [`db.sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27666)
 
-  **Форма вызова [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L27667):**
+  **Форма вызова [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L27666):**
 
   ```lm2
   db.sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
@@ -1682,7 +1682,7 @@
 
   **Реализация C:** [sqlite3.c:95104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95104)
 
-  Источник: [sqlite3.h:5062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5062) · [LMX adapter: db.lm2:27658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27658) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27658)
+  Источник: [sqlite3.h:5062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5062) · [LMX adapter: db.lm2:27657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27657) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_de6428445d4f8c48).
 
@@ -1710,27 +1710,27 @@
               selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
           connection :@db.sql\sqlite3\sqlite3 0
           statement :@db.sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 1, 3) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 2, 8) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\reset(statement) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 1, 2) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 2, 9) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\finalize(statement) = SqliteNative.SQLITE_OK())
+          standard.assert(db.sql\open(@databasePath[0], @connection) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\exec(connection, @createItemsSql[0], 0, 0, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 1, 3) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 2, 8) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\reset(statement) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 1, 2) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 2, 9) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\finalize(statement) = sqlite3.SQLITE_OK())
           statement := 0
-          Standard\assert(db.sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_ROW())
+          standard.assert(db.sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_ROW())
           total :int db.sql\column_int(statement, 0)
-          Standard\assert(total = 42)
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\finalize(statement) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\close(connection) = SqliteNative.SQLITE_OK())
-          Standard\assert(total = 42)
-          Standard\puts("invoice total: 42")
+          standard.assert(total = 42)
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\finalize(statement) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\close(connection) = sqlite3.SQLITE_OK())
+          standard.assert(total = 42)
+          standard.puts("invoice total: 42")
           return: 0
   ```
 
@@ -1738,9 +1738,9 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm3&lang=ru&ref=main#line-1)
 
-- [`db.sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27830)
+- [`db.sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27829)
 
-  **Форма вызова [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27830):**
+  **Форма вызова [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27829):**
 
   ```lm2
   db.sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
@@ -1748,7 +1748,7 @@
 
   **Реализация C:** [sqlite3.c:95107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95107)
 
-  Источник: [sqlite3.h:5063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5063) · [LMX adapter: db.lm2:27820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27820) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27820)
+  Источник: [sqlite3.h:5063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5063) · [LMX adapter: db.lm2:27819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27819) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3dd3e1520f137066).
 
@@ -1756,9 +1756,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27414)
+- [`db.sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27413)
 
-  **Форма вызова [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27414):**
+  **Форма вызова [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27413):**
 
   ```lm2
   db.sql\sqlite3\bind_null(input_arg1 input_arg2)
@@ -1766,7 +1766,7 @@
 
   **Реализация C:** [sqlite3.c:95149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95149)
 
-  Источник: [sqlite3.h:5064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5064) · [LMX adapter: db.lm2:27406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27406) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27406)
+  Источник: [sqlite3.h:5064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5064) · [LMX adapter: db.lm2:27405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27405) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fa82b371cd451190).
 
@@ -1774,11 +1774,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28892)
+- [`db.sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28891)
 
   Количество parameter SQL
 
-  **Форма вызова [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28892):**
+  **Форма вызова [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28891):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_count(input_arg1)
@@ -1815,7 +1815,7 @@
 
   **Реализация C:** [sqlite3.c:95284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95284)
 
-  Источник: [sqlite3.c:95280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95280) · [sqlite3.h:5074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5074) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28882)
+  Источник: [sqlite3.c:95280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95280) · [sqlite3.h:5074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5074) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_579dfd6c2576c7ba).
 
@@ -1823,11 +1823,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27285)
+- [`db.sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27284)
 
   index parameter с заданным именем
 
-  **Форма вызова [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27285):**
+  **Форма вызова [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27284):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
@@ -1846,7 +1846,7 @@
 
   **Реализация C:** [sqlite3.c:95310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95310)
 
-  Источник: [sqlite3.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5123) · [LMX adapter: db.lm2:27273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27273) · [sqlite3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5139) · [LMX adapter: db.lm2:27273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27273)
+  Источник: [sqlite3.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5123) · [LMX adapter: db.lm2:27272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27272) · [sqlite3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5139) · [LMX adapter: db.lm2:27272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_23a68b4083209536).
 
@@ -1854,11 +1854,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27329)
+- [`db.sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27328)
 
   Имя parameter хоста
 
-  **Форма вызова [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27329):**
+  **Форма вызова [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27328):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
@@ -1886,7 +1886,7 @@
 
   **Реализация C:** [sqlite3.c:95295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95295)
 
-  Источник: [sqlite3.c:95289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95289) · [sqlite3.h:5095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5095) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27318)
+  Источник: [sqlite3.c:95289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95289) · [sqlite3.h:5095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5095) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ed30168210232fa0).
 
@@ -1894,9 +1894,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27753)
+- [`db.sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27752)
 
-  **Форма вызова [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27753):**
+  **Форма вызова [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27752):**
 
   ```lm2
   db.sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1904,7 +1904,7 @@
 
   **Реализация C:** [sqlite3.c:95159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95159)
 
-  Источник: [sqlite3.h:5070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5070) · [LMX adapter: db.lm2:27738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27738) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27738)
+  Источник: [sqlite3.h:5070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5070) · [LMX adapter: db.lm2:27737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27737) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5ef09556ab33e07e).
 
@@ -1912,9 +1912,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27553)
+- [`db.sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27552)
 
-  **Форма вызова [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L27553):**
+  **Форма вызова [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L27552):**
 
   ```lm2
   db.sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1922,7 +1922,7 @@
 
   **Реализация C:** [sqlite3.c:95178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95178)
 
-  Источник: [sqlite3.h:5065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5065) · [LMX adapter: db.lm2:27538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27538) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27538)
+  Источник: [sqlite3.h:5065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5065) · [LMX adapter: db.lm2:27537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27537) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_adf86a231048feef).
 
@@ -1930,9 +1930,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27618)
+- [`db.sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27617)
 
-  **Форма вызова [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27618):**
+  **Форма вызова [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27617):**
 
   ```lm2
   db.sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1940,7 +1940,7 @@
 
   **Реализация C:** [sqlite3.c:95203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95203)
 
-  Источник: [sqlite3.h:5066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5066) · [LMX adapter: db.lm2:27603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27603) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27603)
+  Источник: [sqlite3.h:5066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5066) · [LMX adapter: db.lm2:27602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27602) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27602)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_269f6b394356755f).
 
@@ -1948,9 +1948,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27575)
+- [`db.sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27574)
 
-  **Форма вызова [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27575):**
+  **Форма вызова [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27574):**
 
   ```lm2
   db.sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
@@ -1958,7 +1958,7 @@
 
   **Реализация C:** [sqlite3.c:95187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95187)
 
-  Источник: [sqlite3.h:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5067) · [LMX adapter: db.lm2:27558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27558) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27558)
+  Источник: [sqlite3.h:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5067) · [LMX adapter: db.lm2:27557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27557) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_957927c1345f2728).
 
@@ -1966,9 +1966,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27815)
+- [`db.sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27814)
 
-  **Форма вызова [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L27815):**
+  **Форма вызова [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L27814):**
 
   ```lm2
   db.sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
@@ -1976,7 +1976,7 @@
 
   **Реализация C:** [sqlite3.c:95213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95213)
 
-  Источник: [sqlite3.h:5069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5069) · [LMX adapter: db.lm2:27804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27804) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27804)
+  Источник: [sqlite3.h:5069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5069) · [LMX adapter: db.lm2:27803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27803) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27803)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_959cec1556151451).
 
@@ -1984,9 +1984,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27681)
+- [`db.sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27680)
 
-  **Форма вызова [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27681):**
+  **Форма вызова [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27680):**
 
   ```lm2
   db.sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
@@ -1994,7 +1994,7 @@
 
   **Реализация C:** [sqlite3.c:95247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95247)
 
-  Источник: [sqlite3.h:5071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5071) · [LMX adapter: db.lm2:27671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27671) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27671)
+  Источник: [sqlite3.h:5071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5071) · [LMX adapter: db.lm2:27670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27670) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_69d4ddcff1e0cbd0).
 
@@ -2002,9 +2002,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27846)
+- [`db.sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27845)
 
-  **Форма вызова [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27846):**
+  **Форма вызова [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27845):**
 
   ```lm2
   db.sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
@@ -2012,7 +2012,7 @@
 
   **Реализация C:** [sqlite3.c:95262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95262)
 
-  Источник: [sqlite3.h:5072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5072) · [LMX adapter: db.lm2:27835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27835) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27835)
+  Источник: [sqlite3.h:5072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5072) · [LMX adapter: db.lm2:27834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27834) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [LMX adapter: db.lm2:27834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3efae8bf0a97287c).
 
@@ -2020,11 +2020,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27799)
+- [`db.sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27798)
 
   * Вызовите этот интерфейс для привязки к версии CARRAY() с одним argument. То же, что sqlite3_carray_bind_v2() с parameter * pDestroy, установленным на NULL.
 
-  **Форма вызова [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27799):**
+  **Форма вызова [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27798):**
 
   ```lm2
   db.sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
@@ -2032,7 +2032,7 @@
 
   **Реализация C:** [sqlite3.c:235033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235033)
 
-  Источник: [sqlite3.c:235028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235028) · [sqlite3.h:11413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11413) · [LMX adapter: db.lm2:27783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27783)
+  Источник: [sqlite3.c:235028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235028) · [sqlite3.h:11413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11413) · [LMX adapter: db.lm2:27782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_02e74ddf4bf8b466).
 
@@ -2040,11 +2040,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27778)
+- [`db.sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27777)
 
   привязка значений array к табличной function CARRAY
 
-  **Форма вызова [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27778):**
+  **Форма вызова [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27777):**
 
   ```lm2
   db.sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
@@ -2079,7 +2079,7 @@
 
   **Реализация C:** [sqlite3.c:234928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234928)
 
-  Источник: [sqlite3.c:234913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234913) · [sqlite3.h:11374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11374) · [LMX adapter: db.lm2:27758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27758)
+  Источник: [sqlite3.c:234913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234913) · [sqlite3.h:11374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11374) · [LMX adapter: db.lm2:27757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2e2b77e247af4594).
 
@@ -2087,11 +2087,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28901)
+- [`db.sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28900)
 
   сброс всех привязок для подготовленного оператора
 
-  **Форма вызова [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28901):**
+  **Форма вызова [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28900):**
 
   ```lm2
   db.sql\sqlite3\clear_bindings(input_arg1)
@@ -2110,7 +2110,7 @@
 
   **Реализация C:** [sqlite3.c:93399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93399)
 
-  Источник: [sqlite3.c:93396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93396) · [sqlite3.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5141) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28882)
+  Источник: [sqlite3.c:93396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93396) · [sqlite3.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5141) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_128f9e8b5fcf0c29).
 
@@ -2118,11 +2118,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28878)
+- [`db.sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28877)
 
   * Устаревший внешний интерфейс. Внутренний/основной код SQLite * должен вызывать sqlite3TransferBindings. * * Неправильно вызывать эту подпрограмму с операторами из * разных подключений к базе данных. Но поскольку это устаревший интерфейс, мы * не будем проверять это условие. * * Если два оператора содержат разное количество привязок, * возвращается SQLITE_ERROR. Ничто другое не может пойти не так, иначе возвращается * SQLITE_OK.
 
-  **Форма вызова [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28878):**
+  **Форма вызова [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28877):**
 
   ```lm2
   db.sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
@@ -2130,7 +2130,7 @@
 
   **Реализация C:** [sqlite3.c:95344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95344)
 
-  Источник: [sqlite3.c:95332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95332) · [sqlite3.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6054) · [LMX adapter: db.lm2:28866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28866)
+  Источник: [sqlite3.c:95332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95332) · [sqlite3.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6054) · [LMX adapter: db.lm2:28865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_424b9c201b1e612b).
 
@@ -2138,11 +2138,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28003)
+- [`db.sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28002)
 
   Получение значений для parameter URI
 
-  **Форма вызова [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28003):**
+  **Форма вызова [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28002):**
 
   ```lm2
   db.sql\sqlite3\uri_parameter(input_z input_zParam)
@@ -2181,7 +2181,7 @@
 
   **Реализация C:** [sqlite3.c:193297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193297)
 
-  Источник: [sqlite3.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4043) · [LMX adapter: db.lm2:27991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27991) · [sqlite3.h:4108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4108) · [LMX adapter: db.lm2:27991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27991)
+  Источник: [sqlite3.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4043) · [LMX adapter: db.lm2:27990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27990) · [sqlite3.h:4108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4108) · [LMX adapter: db.lm2:27990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e821ff11397cf67c).
 
@@ -2189,11 +2189,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29193)
+- [`db.sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29192)
 
   Возвращайте true, если значение parameter получено из sqlite3_bind().
 
-  **Форма вызова [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29193):**
+  **Форма вызова [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29192):**
 
   ```lm2
   db.sql\sqlite3\value_frombind(input_arg1)
@@ -2201,7 +2201,7 @@
 
   **Реализация C:** [sqlite3.c:93589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93589)
 
-  Источник: [sqlite3.c:93588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93588) · [sqlite3.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6199) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29164)
+  Источник: [sqlite3.c:93588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93588) · [sqlite3.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6199) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_88f79c8c3ec89077).
 
@@ -2220,11 +2220,11 @@
 | `fd`, `lobjId`, `filename`, `mode` | Идентификатор большого объекта PostgreSQL и дескриптор после lo_open; mode задаёт доступ, filename — файл импорта или экспорта. |
 | `len`, `buf`, `offset`, `whence`, `buffer`, `nbytes`, `errormsg` | Данные и размер порции для lo/COPY; offset и whence задают перемещение. При завершении COPY errormsg передаёт серверу причину прекращения передачи. |
 
-- [`db.sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22482)
+- [`db.sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22481)
 
   Подпрограммы для копирования/вывода
 
-  **Форма вызова [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22482):**
+  **Форма вызова [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22481):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -2241,7 +2241,7 @@
 
   **Реализация C:** [fe-exec.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2712)
 
-  Источник: [fe-exec.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [LMX adapter: db.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472)
+  Источник: [fe-exec.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [LMX adapter: db.lm2:22471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_dc07b41fde6a582f).
 
@@ -2249,11 +2249,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22244)
+- [`db.sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22243)
 
   PQputCopyEnd — отправить индикацию EOF на серверную часть во время COPY IN.
 
-  **Форма вызова [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22244):**
+  **Форма вызова [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22243):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -2270,7 +2270,7 @@
 
   **Реализация C:** [fe-exec.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2766)
 
-  Источник: [fe-exec.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [LMX adapter: db.lm2:22236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22236)
+  Источник: [fe-exec.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [LMX adapter: db.lm2:22235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d8bd8e97a94ab97e).
 
@@ -2278,11 +2278,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22374)
+- [`db.sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22373)
 
   PQputline — отправляет string на сервер во время COPY IN. . Возвращает 0, если OK, EOF , если нет.
 
-  **Форма вызова [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22374):**
+  **Форма вызова [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22373):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -2297,7 +2297,7 @@
 
   **Реализация C:** [fe-exec.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2935)
 
-  Источник: [fe-exec.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [LMX adapter: db.lm2:22366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22366)
+  Источник: [fe-exec.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [LMX adapter: db.lm2:22365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8c4e46202d2e9589).
 
@@ -2305,11 +2305,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22666)
+- [`db.sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22665)
 
   lo_close закрывает существующий большой object.
 
-  **Форма вызова [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L22666):**
+  **Форма вызова [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L22665):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -2324,7 +2324,7 @@
 
   **Реализация C:** [fe-lobj.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-96)
 
-  Источник: [fe-lobj.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [LMX adapter: db.lm2:22658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
+  Источник: [fe-lobj.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_b73d4797df732f6b).
 
@@ -2332,11 +2332,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22709)
+- [`db.sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22708)
 
   lo_creat создать новый большой object, режим игнорируется (когда-то он использовался)
 
-  **Форма вызова [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22709):**
+  **Форма вызова [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22708):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -2351,7 +2351,7 @@
 
   **Реализация C:** [fe-lobj.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-438)
 
-  Источник: [fe-lobj.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [LMX adapter: db.lm2:22701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22701)
+  Источник: [fe-lobj.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [LMX adapter: db.lm2:22700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_5d119dfa6bd9dafe).
 
@@ -2359,11 +2359,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22080)
+- [`db.sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22079)
 
   lo_create создает новый большой object, если lobjId не InvalidOid, он указывает OID для (попытки) создания
 
-  **Форма вызова [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22080):**
+  **Форма вызова [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22079):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -2378,7 +2378,7 @@
 
   **Реализация C:** [fe-lobj.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-474)
 
-  Источник: [fe-lobj.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [LMX adapter: db.lm2:22072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22072)
+  Источник: [fe-lobj.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [LMX adapter: db.lm2:22071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_be672b335b628e40).
 
@@ -2386,11 +2386,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22107)
+- [`db.sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22106)
 
   lo_export — экспортирует (инверсию) большой object. возвращает -1 в случае сбоя, 1, если OK
 
-  **Форма вызова [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22107):**
+  **Форма вызова [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22106):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -2398,7 +2398,7 @@
 
   **Реализация C:** [fe-lobj.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-748)
 
-  Источник: [fe-lobj.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [LMX adapter: db.lm2:22097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22097)
+  Источник: [fe-lobj.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [LMX adapter: db.lm2:22096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f215e8ad605065c6).
 
@@ -2406,11 +2406,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22256)
+- [`db.sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22255)
 
   lo_import — импортирует файл как (инверсный) большой object.
 
-  **Форма вызова [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22256):**
+  **Форма вызова [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22255):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -2425,7 +2425,7 @@
 
   **Реализация C:** [fe-lobj.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-626)
 
-  Источник: [fe-lobj.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [LMX adapter: db.lm2:22248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22248)
+  Источник: [fe-lobj.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [LMX adapter: db.lm2:22247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1caf7baff5337260).
 
@@ -2433,11 +2433,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22400)
+- [`db.sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22399)
 
   lo_import_with_oid — импортирует файл как (инверсный) большой object. можно указать большой идентификатор object.
 
-  **Форма вызова [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22400):**
+  **Форма вызова [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22399):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -2452,7 +2452,7 @@
 
   **Реализация C:** [fe-lobj.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-641)
 
-  Источник: [fe-lobj.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [LMX adapter: db.lm2:22390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22390)
+  Источник: [fe-lobj.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [LMX adapter: db.lm2:22389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22389)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6890e9f26bc40f9e).
 
@@ -2460,11 +2460,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22773)
+- [`db.sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22772)
 
   lo_lseek изменить текущее местоположение чтения или записи на большом object
 
-  **Форма вызова [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22773):**
+  **Форма вызова [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22772):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -2472,7 +2472,7 @@
 
   **Реализация C:** [fe-lobj.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-344)
 
-  Источник: [fe-lobj.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [LMX adapter: db.lm2:22763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22763)
+  Источник: [fe-lobj.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [LMX adapter: db.lm2:22762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_be303b7b603bdd67).
 
@@ -2480,11 +2480,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22758)
+- [`db.sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22757)
 
   lo_lseek64 изменить текущее местоположение чтения или записи на большом object
 
-  **Форма вызова [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22758):**
+  **Форма вызова [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22757):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -2492,7 +2492,7 @@
 
   **Реализация C:** [fe-lobj.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-385)
 
-  Источник: [fe-lobj.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [LMX adapter: db.lm2:22746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22746)
+  Источник: [fe-lobj.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [LMX adapter: db.lm2:22745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_cf15bec7a2e71bb0).
 
@@ -2500,11 +2500,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22122)
+- [`db.sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22121)
 
   Процедуры доступа к большим object
 
-  **Форма вызова [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22122):**
+  **Форма вызова [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22121):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -2521,7 +2521,7 @@
 
   **Реализация C:** [fe-lobj.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-57)
 
-  Источник: [fe-lobj.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [LMX adapter: db.lm2:22112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22112)
+  Источник: [fe-lobj.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [LMX adapter: db.lm2:22111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e564f94d327dea04).
 
@@ -2529,11 +2529,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22790)
+- [`db.sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22789)
 
   lo_read читает len byte большого object в buf
 
-  **Форма вызова [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L22790):**
+  **Форма вызова [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L22789):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -2549,7 +2549,7 @@
 
   **Реализация C:** [fe-lobj.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-245)
 
-  Источник: [fe-lobj.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [LMX adapter: db.lm2:22778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22778)
+  Источник: [fe-lobj.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [LMX adapter: db.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_20788dcc76eaf198).
 
@@ -2557,11 +2557,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22673)
+- [`db.sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22672)
 
   lo_tell возвращает текущее местоположение поиска большого object.
 
-  **Форма вызова [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22673):**
+  **Форма вызова [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22672):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -2580,7 +2580,7 @@
 
   **Реализация C:** [fe-lobj.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-515)
 
-  Источник: [fe-lobj.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [LMX adapter: db.lm2:22658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
+  Источник: [fe-lobj.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_41757a893ccf2860).
 
@@ -2588,11 +2588,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22685)
+- [`db.sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22684)
 
   lo_tell64 возвращает текущее местоположение поиска большого object.
 
-  **Форма вызова [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22685):**
+  **Форма вызова [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22684):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -2600,7 +2600,7 @@
 
   **Реализация C:** [fe-lobj.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-548)
 
-  Источник: [fe-lobj.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [LMX adapter: db.lm2:22677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22677)
+  Источник: [fe-lobj.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [LMX adapter: db.lm2:22676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_94e9269a9d49e41e).
 
@@ -2608,11 +2608,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22828)
+- [`db.sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22827)
 
   lo_truncate усекает существующий большой object до заданного размера.
 
-  **Форма вызова [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22828):**
+  **Форма вызова [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22827):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -2627,7 +2627,7 @@
 
   **Реализация C:** [fe-lobj.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-131)
 
-  Источник: [fe-lobj.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [LMX adapter: db.lm2:22818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22818)
+  Источник: [fe-lobj.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [LMX adapter: db.lm2:22817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_b63d35d389fbf0a3).
 
@@ -2635,11 +2635,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22741)
+- [`db.sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22740)
 
   lo_truncate64 усекает существующий большой object до заданного размера.
 
-  **Форма вызова [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22741):**
+  **Форма вызова [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22740):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -2654,7 +2654,7 @@
 
   **Реализация C:** [fe-lobj.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-195)
 
-  Источник: [fe-lobj.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [LMX adapter: db.lm2:22731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22731)
+  Источник: [fe-lobj.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [LMX adapter: db.lm2:22730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4e08eab15b69b572).
 
@@ -2662,11 +2662,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22092)
+- [`db.sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22091)
 
   lo_unlink удалить файл
 
-  **Форма вызова [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22092):**
+  **Форма вызова [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22091):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -2674,7 +2674,7 @@
 
   **Реализация C:** [fe-lobj.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-589)
 
-  Источник: [fe-lobj.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [LMX adapter: db.lm2:22084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22084)
+  Источник: [fe-lobj.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [LMX adapter: db.lm2:22083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a2ba3fefd354c8f1).
 
@@ -2682,11 +2682,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22726)
+- [`db.sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22725)
 
   lo_write записать len byte buf в большой object fd
 
-  **Форма вызова [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L22726):**
+  **Форма вызова [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L22725):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -2701,7 +2701,7 @@
 
   **Реализация C:** [fe-lobj.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-295)
 
-  Источник: [fe-lobj.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [LMX adapter: db.lm2:22714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22714)
+  Источник: [fe-lobj.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [LMX adapter: db.lm2:22713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_5ee0d41b18ff9158).
 
@@ -2721,11 +2721,11 @@
 | `xStep`, `xFinal`, `xDestroy`, `xFunc`, `xCompare`, `xEntryPoint`, `xValue`, `xInverse` | Обработчики scalar/aggregate/window-функции, сравнения и освобождения состояния; xEntryPoint задаёт точку входа расширения. |
 | `zFile`, `zProc`, `pzErrMsg`, `zVfsName`, `makeDflt`, `onoff` | Имя библиотеки/точки входа и место для текста ошибки, либо имя VFS и признак выбора его по умолчанию. onoff включает соответствующую возможность. |
 
-- [`db.sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26207)
+- [`db.sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26206)
 
   Получение context агрегатной function
 
-  **Форма вызова [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26207):**
+  **Форма вызова [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26206):**
 
   ```lm2
   db.sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
@@ -2760,7 +2760,7 @@
 
   **Реализация C:** [sqlite3.c:94459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94459)
 
-  Источник: [sqlite3.c:94454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94454) · [sqlite3.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6260) · [LMX adapter: db.lm2:26195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26195)
+  Источник: [sqlite3.c:94454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94454) · [sqlite3.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6260) · [LMX adapter: db.lm2:26194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26194)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e1cc24bef5c63f33).
 
@@ -2768,11 +2768,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28655)
+- [`db.sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28654)
 
   Устаревшие function устарели
 
-  **Форма вызова [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28655):**
+  **Форма вызова [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28654):**
 
   ```lm2
   db.sql\sqlite3\aggregate_count(input_arg1)
@@ -2797,7 +2797,7 @@
 
   **Реализация C:** [sqlite3.c:94568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94568)
 
-  Источник: [sqlite3.c:94559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94559) · [sqlite3.h:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6041) · [LMX adapter: db.lm2:28645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28645)
+  Источник: [sqlite3.c:94559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94559) · [sqlite3.h:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6041) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_56b29468625ce303).
 
@@ -2805,11 +2805,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29283)
+- [`db.sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29282)
 
   автоматическая загрузка статически связанных расширений
 
-  **Форма вызова [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29283):**
+  **Форма вызова [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29282):**
 
   ```lm2
   db.sql\sqlite3\auto_extension(input_xEntryPoint)
@@ -2839,7 +2839,7 @@
 
   **Реализация C:** [sqlite3.c:144512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144512)
 
-  Источник: [sqlite3.c:144508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144508) · [sqlite3.h:7657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7657) · [LMX adapter: db.lm2:29273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29273)
+  Источник: [sqlite3.c:144508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144508) · [sqlite3.h:7657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7657) · [LMX adapter: db.lm2:29272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c30f9febd05f0729).
 
@@ -2847,11 +2847,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29298)
+- [`db.sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29297)
 
   Отмена автоматической загрузки расширений
 
-  **Форма вызова [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29298):**
+  **Форма вызова [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29297):**
 
   ```lm2
   db.sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
@@ -2876,7 +2876,7 @@
 
   **Реализация C:** [sqlite3.c:144562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144562)
 
-  Источник: [sqlite3.c:144553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144553) · [sqlite3.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7695) · [LMX adapter: db.lm2:29288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29288)
+  Источник: [sqlite3.c:144553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144553) · [sqlite3.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7695) · [LMX adapter: db.lm2:29287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7fdfdaa979aac69c).
 
@@ -2884,11 +2884,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26782)
+- [`db.sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26781)
 
   callback, необходимые для сопоставления
 
-  **Форма вызова [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26782):**
+  **Форма вызова [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26781):**
 
   ```lm2
   db.sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
@@ -2914,7 +2914,7 @@
 
   **Реализация C:** [sqlite3.c:192231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192231)
 
-  Источник: [sqlite3.c:192227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192227) · [sqlite3.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6792) · [LMX adapter: db.lm2:26767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26767)
+  Источник: [sqlite3.c:192227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192227) · [sqlite3.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6792) · [LMX adapter: db.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9424d673e14467f2).
 
@@ -2922,11 +2922,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26762)
+- [`db.sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26761)
 
   * Зарегистрируйте callback фабрики последовательности сопоставления с handle базы данных * db. Замените любую ранее установленную фабрику последовательности сортировки.
 
-  **Форма вызова [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26762):**
+  **Форма вызова [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26761):**
 
   ```lm2
   db.sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
@@ -2934,7 +2934,7 @@
 
   **Реализация C:** [sqlite3.c:192252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192252)
 
-  Источник: [sqlite3.c:192248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192248) · [sqlite3.h:6824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6824) · [LMX adapter: db.lm2:26749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26749)
+  Источник: [sqlite3.c:192248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192248) · [sqlite3.h:6824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6824) · [LMX adapter: db.lm2:26748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d044925e89887ca6).
 
@@ -2942,11 +2942,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25541)
+- [`db.sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25540)
 
   определение новых последовательностей сортировки
 
-  **Форма вызова [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L25541):**
+  **Форма вызова [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L25540):**
 
   ```lm2
   db.sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -2998,7 +2998,7 @@
 
   **Реализация C:** [sqlite3.c:192163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192163)
 
-  Источник: [sqlite3.c:192160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192160) · [sqlite3.h:6688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6688) · [LMX adapter: db.lm2:25522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25522)
+  Источник: [sqlite3.c:192160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192160) · [sqlite3.h:6688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6688) · [LMX adapter: db.lm2:25521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25521)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f6c428424784cdee).
 
@@ -3006,11 +3006,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25933)
+- [`db.sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25932)
 
   * Зарегистрируйте новую последовательность сопоставления с handle базы данных db.
 
-  **Форма вызова [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25933):**
+  **Форма вызова [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25932):**
 
   ```lm2
   db.sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -3018,7 +3018,7 @@
 
   **Реализация C:** [sqlite3.c:192201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192201)
 
-  Источник: [sqlite3.c:192198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192198) · [sqlite3.h:6784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6784) · [LMX adapter: db.lm2:25917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25917)
+  Источник: [sqlite3.c:192198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192198) · [sqlite3.h:6784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6784) · [LMX adapter: db.lm2:25916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25916)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3a8d729435fd0530).
 
@@ -3026,11 +3026,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25517)
+- [`db.sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25516)
 
   * Зарегистрируйте новую последовательность сопоставления с handle базы данных db.
 
-  **Форма вызова [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25517):**
+  **Форма вызова [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25516):**
 
   ```lm2
   db.sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
@@ -3038,7 +3038,7 @@
 
   **Реализация C:** [sqlite3.c:192176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192176)
 
-  Источник: [sqlite3.c:192173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192173) · [sqlite3.h:6776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6776) · [LMX adapter: db.lm2:25499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25499)
+  Источник: [sqlite3.c:192173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192173) · [sqlite3.h:6776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6776) · [LMX adapter: db.lm2:25498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5682692c21a93532).
 
@@ -3046,11 +3046,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25440)
+- [`db.sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25439)
 
   Создать или переопределить function SQL
 
-  **Форма вызова [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25440):**
+  **Форма вызова [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25439):**
 
   ```lm2
   db.sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3101,7 +3101,7 @@
 
   **Реализация C:** [sqlite3.c:190503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190503)
 
-  Источник: [sqlite3.c:190500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190500) · [sqlite3.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5708) · [LMX adapter: db.lm2:25413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25413)
+  Источник: [sqlite3.c:190500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190500) · [sqlite3.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5708) · [LMX adapter: db.lm2:25412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d132d1088f54f0e9).
 
@@ -3109,9 +3109,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L25912)
+- [`db.sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L25911)
 
-  **Форма вызова [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L25912):**
+  **Форма вызова [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L25911):**
 
   ```lm2
   db.sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3119,7 +3119,7 @@
 
   **Реализация C:** [sqlite3.c:190547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190547)
 
-  Источник: [sqlite3.h:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5841) · [LMX adapter: db.lm2:25889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25889) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25889)
+  Источник: [sqlite3.h:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5841) · [LMX adapter: db.lm2:25888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25888) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25888)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb1c3cb3c8181415).
 
@@ -3127,9 +3127,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25408)
+- [`db.sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25407)
 
-  **Форма вызова [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25408):**
+  **Форма вызова [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25407):**
 
   ```lm2
   db.sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
@@ -3137,7 +3137,7 @@
 
   **Реализация C:** [sqlite3.c:190516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190516)
 
-  Источник: [sqlite3.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5851) · [LMX adapter: db.lm2:25383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25383) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25383)
+  Источник: [sqlite3.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5851) · [LMX adapter: db.lm2:25382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25382) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25382)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a454d992d93140a2).
 
@@ -3145,11 +3145,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25664)
+- [`db.sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25663)
 
   Регистрация реализации виртуальной таблицы
 
-  **Форма вызова [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L25664):**
+  **Форма вызова [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L25663):**
 
   ```lm2
   db.sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
@@ -3174,7 +3174,7 @@
 
   **Реализация C:** [sqlite3.c:162712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162712)
 
-  Источник: [sqlite3.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7984) · [LMX adapter: db.lm2:25650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25650) · [sqlite3.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8016) · [LMX adapter: db.lm2:25650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25650)
+  Источник: [sqlite3.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7984) · [LMX adapter: db.lm2:25649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25649) · [sqlite3.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8016) · [LMX adapter: db.lm2:25649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_33f58545b6168db9).
 
@@ -3182,9 +3182,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25682)
+- [`db.sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25681)
 
-  **Форма вызова [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25682):**
+  **Форма вызова [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25681):**
 
   ```lm2
   db.sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
@@ -3192,7 +3192,7 @@
 
   **Реализация C:** [sqlite3.c:162727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162727)
 
-  Источник: [sqlite3.h:8022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8022) · [LMX adapter: db.lm2:25669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25669) · [sqlite3.c:8344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8344)
+  Источник: [sqlite3.h:8022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8022) · [LMX adapter: db.lm2:25668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25668) · [sqlite3.c:8344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9eb114e65b7ef038).
 
@@ -3200,9 +3200,9 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25473)
+- [`db.sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25472)
 
-  **Форма вызова [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25473):**
+  **Форма вызова [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25472):**
 
   ```lm2
   db.sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
@@ -3210,7 +3210,7 @@
 
   **Реализация C:** [sqlite3.c:190530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190530)
 
-  Источник: [sqlite3.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5862) · [LMX adapter: db.lm2:25445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25445) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25445)
+  Источник: [sqlite3.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5862) · [LMX adapter: db.lm2:25444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25444) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [LMX adapter: db.lm2:25444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4b7674e6e82f4ae7).
 
@@ -3218,11 +3218,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25216)
+- [`db.sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25215)
 
   Объявление схемы виртуальной таблицы
 
-  **Форма вызова [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25216):**
+  **Форма вызова [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25215):**
 
   ```lm2
   db.sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
@@ -3243,7 +3243,7 @@
 
   **Реализация C:** [sqlite3.c:163419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163419)
 
-  Источник: [sqlite3.c:163414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163414) · [sqlite3.h:8094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8094) · [LMX adapter: db.lm2:25205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25205)
+  Источник: [sqlite3.c:163414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163414) · [sqlite3.h:8094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8094) · [LMX adapter: db.lm2:25204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9bec26b758685e98).
 
@@ -3251,11 +3251,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25629)
+- [`db.sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25628)
 
   удаление ненужных реализаций виртуальных таблиц
 
-  **Форма вызова [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25629):**
+  **Форма вызова [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25628):**
 
   ```lm2
   db.sql\sqlite3\drop_modules(input_db input_azKeep)
@@ -3277,7 +3277,7 @@
 
   **Реализация C:** [sqlite3.c:162744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162744)
 
-  Источник: [sqlite3.c:162740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162740) · [sqlite3.h:8030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8030) · [LMX adapter: db.lm2:25618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25618)
+  Источник: [sqlite3.c:162740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162740) · [sqlite3.h:8030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8030) · [LMX adapter: db.lm2:25617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_72642a09848bf6db).
 
@@ -3285,11 +3285,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26460)
+- [`db.sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26459)
 
   включить или отключить загрузку расширений
 
-  **Форма вызова [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26460):**
+  **Форма вызова [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26459):**
 
   ```lm2
   db.sql\sqlite3\enable_load_extension(input_db input_onoff)
@@ -3315,7 +3315,7 @@
 
   **Реализация C:** [sqlite3.c:144463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144463)
 
-  Источник: [sqlite3.c:144459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144459) · [sqlite3.h:7630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7630) · [LMX adapter: db.lm2:26448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26448)
+  Источник: [sqlite3.c:144459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144459) · [sqlite3.h:7630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7630) · [LMX adapter: db.lm2:26447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_765210a3574f3ad4).
 
@@ -3323,11 +3323,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25359)
+- [`db.sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25358)
 
   загрузить расширение
 
-  **Форма вызова [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25359):**
+  **Форма вызова [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25358):**
 
   ```lm2
   db.sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
@@ -3356,7 +3356,7 @@
 
   **Реализация C:** [sqlite3.c:144432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144432)
 
-  Источник: [sqlite3.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7579) · [LMX adapter: db.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25345) · [sqlite3.h:7623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7623) · [LMX adapter: db.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25345)
+  Источник: [sqlite3.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7579) · [LMX adapter: db.lm2:25344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25344) · [sqlite3.h:7623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7623) · [LMX adapter: db.lm2:25344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1b542938561bb8be).
 
@@ -3364,11 +3364,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25378)
+- [`db.sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25377)
 
   перегрузка function для виртуальной таблицы
 
-  **Форма вызова [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25378):**
+  **Форма вызова [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25377):**
 
   ```lm2
   db.sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
@@ -3398,7 +3398,7 @@
 
   **Реализация C:** [sqlite3.c:190609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190609)
 
-  Источник: [sqlite3.c:190597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190597) · [sqlite3.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8104) · [LMX adapter: db.lm2:25364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25364)
+  Источник: [sqlite3.c:190597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190597) · [sqlite3.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8104) · [LMX adapter: db.lm2:25363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cc94764d6cfe1520).
 
@@ -3406,11 +3406,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28247)
+- [`db.sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28246)
 
   Сброс автоматической загрузки расширений
 
-  **Форма вызова [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28247):**
+  **Форма вызова [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28246):**
 
   ```lm2
   db.sql\sqlite3\reset_auto_extension()
@@ -3429,7 +3429,7 @@
 
   **Реализация C:** [sqlite3.c:144590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144590)
 
-  Источник: [sqlite3.c:144587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144587) · [sqlite3.h:7707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7707) · [LMX adapter: db.lm2:28241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28241)
+  Источник: [sqlite3.c:144587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144587) · [sqlite3.h:7707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7707) · [LMX adapter: db.lm2:28240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ecd28999897e73ab).
 
@@ -3437,11 +3437,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24308)
+- [`db.sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24307)
 
   object виртуальной файловой системы
 
-  **Форма вызова [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24308):**
+  **Форма вызова [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24307):**
 
   ```lm2
   db.sql\sqlite3\vfs_find(input_zVfsName)
@@ -3467,7 +3467,7 @@
 
   **Реализация C:** [sqlite3.c:28027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28027)
 
-  Источник: [sqlite3.c:28023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28023) · [sqlite3.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8365) · [LMX adapter: db.lm2:24299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24299)
+  Источник: [sqlite3.c:28023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28023) · [sqlite3.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8365) · [LMX adapter: db.lm2:24298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c39c0f5f2346922f).
 
@@ -3475,11 +3475,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27986)
+- [`db.sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27985)
 
   * Зарегистрируйте VFS в системе. Регистрация одного и того же *VFS несколько раз безвредна. Новый VFS становится значением по умолчанию, если makeDflt имеет значение * true.
 
-  **Форма вызова [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27986):**
+  **Форма вызова [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27985):**
 
   ```lm2
   db.sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
@@ -3487,7 +3487,7 @@
 
   **Реализация C:** [sqlite3.c:28073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28073)
 
-  Источник: [sqlite3.c:28068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28068) · [sqlite3.h:8395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8395) · [LMX adapter: db.lm2:27977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27977)
+  Источник: [sqlite3.c:28068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28068) · [sqlite3.h:8395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8395) · [LMX adapter: db.lm2:27976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cac70e656999c107).
 
@@ -3495,11 +3495,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29268)
+- [`db.sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29267)
 
   * Отмените регистрацию VFS, чтобы он больше не был доступен.
 
-  **Форма вызова [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29268):**
+  **Форма вызова [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29267):**
 
   ```lm2
   db.sql\sqlite3\vfs_unregister(input_arg1)
@@ -3520,7 +3520,7 @@
 
   **Реализация C:** [sqlite3.c:28101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28101)
 
-  Источник: [sqlite3.c:28098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28098) · [sqlite3.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8396) · [LMX adapter: db.lm2:29262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29262)
+  Источник: [sqlite3.c:28098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28098) · [sqlite3.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8396) · [LMX adapter: db.lm2:29261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8d4407d8b68419b8).
 
@@ -3528,11 +3528,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26344)
+- [`db.sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26343)
 
   определение parameter сортировки для ограничения виртуальной таблицы
 
-  **Форма вызова [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26344):**
+  **Форма вызова [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26343):**
 
   ```lm2
   db.sql\sqlite3\vtab_collation(input_arg1 input_arg2)
@@ -3573,7 +3573,7 @@
 
   **Реализация C:** [sqlite3.c:174263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174263)
 
-  Источник: [sqlite3.c:174248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174248) · [sqlite3.h:10405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10405) · [LMX adapter: db.lm2:26332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26332)
+  Источник: [sqlite3.c:174248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174248) · [sqlite3.h:10405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10405) · [LMX adapter: db.lm2:26331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_435f75d82979ea37).
 
@@ -3610,11 +3610,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28729)
+- [`db.sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28728)
 
   Определите, является ли запрос к виртуальной таблице DISTINCT
 
-  **Форма вызова [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28729):**
+  **Форма вызова [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28728):**
 
   ```lm2
   db.sql\sqlite3\vtab_distinct(input_arg1)
@@ -3652,7 +3652,7 @@
 
   **Реализация C:** [sqlite3.c:174338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174338)
 
-  Источник: [sqlite3.c:174335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174335) · [sqlite3.h:10440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10440) · [LMX adapter: db.lm2:28720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28720)
+  Источник: [sqlite3.c:174335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174335) · [sqlite3.h:10440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10440) · [LMX adapter: db.lm2:28719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28719)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_71b5daf6e387da22).
 
@@ -3660,11 +3660,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26362)
+- [`db.sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26361)
 
   Идентификация и обработка ограничений IN в xBestIndex
 
-  **Форма вызова [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26362):**
+  **Форма вызова [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26361):**
 
   ```lm2
   db.sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
@@ -3703,7 +3703,7 @@
 
   **Реализация C:** [sqlite3.c:174283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174283)
 
-  Источник: [sqlite3.c:174278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174278) · [sqlite3.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10535) · [LMX adapter: db.lm2:26349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26349)
+  Источник: [sqlite3.c:174278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174278) · [sqlite3.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10535) · [LMX adapter: db.lm2:26348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f398c596bc8a5f45).
 
@@ -3711,11 +3711,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27962)
+- [`db.sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27961)
 
   Найдите все элементы в правой части ограничения IN.
 
-  **Форма вызова [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27962):**
+  **Форма вызова [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27961):**
 
   ```lm2
   db.sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
@@ -3745,7 +3745,7 @@
 
   **Реализация C:** [sqlite3.c:94398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94398)
 
-  Источник: [sqlite3.c:94394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94394) · [sqlite3.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10608) · [LMX adapter: db.lm2:27950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27950)
+  Источник: [sqlite3.c:94394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94394) · [sqlite3.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10608) · [LMX adapter: db.lm2:27949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2bf073cd39c96c05).
 
@@ -3753,11 +3753,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27972)
+- [`db.sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27971)
 
   * Установите значение iterator pVal, чтобы оно указывало на следующее значение в наборе. * Установите (*ppOut), чтобы указать на это значение перед возвратом.
 
-  **Форма вызова [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27972):**
+  **Форма вызова [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27971):**
 
   ```lm2
   db.sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
@@ -3765,7 +3765,7 @@
 
   **Реализация C:** [sqlite3.c:94406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94406)
 
-  Источник: [sqlite3.c:94402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94402) · [sqlite3.h:10654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10654) · [LMX adapter: db.lm2:27950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27950)
+  Источник: [sqlite3.c:94402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94402) · [sqlite3.h:10654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10654) · [LMX adapter: db.lm2:27949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3246dd7ed98745e9).
 
@@ -3773,11 +3773,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28664)
+- [`db.sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28663)
 
   определить, предназначен ли доступ к столбцу виртуальной таблицы для UPDATE
 
-  **Форма вызова [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28664):**
+  **Форма вызова [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28663):**
 
   ```lm2
   db.sql\sqlite3\vtab_nochange(input_arg1)
@@ -3811,7 +3811,7 @@
 
   **Реализация C:** [sqlite3.c:94319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94319)
 
-  Источник: [sqlite3.c:94305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94305) · [sqlite3.h:10379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10379) · [LMX adapter: db.lm2:28645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28645)
+  Источник: [sqlite3.c:94305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94305) · [sqlite3.h:10379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10379) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_90b5ffe7716920f9).
 
@@ -3819,11 +3819,11 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db.sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28468)
+- [`db.sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28467)
 
   определение политики конфликта виртуальных таблиц
 
-  **Форма вызова [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28468):**
+  **Форма вызова [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28467):**
 
   ```lm2
   db.sql\sqlite3\vtab_on_conflict(input_arg1)
@@ -3846,7 +3846,7 @@
 
   **Реализация C:** [sqlite3.c:163936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163936)
 
-  Источник: [sqlite3.c:163929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163929) · [sqlite3.h:10367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10367) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28352)
+  Источник: [sqlite3.c:163929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163929) · [sqlite3.h:10367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10367) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_dcd37d9098dd0fa7).
 

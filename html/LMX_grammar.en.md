@@ -1084,13 +1084,33 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address. So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.
 
-Every package and every source brought by `include` separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`, `Parser.read\line`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.
+For a kernel package or a file named in `include`, put a single dot before the first field and a backslash (`\`) before each subsequent field. Examples include `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock` and `parts.Parser\read`. Use `math.*` or `sys.*` to name the whole package, as in `import: math.*`.
 
 An ordinary user Structure with the same name retains its own paths, such as `net\layers`.
 
 One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
-`include` opens access to the Structures of the named file from the [namespace](LMX_semantics.en.md#binding-places) where it is written; the graph keeps the written `include`, so a library is not copied into every actor that uses it. What `include` brings is written like a package, with the dot at the first step, whether the file is a library of the kernel or the program's own: after `include: "../math.lm2"` one writes `math.transform\pffft\pffft_transform_t`, and after `include: "parts.lm2"`, a file that declares `Parser`, one writes `Parser.read\line`. A kernel package is written the same way with no `include`, as in `math.sdl\case\double\x\sqrt`. A name written with the dot is never hidden by an input, a field or a local of the same name.
+`include` makes a file accessible in the [namespace](LMX_semantics.en.md#binding-places) where the directive appears. The graph retains the `include` cell, so actors share the library without copying it. The file itself is a Structure named after the file, with the directory and extension removed. Each entry at the root is a field of that Structure. After `include: "parts.lm2"`, write `parts.Parser\read`, `parts.limit` or `parts.const\size`. After `include: "../math.lm2"`, write `math.transform\pffft\pffft_transform_t`. A kernel package uses the same syntax even when no `include` is present. An input, field or local variable named `parts` cannot hide `parts.limit`. A bare name does not search included files.
+
+Suppose `parts.lm2` contains a variable and a block of constants.
+
+```lm2
+limit :int 64
+const:
+    size :int 8
+```
+
+A second file reads both values.
+
+```lm2
+include: "parts.lm2"
+capacity :int parts.limit
+blockSize :int parts.const\size
+```
+
+Here `capacity` is 64 and `blockSize` is 8. The file supplies the name `parts`. The variable `limit` is at the root, while reaching `size` takes an extra step through `const`.
+
+Use [`import`](LMX_semantics.en.md#import-receiver) to make eligible declarations available by their short names. C headers keep their usual syntax. After `include: "<x.h>"`, write [`c.name`](#foreign) for an external symbol.
 
 A repeated name is selected by a zero-based occurrence: `S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside. Count all same-named fields of the owner before testing type or callability. `S\ (number)field` and `S\(number) field` violate adjacency.
 

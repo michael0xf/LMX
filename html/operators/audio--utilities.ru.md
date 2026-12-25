@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L884) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L39573) | Создание аудиоустройств и обработка PCM с явным владением. |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L883) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L39572) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-utilities"></a>
 ## Память, синхронизация и диагностика
@@ -28,17 +28,17 @@
 | `level`, `logLevel`, `pFormat`, `pMessage`, `args`, `varargs` | Уровень сообщения, текст или формат и аргументы форматирования. |
 | `error`, `result`, `pMajor`, `pMinor`, `pRevision` | Код для текстовой расшифровки либо выходные части версии. |
 
-- [`audio.cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L903)
+- [`audio.cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L902)
 
-  **Форма вызова [`cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L903):**
+  **Форма вызова [`cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L902):**
 
   ```lm2
   audio.cute_sound\cs_error_as_string(input_error)
   ```
 
-  **Реализация в заголовке:** [cute_sound.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-833) · [LMX adapter: audio.lm2:898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-898)
+  **Реализация в заголовке:** [cute_sound.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-833) · [LMX adapter: audio.lm2:897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-897)
 
-  Источник: [cute_sound.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-196) · [LMX adapter: audio.lm2:898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-898)
+  Источник: [cute_sound.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-196) · [LMX adapter: audio.lm2:897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_1202d70e8bc15d9d).
 
@@ -46,17 +46,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623)
+- [`audio.ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40622)
 
-  **Форма вызова [`ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623):**
+  **Форма вызова [`ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40622):**
 
   ```lm2
   audio.miniaudio\ma_log_callback_init(input_onLog input_pUserData)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13656) · [LMX adapter: audio.lm2:40616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40616)
+  **Реализация в заголовке:** [miniaudio.h:13656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13656) · [LMX adapter: audio.lm2:40615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40615)
 
-  Источник: [miniaudio.h:4569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4569) · [LMX adapter: audio.lm2:40616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40616) · [miniaudio.h:13656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13656) · [LMX adapter: audio.lm2:40616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40616)
+  Источник: [miniaudio.h:4569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4569) · [LMX adapter: audio.lm2:40615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40615) · [miniaudio.h:13656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13656) · [LMX adapter: audio.lm2:40615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_29e435314e525369).
 
@@ -64,17 +64,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360)
+- [`audio.ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41359)
 
-  **Форма вызова [`ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360):**
+  **Форма вызова [`ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41359):**
 
   ```lm2
   audio.miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13668) · [LMX adapter: audio.lm2:41351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41351)
+  **Реализация в заголовке:** [miniaudio.h:13668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13668) · [LMX adapter: audio.lm2:41350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41350)
 
-  Источник: [miniaudio.h:4582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4582) · [LMX adapter: audio.lm2:41351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41351) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:41351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41351)
+  Источник: [miniaudio.h:4582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4582) · [LMX adapter: audio.lm2:41350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41350) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:41350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_cb0fd17b8a25015d).
 
@@ -82,19 +82,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786)
+- [`audio.ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39785)
 
   Преобразует уровень журнала в string.
 
-  **Форма вызова [`ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786):**
+  **Форма вызова [`ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39785):**
 
   ```lm2
   audio.miniaudio\ma_log_level_to_string(input_logLevel)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13615) · [LMX adapter: audio.lm2:39780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39780)
+  **Реализация в заголовке:** [miniaudio.h:13615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13615) · [LMX adapter: audio.lm2:39779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39779)
 
-  Источник: [miniaudio.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6173) · [LMX adapter: audio.lm2:39780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39780) · [miniaudio.h:6176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6176) · [LMX adapter: audio.lm2:39780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39780)
+  Источник: [miniaudio.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6173) · [LMX adapter: audio.lm2:39779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39779) · [miniaudio.h:6176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6176) · [LMX adapter: audio.lm2:39779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_534e4b1a671bfdf6).
 
@@ -102,17 +102,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961)
+- [`audio.ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45960)
 
-  **Форма вызова [`ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961):**
+  **Форма вызова [`ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45960):**
 
   ```lm2
   audio.miniaudio\ma_log_post(input_pLog input_level input_pMessage)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13777) · [LMX adapter: audio.lm2:45950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45950)
+  **Реализация в заголовке:** [miniaudio.h:13777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13777) · [LMX adapter: audio.lm2:45949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45949)
 
-  Источник: [miniaudio.h:4586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4586) · [LMX adapter: audio.lm2:45950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45950) · [miniaudio.h:13777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13777) · [LMX adapter: audio.lm2:45950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45950)
+  Источник: [miniaudio.h:4586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4586) · [LMX adapter: audio.lm2:45949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45949) · [miniaudio.h:13777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13777) · [LMX adapter: audio.lm2:45949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_29ceaf41290f4a3b).
 
@@ -134,17 +134,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979)
+- [`audio.ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45978)
 
-  **Форма вызова [`ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979):**
+  **Форма вызова [`ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45978):**
 
   ```lm2
   audio.miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13843) · [LMX adapter: audio.lm2:45966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45966)
+  **Реализация в заголовке:** [miniaudio.h:13843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13843) · [LMX adapter: audio.lm2:45965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45965)
 
-  Источник: [miniaudio.h:4587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4587) · [LMX adapter: audio.lm2:45966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45966) · [miniaudio.h:13843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13843) · [LMX adapter: audio.lm2:45966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45966)
+  Источник: [miniaudio.h:4587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4587) · [LMX adapter: audio.lm2:45965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45965) · [miniaudio.h:13843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13843) · [LMX adapter: audio.lm2:45965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45965)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d045471fd0de1aff).
 
@@ -152,17 +152,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937)
+- [`audio.ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45936)
 
-  **Форма вызова [`ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937):**
+  **Форма вызова [`ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45936):**
 
   ```lm2
   audio.miniaudio\ma_log_register_callback(input_pLog input_callback)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13726) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928)
+  **Реализация в заголовке:** [miniaudio.h:13726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13726) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927)
 
-  Источник: [miniaudio.h:4584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4584) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928) · [miniaudio.h:13726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13726) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928)
+  Источник: [miniaudio.h:4584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4584) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927) · [miniaudio.h:13726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13726) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a49467cf5262c894).
 
@@ -170,17 +170,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351)
+- [`audio.ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51350)
 
-  **Форма вызова [`ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351):**
+  **Форма вызова [`ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51350):**
 
   ```lm2
   audio.miniaudio\ma_log_uninit(input_pLog)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13697) · [LMX adapter: audio.lm2:51346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51346)
+  **Реализация в заголовке:** [miniaudio.h:13697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13697) · [LMX adapter: audio.lm2:51345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51345)
 
-  Источник: [miniaudio.h:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4583) · [LMX adapter: audio.lm2:51346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51346) · [miniaudio.h:13697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13697) · [LMX adapter: audio.lm2:51346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51346)
+  Источник: [miniaudio.h:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4583) · [LMX adapter: audio.lm2:51345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51345) · [miniaudio.h:13697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13697) · [LMX adapter: audio.lm2:51345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_059a1951f0e7474b).
 
@@ -188,17 +188,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945)
+- [`audio.ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45944)
 
-  **Форма вызова [`ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945):**
+  **Форма вызова [`ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45944):**
 
   ```lm2
   audio.miniaudio\ma_log_unregister_callback(input_pLog input_callback)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:13748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13748) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928)
+  **Реализация в заголовке:** [miniaudio.h:13748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13748) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927)
 
-  Источник: [miniaudio.h:4585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4585) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928) · [miniaudio.h:13748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13748) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45928)
+  Источник: [miniaudio.h:4585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4585) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927) · [miniaudio.h:13748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13748) · [LMX adapter: audio.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_cc8804d1257f5dcf).
 
@@ -206,19 +206,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675)
+- [`audio.ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39674)
 
   Получает удобочитаемое описание данного результирующего кода.
 
-  **Форма вызова [`ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675):**
+  **Форма вызова [`ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39674):**
 
   ```lm2
   audio.miniaudio\ma_result_description(input_result)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59125) · [LMX adapter: audio.lm2:39669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39669)
+  **Реализация в заголовке:** [miniaudio.h:59125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59125) · [LMX adapter: audio.lm2:39668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39668)
 
-  Источник: [miniaudio.h:6117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6117) · [LMX adapter: audio.lm2:39669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39669) · [miniaudio.h:6120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6120) · [LMX adapter: audio.lm2:39669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39669)
+  Источник: [miniaudio.h:6117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6117) · [LMX adapter: audio.lm2:39668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39668) · [miniaudio.h:6120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6120) · [LMX adapter: audio.lm2:39668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39668)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e63ce2442e317b7c).
 
@@ -226,19 +226,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821)
+- [`audio.ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51820)
 
   Получает версию miniaudio в виде отдельных целых чисел. Каждый компонент может иметь номер NULL, если он не требуется.
 
-  **Форма вызова [`ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821):**
+  **Форма вызова [`ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51820):**
 
   ```lm2
   audio.miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:12326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12326) · [LMX adapter: audio.lm2:51814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51814)
+  **Реализация в заголовке:** [miniaudio.h:12326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12326) · [LMX adapter: audio.lm2:51813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51813)
 
-  Источник: [miniaudio.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4505) · [LMX adapter: audio.lm2:51814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51814) · [miniaudio.h:4508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4508) · [LMX adapter: audio.lm2:51814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51814)
+  Источник: [miniaudio.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4505) · [LMX adapter: audio.lm2:51813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51813) · [miniaudio.h:4508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4508) · [LMX adapter: audio.lm2:51813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51813)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_32c2a09d19d3fb40).
 
@@ -246,11 +246,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632)
+- [`audio.ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49631)
 
   Получает версию miniaudio в виде string, которая может быть полезна для целей ведения журнала.
 
-  **Форма вызова [`ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632):**
+  **Форма вызова [`ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49631):**
 
   ```lm2
   audio.miniaudio\ma_version_string()
@@ -270,9 +270,9 @@
 
   Для miniaudio 0.11.26 вернётся строка 0.11.26. Её можно вывести без разбиения на числа.
 
-  **Реализация в заголовке:** [miniaudio.h:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12341) · [LMX adapter: audio.lm2:49626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49626)
+  **Реализация в заголовке:** [miniaudio.h:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12341) · [LMX adapter: audio.lm2:49625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49625)
 
-  Источник: [miniaudio.h:4510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4510) · [LMX adapter: audio.lm2:49626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49626) · [miniaudio.h:4513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4513) · [LMX adapter: audio.lm2:49626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49626)
+  Источник: [miniaudio.h:4510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4510) · [LMX adapter: audio.lm2:49625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49625) · [miniaudio.h:4513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4513) · [LMX adapter: audio.lm2:49625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a73a7c7974198302).
 
@@ -288,11 +288,11 @@
 | `play_frequency_in_Hz` | Частота воспроизведения в Hz при инициализации cute_sound. |
 | `user_allocator_context` | Данные, передаваемые функциям выделения памяти cute_sound. |
 
-- [`audio.cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1253)
+- [`audio.cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1252)
 
   play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
 
-  **Форма вызова [`cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1253):**
+  **Форма вызова [`cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1252):**
 
   ```lm2
   audio.cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
@@ -314,9 +314,9 @@
 
   При вызове `run` получим значение типа `cs_error_t`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [cute_sound.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-996) · [LMX adapter: audio.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245)
+  **Реализация в заголовке:** [cute_sound.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-996) · [LMX adapter: audio.lm2:1244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1244)
 
-  Источник: [cute_sound.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-201) · [LMX adapter: audio.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245) · [cute_sound.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-204) · [LMX adapter: audio.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245)
+  Источник: [cute_sound.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-201) · [LMX adapter: audio.lm2:1244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1244) · [cute_sound.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-204) · [LMX adapter: audio.lm2:1244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1244)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_4f9d26ab9acf7975).
 
@@ -347,19 +347,19 @@
 | `initialValue` | Начальное значение счётчика семафора. |
 | `on_finish`, `udata` | Callback завершения звука и передаваемые ему пользовательские данные. |
 
-- [`audio.cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1084)
+- [`audio.cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1083)
 
   Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-  **Форма вызова [`cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1084):**
+  **Форма вызова [`cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1083):**
 
   ```lm2
   audio.cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
   ```
 
-  **Реализация в заголовке:** [cute_sound.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2289) · [LMX adapter: audio.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076)
+  **Реализация в заголовке:** [cute_sound.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2289) · [LMX adapter: audio.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1075)
 
-  Источник: [cute_sound.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-316) · [LMX adapter: audio.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076) · [cute_sound.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-321) · [LMX adapter: audio.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076)
+  Источник: [cute_sound.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-316) · [LMX adapter: audio.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1075) · [cute_sound.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-321) · [LMX adapter: audio.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_a66f3012e1470771).
 
@@ -367,19 +367,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098)
+- [`audio.cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1097)
 
   Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-  **Форма вызова [`cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098):**
+  **Форма вызова [`cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1097):**
 
   ```lm2
   audio.cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
   ```
 
-  **Реализация в заголовке:** [cute_sound.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2283) · [LMX adapter: audio.lm2:1089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089)
+  **Реализация в заголовке:** [cute_sound.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2283) · [LMX adapter: audio.lm2:1088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1088)
 
-  Источник: [cute_sound.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-309) · [LMX adapter: audio.lm2:1089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089) · [cute_sound.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-314) · [LMX adapter: audio.lm2:1089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089)
+  Источник: [cute_sound.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-309) · [LMX adapter: audio.lm2:1088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1088) · [cute_sound.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-314) · [LMX adapter: audio.lm2:1088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_4a6010a2557833bc).
 
@@ -387,7 +387,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261)
+- [`audio.ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51260)
 
   Инициализирует событие автоматического сброса.
 
@@ -411,7 +411,7 @@
 
   Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261):**
+  **Форма вызова [`ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51260):**
 
   ```lm2
   audio.miniaudio\ma_event_init(input_pEvent)
@@ -432,9 +432,9 @@
 
   При коде 0 событие готово. Завершив работу с ним во всех потоках, освободите его через ma_event_uninit.
 
-  **Реализация в заголовке:** [miniaudio.h:18223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18223) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  **Реализация в заголовке:** [miniaudio.h:18223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18223) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
-  Источник: [miniaudio.h:6227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6227) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254) · [miniaudio.h:6230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6230) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  Источник: [miniaudio.h:6227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6227) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253) · [miniaudio.h:6230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6230) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e02146d541f2a062).
 
@@ -442,7 +442,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267)
+- [`audio.ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51266)
 
   Сигнализирует об указанном событии автоматического сброса.
 
@@ -466,15 +466,15 @@
 
   Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267):**
+  **Форма вызова [`ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51266):**
 
   ```lm2
   audio.miniaudio\ma_event_signal(input_pEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18304) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  **Реализация в заголовке:** [miniaudio.h:18304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18304) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
-  Источник: [miniaudio.h:6242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6242) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254) · [miniaudio.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6245) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  Источник: [miniaudio.h:6242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6242) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253) · [miniaudio.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6245) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_084e5f1ad934ac5d).
 
@@ -482,19 +482,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282)
+- [`audio.ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51281)
 
   Деинициализирует событие автоматического сброса.
 
-  **Форма вызова [`ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282):**
+  **Форма вызова [`ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51281):**
 
   ```lm2
   audio.miniaudio\ma_event_uninit(input_pEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18265) · [LMX adapter: audio.lm2:51277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51277)
+  **Реализация в заголовке:** [miniaudio.h:18265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18265) · [LMX adapter: audio.lm2:51276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51276)
 
-  Источник: [miniaudio.h:6232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6232) · [LMX adapter: audio.lm2:51277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51277) · [miniaudio.h:6235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6235) · [LMX adapter: audio.lm2:51277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51277)
+  Источник: [miniaudio.h:6232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6232) · [LMX adapter: audio.lm2:51276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51276) · [miniaudio.h:6235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6235) · [LMX adapter: audio.lm2:51276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2bd872b9154e58bf).
 
@@ -502,7 +502,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273)
+- [`audio.ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51272)
 
   Ожидает появления сигнала об указанном событии автоматического сброса.
 
@@ -526,15 +526,15 @@
 
   Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273):**
+  **Форма вызова [`ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51272):**
 
   ```lm2
   audio.miniaudio\ma_event_wait(input_pEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18290) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  **Реализация в заголовке:** [miniaudio.h:18290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18290) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
-  Источник: [miniaudio.h:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6237) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254) · [miniaudio.h:6240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6240) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51254)
+  Источник: [miniaudio.h:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6237) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253) · [miniaudio.h:6240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6240) · [LMX adapter: audio.lm2:51253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5bd7ab5bcf113319).
 
@@ -542,19 +542,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293)
+- [`audio.ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51292)
 
   Счетчик приращений.
 
-  **Форма вызова [`ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293):**
+  **Форма вызова [`ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51292):**
 
   ```lm2
   audio.miniaudio\ma_fence_acquire(input_pFence)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18423) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  **Реализация в заголовке:** [miniaudio.h:18423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18423) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
-  Источник: [miniaudio.h:6279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6279) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287) · [miniaudio.h:18423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18423) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  Источник: [miniaudio.h:6279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6279) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286) · [miniaudio.h:18423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18423) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c71aeac282dc5568).
 
@@ -562,17 +562,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299)
+- [`audio.ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51298)
 
-  **Форма вызова [`ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299):**
+  **Форма вызова [`ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51298):**
 
   ```lm2
   audio.miniaudio\ma_fence_init(input_pFence)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18385) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  **Реализация в заголовке:** [miniaudio.h:18385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18385) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
-  Источник: [miniaudio.h:6277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6277) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287) · [miniaudio.h:18385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18385) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  Источник: [miniaudio.h:6277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6277) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286) · [miniaudio.h:18385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18385) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_54dc1a37031197e9).
 
@@ -580,19 +580,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305)
+- [`audio.ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51304)
 
   Декремент счетчика.
 
-  **Форма вызова [`ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305):**
+  **Форма вызова [`ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51304):**
 
   ```lm2
   audio.miniaudio\ma_fence_release(input_pFence)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18453) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  **Реализация в заголовке:** [miniaudio.h:18453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18453) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
-  Источник: [miniaudio.h:6280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6280) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287) · [miniaudio.h:18453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18453) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  Источник: [miniaudio.h:6280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6280) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286) · [miniaudio.h:18453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18453) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_dc267795dd9778df).
 
@@ -600,17 +600,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319)
+- [`audio.ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51318)
 
-  **Форма вызова [`ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319):**
+  **Форма вызова [`ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51318):**
 
   ```lm2
   audio.miniaudio\ma_fence_uninit(input_pFence)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18408) · [LMX adapter: audio.lm2:51315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51315)
+  **Реализация в заголовке:** [miniaudio.h:18408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18408) · [LMX adapter: audio.lm2:51314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51314)
 
-  Источник: [miniaudio.h:6278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6278) · [LMX adapter: audio.lm2:51315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51315) · [miniaudio.h:18408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18408) · [LMX adapter: audio.lm2:51315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51315)
+  Источник: [miniaudio.h:6278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6278) · [LMX adapter: audio.lm2:51314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51314) · [miniaudio.h:18408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18408) · [LMX adapter: audio.lm2:51314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7f780aec3eb55803).
 
@@ -618,19 +618,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311)
+- [`audio.ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51310)
 
   Подождите, пока счетчик достигнет 0.
 
-  **Форма вызова [`ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311):**
+  **Форма вызова [`ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51310):**
 
   ```lm2
   audio.miniaudio\ma_fence_wait(input_pFence)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18490) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  **Реализация в заголовке:** [miniaudio.h:18490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18490) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
-  Источник: [miniaudio.h:6281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6281) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287) · [miniaudio.h:18490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18490) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51287)
+  Источник: [miniaudio.h:6281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6281) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286) · [miniaudio.h:18490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18490) · [LMX adapter: audio.lm2:51286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fbb452a0ff6c143f).
 
@@ -638,11 +638,11 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395)
+- [`audio.ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51394)
 
   Создает mutex.
 
-  **Форма вызова [`ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395):**
+  **Форма вызова [`ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51394):**
 
   ```lm2
   audio.miniaudio\ma_mutex_init(input_pMutex)
@@ -655,9 +655,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:18167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18167) · [LMX adapter: audio.lm2:51389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51389)
+  **Реализация в заголовке:** [miniaudio.h:18167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18167) · [LMX adapter: audio.lm2:51388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51388)
 
-  Источник: [miniaudio.h:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6204) · [LMX adapter: audio.lm2:51389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51389) · [miniaudio.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6209) · [LMX adapter: audio.lm2:51389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51389)
+  Источник: [miniaudio.h:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6204) · [LMX adapter: audio.lm2:51388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51388) · [miniaudio.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6209) · [LMX adapter: audio.lm2:51388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_1d96999e958a7627).
 
@@ -665,19 +665,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404)
+- [`audio.ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51403)
 
   Блокирует mutex с бесконечным timeout.
 
-  **Форма вызова [`ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404):**
+  **Форма вызова [`ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51403):**
 
   ```lm2
   audio.miniaudio\ma_mutex_lock(input_pMutex)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18194) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  **Реализация в заголовке:** [miniaudio.h:18194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18194) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
-  Источник: [miniaudio.h:6216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6216) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399) · [miniaudio.h:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6219) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  Источник: [miniaudio.h:6216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6216) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398) · [miniaudio.h:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6219) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e67c79f59ad202e8).
 
@@ -685,19 +685,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410)
+- [`audio.ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51409)
 
   Удаляет mutex.
 
-  **Форма вызова [`ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410):**
+  **Форма вызова [`ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51409):**
 
   ```lm2
   audio.miniaudio\ma_mutex_uninit(input_pMutex)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18181) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  **Реализация в заголовке:** [miniaudio.h:18181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18181) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
-  Источник: [miniaudio.h:6211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6211) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399) · [miniaudio.h:6214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6214) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  Источник: [miniaudio.h:6211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6211) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398) · [miniaudio.h:6214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6214) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fcd7f6b68947f481).
 
@@ -705,19 +705,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416)
+- [`audio.ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51415)
 
   Разблокирует mutex.
 
-  **Форма вызова [`ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416):**
+  **Форма вызова [`ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51415):**
 
   ```lm2
   audio.miniaudio\ma_mutex_unlock(input_pMutex)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18208) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  **Реализация в заголовке:** [miniaudio.h:18208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18208) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
-  Источник: [miniaudio.h:6221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6221) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399) · [miniaudio.h:6224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6224) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51399)
+  Источник: [miniaudio.h:6221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6221) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398) · [miniaudio.h:6224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6224) · [LMX adapter: audio.lm2:51398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9ad45a5f62e3a7ea).
 
@@ -725,17 +725,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005)
+- [`audio.ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40004)
 
-  **Форма вызова [`ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005):**
+  **Форма вызова [`ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40004):**
 
   ```lm2
   audio.miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18319) · [LMX adapter: audio.lm2:39997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39997)
+  **Реализация в заголовке:** [miniaudio.h:18319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18319) · [LMX adapter: audio.lm2:39996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39996)
 
-  Источник: [miniaudio.h:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6248) · [LMX adapter: audio.lm2:39997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39997) · [miniaudio.h:18319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18319) · [LMX adapter: audio.lm2:39997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39997)
+  Источник: [miniaudio.h:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6248) · [LMX adapter: audio.lm2:39996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39996) · [miniaudio.h:18319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18319) · [LMX adapter: audio.lm2:39996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f6cdcf3483b014a7).
 
@@ -743,17 +743,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698)
+- [`audio.ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51697)
 
-  **Форма вызова [`ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698):**
+  **Форма вызова [`ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51697):**
 
   ```lm2
   audio.miniaudio\ma_semaphore_release(input_pSemaphore)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18361) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693)
+  **Реализация в заголовке:** [miniaudio.h:18361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18361) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692)
 
-  Источник: [miniaudio.h:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6251) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693) · [miniaudio.h:18361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18361) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693)
+  Источник: [miniaudio.h:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6251) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692) · [miniaudio.h:18361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18361) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_28c18f8c0f6230e6).
 
@@ -761,17 +761,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711)
+- [`audio.ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51710)
 
-  **Форма вызова [`ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711):**
+  **Форма вызова [`ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51710):**
 
   ```lm2
   audio.miniaudio\ma_semaphore_uninit(input_pSemaphore)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18333) · [LMX adapter: audio.lm2:51707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51707)
+  **Реализация в заголовке:** [miniaudio.h:18333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18333) · [LMX adapter: audio.lm2:51706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51706)
 
-  Источник: [miniaudio.h:6249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6249) · [LMX adapter: audio.lm2:51707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51707) · [miniaudio.h:18333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18333) · [LMX adapter: audio.lm2:51707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51707)
+  Источник: [miniaudio.h:6249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6249) · [LMX adapter: audio.lm2:51706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51706) · [miniaudio.h:18333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18333) · [LMX adapter: audio.lm2:51706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_332334c482f0ace6).
 
@@ -779,17 +779,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703)
+- [`audio.ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51702)
 
-  **Форма вызова [`ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703):**
+  **Форма вызова [`ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51702):**
 
   ```lm2
   audio.miniaudio\ma_semaphore_wait(input_pSemaphore)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18347) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693)
+  **Реализация в заголовке:** [miniaudio.h:18347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18347) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692)
 
-  Источник: [miniaudio.h:6250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6250) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693) · [miniaudio.h:18347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18347) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51693)
+  Источник: [miniaudio.h:6250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6250) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692) · [miniaudio.h:18347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18347) · [LMX adapter: audio.lm2:51692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5959b84a5c7d8cf6).
 
@@ -797,19 +797,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842)
+- [`audio.ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51841)
 
   Блокирует спин-lock.
 
-  **Форма вызова [`ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842):**
+  **Форма вызова [`ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51841):**
 
   ```lm2
   audio.miniaudio\ma_spinlock_lock(input_pSpinlock)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:17620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17620) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  **Реализация в заголовке:** [miniaudio.h:17620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17620) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
-  Источник: [miniaudio.h:6186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6186) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836) · [miniaudio.h:6189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6189) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  Источник: [miniaudio.h:6186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6186) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835) · [miniaudio.h:6189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6189) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b9839fbef21f26f6).
 
@@ -817,19 +817,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848)
+- [`audio.ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51847)
 
   Блокирует спин-lock, но не вызывает метод Give() при цикле.
 
-  **Форма вызова [`ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848):**
+  **Форма вызова [`ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51847):**
 
   ```lm2
   audio.miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:17625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17625) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  **Реализация в заголовке:** [miniaudio.h:17625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17625) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
-  Источник: [miniaudio.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6191) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836) · [miniaudio.h:6194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6194) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  Источник: [miniaudio.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6191) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835) · [miniaudio.h:6194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6194) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_787a7cc7332d57e5).
 
@@ -837,19 +837,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854)
+- [`audio.ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51853)
 
   Разблокирует спин-блокировку.
 
-  **Форма вызова [`ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854):**
+  **Форма вызова [`ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51853):**
 
   ```lm2
   audio.miniaudio\ma_spinlock_unlock(input_pSpinlock)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:17630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17630) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  **Реализация в заголовке:** [miniaudio.h:17630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17630) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
-  Источник: [miniaudio.h:6196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6196) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836) · [miniaudio.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6199) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51836)
+  Источник: [miniaudio.h:6196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6196) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835) · [miniaudio.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6199) · [LMX adapter: audio.lm2:51835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_956cf8c8630f013d).
 
@@ -866,19 +866,19 @@
 | `pAllocator`, `pConfig`, `capacity`, `pSlot`, `slot` | Аллокатор фиксированных слотов, его настройки/вместимость и выделяемый либо возвращаемый слот. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio.ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41320)
+- [`audio.ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41319)
 
   Free — это выровненный buffer malloc.
 
-  **Форма вызова [`ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41320):**
+  **Форма вызова [`ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41319):**
 
   ```lm2
   audio.miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59279) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311)
+  **Реализация в заголовке:** [miniaudio.h:59279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59279) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310)
 
-  Источник: [miniaudio.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6147) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311) · [miniaudio.h:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6150) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311)
+  Источник: [miniaudio.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6147) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310) · [miniaudio.h:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6150) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ea5c7820c9d13182).
 
@@ -886,19 +886,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601)
+- [`audio.ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49600)
 
   Выполняет alignment malloc, предполагая, что alignment представляет собой степень 2.
 
-  **Форма вызова [`ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601):**
+  **Форма вызова [`ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49600):**
 
   ```lm2
   audio.miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59256) · [LMX adapter: audio.lm2:49591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49591)
+  **Реализация в заголовке:** [miniaudio.h:59256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59256) · [LMX adapter: audio.lm2:49590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49590)
 
-  Источник: [miniaudio.h:6142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6142) · [LMX adapter: audio.lm2:49591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49591) · [miniaudio.h:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6145) · [LMX adapter: audio.lm2:49591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49591)
+  Источник: [miniaudio.h:6142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6142) · [LMX adapter: audio.lm2:49590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49590) · [miniaudio.h:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6145) · [LMX adapter: audio.lm2:49590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_1ae82074359cf879).
 
@@ -906,19 +906,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578)
+- [`audio.ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49577)
 
   calloc()
 
-  **Форма вызова [`ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578):**
+  **Форма вызова [`ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49577):**
 
   ```lm2
   audio.miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59216) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569)
+  **Реализация в заголовке:** [miniaudio.h:59216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59216) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568)
 
-  Источник: [miniaudio.h:6127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6127) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569) · [miniaudio.h:6130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6130) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569)
+  Источник: [miniaudio.h:6127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6127) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568) · [miniaudio.h:6130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6130) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_60af6d641839866c).
 
@@ -926,19 +926,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329)
+- [`audio.ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41328)
 
   free()
 
-  **Форма вызова [`ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329):**
+  **Форма вызова [`ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41328):**
 
   ```lm2
   audio.miniaudio\ma_free(input_p input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59239) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311)
+  **Реализация в заголовке:** [miniaudio.h:59239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59239) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310)
 
-  Источник: [miniaudio.h:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6137) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311) · [miniaudio.h:6140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6140) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41311)
+  Источник: [miniaudio.h:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6137) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310) · [miniaudio.h:6140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6140) · [LMX adapter: audio.lm2:41310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e657138045e46d06).
 
@@ -946,7 +946,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586)
+- [`audio.ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49585)
 
   malloc()
 
@@ -970,15 +970,15 @@
 
   Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586):**
+  **Форма вызова [`ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49585):**
 
   ```lm2
   audio.miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59203) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569)
+  **Реализация в заголовке:** [miniaudio.h:59203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59203) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568)
 
-  Источник: [miniaudio.h:6122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6122) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569) · [miniaudio.h:6125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6125) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49569)
+  Источник: [miniaudio.h:6122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6122) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568) · [miniaudio.h:6125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6125) · [LMX adapter: audio.lm2:49568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_de71c0397be9a43b).
 
@@ -986,19 +986,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346)
+- [`audio.ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41345)
 
   realloc()
 
-  **Форма вызова [`ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346):**
+  **Форма вызова [`ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41345):**
 
   ```lm2
   audio.miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:59226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59226) · [LMX adapter: audio.lm2:41334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41334)
+  **Реализация в заголовке:** [miniaudio.h:59226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59226) · [LMX adapter: audio.lm2:41333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41333)
 
-  Источник: [miniaudio.h:6132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6132) · [LMX adapter: audio.lm2:41334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41334) · [miniaudio.h:6135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6135) · [LMX adapter: audio.lm2:41334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41334)
+  Источник: [miniaudio.h:6132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6132) · [LMX adapter: audio.lm2:41333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41333) · [miniaudio.h:6135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6135) · [LMX adapter: audio.lm2:41333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41333)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fc1f2008d46c06d8).
 
@@ -1006,17 +1006,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051)
+- [`audio.ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48050)
 
-  **Форма вызова [`ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051):**
+  **Форма вызова [`ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48050):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18813) · [LMX adapter: audio.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48043)
+  **Реализация в заголовке:** [miniaudio.h:18813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18813) · [LMX adapter: audio.lm2:48042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48042)
 
-  Источник: [miniaudio.h:6385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6385) · [LMX adapter: audio.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48043) · [miniaudio.h:18813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18813) · [LMX adapter: audio.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48043)
+  Источник: [miniaudio.h:6385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6385) · [LMX adapter: audio.lm2:48042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48042) · [miniaudio.h:18813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18813) · [LMX adapter: audio.lm2:48042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4b0d89e4763a7600).
 
@@ -1024,17 +1024,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718)
+- [`audio.ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39717)
 
-  **Форма вызова [`ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718):**
+  **Форма вызова [`ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39717):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_config_init(input_capacity)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18660) · [LMX adapter: audio.lm2:39713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39713)
+  **Реализация в заголовке:** [miniaudio.h:18660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18660) · [LMX adapter: audio.lm2:39712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39712)
 
-  Источник: [miniaudio.h:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6361) · [LMX adapter: audio.lm2:39713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39713) · [miniaudio.h:18660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18660) · [LMX adapter: audio.lm2:39713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39713)
+  Источник: [miniaudio.h:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6361) · [LMX adapter: audio.lm2:39712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39712) · [miniaudio.h:18660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18660) · [LMX adapter: audio.lm2:39712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4fafbf210b397b1d).
 
@@ -1042,17 +1042,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025)
+- [`audio.ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48024)
 
-  **Форма вызова [`ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025):**
+  **Форма вызова [`ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48024):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18879) · [LMX adapter: audio.lm2:48017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48017)
+  **Реализация в заголовке:** [miniaudio.h:18879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18879) · [LMX adapter: audio.lm2:48016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48016)
 
-  Источник: [miniaudio.h:6386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6386) · [LMX adapter: audio.lm2:48017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48017) · [miniaudio.h:18879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18879) · [LMX adapter: audio.lm2:48017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48017)
+  Источник: [miniaudio.h:6386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6386) · [LMX adapter: audio.lm2:48016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48016) · [miniaudio.h:18879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18879) · [LMX adapter: audio.lm2:48016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2a3c030931dcce47).
 
@@ -1060,9 +1060,9 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421)
+- [`audio.ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43420)
 
-  **Форма вызова [`ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421):**
+  **Форма вызова [`ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43420):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -1087,9 +1087,9 @@
 
   Размер относится к учёту занятых мест. Записи самих голосов надо хранить отдельно.
 
-  **Реализация в заголовке:** [miniaudio.h:18721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18721) · [LMX adapter: audio.lm2:43412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43412)
+  **Реализация в заголовке:** [miniaudio.h:18721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18721) · [LMX adapter: audio.lm2:43411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43411)
 
-  Источник: [miniaudio.h:6381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6381) · [LMX adapter: audio.lm2:43412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43412) · [miniaudio.h:18721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18721) · [LMX adapter: audio.lm2:43412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43412)
+  Источник: [miniaudio.h:6381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6381) · [LMX adapter: audio.lm2:43411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43411) · [miniaudio.h:18721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18721) · [LMX adapter: audio.lm2:43411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_001e15fcf997029e).
 
@@ -1097,17 +1097,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407)
+- [`audio.ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43406)
 
-  **Форма вызова [`ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407):**
+  **Форма вызова [`ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43406):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18772) · [LMX adapter: audio.lm2:43395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43395)
+  **Реализация в заголовке:** [miniaudio.h:18772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18772) · [LMX adapter: audio.lm2:43394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43394)
 
-  Источник: [miniaudio.h:6383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6383) · [LMX adapter: audio.lm2:43395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43395) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:43395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43395)
+  Источник: [miniaudio.h:6383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6383) · [LMX adapter: audio.lm2:43394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43394) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:43394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6a9705985d68de81).
 
@@ -1115,17 +1115,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390)
+- [`audio.ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43389)
 
-  **Форма вызова [`ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390):**
+  **Форма вызова [`ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43389):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18742) · [LMX adapter: audio.lm2:43378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43378)
+  **Реализация в заголовке:** [miniaudio.h:18742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18742) · [LMX adapter: audio.lm2:43377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43377)
 
-  Источник: [miniaudio.h:6382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6382) · [LMX adapter: audio.lm2:43378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43378) · [miniaudio.h:18742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18742) · [LMX adapter: audio.lm2:43378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43378)
+  Источник: [miniaudio.h:6382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6382) · [LMX adapter: audio.lm2:43377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43377) · [miniaudio.h:18742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18742) · [LMX adapter: audio.lm2:43377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2a9da250129408c3).
 
@@ -1133,17 +1133,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038)
+- [`audio.ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48037)
 
-  **Форма вызова [`ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038):**
+  **Форма вызова [`ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48037):**
 
   ```lm2
   audio.miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18802) · [LMX adapter: audio.lm2:48030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48030)
+  **Реализация в заголовке:** [miniaudio.h:18802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18802) · [LMX adapter: audio.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48029)
 
-  Источник: [miniaudio.h:6384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6384) · [LMX adapter: audio.lm2:48030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48030) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:48030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48030)
+  Источник: [miniaudio.h:6384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6384) · [LMX adapter: audio.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48029) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6fb6735dc8be165d).
 
@@ -1161,17 +1161,17 @@
 | `pNotification`, `pNotificationEvent`, `pNotificationPoll` | Объект уведомления о завершении, представленный событием или опрашиваемым состоянием. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio.ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50890)
+- [`audio.ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50889)
 
-  **Форма вызова [`ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50890):**
+  **Форма вызова [`ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50889):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18575) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  **Реализация в заголовке:** [miniaudio.h:18575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18575) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
-  Источник: [miniaudio.h:6326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6326) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884) · [miniaudio.h:18575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18575) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  Источник: [miniaudio.h:6326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6326) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883) · [miniaudio.h:18575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18575) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4d7a0979b719f39b).
 
@@ -1179,17 +1179,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896)
+- [`audio.ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50895)
 
-  **Форма вызова [`ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896):**
+  **Форма вызова [`ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50895):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18636) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  **Реализация в заголовке:** [miniaudio.h:18636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18636) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
-  Источник: [miniaudio.h:6329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6329) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884) · [miniaudio.h:18636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18636) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  Источник: [miniaudio.h:6329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6329) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883) · [miniaudio.h:18636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18636) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ee2e3e24788bf908).
 
@@ -1197,17 +1197,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902)
+- [`audio.ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50901)
 
-  **Форма вызова [`ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902):**
+  **Форма вызова [`ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50901):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18601) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  **Реализация в заголовке:** [miniaudio.h:18601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18601) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
-  Источник: [miniaudio.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6327) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884) · [miniaudio.h:18601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18601) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  Источник: [miniaudio.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6327) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883) · [miniaudio.h:18601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18601) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_12136ca005fa4501).
 
@@ -1215,17 +1215,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908)
+- [`audio.ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50907)
 
-  **Форма вызова [`ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908):**
+  **Форма вызова [`ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50907):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18619) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  **Реализация в заголовке:** [miniaudio.h:18619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18619) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
-  Источник: [miniaudio.h:6328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6328) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884) · [miniaudio.h:18619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18619) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50884)
+  Источник: [miniaudio.h:6328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6328) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883) · [miniaudio.h:18619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18619) · [LMX adapter: audio.lm2:50883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_46f2261a90b4394c).
 
@@ -1233,17 +1233,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919)
+- [`audio.ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50918)
 
-  **Форма вызова [`ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919):**
+  **Форма вызова [`ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50918):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18548) · [LMX adapter: audio.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50913)
+  **Реализация в заголовке:** [miniaudio.h:18548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18548) · [LMX adapter: audio.lm2:50912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50912)
 
-  Источник: [miniaudio.h:6309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6309) · [LMX adapter: audio.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50913) · [miniaudio.h:18548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18548) · [LMX adapter: audio.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50913)
+  Источник: [miniaudio.h:6309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6309) · [LMX adapter: audio.lm2:50912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50912) · [miniaudio.h:18548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18548) · [LMX adapter: audio.lm2:50912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_87dd068dd4d4590c).
 
@@ -1251,17 +1251,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751)
+- [`audio.ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49750)
 
-  **Форма вызова [`ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751):**
+  **Форма вызова [`ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49750):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18560) · [LMX adapter: audio.lm2:49745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49745)
+  **Реализация в заголовке:** [miniaudio.h:18560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18560) · [LMX adapter: audio.lm2:49744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49744)
 
-  Источник: [miniaudio.h:6310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6310) · [LMX adapter: audio.lm2:49745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49745) · [miniaudio.h:18560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18560) · [LMX adapter: audio.lm2:49745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49745)
+  Источник: [miniaudio.h:6310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6310) · [LMX adapter: audio.lm2:49744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49744) · [miniaudio.h:18560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18560) · [LMX adapter: audio.lm2:49744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49744)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_92e0c578e752caa2).
 
@@ -1269,17 +1269,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879)
+- [`audio.ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50878)
 
-  **Форма вызова [`ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879):**
+  **Форма вызова [`ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50878):**
 
   ```lm2
   audio.miniaudio\ma_async_notification_signal(input_pNotification)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18526) · [LMX adapter: audio.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50873)
+  **Реализация в заголовке:** [miniaudio.h:18526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18526) · [LMX adapter: audio.lm2:50872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50872)
 
-  Источник: [miniaudio.h:6295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6295) · [LMX adapter: audio.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50873) · [miniaudio.h:18526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18526) · [LMX adapter: audio.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50873)
+  Источник: [miniaudio.h:6295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6295) · [LMX adapter: audio.lm2:50872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50872) · [miniaudio.h:18526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18526) · [LMX adapter: audio.lm2:50872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9a157874b61b28c9).
 
@@ -1287,17 +1287,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685)
+- [`audio.ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39684)
 
-  **Форма вызова [`ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685):**
+  **Форма вызова [`ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39684):**
 
   ```lm2
   audio.miniaudio\ma_job_init(input_code)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:18960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18960) · [LMX adapter: audio.lm2:39680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39680)
+  **Реализация в заголовке:** [miniaudio.h:18960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18960) · [LMX adapter: audio.lm2:39679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39679)
 
-  Источник: [miniaudio.h:6540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6540) · [LMX adapter: audio.lm2:39680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39680) · [miniaudio.h:18960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18960) · [LMX adapter: audio.lm2:39680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39680)
+  Источник: [miniaudio.h:6540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6540) · [LMX adapter: audio.lm2:39679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39679) · [miniaudio.h:18960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18960) · [LMX adapter: audio.lm2:39679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_047bcfa9d31522bb).
 
@@ -1305,17 +1305,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330)
+- [`audio.ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51329)
 
-  **Форма вызова [`ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330):**
+  **Форма вызова [`ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51329):**
 
   ```lm2
   audio.miniaudio\ma_job_process(input_pJob)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19013) · [LMX adapter: audio.lm2:51324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51324)
+  **Реализация в заголовке:** [miniaudio.h:19013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19013) · [LMX adapter: audio.lm2:51323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51323)
 
-  Источник: [miniaudio.h:6541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6541) · [LMX adapter: audio.lm2:51324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51324) · [miniaudio.h:19013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19013) · [LMX adapter: audio.lm2:51324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51324)
+  Источник: [miniaudio.h:6541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6541) · [LMX adapter: audio.lm2:51323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51323) · [miniaudio.h:19013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19013) · [LMX adapter: audio.lm2:51323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_36a1abe696accfaa).
 
@@ -1323,17 +1323,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776)
+- [`audio.ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39775)
 
-  **Форма вызова [`ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776):**
+  **Форма вызова [`ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39775):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_config_init(input_flags input_capacity)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19055) · [LMX adapter: audio.lm2:39769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39769)
+  **Реализация в заголовке:** [miniaudio.h:19055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19055) · [LMX adapter: audio.lm2:39768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39768)
 
-  Источник: [miniaudio.h:6561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6561) · [LMX adapter: audio.lm2:39769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39769) · [miniaudio.h:19055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19055) · [LMX adapter: audio.lm2:39769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39769)
+  Источник: [miniaudio.h:6561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6561) · [LMX adapter: audio.lm2:39768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39768) · [miniaudio.h:19055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19055) · [LMX adapter: audio.lm2:39768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fc342072f3435619).
 
@@ -1341,9 +1341,9 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581)
+- [`audio.ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42580)
 
-  **Форма вызова [`ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581):**
+  **Форма вызова [`ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42580):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -1368,9 +1368,9 @@
 
   В расчёт включено место под записи заданий. Сами загружаемые файлы в этот размер не входят.
 
-  **Реализация в заголовке:** [miniaudio.h:19113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19113) · [LMX adapter: audio.lm2:42573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42573)
+  **Реализация в заголовке:** [miniaudio.h:19113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19113) · [LMX adapter: audio.lm2:42572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42572)
 
-  Источник: [miniaudio.h:6584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6584) · [LMX adapter: audio.lm2:42573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42573) · [miniaudio.h:19113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19113) · [LMX adapter: audio.lm2:42573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42573)
+  Источник: [miniaudio.h:6584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6584) · [LMX adapter: audio.lm2:42572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42572) · [miniaudio.h:19113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19113) · [LMX adapter: audio.lm2:42572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4387484e06f4eae6).
 
@@ -1378,17 +1378,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568)
+- [`audio.ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42567)
 
-  **Форма вызова [`ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568):**
+  **Форма вызова [`ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42567):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19189) · [LMX adapter: audio.lm2:42557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42557)
+  **Реализация в заголовке:** [miniaudio.h:19189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19189) · [LMX adapter: audio.lm2:42556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42556)
 
-  Источник: [miniaudio.h:6586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6586) · [LMX adapter: audio.lm2:42557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42557) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:42557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42557)
+  Источник: [miniaudio.h:6586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6586) · [LMX adapter: audio.lm2:42556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42556) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:42556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0b03adb5fd73d7d3).
 
@@ -1396,17 +1396,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552)
+- [`audio.ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42551)
 
-  **Форма вызова [`ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552):**
+  **Форма вызова [`ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42551):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19134) · [LMX adapter: audio.lm2:42541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42541)
+  **Реализация в заголовке:** [miniaudio.h:19134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19134) · [LMX adapter: audio.lm2:42540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42540)
 
-  Источник: [miniaudio.h:6585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6585) · [LMX adapter: audio.lm2:42541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42541) · [miniaudio.h:19134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19134) · [LMX adapter: audio.lm2:42541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42541)
+  Источник: [miniaudio.h:6585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6585) · [LMX adapter: audio.lm2:42540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42540) · [miniaudio.h:19134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19134) · [LMX adapter: audio.lm2:42540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42540)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6f01babc91697c13).
 
@@ -1414,19 +1414,19 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861)
+- [`audio.ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45860)
 
   Возвращает MA_CANCELLED, если следующее задание завершается.
 
-  **Форма вызова [`ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861):**
+  **Форма вызова [`ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45860):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_next(input_pQueue input_pJob)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19322) · [LMX adapter: audio.lm2:45851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45851)
+  **Реализация в заголовке:** [miniaudio.h:19322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19322) · [LMX adapter: audio.lm2:45850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45850)
 
-  Источник: [miniaudio.h:6589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6589) · [LMX adapter: audio.lm2:45851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45851) · [miniaudio.h:19322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19322) · [LMX adapter: audio.lm2:45851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45851)
+  Источник: [miniaudio.h:6589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6589) · [LMX adapter: audio.lm2:45850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45850) · [miniaudio.h:19322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19322) · [LMX adapter: audio.lm2:45850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a7b9b0d0ed299aab).
 
@@ -1434,17 +1434,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846)
+- [`audio.ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45845)
 
-  **Форма вызова [`ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846):**
+  **Форма вызова [`ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45845):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_post(input_pQueue input_pJob)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19251) · [LMX adapter: audio.lm2:45837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45837)
+  **Реализация в заголовке:** [miniaudio.h:19251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19251) · [LMX adapter: audio.lm2:45836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45836)
 
-  Источник: [miniaudio.h:6588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6588) · [LMX adapter: audio.lm2:45837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45837) · [miniaudio.h:19251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19251) · [LMX adapter: audio.lm2:45837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45837)
+  Источник: [miniaudio.h:6588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6588) · [LMX adapter: audio.lm2:45836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45836) · [miniaudio.h:19251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19251) · [LMX adapter: audio.lm2:45836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0d7e92d74529d683).
 
@@ -1452,17 +1452,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832)
+- [`audio.ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45831)
 
-  **Форма вызова [`ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832):**
+  **Форма вызова [`ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45831):**
 
   ```lm2
   audio.miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19219) · [LMX adapter: audio.lm2:45824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45824)
+  **Реализация в заголовке:** [miniaudio.h:19219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19219) · [LMX adapter: audio.lm2:45823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45823)
 
-  Источник: [miniaudio.h:6587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6587) · [LMX adapter: audio.lm2:45824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45824) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:45824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45824)
+  Источник: [miniaudio.h:6587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6587) · [LMX adapter: audio.lm2:45823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45823) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:45823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2322bbc2ecf1bb42).
 

@@ -129,13 +129,13 @@ In an implicit step, the unknown new state participates in the derivative, which
 context and options are zeroed. Initial state=[1] is supplied at time=0; rtol=[10⁻⁹] and atol=[10⁻¹¹] set relative and absolute tolerances.
 
 ```lmx
-context\function := LsodaNative.decayDerivative()
+context\function := science_extra_liblsoda.decayDerivative()
 context\neq := 1
 context\state := 1
 options\itask := 1
 options\rtol := @rtol[0]
 options\atol := @atol[0]
-Standard\assert(math.ode\lsoda_prepare(@context @options))
+standard.assert(math.ode\lsoda_prepare(@context @options))
 ```
 
 The function `decayDerivative` supplies the rule `y′ = −y`. At the initial `y = 1` the slope is `−1`. When the value falls to `0.5` the slope will be `−0.5`. We can already predict that the decay will slow down.
@@ -171,9 +171,9 @@ In [feedback control, control based on observed results](../read.html?doc=html/r
 Advance the prepared problem from y(0)=1 to t=2.
 
 ```lmx
-Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
-Standard\assert(context\state = 2 && time = 2)
-Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+standard.assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
+standard.assert(context\state = 2 && time = 2)
+standard.assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
 math.ode\lsoda_free(@context)
 ```
 
@@ -206,9 +206,9 @@ The exponentialIntegrand callback evaluates the same exp(−t), but now all cont
 ```lmx
 error :double
 int: evaluations status
-integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
-Standard\assert(status = 0 && evaluations > 0)
-Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
+integral :double math.integrate\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+standard.assert(status = 0 && evaluations > 0)
+standard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
 The computed area is checked against one. This asks a different question of the same function rather than repeating the calculation of y(2).

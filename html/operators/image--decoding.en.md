@@ -10,18 +10,18 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73773) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2236) | PNG processing and DEFLATE decompression. |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2504) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_libspng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64685) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68688) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70012) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_qoi.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70576) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L79699) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L65727) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64198) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64378) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71670) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73772) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2235) | PNG processing and DEFLATE decompression. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2503) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_libspng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64684) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68687) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70011) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_qoi.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70575) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L79698) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L65726) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64197) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64377) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71669) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-decoding"></a>
 ## Decoding and reading
@@ -45,11 +45,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `webp_data` | Input WebP-animation byte-array description. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPAnimDecoderNewInternal takes WebP data, options and ABI version. WebPGetFeaturesInternal takes input bytes, byte count, output features and ABI version, in arg1…arg4 order. |
 
-- [`image.WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68003)
+- [`image.WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68002)
 
   Deletes the WebPAnimDecoder object. Parameters: dec - (in/out) decoder instance to be deleted
 
-  **Call shape [`WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68003):**
+  **Call shape [`WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68002):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderDelete(input_dec)
@@ -57,7 +57,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-473)
 
-  Source: [demux.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-360) · [LMX adapter: image.lm2:67998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67998) · [demux.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-363) · [LMX adapter: image.lm2:67998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67998)
+  Source: [demux.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-360) · [LMX adapter: image.lm2:67997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67997) · [demux.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-363) · [LMX adapter: image.lm2:67997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_66075bf45dd6b172).
 
@@ -65,13 +65,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67420)
+- [`image.WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67419)
 
   Get global information about the animation. Parameters: dec - (in) decoder instance to get information from. info - (out) global information fetched from the animation.
 
   **Result:** True on success.
 
-  **Call shape [`WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67420):**
+  **Call shape [`WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67419):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
@@ -95,7 +95,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-153)
 
-  Source: [demux.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-307) · [LMX adapter: image.lm2:67410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67410) · [demux.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-313) · [LMX adapter: image.lm2:67410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67410)
+  Source: [demux.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-307) · [LMX adapter: image.lm2:67409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67409) · [demux.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-313) · [LMX adapter: image.lm2:67409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02dde58c9e069586).
 
@@ -103,22 +103,22 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67553)
+- [`image.WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67552)
 
   Creates and initializes a WebPAnimDecoder object. Parameters: webp_data - (in) WebP bitstream. This should remain unchanged during the lifetime of the output WebPAnimDecoder object. dec_options - (in) decoding options. Can be passed NULL to choose reasonable defaults (in particular, color mode MODE_RGBA will be picked).
 
   **Result:** A pointer to the newly created WebPAnimDecoder object, or NULL in case of
   parsing error, invalid option or memory error.
 
-  **Call shape [`WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67553):**
+  **Call shape [`WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67552):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
   ```
 
-  **Implementation in header:** [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291) · [LMX adapter: image.lm2:67539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67539)
+  **Implementation in header:** [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291) · [LMX adapter: image.lm2:67538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67538)
 
-  Source: [demux.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-281) · [LMX adapter: image.lm2:67539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67539) · [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291) · [LMX adapter: image.lm2:67539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67539)
+  Source: [demux.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-281) · [LMX adapter: image.lm2:67538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67538) · [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291) · [LMX adapter: image.lm2:67538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_95db820e57ddacec).
 
@@ -126,11 +126,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67569)
+- [`image.WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67568)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67569):**
+  **Call shape [`WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67568):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
@@ -138,7 +138,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-99)
 
-  Source: [demux.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-277) · [LMX adapter: image.lm2:67558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67558) · [demux.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-278) · [LMX adapter: image.lm2:67558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67558)
+  Source: [demux.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-277) · [LMX adapter: image.lm2:67557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67557) · [demux.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-278) · [LMX adapter: image.lm2:67557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e22a86c2433a1f0e).
 
@@ -146,11 +146,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68011)
+- [`image.WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68010)
 
   Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be helpful when all frames need to be decoded multiple times (e.g. info.loop_count times) without destroying and recreating the 'dec' object. Parameters: dec - (in/out) decoder instance to be reset
 
-  **Call shape [`WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68011):**
+  **Call shape [`WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68010):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderReset(input_dec)
@@ -158,7 +158,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-458)
 
-  Source: [demux.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-341) · [LMX adapter: image.lm2:67998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67998) · [demux.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-347) · [LMX adapter: image.lm2:67998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67998)
+  Source: [demux.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-341) · [LMX adapter: image.lm2:67997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67997) · [demux.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-347) · [LMX adapter: image.lm2:67997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98afffb434fd0f73).
 
@@ -166,7 +166,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66423)
+- [`image.WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66422)
 
   Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases.
 
@@ -190,7 +190,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66423):**
+  **Call shape [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66422):**
 
   ```lm2
   image.libwebp\WebPGetFeatures(input_data input_data_size input_features)
@@ -205,9 +205,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   </details>
 
-  **Implementation in header:** [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440) · [LMX adapter: image.lm2:66409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66409)
+  **Implementation in header:** [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440) · [LMX adapter: image.lm2:66408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66408)
 
-  Source: [decode.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-429) · [LMX adapter: image.lm2:66409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66409) · [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440) · [LMX adapter: image.lm2:66409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66409)
+  Source: [decode.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-429) · [LMX adapter: image.lm2:66408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66408) · [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440) · [LMX adapter: image.lm2:66408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c741ecf142d92c30).
 
@@ -215,11 +215,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66441)
+- [`image.WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66440)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66441):**
+  **Call shape [`WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66440):**
 
   ```lm2
   image.libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -227,7 +227,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [webp_dec.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-810)
 
-  Source: [decode.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-425) · [LMX adapter: image.lm2:66428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66428) · [decode.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-426) · [LMX adapter: image.lm2:66428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66428)
+  Source: [decode.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-425) · [LMX adapter: image.lm2:66427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66427) · [decode.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-426) · [LMX adapter: image.lm2:66427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_16104e47d61a86fa).
 
@@ -235,11 +235,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66510)
+- [`image.WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66509)
 
   Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant.
 
-  **Call shape [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66510):**
+  **Call shape [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66509):**
 
   ```lm2
   image.libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
@@ -259,7 +259,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [webp_dec.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-718)
 
-  Source: [webp_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-715) · [decode.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-43) · [LMX adapter: image.lm2:66496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66496)
+  Source: [webp_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-715) · [decode.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-43) · [LMX adapter: image.lm2:66495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7c1bbc2db18b2bae).
 
@@ -267,11 +267,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67643)
+- [`image.WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67642)
 
   Returns the RGB/A image decoded so far. Returns NULL if output params are not initialized yet. The RGB/A output type corresponds to the colorspace specified during call to WebPINewDecoder() or WebPINewRGB(). *last_y is the index of last decoded row in raster scan order. Some pointers (*last_y, *width etc.) can be NULL if corresponding information is not needed. The values in these pointers are only valid on successful (non-NULL) return.
 
-  **Call shape [`WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67643):**
+  **Call shape [`WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67642):**
 
   ```lm2
   image.libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
@@ -279,7 +279,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-877)
 
-  Source: [decode.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-344) · [LMX adapter: image.lm2:67629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67629) · [decode.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-351) · [LMX adapter: image.lm2:67629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67629)
+  Source: [decode.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-344) · [LMX adapter: image.lm2:67628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67628) · [decode.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-351) · [LMX adapter: image.lm2:67628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c2c085d0415ee669).
 
@@ -287,19 +287,19 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67707)
+- [`image.WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67706)
 
   Deprecated alpha-less version of WebPIDecGetYUVA(): it will ignore the alpha information (if present). Kept for backward compatibility.
 
-  **Call shape [`WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67707):**
+  **Call shape [`WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67706):**
 
   ```lm2
   image.libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
   ```
 
-  **Implementation in header:** [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365) · [LMX adapter: image.lm2:67690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67690)
+  **Implementation in header:** [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365) · [LMX adapter: image.lm2:67689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67689)
 
-  Source: [decode.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-363) · [LMX adapter: image.lm2:67690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67690) · [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365) · [LMX adapter: image.lm2:67690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67690)
+  Source: [decode.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-363) · [LMX adapter: image.lm2:67689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67689) · [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365) · [LMX adapter: image.lm2:67689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b2d698f8b40eca13).
 
@@ -307,11 +307,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67685)
+- [`image.WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67684)
 
   Same as above function to get a YUVA image. Returns pointer to the luma plane or NULL in case of error. If there is no alpha information the alpha pointer '*a' will be returned NULL.
 
-  **Call shape [`WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67685):**
+  **Call shape [`WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67684):**
 
   ```lm2
   image.libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
@@ -319,7 +319,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-893)
 
-  Source: [decode.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-355) · [LMX adapter: image.lm2:67666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67666) · [decode.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-358) · [LMX adapter: image.lm2:67666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67666)
+  Source: [decode.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-355) · [LMX adapter: image.lm2:67665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67665) · [decode.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-358) · [LMX adapter: image.lm2:67665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_40d124326ab6c82f).
 
@@ -327,17 +327,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74259)
+- [`image.stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74258)
 
-  **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74259):**
+  **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74258):**
 
   ```lm2
   image.stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
   ```
 
-  **Implementation in header:** [stb_image.h:4621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4621) · [LMX adapter: image.lm2:74247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74247)
+  **Implementation in header:** [stb_image.h:4621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4621) · [LMX adapter: image.lm2:74246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74246)
 
-  Source: [stb_image.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-594) · [LMX adapter: image.lm2:74247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74247) · [stb_image.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-594) · [LMX adapter: image.lm2:74247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74247)
+  Source: [stb_image.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-594) · [LMX adapter: image.lm2:74246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74246) · [stb_image.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-594) · [LMX adapter: image.lm2:74246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c66a0c5218e9642b).
 
@@ -345,17 +345,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74870)
+- [`image.stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74869)
 
-  **Call shape [`stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74870):**
+  **Call shape [`stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74869):**
 
   ```lm2
   image.stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
-  **Implementation in header:** [stb_image.h:4664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4664) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851)
+  **Implementation in header:** [stb_image.h:4664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4664) · [LMX adapter: image.lm2:74850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74850)
 
-  Source: [stb_image.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-599) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851) · [stb_image.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-599) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851)
+  Source: [stb_image.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-599) · [LMX adapter: image.lm2:74850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74850) · [stb_image.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-599) · [LMX adapter: image.lm2:74850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8762bef6a229dccd).
 
@@ -363,15 +363,15 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74280)
+- [`image.stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74279)
 
-  **Call shape [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74280):**
+  **Call shape [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74279):**
 
   ```lm2
   image.stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
   ```
 
-  Source: [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264) · [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264)
+  Source: [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74263) · [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c9689ef6f7256d9e).
 
@@ -398,14 +398,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Byte row stride of pixels or a plane. GetRGB/GetYUV returns stride with decoded-data addresses; Into/New takes supplied-storage stride. |
 | `arg1`, `arg2` | In WebPInitDecBufferInternal/WebPInitDecoderConfigInternal, arg1 receives the buffer/configuration description; arg2 is the decoder ABI version. |
 
-- [`image.WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66838)
+- [`image.WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66837)
 
   Fetch the next frame from 'dec' based on options supplied to WebPAnimDecoderNew(). This will be a fully reconstructed canvas of size 'canvas_width * 4 * canvas_height', and not just the frame sub-rectangle. The returned buffer 'buf' is valid only until the next call to WebPAnimDecoderGetNext(), WebPAnimDecoderReset() or WebPAnimDecoderDelete(). Parameters: dec - (in/out) decoder instance from which the next frame is to be fetched. buf - (out) decoded frame. timestamp - (out) timestamp of the frame in milliseconds.
 
   **Result:** False if any of the arguments are NULL, or if there is a parsing or
   decoding error, or if there are no more frames. Otherwise, returns true.
 
-  **Call shape [`WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66838):**
+  **Call shape [`WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66837):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
@@ -413,7 +413,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-331)
 
-  Source: [demux.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-316) · [LMX adapter: image.lm2:66823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66823) · [demux.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-328) · [LMX adapter: image.lm2:66823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66823)
+  Source: [demux.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-316) · [LMX adapter: image.lm2:66822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66822) · [demux.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-328) · [LMX adapter: image.lm2:66822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_13a135dceeaaa027).
 
@@ -421,14 +421,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68318)
+- [`image.WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68317)
 
   Check if there are more frames left to decode. Parameters: dec - (in) decoder instance to be checked.
 
   **Result:** True if 'dec' is not NULL and some frames are yet to be decoded.
   Otherwise, returns false.
 
-  **Call shape [`WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68318):**
+  **Call shape [`WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68317):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
@@ -451,7 +451,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [anim_decode.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-453)
 
-  Source: [demux.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-332) · [LMX adapter: image.lm2:68311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68311) · [demux.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-338) · [LMX adapter: image.lm2:68311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68311)
+  Source: [demux.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-332) · [LMX adapter: image.lm2:68310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68310) · [demux.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-338) · [LMX adapter: image.lm2:68310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfcac8f66bb386c1).
 
@@ -459,11 +459,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67024)
+- [`image.WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67023)
 
   Copies and decodes the next available data. Returns VP8_STATUS_OK when the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more data is expected. Returns error in other cases.
 
-  **Call shape [`WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67024):**
+  **Call shape [`WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67023):**
 
   ```lm2
   image.libwebp\WebPIAppend(input_idec input_data input_data_size)
@@ -471,7 +471,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-804)
 
-  Source: [decode.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-330) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013) · [decode.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-333) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013)
+  Source: [decode.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-330) · [LMX adapter: image.lm2:67012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67012) · [decode.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-333) · [LMX adapter: image.lm2:67012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bf53114ed94e0da4).
 
@@ -479,11 +479,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66475)
+- [`image.WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66474)
 
   Instantiate a new incremental decoder object with the requested configuration.
 
-  **Call shape [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66475):**
+  **Call shape [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66474):**
 
   ```lm2
   image.libwebp\WebPIDecode(input_data input_data_size input_config)
@@ -498,7 +498,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-665)
 
-  Source: [decode.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-491) · [LMX adapter: image.lm2:66462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66462) · [decode.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-502) · [LMX adapter: image.lm2:66462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66462)
+  Source: [decode.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-491) · [LMX adapter: image.lm2:66461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66461) · [decode.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-502) · [LMX adapter: image.lm2:66461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b7074d203398c28e).
 
@@ -506,11 +506,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67661)
+- [`image.WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67660)
 
   Generic call to retrieve information about the displayable area. If non NULL, the left/right/width/height pointers are filled with the visible rectangular area so far. Returns NULL in case the incremental decoder object is in an invalid state. Otherwise returns the pointer to the internal representation. This structure is read-only, tied to WebPIDecoder's lifespan and should not be modified.
 
-  **Call shape [`WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67661):**
+  **Call shape [`WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67660):**
 
   ```lm2
   image.libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
@@ -518,7 +518,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-861)
 
-  Source: [decode.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-372) · [LMX adapter: image.lm2:67647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67647) · [decode.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-378) · [LMX adapter: image.lm2:67647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67647)
+  Source: [decode.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-372) · [LMX adapter: image.lm2:67646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67646) · [decode.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-378) · [LMX adapter: image.lm2:67646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3decc44ce71f3c18).
 
@@ -526,11 +526,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68187)
+- [`image.WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68186)
 
   Deletes the WebPIDecoder object and associated memory. Must always be called if WebPINewDecoder, WebPINewRGB or WebPINewYUV succeeded.
 
-  **Call shape [`WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68187):**
+  **Call shape [`WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68186):**
 
   ```lm2
   image.libwebp\WebPIDelete(input_idec)
@@ -538,7 +538,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-693)
 
-  Source: [decode.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-326) · [LMX adapter: image.lm2:68181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68181) · [decode.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-328) · [LMX adapter: image.lm2:68181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68181)
+  Source: [decode.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-326) · [LMX adapter: image.lm2:68180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68180) · [decode.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-328) · [LMX adapter: image.lm2:68180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bce7062b00b5902f).
 
@@ -546,11 +546,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68154)
+- [`image.WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68153)
 
   Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object.
 
-  **Call shape [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68154):**
+  **Call shape [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68153):**
 
   ```lm2
   image.libwebp\WebPINewDecoder(input_output_buffer)
@@ -572,7 +572,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-661)
 
-  Source: [idec_dec.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-658) · [decode.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-273) · [LMX adapter: image.lm2:68145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68145)
+  Source: [idec_dec.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-658) · [decode.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-273) · [LMX adapter: image.lm2:68144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0c211d5c4434c924).
 
@@ -580,11 +580,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66239)
+- [`image.WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66238)
 
   This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'.
 
-  **Call shape [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66239):**
+  **Call shape [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66238):**
 
   ```lm2
   image.libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
@@ -602,7 +602,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-715)
 
-  Source: [idec_dec.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-712) · [decode.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-288) · [LMX adapter: image.lm2:66223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66223)
+  Source: [idec_dec.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-712) · [decode.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-288) · [LMX adapter: image.lm2:66222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7ff7f15c485b24fd).
 
@@ -610,11 +610,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67937)
+- [`image.WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67936)
 
   Deprecated version of the above, without the alpha plane. Kept for backward compatibility.
 
-  **Call shape [`WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67937):**
+  **Call shape [`WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67936):**
 
   ```lm2
   image.libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -622,7 +622,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-782)
 
-  Source: [decode.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-319) · [LMX adapter: image.lm2:67915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67915) · [decode.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-321) · [LMX adapter: image.lm2:67915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67915)
+  Source: [decode.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-319) · [LMX adapter: image.lm2:67914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67914) · [decode.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-321) · [LMX adapter: image.lm2:67914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0059a7469d5b820e).
 
@@ -630,11 +630,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67910)
+- [`image.WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67909)
 
   This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'.
 
-  **Call shape [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67910):**
+  **Call shape [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67909):**
 
   ```lm2
   image.libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
@@ -653,7 +653,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-739)
 
-  Source: [decode.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-302) · [LMX adapter: image.lm2:67880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67880) · [decode.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-313) · [LMX adapter: image.lm2:67880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67880)
+  Source: [decode.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-302) · [LMX adapter: image.lm2:67879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67879) · [decode.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-313) · [LMX adapter: image.lm2:67879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2cee5b557c32f941).
 
@@ -661,11 +661,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67034)
+- [`image.WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67033)
 
   A variant of the above function to be used when data buffer contains partial data from the beginning. In this case data buffer is not copied to the internal memory. Note that the value of the 'data' pointer can change between calls to WebPIUpdate, for instance when the data buffer is resized to fit larger data.
 
-  **Call shape [`WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67034):**
+  **Call shape [`WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67033):**
 
   ```lm2
   image.libwebp\WebPIUpdate(input_idec input_data input_data_size)
@@ -673,7 +673,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [idec_dec.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-825)
 
-  Source: [decode.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-336) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013) · [decode.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-341) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013)
+  Source: [decode.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-336) · [LMX adapter: image.lm2:67012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67012) · [decode.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-341) · [LMX adapter: image.lm2:67012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ef922be3d8759220).
 
@@ -681,19 +681,19 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68131)
+- [`image.WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68130)
 
   Initialize the structure as empty. Must be called before any other use. Returns false in case of version mismatch
 
-  **Call shape [`WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68131):**
+  **Call shape [`WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68130):**
 
   ```lm2
   image.libwebp\WebPInitDecBuffer(input_buffer)
   ```
 
-  **Implementation in header:** [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224) · [LMX adapter: image.lm2:68124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68124)
+  **Implementation in header:** [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224) · [LMX adapter: image.lm2:68123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68123)
 
-  Source: [decode.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-222) · [LMX adapter: image.lm2:68124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68124) · [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224) · [LMX adapter: image.lm2:68124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68124)
+  Source: [decode.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-222) · [LMX adapter: image.lm2:68123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68123) · [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224) · [LMX adapter: image.lm2:68123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_1b850d7d394cb499).
 
@@ -701,11 +701,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66995)
+- [`image.WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66994)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66995):**
+  **Call shape [`WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66994):**
 
   ```lm2
   image.libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
@@ -721,7 +721,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [buffer_dec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-233)
 
-  Source: [buffer_dec.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-230) · [decode.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-219) · [LMX adapter: image.lm2:66987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66987)
+  Source: [buffer_dec.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-230) · [decode.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-219) · [LMX adapter: image.lm2:66986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_75c532d2ee127464).
 
@@ -729,19 +729,19 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68166)
+- [`image.WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68165)
 
   Initialize the configuration as empty. This function must always be called first, unless WebPGetFeatures() is to be called. Returns false in case of mismatched version.
 
-  **Call shape [`WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68166):**
+  **Call shape [`WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68165):**
 
   ```lm2
   image.libwebp\WebPInitDecoderConfig(input_config)
   ```
 
-  **Implementation in header:** [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481) · [LMX adapter: image.lm2:68159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68159)
+  **Implementation in header:** [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481) · [LMX adapter: image.lm2:68158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68158)
 
-  Source: [decode.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-478) · [LMX adapter: image.lm2:68159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68159) · [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481) · [LMX adapter: image.lm2:68159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68159)
+  Source: [decode.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-478) · [LMX adapter: image.lm2:68158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68158) · [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481) · [LMX adapter: image.lm2:68158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f5a5d54ac7373102).
 
@@ -749,11 +749,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67008)
+- [`image.WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67007)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67008):**
+  **Call shape [`WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67007):**
 
   ```lm2
   image.libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
@@ -769,7 +769,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [webp_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-739)
 
-  Source: [webp_dec.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-736) · [decode.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-474) · [LMX adapter: image.lm2:67000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67000)
+  Source: [webp_dec.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-736) · [decode.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-474) · [LMX adapter: image.lm2:66999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a70d581cb47c50cf).
 
@@ -777,17 +777,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66197)
+- [`image.WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66196)
 
-  **Call shape [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66197):**
+  **Call shape [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66196):**
 
   ```lm2
   image.libwebp\WebPIsAlphaMode(input_mode)
   ```
 
-  **Implementation in header:** [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  **Implementation in header:** [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
-  Source: [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  Source: [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f6024dfd2dc0da83).
 
@@ -795,19 +795,19 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66203)
+- [`image.WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66202)
 
   Some useful macros:
 
-  **Call shape [`WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66203):**
+  **Call shape [`WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66202):**
 
   ```lm2
   image.libwebp\WebPIsPremultipliedMode(input_mode)
   ```
 
-  **Implementation in header:** [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  **Implementation in header:** [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
-  Source: [decode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-165) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192) · [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  Source: [decode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-165) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191) · [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_488d43f9ec949f60).
 
@@ -815,17 +815,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66208)
+- [`image.WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66207)
 
-  **Call shape [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66208):**
+  **Call shape [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66207):**
 
   ```lm2
   image.libwebp\WebPIsRGBMode(input_mode)
   ```
 
-  **Implementation in header:** [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  **Implementation in header:** [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
-  Source: [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
+  Source: [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177) · [LMX adapter: image.lm2:66191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2dee8587081f65cc).
 
@@ -833,7 +833,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64855)
+- [`image.spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64854)
 
   **Upstream usage excerpt:**
 
@@ -855,7 +855,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Supply a PNG image. Example license — BSD-2-Clause.
 
-  **Call shape [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64855):**
+  **Call shape [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64854):**
 
   ```lm2
   image.libspng\spng_decode_row(input_ctx input_out input_len)
@@ -863,7 +863,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [spng.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3551)
 
-  Source: [spng.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846) · [example.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-200)
+  Source: [spng.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845) · [example.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9b1d4c0ba9c35ee1).
 
@@ -871,11 +871,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64863)
+- [`image.spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64862)
 
   Progressive decode
 
-  **Call shape [`spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64863):**
+  **Call shape [`spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64862):**
 
   ```lm2
   image.libspng\spng_decode_scanline(input_ctx input_out input_len)
@@ -883,7 +883,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [spng.c:3289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3289)
 
-  Source: [spng.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-468) · [LMX adapter: image.lm2:64846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846) · [spng.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846)
+  Source: [spng.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-468) · [LMX adapter: image.lm2:64845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845) · [spng.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ec227e9e25325ecb).
 
@@ -891,19 +891,19 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75305)
+- [`image.stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75304)
 
   for stbi_load_from_file, file pointer is left pointing immediately after image
 
-  **Call shape [`stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75305):**
+  **Call shape [`stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75304):**
 
   ```lm2
   image.stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
   ```
 
-  **Implementation in header:** [stb_image.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1502) · [LMX adapter: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75288)
+  **Implementation in header:** [stb_image.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1502) · [LMX adapter: image.lm2:75287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75287)
 
-  Source: [stb_image.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-471) · [LMX adapter: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75288) · [stb_image.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-475) · [LMX adapter: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75288)
+  Source: [stb_image.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-471) · [LMX adapter: image.lm2:75287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75287) · [stb_image.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-475) · [LMX adapter: image.lm2:75287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b5b10c442ca2b571).
 
@@ -926,14 +926,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `x`, `y` | Output image dimensions in stbi_load*. |
 | `infunc`, `dev`, `pool`, `sz_pool` | JPEG input callback, its context and workspace with byte size. Keep pool alive while decoder jd uses it. |
 
-- [`image.LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71876)
+- [`image.LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71875)
 
   Load a BMP image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71876):**
+  **Call shape [`SDL_LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71875):**
 
   ```lm2
   image.sdl\LoadBMP(input_file)
@@ -969,7 +969,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_bmp.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-676)
 
-  Source: [SDL_surface.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-574) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869) · [SDL_surface.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-592) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869)
+  Source: [SDL_surface.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-574) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868) · [SDL_surface.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-592) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7bce868151416f).
 
@@ -977,14 +977,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72113)
+- [`image.LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72112)
 
   Load a BMP image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72113):**
+  **Call shape [`SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72112):**
 
   ```lm2
   image.sdl\LoadBMP_IO(input_src input_closeio)
@@ -1008,7 +1008,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_bmp.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-210)
 
-  Source: [SDL_surface.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-552) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104) · [SDL_surface.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-572) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104)
+  Source: [SDL_surface.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-552) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103) · [SDL_surface.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-572) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39fc47f9b0415e49).
 
@@ -1016,14 +1016,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71883)
+- [`image.LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71882)
 
   Load a PNG image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71883):**
+  **Call shape [`SDL_LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71882):**
 
   ```lm2
   image.sdl\LoadPNG(input_file)
@@ -1051,7 +1051,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_stb.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-416)
 
-  Source: [SDL_surface.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-670) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869) · [SDL_surface.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-692) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869)
+  Source: [SDL_surface.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-670) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868) · [SDL_surface.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-692) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1608d6c1b448c77).
 
@@ -1059,14 +1059,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72121)
+- [`image.LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72120)
 
   Load a PNG image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72121):**
+  **Call shape [`SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72120):**
 
   ```lm2
   image.sdl\LoadPNG_IO(input_src input_closeio)
@@ -1094,7 +1094,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_stb.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-389)
 
-  Source: [SDL_surface.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-644) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104) · [SDL_surface.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-668) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104)
+  Source: [SDL_surface.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-644) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103) · [SDL_surface.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-668) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_439de9e0bb774c60).
 
@@ -1102,14 +1102,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image.LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71890)
+- [`image.LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71889)
 
   Load a BMP or PNG image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71890):**
+  **Call shape [`SDL_LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71889):**
 
   ```lm2
   image.sdl\LoadSurface(input_file)
@@ -1132,7 +1132,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_surface.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3134)
 
-  Source: [SDL_surface.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-533) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869) · [SDL_surface.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-550) · [LMX adapter: image.lm2:71869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71869)
+  Source: [SDL_surface.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-533) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868) · [SDL_surface.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-550) · [LMX adapter: image.lm2:71868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-71868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a69859430d1651d).
 
@@ -1140,14 +1140,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72129)
+- [`image.LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72128)
 
   Load a BMP or PNG image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72129):**
+  **Call shape [`SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72128):**
 
   ```lm2
   image.sdl\LoadSurface_IO(input_src input_closeio)
@@ -1170,7 +1170,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [SDL_surface.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3114)
 
-  Source: [SDL_surface.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-512) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104) · [SDL_surface.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-531) · [LMX adapter: image.lm2:72104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72104)
+  Source: [SDL_surface.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-512) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103) · [SDL_surface.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-531) · [LMX adapter: image.lm2:72103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_255061f3065f7ac7).
 
@@ -1178,11 +1178,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79751)
+- [`image.jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79750)
 
   TJpgDec API functions
 
-  **Call shape [`jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79751):**
+  **Call shape [`jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79750):**
 
   ```lm2
   image.tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
@@ -1190,7 +1190,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation:** [tjpgd.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-962)
 
-  Source: [tjpgd.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-93) · [LMX adapter: image.lm2:79737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79737) · [tjpgd.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-94) · [LMX adapter: image.lm2:79737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79737)
+  Source: [tjpgd.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-93) · [LMX adapter: image.lm2:79736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79736) · [tjpgd.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-94) · [LMX adapter: image.lm2:79736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79736)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7).
 
@@ -1213,14 +1213,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
       run:
           decoder :image.tjpgdec\JDEC
           workspace :[4096]uchar
-          TjpgNative.Transfer: io
+          graphics_tjpgdec.Transfer: io
           io\offset := 0
           io\pixels := 0
-          Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative.inputCallback() @workspace[0] 4096 @io) = TjpgNative.JDR_OK())
-          Standard\assert(decoder\width = 8 && decoder\height = 8)
-          Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative.outputCallback() 0) = TjpgNative.JDR_OK())
-          Standard\assert(io\pixels = 64)
-          Standard\puts("TJpgDec: 64 RGB pixels received")
+          standard.assert(image.tjpgdec\jd_prepare(@decoder graphics_tjpgdec.inputCallback() @workspace[0] 4096 @io) = graphics_tjpgdec.JDR_OK())
+          standard.assert(decoder\width = 8 && decoder\height = 8)
+          standard.assert(image.tjpgdec\jd_decomp(@decoder graphics_tjpgdec.outputCallback() 0) = graphics_tjpgdec.JDR_OK())
+          standard.assert(io\pixels = 64)
+          standard.puts("TJpgDec: 64 RGB pixels received")
           return: 0
   ```
 
@@ -1228,11 +1228,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.lm3&lang=en&ref=main#line-1)
 
-- [`image.lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69325)
+- [`image.lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69324)
 
   Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
 
-  **Call shape [`lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69325):**
+  **Call shape [`lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69324):**
 
   ```lm2
   image.lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
@@ -1248,7 +1248,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation in original .cpp:** [lodepng.cpp:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5621)
 
-  Source: [lodepng.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-181) · [LMX adapter: image.lm2:69314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69314) · [lodepng.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-185) · [LMX adapter: image.lm2:69314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69314)
+  Source: [lodepng.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-181) · [LMX adapter: image.lm2:69313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69313) · [lodepng.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-185) · [LMX adapter: image.lm2:69313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4ef60fb082640e25).
 
@@ -1256,7 +1256,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69334)
+- [`image.lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69333)
 
   Same as lodepng_decode_file, but always decodes to 32-bit RGBA raw image.
 
@@ -1280,7 +1280,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Pass input and output filenames as command arguments. Example license — zlib.
 
-  **Call shape [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69334):**
+  **Call shape [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69333):**
 
   ```lm2
   image.lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
@@ -1296,7 +1296,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation in original .cpp:** [lodepng.cpp:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5617)
 
-  Source: [lodepng.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-174) · [LMX adapter: image.lm2:69314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69314) · [lodepng.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-178) · [LMX adapter: image.lm2:69314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69314)
+  Source: [lodepng.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-174) · [LMX adapter: image.lm2:69313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69313) · [lodepng.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-178) · [LMX adapter: image.lm2:69313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a957778a973168d6).
 
@@ -1304,11 +1304,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69355)
+- [`image.lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69354)
 
   Load PNG from disk, from file with given name. Same as the other decode functions, but instead takes a filename as input.
 
-  **Call shape [`lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69355):**
+  **Call shape [`lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69354):**
 
   ```lm2
   image.lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
@@ -1324,7 +1324,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation in original .cpp:** [lodepng.cpp:5603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5603)
 
-  Source: [lodepng.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-164) · [LMX adapter: image.lm2:69339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69339) · [lodepng.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-170) · [LMX adapter: image.lm2:69339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69339)
+  Source: [lodepng.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-164) · [LMX adapter: image.lm2:69338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69338) · [lodepng.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-170) · [LMX adapter: image.lm2:69338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0727a498dc88b698).
 
@@ -1332,7 +1332,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69135)
+- [`image.lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69134)
 
   Load a file from disk into buffer. The function allocates the out buffer, and after usage you should free it.
 
@@ -1361,7 +1361,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Pass input and output filenames as command arguments. Example license — zlib.
 
-  **Call shape [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69135):**
+  **Call shape [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69134):**
 
   ```lm2
   image.lodepng\lodepng_load_file(input_out input_outsize input_filename)
@@ -1369,7 +1369,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **C implementation in original .cpp:** [lodepng.cpp:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-377)
 
-  Source: [lodepng.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1168) · [LMX adapter: image.lm2:69123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69123) · [lodepng.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1179) · [LMX adapter: image.lm2:69123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69123)
+  Source: [lodepng.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1168) · [LMX adapter: image.lm2:69122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69122) · [lodepng.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1179) · [LMX adapter: image.lm2:69122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_849b11263f6983ce).
 
@@ -1377,17 +1377,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75182)
+- [`image.stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75181)
 
-  **Call shape [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75182):**
+  **Call shape [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75181):**
 
   ```lm2
   image.stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1474) · [LMX adapter: image.lm2:75169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75169)
+  **Implementation in header:** [stb_image.h:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1474) · [LMX adapter: image.lm2:75168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75168)
 
-  Source: [stb_image.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-488) · [LMX adapter: image.lm2:75169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75169)
+  Source: [stb_image.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-488) · [LMX adapter: image.lm2:75168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_52b404e7dfec095c).
 
@@ -1395,17 +1395,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75165)
+- [`image.stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75164)
 
-  **Call shape [`stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75165):**
+  **Call shape [`stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75164):**
 
   ```lm2
   image.stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1491) · [LMX adapter: image.lm2:75152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75152)
+  **Implementation in header:** [stb_image.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1491) · [LMX adapter: image.lm2:75151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75151)
 
-  Source: [stb_image.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-466) · [LMX adapter: image.lm2:75152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75152)
+  Source: [stb_image.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-466) · [LMX adapter: image.lm2:75151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_63f4398042afd023).
 
@@ -1413,17 +1413,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74512)
+- [`image.stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74511)
 
-  **Call shape [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74512):**
+  **Call shape [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74511):**
 
   ```lm2
   image.stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1434) · [LMX adapter: image.lm2:74501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74501)
+  **Implementation in header:** [stb_image.h:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1434) · [LMX adapter: image.lm2:74500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74500)
 
-  Source: [stb_image.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-470) · [LMX adapter: image.lm2:74501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74501)
+  Source: [stb_image.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-470) · [LMX adapter: image.lm2:74500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_89715e7a5d12f9cc).
 
@@ -1431,17 +1431,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74527)
+- [`image.stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74526)
 
-  **Call shape [`stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74527):**
+  **Call shape [`stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74526):**
 
   ```lm2
   image.stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1444) · [LMX adapter: image.lm2:74516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74516)
+  **Implementation in header:** [stb_image.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1444) · [LMX adapter: image.lm2:74515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74515)
 
-  Source: [stb_image.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-492) · [LMX adapter: image.lm2:74516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74516)
+  Source: [stb_image.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-492) · [LMX adapter: image.lm2:74515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_93e91ba8166864dd).
 
@@ -1449,17 +1449,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75148)
+- [`image.stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75147)
 
-  **Call shape [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75148):**
+  **Call shape [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75147):**
 
   ```lm2
   image.stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1540) · [LMX adapter: image.lm2:75135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75135)
+  **Implementation in header:** [stb_image.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1540) · [LMX adapter: image.lm2:75134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75134)
 
-  Source: [stb_image.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-501) · [LMX adapter: image.lm2:75135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75135)
+  Source: [stb_image.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-501) · [LMX adapter: image.lm2:75134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_16e530e2fafb691d).
 
@@ -1467,17 +1467,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74497)
+- [`image.stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74496)
 
-  **Call shape [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74497):**
+  **Call shape [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74496):**
 
   ```lm2
   image.stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1561) · [LMX adapter: image.lm2:74486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74486)
+  **Implementation in header:** [stb_image.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1561) · [LMX adapter: image.lm2:74485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74485)
 
-  Source: [stb_image.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-505) · [LMX adapter: image.lm2:74486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74486)
+  Source: [stb_image.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-505) · [LMX adapter: image.lm2:74485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8e39fc20fea207ce).
 
@@ -1531,14 +1531,14 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 | `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Decode flags and stb_image vertical-flip/unpremultiply settings. |
 | `arg1`, `arg2` | In WebPAnimDecoderOptionsInitInternal: arg1 receives animation options; arg2 is the ABI version. |
 
-- [`image.ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72416)
+- [`image.ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72415)
 
   Retrieves a single pixel from a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72416):**
+  **Call shape [`SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72415):**
 
   ```lm2
   image.sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1562,7 +1562,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [SDL_surface.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2760)
 
-  Source: [SDL_surface.h:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1657) · [LMX adapter: image.lm2:72401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72401) · [SDL_surface.h:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1685) · [LMX adapter: image.lm2:72401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72401)
+  Source: [SDL_surface.h:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1657) · [LMX adapter: image.lm2:72400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72400) · [SDL_surface.h:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1685) · [LMX adapter: image.lm2:72400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f49c37b8c186e64).
 
@@ -1570,14 +1570,14 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72440)
+- [`image.ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72439)
 
   Retrieves a single pixel from a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72440):**
+  **Call shape [`SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72439):**
 
   ```lm2
   image.sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1598,7 +1598,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [SDL_surface.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2850)
 
-  Source: [SDL_surface.h:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1687) · [LMX adapter: image.lm2:72421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72421) · [SDL_surface.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1712) · [LMX adapter: image.lm2:72421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72421)
+  Source: [SDL_surface.h:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1687) · [LMX adapter: image.lm2:72420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72420) · [SDL_surface.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=en#line-1712) · [LMX adapter: image.lm2:72420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c90578d59c7e9bab).
 
@@ -1606,11 +1606,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68330)
+- [`image.WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68329)
 
   Grab the internal demuxer object. Getting the demuxer object can be useful if one wants to use operations only available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned demuxer object is owned by 'dec' and is valid only until the next call to WebPAnimDecoderDelete().
 
-  **Call shape [`WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68330):**
+  **Call shape [`WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68329):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderGetDemuxer(input_dec)
@@ -1626,7 +1626,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [anim_decode.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-468)
 
-  Source: [demux.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-349) · [LMX adapter: image.lm2:68322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68322) · [demux.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-357) · [LMX adapter: image.lm2:68322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68322)
+  Source: [demux.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-349) · [LMX adapter: image.lm2:68321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68321) · [demux.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-357) · [LMX adapter: image.lm2:68321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_18d57f56c95fea96).
 
@@ -1634,19 +1634,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68025)
+- [`image.WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68024)
 
   Should always be called, to initialize a fresh WebPAnimDecoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimDecoderOptionsInit() must have succeeded before using the 'dec_options' object.
 
-  **Call shape [`WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68025):**
+  **Call shape [`WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68024):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
   ```
 
-  **Implementation in header:** [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271) · [LMX adapter: image.lm2:68016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68016)
+  **Implementation in header:** [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271) · [LMX adapter: image.lm2:68015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68015)
 
-  Source: [demux.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-267) · [LMX adapter: image.lm2:68016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68016) · [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271) · [LMX adapter: image.lm2:68016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68016)
+  Source: [demux.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-267) · [LMX adapter: image.lm2:68015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68015) · [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271) · [LMX adapter: image.lm2:68015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_942e9c1c9740dc84).
 
@@ -1654,11 +1654,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66818)
+- [`image.WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66817)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66818):**
+  **Call shape [`WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66817):**
 
   ```lm2
   image.libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
@@ -1666,7 +1666,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [anim_decode.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-64)
 
-  Source: [demux.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-263) · [LMX adapter: image.lm2:66809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66809) · [demux.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-264) · [LMX adapter: image.lm2:66809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66809)
+  Source: [demux.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-263) · [LMX adapter: image.lm2:66808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66808) · [demux.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-264) · [LMX adapter: image.lm2:66808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_30b8d87f1888b07c).
 
@@ -1674,11 +1674,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66458)
+- [`image.WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66457)
 
   Non-incremental version. This version decodes the full data at once, taking 'config' into account. Returns decoding status (which should be VP8_STATUS_OK if the decoding was successful). Note that 'config' cannot be NULL.
 
-  **Call shape [`WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66458):**
+  **Call shape [`WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66457):**
 
   ```lm2
   image.libwebp\WebPDecode(input_data input_data_size input_config)
@@ -1686,7 +1686,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-822)
 
-  Source: [decode.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-505) · [LMX adapter: image.lm2:66446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66446) · [decode.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-508) · [LMX adapter: image.lm2:66446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66446)
+  Source: [decode.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-505) · [LMX adapter: image.lm2:66445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66445) · [decode.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-508) · [LMX adapter: image.lm2:66445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_591f64bd91e96981).
 
@@ -1694,11 +1694,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66525)
+- [`image.WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66524)
 
   Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
 
-  **Call shape [`WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66525):**
+  **Call shape [`WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66524):**
 
   ```lm2
   image.libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
@@ -1706,7 +1706,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-656)
 
-  Source: [decode.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-64) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514) · [decode.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-65) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514)
+  Source: [decode.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-64) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513) · [decode.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-65) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_cc476b7a228e3ee0).
 
@@ -1714,9 +1714,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66608)
+- [`image.WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66607)
 
-  **Call shape [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66608):**
+  **Call shape [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66607):**
 
   ```lm2
   image.libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1724,7 +1724,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-570)
 
-  Source: [decode.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-106) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594)
+  Source: [decode.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-106) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7050e504f2cc5009).
 
@@ -1732,11 +1732,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66534)
+- [`image.WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66533)
 
   Same as WebPDecodeRGB, but returning B, G, R, B, G, R... ordered data.
 
-  **Call shape [`WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66534):**
+  **Call shape [`WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66533):**
 
   ```lm2
   image.libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
@@ -1744,7 +1744,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-661)
 
-  Source: [decode.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-77) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514) · [decode.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-78) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514)
+  Source: [decode.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-77) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513) · [decode.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-78) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_acf44acd46b24af9).
 
@@ -1752,11 +1752,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66543)
+- [`image.WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66542)
 
   Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
 
-  **Call shape [`WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66543):**
+  **Call shape [`WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66542):**
 
   ```lm2
   image.libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
@@ -1764,7 +1764,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-666)
 
-  Source: [decode.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-68) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514) · [decode.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-69) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514)
+  Source: [decode.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-68) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513) · [decode.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-69) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02837e3b1257497e).
 
@@ -1772,9 +1772,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66618)
+- [`image.WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66617)
 
-  **Call shape [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66618):**
+  **Call shape [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66617):**
 
   ```lm2
   image.libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1782,7 +1782,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-580)
 
-  Source: [decode.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-109) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594)
+  Source: [decode.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-109) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c82e687311322e00).
 
@@ -1790,9 +1790,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66628)
+- [`image.WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66627)
 
-  **Call shape [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66628):**
+  **Call shape [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66627):**
 
   ```lm2
   image.libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1800,7 +1800,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-575)
 
-  Source: [decode.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-118) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594)
+  Source: [decode.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-118) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfc8b2d3fbe836af).
 
@@ -1808,11 +1808,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66553)
+- [`image.WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66552)
 
   Same as WebPDecodeRGBA, but returning R, G, B, R, G, B... ordered data. If the bitstream contains transparency, it is ignored.
 
-  **Call shape [`WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66553):**
+  **Call shape [`WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66552):**
 
   ```lm2
   image.libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
@@ -1820,7 +1820,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-646)
 
-  Source: [decode.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-72) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514) · [decode.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-74) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514)
+  Source: [decode.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-72) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513) · [decode.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-74) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4b9f63238488dda1).
 
@@ -1828,11 +1828,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66564)
+- [`image.WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66563)
 
   Decodes WebP images pointed to by 'data' and returns RGBA samples, along with the dimensions in *width and *height. The ordering of samples in memory is R, G, B, A, R, G, B, A... in scan order (endian-independent). The returned pointer should be deleted calling WebPFree(). Returns NULL in case of error.
 
-  **Call shape [`WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66564):**
+  **Call shape [`WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66563):**
 
   ```lm2
   image.libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
@@ -1840,7 +1840,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-651)
 
-  Source: [decode.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-56) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514) · [decode.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-61) · [LMX adapter: image.lm2:66514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66514)
+  Source: [decode.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-56) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513) · [decode.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-61) · [LMX adapter: image.lm2:66513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bc8d3e78c0477a13).
 
@@ -1848,11 +1848,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66641)
+- [`image.WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66640)
 
   These five functions are variants of the above ones, that decode the image directly into a pre-allocated buffer 'output_buffer'. The maximum storage available in this buffer is indicated by 'output_buffer_size'. If this storage is not sufficient (or an error occurred), NULL is returned. Otherwise, output_buffer is returned, for convenience. The parameter 'output_stride' specifies the distance (in bytes) between scanlines. Hence, output_buffer_size is expected to be at least output_stride x picture-height.
 
-  **Call shape [`WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66641):**
+  **Call shape [`WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66640):**
 
   ```lm2
   image.libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1860,7 +1860,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-565)
 
-  Source: [decode.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-95) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594) · [decode.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-103) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594)
+  Source: [decode.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-95) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593) · [decode.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-103) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c1b65e9bbb83cc6d).
 
@@ -1868,11 +1868,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66652)
+- [`image.WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66651)
 
   RGB and BGR variants. Here too the transparency information, if present, will be dropped and ignored.
 
-  **Call shape [`WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66652):**
+  **Call shape [`WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66651):**
 
   ```lm2
   image.libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1880,7 +1880,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-560)
 
-  Source: [decode.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-113) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594) · [decode.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-115) · [LMX adapter: image.lm2:66594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66594)
+  Source: [decode.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-113) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593) · [decode.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-115) · [LMX adapter: image.lm2:66593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_45e3764ce25cc545).
 
@@ -1888,11 +1888,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66589)
+- [`image.WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66588)
 
   Decode WebP images pointed to by 'data' to Y'UV format(*).
 
-  **Call shape [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66589):**
+  **Call shape [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66588):**
 
   ```lm2
   image.libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
@@ -1907,7 +1907,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-671)
 
-  Source: [decode.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-81) · [LMX adapter: image.lm2:66569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66569) · [decode.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-91) · [LMX adapter: image.lm2:66569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66569)
+  Source: [decode.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-81) · [LMX adapter: image.lm2:66568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66568) · [decode.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-91) · [LMX adapter: image.lm2:66568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fc1103b16018c4f2).
 
@@ -1915,11 +1915,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66686)
+- [`image.WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66685)
 
   WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers. This function requires the strides to be passed: one for the luma plane and one for each of the chroma ones. The size of each plane buffer is passed as 'luma_size', 'u_size' and 'v_size' respectively. Pointer to the luma plane ('*luma') is returned or NULL if an error occurred during decoding (or because some buffers were found to be too small).
 
-  **Call shape [`WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66686):**
+  **Call shape [`WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66685):**
 
   ```lm2
   image.libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -1927,7 +1927,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-585)
 
-  Source: [decode.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-122) · [LMX adapter: image.lm2:66657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66657) · [decode.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-129) · [LMX adapter: image.lm2:66657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66657)
+  Source: [decode.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-122) · [LMX adapter: image.lm2:66656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66656) · [decode.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-129) · [LMX adapter: image.lm2:66656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2a8dbbe51df85a97).
 
@@ -1935,7 +1935,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67954)
+- [`image.WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67953)
 
   Return the decoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
@@ -1959,7 +1959,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67954):**
+  **Call shape [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67953):**
 
   ```lm2
   image.libwebp\WebPGetDecoderVersion()
@@ -1967,7 +1967,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [vp8_dec.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=en#line-36)
 
-  Source: [decode.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-39) · [LMX adapter: image.lm2:67941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67941) · [decode.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-41) · [LMX adapter: image.lm2:67941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67941)
+  Source: [decode.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-39) · [LMX adapter: image.lm2:67940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67940) · [decode.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-41) · [LMX adapter: image.lm2:67940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b4fa37c89c11a23d).
 
@@ -1975,11 +1975,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68364)
+- [`image.WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68363)
 
   Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
-  **Call shape [`WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68364):**
+  **Call shape [`WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68363):**
 
   ```lm2
   image.libwebp\WebPValidateDecoderConfig(input_config)
@@ -1987,7 +1987,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [webp_dec.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-759)
 
-  Source: [decode.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-486) · [LMX adapter: image.lm2:68358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68358) · [decode.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-488) · [LMX adapter: image.lm2:68358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68358)
+  Source: [decode.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-486) · [LMX adapter: image.lm2:68357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68357) · [decode.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-488) · [LMX adapter: image.lm2:68357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_08225e06c96dde3f).
 
@@ -1995,13 +1995,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64328)
+- [`image.bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64327)
 
   Decode a BMP
 
   **Result:** BMP_OK on success
 
-  **Call shape [`bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64328):**
+  **Call shape [`bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64327):**
 
   ```lm2
   image.libnsbmp\bmp_decode(input_bmp)
@@ -2020,7 +2020,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [libnsbmp.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
-  Source: [libnsbmp.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:64321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321)
+  Source: [libnsbmp.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:64320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_61e3e1c3a25bfd45).
 
@@ -2042,16 +2042,16 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   NsbmpPixel:
       return: int
       run:
-          callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative.bitmapCallbacks()
+          callbacks :image.libnsbmp\bmp_bitmap_callback_vt netsurf_extra_libnsbmp.bitmapCallbacks()
           bitmapImage :image.libnsbmp\bmp_image
-          Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative.BMP_OK())
-          Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative.BMP_OK())
-          Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-          Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative.BMP_OK())
-          pixel :@uint8_t NsBmpNative.pixelBuffer(bitmapImage\bitmap)
-          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          standard.assert(image.bmp_create(@bitmapImage, @callbacks) = netsurf_extra_libnsbmp.BMP_OK())
+          standard.assert(image.bmp_analyse(@bitmapImage, 58, @(more_data_nsbmp_pixel.BmpPixelFixture\bytes[0])) = netsurf_extra_libnsbmp.BMP_OK())
+          standard.assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+          standard.assert(image.bmp_decode(@bitmapImage) = netsurf_extra_libnsbmp.BMP_OK())
+          pixel :@uint8_t netsurf_extra_libnsbmp.pixelBuffer(bitmapImage\bitmap)
+          standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image.bmp_finalise(@bitmapImage)
-          Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+          standard.puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
           return: 0
   ```
 
@@ -2059,13 +2059,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.lm3&lang=en&ref=main#line-1)
 
-- [`image.bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64272)
+- [`image.bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64271)
 
   Decode a BMP using "limited transparency"
 
   **Result:** BMP_OK on success
 
-  **Call shape [`bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64272):**
+  **Call shape [`bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64271):**
 
   ```lm2
   image.libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -2089,7 +2089,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [libnsbmp.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
-  Source: [libnsbmp.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262)
+  Source: [libnsbmp.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_a70ae5a64bd1bfb3).
 
@@ -2097,19 +2097,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2380)
+- [`image.cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2379)
 
   return 1 for success, 0 for failures
 
-  **Call shape [`cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2380):**
+  **Call shape [`cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2379):**
 
   ```lm2
   image.cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
   ```
 
-  **Implementation in header:** [cute_png.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661) · [LMX adapter: image.lm2:2368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2368)
+  **Implementation in header:** [cute_png.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661) · [LMX adapter: image.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2367)
 
-  Source: [cute_png.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-141) · [LMX adapter: image.lm2:2368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2368) · [cute_png.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-142) · [LMX adapter: image.lm2:2368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2368)
+  Source: [cute_png.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-141) · [LMX adapter: image.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2367) · [cute_png.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-142) · [LMX adapter: image.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc).
 
@@ -2117,17 +2117,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2270)
+- [`image.cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2269)
 
-  **Call shape [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2270):**
+  **Call shape [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2269):**
 
   ```lm2
   image.cute_png\cp_load_blank(input_w input_h)
   ```
 
-  **Implementation in header:** [cute_png.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332) · [LMX adapter: image.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2264)
+  **Implementation in header:** [cute_png.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332) · [LMX adapter: image.lm2:2263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2263)
 
-  Source: [cute_png.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-171) · [LMX adapter: image.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2264)
+  Source: [cute_png.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-171) · [LMX adapter: image.lm2:2263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c045a2adb353bc95).
 
@@ -2135,19 +2135,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2259)
+- [`image.cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2258)
 
   loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels these two functions return cp_indexed_image_t::pix as 0 in event of errors call free on cp_indexed_image_t::pix when done, or call cp_free_indexed_png
 
-  **Call shape [`cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2259):**
+  **Call shape [`cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2258):**
 
   ```lm2
   image.cute_png\cp_load_indexed_png(input_file_name)
   ```
 
-  **Implementation in header:** [cute_png.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407) · [LMX adapter: image.lm2:2251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2251)
+  **Implementation in header:** [cute_png.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407) · [LMX adapter: image.lm2:2250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2250)
 
-  Source: [cute_png.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-178) · [LMX adapter: image.lm2:2251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2251) · [cute_png.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-181) · [LMX adapter: image.lm2:2251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2251)
+  Source: [cute_png.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-178) · [LMX adapter: image.lm2:2250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2250) · [cute_png.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-181) · [LMX adapter: image.lm2:2250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_d6624ab61d095213).
 
@@ -2155,17 +2155,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2326)
+- [`image.cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2325)
 
-  **Call shape [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2326):**
+  **Call shape [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2325):**
 
   ```lm2
   image.cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
   ```
 
-  **Implementation in header:** [cute_png.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445) · [LMX adapter: image.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2319)
+  **Implementation in header:** [cute_png.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445) · [LMX adapter: image.lm2:2318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2318)
 
-  Source: [cute_png.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-182) · [LMX adapter: image.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2319)
+  Source: [cute_png.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-182) · [LMX adapter: image.lm2:2318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_91c3e3dc9376e220).
 
@@ -2173,19 +2173,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2247)
+- [`image.cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2246)
 
   these two functions return cp_image_t::pix as 0 in event of errors call free on cp_image_t::pix when done, or call cp_free_png
 
-  **Call shape [`cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2247):**
+  **Call shape [`cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2246):**
 
   ```lm2
   image.cute_png\cp_load_png(input_file_name)
   ```
 
-  **Implementation in header:** [cute_png.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341) · [LMX adapter: image.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2240)
+  **Implementation in header:** [cute_png.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341) · [LMX adapter: image.lm2:2239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2239)
 
-  Source: [cute_png.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-167) · [LMX adapter: image.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2240) · [cute_png.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-169) · [LMX adapter: image.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2240)
+  Source: [cute_png.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-167) · [LMX adapter: image.lm2:2239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2239) · [cute_png.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-169) · [LMX adapter: image.lm2:2239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c45af86eae44e39f).
 
@@ -2193,17 +2193,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2315)
+- [`image.cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2314)
 
-  **Call shape [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2315):**
+  **Call shape [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2314):**
 
   ```lm2
   image.cute_png\cp_load_png_mem(input_png_data input_png_length)
   ```
 
-  **Implementation in header:** [cute_png.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217) · [LMX adapter: image.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2308)
+  **Implementation in header:** [cute_png.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217) · [LMX adapter: image.lm2:2307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2307)
 
-  Source: [cute_png.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-170) · [LMX adapter: image.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2308)
+  Source: [cute_png.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-170) · [LMX adapter: image.lm2:2307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_45d4b590b141bf91).
 
@@ -2224,20 +2224,20 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   MoreSystemsCutePngAlpha:
       return: int
       run:
-          pixels :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
-          Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
+          pixels :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(@(more_systems_media.SystemsFixtures\png[0]) length(more_systems_media.SystemsFixtures\png))
+          standard.assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
           image.cute_png\cp_premultiply(@pixels)
-          Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
-          Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
+          standard.assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
+          standard.assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
           encoded :image.cute_png\cp_saved_png_t image.cute_png\cp_save_png_to_memory(@pixels)
-          Standard\assert(encoded\data != 0 && encoded\size > 0)
+          standard.assert(encoded\data != 0 && encoded\size > 0)
           restored :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(encoded\data encoded\size)
-          Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
-          Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
+          standard.assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
+          standard.assert(standard.memcmp(restored\pix pixels\pix 8) = 0)
           image.cute_png\cp_free_png(@restored)
-          Standard\free(encoded\data)
+          standard.free(encoded\data)
           image.cute_png\cp_free_png(@pixels)
-          Standard\puts("premultiplied green = 128; alpha = 128")
+          standard.puts("premultiplied green = 128; alpha = 128")
           return: 0
   ```
 
@@ -2245,19 +2245,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.lm3&lang=en&ref=main#line-1)
 
-- [`image.cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2341)
+- [`image.cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2340)
 
   Reads the w/h of the png without doing any other decompression or parsing.
 
-  **Call shape [`cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2341):**
+  **Call shape [`cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2340):**
 
   ```lm2
   image.cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
   ```
 
-  **Implementation in header:** [cute_png.h:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380) · [LMX adapter: image.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2331)
+  **Implementation in header:** [cute_png.h:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380) · [LMX adapter: image.lm2:2330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2330)
 
-  Source: [cute_png.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-175) · [LMX adapter: image.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2331) · [cute_png.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-176) · [LMX adapter: image.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2331)
+  Source: [cute_png.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-175) · [LMX adapter: image.lm2:2330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2330) · [cute_png.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-176) · [LMX adapter: image.lm2:2330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1f6c5ef8d872f001).
 
@@ -2265,9 +2265,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79732)
+- [`image.jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79731)
 
-  **Call shape [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79732):**
+  **Call shape [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79731):**
 
   ```lm2
   image.tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
@@ -2275,7 +2275,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [tjpgd.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-1118)
 
-  Source: [tjpgd.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-95) · [LMX adapter: image.lm2:79723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79723) · [tjpgd.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-1119)
+  Source: [tjpgd.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.h&lang=en#line-95) · [LMX adapter: image.lm2:79722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79722) · [tjpgd.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-1119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_ad25fd77f65640fe).
 
@@ -2283,7 +2283,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69430)
+- [`image.lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69429)
 
   Same as lodepng_decode_memory, but uses a LodePNGState to allow custom settings and getting much more information about the PNG image and color mode.
 
@@ -2307,7 +2307,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Pass input and output filenames as command arguments. Example license — zlib.
 
-  **Call shape [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69430):**
+  **Call shape [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69429):**
 
   ```lm2
   image.lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
@@ -2315,7 +2315,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5532)
 
-  Source: [lodepng.h:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-980) · [LMX adapter: image.lm2:69414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69414) · [lodepng.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-984) · [LMX adapter: image.lm2:69414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69414)
+  Source: [lodepng.h:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-980) · [LMX adapter: image.lm2:69413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69413) · [lodepng.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-984) · [LMX adapter: image.lm2:69413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_35d8146afdd8698b).
 
@@ -2323,11 +2323,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69373)
+- [`image.lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69372)
 
   Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
 
-  **Call shape [`lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69373):**
+  **Call shape [`lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69372):**
 
   ```lm2
   image.lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
@@ -2335,7 +2335,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:5598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5598)
 
-  Source: [lodepng.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-159) · [LMX adapter: image.lm2:69360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69360) · [lodepng.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-160) · [LMX adapter: image.lm2:69360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69360)
+  Source: [lodepng.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-159) · [LMX adapter: image.lm2:69359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69359) · [lodepng.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-160) · [LMX adapter: image.lm2:69359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a3f6bf3e99e19775).
 
@@ -2343,7 +2343,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69383)
+- [`image.lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69382)
 
   Same as lodepng_decode_memory, but always decodes to 32-bit RGBA raw image
 
@@ -2367,7 +2367,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Pass input and output filenames as command arguments. Example license — zlib.
 
-  **Call shape [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69383):**
+  **Call shape [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69382):**
 
   ```lm2
   image.lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
@@ -2375,7 +2375,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:5594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5594)
 
-  Source: [lodepng.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-155) · [LMX adapter: image.lm2:69360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69360) · [lodepng.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-156) · [LMX adapter: image.lm2:69360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69360)
+  Source: [lodepng.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-155) · [LMX adapter: image.lm2:69359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69359) · [lodepng.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-156) · [LMX adapter: image.lm2:69359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_caf3978dd36bb36a).
 
@@ -2383,13 +2383,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69409)
+- [`image.lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69408)
 
   Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out).
 
   **Result:** LodePNG error code (0 means no error).
 
-  **Call shape [`lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69409):**
+  **Call shape [`lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69408):**
 
   ```lm2
   image.lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
@@ -2406,7 +2406,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:5577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5577)
 
-  Source: [lodepng.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-136) · [LMX adapter: image.lm2:69388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69388) · [lodepng.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-151) · [LMX adapter: image.lm2:69388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69388)
+  Source: [lodepng.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-136) · [LMX adapter: image.lm2:69387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69387) · [lodepng.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-151) · [LMX adapter: image.lm2:69387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_61b08626f94e1fb0).
 
@@ -2414,9 +2414,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69564)
+- [`image.lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69563)
 
-  **Call shape [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69564):**
+  **Call shape [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69563):**
 
   ```lm2
   image.lodepng\lodepng_decoder_settings_init(input_settings)
@@ -2424,7 +2424,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:5626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5626)
 
-  Source: [lodepng.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-848) · [LMX adapter: image.lm2:69560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69560) · [lodepng.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-848) · [LMX adapter: image.lm2:69560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69560)
+  Source: [lodepng.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-848) · [LMX adapter: image.lm2:69559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69559) · [lodepng.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-848) · [LMX adapter: image.lm2:69559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55d09ab62f1b7a04).
 
@@ -2432,11 +2432,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69202)
+- [`image.lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69201)
 
   Inflate a buffer. Inflate is the decompression step of deflate. Out buffer must be freed after use.
 
-  **Call shape [`lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69202):**
+  **Call shape [`lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69201):**
 
   ```lm2
   image.lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
@@ -2444,7 +2444,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation in original .cpp:** [lodepng.cpp:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-1399)
 
-  Source: [lodepng.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1124) · [LMX adapter: image.lm2:69187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69187) · [lodepng.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1125) · [LMX adapter: image.lm2:69187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69187)
+  Source: [lodepng.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1124) · [LMX adapter: image.lm2:69186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69186) · [lodepng.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1125) · [LMX adapter: image.lm2:69186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_68eb03b9f9913253).
 
@@ -2452,13 +2452,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.njDecode`](../../docs/core_catalog/bindings/image.lm2#L70026)
+- [`image.njDecode`](../../docs/core_catalog/bindings/image.lm2#L70025)
 
   njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into internal buffers. Parameters: jpeg = The pointer to the memory dump. size = The size of the JPEG file.
 
   **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-  **Call shape [`njDecode`](../../docs/core_catalog/bindings/image.lm2#L70026):**
+  **Call shape [`njDecode`](../../docs/core_catalog/bindings/image.lm2#L70025):**
 
   ```lm2
   image.nanojpeg\njDecode(input_jpeg input_size)
@@ -2474,13 +2474,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64514)
+- [`image.nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64513)
 
   Decodes a GIF frame.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64514):**
+  **Call shape [`nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64513):**
 
   ```lm2
   image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -2495,7 +2495,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [gif.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1951)
 
-  Source: [gif.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1950) · [nsgif.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-348) · [LMX adapter: image.lm2:64502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64502)
+  Source: [gif.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1950) · [nsgif.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-348) · [LMX adapter: image.lm2:64501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_bf297ee77f7bb39e).
 
@@ -2517,19 +2517,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   NsgifFrame:
       return: int
       run:
-          NsGifNative\BitmapCallbacks: callbacks := NsGifNative.bitmapCallbacks()
+          netsurf_extra_libnsgif.BitmapCallbacks: callbacks := netsurf_extra_libnsgif.bitmapCallbacks()
           decoder :@image.libnsgif\nsgif_t
           bitmap :@image.libnsgif\nsgif_bitmap_t
-          Standard\assert(image.nsgif_create(@callbacks, NsGifNative.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative.NSGIF_OK())
-          Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative.NSGIF_OK())
+          standard.assert(image.nsgif_create(@callbacks, netsurf_extra_libnsgif.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = netsurf_extra_libnsgif.NSGIF_OK())
+          standard.assert(image.nsgif_data_scan(decoder, 35, @(more_data_nsgif_frame.GifFrameFixture\bytes[0])) = netsurf_extra_libnsgif.NSGIF_OK())
           image.nsgif_data_complete(decoder)
           const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
-          Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-          Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative.NSGIF_OK())
-          pixel :@uint8_t NsGifNative.pixelBuffer(bitmap)
-          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          standard.assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+          standard.assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = netsurf_extra_libnsgif.NSGIF_OK())
+          pixel :@uint8_t netsurf_extra_libnsgif.pixelBuffer(bitmap)
+          standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image.nsgif_destroy(decoder)
-          Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+          standard.puts("GIF frame 0: RGBA 255, 0, 0, 255")
           return: 0
   ```
 
@@ -2537,11 +2537,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=en&ref=main#line-1)
 
-- [`image.qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70624)
+- [`image.qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70623)
 
   Decode a QOI image from memory.
 
-  **Call shape [`qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70624):**
+  **Call shape [`qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70623):**
 
   ```lm2
   image.qoi\qoi_decode(input_data input_size input_desc input_channels)
@@ -2558,9 +2558,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   </details>
 
-  **Implementation in header:** [qoi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488) · [LMX adapter: image.lm2:70612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70612)
+  **Implementation in header:** [qoi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488) · [LMX adapter: image.lm2:70611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70611)
 
-  Source: [qoi.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-281) · [LMX adapter: image.lm2:70612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70612) · [qoi.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-289) · [LMX adapter: image.lm2:70612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70612)
+  Source: [qoi.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-281) · [LMX adapter: image.lm2:70611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70611) · [qoi.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-289) · [LMX adapter: image.lm2:70611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb).
 
@@ -2568,9 +2568,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65388)
+- [`image.spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65387)
 
-  **Call shape [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65388):**
+  **Call shape [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65387):**
 
   ```lm2
   image.libspng\spng_decode_chunks(input_ctx)
@@ -2578,7 +2578,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [spng.c:3608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3608)
 
-  Source: [spng.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-471) · [LMX adapter: image.lm2:65383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65383)
+  Source: [spng.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-471) · [LMX adapter: image.lm2:65382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_8713fcb90bc83a7c).
 
@@ -2586,7 +2586,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64881)
+- [`image.spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64880)
 
   Decode
 
@@ -2610,7 +2610,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Supply a PNG image. Example license — BSD-2-Clause.
 
-  **Call shape [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64881):**
+  **Call shape [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64880):**
 
   ```lm2
   image.libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
@@ -2618,7 +2618,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [spng.c:3618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3618)
 
-  Source: [spng.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-465) · [LMX adapter: image.lm2:64868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64868) · [spng.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64868)
+  Source: [spng.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-465) · [LMX adapter: image.lm2:64867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64867) · [spng.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64867)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ff43f251bf1564b7).
 
@@ -2626,7 +2626,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64829)
+- [`image.spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64828)
 
   **Upstream usage excerpt:**
 
@@ -2648,7 +2648,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Supply a PNG image. Example license — BSD-2-Clause.
 
-  **Call shape [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64829):**
+  **Call shape [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64828):**
 
   ```lm2
   image.libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
@@ -2656,7 +2656,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **C implementation:** [spng.c:5360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360)
 
-  Source: [spng.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64820) · [example.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-163)
+  Source: [spng.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64819) · [example.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_990f3d70ee3bd816).
 
@@ -2664,17 +2664,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74345)
+- [`image.stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74344)
 
-  **Call shape [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74345):**
+  **Call shape [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74344):**
 
   ```lm2
   image.stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1424) · [LMX adapter: image.lm2:74334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74334)
+  **Implementation in header:** [stb_image.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1424) · [LMX adapter: image.lm2:74333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74333)
 
-  Source: [stb_image.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-469) · [LMX adapter: image.lm2:74334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74334)
+  Source: [stb_image.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-469) · [LMX adapter: image.lm2:74333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef4d228ee73a8300).
 
@@ -2682,17 +2682,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74360)
+- [`image.stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74359)
 
-  **Call shape [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74360):**
+  **Call shape [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74359):**
 
   ```lm2
   image.stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1454) · [LMX adapter: image.lm2:74349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74349)
+  **Implementation in header:** [stb_image.h:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1454) · [LMX adapter: image.lm2:74348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74348)
 
-  Source: [stb_image.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-491) · [LMX adapter: image.lm2:74349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74349)
+  Source: [stb_image.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-491) · [LMX adapter: image.lm2:74348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f3d1c88d30a1d8ac).
 
@@ -2700,11 +2700,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75283)
+- [`image.stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75282)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75283):**
+  **Call shape [`stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75282):**
 
   ```lm2
   image.stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2717,9 +2717,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   </details>
 
-  **Implementation in header:** [stb_image.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1467) · [LMX adapter: image.lm2:75269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75269)
+  **Implementation in header:** [stb_image.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1467) · [LMX adapter: image.lm2:75268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75268)
 
-  Source: [stb_image.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-482) · [LMX adapter: image.lm2:75269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75269) · [stb_image.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-487) · [LMX adapter: image.lm2:75269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75269)
+  Source: [stb_image.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-482) · [LMX adapter: image.lm2:75268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75268) · [stb_image.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-487) · [LMX adapter: image.lm2:75268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a22a48a124f22b0).
 
@@ -2727,11 +2727,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75265)
+- [`image.stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75264)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75265):**
+  **Call shape [`stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75264):**
 
   ```lm2
   image.stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2744,9 +2744,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   </details>
 
-  **Implementation in header:** [stb_image.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1484) · [LMX adapter: image.lm2:75251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75251)
+  **Implementation in header:** [stb_image.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1484) · [LMX adapter: image.lm2:75250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75250)
 
-  Source: [stb_image.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-460) · [LMX adapter: image.lm2:75251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75251) · [stb_image.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-465) · [LMX adapter: image.lm2:75251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75251)
+  Source: [stb_image.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-460) · [LMX adapter: image.lm2:75250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75250) · [stb_image.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-465) · [LMX adapter: image.lm2:75250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_063ce5573bf961ee).
 
@@ -2754,17 +2754,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74330)
+- [`image.stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74329)
 
-  **Call shape [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74330):**
+  **Call shape [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74329):**
 
   ```lm2
   image.stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  **Implementation in header:** [stb_image.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1551) · [LMX adapter: image.lm2:74319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74319)
+  **Implementation in header:** [stb_image.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1551) · [LMX adapter: image.lm2:74318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74318)
 
-  Source: [stb_image.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-504) · [LMX adapter: image.lm2:74319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74319)
+  Source: [stb_image.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-504) · [LMX adapter: image.lm2:74318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e47d197b591ac2dc).
 
@@ -2772,11 +2772,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75247)
+- [`image.stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75246)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75247):**
+  **Call shape [`stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75246):**
 
   ```lm2
   image.stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2789,9 +2789,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   </details>
 
-  **Implementation in header:** [stb_image.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1533) · [LMX adapter: image.lm2:75233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75233)
+  **Implementation in header:** [stb_image.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1533) · [LMX adapter: image.lm2:75232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75232)
 
-  Source: [stb_image.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-495) · [LMX adapter: image.lm2:75233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75233) · [stb_image.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-500) · [LMX adapter: image.lm2:75233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75233)
+  Source: [stb_image.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-495) · [LMX adapter: image.lm2:75232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75232) · [stb_image.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-500) · [LMX adapter: image.lm2:75232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2ecb151984dd9342).
 
@@ -2799,19 +2799,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73937)
+- [`image.stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73936)
 
   flip the image vertically, so the first pixel in the output array is the bottom left
 
-  **Call shape [`stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73937):**
+  **Call shape [`stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73936):**
 
   ```lm2
   image.stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
   ```
 
-  **Implementation in header:** [stb_image.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1179) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
+  **Implementation in header:** [stb_image.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1179) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931)
 
-  Source: [stb_image.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-581) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932) · [stb_image.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-582) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
+  Source: [stb_image.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-581) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931) · [stb_image.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-582) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6a8bf57c199493f).
 
@@ -2819,17 +2819,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73942)
+- [`image.stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73941)
 
-  **Call shape [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73942):**
+  **Call shape [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73941):**
 
   ```lm2
   image.stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
   ```
 
-  **Implementation in header:** [stb_image.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1189) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
+  **Implementation in header:** [stb_image.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1189) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931)
 
-  Source: [stb_image.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-589) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932) · [stb_image.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-589) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
+  Source: [stb_image.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-589) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931) · [stb_image.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-589) · [LMX adapter: image.lm2:73931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8aaf4d9f0d959019).
 
@@ -2837,19 +2837,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73953)
+- [`image.stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73952)
 
   for image formats that explicitly notate that they have premultiplied alpha, we just return the colors as stored in the file. set this flag to force unpremultiplication. results are undefined if the unpremultiply overflow.
 
-  **Call shape [`stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73953):**
+  **Call shape [`stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73952):**
 
   ```lm2
   image.stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
   ```
 
-  **Implementation in header:** [stb_image.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5077) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
+  **Implementation in header:** [stb_image.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5077) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945)
 
-  Source: [stb_image.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-572) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946) · [stb_image.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-575) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
+  Source: [stb_image.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-572) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945) · [stb_image.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-575) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe812cfdf83974c7).
 
@@ -2857,19 +2857,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73962)
+- [`image.stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73961)
 
   as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if your compiler doesn't
 
-  **Call shape [`stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73962):**
+  **Call shape [`stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73961):**
 
   ```lm2
   image.stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
   ```
 
-  **Implementation in header:** [stb_image.h:5094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5094) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
+  **Implementation in header:** [stb_image.h:5094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5094) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945)
 
-  Source: [stb_image.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-584) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946) · [stb_image.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-587) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
+  Source: [stb_image.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-584) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945) · [stb_image.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-587) · [LMX adapter: image.lm2:73945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef438d1748b09964).
 
@@ -2877,15 +2877,15 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74862)
+- [`image.stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74861)
 
-  **Call shape [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74862):**
+  **Call shape [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74861):**
 
   ```lm2
   image.stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
-  Source: [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851) · [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851)
+  Source: [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74850) · [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a9e633ae3dc3039a).
 
@@ -2893,15 +2893,15 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74273)
+- [`image.stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74272)
 
-  **Call shape [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74273):**
+  **Call shape [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74272):**
 
   ```lm2
   image.stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
   ```
 
-  Source: [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264) · [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264)
+  Source: [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74263) · [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6769853cc17a587f).
 
@@ -2909,11 +2909,11 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74242)
+- [`image.stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74241)
 
   ZLIB client - used by PNG, available for other purposes
 
-  **Call shape [`stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74242):**
+  **Call shape [`stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74241):**
 
   ```lm2
   image.stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
@@ -2931,9 +2931,9 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-  **Implementation in header:** [stb_image.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4600) · [LMX adapter: image.lm2:74231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74231)
+  **Implementation in header:** [stb_image.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4600) · [LMX adapter: image.lm2:74230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74230)
 
-  Source: [stb_image.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-591) · [LMX adapter: image.lm2:74231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74231) · [stb_image.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-593) · [LMX adapter: image.lm2:74231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74231)
+  Source: [stb_image.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-591) · [LMX adapter: image.lm2:74230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74230) · [stb_image.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-593) · [LMX adapter: image.lm2:74230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ea955e0063a4c42e).
 
@@ -3043,11 +3043,11 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 | `desc`, `channels` | Output QOI description and requested channel count. |
 | `buffer` | Decoded-buffer description whose storage WebPFreeDecBuffer releases. |
 
-- [`image.WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68141)
+- [`image.WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68140)
 
   Free any memory associated with the buffer. Must always be called last.
 
-  **Call shape [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68141):**
+  **Call shape [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68140):**
 
   ```lm2
   image.libwebp\WebPFreeDecBuffer(input_buffer)
@@ -3064,7 +3064,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   **C implementation:** [buffer_dec.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-242)
 
-  Source: [decode.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-228) · [LMX adapter: image.lm2:68135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68135) · [decode.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-230) · [LMX adapter: image.lm2:68135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68135)
+  Source: [decode.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-228) · [LMX adapter: image.lm2:68134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68134) · [decode.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-230) · [LMX adapter: image.lm2:68134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d20537252f8d2b7d).
 
@@ -3072,13 +3072,13 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64257)
+- [`image.bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64256)
 
   Analyse a BMP prior to decoding.
 
   **Result:** BMP_OK on success or error code on faliure.
 
-  **Call shape [`bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64257):**
+  **Call shape [`bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64256):**
 
   ```lm2
   image.libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -3116,7 +3116,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   **C implementation:** [libnsbmp.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
-  Source: [libnsbmp.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:64246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246)
+  Source: [libnsbmp.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:64245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_8759baff11e227d5).
 
@@ -3124,9 +3124,9 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2513)
+- [`image.gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2512)
 
-  **Call shape [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2513):**
+  **Call shape [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2512):**
 
   ```lm2
   image.gifdec\gd_open_gif(input_fname)
@@ -3134,7 +3134,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   **C implementation:** [gifdec.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-41)
 
-  Source: [gifdec.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2508) · [gifdec.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2508)
+  Source: [gifdec.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2507) · [gifdec.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_3f53eb9c0fa1f275).
 
@@ -3155,21 +3155,21 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
   MoreSystemsGifSingleFrame:
       return: int
       run:
-          file :@Standard\File Standard\fopen("pixel.gif" "wb")
-          Standard\assert(file != 0 && Standard\fwrite(@(SystemsFixtures\gif[0]) 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
-          Standard\assert(Standard\fclose(file) = 0)
+          file :@standard.File standard.fopen("pixel.gif" "wb")
+          standard.assert(file != 0 && standard.fwrite(@(more_systems_media.SystemsFixtures\gif[0]) 1 length(more_systems_media.SystemsFixtures\gif) file) = length(more_systems_media.SystemsFixtures\gif))
+          standard.assert(standard.fclose(file) = 0)
           gif :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("pixel.gif")
-          Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+          standard.assert(gif != 0 && gif\width = 1 && gif\height = 1)
           rgb :[3]uchar
-          Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+          standard.assert(image.gifdec\gd_get_frame(gif) = 1)
           image.gifdec\gd_render_frame(gif @rgb[0])
-          Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
-          Standard\assert(image.gifdec\gd_get_frame(gif) = 0)
+          standard.assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+          standard.assert(image.gifdec\gd_get_frame(gif) = 0)
           image.gifdec\gd_rewind(gif)
-          Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+          standard.assert(image.gifdec\gd_get_frame(gif) = 1)
           image.gifdec\gd_close_gif(gif)
-          Standard\assert(Standard\remove("pixel.gif") = 0)
-          Standard\puts("GIF: red frame, end, rewind")
+          standard.assert(standard.remove("pixel.gif") = 0)
+          standard.puts("GIF: red frame, end, rewind")
           return: 0
   ```
 
@@ -3177,13 +3177,13 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.lm3&lang=en&ref=main#line-1)
 
-- [`image.ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64302)
+- [`image.ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64301)
 
   Analyse an ICO prior to decoding.
 
   **Result:** BMP_OK on success
 
-  **Call shape [`ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64302):**
+  **Call shape [`ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64301):**
 
   ```lm2
   image.libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -3203,7 +3203,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   **C implementation:** [libnsbmp.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
-  Source: [libnsbmp.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:64291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291)
+  Source: [libnsbmp.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:64290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_2baf7620b7ee73b3).
 
@@ -3211,7 +3211,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image.qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70607)
+- [`image.qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70606)
 
   Read and decode a QOI image from the file system. If channels is 0, the number of channels from the file header is used. If channels is 3 or 4 the output format will be forced into this number of channels.
 
@@ -3235,7 +3235,7 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
-  **Call shape [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70607):**
+  **Call shape [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70606):**
 
   ```lm2
   image.qoi\qoi_read(input_filename input_desc input_channels)
@@ -3252,9 +3252,9 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   </details>
 
-  **Implementation in header:** [qoi.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619) · [LMX adapter: image.lm2:70596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70596)
+  **Implementation in header:** [qoi.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619) · [LMX adapter: image.lm2:70595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70595)
 
-  Source: [qoi.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-255) · [LMX adapter: image.lm2:70596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70596) · [qoi.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-265) · [LMX adapter: image.lm2:70596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70596)
+  Source: [qoi.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-255) · [LMX adapter: image.lm2:70595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70595) · [qoi.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-265) · [LMX adapter: image.lm2:70595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_0f9e4e5c78e5c435).
 

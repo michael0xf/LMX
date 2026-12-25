@@ -50,7 +50,7 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L66566):**
+**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L66565):**
 
 ```lm2
 document.markup\expat\XML_DefaultCurrent(input_parser)
@@ -58,7 +58,7 @@ document.markup\expat\XML_DefaultCurrent(input_parser)
 
 **Реализация C:** [xmlparse.c:3119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3119)
 
-Источник: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
+Источник: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66561)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -100,7 +100,7 @@ return 0;
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ErrorString`](../document.lm2#L66586):**
+**Форма вызова [`XML_ErrorString`](../document.lm2#L66585):**
 
 ```lm2
 document.markup\expat\XML_ErrorString(input_code)
@@ -108,7 +108,7 @@ document.markup\expat\XML_ErrorString(input_code)
 
 **Реализация C:** [xmlparse.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3134)
 
-Источник: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [LMX adapter: document.lm2:66581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66581) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
+Источник: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [LMX adapter: document.lm2:66580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66580) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -128,7 +128,7 @@ XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 
 **Нативный результат:** `const XML_LChar *`.
 
-**Форма вызова [`XML_ExpatVersion`](../document.lm2#L67340):**
+**Форма вызова [`XML_ExpatVersion`](../document.lm2#L67339):**
 
 ```lm2
 document.markup\expat\XML_ExpatVersion()
@@ -136,7 +136,7 @@ document.markup\expat\XML_ExpatVersion()
 
 **Реализация C:** [xmlparse.c:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3242)
 
-Источник: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [LMX adapter: document.lm2:67335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67335)
+Источник: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [LMX adapter: document.lm2:67334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67334)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -156,7 +156,7 @@ XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 
 **Нативный результат:** `XML_Expat_Version`.
 
-**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L67324):**
+**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L67323):**
 
 ```lm2
 document.markup\expat\XML_ExpatVersionInfo()
@@ -164,7 +164,7 @@ document.markup\expat\XML_ExpatVersionInfo()
 
 **Реализация C:** [xmlparse.c:3261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3261)
 
-Источник: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [LMX adapter: document.lm2:67319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67319)
+Источник: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [LMX adapter: document.lm2:67318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67318)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -188,7 +188,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L67225):**
+**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L67224):**
 
 ```lm2
 document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -196,7 +196,7 @@ document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 **Реализация C:** [xmlparse.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1719)
 
-Источник: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [LMX adapter: document.lm2:67215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67215)
+Источник: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [LMX adapter: document.lm2:67214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67214)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -237,7 +237,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_FreeContentModel`](../document.lm2#L67163):**
+**Форма вызова [`XML_FreeContentModel`](../document.lm2#L67162):**
 
 ```lm2
 document.markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -245,7 +245,7 @@ document.markup\expat\XML_FreeContentModel(input_parser input_model)
 
 **Реализация C:** [xmlparse.c:3078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3078)
 
-Источник: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [LMX adapter: document.lm2:67157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67157) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
+Источник: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [LMX adapter: document.lm2:67156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67156) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -267,7 +267,7 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 
 **Нативный результат:** `const XML_Char *`.
 
-**Форма вызова [`XML_GetBase`](../document.lm2#L66539):**
+**Форма вызова [`XML_GetBase`](../document.lm2#L66538):**
 
 ```lm2
 document.markup\expat\XML_GetBase(input_parser)
@@ -275,7 +275,7 @@ document.markup\expat\XML_GetBase(input_parser)
 
 **Реализация C:** [xmlparse.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2040)
 
-Источник: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [LMX adapter: document.lm2:66534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66534)
+Источник: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [LMX adapter: document.lm2:66533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66533)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -318,7 +318,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetBuffer`](../document.lm2#L67108):**
+**Форма вызова [`XML_GetBuffer`](../document.lm2#L67107):**
 
 ```lm2
 document.markup\expat\XML_GetBuffer(input_parser input_len)
@@ -326,7 +326,7 @@ document.markup\expat\XML_GetBuffer(input_parser input_len)
 
 **Реализация C:** [xmlparse.c:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2725)
 
-Источник: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [LMX adapter: document.lm2:67101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67101) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
+Источник: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [LMX adapter: document.lm2:67100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67100) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -349,7 +349,7 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`XML_GetBuffer64`](../document.lm2#L67251):**
+**Форма вызова [`XML_GetBuffer64`](../document.lm2#L67250):**
 
 ```lm2
 document.markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -357,7 +357,7 @@ document.markup\expat\XML_GetBuffer64(input_parser input_len)
 
 **Реализация C:** [xmlparse.c:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2738)
 
-Источник: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [LMX adapter: document.lm2:67244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67244)
+Источник: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [LMX adapter: document.lm2:67243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67243)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -405,7 +405,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L66548):**
+**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L66547):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -425,7 +425,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [xmlparse.c:2960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2960)
 
-Источник: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
+Источник: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66542)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -473,7 +473,7 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L66530):**
+**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L66529):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -481,7 +481,7 @@ document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 **Реализация C:** [xmlparse.c:2938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2938)
 
-Источник: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [LMX adapter: document.lm2:66525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66525)
+Источник: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [LMX adapter: document.lm2:66524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66524)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -529,7 +529,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L66553):**
+**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L66552):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -537,7 +537,7 @@ document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 **Реализация C:** [xmlparse.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3055)
 
-Источник: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
+Источник: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66542)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -605,7 +605,7 @@ XML_ParserFree(parser);
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L66558):**
+**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L66557):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -613,7 +613,7 @@ document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 **Реализация C:** [xmlparse.c:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032)
 
-Источник: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
+Источник: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66542) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -655,7 +655,7 @@ return 0;
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetErrorCode`](../document.lm2#L66498):**
+**Форма вызова [`XML_GetErrorCode`](../document.lm2#L66497):**
 
 ```lm2
 document.markup\expat\XML_GetErrorCode(input_parser)
@@ -663,7 +663,7 @@ document.markup\expat\XML_GetErrorCode(input_parser)
 
 **Реализация C:** [xmlparse.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2931)
 
-Источник: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [LMX adapter: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
+Источник: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [LMX adapter: document.lm2:66492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66492) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -683,7 +683,7 @@ XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 
 **Нативный результат:** `const XML_Feature *`.
 
-**Форма вызова [`XML_GetFeatureList`](../document.lm2#L67332):**
+**Форма вызова [`XML_GetFeatureList`](../document.lm2#L67331):**
 
 ```lm2
 document.markup\expat\XML_GetFeatureList()
@@ -691,7 +691,7 @@ document.markup\expat\XML_GetFeatureList()
 
 **Реализация C:** [xmlparse.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3272)
 
-Источник: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [LMX adapter: document.lm2:67327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67327)
+Источник: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [LMX adapter: document.lm2:67326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67326)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -713,7 +713,7 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L66516):**
+**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L66515):**
 
 ```lm2
 document.markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -721,7 +721,7 @@ document.markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 **Реализация C:** [xmlparse.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2054)
 
-Источник: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [LMX adapter: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
+Источник: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [LMX adapter: document.lm2:66510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66510)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -773,7 +773,7 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`XML_GetInputContext64`](../document.lm2#L67239):**
+**Форма вызова [`XML_GetInputContext64`](../document.lm2#L67238):**
 
 ```lm2
 document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -781,7 +781,7 @@ document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 **Реализация C:** [xmlparse.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2979)
 
-Источник: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [LMX adapter: document.lm2:67230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67230)
+Источник: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [LMX adapter: document.lm2:67229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67229)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -802,7 +802,7 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L67174):**
+**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L67173):**
 
 ```lm2
 document.markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -810,7 +810,7 @@ document.markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 **Реализация C:** [xmlparse.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2923)
 
-Источник: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [LMX adapter: document.lm2:67168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67168)
+Источник: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [LMX adapter: document.lm2:67167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67167)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -834,7 +834,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L67025):**
+**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L67024):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -842,7 +842,7 @@ document.markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 **Реализация C:** [xmlparse.c:3529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3529)
 
-Источник: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [LMX adapter: document.lm2:67016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67016)
+Источник: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [LMX adapter: document.lm2:67015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67015)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -866,7 +866,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L67039):**
+**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L67038):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -874,7 +874,7 @@ document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3556)
 
-Источник: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [LMX adapter: document.lm2:67030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67030)
+Источник: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [LMX adapter: document.lm2:67029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67029)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -898,7 +898,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L67053):**
+**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L67052):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -906,7 +906,7 @@ document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3585)
 
-Источник: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [LMX adapter: document.lm2:67044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67044)
+Источник: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [LMX adapter: document.lm2:67043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67043)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -928,7 +928,7 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66521):**
+**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66520):**
 
 ```lm2
 document.markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -949,7 +949,7 @@ int:
 
 **Реализация C:** [xmlparse.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2047)
 
-Источник: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [LMX adapter: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
+Источник: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [LMX adapter: document.lm2:66510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66510)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -970,7 +970,7 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_MemFree`](../document.lm2#L67142):**
+**Форма вызова [`XML_MemFree`](../document.lm2#L67141):**
 
 ```lm2
 document.markup\expat\XML_MemFree(input_parser input_ptr)
@@ -978,7 +978,7 @@ document.markup\expat\XML_MemFree(input_parser input_ptr)
 
 **Реализация C:** [xmlparse.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3108)
 
-Источник: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [LMX adapter: document.lm2:67136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67136)
+Источник: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [LMX adapter: document.lm2:67135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67135)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1054,7 +1054,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse`](../document.lm2#L66942):**
+**Форма вызова [`XML_Parse`](../document.lm2#L66941):**
 
 ```lm2
 document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -1062,7 +1062,7 @@ document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2346)
 
-Источник: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [LMX adapter: document.lm2:66932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66932)
+Источник: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [LMX adapter: document.lm2:66931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66931)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1080,17 +1080,17 @@ ExpatEvents:
     return: int
     run:
         parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
-        ExpatNative.Events: events
-        Standard\memset(@events, 0, sizeof(events))
-        Standard\assert(parser != 0)
+        xlsxio_expat.Events: events
+        standard.memset(@events, 0, sizeof(events))
+        standard.assert(parser != 0)
         document.markup\XML_SetUserData(parser, @events)
-        document.markup\XML_SetElementHandler(parser, ExpatNative.startCallback(), ExpatNative.endCallback())
-        document.markup\XML_SetCharacterDataHandler(parser, ExpatNative.textCallback())
-        Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative.XML_FALSE()) = ExpatNative.XML_STATUS_OK())
-        Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative.XML_TRUE()) = ExpatNative.XML_STATUS_OK())
-        Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
+        document.markup\XML_SetElementHandler(parser, xlsxio_expat.startCallback(), xlsxio_expat.endCallback())
+        document.markup\XML_SetCharacterDataHandler(parser, xlsxio_expat.textCallback())
+        standard.assert(document.markup\XML_Parse(parser, "<root><value>4", 14, xlsxio_expat.XML_FALSE()) = xlsxio_expat.XML_STATUS_OK())
+        standard.assert(document.markup\XML_Parse(parser, "2</value></root>", 16, xlsxio_expat.XML_TRUE()) = xlsxio_expat.XML_STATUS_OK())
+        standard.assert(events\starts = 2 && events\depth = 0 && standard.strcmp(@(events\text[0]), "42") = 0)
         document.markup\XML_ParserFree(parser)
-        Standard\puts("Expat: 2 elements, text 42")
+        standard.puts("Expat: 2 elements, text 42")
         return: 0
 ```
 
@@ -1119,7 +1119,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse64`](../document.lm2#L66958):**
+**Форма вызова [`XML_Parse64`](../document.lm2#L66957):**
 
 ```lm2
 document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -1127,7 +1127,7 @@ document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2357)
 
-Источник: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [LMX adapter: document.lm2:66947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66947)
+Источник: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [LMX adapter: document.lm2:66946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66946)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1151,7 +1151,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ParseBuffer`](../document.lm2#L67121):**
+**Форма вызова [`XML_ParseBuffer`](../document.lm2#L67120):**
 
 ```lm2
 document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -1159,7 +1159,7 @@ document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2606)
 
-Источник: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [LMX adapter: document.lm2:67113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67113)
+Источник: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [LMX adapter: document.lm2:67112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67112)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1203,7 +1203,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L67265):**
+**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L67264):**
 
 ```lm2
 document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -1211,7 +1211,7 @@ document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2619)
 
-Источник: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [LMX adapter: document.lm2:67256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67256) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
+Источник: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [LMX adapter: document.lm2:67255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67255) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1253,7 +1253,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParserCreate`](../document.lm2#L67351):**
+**Форма вызова [`XML_ParserCreate`](../document.lm2#L67350):**
 
 ```lm2
 document.markup\expat\XML_ParserCreate(input_encoding)
@@ -1261,7 +1261,7 @@ document.markup\expat\XML_ParserCreate(input_encoding)
 
 **Реализация C:** [xmlparse.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1083)
 
-Источник: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [LMX adapter: document.lm2:67345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67345) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
+Источник: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [LMX adapter: document.lm2:67344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67344) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1284,7 +1284,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L67299):**
+**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L67298):**
 
 ```lm2
 document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -1292,7 +1292,7 @@ document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 **Реализация C:** [xmlparse.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1088)
 
-Источник: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [LMX adapter: document.lm2:67290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67290)
+Источник: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [LMX adapter: document.lm2:67289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67289)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1316,7 +1316,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L67315):**
+**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L67314):**
 
 ```lm2
 document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -1324,7 +1324,7 @@ document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 **Реализация C:** [xmlparse.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1313)
 
-Источник: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [LMX adapter: document.lm2:67304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67304)
+Источник: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [LMX adapter: document.lm2:67303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67303)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1364,7 +1364,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParserFree`](../document.lm2#L66571):**
+**Форма вызова [`XML_ParserFree`](../document.lm2#L66570):**
 
 ```lm2
 document.markup\expat\XML_ParserFree(input_parser)
@@ -1372,7 +1372,7 @@ document.markup\expat\XML_ParserFree(input_parser)
 
 **Реализация C:** [xmlparse.c:1904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1904)
 
-Источник: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
+Источник: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66561) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1395,7 +1395,7 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_ParserReset`](../document.lm2#L67198):**
+**Форма вызова [`XML_ParserReset`](../document.lm2#L67197):**
 
 ```lm2
 document.markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -1403,7 +1403,7 @@ document.markup\expat\XML_ParserReset(input_parser input_encoding)
 
 **Реализация C:** [xmlparse.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1626)
 
-Источник: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [LMX adapter: document.lm2:67190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67190)
+Источник: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [LMX adapter: document.lm2:67189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67189)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1425,7 +1425,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ResumeParser`](../document.lm2#L66507):**
+**Форма вызова [`XML_ResumeParser`](../document.lm2#L66506):**
 
 ```lm2
 document.markup\expat\XML_ResumeParser(input_parser)
@@ -1433,7 +1433,7 @@ document.markup\expat\XML_ResumeParser(input_parser)
 
 **Реализация C:** [xmlparse.c:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2881)
 
-Источник: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [LMX adapter: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
+Источник: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [LMX adapter: document.lm2:66501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66501)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1456,7 +1456,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67278):**
+**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67277):**
 
 ```lm2
 document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1464,7 +1464,7 @@ document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 **Реализация C:** [xmlparse.c:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3417)
 
-Источник: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [LMX adapter: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
+Источник: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [LMX adapter: document.lm2:67269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67269)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1487,7 +1487,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67080):**
+**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67079):**
 
 ```lm2
 document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1495,7 +1495,7 @@ document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 **Реализация C:** [xmlparse.c:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3393)
 
-Источник: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [LMX adapter: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
+Источник: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [LMX adapter: document.lm2:67071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67071)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1516,7 +1516,7 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L66597):**
+**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L66596):**
 
 ```lm2
 document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -1524,7 +1524,7 @@ document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 **Реализация C:** [xmlparse.c:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2247)
 
-Источник: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [LMX adapter: document.lm2:66591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66591)
+Источник: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [LMX adapter: document.lm2:66590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66590)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1547,7 +1547,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetBase`](../document.lm2#L67186):**
+**Форма вызова [`XML_SetBase`](../document.lm2#L67185):**
 
 ```lm2
 document.markup\expat\XML_SetBase(input_parser input_base)
@@ -1555,7 +1555,7 @@ document.markup\expat\XML_SetBase(input_parser input_base)
 
 **Реализация C:** [xmlparse.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2026)
 
-Источник: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [LMX adapter: document.lm2:67179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67179)
+Источник: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [LMX adapter: document.lm2:67178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67178)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1578,7 +1578,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67285):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67284):**
 
 ```lm2
 document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1586,7 +1586,7 @@ document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 **Реализация C:** [xmlparse.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3365)
 
-Источник: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [LMX adapter: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
+Источник: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [LMX adapter: document.lm2:67269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67269)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1609,7 +1609,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67086):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67085):**
 
 ```lm2
 document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1617,7 +1617,7 @@ document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 **Реализация C:** [xmlparse.c:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3341)
 
-Источник: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [LMX adapter: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
+Источник: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [LMX adapter: document.lm2:67071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67071)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1639,7 +1639,7 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L66818):**
+**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L66817):**
 
 ```lm2
 document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -1647,7 +1647,7 @@ document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 **Реализация C:** [xmlparse.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2102)
 
-Источник: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [LMX adapter: document.lm2:66810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66810)
+Источник: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [LMX adapter: document.lm2:66809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66809)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1668,7 +1668,7 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L66644):**
+**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L66643):**
 
 ```lm2
 document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -1676,7 +1676,7 @@ document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2082)
 
-Источник: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [LMX adapter: document.lm2:66638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66638)
+Источник: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [LMX adapter: document.lm2:66637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66637)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1697,7 +1697,7 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L66655):**
+**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L66654):**
 
 ```lm2
 document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -1705,7 +1705,7 @@ document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2096)
 
-Источник: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [LMX adapter: document.lm2:66649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66649)
+Источник: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [LMX adapter: document.lm2:66648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66648)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1726,7 +1726,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L66666):**
+**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L66665):**
 
 ```lm2
 document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -1734,7 +1734,7 @@ document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2126)
 
-Источник: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [LMX adapter: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
+Источник: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [LMX adapter: document.lm2:66659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66659)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1755,7 +1755,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L66672):**
+**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L66671):**
 
 ```lm2
 document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -1763,7 +1763,7 @@ document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2134)
 
-Источник: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [LMX adapter: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
+Источник: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [LMX adapter: document.lm2:66659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66659)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1785,7 +1785,7 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L66842):**
+**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L66841):**
 
 ```lm2
 document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -1793,7 +1793,7 @@ document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 **Реализация C:** [xmlparse.c:2142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2142)
 
-Источник: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [LMX adapter: document.lm2:66834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66834)
+Источник: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [LMX adapter: document.lm2:66833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66833)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1834,7 +1834,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L66683):**
+**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L66682):**
 
 ```lm2
 document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -1842,7 +1842,7 @@ document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 **Реализация C:** [xmlparse.c:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2241)
 
-Источник: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [LMX adapter: document.lm2:66677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66677) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
+Источник: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [LMX adapter: document.lm2:66676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66676) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1884,7 +1884,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetElementHandler`](../document.lm2#L66866):**
+**Форма вызова [`XML_SetElementHandler`](../document.lm2#L66865):**
 
 ```lm2
 document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -1892,7 +1892,7 @@ document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 **Реализация C:** [xmlparse.c:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2061)
 
-Источник: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [LMX adapter: document.lm2:66858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66858) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
+Источник: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [LMX adapter: document.lm2:66857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66857) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1915,7 +1915,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetEncoding`](../document.lm2#L67210):**
+**Форма вызова [`XML_SetEncoding`](../document.lm2#L67209):**
 
 ```lm2
 document.markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -1923,7 +1923,7 @@ document.markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 **Реализация C:** [xmlparse.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1693)
 
-Источник: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [LMX adapter: document.lm2:67202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67202)
+Источник: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [LMX adapter: document.lm2:67201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67201)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1944,7 +1944,7 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L66694):**
+**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L66693):**
 
 ```lm2
 document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -1952,7 +1952,7 @@ document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2119)
 
-Источник: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [LMX adapter: document.lm2:66688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66688)
+Источник: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [LMX adapter: document.lm2:66687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66687)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -1973,7 +1973,7 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L66705):**
+**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L66704):**
 
 ```lm2
 document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -1981,7 +1981,7 @@ document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2158)
 
-Источник: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [LMX adapter: document.lm2:66699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66699)
+Источник: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [LMX adapter: document.lm2:66698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66698)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2002,7 +2002,7 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L66716):**
+**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L66715):**
 
 ```lm2
 document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -2010,7 +2010,7 @@ document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2076)
 
-Источник: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [LMX adapter: document.lm2:66710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66710)
+Источник: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [LMX adapter: document.lm2:66709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66709)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2031,7 +2031,7 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L66727):**
+**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L66726):**
 
 ```lm2
 document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -2039,7 +2039,7 @@ document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2194)
 
-Источник: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [LMX adapter: document.lm2:66721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66721)
+Источник: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [LMX adapter: document.lm2:66720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66720)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2060,7 +2060,7 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L66738):**
+**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L66737):**
 
 ```lm2
 document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -2068,7 +2068,7 @@ document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2253)
 
-Источник: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [LMX adapter: document.lm2:66732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66732)
+Источник: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [LMX adapter: document.lm2:66731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66731)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2089,7 +2089,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L66749):**
+**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L66748):**
 
 ```lm2
 document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -2097,7 +2097,7 @@ document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 **Реализация C:** [xmlparse.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2208)
 
-Источник: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [LMX adapter: document.lm2:66743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66743)
+Источник: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [LMX adapter: document.lm2:66742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66742)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2118,7 +2118,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67132):**
+**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67131):**
 
 ```lm2
 document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -2126,7 +2126,7 @@ document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 **Реализация C:** [xmlparse.c:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2215)
 
-Источник: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [LMX adapter: document.lm2:67126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67126)
+Источник: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [LMX adapter: document.lm2:67125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67125)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2176,7 +2176,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L66970):**
+**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L66969):**
 
 ```lm2
 document.markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -2200,7 +2200,7 @@ ReadXMLSetHashSalt16Bytes:
 
 **Реализация C:** [xmlparse.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2316)
 
-Источник: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [LMX adapter: document.lm2:66963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66963)
+Источник: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [LMX adapter: document.lm2:66962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66962)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2222,7 +2222,7 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L66890):**
+**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L66889):**
 
 ```lm2
 document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -2230,7 +2230,7 @@ document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 **Реализация C:** [xmlparse.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2177)
 
-Источник: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [LMX adapter: document.lm2:66882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66882)
+Источник: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [LMX adapter: document.lm2:66881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66881)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2251,7 +2251,7 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L66761):**
+**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L66760):**
 
 ```lm2
 document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -2259,7 +2259,7 @@ document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2201)
 
-Источник: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [LMX adapter: document.lm2:66754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66754)
+Источник: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [LMX adapter: document.lm2:66753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66753)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2280,7 +2280,7 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L66772):**
+**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L66771):**
 
 ```lm2
 document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -2288,7 +2288,7 @@ document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2171)
 
-Источник: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [LMX adapter: document.lm2:66766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66766)
+Источник: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [LMX adapter: document.lm2:66765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66765)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2311,7 +2311,7 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L66983):**
+**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L66982):**
 
 ```lm2
 document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -2319,7 +2319,7 @@ document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 **Реализация C:** [xmlparse.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2265)
 
-Источник: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [LMX adapter: document.lm2:66975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66975)
+Источник: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [LMX adapter: document.lm2:66974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66974)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2340,7 +2340,7 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L66783):**
+**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L66782):**
 
 ```lm2
 document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -2348,7 +2348,7 @@ document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 **Реализация C:** [xmlparse.c:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2089)
 
-Источник: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [LMX adapter: document.lm2:66777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66777)
+Источник: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [LMX adapter: document.lm2:66776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66776)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2372,7 +2372,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L66997):**
+**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L66996):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -2380,7 +2380,7 @@ document.markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 **Реализация C:** [xmlparse.c:3447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3447)
 
-Источник: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [LMX adapter: document.lm2:66988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66988)
+Источник: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [LMX adapter: document.lm2:66987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66987)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2404,7 +2404,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L67011):**
+**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L67010):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -2412,7 +2412,7 @@ document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3470)
 
-Источник: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [LMX adapter: document.lm2:67002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67002)
+Источник: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [LMX adapter: document.lm2:67001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67001)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2436,7 +2436,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L67067):**
+**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L67066):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -2444,7 +2444,7 @@ document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3499)
 
-Источник: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [LMX adapter: document.lm2:67058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67058)
+Источник: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [LMX adapter: document.lm2:67057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67057)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2467,7 +2467,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L66610):**
+**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L66609):**
 
 ```lm2
 document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -2475,7 +2475,7 @@ document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 **Реализация C:** [xmlparse.c:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3440)
 
-Источник: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [LMX adapter: document.lm2:66602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66602)
+Источник: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [LMX adapter: document.lm2:66601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66601)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2496,7 +2496,7 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L67097):**
+**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L67096):**
 
 ```lm2
 document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -2504,7 +2504,7 @@ document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 **Реализация C:** [xmlparse.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2006)
 
-Источник: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [LMX adapter: document.lm2:67091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67091)
+Источник: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [LMX adapter: document.lm2:67090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67090)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2525,7 +2525,7 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L66794):**
+**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L66793):**
 
 ```lm2
 document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -2533,7 +2533,7 @@ document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2225)
 
-Источник: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [LMX adapter: document.lm2:66788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66788)
+Источник: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [LMX adapter: document.lm2:66787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66787)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2554,7 +2554,7 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L66805):**
+**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L66804):**
 
 ```lm2
 document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -2562,7 +2562,7 @@ document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2112)
 
-Источник: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [LMX adapter: document.lm2:66799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66799)
+Источник: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [LMX adapter: document.lm2:66798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66798)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2583,7 +2583,7 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L66829):**
+**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L66828):**
 
 ```lm2
 document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -2591,7 +2591,7 @@ document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2151)
 
-Источник: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [LMX adapter: document.lm2:66823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66823)
+Источник: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [LMX adapter: document.lm2:66822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66822)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2612,7 +2612,7 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L66853):**
+**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L66852):**
 
 ```lm2
 document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -2620,7 +2620,7 @@ document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2070)
 
-Источник: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [LMX adapter: document.lm2:66847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66847)
+Источник: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [LMX adapter: document.lm2:66846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66846)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2641,7 +2641,7 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L66877):**
+**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L66876):**
 
 ```lm2
 document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -2649,7 +2649,7 @@ document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2187)
 
-Источник: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [LMX adapter: document.lm2:66871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66871)
+Источник: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [LMX adapter: document.lm2:66870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66870)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2671,7 +2671,7 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L66904):**
+**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L66903):**
 
 ```lm2
 document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -2679,7 +2679,7 @@ document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 **Реализация C:** [xmlparse.c:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2232)
 
-Источник: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [LMX adapter: document.lm2:66895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66895)
+Источник: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [LMX adapter: document.lm2:66894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66894)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2700,7 +2700,7 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L66915):**
+**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L66914):**
 
 ```lm2
 document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -2708,7 +2708,7 @@ document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 **Реализация C:** [xmlparse.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2164)
 
-Источник: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [LMX adapter: document.lm2:66909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66909)
+Источник: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [LMX adapter: document.lm2:66908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66908)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2749,7 +2749,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetUserData`](../document.lm2#L67152):**
+**Форма вызова [`XML_SetUserData`](../document.lm2#L67151):**
 
 ```lm2
 document.markup\expat\XML_SetUserData(input_parser input_userData)
@@ -2757,7 +2757,7 @@ document.markup\expat\XML_SetUserData(input_parser input_userData)
 
 **Реализация C:** [xmlparse.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2016)
 
-Источник: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [LMX adapter: document.lm2:67146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67146) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
+Источник: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [LMX adapter: document.lm2:67145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67145) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2778,7 +2778,7 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L66927):**
+**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L66926):**
 
 ```lm2
 document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -2786,7 +2786,7 @@ document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 **Реализация C:** [xmlparse.c:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2259)
 
-Источник: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [LMX adapter: document.lm2:66920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66920)
+Источник: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [LMX adapter: document.lm2:66919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66919)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2829,7 +2829,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_StopParser`](../document.lm2#L66621):**
+**Форма вызова [`XML_StopParser`](../document.lm2#L66620):**
 
 ```lm2
 document.markup\expat\XML_StopParser(input_parser input_resumable)
@@ -2837,7 +2837,7 @@ document.markup\expat\XML_StopParser(input_parser input_resumable)
 
 **Реализация C:** [xmlparse.c:2845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2845)
 
-Источник: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [LMX adapter: document.lm2:66614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66614) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
+Источник: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [LMX adapter: document.lm2:66613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66613) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2860,7 +2860,7 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 
 **Нативный результат:** `enum XML_Error`.
 
-**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L66633):**
+**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L66632):**
 
 ```lm2
 document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -2868,7 +2868,7 @@ document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 **Реализация C:** [xmlparse.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1990)
 
-Источник: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [LMX adapter: document.lm2:66625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66625)
+Источник: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [LMX adapter: document.lm2:66624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66624)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
@@ -2888,7 +2888,7 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L66576):**
+**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L66575):**
 
 ```lm2
 document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
@@ -2896,6 +2896,6 @@ document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
 
 **Реализация C:** [xmlparse.c:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1984)
 
-Источник: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
+Источник: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66561)
 
 [По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)

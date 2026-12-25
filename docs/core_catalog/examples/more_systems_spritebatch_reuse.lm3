@@ -8,12 +8,12 @@ MoreSystemsSpritebatchReuse:
         config :image.sprite\cute_spritebatch\spritebatch_config_t
         batch :image.sprite\cute_spritebatch\spritebatch_t
         sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
-        SpritebatchNative.Counters: state
-        Standard\memset(@sprite 0 sizeof(sprite))
-        Standard\memset(@state 0 sizeof(state))
+        bundles_extra_cute_spritebatch.Counters: state
+        standard.memset(@sprite 0 sizeof(sprite))
+        standard.memset(@state 0 sizeof(state))
         image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
-        SpritebatchNative.configureCallbacks(@config)
-        Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+        bundles_extra_cute_spritebatch.configureCallbacks(@config)
+        standard.assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
         sprite\image_id := 7
         sprite\w := 2
         sprite\h := 2
@@ -22,8 +22,8 @@ MoreSystemsSpritebatchReuse:
             image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
             i += 1
         image.sprite\cute_spritebatch\spritebatch_flush(@batch)
-        Standard\assert(state\submitted = 3 && state\created = 1)
+        standard.assert(state\submitted = 3 && state\created = 1)
         image.sprite\cute_spritebatch\spritebatch_term(@batch)
-        Standard\assert(state\freed = 1)
-        Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
+        standard.assert(state\freed = 1)
+        standard.puts("sprites submitted = 3; textures created/freed = 1/1")
         return: 0

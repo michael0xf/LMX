@@ -421,6 +421,7 @@ def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previ
         entry = sources[(ident, language)].setdefault(url, set())
         entry.update(labels)
 
+    from reading_examples import is_adapter_source_url
     previous = _load_previous_context(catalog) if previous is None else previous
     if previous is not None:
         if previous.get("format") != CONTEXT_FORMAT:
@@ -430,7 +431,11 @@ def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previ
                 raise ValueError("Retained source leaf was removed without migration: " + ident)
             for language in ("en", "ru"):
                 for source in leaf["sources"][language]:
-                    add_source(ident, language, source["url"], source["labels"])
+                    # A file can move or lose a wrapper. Rebuild its line
+                    # links from the live records below, keeping external
+                    # articles and historical source references intact.
+                    if not is_adapter_source_url(source["url"]):
+                        add_source(ident, language, source["url"], source["labels"])
     for row in rows:
         record, language = row["record"], row["language"]
         ident = record["reading_topic"]["id"]

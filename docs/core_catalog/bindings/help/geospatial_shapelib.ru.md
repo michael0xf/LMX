@@ -76,7 +76,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFAddField`](../geo.lm2#L4570):**
+**Форма вызова [`DBFAddField`](../geo.lm2#L4569):**
 
 ```lm2
 geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -84,7 +84,7 @@ geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 **Реализация C:** [dbfopen.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-786)
 
-Источник: [shapefil.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-505) · [LMX adapter: geo.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4558) · [dbfcreate.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-48)
+Источник: [shapefil.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-505) · [LMX adapter: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4557) · [dbfcreate.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-48)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -110,7 +110,7 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4587):**
+**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4586):**
 
 ```lm2
 geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -118,7 +118,7 @@ geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 **Реализация C:** [dbfopen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-831)
 
-Источник: [shapefil.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-508) · [LMX adapter: geo.lm2:4575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4575)
+Источник: [shapefil.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-508) · [LMX adapter: geo.lm2:4574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4574)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -145,7 +145,7 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4640):**
+**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4639):**
 
 ```lm2
 geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -153,7 +153,7 @@ geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 **Реализация C:** [dbfopen.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2191)
 
-Источник: [shapefil.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-516) · [LMX adapter: geo.lm2:4626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4626)
+Источник: [shapefil.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-516) · [LMX adapter: geo.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4625)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -176,7 +176,7 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4860):**
+**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4859):**
 
 ```lm2
 geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -184,7 +184,7 @@ geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 **Реализация C:** [dbfopen.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1747)
 
-Источник: [shapefil.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-566) · [LMX adapter: geo.lm2:4853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4853)
+Источник: [shapefil.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-566) · [LMX adapter: geo.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4852)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -224,7 +224,7 @@ char boolean;
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFClose`](../geo.lm2#L4459):**
+**Форма вызова [`DBFClose`](../geo.lm2#L4458):**
 
 ```lm2
 geo.shapelib\DBFClose(input_hDBF)
@@ -232,7 +232,7 @@ geo.shapelib\DBFClose(input_hDBF)
 
 **Реализация C:** [dbfopen.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-594)
 
-Источник: [shapefil.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-569) · [LMX adapter: geo.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4455) · [dbfadd.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-41)
+Источник: [shapefil.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-569) · [LMX adapter: geo.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4454) · [dbfadd.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-41)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ if (hDBF == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFCreate`](../geo.lm2#L4542):**
+**Форма вызова [`DBFCreate`](../geo.lm2#L4541):**
 
 ```lm2
 geo.shapelib\DBFCreate(input_pszDBFFile)
@@ -282,7 +282,7 @@ geo.shapelib\DBFCreate(input_pszDBFFile)
 
 **Реализация C:** [dbfopen.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-643)
 
-Источник: [shapefil.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-496) · [LMX adapter: geo.lm2:4537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4537) · [dbfcreate.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-33)
+Источник: [shapefil.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-496) · [LMX adapter: geo.lm2:4536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4536) · [dbfcreate.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-33)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -305,7 +305,7 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateEx`](../geo.lm2#L4533):**
+**Форма вызова [`DBFCreateEx`](../geo.lm2#L4532):**
 
 ```lm2
 geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -313,7 +313,7 @@ geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 **Реализация C:** [dbfopen.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-654)
 
-Источник: [shapefil.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-497) · [LMX adapter: geo.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4527)
+Источник: [shapefil.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-497) · [LMX adapter: geo.lm2:4526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4526)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -337,7 +337,7 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateLL`](../geo.lm2#L4967):**
+**Форма вызова [`DBFCreateLL`](../geo.lm2#L4966):**
 
 ```lm2
 geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -345,7 +345,7 @@ geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 **Реализация C:** [dbfopen.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-670)
 
-Источник: [shapefil.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-499) · [LMX adapter: geo.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4958)
+Источник: [shapefil.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-499) · [LMX adapter: geo.lm2:4957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4957)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -368,7 +368,7 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFDeleteField`](../geo.lm2#L4611):**
+**Форма вызова [`DBFDeleteField`](../geo.lm2#L4610):**
 
 ```lm2
 geo.shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -376,7 +376,7 @@ geo.shapelib\DBFDeleteField(input_hDBF input_iField)
 
 **Реализация C:** [dbfopen.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1917)
 
-Источник: [shapefil.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-512) · [LMX adapter: geo.lm2:4604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4604)
+Источник: [shapefil.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-512) · [LMX adapter: geo.lm2:4603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4603)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -442,7 +442,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4506):**
+**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4505):**
 
 ```lm2
 geo.shapelib\DBFGetFieldCount(input_psDBF)
@@ -450,7 +450,7 @@ geo.shapelib\DBFGetFieldCount(input_psDBF)
 
 **Реализация C:** [dbfopen.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304)
 
-Источник: [shapefil.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-503) · [LMX adapter: geo.lm2:4501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4501) · [dbfadd.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-37)
+Источник: [shapefil.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-503) · [LMX adapter: geo.lm2:4500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4500) · [dbfadd.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-37)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -473,7 +473,7 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4849):**
+**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4848):**
 
 ```lm2
 geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -481,7 +481,7 @@ geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 **Реализация C:** [dbfopen.c:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1824)
 
-Источник: [shapefil.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-524) · [LMX adapter: geo.lm2:4842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4842)
+Источник: [shapefil.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-524) · [LMX adapter: geo.lm2:4841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4841)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -527,7 +527,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L4913):**
+**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L4912):**
 
 ```lm2
 geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -535,7 +535,7 @@ geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 **Реализация C:** [dbfopen.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1328)
 
-Источник: [shapefil.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-520) · [LMX adapter: geo.lm2:4901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4901) · [dbfadd.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-55)
+Источник: [shapefil.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-520) · [LMX adapter: geo.lm2:4900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4900) · [dbfadd.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-55)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -578,7 +578,7 @@ if (bHeader)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L4872):**
+**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L4871):**
 
 ```lm2
 geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -586,7 +586,7 @@ geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 **Реализация C:** [dbfopen.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1808)
 
-Источник: [shapefil.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-571) · [LMX adapter: geo.lm2:4865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4865) · [dbfdump.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-87)
+Источник: [shapefil.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-571) · [LMX adapter: geo.lm2:4864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4864) · [dbfdump.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-87)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -628,7 +628,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4511):**
+**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4510):**
 
 ```lm2
 geo.shapelib\DBFGetRecordCount(input_psDBF)
@@ -647,7 +647,7 @@ int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >=
 
 **Реализация C:** [dbfopen.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1315)
 
-Источник: [shapefil.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-504) · [LMX adapter: geo.lm2:4501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4501) · [dbfadd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-45)
+Источник: [shapefil.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-504) · [LMX adapter: geo.lm2:4500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4500) · [dbfadd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-45)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -691,7 +691,7 @@ if (!bRaw)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L4896):**
+**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L4895):**
 
 ```lm2
 geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -699,7 +699,7 @@ geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1286)
 
-Источник: [shapefil.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-537) · [LMX adapter: geo.lm2:4888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4888) · [dbfdump.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-160)
+Источник: [shapefil.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-537) · [LMX adapter: geo.lm2:4887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4887) · [dbfdump.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-160)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -742,7 +742,7 @@ free(panWidth);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L4883):**
+**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L4882):**
 
 ```lm2
 geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -750,7 +750,7 @@ geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 **Реализация C:** [dbfopen.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1845)
 
-Источник: [shapefil.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-562) · [LMX adapter: geo.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4876) · [dbfdump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-230)
+Источник: [shapefil.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-562) · [LMX adapter: geo.lm2:4875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4875) · [dbfdump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-230)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4710):**
+**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4709):**
 
 ```lm2
 geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -782,7 +782,7 @@ geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 **Реализация C:** [dbfopen.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1869)
 
-Источник: [shapefil.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-563) · [LMX adapter: geo.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4702)
+Источник: [shapefil.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-563) · [LMX adapter: geo.lm2:4701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4701)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -827,7 +827,7 @@ if (hDBF == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFOpen`](../geo.lm2#L4523):**
+**Форма вызова [`DBFOpen`](../geo.lm2#L4522):**
 
 ```lm2
 geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -835,7 +835,7 @@ geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 **Реализация C:** [dbfopen.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-304)
 
-Источник: [shapefil.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-488) · [LMX adapter: geo.lm2:4516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4516) · [shapefil.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-491) · [LMX adapter: geo.lm2:4516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4516) · [dbfadd.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-29)
+Источник: [shapefil.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-488) · [LMX adapter: geo.lm2:4515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4515) · [shapefil.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-491) · [LMX adapter: geo.lm2:4515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4515) · [dbfadd.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-29)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -859,7 +859,7 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFOpenLL`](../geo.lm2#L4954):**
+**Форма вызова [`DBFOpenLL`](../geo.lm2#L4953):**
 
 ```lm2
 geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -867,7 +867,7 @@ geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 **Реализация C:** [dbfopen.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-337)
 
-Источник: [shapefil.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-493) · [LMX adapter: geo.lm2:4945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4945)
+Источник: [shapefil.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-493) · [LMX adapter: geo.lm2:4944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4944)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -891,7 +891,7 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Нативный результат:** `SHPDate`.
 
-**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4667):**
+**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4666):**
 
 ```lm2
 geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -899,7 +899,7 @@ geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1195)
 
-Источник: [shapefil.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-535) · [LMX adapter: geo.lm2:4659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4659)
+Источник: [shapefil.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-535) · [LMX adapter: geo.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4658)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -943,7 +943,7 @@ case FTLogical:
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4679):**
+**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4678):**
 
 ```lm2
 geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -951,7 +951,7 @@ geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1151)
 
-Источник: [shapefil.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-529) · [LMX adapter: geo.lm2:4671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4671) · [dbfdump.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-189)
+Источник: [shapefil.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-529) · [LMX adapter: geo.lm2:4670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4670) · [dbfdump.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-189)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -995,7 +995,7 @@ case FTDouble:
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4691):**
+**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4690):**
 
 ```lm2
 geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -1003,7 +1003,7 @@ geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1133)
 
-Источник: [shapefil.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-527) · [LMX adapter: geo.lm2:4683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4683) · [dbfdump.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-183)
+Источник: [shapefil.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-527) · [LMX adapter: geo.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4682) · [dbfdump.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-183)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1143,7 +1143,7 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFReorderFields`](../geo.lm2#L4599):**
+**Форма вызова [`DBFReorderFields`](../geo.lm2#L4598):**
 
 ```lm2
 geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -1151,7 +1151,7 @@ geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 **Реализация C:** [dbfopen.c:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2045)
 
-Источник: [shapefil.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-514) · [LMX adapter: geo.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4592)
+Источник: [shapefil.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-514) · [LMX adapter: geo.lm2:4591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4591)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1174,7 +1174,7 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4796):**
+**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4795):**
 
 ```lm2
 geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -1182,7 +1182,7 @@ geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 **Реализация C:** [dbfopen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-290)
 
-Источник: [shapefil.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-575) · [LMX adapter: geo.lm2:4788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4788)
+Источник: [shapefil.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-575) · [LMX adapter: geo.lm2:4787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4787)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1203,7 +1203,7 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4621):**
+**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4620):**
 
 ```lm2
 geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -1211,7 +1211,7 @@ geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 **Реализация C:** [dbfopen.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2464)
 
-Источник: [shapefil.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-578) · [LMX adapter: geo.lm2:4615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4615)
+Источник: [shapefil.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-578) · [LMX adapter: geo.lm2:4614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4614)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1231,7 +1231,7 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4464):**
+**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4463):**
 
 ```lm2
 geo.shapelib\DBFUpdateHeader(input_hDBF)
@@ -1239,7 +1239,7 @@ geo.shapelib\DBFUpdateHeader(input_hDBF)
 
 **Реализация C:** [dbfopen.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-256)
 
-Источник: [shapefil.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-570) · [LMX adapter: geo.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4455)
+Источник: [shapefil.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-570) · [LMX adapter: geo.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4454)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1264,7 +1264,7 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4755):**
+**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4754):**
 
 ```lm2
 geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1272,7 +1272,7 @@ geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 **Реализация C:** [dbfopen.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1516)
 
-Источник: [shapefil.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-556) · [LMX adapter: geo.lm2:4745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4745)
+Источник: [shapefil.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-556) · [LMX adapter: geo.lm2:4744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4744)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1317,7 +1317,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4811):**
+**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4810):**
 
 ```lm2
 geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -1325,7 +1325,7 @@ geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 **Реализация C:** [dbfopen.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1653)
 
-Источник: [shapefil.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-553) · [LMX adapter: geo.lm2:4801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4801) · [dbfadd.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-62)
+Источник: [shapefil.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-553) · [LMX adapter: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4800) · [dbfadd.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-62)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1369,7 +1369,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4770):**
+**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4769):**
 
 ```lm2
 geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -1377,7 +1377,7 @@ geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 **Реализация C:** [dbfopen.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1586)
 
-Источник: [shapefil.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-542) · [LMX adapter: geo.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4760) · [dbfadd.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-74)
+Источник: [shapefil.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-542) · [LMX adapter: geo.lm2:4759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4759) · [dbfadd.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-74)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1394,17 +1394,17 @@ AttributeTableRoundtrip:
     return: int
     run:
         table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
-        Standard\assert(table != 0)
-        Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
-        Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+        standard.assert(table != 0)
+        standard.assert(geo.DBFAddField(table "HEIGHT" geospatial_shapelib.doubleField() 10 2) = 0)
+        standard.assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
         geo.DBFClose(table)
         table := geo.DBFOpen("attributes.dbf" "rb")
-        Standard\assert(table != 0)
-        Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
-        Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+        standard.assert(table != 0)
+        standard.assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+        standard.assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
         geo.DBFClose(table)
-        Standard\assert(Standard\remove("attributes.dbf") = 0)
-        Standard\puts("DBF: one record; HEIGHT = 31.25")
+        standard.assert(standard.remove("attributes.dbf") = 0)
+        standard.puts("DBF: one record; HEIGHT = 31.25")
         return: 0
 ```
 
@@ -1433,7 +1433,7 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4784):**
+**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4783):**
 
 ```lm2
 geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -1441,7 +1441,7 @@ geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 **Реализация C:** [dbfopen.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1599)
 
-Источник: [shapefil.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-540) · [LMX adapter: geo.lm2:4775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4775)
+Источник: [shapefil.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-540) · [LMX adapter: geo.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4774)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1486,7 +1486,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4725):**
+**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4724):**
 
 ```lm2
 geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -1494,7 +1494,7 @@ geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 **Реализация C:** [dbfopen.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1639)
 
-Источник: [shapefil.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-550) · [LMX adapter: geo.lm2:4715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4715) · [dbfadd.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-69)
+Источник: [shapefil.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-550) · [LMX adapter: geo.lm2:4714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4714) · [dbfadd.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-69)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1538,7 +1538,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4698):**
+**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4697):**
 
 ```lm2
 geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -1546,7 +1546,7 @@ geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1628)
 
-Источник: [shapefil.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-547) · [LMX adapter: geo.lm2:4683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4683) · [dbfadd.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-54)
+Источник: [shapefil.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-547) · [LMX adapter: geo.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4682) · [dbfadd.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-54)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1591,7 +1591,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4740):**
+**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4739):**
 
 ```lm2
 geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -1599,7 +1599,7 @@ geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 **Реализация C:** [dbfopen.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1614)
 
-Источник: [shapefil.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-544) · [LMX adapter: geo.lm2:4730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4730) · [dbfadd.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-56)
+Источник: [shapefil.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-544) · [LMX adapter: geo.lm2:4729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4729) · [dbfadd.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-56)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1623,7 +1623,7 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteTuple`](../geo.lm2#L4654):**
+**Форма вызова [`DBFWriteTuple`](../geo.lm2#L4653):**
 
 ```lm2
 geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -1631,7 +1631,7 @@ geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 **Реализация C:** [dbfopen.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1677)
 
-Источник: [shapefil.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-559) · [LMX adapter: geo.lm2:4645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4645)
+Источник: [shapefil.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-559) · [LMX adapter: geo.lm2:4644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4644)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1651,7 +1651,7 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5124):**
+**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5123):**
 
 ```lm2
 geo.shapelib\SASetupDefaultHooks(input_psHooks)
@@ -1659,7 +1659,7 @@ geo.shapelib\SASetupDefaultHooks(input_psHooks)
 
 **Реализация C:** [safileio.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-91)
 
-Источник: [shapefil.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154) · [LMX adapter: geo.lm2:5120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5120)
+Источник: [shapefil.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154) · [LMX adapter: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5119)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1679,7 +1679,7 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5129):**
+**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5128):**
 
 ```lm2
 geo.shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -1687,7 +1687,7 @@ geo.shapelib\SASetupUtf8Hooks(input_psHooks)
 
 **Реализация C:** [safileio.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-172)
 
-Источник: [shapefil.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156) · [LMX adapter: geo.lm2:5120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5120)
+Источник: [shapefil.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156) · [LMX adapter: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5119)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1707,7 +1707,7 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4473):**
+**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4472):**
 
 ```lm2
 geo.shapelib\SBNCloseDiskTree(input_hSBN)
@@ -1715,7 +1715,7 @@ geo.shapelib\SBNCloseDiskTree(input_hSBN)
 
 **Реализация C:** [sbnsearch.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-498)
 
-Источник: [shapefil.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-405) · [LMX adapter: geo.lm2:4469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4469)
+Источник: [shapefil.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-405) · [LMX adapter: geo.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4468)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1738,7 +1738,7 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 
 **Нативный результат:** `SBNSearchHandle`.
 
-**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5061):**
+**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5060):**
 
 ```lm2
 geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -1746,7 +1746,7 @@ geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 **Реализация C:** [sbnsearch.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-123)
 
-Источник: [shapefil.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-402) · [LMX adapter: geo.lm2:5053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5053)
+Источник: [shapefil.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-402) · [LMX adapter: geo.lm2:5052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5052)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1822,7 +1822,7 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5166):**
+**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5165):**
 
 ```lm2
 geo.shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -1830,7 +1830,7 @@ geo.shapelib\SBNSearchFreeIds(input_panShapeId)
 
 **Реализация C:** [sbnsearch.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-1015)
 
-Источник: [shapefil.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-417) · [LMX adapter: geo.lm2:5162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5162)
+Источник: [shapefil.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-417) · [LMX adapter: geo.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5161)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1856,7 +1856,7 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5076):**
+**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5075):**
 
 ```lm2
 geo.shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1877,7 +1877,7 @@ int:
 
 **Реализация C:** [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
 
-Источник: [shapefil.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-374) · [LMX adapter: geo.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5066) · [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
+Источник: [shapefil.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-374) · [LMX adapter: geo.lm2:5065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5065) · [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1917,7 +1917,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPClose`](../geo.lm2#L4482):**
+**Форма вызова [`SHPClose`](../geo.lm2#L4481):**
 
 ```lm2
 geo.shapelib\SHPClose(input_hSHP)
@@ -1925,7 +1925,7 @@ geo.shapelib\SHPClose(input_hSHP)
 
 **Реализация C:** [shpopen.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-896)
 
-Источник: [shapefil.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-316) · [LMX adapter: geo.lm2:4478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4478) · [shprewind.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-56)
+Источник: [shapefil.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-316) · [LMX adapter: geo.lm2:4477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4477) · [shprewind.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-56)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1945,7 +1945,7 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4496):**
+**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4495):**
 
 ```lm2
 geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -1953,7 +1953,7 @@ geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 **Реализация C:** [shptree.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-704)
 
-Источник: [shapefil.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-386) · [LMX adapter: geo.lm2:4492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4492)
+Источник: [shapefil.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-386) · [LMX adapter: geo.lm2:4491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4491)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -1973,7 +1973,7 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPComputeExtents`](../geo.lm2#L5138):**
+**Форма вызова [`SHPComputeExtents`](../geo.lm2#L5137):**
 
 ```lm2
 geo.shapelib\SHPComputeExtents(input_psObject)
@@ -1981,7 +1981,7 @@ geo.shapelib\SHPComputeExtents(input_psObject)
 
 **Реализация C:** [shpopen.c:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1203)
 
-Источник: [shapefil.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-304) · [LMX adapter: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134)
+Источник: [shapefil.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-304) · [LMX adapter: geo.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5133)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2024,7 +2024,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPCreate`](../geo.lm2#L5021):**
+**Форма вызова [`SHPCreate`](../geo.lm2#L5020):**
 
 ```lm2
 geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -2032,7 +2032,7 @@ geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 **Реализация C:** [shpopen.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-992)
 
-Источник: [shapefil.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-292) · [LMX adapter: geo.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5014) · [shprewind.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-52)
+Источник: [shapefil.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-292) · [LMX adapter: geo.lm2:5013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5013) · [shprewind.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-52)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2056,7 +2056,7 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPCreateLL`](../geo.lm2#L5036):**
+**Форма вызова [`SHPCreateLL`](../geo.lm2#L5035):**
 
 ```lm2
 geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -2064,7 +2064,7 @@ geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 
 **Реализация C:** [shpopen.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1008)
 
-Источник: [shapefil.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-293) · [LMX adapter: geo.lm2:5026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5026)
+Источник: [shapefil.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-293) · [LMX adapter: geo.lm2:5025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5025)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2213,7 +2213,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPDestroyObject`](../geo.lm2#L5143):**
+**Форма вызова [`SHPDestroyObject`](../geo.lm2#L5142):**
 
 ```lm2
 geo.shapelib\SHPDestroyObject(input_psObject)
@@ -2221,7 +2221,7 @@ geo.shapelib\SHPDestroyObject(input_psObject)
 
 **Реализация C:** [shpopen.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2859)
 
-Источник: [shapefil.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-303) · [LMX adapter: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134) · [shprewind.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-72)
+Источник: [shapefil.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-303) · [LMX adapter: geo.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5133) · [shprewind.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-72)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2241,7 +2241,7 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPDestroyTree`](../geo.lm2#L5152):**
+**Форма вызова [`SHPDestroyTree`](../geo.lm2#L5151):**
 
 ```lm2
 geo.shapelib\SHPDestroyTree(input_hTree)
@@ -2249,7 +2249,7 @@ geo.shapelib\SHPDestroyTree(input_hTree)
 
 **Реализация C:** [shptree.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-227)
 
-Источник: [shapefil.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-363) · [LMX adapter: geo.lm2:5148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5148)
+Источник: [shapefil.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-363) · [LMX adapter: geo.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5147)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2293,7 +2293,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPGetInfo`](../geo.lm2#L4940):**
+**Форма вызова [`SHPGetInfo`](../geo.lm2#L4939):**
 
 ```lm2
 geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -2301,7 +2301,7 @@ geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 **Реализация C:** [shpopen.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-963)
 
-Источник: [shapefil.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-295) · [LMX adapter: geo.lm2:4930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4930) · [shprewind.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-47)
+Источник: [shapefil.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-295) · [LMX adapter: geo.lm2:4929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4929) · [shprewind.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-47)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2346,7 +2346,7 @@ if (hSHP == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPOpen`](../geo.lm2#L4553):**
+**Форма вызова [`SHPOpen`](../geo.lm2#L4552):**
 
 ```lm2
 geo.shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -2370,7 +2370,7 @@ ReadSHPOpen:
 
 **Реализация C:** [shpopen.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-225)
 
-Источник: [shapefil.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-272) · [LMX adapter: geo.lm2:4546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4546) · [shapefil.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273) · [LMX adapter: geo.lm2:4546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4546) · [shprewind.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-35)
+Источник: [shapefil.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-272) · [LMX adapter: geo.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4545) · [shapefil.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273) · [LMX adapter: geo.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4545) · [shprewind.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-35)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2393,7 +2393,7 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 
 **Нативный результат:** `SHPTreeDiskHandle`.
 
-**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5049):**
+**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5048):**
 
 ```lm2
 geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -2401,7 +2401,7 @@ geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 **Реализация C:** [shptree.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-674)
 
-Источник: [shapefil.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-383) · [LMX adapter: geo.lm2:5041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5041)
+Источник: [shapefil.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-383) · [LMX adapter: geo.lm2:5040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5040)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2425,7 +2425,7 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLL`](../geo.lm2#L4980):**
+**Форма вызова [`SHPOpenLL`](../geo.lm2#L4979):**
 
 ```lm2
 geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2433,7 +2433,7 @@ geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 **Реализация C:** [shpopen.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-259)
 
-Источник: [shapefil.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-275) · [LMX adapter: geo.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4971)
+Источник: [shapefil.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-275) · [LMX adapter: geo.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4970)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2458,7 +2458,7 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5009):**
+**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5008):**
 
 ```lm2
 geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -2466,7 +2466,7 @@ geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 
 **Реализация C:** [shpopen.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-630)
 
-Источник: [shapefil.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-278) · [LMX adapter: geo.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4998)
+Источник: [shapefil.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-278) · [LMX adapter: geo.lm2:4997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4997)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2579,7 +2579,7 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L4993):**
+**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L4992):**
 
 ```lm2
 geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2587,7 +2587,7 @@ geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 **Реализация C:** [shpopen.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-653)
 
-Источник: [shapefil.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-282) · [LMX adapter: geo.lm2:4984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4984)
+Источник: [shapefil.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-282) · [LMX adapter: geo.lm2:4983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4983)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2630,7 +2630,7 @@ SHPClose(hSHPOut);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPRewindObject`](../geo.lm2#L4925):**
+**Форма вызова [`SHPRewindObject`](../geo.lm2#L4924):**
 
 ```lm2
 geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -2638,7 +2638,7 @@ geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 **Реализация C:** [shpopen.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2999)
 
-Источник: [shapefil.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-314) · [LMX adapter: geo.lm2:4918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4918) · [shprewind.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-69)
+Источник: [shapefil.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-314) · [LMX adapter: geo.lm2:4917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4917) · [shprewind.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-69)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2715,7 +2715,7 @@ void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4823):**
+**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4822):**
 
 ```lm2
 geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -2723,7 +2723,7 @@ geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 **Реализация C:** [shpopen.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-942)
 
-Источник: [shpopen.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-941) · [shapefil.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-289) · [LMX adapter: geo.lm2:4816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4816) · [shapefil.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-290) · [LMX adapter: geo.lm2:4816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4816)
+Источник: [shpopen.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-941) · [shapefil.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-289) · [LMX adapter: geo.lm2:4815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4815) · [shapefil.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-290) · [LMX adapter: geo.lm2:4815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4815)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2746,7 +2746,7 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5115):**
+**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5114):**
 
 ```lm2
 geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -2754,7 +2754,7 @@ geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 **Реализация C:** [shptree.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-488)
 
-Источник: [shapefil.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-367) · [LMX adapter: geo.lm2:5108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5108)
+Источник: [shapefil.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-367) · [LMX adapter: geo.lm2:5107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5107)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2801,7 +2801,7 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5157):**
+**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5156):**
 
 ```lm2
 geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -2809,7 +2809,7 @@ geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
 
 **Реализация C:** [shptree.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-659)
 
-Источник: [shapefil.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-369) · [LMX adapter: geo.lm2:5148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5148)
+Источник: [shapefil.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-369) · [LMX adapter: geo.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5147)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2873,7 +2873,7 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPWriteHeader`](../geo.lm2#L4487):**
+**Форма вызова [`SHPWriteHeader`](../geo.lm2#L4486):**
 
 ```lm2
 geo.shapelib\SHPWriteHeader(input_hSHP)
@@ -2881,7 +2881,7 @@ geo.shapelib\SHPWriteHeader(input_hSHP)
 
 **Реализация C:** [shpopen.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-62)
 
-Источник: [shapefil.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-317) · [LMX adapter: geo.lm2:4478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4478)
+Источник: [shapefil.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-317) · [LMX adapter: geo.lm2:4477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4477)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2925,7 +2925,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPWriteObject`](../geo.lm2#L4837):**
+**Форма вызова [`SHPWriteObject`](../geo.lm2#L4836):**
 
 ```lm2
 geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -2933,7 +2933,7 @@ geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 **Реализация C:** [shpopen.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1390)
 
-Источник: [shapefil.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-300) · [LMX adapter: geo.lm2:4828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4828) · [shprewind.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-71)
+Источник: [shapefil.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-300) · [LMX adapter: geo.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4827) · [shprewind.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-71)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2956,7 +2956,7 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTree`](../geo.lm2#L5088):**
+**Форма вызова [`SHPWriteTree`](../geo.lm2#L5087):**
 
 ```lm2
 geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -2964,7 +2964,7 @@ geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 **Реализация C:** [shptree.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1042)
 
-Источник: [shapefil.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-365) · [LMX adapter: geo.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5081)
+Источник: [shapefil.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-365) · [LMX adapter: geo.lm2:5080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5080)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
@@ -2988,7 +2988,7 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5103):**
+**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5102):**
 
 ```lm2
 geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
@@ -2996,6 +2996,6 @@ geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 
 **Реализация C:** [shptree.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1055)
 
-Источник: [shapefil.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-393) · [LMX adapter: geo.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5093)
+Источник: [shapefil.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-393) · [LMX adapter: geo.lm2:5092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5092)
 
 [По теме: Как GIS связывает geometry объектов с attributes](../../../../html/read.html?doc=html/reading/geodata.ru.md&lang=ru)

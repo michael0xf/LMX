@@ -59,7 +59,7 @@ int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H26
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape [`H264E_encode`](../video.lm2#L2312):**
+**Call shape [`H264E_encode`](../video.lm2#L2311):**
 
 ```lm2
 video.minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -85,9 +85,9 @@ Output buffer is in the scratch RAM
 
 </details>
 
-**Implementation in header:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295)
+**Implementation in header:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294)
 
-Source: [minih264e.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-282) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-291) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-296) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-292) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-295) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-294) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-293) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295) · [minih264e.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-297) · [LMX adapter: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2295)
+Source: [minih264e.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-282) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-291) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-296) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-292) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-295) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-294) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-293) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294) · [minih264e.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-297) · [LMX adapter: video.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2294)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -113,15 +113,15 @@ int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape [`H264E_init`](../video.lm2#L2326):**
+**Call shape [`H264E_init`](../video.lm2#L2325):**
 
 ```lm2
 video.minih264\H264E_init(input_enc input_param)
 ```
 
-**Implementation in header:** [minih264e.h:11182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317)
+**Implementation in header:** [minih264e.h:11182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182) · [LMX adapter: video.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2316)
 
-Source: [minih264e.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-270) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317) · [minih264e.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-277) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317) · [minih264e.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-278) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317) · [minih264e.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-279) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317)
+Source: [minih264e.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-270) · [LMX adapter: video.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2316) · [minih264e.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-277) · [LMX adapter: video.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2316) · [minih264e.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-278) · [LMX adapter: video.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2316) · [minih264e.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-279) · [LMX adapter: video.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2316)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -145,7 +145,7 @@ void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_
 
 **Native result:** `void`.
 
-**Call shape [`H264E_set_vbv_state`](../video.lm2#L2290):**
+**Call shape [`H264E_set_vbv_state`](../video.lm2#L2289):**
 
 ```lm2
 video.minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -158,9 +158,9 @@ Note that H.264 level defined by VBV size on initialization.
 
 </details>
 
-**Implementation in header:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280)
+**Implementation in header:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279)
 
-Source: [minih264e.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-300) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280) · [minih264e.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-308) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280) · [minih264e.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-309) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280) · [minih264e.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-311) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280) · [minih264e.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-310) · [LMX adapter: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2280)
+Source: [minih264e.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-300) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279) · [minih264e.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-308) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279) · [minih264e.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-309) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279) · [minih264e.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-311) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279) · [minih264e.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-310) · [LMX adapter: video.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2279)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -201,15 +201,15 @@ scratch = malloc(sizeof_scratch);
 error = H264E_init(enc, param);
 }
 
-**Call shape [`H264E_sizeof`](../video.lm2#L2344):**
+**Call shape [`H264E_sizeof`](../video.lm2#L2343):**
 
 ```lm2
 video.minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
 ```
 
-**Implementation in header:** [minih264e.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331)
+**Implementation in header:** [minih264e.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330)
 
-Source: [minih264e.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-242) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331) · [minih264e.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-264) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331) · [minih264e.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-265) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331) · [minih264e.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-266) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331) · [minih264e.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-267) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331)
+Source: [minih264e.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-242) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330) · [minih264e.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-264) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330) · [minih264e.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-265) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330) · [minih264e.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-266) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330) · [minih264e.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-267) · [LMX adapter: video.lm2:2330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2330)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -226,8 +226,8 @@ include: "../bindings/extensions/media_minih264.lm2"
 MoreSystemsH264KeyFrame:
     return: int
     run:
-        Minih264Native.CreateOptions: config
-        Standard\memset(@config 0 sizeof(config))
+        media_minih264.CreateOptions: config
+        standard.memset(@config 0 sizeof(config))
         config\width := 16
         config\height := 16
         config\gop := 1
@@ -236,13 +236,13 @@ MoreSystemsH264KeyFrame:
         int:
             persistentSize := 0
             scratchSize := 0
-        Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native.H264E_STATUS_SUCCESS())
-        encoder :@video.minih264\H264E_persist_t Standard\malloc(persistentSize)
-        scratch :@video.minih264\H264E_scratch_t Standard\malloc(scratchSize)
-        pixels :@uchar Standard\malloc(384)
-        Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
-        Standard\memset(pixels 128 384)
-        Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native.H264E_STATUS_SUCCESS())
+        standard.assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = media_minih264.H264E_STATUS_SUCCESS())
+        encoder :@video.minih264\H264E_persist_t standard.malloc(persistentSize)
+        scratch :@video.minih264\H264E_scratch_t standard.malloc(scratchSize)
+        pixels :@uchar standard.malloc(384)
+        standard.assert(encoder != 0 && scratch != 0 && pixels != 0)
+        standard.memset(pixels 128 384)
+        standard.assert(video.minih264\H264E_init(encoder @config) = media_minih264.H264E_STATUS_SUCCESS())
         frame :video.minih264\H264E_io_yuv_t
         frame\yuv[0] := pixels
         frame\yuv[1] := @pixels[256]
@@ -250,10 +250,10 @@ MoreSystemsH264KeyFrame:
         frame\stride[0] := 16
         frame\stride[1] := 8
         frame\stride[2] := 8
-        Minih264Native.RunOptions: options
-        Standard\memset(@options 0 sizeof(options))
-        options\frame_type := Minih264Native.H264E_FRAME_TYPE_KEY()
-        options\encode_speed := Minih264Native.H264E_SPEED_FASTEST()
+        media_minih264.RunOptions: options
+        standard.memset(@options 0 sizeof(options))
+        options\frame_type := media_minih264.H264E_FRAME_TYPE_KEY()
+        options\encode_speed := media_minih264.H264E_SPEED_FASTEST()
         options\desired_frame_bytes := 1000
         options\qp_min := 10
         options\qp_max := 20
@@ -263,8 +263,8 @@ MoreSystemsH264KeyFrame:
             sps := 0
             pps := 0
             idr := 0
-        Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native.H264E_STATUS_SUCCESS())
-        Standard\assert(encoded != 0 && size > 8)
+        standard.assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = media_minih264.H264E_STATUS_SUCCESS())
+        standard.assert(encoded != 0 && size > 8)
         i :int 0
         while: i + 3 < size
             if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
@@ -273,15 +273,15 @@ MoreSystemsH264KeyFrame:
                 pps := pps | (kind = 8)
                 idr := idr | (kind = 5)
             i += 1
-        Standard\assert(sps && pps && idr)
+        standard.assert(sps && pps && idr)
         i := 0
         while: i < 384
-            Standard\assert(pixels[i] = 128)
+            standard.assert(pixels[i] = 128)
             i += 1
-        Standard\free(pixels)
-        Standard\free(scratch)
-        Standard\free(encoder)
-        Standard\puts("H.264 key frame: SPS, PPS and IDR present")
+        standard.free(pixels)
+        standard.free(scratch)
+        standard.free(encoder)
+        standard.puts("H.264 key frame: SPS, PPS and IDR present")
         return: 0
 ```
 

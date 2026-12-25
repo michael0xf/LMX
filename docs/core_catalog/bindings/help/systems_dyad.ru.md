@@ -73,7 +73,7 @@ static void onError(dyad_Event *e) {
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_addListener`](../net.lm2#L7978):**
+**Форма вызова [`dyad_addListener`](../net.lm2#L7977):**
 
 ```lm2
 net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -81,7 +81,7 @@ net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 
 **Реализация C:** [dyad.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-884)
 
-Источник: [dyad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-83) · [LMX adapter: net.lm2:7967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7967) · [echoserv.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-13)
+Источник: [dyad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-83) · [LMX adapter: net.lm2:7966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7966) · [echoserv.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-13)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -103,7 +103,7 @@ dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 
 **Нативный результат:** `dyad_PanicCallback`.
 
-**Форма вызова [`dyad_atPanic`](../net.lm2#L7856):**
+**Форма вызова [`dyad_atPanic`](../net.lm2#L7855):**
 
 ```lm2
 net.dyad\dyad_atPanic(input_func)
@@ -111,7 +111,7 @@ net.dyad\dyad_atPanic(input_func)
 
 **Реализация C:** [dyad.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-859)
 
-Источник: [dyad.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-76) · [LMX adapter: net.lm2:7851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7851)
+Источник: [dyad.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-76) · [LMX adapter: net.lm2:7850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7850)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -131,7 +131,7 @@ void dyad_close ( dyad_Stream * stream )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_close`](../net.lm2#L8095):**
+**Форма вызова [`dyad_close`](../net.lm2#L8094):**
 
 ```lm2
 net.dyad\dyad_close(input_stream)
@@ -139,7 +139,7 @@ net.dyad\dyad_close(input_stream)
 
 **Реализация C:** [dyad.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-922)
 
-Источник: [dyad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-89) · [LMX adapter: net.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8090)
+Источник: [dyad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-89) · [LMX adapter: net.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8089)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -163,7 +163,7 @@ int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dyad_connect`](../net.lm2#L7871):**
+**Форма вызова [`dyad_connect`](../net.lm2#L7870):**
 
 ```lm2
 net.dyad\dyad_connect(input_stream input_host input_port)
@@ -171,7 +171,7 @@ net.dyad\dyad_connect(input_stream input_host input_port)
 
 **Реализация C:** [dyad.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1010)
 
-Источник: [dyad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-82) · [LMX adapter: net.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7861)
+Источник: [dyad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-82) · [LMX adapter: net.lm2:7860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7860)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -211,7 +211,7 @@ static void onAccept(dyad_Event *e) {
 
 Для сервера нужен свободный порт TCP 8000. Примеры путей запроса — `/`, `/date`, `/count` и `/ip`. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_end`](../net.lm2#L8101):**
+**Форма вызова [`dyad_end`](../net.lm2#L8100):**
 
 ```lm2
 net.dyad\dyad_end(input_stream)
@@ -232,7 +232,7 @@ End планирует закрытие после отправки queued data.
 
 **Реализация C:** [dyad.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-941)
 
-Источник: [dyad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-88) · [LMX adapter: net.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8090) · [httpserv.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-42)
+Источник: [dyad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-88) · [LMX adapter: net.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8089) · [httpserv.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-42)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ static void onLine(dyad_Event *e) {
 
 Для сервера нужен свободный порт TCP 8000. Примеры путей запроса — `/`, `/date`, `/count` и `/ip`. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_getAddress`](../net.lm2#L8048):**
+**Форма вызова [`dyad_getAddress`](../net.lm2#L8047):**
 
 ```lm2
 net.dyad\dyad_getAddress(input_stream)
@@ -282,7 +282,7 @@ net.dyad\dyad_getAddress(input_stream)
 
 **Реализация C:** [dyad.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1134)
 
-Источник: [dyad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [LMX adapter: net.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8042) · [httpserv.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-17)
+Источник: [dyad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [LMX adapter: net.lm2:8041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8041) · [httpserv.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-17)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -304,7 +304,7 @@ int dyad_getBytesReceived ( dyad_Stream * stream )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getBytesReceived`](../net.lm2#L8068):**
+**Форма вызова [`dyad_getBytesReceived`](../net.lm2#L8067):**
 
 ```lm2
 net.dyad\dyad_getBytesReceived(input_stream)
@@ -312,7 +312,7 @@ net.dyad\dyad_getBytesReceived(input_stream)
 
 **Реализация C:** [dyad.c:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1149)
 
-Источник: [dyad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-99) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062)
+Источник: [dyad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-99) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8061)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -334,7 +334,7 @@ int dyad_getBytesSent ( dyad_Stream * stream )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getBytesSent`](../net.lm2#L8074):**
+**Форма вызова [`dyad_getBytesSent`](../net.lm2#L8073):**
 
 ```lm2
 net.dyad\dyad_getBytesSent(input_stream)
@@ -342,7 +342,7 @@ net.dyad\dyad_getBytesSent(input_stream)
 
 **Реализация C:** [dyad.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1144)
 
-Источник: [dyad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-98) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062)
+Источник: [dyad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-98) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8061)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -384,7 +384,7 @@ static void onError(dyad_Event *e) {
 
 Для сервера нужен свободный порт TCP 8000. Примеры путей запроса — `/`, `/date`, `/count` и `/ip`. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_getPort`](../net.lm2#L8080):**
+**Форма вызова [`dyad_getPort`](../net.lm2#L8079):**
 
 ```lm2
 net.dyad\dyad_getPort(input_stream)
@@ -392,7 +392,7 @@ net.dyad\dyad_getPort(input_stream)
 
 **Реализация C:** [dyad.c:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1139)
 
-Источник: [dyad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-97) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062) · [httpserv.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-51)
+Источник: [dyad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-97) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8061) · [httpserv.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-51)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -414,7 +414,7 @@ dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 
 **Нативный результат:** `dyad_Socket`.
 
-**Форма вызова [`dyad_getSocket`](../net.lm2#L8058):**
+**Форма вызова [`dyad_getSocket`](../net.lm2#L8057):**
 
 ```lm2
 net.dyad\dyad_getSocket(input_stream)
@@ -422,7 +422,7 @@ net.dyad\dyad_getSocket(input_stream)
 
 **Реализация C:** [dyad.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1154)
 
-Источник: [dyad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-100) · [LMX adapter: net.lm2:8052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8052)
+Источник: [dyad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-100) · [LMX adapter: net.lm2:8051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8051)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -444,7 +444,7 @@ int dyad_getState ( dyad_Stream * stream )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getState`](../net.lm2#L8086):**
+**Форма вызова [`dyad_getState`](../net.lm2#L8085):**
 
 ```lm2
 net.dyad\dyad_getState(input_stream)
@@ -452,7 +452,7 @@ net.dyad\dyad_getState(input_stream)
 
 **Реализация C:** [dyad.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1129)
 
-Источник: [dyad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-95) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062)
+Источник: [dyad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-95) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8061)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -490,7 +490,7 @@ int dyad_getStreamCount ( void )
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_getStreamCount`](../net.lm2#L8012):**
+**Форма вызова [`dyad_getStreamCount`](../net.lm2#L8011):**
 
 ```lm2
 net.dyad\dyad_getStreamCount()
@@ -498,7 +498,7 @@ net.dyad\dyad_getStreamCount()
 
 **Реализация C:** [dyad.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-844)
 
-Источник: [dyad.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-73) · [LMX adapter: net.lm2:8007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8007) · [echoserv.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-30)
+Источник: [dyad.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-73) · [LMX adapter: net.lm2:8006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8006) · [echoserv.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-30)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -518,7 +518,7 @@ double dyad_getTime ( void )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dyad_getTime`](../net.lm2#L8004):**
+**Форма вызова [`dyad_getTime`](../net.lm2#L8003):**
 
 ```lm2
 net.dyad\dyad_getTime()
@@ -537,7 +537,7 @@ double: observed := net.dyad\dyad_getTime(), difference := observed - reference
 
 **Реализация C:** [dyad.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-831)
 
-Источник: [dyad.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-72) · [LMX adapter: net.lm2:7999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7999)
+Источник: [dyad.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-72) · [LMX adapter: net.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7998)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -557,7 +557,7 @@ const char * dyad_getVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`dyad_getVersion`](../net.lm2#L7996):**
+**Форма вызова [`dyad_getVersion`](../net.lm2#L7995):**
 
 ```lm2
 net.dyad\dyad_getVersion()
@@ -565,7 +565,7 @@ net.dyad\dyad_getVersion()
 
 **Реализация C:** [dyad.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-826)
 
-Источник: [dyad.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-71) · [LMX adapter: net.lm2:7991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7991)
+Источник: [dyad.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-71) · [LMX adapter: net.lm2:7990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7990)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -603,7 +603,7 @@ int main(void) {
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_init`](../net.lm2#L8027):**
+**Форма вызова [`dyad_init`](../net.lm2#L8026):**
 
 ```lm2
 net.dyad\dyad_init()
@@ -611,7 +611,7 @@ net.dyad\dyad_init()
 
 **Реализация C:** [dyad.c:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-798)
 
-Источник: [dyad.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-68) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8023) · [echoserv.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-23)
+Источник: [dyad.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-68) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8022) · [echoserv.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-23)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -634,14 +634,14 @@ MoreSystemsDyadListenerLifetime:
         @net.dyad\dyad_Stream:
             first := net.dyad\dyad_newStream()
             second := net.dyad\dyad_newStream()
-        Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
-        net.dyad\dyad_addListener(first DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
-        net.dyad\dyad_addListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
-        net.dyad\dyad_removeListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+        standard.assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
+        net.dyad\dyad_addListener(first systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
+        net.dyad\dyad_addListener(second systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
+        net.dyad\dyad_removeListener(second systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
         net.dyad\dyad_update()
-        Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+        standard.assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
         net.dyad\dyad_shutdown()
-        Standard\puts("Dyad: 2 streams released, 1 listener called")
+        standard.puts("Dyad: 2 streams released, 1 listener called")
         return: 0
 ```
 
@@ -688,7 +688,7 @@ int dyad_listen ( dyad_Stream * stream , int port )
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_listen`](../net.lm2#L7962):**
+**Форма вызова [`dyad_listen`](../net.lm2#L7961):**
 
 ```lm2
 net.dyad\dyad_listen(input_stream input_port)
@@ -696,7 +696,7 @@ net.dyad\dyad_listen(input_stream input_port)
 
 **Реализация C:** [dyad.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1005)
 
-Источник: [dyad.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-79) · [LMX adapter: net.lm2:7954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7954) · [echoserv.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-28)
+Источник: [dyad.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-79) · [LMX adapter: net.lm2:7953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7953) · [echoserv.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-28)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -721,7 +721,7 @@ int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int ba
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dyad_listenEx`](../net.lm2#L7887):**
+**Форма вызова [`dyad_listenEx`](../net.lm2#L7886):**
 
 ```lm2
 net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -729,7 +729,7 @@ net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
 
 **Реализация C:** [dyad.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-951)
 
-Источник: [dyad.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-80) · [LMX adapter: net.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7876)
+Источник: [dyad.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-80) · [LMX adapter: net.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7875)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -769,7 +769,7 @@ int main(void) {
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_newStream`](../net.lm2#L8020):**
+**Форма вызова [`dyad_newStream`](../net.lm2#L8019):**
 
 ```lm2
 net.dyad\dyad_newStream()
@@ -777,7 +777,7 @@ net.dyad\dyad_newStream()
 
 **Реализация C:** [dyad.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-870)
 
-Источник: [dyad.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-78) · [LMX adapter: net.lm2:8015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8015) · [echoserv.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-25)
+Источник: [dyad.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-78) · [LMX adapter: net.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8014) · [echoserv.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-25)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -798,7 +798,7 @@ void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_removeAllListeners`](../net.lm2#L7939):**
+**Форма вызова [`dyad_removeAllListeners`](../net.lm2#L7938):**
 
 ```lm2
 net.dyad\dyad_removeAllListeners(input_stream input_event)
@@ -806,7 +806,7 @@ net.dyad\dyad_removeAllListeners(input_stream input_event)
 
 **Реализация C:** [dyad.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-908)
 
-Источник: [dyad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-87) · [LMX adapter: net.lm2:7932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7932)
+Источник: [dyad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-87) · [LMX adapter: net.lm2:7931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7931)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -829,7 +829,7 @@ void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback call
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_removeListener`](../net.lm2#L7987):**
+**Форма вызова [`dyad_removeListener`](../net.lm2#L7986):**
 
 ```lm2
 net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -837,7 +837,7 @@ net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata
 
 **Реализация C:** [dyad.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-895)
 
-Источник: [dyad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-85) · [LMX adapter: net.lm2:7967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7967)
+Источник: [dyad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-85) · [LMX adapter: net.lm2:7966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7966)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -858,7 +858,7 @@ void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setNoDelay`](../net.lm2#L7950):**
+**Форма вызова [`dyad_setNoDelay`](../net.lm2#L7949):**
 
 ```lm2
 net.dyad\dyad_setNoDelay(input_stream input_opt)
@@ -866,7 +866,7 @@ net.dyad\dyad_setNoDelay(input_stream input_opt)
 
 **Реализация C:** [dyad.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1123)
 
-Источник: [dyad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-94) · [LMX adapter: net.lm2:7943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7943)
+Источник: [dyad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-94) · [LMX adapter: net.lm2:7942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7942)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -886,7 +886,7 @@ void dyad_setTickInterval ( double seconds )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setTickInterval`](../net.lm2#L7841):**
+**Форма вызова [`dyad_setTickInterval`](../net.lm2#L7840):**
 
 ```lm2
 net.dyad\dyad_setTickInterval(input_seconds)
@@ -894,7 +894,7 @@ net.dyad\dyad_setTickInterval(input_seconds)
 
 **Реализация C:** [dyad.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-849)
 
-Источник: [dyad.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-74) · [LMX adapter: net.lm2:7837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7837)
+Источник: [dyad.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-74) · [LMX adapter: net.lm2:7836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7836)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -915,7 +915,7 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setTimeout`](../net.lm2#L7927):**
+**Форма вызова [`dyad_setTimeout`](../net.lm2#L7926):**
 
 ```lm2
 net.dyad\dyad_setTimeout(input_stream input_seconds)
@@ -936,7 +936,7 @@ net.dyad\dyad_setTimeout(stream 5.0)
 
 **Реализация C:** [dyad.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1118)
 
-Источник: [dyad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-93) · [LMX adapter: net.lm2:7920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7920)
+Источник: [dyad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-93) · [LMX adapter: net.lm2:7919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7919)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -956,7 +956,7 @@ void dyad_setUpdateTimeout ( double seconds )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setUpdateTimeout`](../net.lm2#L7846):**
+**Форма вызова [`dyad_setUpdateTimeout`](../net.lm2#L7845):**
 
 ```lm2
 net.dyad\dyad_setUpdateTimeout(input_seconds)
@@ -964,7 +964,7 @@ net.dyad\dyad_setUpdateTimeout(input_seconds)
 
 **Реализация C:** [dyad.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-854)
 
-Источник: [dyad.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-75) · [LMX adapter: net.lm2:7837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7837)
+Источник: [dyad.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-75) · [LMX adapter: net.lm2:7836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7836)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -982,7 +982,7 @@ void dyad_shutdown ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_shutdown`](../net.lm2#L8032):**
+**Форма вызова [`dyad_shutdown`](../net.lm2#L8031):**
 
 ```lm2
 net.dyad\dyad_shutdown()
@@ -990,7 +990,7 @@ net.dyad\dyad_shutdown()
 
 **Реализация C:** [dyad.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-812)
 
-Источник: [dyad.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-70) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8023)
+Источник: [dyad.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-70) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8022)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1025,7 +1025,7 @@ void dyad_update ( void )
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_update`](../net.lm2#L8037):**
+**Форма вызова [`dyad_update`](../net.lm2#L8036):**
 
 ```lm2
 net.dyad\dyad_update()
@@ -1033,7 +1033,7 @@ net.dyad\dyad_update()
 
 **Реализация C:** [dyad.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-677)
 
-Источник: [dyad.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-69) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8023) · [echoserv.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-31)
+Источник: [dyad.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-69) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8022) · [echoserv.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-31)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1055,7 +1055,7 @@ void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dyad_vwritef`](../net.lm2#L7901):**
+**Форма вызова [`dyad_vwritef`](../net.lm2#L7900):**
 
 ```lm2
 net.dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -1063,7 +1063,7 @@ net.dyad\dyad_vwritef(input_stream input_fmt input_args)
 
 **Реализация C:** [dyad.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1048)
 
-Источник: [dyad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-91) · [LMX adapter: net.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7892)
+Источник: [dyad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-91) · [LMX adapter: net.lm2:7891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7891)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1105,7 +1105,7 @@ static void onAccept(dyad_Event *e) {
 
 Сервер занимает порт TCP 8000, пока вы его не остановите. Лицензия примера — MIT.
 
-**Форма вызова [`dyad_write`](../net.lm2#L7915):**
+**Форма вызова [`dyad_write`](../net.lm2#L7914):**
 
 ```lm2
 net.dyad\dyad_write(input_stream input_data input_size)
@@ -1113,7 +1113,7 @@ net.dyad\dyad_write(input_stream input_data input_size)
 
 **Реализация C:** [dyad.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1039)
 
-Источник: [dyad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-90) · [LMX adapter: net.lm2:7906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7906) · [echoserv.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-9)
+Источник: [dyad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-90) · [LMX adapter: net.lm2:7905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7905) · [echoserv.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=ru#line-9)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 

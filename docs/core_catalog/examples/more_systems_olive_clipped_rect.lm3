@@ -15,8 +15,8 @@ MoreSystemsOliveClippedRect:
                 expected :uint 0xff000000
                 if: y >= 1 && x < 2
                     expected := 0xff0000ff
-                Standard\assert(pixels[y * 4 + x] = expected)
+                standard.assert(pixels[y * 4 + x] = expected)
                 x += 1
             y += 1
-        Standard\puts("clipped rectangle: 4 pixels")
+        standard.puts("clipped rectangle: 4 pixels")
         return: 0

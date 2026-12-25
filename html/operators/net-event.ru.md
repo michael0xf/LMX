@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9893) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9459) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9892) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9458) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
 
 ## Операции по назначению
 
@@ -42,11 +42,11 @@ Listener следит за входящими подключениями и пе
 
 `lev` — listener. `cb` и `arg` задают callback нового соединения и его user data; `errorcb` обрабатывает ошибку listener. Enable/disable получает только lev.
 
-- [`net.event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055)
+- [`net.event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15054)
 
   Прекратите прослушивание соединений на evconnlistener.
 
-  **Форма вызова [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055):**
+  **Форма вызова [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15054):**
 
   ```lm2
   net.event\libevent\evconnlistener_disable(input_lev)
@@ -54,7 +54,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-307)
 
-  Источник: [listener.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-163) · [LMX adapter: net.lm2:15049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049) · [listener.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-167) · [LMX adapter: net.lm2:15049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049)
+  Источник: [listener.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-163) · [LMX adapter: net.lm2:15048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048) · [listener.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-167) · [LMX adapter: net.lm2:15048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9dbdf34711134aa9).
 
@@ -62,11 +62,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061)
+- [`net.event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15060)
 
   Повторно включите evconnlistener, который был отключен.
 
-  **Форма вызова [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061):**
+  **Форма вызова [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15060):**
 
   ```lm2
   net.event\libevent\evconnlistener_enable(input_lev)
@@ -87,7 +87,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-293)
 
-  Источник: [listener.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-158) · [LMX adapter: net.lm2:15049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049) · [listener.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-162) · [LMX adapter: net.lm2:15049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049)
+  Источник: [listener.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-158) · [LMX adapter: net.lm2:15048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048) · [listener.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-162) · [LMX adapter: net.lm2:15048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b5d470def06317ef).
 
@@ -95,11 +95,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159)
+- [`net.event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12158)
 
   Измените callback прослушивателя на cb, а его user_data на arg.
 
-  **Форма вызова [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159):**
+  **Форма вызова [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12158):**
 
   ```lm2
   net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -107,7 +107,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-370)
 
-  Источник: [listener.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-177) · [LMX adapter: net.lm2:12150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12150) · [listener.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-180) · [LMX adapter: net.lm2:12150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12150)
+  Источник: [listener.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-177) · [LMX adapter: net.lm2:12149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12149) · [listener.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-180) · [LMX adapter: net.lm2:12149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_80573c199290c681).
 
@@ -115,11 +115,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171)
+- [`net.event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12170)
 
   Установите callback ошибки evconnlistener.
 
-  **Форма вызова [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171):**
+  **Форма вызова [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12170):**
 
   ```lm2
   net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -127,7 +127,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-385)
 
-  Источник: [listener.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-183) · [LMX adapter: net.lm2:12164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12164) · [listener.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-185) · [LMX adapter: net.lm2:12164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12164)
+  Источник: [listener.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-183) · [LMX adapter: net.lm2:12163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12163) · [listener.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-185) · [LMX adapter: net.lm2:12163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a43d430d05ffdc5e).
 
@@ -141,11 +141,11 @@ Listener следит за входящими подключениями и пе
 
 `lev` — освобождаемый listener. `sock` — закрываемый сокет либо сокет, для которого включают закрытие при exec.
 
-- [`net.event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080)
+- [`net.event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15079)
 
   Отключите и освободите evconnlistener.
 
-  **Форма вызова [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080):**
+  **Форма вызова [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15079):**
 
   ```lm2
   net.event\libevent\evconnlistener_free(input_lev)
@@ -153,7 +153,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-270)
 
-  Источник: [listener.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-153) · [LMX adapter: net.lm2:15075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15075) · [listener.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-157) · [LMX adapter: net.lm2:15075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15075)
+  Источник: [listener.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-153) · [LMX adapter: net.lm2:15074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15074) · [listener.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-157) · [LMX adapter: net.lm2:15074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bd4cc8834e9ca45a).
 
@@ -161,13 +161,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114)
+- [`net.event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10113)
 
   Выполните специфичный для платформы вызов, необходимый для закрытия socket, возвращаемого функциейocket() или Accept().
 
   **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-  **Форма вызова [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114):**
+  **Форма вызова [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10113):**
 
   ```lm2
   net.event\libevent\evutil_closesocket(input_sock)
@@ -186,7 +186,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-455)
 
-  Источник: [util.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-447) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-455) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-447) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-455) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_685c0cf74515b762).
 
@@ -194,13 +194,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143)
+- [`net.event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10142)
 
   Выполняйте операции, специфичные для платформы, по мере необходимости, чтобы закрыть socket после успешного выполнения одной из function exec*().
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143):**
+  **Форма вызова [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10142):**
 
   ```lm2
   net.event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -208,7 +208,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-420)
 
-  Источник: [util.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-438) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-445) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-438) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-445) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8fb5e6ab3f842be2).
 
@@ -222,11 +222,11 @@ Listener следит за входящими подключениями и пе
 
 `lev` выбирает listener для запроса его event base или сокета; `sock` — сокет, чей код ошибки требуется.
 
-- [`net.event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071)
+- [`net.event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15070)
 
   Возвращает связанный с evconnlistener event_base.
 
-  **Форма вызова [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071):**
+  **Форма вызова [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15070):**
 
   ```lm2
   net.event\libevent\evconnlistener_get_base(input_lev)
@@ -234,7 +234,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-352)
 
-  Источник: [listener.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-169) · [LMX adapter: net.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15065) · [listener.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-171) · [LMX adapter: net.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15065)
+  Источник: [listener.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-169) · [LMX adapter: net.lm2:15064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15064) · [listener.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-171) · [LMX adapter: net.lm2:15064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15064)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7194d1849c432b97).
 
@@ -242,11 +242,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045)
+- [`net.event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15044)
 
   Возвращает socket, который прослушивает evconnlistner.
 
-  **Форма вызова [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045):**
+  **Форма вызова [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15044):**
 
   ```lm2
   net.event\libevent\evconnlistener_get_fd(input_lev)
@@ -254,7 +254,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-334)
 
-  Источник: [listener.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-173) · [LMX adapter: net.lm2:15039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15039) · [listener.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-175) · [LMX adapter: net.lm2:15039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15039)
+  Источник: [listener.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-173) · [LMX adapter: net.lm2:15038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15038) · [listener.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-175) · [LMX adapter: net.lm2:15038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ce52c2ea240c76f3).
 
@@ -262,11 +262,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164)
+- [`net.event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10163)
 
   Возвращает самую последнюю ошибку socket, произошедшую при Sock.
 
-  **Форма вызова [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164):**
+  **Форма вызова [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10163):**
 
   ```lm2
   net.event\libevent\evutil_socket_geterror(input_sock)
@@ -287,7 +287,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-526)
 
-  Источник: [util.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-478) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-480) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-478) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-480) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6777fe67208c8787).
 
@@ -301,11 +301,11 @@ Listener следит за входящими подключениями и пе
 
 `base` обслуживает listener; `cb` получает соединения и `ptr` user data. New принимает готовый `fd`, new_bind — `sa` с размером `socklen`. `flags` и `backlog` задают режим и очередь подключения.
 
-- [`net.event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568)
+- [`net.event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12567)
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному file descriptor.
 
-  **Форма вызова [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568):**
+  **Форма вызова [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12567):**
 
   ```lm2
   net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -325,7 +325,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-157)
 
-  Источник: [listener.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-113) · [LMX adapter: net.lm2:12549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12549) · [listener.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-131) · [LMX adapter: net.lm2:12549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12549)
+  Источник: [listener.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-113) · [LMX adapter: net.lm2:12548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12548) · [listener.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-131) · [LMX adapter: net.lm2:12548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_73d6553b008a99e0).
 
@@ -333,11 +333,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593)
+- [`net.event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12592)
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному адресу.
 
-  **Форма вызова [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593):**
+  **Форма вызова [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12592):**
 
   ```lm2
   net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -345,7 +345,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [listener.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-211)
 
-  Источник: [listener.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-134) · [LMX adapter: net.lm2:12573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12573) · [listener.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-150) · [LMX adapter: net.lm2:12573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12573)
+  Источник: [listener.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-134) · [LMX adapter: net.lm2:12572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12572) · [listener.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-150) · [LMX adapter: net.lm2:12572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_27184447febf8ebe).
 
@@ -362,13 +362,13 @@ Listener следит за входящими подключениями и пе
 | `sock`, `errcode` | Sock — настраиваемый сокет. Errcode преобразуется в текст ошибки. |
 | `d`, `type`, `protocol`, `sv` | Socketpair создаёт пару сокетов семейства d, вида type и протокола protocol; sv получает два дескриптора. |
 
-- [`net.event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121)
+- [`net.event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10120)
 
   Установите параметр привязки socket только для ipv6, чтобы прослушиватель работал только в socket ipv6.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121):**
+  **Форма вызова [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10120):**
 
   ```lm2
   net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -383,7 +383,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-395)
 
-  Источник: [util.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-426) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-436) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-426) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-436) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f8e9b44e47313b35).
 
@@ -391,13 +391,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128)
+- [`net.event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10127)
 
   Выполняйте операции, специфичные для платформы, чтобы сделать socket прослушивателя многоразовым.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128):**
+  **Форма вызова [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10127):**
 
   ```lm2
   net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -414,7 +414,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-366)
 
-  Источник: [util.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-399) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-411) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-399) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-411) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9a64732187328f5b).
 
@@ -422,13 +422,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135)
+- [`net.event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10134)
 
   Выполните операции, специфичные для платформы, чтобы сделать порт прослушивателя многоразовым.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135):**
+  **Форма вызова [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10134):**
 
   ```lm2
   net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -445,7 +445,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-381)
 
-  Источник: [util.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-413) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-424) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-413) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-424) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a5bc77ff4ae69835).
 
@@ -453,13 +453,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150)
+- [`net.event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10149)
 
   Выполняйте операции, специфичные для платформы, по мере необходимости, чтобы сделать socket неблокируемым.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150):**
+  **Форма вызова [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10149):**
 
   ```lm2
   net.event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -480,7 +480,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-319)
 
-  Источник: [util.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-391) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-397) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-391) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-397) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_43587dccae11997f).
 
@@ -488,13 +488,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158)
+- [`net.event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10157)
 
   Если возможно, выполняйте операции, специфичные для платформы, чтобы socket прослушивателя TCP откладывал вызовы Accept() до тех пор, пока не появятся данные для чтения.
 
   **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-  **Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158):**
+  **Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10157):**
 
   ```lm2
   net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -509,7 +509,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-406)
 
-  Источник: [util.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-458) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-470) · [LMX adapter: net.lm2:10107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+  Источник: [util.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-458) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-470) · [LMX adapter: net.lm2:10106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3cad4869ac051a72).
 
@@ -517,11 +517,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207)
+- [`net.event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10206)
 
   Преобразуйте ошибку socket в string.
 
-  **Форма вызова [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207):**
+  **Форма вызова [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10206):**
 
   ```lm2
   net.event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -536,7 +536,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1758)
 
-  Источник: [evutil.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1756) · [util.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-481) · [LMX adapter: net.lm2:10201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10201)
+  Источник: [evutil.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1756) · [util.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-481) · [LMX adapter: net.lm2:10200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_104a259a0f8c50d3).
 
@@ -544,11 +544,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net.event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616)
+- [`net.event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10615)
 
   Создайте два новых socket, соединенных друг с другом.
 
-  **Форма вызова [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616):**
+  **Форма вызова [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10615):**
 
   ```lm2
   net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -567,7 +567,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-203)
 
-  Источник: [util.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-378) · [LMX adapter: net.lm2:10606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10606) · [util.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-390) · [LMX adapter: net.lm2:10606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10606)
+  Источник: [util.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-378) · [LMX adapter: net.lm2:10605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10605) · [util.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-390) · [LMX adapter: net.lm2:10605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0bf5b85169b3abda).
 
@@ -586,13 +586,13 @@ Listener следит за входящими подключениями и пе
 | `base`, `duration`, `ev`, `timer`, `tp` | Base — цикл событий. Duration задаёт общий timeout в timeval; ev выбирает снимаемый таймер. Gettime записывает монотонное время в tp, используя base либо timer. |
 | `evbuf`, `tag`, `tv`, `need_tag`, `ptv` | Marshal добавляет tv в evbuf под tag; unmarshal ожидает need_tag и записывает значение времени в ptv. |
 
-- [`net.event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595)
+- [`net.event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9594)
 
   Подождите, пока произойдет IO или истечет timeout.
 
   **Результат:** APR_TIMEUP, если у нас закончится время.
 
-  **Форма вызова [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595):**
+  **Форма вызова [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9594):**
 
   ```lm2
   net.event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
@@ -607,7 +607,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C — варианты исходников:** [waitio.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-39) · [waitio.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-68)
 
-  Источник: [waitio.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-23) · [apr_support.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_support.h&lang=ru#line-39) · [LMX adapter: net.lm2:9583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9583)
+  Источник: [waitio.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-23) · [apr_support.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_support.h&lang=ru#line-39) · [LMX adapter: net.lm2:9582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7394fa4c6174db2f).
 
@@ -615,11 +615,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net.event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844)
+- [`net.event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12843)
 
   Подготовьте event_base для использования большого количества timeout одинаковой продолжительности.
 
-  **Форма вызова [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844):**
+  **Форма вызова [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12843):**
 
   ```lm2
   net.event\libevent\base_init_common_timeout(input_base input_duration)
@@ -638,7 +638,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1501)
 
-  Источник: [event.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1492) · [LMX adapter: net.lm2:12836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12836) · [event.h:1512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1512) · [LMX adapter: net.lm2:12836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12836)
+  Источник: [event.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1492) · [LMX adapter: net.lm2:12835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12835) · [event.h:1512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1512) · [LMX adapter: net.lm2:12835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4fef9bfbb6a0040c).
 
@@ -646,11 +646,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950)
+- [`net.event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12949)
 
   Запросите текущее монотонное время у таймера для структуры event_base.
 
-  **Форма вызова [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950):**
+  **Форма вызова [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12949):**
 
   ```lm2
   net.event\libevent\gettime_monotonic(input_base input_tp)
@@ -665,7 +665,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1090)
 
-  Источник: [event.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1088) · [event.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-399) · [LMX adapter: net.lm2:12942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12942)
+  Источник: [event.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1088) · [event.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-399) · [LMX adapter: net.lm2:12941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eee68f0be5c6c451).
 
@@ -673,13 +673,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218)
+- [`net.event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15217)
 
   Удалите таймер из ожидающего события, не удаляя само событие.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218):**
+  **Форма вызова [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15217):**
 
   ```lm2
   net.event\libevent\remove_timer(input_ev)
@@ -705,7 +705,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event.c:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2588)
 
-  Источник: [event.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1235) · [LMX adapter: net.lm2:15197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197) · [event.h:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1245) · [LMX adapter: net.lm2:15197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197)
+  Источник: [event.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1235) · [LMX adapter: net.lm2:15196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196) · [event.h:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1245) · [LMX adapter: net.lm2:15196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_49cb31e91471149a).
 
@@ -713,9 +713,9 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648)
+- [`net.event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11647)
 
-  **Форма вызова [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648):**
+  **Форма вызова [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11647):**
 
   ```lm2
   net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -723,7 +723,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event_tagging.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-312)
 
-  Источник: [tag.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-110) · [LMX adapter: net.lm2:11640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11640)
+  Источник: [tag.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-110) · [LMX adapter: net.lm2:11639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4f43af7f4265b792).
 
@@ -731,9 +731,9 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636)
+- [`net.event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11635)
 
-  **Форма вызова [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636):**
+  **Форма вызова [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11635):**
 
   ```lm2
   net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -741,7 +741,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event_tagging.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-585)
 
-  Источник: [tag.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-141) · [LMX adapter: net.lm2:11627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11627)
+  Источник: [tag.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-141) · [LMX adapter: net.lm2:11626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3cc3bd78dc3dd428).
 
@@ -749,11 +749,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108)
+- [`net.event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14107)
 
   Запросите текущее монотонное время из структуры evutil_monotonic_timer, ранее настроенной с помощью evutil_configure_monotonic_time(). Монотонное время гарантированно никогда не течет в обратном направлении, но оно не обязательно основано на эпохе или относительно какой-либо другой определенной точки. Используйте его для надежных измерений времени, прошедшего между событиями, даже если системное время может быть изменено.
 
-  **Форма вызова [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108):**
+  **Форма вызова [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14107):**
 
   ```lm2
   net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -770,7 +770,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil_time.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-289)
 
-  Источник: [evutil_time.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-285) · [util.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-364) · [LMX adapter: net.lm2:14096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14096)
+  Источник: [evutil_time.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-285) · [util.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-364) · [LMX adapter: net.lm2:14095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c8096affd41de0e9).
 
@@ -778,11 +778,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666)
+- [`net.event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15665)
 
   Освободите структуру evutil_monotonic_timer, выделенную с помощью evutil_monotonic_timer_new().
 
-  **Форма вызова [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666):**
+  **Форма вызова [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15665):**
 
   ```lm2
   net.event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -797,7 +797,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil_time.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-268)
 
-  Источник: [evutil_time.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-264) · [util.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-351) · [LMX adapter: net.lm2:15660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15660)
+  Источник: [evutil_time.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-264) · [util.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-351) · [LMX adapter: net.lm2:15659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6a2a7b1ac1a381df).
 
@@ -805,11 +805,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341)
+- [`net.event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14340)
 
   Выделите новую структуру evutil_monotonic_timer для использования с function evutil_configure_monotonic_time() и evutil_gettime_monotonic(). Вы должны настроить таймер с помощью evutil_configure_monotonic_time() перед его использованием.
 
-  **Форма вызова [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341):**
+  **Форма вызова [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14340):**
 
   ```lm2
   net.event\libevent\evutil_monotonic_timer_new()
@@ -824,7 +824,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evutil_time.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-251)
 
-  Источник: [evutil_time.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-247) · [util.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-343) · [LMX adapter: net.lm2:14333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14333)
+  Источник: [evutil_time.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-247) · [util.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-343) · [LMX adapter: net.lm2:14332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_398bde009c88750d).
 
@@ -839,11 +839,11 @@ Listener следит за входящими подключениями и пе
 
 `base` — цикл событий; `sig` — номер сигнала, для которого нужно активировать зарегистрированные события.
 
-- [`net.event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757)
+- [`net.event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12756)
 
   Активирует все ожидающие сигналы с заданным номером сигнала
 
-  **Форма вызова [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757):**
+  **Форма вызова [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12756):**
 
   ```lm2
   net.event\libevent\base_active_by_signal(input_base input_sig)
@@ -871,7 +871,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [event.c:3876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3876)
 
-  Источник: [event.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1575) · [LMX adapter: net.lm2:12750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12750) · [event.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1585) · [LMX adapter: net.lm2:12750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12750)
+  Источник: [event.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1575) · [LMX adapter: net.lm2:12749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12749) · [event.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1585) · [LMX adapter: net.lm2:12749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_62734ad1bcca81ce).
 
@@ -896,13 +896,13 @@ Listener следит за входящими подключениями и пе
 | `key`, `data`, `data_size` | Add_meta сохраняет данные hook под key; find_meta возвращает указатель через data. Data_size задаёт или возвращает их длину в байтах. |
 | `req_new`, `req_new_arg`, `req_free`, `req_marshal`, `req_unmarshal`, `rpl_new`, `rpl_new_arg`, `rpl_free`, `rpl_clear`, `rpl_complete`, `rpl_marshal`, `rpl_unmarshal` | Парные req_*/rpl_* callbacks создают, кодируют, разбирают и освобождают объекты запроса/ответа. Req_new_arg/rpl_new_arg передаются их функциям создания; rpl_complete проверяет полноту ответа, rpl_clear очищает его перед разбором. |
 
-- [`net.event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669)
+- [`net.event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10668)
 
   добавляет перехватчик обработки либо в базу RPC, либо в пул RPC
 
   **Результат:** ручка к крючку, чтобы его можно было снять позже
 
-  **Форма вызова [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669):**
+  **Форма вызова [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10668):**
 
   ```lm2
   net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -921,7 +921,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-120)
 
-  Источник: [rpc.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-496) · [LMX adapter: net.lm2:10655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10655) · [rpc.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-513) · [LMX adapter: net.lm2:10655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10655)
+  Источник: [rpc.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-496) · [LMX adapter: net.lm2:10654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10654) · [rpc.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-513) · [LMX adapter: net.lm2:10654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9d054cbf265d8a77).
 
@@ -929,11 +929,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632)
+- [`net.event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10631)
 
   добавляет метаданные в запрос
 
-  **Форма вызова [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632):**
+  **Форма вызова [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10631):**
 
   ```lm2
   net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -950,7 +950,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1029)
 
-  Источник: [evrpc.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1027) · [rpc.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-539) · [LMX adapter: net.lm2:10621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10621)
+  Источник: [evrpc.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1027) · [rpc.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-539) · [LMX adapter: net.lm2:10620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_10bb1a18e32c800a).
 
@@ -958,13 +958,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650)
+- [`net.event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10649)
 
   извлекает метаданные, ранее связанные
 
   **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-  **Форма вызова [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650):**
+  **Форма вызова [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10649):**
 
   ```lm2
   net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -979,7 +979,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1052)
 
-  Источник: [rpc.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-554) · [LMX adapter: net.lm2:10637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10637) · [rpc.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-565) · [LMX adapter: net.lm2:10637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10637)
+  Источник: [rpc.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-554) · [LMX adapter: net.lm2:10636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10636) · [rpc.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-565) · [LMX adapter: net.lm2:10636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1f31252cafc16a73).
 
@@ -987,13 +987,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634)
+- [`net.event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15633)
 
   Выполняет запрос RPC на основе предоставленного context.
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634):**
+  **Форма вызова [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15633):**
 
   ```lm2
   net.event\libevent\evrpc_make_request(input_ctx)
@@ -1021,7 +1021,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-800)
 
-  Источник: [rpc.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-390) · [LMX adapter: net.lm2:15627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15627) · [rpc.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-402) · [LMX adapter: net.lm2:15627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15627)
+  Источник: [rpc.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-390) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15626) · [rpc.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-402) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_966dce0f7cbcc8fa).
 
@@ -1029,11 +1029,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002)
+- [`net.event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14001)
 
   вместо этого используйте EVRPC_GENERATE
 
-  **Форма вызова [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002):**
+  **Форма вызова [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14001):**
 
   ```lm2
   net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -1041,7 +1041,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-823)
 
-  Источник: [rpc.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-194) · [LMX adapter: net.lm2:13978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13978) · [rpc.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-196) · [LMX adapter: net.lm2:13978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13978)
+  Источник: [rpc.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-194) · [LMX adapter: net.lm2:13977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13977) · [rpc.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-196) · [LMX adapter: net.lm2:13977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_74bfa353d112b583).
 
@@ -1049,11 +1049,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043)
+- [`net.event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14042)
 
   Добавляет соединение, по которому RPC может быть отправлен в пул.
 
-  **Форма вызова [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043):**
+  **Форма вызова [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14042):**
 
   ```lm2
   net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -1070,7 +1070,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-580)
 
-  Источник: [evrpc.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-574) · [rpc.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-425) · [LMX adapter: net.lm2:14036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036)
+  Источник: [evrpc.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-574) · [rpc.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-425) · [LMX adapter: net.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7e3d8ed5f2a1b849).
 
@@ -1078,11 +1078,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050)
+- [`net.event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14049)
 
   Удаляет соединение из пула.
 
-  **Форма вызова [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050):**
+  **Форма вызова [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14049):**
 
   ```lm2
   net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -1097,7 +1097,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-613)
 
-  Источник: [rpc.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-437) · [LMX adapter: net.lm2:14036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036) · [rpc.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-446) · [LMX adapter: net.lm2:14036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036)
+  Источник: [rpc.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-437) · [LMX adapter: net.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035) · [rpc.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-446) · [LMX adapter: net.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b49e1c150cf6c452).
 
@@ -1105,11 +1105,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939)
+- [`net.event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13938)
 
   function для регистрации универсального RPC с базой RPC.
 
-  **Форма вызова [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939):**
+  **Форма вызова [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13938):**
 
   ```lm2
   net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -1126,7 +1126,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1132)
 
-  Источник: [rpc.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-595) · [LMX adapter: net.lm2:13905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13905) · [rpc.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-603) · [LMX adapter: net.lm2:13905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13905)
+  Источник: [rpc.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-595) · [LMX adapter: net.lm2:13904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13904) · [rpc.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-603) · [LMX adapter: net.lm2:13904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0a99ff060da2fda4).
 
@@ -1134,11 +1134,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958)
+- [`net.event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13957)
 
   function низкого уровня для регистрации RPC на сервере.
 
-  **Форма вызова [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958):**
+  **Форма вызова [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13957):**
 
   ```lm2
   net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1155,7 +1155,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-228)
 
-  Источник: [rpc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-341) · [LMX adapter: net.lm2:13944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13944) · [rpc.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-349) · [LMX adapter: net.lm2:13944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13944)
+  Источник: [rpc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-341) · [LMX adapter: net.lm2:13943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13943) · [rpc.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-349) · [LMX adapter: net.lm2:13943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0d9a3d9aa3b672e9).
 
@@ -1163,13 +1163,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685)
+- [`net.event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10684)
 
   удаляет ранее добавленный хук
 
   **Результат:** 1 в случае успеха или 0 в случае неудачи.
 
-  **Форма вызова [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685):**
+  **Форма вызова [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10684):**
 
   ```lm2
   net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -1186,7 +1186,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-169)
 
-  Источник: [evrpc.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-164) · [rpc.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-518) · [LMX adapter: net.lm2:10674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10674)
+  Источник: [evrpc.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-164) · [rpc.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-518) · [LMX adapter: net.lm2:10673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f0424a84af0bb09d).
 
@@ -1194,11 +1194,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622)
+- [`net.event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15621)
 
   завершает ответ сервера на запрос RPC
 
-  **Форма вызова [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622):**
+  **Форма вызова [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15621):**
 
   ```lm2
   net.event\libevent\evrpc_request_done(input_req)
@@ -1206,7 +1206,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-404)
 
-  Источник: [rpc.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-265) · [LMX adapter: net.lm2:15617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15617) · [rpc.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-267) · [LMX adapter: net.lm2:15617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15617)
+  Источник: [rpc.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-265) · [LMX adapter: net.lm2:15616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15616) · [rpc.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-267) · [LMX adapter: net.lm2:15616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2b4cd00482f56b6d).
 
@@ -1214,11 +1214,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699)
+- [`net.event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10698)
 
   возобновить приостановленный запрос
 
-  **Форма вызова [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699):**
+  **Форма вызова [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10698):**
 
   ```lm2
   net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -1226,7 +1226,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-779)
 
-  Источник: [rpc.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-531) · [LMX adapter: net.lm2:10690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10690) · [rpc.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-537) · [LMX adapter: net.lm2:10690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10690)
+  Источник: [rpc.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-531) · [LMX adapter: net.lm2:10689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10689) · [rpc.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-537) · [LMX adapter: net.lm2:10689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10689)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_abc0d62a34f3ec1f).
 
@@ -1234,11 +1234,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031)
+- [`net.event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14030)
 
   function для отправки общего запроса RPC.
 
-  **Форма вызова [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031):**
+  **Форма вызова [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14030):**
 
   ```lm2
   net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -1255,7 +1255,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1079)
 
-  Источник: [rpc.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-578) · [LMX adapter: net.lm2:14007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14007) · [rpc.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-586) · [LMX adapter: net.lm2:14007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14007)
+  Источник: [rpc.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-578) · [LMX adapter: net.lm2:14006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14006) · [rpc.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-586) · [LMX adapter: net.lm2:14006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14006)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9acf5d0c583da2a9).
 
@@ -1263,13 +1263,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900)
+- [`net.event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13899)
 
   Отменяет регистрацию уже зарегистрированного RPC.
 
   **Результат:** -1 в случае ошибки или 0 в случае успеха.
 
-  **Форма вызова [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900):**
+  **Форма вызова [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13899):**
 
   ```lm2
   net.event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -1284,7 +1284,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-250)
 
-  Источник: [rpc.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-352) · [LMX adapter: net.lm2:13891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13891) · [rpc.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-363) · [LMX adapter: net.lm2:13891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13891)
+  Источник: [rpc.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-352) · [LMX adapter: net.lm2:13890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13890) · [rpc.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-363) · [LMX adapter: net.lm2:13890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f7ace042b9701c90).
 
@@ -1298,11 +1298,11 @@ Listener следит за входящими подключениями и пе
 
 `base` — освобождаемый RPC server; `pool` — освобождаемый пул клиентских RPC-соединений.
 
-- [`net.event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587)
+- [`net.event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15586)
 
   Освобождает базу evrpc
 
-  **Форма вызова [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587):**
+  **Форма вызова [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15586):**
 
   ```lm2
   net.event\libevent\evrpc_free(input_base)
@@ -1332,7 +1332,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-93)
 
-  Источник: [rpc.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-303) · [LMX adapter: net.lm2:15582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15582) · [rpc.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-312) · [LMX adapter: net.lm2:15582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15582)
+  Источник: [rpc.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-303) · [LMX adapter: net.lm2:15581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15581) · [rpc.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-312) · [LMX adapter: net.lm2:15581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_585cd8a103801b75).
 
@@ -1340,11 +1340,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597)
+- [`net.event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15596)
 
   освобождает пул соединений RPC
 
-  **Форма вызова [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597):**
+  **Форма вызова [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15596):**
 
   ```lm2
   net.event\libevent\evrpc_pool_free(input_pool)
@@ -1359,7 +1359,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-538)
 
-  Источник: [rpc.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-417) · [LMX adapter: net.lm2:15592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15592) · [rpc.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-423) · [LMX adapter: net.lm2:15592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15592)
+  Источник: [rpc.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-417) · [LMX adapter: net.lm2:15591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15591) · [rpc.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-423) · [LMX adapter: net.lm2:15591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bbbedc411983d592).
 
@@ -1373,9 +1373,9 @@ Listener следит за входящими подключениями и пе
 
 `req` выбирает RPC-вызов для получения его request/reply. `ctx` выбирает hook для получения HTTP-соединения либо request wrapper для получения pool.
 
-- [`net.event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607)
+- [`net.event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15606)
 
-  **Форма вызова [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607):**
+  **Форма вызова [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15606):**
 
   ```lm2
   net.event\libevent\evrpc_get_reply(input_req)
@@ -1383,7 +1383,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-468)
 
-  Источник: [rpc.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-273) · [LMX adapter: net.lm2:15602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602)
+  Источник: [rpc.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-273) · [LMX adapter: net.lm2:15601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_24d17f6a1e1a7a52).
 
@@ -1391,11 +1391,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613)
+- [`net.event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15612)
 
   средства доступа для запроса и ответа
 
-  **Форма вызова [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613):**
+  **Форма вызова [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15612):**
 
   ```lm2
   net.event\libevent\evrpc_get_request(input_req)
@@ -1403,7 +1403,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-462)
 
-  Источник: [rpc.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-269) · [LMX adapter: net.lm2:15602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602) · [rpc.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-271) · [LMX adapter: net.lm2:15602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602)
+  Источник: [rpc.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-269) · [LMX adapter: net.lm2:15601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601) · [rpc.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-271) · [LMX adapter: net.lm2:15601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9fdb7246cbb76adb).
 
@@ -1411,13 +1411,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404)
+- [`net.event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14403)
 
   возвращает object соединения, связанный с запросом
 
   **Результат:** pointer на object evhttp_connection или NULL, если произошла ошибка
 
-  **Форма вызова [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404):**
+  **Форма вызова [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14403):**
 
   ```lm2
   net.event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -1437,7 +1437,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1072)
 
-  Источник: [rpc.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-568) · [LMX adapter: net.lm2:14397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14397) · [rpc.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-576) · [LMX adapter: net.lm2:14397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14397)
+  Источник: [rpc.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-568) · [LMX adapter: net.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14396) · [rpc.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-576) · [LMX adapter: net.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a984b15c8d7cbf8d).
 
@@ -1445,11 +1445,11 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645)
+- [`net.event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15644)
 
   средства доступа для неясных и недокументированных функций
 
-  **Форма вызова [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645):**
+  **Форма вызова [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15644):**
 
   ```lm2
   net.event\libevent\evrpc_request_get_pool(input_ctx)
@@ -1457,7 +1457,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1152)
 
-  Источник: [evrpc.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1150) · [rpc.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-611) · [LMX adapter: net.lm2:15638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15638)
+  Источник: [evrpc.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1150) · [rpc.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-611) · [LMX adapter: net.lm2:15637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_dae3e0961d4f59c2).
 
@@ -1471,13 +1471,13 @@ Listener следит за входящими подключениями и пе
 
 `server` — HTTP server, на котором создают RPC server; `base` — цикл событий нового клиентского RPC pool.
 
-- [`net.event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385)
+- [`net.event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15384)
 
   Создает новую базу RPC, из которой можно получать запросы RPC.
 
   **Результат:** вновь выделенная структура evrpc_base или NULL, если произошла ошибка
 
-  **Форма вызова [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385):**
+  **Форма вызова [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15384):**
 
   ```lm2
   net.event\libevent\evrpc_init(input_server)
@@ -1504,7 +1504,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-72)
 
-  Источник: [rpc.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-294) · [LMX adapter: net.lm2:15378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15378) · [rpc.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-301) · [LMX adapter: net.lm2:15378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15378)
+  Источник: [rpc.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-294) · [LMX adapter: net.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15377) · [rpc.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-301) · [LMX adapter: net.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6b81032c41204fcf).
 
@@ -1512,13 +1512,13 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331)
+- [`net.event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15330)
 
   создает пул соединений RPC
 
   **Результат:** вновь выделенный object структуры evrpc_pool или NULL, если произошла ошибка
 
-  **Форма вызова [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331):**
+  **Форма вызова [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15330):**
 
   ```lm2
   net.event\libevent\evrpc_pool_new(input_base)
@@ -1536,7 +1536,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-508)
 
-  Источник: [rpc.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-404) · [LMX adapter: net.lm2:15323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15323) · [rpc.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-416) · [LMX adapter: net.lm2:15323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15323)
+  Источник: [rpc.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-404) · [LMX adapter: net.lm2:15322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15322) · [rpc.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-416) · [LMX adapter: net.lm2:15322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4ff2a7debf22c301).
 
@@ -1553,11 +1553,11 @@ Listener следит за входящими подключениями и пе
 | `pool`, `timeout_in_secs`, `ctx` | Pool — клиентский пул; timeout_in_secs задаёт timeout запросов в секундах. Set_pool связывает request wrapper ctx с pool. |
 | `cb`, `cb_arg` | Cb получает status, request, reply и cb_arg при завершении вызова. |
 
-- [`net.event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973)
+- [`net.event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13972)
 
   Устанавливает timeout в секундах, по истечении которого запрос должен быть выполнен. Выполнение RPC полностью прерывается, если оно не завершится к тому времени. Установка timeout на 0 означает, что он никогда не истекает по timeout и ​​может использоваться для реализации RPC type callback.
 
-  **Форма вызова [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973):**
+  **Форма вызова [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13972):**
 
   ```lm2
   net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -1585,7 +1585,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-620)
 
-  Источник: [rpc.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-449) · [LMX adapter: net.lm2:13963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13963) · [rpc.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-465) · [LMX adapter: net.lm2:13963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13963)
+  Источник: [rpc.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-449) · [LMX adapter: net.lm2:13962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13962) · [rpc.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-465) · [LMX adapter: net.lm2:13962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e49265ae8f42a141).
 
@@ -1593,9 +1593,9 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065)
+- [`net.event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14064)
 
-  **Форма вызова [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065):**
+  **Форма вызова [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14064):**
 
   ```lm2
   net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -1603,7 +1603,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1165)
 
-  Источник: [rpc.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-618) · [LMX adapter: net.lm2:14055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14055)
+  Источник: [rpc.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-618) · [LMX adapter: net.lm2:14054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0ce11ee461b67cb5).
 
@@ -1611,9 +1611,9 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net.event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077)
+- [`net.event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14076)
 
-  **Форма вызова [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077):**
+  **Форма вызова [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14076):**
 
   ```lm2
   net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
@@ -1621,7 +1621,7 @@ Listener следит за входящими подключениями и пе
 
   **Реализация C:** [evrpc.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1158)
 
-  Источник: [rpc.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-615) · [LMX adapter: net.lm2:14070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14070)
+  Источник: [rpc.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-615) · [LMX adapter: net.lm2:14069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b4d6e230c82bc12f).
 

@@ -12,7 +12,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/orbits_sgp4.md#example) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L4) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
+| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/orbits_sgp4.md#example) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L3) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
 
 ## Contents
 
@@ -29,11 +29,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 | `r`, `v` | Three-component output arrays: position in km and velocity in km/s. |
 | `epoch`, `opsmode` | Epoch and selected SGP4 operating mode at initialization. |
 
-- [`orbit.dpper`](../../docs/core_catalog/bindings/orbit.lm2#L95)
+- [`orbit.dpper`](../../docs/core_catalog/bindings/orbit.lm2#L94)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L95):**
+  **Call shape [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L94):**
 
   ```lm2
   orbit.sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -111,7 +111,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-130)
 
-  Source: [SGP4.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-63) · [SGP4.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251) · [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-52)
+  Source: [SGP4.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-63) · [SGP4.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251) · [LMX adapter: orbit.lm2:51](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8).
 
@@ -119,11 +119,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115)
+- [`orbit.dscom`](../../docs/core_catalog/bindings/orbit.lm2#L114)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115):**
+  **Call shape [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L114):**
 
   ```lm2
   orbit.sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -202,7 +202,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-331)
 
-  Source: [SGP4.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-263) · [SGP4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260) · [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-100)
+  Source: [SGP4.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-263) · [SGP4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260) · [LMX adapter: orbit.lm2:99](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc).
 
@@ -210,11 +210,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129)
+- [`orbit.dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L128)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129):**
+  **Call shape [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L128):**
 
   ```lm2
   orbit.sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -306,7 +306,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-594)
 
-  Source: [SGP4.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-513) · [SGP4.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263) · [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-120)
+  Source: [SGP4.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-513) · [SGP4.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263) · [LMX adapter: orbit.lm2:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc).
 
@@ -314,11 +314,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+- [`orbit.dspace`](../../docs/core_catalog/bindings/orbit.lm2#L153)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154):**
+  **Call shape [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L153):**
 
   ```lm2
   orbit.sgp4\dspace(input_tc input_rec)
@@ -402,7 +402,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-874)
 
-  Source: [SGP4.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-801) · [SGP4.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-265) · [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-146)
+  Source: [SGP4.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-801) · [SGP4.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-265) · [LMX adapter: orbit.lm2:145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_3ed810363f5a1837).
 
@@ -410,11 +410,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186)
+- [`orbit.getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L185)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186):**
+  **Call shape [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L185):**
 
   ```lm2
   orbit.sgp4\getgravconst(input_whichconst input_rec)
@@ -455,7 +455,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1859)
 
-  Source: [SGP4.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1829) · [SGP4.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-273) · [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-178)
+  Source: [SGP4.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1829) · [SGP4.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-273) · [LMX adapter: orbit.lm2:177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_335838512bf0a658).
 
@@ -463,7 +463,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34)
+- [`orbit.gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33)
 
   -----------------------------------------------------------------------------
 
@@ -475,7 +475,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   Expected result — `4.894961212823059`.
 
-  **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34):**
+  **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33):**
 
   ```lm2
   orbit.sgp4\gstime(input_jdut1)
@@ -512,7 +512,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928)
 
-  Source: [SGP4.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1902) · [SGP4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-275) · [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-28)
+  Source: [SGP4.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1902) · [SGP4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-275) · [LMX adapter: orbit.lm2:27](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545).
 
@@ -520,11 +520,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.initl`](../../docs/core_catalog/bindings/orbit.lm2#L142)
+- [`orbit.initl`](../../docs/core_catalog/bindings/orbit.lm2#L141)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L142):**
+  **Call shape [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L141):**
 
   ```lm2
   orbit.sgp4\initl(input_epoch input_rec)
@@ -588,7 +588,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1066)
 
-  Source: [SGP4.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1013) · [SGP4.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-267) · [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-134)
+  Source: [SGP4.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1013) · [SGP4.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-267) · [LMX adapter: orbit.lm2:133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3).
 
@@ -596,11 +596,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.jday`](../../docs/core_catalog/bindings/orbit.lm2#L173)
+- [`orbit.jday`](../../docs/core_catalog/bindings/orbit.lm2#L172)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L173):**
+  **Call shape [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L172):**
 
   ```lm2
   orbit.sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -644,7 +644,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1977)
 
-  Source: [SGP4.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1944) · [SGP4.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-277) · [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-159)
+  Source: [SGP4.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1944) · [SGP4.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-277) · [LMX adapter: orbit.lm2:158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7).
 
@@ -652,11 +652,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L202)
+- [`orbit.sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L201)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L202):**
+  **Call shape [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L201):**
 
   ```lm2
   orbit.sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -754,7 +754,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1543)
 
-  Source: [SGP4.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1456) · [SGP4.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-271) · [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-191)
+  Source: [SGP4.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1456) · [SGP4.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-271) · [LMX adapter: orbit.lm2:190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb).
 
@@ -762,11 +762,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47)
+- [`orbit.sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47):**
+  **Call shape [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46):**
 
   ```lm2
   orbit.sgp4\sgp4init(input_opsmode input_satrec)
@@ -873,7 +873,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   **C implementation:** [SGP4.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1211)
 
-  Source: [SGP4.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1129) · [SGP4.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-269) · [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-39)
+  Source: [SGP4.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1129) · [SGP4.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-269) · [LMX adapter: orbit.lm2:38](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e57a6d2055f8f964).
 
@@ -912,9 +912,9 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 | `r`, `v` | Three-component output arrays: km and km/s. |
 | `rec`, `str` | Orbit state and TLE epoch text for `parseEpoch`. |
 
-- [`orbit.getRV`](../../docs/core_catalog/bindings/orbit.lm2#L229)
+- [`orbit.getRV`](../../docs/core_catalog/bindings/orbit.lm2#L228)
 
-  **Call shape [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L229):**
+  **Call shape [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L228):**
 
   ```lm2
   orbit.sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -922,7 +922,7 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   **C implementation:** [TLE.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-173)
 
-  Source: [TLE.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-34) · [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-220)
+  Source: [TLE.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-34) · [LMX adapter: orbit.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_140d403250088d3c).
 
@@ -944,10 +944,10 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
       return: int
       run:
           [70]char: line1 line2
-          Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
-          Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
+          standard.strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
+          standard.strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
           tle :orbit.sgp4\TLE
-          Standard\memset(@tle 0 sizeof(tle))
+          standard.memset(@tle 0 sizeof(tle))
           [3]double:
               position
               velocity
@@ -955,13 +955,13 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
               expected_velocity := [1.893841015, 6.405893759, 4.534807250]
           orbit.parseLines(@tle @line1[0] @line2[0])
           orbit.getRV(@tle 0 @position[0] @velocity[0])
-          Standard\assert(tle\sgp4Error = 0)
+          standard.assert(tle\sgp4Error = 0)
           i :int 0
           while: i < 3
-              Standard\assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
-              Standard\assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+              standard.assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
+              standard.assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
               i := i + 1
-          Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
+          standard.puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
           return: 0
   ```
 
@@ -969,9 +969,9 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en&ref=main#line-1)
 
-- [`orbit.getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L243)
+- [`orbit.getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L242)
 
-  **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L243):**
+  **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L242):**
 
   ```lm2
   orbit.sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -979,7 +979,7 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   **C implementation:** [TLE.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-166)
 
-  Source: [TLE.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-32) · [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-234)
+  Source: [TLE.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-32) · [LMX adapter: orbit.lm2:233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_11f80119cd8d76ac).
 
@@ -987,9 +987,9 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215)
+- [`orbit.parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L214)
 
-  **Call shape [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215):**
+  **Call shape [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L214):**
 
   ```lm2
   orbit.sgp4\parseEpoch(input_rec input_str)
@@ -1009,7 +1009,7 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   **C implementation:** [TLE.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-90)
 
-  Source: [TLE.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-30) · [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-207)
+  Source: [TLE.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-30) · [LMX adapter: orbit.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_0a7762e8915ff483).
 
@@ -1017,9 +1017,9 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`orbit.parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256)
+- [`orbit.parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L255)
 
-  **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256):**
+  **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L255):**
 
   ```lm2
   orbit.sgp4\parseLines(input_tle input_line1 input_line2)
@@ -1027,7 +1027,7 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
   **C implementation:** [TLE.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-16)
 
-  Source: [TLE.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-28) · [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-248)
+  Source: [TLE.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-28) · [LMX adapter: orbit.lm2:247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb).
 

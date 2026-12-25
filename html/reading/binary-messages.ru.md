@@ -1484,9 +1484,9 @@ CMP — библиотека C для MessagePack. В её примере writer
 writer — cmp_ctx_t с настроенным write callback и живым output buffer.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 writer :document.binary\cmp\cmp_ctx_t
-document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_write_array(@writer 2)
 ```
 
@@ -1505,9 +1505,9 @@ Header задаёт договор для следующего чтения; о�
 Для writer уже успешно записан header array длины 2.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 writer :document.binary\cmp\cmp_ctx_t
-document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_write_array(@writer 2)
 document.binary\cmp\cmp_write_u32(@writer 42)
 document.binary\cmp\cmp_write_u32(@writer 7)
@@ -1548,10 +1548,10 @@ Reader, механизм чтения, движется по той же зап�
 reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 reader :document.binary\cmp\cmp_ctx_t
 value :uint32_t 0
-document.binary\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@reader file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_read_u32(@reader @value)
 ```
 

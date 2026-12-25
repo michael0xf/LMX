@@ -157,7 +157,7 @@ Kp=2, период T=1, output ограничен диапазоном 0…8.
 Подготовленный controller получает цель 25 и измерение 20.
 
 ```lmx
-Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
+standard.assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
 Расчёт даёт `2 × (25 − 20) = 10`, на выходе получаем предельные 8. Теперь мысленно заменим измерение 20 на 21 при тех же начальных условиях. Запрос станет равен 8, и на выходе снова будут 8.
@@ -190,7 +190,7 @@ Sampling period — промежуток между updates — участвуе
 Цель остаётся 25; новое измерение 24 ближе к ней.
 
 ```lmx
-Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
+standard.assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
 Команда 2 × (25 − 24) = 2 уже не достигает предела, поэтому clipping её не меняет.

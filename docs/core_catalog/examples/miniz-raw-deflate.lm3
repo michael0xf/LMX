@@ -17,7 +17,7 @@ MinizRawDeflate:
             return: 1
         decoded :size_t archive.tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
         archive.mz_free(packed)
-        if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
+        if: decoded != 256 || standard.memcmp(@input[0] @restored[0] 256) != 0
             return: 1
-        Standard\puts("miniz-raw-deflate: ok")
+        standard.puts("miniz-raw-deflate: ok")
         return: 0

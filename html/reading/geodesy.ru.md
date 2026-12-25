@@ -187,8 +187,8 @@ earth получает радиус экватора и flattening, меру с�
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
 geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+standard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+standard.assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 Вдоль экватора результат можно проверить по окружности. Умножим радиус 6 378 137 метров на `2π` и разделим на 360. Получатся те же 111 319,491 метра с округлением до миллиметра. Направление 90° соответствует востоку.
@@ -221,8 +221,8 @@ Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 
 ```lmx
 geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-Standard\assert(math.fabs(latitude) < 1e-12)
-Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
+standard.assert(math.fabs(latitude) < 1e-12)
+standard.assert(math.fabs(longitude - 1.0) < 1e-12)
 ```
 
 Возвращаются latitude 0° и longitude 1°. Это проверяет согласованность двух взаимных постановок.
@@ -249,11 +249,11 @@ sentence содержит подготовленное RMC-сообщение с
 
 ```lmx
 fix :geo.minmea\struct_minmea_sentence_rmc
-Standard\assert(geo.minmea_check(sentence 1))
-Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
-Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
-Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+standard.assert(geo.minmea_check(sentence 1))
+standard.assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+standard.assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+standard.assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+standard.assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
 ```
 
 tocoord переводит degrees/minutes в decimal degrees; время и обе координаты проверяются отдельно.

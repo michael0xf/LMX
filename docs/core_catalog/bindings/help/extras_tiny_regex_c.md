@@ -57,7 +57,7 @@ re_t re_compile ( const char * pattern )
 
 **Native result:** `re_t`.
 
-**Call shape [`re_compile`](../text.lm2#L9339):**
+**Call shape [`re_compile`](../text.lm2#L9338):**
 
 ```lm2
 text.tiny_regex_c\re_compile(input_pattern)
@@ -77,7 +77,7 @@ The result uses the library’s static storage and must not be freed. The next r
 
 **C implementation:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
-Source: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333)
+Source: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9332) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9332)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -103,7 +103,7 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_match`](../text.lm2#L9353):**
+**Call shape [`re_match`](../text.lm2#L9352):**
 
 ```lm2
 text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -132,7 +132,7 @@ Public functions:
 
 **C implementation:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
-Source: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-57) · [LMX adapter: text.lm2:9344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9344) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9344)
+Source: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-57) · [LMX adapter: text.lm2:9343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9343) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9343)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -155,10 +155,10 @@ RegexExtractPrice:
         int:
             length := 0
             offset := text.re_match(@pricePattern[0], input, @length)
-        Standard\assert(offset = 7 && length = 5)
-        Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
-        Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
-        Standard\puts("price: 12.50")
+        standard.assert(offset = 7 && length = 5)
+        standard.assert(standard.memcmp(@inputBytes[offset], "12.50", length) = 0)
+        standard.assert(standard.memcmp(@inputBytes[offset] "12.50" length) = 0)
+        standard.puts("price: 12.50")
         return: 0
 ```
 
@@ -188,7 +188,7 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_matchp`](../text.lm2#L9368):**
+**Call shape [`re_matchp`](../text.lm2#L9367):**
 
 ```lm2
 text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -211,7 +211,7 @@ The match starts at offset 4 and has length 2. A successful search does not say 
 
 **C implementation:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 
-Source: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-53) · [LMX adapter: text.lm2:9358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9358) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9358)
+Source: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-53) · [LMX adapter: text.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9357) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9357)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -235,12 +235,12 @@ RegexReusePattern:
             extendedCode := "AB-123x\0"
         pattern :text.tiny_regex_c\re_t text.re_compile(@codePattern[0])
         length :int 0
-        Standard\assert(pattern != 0)
-        Standard\assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-        Standard\assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-        Standard\assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-        Standard\assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
-        Standard\puts("codes: 2 accepted, 2 rejected")
+        standard.assert(pattern != 0)
+        standard.assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        standard.assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        standard.assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        standard.assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
+        standard.puts("codes: 2 accepted, 2 rejected")
         return: 0
 ```
 

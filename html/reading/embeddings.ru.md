@@ -95,10 +95,10 @@ table содержит два vectors (3, 0) и (0, 3), ids=[0, 1] выбира�
 
 ```lmx
 out :[2]float
-Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
-Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+standard.assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())
+standard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+standard.assert(math.fabsf(out[1] - out[0]) < 1e-6)
+standard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
 ```
 
 Две координаты совпадают и близки к 1/√2; сумма их квадратов подтверждает единичную длину.
@@ -133,12 +133,12 @@ Vector database хранит представления и помогает ис
 Создаётся SQLite database в памяти, к ней подключается sqlite-vec. Query запрашивает L2 distance для двух заданных vectors.
 
 ```lmx
-Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
-Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
-Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
+standard.assert(db.sql\open(":memory:", @database) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\step(query) = sqlite3.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+standard.assert(db.sql\step(query) = sqlite3.SQLITE_DONE())
+standard.assert(db.sql\finalize(query) = sqlite3.SQLITE_OK() && db.sql\close(database) = sqlite3.SQLITE_OK())
 ```
 
 Результат равен 5. После чтения строки проверяется завершение запроса и закрывается database.
@@ -166,7 +166,7 @@ start=(1, 2, 3), target=(4, 6, 3). difference, direction и step выделен�
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
 distance :float math.linear\vec3_len(difference)
-Standard\assert(distance > 0.0)
+standard.assert(distance > 0.0)
 math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```

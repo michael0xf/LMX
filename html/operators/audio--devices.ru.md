@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L39573) | Создание аудиоустройств и обработка PCM с явным владением. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L57301) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L39572) | Создание аудиоустройств и обработка PCM с явным владением. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L57300) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-devices"></a>
 ## Устройства и потоки
@@ -31,13 +31,13 @@
 | `callback`, `userdata` | Callback обработки потока и передаваемые ему пользовательские данные. |
 | `chmap`, `count`, `gain` | `chmap` задаёт соответствие каналов, `count` — число записей карты; `gain` — линейное усиление потока. |
 
-- [`audio.AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
+- [`audio.AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57453)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство.
 
   **Результат:** true, если устройство действительно и приостановлено, в противном случае — false.
 
-  **Форма вызова [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454):**
+  **Форма вызова [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57453):**
 
   ```lm2
   audio.sdl\AudioDevicePaused(input_devid)
@@ -61,7 +61,7 @@
 
   **Реализация C:** [SDL_audio.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1986)
 
-  Источник: [SDL_audio.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-837) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447) · [SDL_audio.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-857) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447)
+  Источник: [SDL_audio.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-837) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446) · [SDL_audio.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-857) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2a3bd8cf223127f).
 
@@ -69,13 +69,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
+- [`audio.AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58052)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство, связанное с stream.
 
   **Результат:** true, если устройство действительно и приостановлено, в противном случае — false.
 
-  **Форма вызова [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053):**
+  **Форма вызова [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58052):**
 
   ```lm2
   audio.sdl\AudioStreamDevicePaused(input_stream)
@@ -97,7 +97,7 @@
 
   **Реализация C:** [SDL_audio.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2329)
 
-  Источник: [SDL_audio.h:1771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1771) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1788) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1771) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1788) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2be7209912e320ac).
 
@@ -105,13 +105,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
+- [`audio.BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57586)
 
   Привяжите один audio stream к аудиоустройству.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587):**
+  **Форма вызова [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57586):**
 
   ```lm2
   audio.sdl\BindAudioStream(input_devid input_stream)
@@ -134,7 +134,7 @@
 
   **Реализация C:** [SDL_audio.c:2140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2140)
 
-  Источник: [SDL_audio.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-978) · [LMX adapter: audio.lm2:57578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57578) · [SDL_audio.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-997) · [LMX adapter: audio.lm2:57578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57578)
+  Источник: [SDL_audio.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-978) · [LMX adapter: audio.lm2:57577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57577) · [SDL_audio.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-997) · [LMX adapter: audio.lm2:57577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_352134462101df2b).
 
@@ -142,13 +142,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
+- [`audio.BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57602)
 
   Привяжите список audio stream к аудиоустройству.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603):**
+  **Форма вызова [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57602):**
 
   ```lm2
   audio.sdl\BindAudioStreams(input_devid input_streams input_num_streams)
@@ -177,7 +177,7 @@
 
   **Реализация C:** [SDL_audio.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2050)
 
-  Источник: [SDL_audio.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-938) · [LMX adapter: audio.lm2:57592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57592) · [SDL_audio.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-976) · [LMX adapter: audio.lm2:57592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57592)
+  Источник: [SDL_audio.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-938) · [LMX adapter: audio.lm2:57591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57591) · [SDL_audio.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-976) · [LMX adapter: audio.lm2:57591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc1fbdc66ccff967).
 
@@ -185,13 +185,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
+- [`audio.ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58059)
 
   Очистите все ожидающие данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060):**
+  **Форма вызова [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58059):**
 
   ```lm2
   audio.sdl\ClearAudioStream(input_stream)
@@ -215,7 +215,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1497)
 
-  Источник: [SDL_audio.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1703) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1722) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1703) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1722) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_721834a4fde3916c).
 
@@ -223,11 +223,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
+- [`audio.CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57490)
 
   Закройте ранее открытое аудиоустройство.
 
-  **Форма вызова [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491):**
+  **Форма вызова [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57490):**
 
   ```lm2
   audio.sdl\CloseAudioDevice(input_devid)
@@ -250,7 +250,7 @@
 
   **Реализация C:** [SDL_audio.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1725)
 
-  Источник: [SDL_audio.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-917) · [LMX adapter: audio.lm2:57486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57486) · [SDL_audio.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-936) · [LMX adapter: audio.lm2:57486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57486)
+  Источник: [SDL_audio.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-917) · [LMX adapter: audio.lm2:57485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57485) · [SDL_audio.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-936) · [LMX adapter: audio.lm2:57485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a90f4f058356793d).
 
@@ -258,13 +258,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
+- [`audio.CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58123)
 
   Создайте новый audio stream.
 
   **Результат:** новый audio stream в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124):**
+  **Форма вызова [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58123):**
 
   ```lm2
   audio.sdl\CreateAudioStream(input_src_spec input_dst_spec)
@@ -291,7 +291,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-439)
 
-  Источник: [SDL_audio.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1057) · [LMX adapter: audio.lm2:58116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58116) · [SDL_audio.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1084) · [LMX adapter: audio.lm2:58116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58116)
+  Источник: [SDL_audio.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1057) · [LMX adapter: audio.lm2:58115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58115) · [SDL_audio.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1084) · [LMX adapter: audio.lm2:58115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3feb93ecc7182f9f).
 
@@ -299,11 +299,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
+- [`audio.DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58104)
 
   Освободите audio stream.
 
-  **Форма вызова [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105):**
+  **Форма вызова [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58104):**
 
   ```lm2
   audio.sdl\DestroyAudioStream(input_stream)
@@ -326,7 +326,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1514)
 
-  Источник: [SDL_audio.h:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1988) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58100) · [SDL_audio.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2007) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58100)
+  Источник: [SDL_audio.h:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1988) · [LMX adapter: audio.lm2:58099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58099) · [SDL_audio.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2007) · [LMX adapter: audio.lm2:58099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bcef1a17fb144cdb).
 
@@ -334,13 +334,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
+- [`audio.FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58067)
 
   Сообщите stream, что вы закончили отправку данных, и все, что находится в буфере, должно быть преобразовано/повторно преобразовано и немедленно сделано доступным.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
+  **Форма вызова [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58067):**
 
   ```lm2
   audio.sdl\FlushAudioStream(input_stream)
@@ -361,7 +361,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1080)
 
-  Источник: [SDL_audio.h:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1683) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1701) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1683) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1701) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b11485df7eac7eef).
 
@@ -369,13 +369,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
+- [`audio.GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57654)
 
   Получите текущую карту каналов аудиоустройства.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655):**
+  **Форма вызова [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57654):**
 
   ```lm2
   audio.sdl\GetAudioDeviceChannelMap(input_devid input_count)
@@ -398,7 +398,7 @@
 
   **Реализация C:** [SDL_audio.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1654)
 
-  Источник: [SDL_audio.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-640) · [LMX adapter: audio.lm2:57645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57645) · [SDL_audio.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-661) · [LMX adapter: audio.lm2:57645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57645)
+  Источник: [SDL_audio.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-640) · [LMX adapter: audio.lm2:57644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57644) · [SDL_audio.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-661) · [LMX adapter: audio.lm2:57644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e815cdd4ccb7b0e).
 
@@ -406,13 +406,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
+- [`audio.GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57572)
 
   Получите текущий аудиоформат определенного аудиоустройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573):**
+  **Форма вызова [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57572):**
 
   ```lm2
   audio.sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
@@ -439,7 +439,7 @@
 
   **Реализация C:** [SDL_audio.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1634)
 
-  Источник: [SDL_audio.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-605) · [LMX adapter: audio.lm2:57562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57562) · [SDL_audio.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-638) · [LMX adapter: audio.lm2:57562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57562)
+  Источник: [SDL_audio.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-605) · [LMX adapter: audio.lm2:57561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57561) · [SDL_audio.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-638) · [LMX adapter: audio.lm2:57561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eefb483c0ed77788).
 
@@ -447,13 +447,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
+- [`audio.GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57442)
 
   Получите усиление аудиоустройства.
 
   **Результат:** усиление устройства или -1.0f при выходе из строя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443):**
+  **Форма вызова [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57442):**
 
   ```lm2
   audio.sdl\GetAudioDeviceGain(input_devid)
@@ -478,7 +478,7 @@
 
   **Реализация C:** [SDL_audio.c:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1998)
 
-  Источник: [SDL_audio.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-859) · [LMX adapter: audio.lm2:57436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57436) · [SDL_audio.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-880) · [LMX adapter: audio.lm2:57436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57436)
+  Источник: [SDL_audio.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-859) · [LMX adapter: audio.lm2:57435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57435) · [SDL_audio.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-880) · [LMX adapter: audio.lm2:57435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06f694c20da42558).
 
@@ -486,13 +486,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
+- [`audio.GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57431)
 
   Получите удобочитаемое имя конкретного аудиоустройства.
 
   **Результат:** имя аудиоустройства или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432):**
+  **Форма вызова [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57431):**
 
   ```lm2
   audio.sdl\GetAudioDeviceName(input_devid)
@@ -515,7 +515,7 @@
 
   **Реализация C:** [SDL_audio.c:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1592)
 
-  Источник: [SDL_audio.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-580) · [LMX adapter: audio.lm2:57425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57425) · [SDL_audio.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-603) · [LMX adapter: audio.lm2:57425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57425)
+  Источник: [SDL_audio.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-580) · [LMX adapter: audio.lm2:57424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57424) · [SDL_audio.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-603) · [LMX adapter: audio.lm2:57424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0de607fa1d3848d9).
 
@@ -523,13 +523,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
+- [`audio.GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58034)
 
   Получите количество доступных преобразованных/повторно преобразованных byte.
 
   **Результат:** количество доступных преобразованных/повторно дискретизированных byte или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035):**
+  **Форма вызова [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58034):**
 
   ```lm2
   audio.sdl\GetAudioStreamAvailable(input_stream)
@@ -555,7 +555,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1454)
 
-  Источник: [SDL_audiocvt.c:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1453) · [SDL_audio.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1617) · [LMX adapter: audio.lm2:58027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58027)
+  Источник: [SDL_audiocvt.c:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1453) · [SDL_audio.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1617) · [LMX adapter: audio.lm2:58026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58026)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6a6bca08bba3382).
 
@@ -563,13 +563,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
+- [`audio.GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57853)
 
   Получите преобразованные/повторно дискретизированные данные из stream.
 
   **Результат:** количество byte, прочитанных из stream, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854):**
+  **Форма вызова [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57853):**
 
   ```lm2
   audio.sdl\GetAudioStreamData(input_stream input_buf input_len)
@@ -594,7 +594,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1448)
 
-  Источник: [SDL_audio.h:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1587) · [LMX adapter: audio.lm2:57843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57843) · [SDL_audio.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1615) · [LMX adapter: audio.lm2:57843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57843)
+  Источник: [SDL_audio.h:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1587) · [LMX adapter: audio.lm2:57842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57842) · [SDL_audio.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1615) · [LMX adapter: audio.lm2:57842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58e07de233ff1fca).
 
@@ -602,13 +602,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
+- [`audio.GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57993)
 
   Запросить audio stream для привязанного к нему в данный момент устройства.
 
   **Результат:** привязанное аудиоустройство или 0, если оно не привязано или недействительно.
 
-  **Форма вызова [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
+  **Форма вызова [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57993):**
 
   ```lm2
   audio.sdl\GetAudioStreamDevice(input_stream)
@@ -632,7 +632,7 @@
 
   **Реализация C:** [SDL_audio.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2222)
 
-  Источник: [SDL_audio.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1036) · [LMX adapter: audio.lm2:57987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987) · [SDL_audio.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1055) · [LMX adapter: audio.lm2:57987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987)
+  Источник: [SDL_audio.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1036) · [LMX adapter: audio.lm2:57986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57986) · [SDL_audio.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1055) · [LMX adapter: audio.lm2:57986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e183c822a29811f5).
 
@@ -640,13 +640,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
+- [`audio.GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57837)
 
   Запросите текущий format audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838):**
+  **Форма вызова [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57837):**
 
   ```lm2
   audio.sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -665,7 +665,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-536)
 
-  Источник: [SDL_audio.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1113) · [LMX adapter: audio.lm2:57828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57828) · [SDL_audio.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1129) · [LMX adapter: audio.lm2:57828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57828)
+  Источник: [SDL_audio.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1113) · [LMX adapter: audio.lm2:57827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57827) · [SDL_audio.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1129) · [LMX adapter: audio.lm2:57827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ca5c1e90ba1cd7b).
 
@@ -673,13 +673,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
+- [`audio.GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58015)
 
   Получите соотношение частот audio stream.
 
   **Результат:** коэффициент частоты stream или 0.0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016):**
+  **Форма вызова [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58015):**
 
   ```lm2
   audio.sdl\GetAudioStreamFrequencyRatio(input_stream)
@@ -698,7 +698,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-718)
 
-  Источник: [SDL_audio.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1171) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58009) · [SDL_audio.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1185) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58009)
+  Источник: [SDL_audio.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1171) · [LMX adapter: audio.lm2:58008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58008) · [SDL_audio.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1185) · [LMX adapter: audio.lm2:58008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_807695be9d01fa84).
 
@@ -706,13 +706,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
+- [`audio.GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58022)
 
   Получите усиление audio stream.
 
   **Результат:** усиление stream или -1.0f при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023):**
+  **Форма вызова [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58022):**
 
   ```lm2
   audio.sdl\GetAudioStreamGain(input_stream)
@@ -735,7 +735,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-755)
 
-  Источник: [SDL_audio.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1215) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58009) · [SDL_audio.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1234) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58009)
+  Источник: [SDL_audio.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1215) · [LMX adapter: audio.lm2:58008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58008) · [SDL_audio.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1234) · [LMX adapter: audio.lm2:58008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3bbbe9411aab167).
 
@@ -743,13 +743,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
+- [`audio.GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57883)
 
   Получите текущую карту входных каналов audio stream.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884):**
+  **Форма вызова [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57883):**
 
   ```lm2
   audio.sdl\GetAudioStreamInputChannelMap(input_stream input_count)
@@ -772,7 +772,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-682)
 
-  Источник: [SDL_audio.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1261) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57874) · [SDL_audio.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1283) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57874)
+  Источник: [SDL_audio.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1261) · [LMX adapter: audio.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57873) · [SDL_audio.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1283) · [LMX adapter: audio.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09297695f2f177ac).
 
@@ -780,13 +780,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
+- [`audio.GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57892)
 
   Получите текущую карту выходных каналов audio stream.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893):**
+  **Форма вызова [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57892):**
 
   ```lm2
   audio.sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
@@ -809,7 +809,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-700)
 
-  Источник: [SDL_audio.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1285) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57874) · [SDL_audio.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1307) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57874)
+  Источник: [SDL_audio.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1285) · [LMX adapter: audio.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57873) · [SDL_audio.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1307) · [LMX adapter: audio.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0c27353e1612cc9).
 
@@ -817,13 +817,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
+- [`audio.GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58004)
 
   Получите свойства, связанные с audio stream.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005):**
+  **Форма вызова [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58004):**
 
   ```lm2
   audio.sdl\GetAudioStreamProperties(input_stream)
@@ -845,7 +845,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-475)
 
-  Источник: [SDL_audio.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1086) · [LMX adapter: audio.lm2:57998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57998) · [SDL_audio.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1108) · [LMX adapter: audio.lm2:57998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57998)
+  Источник: [SDL_audio.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1086) · [LMX adapter: audio.lm2:57997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57997) · [SDL_audio.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1108) · [LMX adapter: audio.lm2:57997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d9e615170b0fbcc).
 
@@ -853,13 +853,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
+- [`audio.GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58041)
 
   Получите количество byte, находящихся в настоящее время в очереди.
 
   **Результат:** количество byte в очереди или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
+  **Форма вызова [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58041):**
 
   ```lm2
   audio.sdl\GetAudioStreamQueued(input_stream)
@@ -890,7 +890,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1480)
 
-  Источник: [SDL_audiocvt.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1479) · [SDL_audio.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1644) · [LMX adapter: audio.lm2:58027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58027)
+  Источник: [SDL_audiocvt.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1479) · [SDL_audio.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1644) · [LMX adapter: audio.lm2:58026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58026)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b65b45676068d07c).
 
@@ -898,13 +898,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
+- [`audio.LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58074)
 
   Заблокируйте audio stream для последовательного доступа.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075):**
+  **Форма вызова [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58074):**
 
   ```lm2
   audio.sdl\LockAudioStream(input_stream)
@@ -932,7 +932,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-516)
 
-  Источник: [SDL_audio.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1791) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1827) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1791) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1827) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10365e8cb5058134).
 
@@ -940,13 +940,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
+- [`audio.OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57617)
 
   Откройте определенное аудиоустройство.
 
   **Результат:** устройство ID в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618):**
+  **Форма вызова [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57617):**
 
   ```lm2
   audio.sdl\OpenAudioDevice(input_devid input_spec)
@@ -987,7 +987,7 @@
 
   **Реализация C:** [SDL_audio.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1894)
 
-  Источник: [SDL_audio.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-663) · [LMX adapter: audio.lm2:57608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57608) · [SDL_audio.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-737) · [LMX adapter: audio.lm2:57608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57608)
+  Источник: [SDL_audio.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-663) · [LMX adapter: audio.lm2:57607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57607) · [SDL_audio.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-737) · [LMX adapter: audio.lm2:57607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e1df58e12d81f1d).
 
@@ -995,13 +995,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
+- [`audio.OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57639)
 
   Удобная function для простой инициализации звука в обычном случае.
 
   **Результат:** audio stream в случае успеха, готовый к использованию, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Завершив работу с этим stream, вызовите SDL_DestroyAudioStream, чтобы освободить ресурсы и закрыть устройство.
 
-  **Форма вызова [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640):**
+  **Форма вызова [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57639):**
 
   ```lm2
   audio.sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
@@ -1040,7 +1040,7 @@
 
   **Реализация C:** [SDL_audio.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2242)
 
-  Источник: [SDL_audio.h:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2010) · [LMX adapter: audio.lm2:57623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57623) · [SDL_audio.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2070) · [LMX adapter: audio.lm2:57623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57623)
+  Источник: [SDL_audio.h:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2010) · [LMX adapter: audio.lm2:57622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57622) · [SDL_audio.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-2070) · [LMX adapter: audio.lm2:57622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_030a1c1c74dc9547).
 
@@ -1048,13 +1048,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
+- [`audio.PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57474)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на указанном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475):**
+  **Форма вызова [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57474):**
 
   ```lm2
   audio.sdl\PauseAudioDevice(input_devid)
@@ -1097,7 +1097,7 @@
 
   **Реализация C:** [SDL_audio.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1976)
 
-  Источник: [SDL_audio.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-778) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447) · [SDL_audio.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-807) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447)
+  Источник: [SDL_audio.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-778) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446) · [SDL_audio.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-807) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_069709219ee901c5).
 
@@ -1105,13 +1105,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
+- [`audio.PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58081)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082):**
+  **Форма вызова [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58081):**
 
   ```lm2
   audio.sdl\PauseAudioStreamDevice(input_stream)
@@ -1134,7 +1134,7 @@
 
   **Реализация C:** [SDL_audio.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2309)
 
-  Источник: [SDL_audio.h:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1724) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1746) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1724) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1746) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f3b025eea5fc3cc).
 
@@ -1142,13 +1142,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
+- [`audio.PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57762)
 
   Добавьте данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763):**
+  **Форма вызова [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57762):**
 
   ```lm2
   audio.sdl\PutAudioStreamData(input_stream input_buf input_len)
@@ -1174,7 +1174,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-858)
 
-  Источник: [SDL_audio.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1427) · [LMX adapter: audio.lm2:57752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57752) · [SDL_audio.h:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1455) · [LMX adapter: audio.lm2:57752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57752)
+  Источник: [SDL_audio.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1427) · [LMX adapter: audio.lm2:57751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57751) · [SDL_audio.h:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1455) · [LMX adapter: audio.lm2:57751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57751)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_53bee0a5822b990c).
 
@@ -1182,13 +1182,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
+- [`audio.PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57783)
 
   Добавляйте внешние данные в audio stream, не копируя их.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784):**
+  **Форма вызова [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57783):**
 
   ```lm2
   audio.sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
@@ -1218,7 +1218,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1058)
 
-  Источник: [SDL_audio.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1487) · [LMX adapter: audio.lm2:57768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57768) · [SDL_audio.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1532) · [LMX adapter: audio.lm2:57768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57768)
+  Источник: [SDL_audio.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1487) · [LMX adapter: audio.lm2:57767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57767) · [SDL_audio.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1532) · [LMX adapter: audio.lm2:57767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_248dfb6c9b07dace).
 
@@ -1226,13 +1226,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
+- [`audio.PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57746)
 
   Добавьте данные в stream с каждым каналом в отдельном array.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747):**
+  **Форма вызова [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57746):**
 
   ```lm2
   audio.sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
@@ -1264,7 +1264,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-980)
 
-  Источник: [SDL_audio.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1534) · [LMX adapter: audio.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57735) · [SDL_audio.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1585) · [LMX adapter: audio.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57735)
+  Источник: [SDL_audio.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1534) · [LMX adapter: audio.lm2:57734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57734) · [SDL_audio.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1585) · [LMX adapter: audio.lm2:57734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf3734dde1dcac4f).
 
@@ -1272,13 +1272,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
+- [`audio.ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57481)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на указанном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482):**
+  **Форма вызова [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57481):**
 
   ```lm2
   audio.sdl\ResumeAudioDevice(input_devid)
@@ -1304,7 +1304,7 @@
 
   **Реализация C:** [SDL_audio.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1981)
 
-  Источник: [SDL_audio.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-809) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447) · [SDL_audio.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-835) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447)
+  Источник: [SDL_audio.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-809) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446) · [SDL_audio.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-835) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f905cf48d0568fa).
 
@@ -1312,13 +1312,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
+- [`audio.ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58088)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089):**
+  **Форма вызова [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58088):**
 
   ```lm2
   audio.sdl\ResumeAudioStreamDevice(input_stream)
@@ -1341,7 +1341,7 @@
 
   **Реализация C:** [SDL_audio.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2319)
 
-  Источник: [SDL_audio.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1748) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1769) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1748) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1769) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5f55ccfe80d77aa4).
 
@@ -1349,13 +1349,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
+- [`audio.SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57556)
 
   Измените усиление аудиоустройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557):**
+  **Форма вызова [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57556):**
 
   ```lm2
   audio.sdl\SetAudioDeviceGain(input_devid input_gain)
@@ -1382,7 +1382,7 @@
 
   **Реализация C:** [SDL_audio.c:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2007)
 
-  Источник: [SDL_audio.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-882) · [LMX adapter: audio.lm2:57548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57548) · [SDL_audio.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-915) · [LMX adapter: audio.lm2:57548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57548)
+  Источник: [SDL_audio.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-882) · [LMX adapter: audio.lm2:57547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57547) · [SDL_audio.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-915) · [LMX adapter: audio.lm2:57547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0482e99e3ca0fdfd).
 
@@ -1390,13 +1390,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
+- [`audio.SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57868)
 
   Измените format ввода и вывода audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869):**
+  **Форма вызова [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57868):**
 
   ```lm2
   audio.sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -1424,7 +1424,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-566)
 
-  Источник: [SDL_audio.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1131) · [LMX adapter: audio.lm2:57859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57859) · [SDL_audio.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1169) · [LMX adapter: audio.lm2:57859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57859)
+  Источник: [SDL_audio.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1131) · [LMX adapter: audio.lm2:57858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57858) · [SDL_audio.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1169) · [LMX adapter: audio.lm2:57858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57858)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c557647347f1f774).
 
@@ -1432,13 +1432,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
+- [`audio.SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57810)
 
   Измените соотношение частот audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811):**
+  **Форма вызова [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57810):**
 
   ```lm2
   audio.sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
@@ -1462,7 +1462,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-732)
 
-  Источник: [SDL_audio.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1187) · [LMX adapter: audio.lm2:57802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57802) · [SDL_audio.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1213) · [LMX adapter: audio.lm2:57802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57802)
+  Источник: [SDL_audio.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1187) · [LMX adapter: audio.lm2:57801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57801) · [SDL_audio.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1213) · [LMX adapter: audio.lm2:57801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab065bda74c7396a).
 
@@ -1470,13 +1470,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
+- [`audio.SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57797)
 
   Измените усиление audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798):**
+  **Форма вызова [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57797):**
 
   ```lm2
   audio.sdl\SetAudioStreamGain(input_stream input_gain)
@@ -1501,7 +1501,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-769)
 
-  Источник: [SDL_audio.h:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1236) · [LMX adapter: audio.lm2:57789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57789) · [SDL_audio.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1259) · [LMX adapter: audio.lm2:57789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57789)
+  Источник: [SDL_audio.h:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1236) · [LMX adapter: audio.lm2:57788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57788) · [SDL_audio.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1259) · [LMX adapter: audio.lm2:57788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3106aed11eff7c6f).
 
@@ -1509,13 +1509,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
+- [`audio.SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57694)
 
   Установите callback, который запускается при запросе данных из audio stream.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Это не удается, только если `stream` равен NULL.
 
-  **Форма вызова [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695):**
+  **Форма вызова [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57694):**
 
   ```lm2
   audio.sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
@@ -1548,7 +1548,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-490)
 
-  Источник: [SDL_audio.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1892) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57683) · [SDL_audio.h:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1936) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57683)
+  Источник: [SDL_audio.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1892) · [LMX adapter: audio.lm2:57682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57682) · [SDL_audio.h:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1936) · [LMX adapter: audio.lm2:57682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aacd38e8765af62).
 
@@ -1556,13 +1556,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
+- [`audio.SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57720)
 
   Установите текущую карту входных каналов audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721):**
+  **Форма вызова [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57720):**
 
   ```lm2
   audio.sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
@@ -1600,7 +1600,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-672)
 
-  Источник: [SDL_audio.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1309) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57710) · [SDL_audio.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1367) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57710)
+  Источник: [SDL_audio.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1309) · [LMX adapter: audio.lm2:57709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709) · [SDL_audio.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1367) · [LMX adapter: audio.lm2:57709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4e263c1ff0f975d).
 
@@ -1608,13 +1608,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
+- [`audio.SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57729)
 
   Установите текущую карту выходных каналов audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730):**
+  **Форма вызова [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57729):**
 
   ```lm2
   audio.sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
@@ -1651,7 +1651,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-677)
 
-  Источник: [SDL_audio.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1369) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57710) · [SDL_audio.h:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1425) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57710)
+  Источник: [SDL_audio.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1369) · [LMX adapter: audio.lm2:57709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709) · [SDL_audio.h:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1425) · [LMX adapter: audio.lm2:57709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59f41c6aaa72e909).
 
@@ -1659,13 +1659,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
+- [`audio.SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57704)
 
   Установите callback, который запускается при добавлении данных в audio stream.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Это не удается, только если `stream` равен NULL.
 
-  **Форма вызова [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705):**
+  **Форма вызова [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57704):**
 
   ```lm2
   audio.sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
@@ -1700,7 +1700,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-503)
 
-  Источник: [SDL_audio.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1938) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57683) · [SDL_audio.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1985) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57683)
+  Источник: [SDL_audio.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1938) · [LMX adapter: audio.lm2:57682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57682) · [SDL_audio.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1985) · [LMX adapter: audio.lm2:57682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d7d37dc7545ff50).
 
@@ -1708,11 +1708,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
+- [`audio.UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58110)
 
   Отсоедините один audio stream от его аудиоустройства.
 
-  **Форма вызова [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111):**
+  **Форма вызова [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58110):**
 
   ```lm2
   audio.sdl\UnbindAudioStream(input_stream)
@@ -1733,7 +1733,7 @@
 
   **Реализация C:** [SDL_audio.c:2217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2217)
 
-  Источник: [SDL_audio.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1020) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58100) · [SDL_audio.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1034) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58100)
+  Источник: [SDL_audio.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1020) · [LMX adapter: audio.lm2:58099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58099) · [SDL_audio.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1034) · [LMX adapter: audio.lm2:58099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00bc02382f02ca02).
 
@@ -1741,11 +1741,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
+- [`audio.UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57822)
 
   Отвязать список audio stream от своих аудиоустройств.
 
-  **Форма вызова [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823):**
+  **Форма вызова [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57822):**
 
   ```lm2
   audio.sdl\UnbindAudioStreams(input_streams input_num_streams)
@@ -1770,7 +1770,7 @@
 
   **Реализация C:** [SDL_audio.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2146)
 
-  Источник: [SDL_audio.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2145) · [SDL_audio.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-999) · [LMX adapter: audio.lm2:57816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57816)
+  Источник: [SDL_audio.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2145) · [SDL_audio.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-999) · [LMX adapter: audio.lm2:57815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fc10651f364f9d8).
 
@@ -1778,13 +1778,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
+- [`audio.UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58095)
 
   Разблокируйте audio stream для последовательного доступа.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096):**
+  **Форма вызова [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58095):**
 
   ```lm2
   audio.sdl\UnlockAudioStream(input_stream)
@@ -1805,7 +1805,7 @@
 
   **Реализация C:** [SDL_audiocvt.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-526)
 
-  Источник: [SDL_audio.h:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1830) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046) · [SDL_audio.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1846) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58046)
+  Источник: [SDL_audio.h:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1830) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045) · [SDL_audio.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-1846) · [LMX adapter: audio.lm2:58045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7498fb40e7480943).
 
@@ -1813,7 +1813,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
+- [`audio.ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39642)
 
   Инициализирует конфигурацию устройства с настройками по умолчанию.
 
@@ -1837,7 +1837,7 @@
 
   Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643):**
+  **Форма вызова [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39642):**
 
   ```lm2
   audio.miniaudio\ma_device_config_init(input_deviceType)
@@ -1891,9 +1891,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43782) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39636)
+  **Реализация в заголовке:** [miniaudio.h:43782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43782) · [LMX adapter: audio.lm2:39635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39635)
 
-  Источник: [miniaudio.h:8555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8555) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39636) · [miniaudio.h:8619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8619) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39636)
+  Источник: [miniaudio.h:8555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8555) · [LMX adapter: audio.lm2:39635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39635) · [miniaudio.h:8619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8619) · [LMX adapter: audio.lm2:39635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_43db07900b25f719).
 
@@ -1901,19 +1901,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
+- [`audio.ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51094)
 
   Получает pointer на context, которому принадлежит данное устройство.
 
-  **Форма вызова [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095):**
+  **Форма вызова [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51094):**
 
   ```lm2
   audio.miniaudio\ma_device_get_context(input_pDevice)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44367) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51088)
+  **Реализация в заголовке:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44367) · [LMX adapter: audio.lm2:51087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51087)
 
-  Источник: [miniaudio.h:9047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9047) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51088) · [miniaudio.h:9050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9050) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51088)
+  Источник: [miniaudio.h:9047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9047) · [LMX adapter: audio.lm2:51087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51087) · [miniaudio.h:9050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9050) · [LMX adapter: audio.lm2:51087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_98c66b934f7b05f4).
 
@@ -1921,11 +1921,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
+- [`audio.ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44908)
 
   Получает информацию об устройстве.
 
-  **Форма вызова [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909):**
+  **Форма вызова [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44908):**
 
   ```lm2
   audio.miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
@@ -1954,9 +1954,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44381) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44897)
+  **Реализация в заголовке:** [miniaudio.h:44381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44381) · [LMX adapter: audio.lm2:44896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44896)
 
-  Источник: [miniaudio.h:9058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9058) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44897) · [miniaudio.h:9091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9091) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44897)
+  Источник: [miniaudio.h:9058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9058) · [LMX adapter: audio.lm2:44896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44896) · [miniaudio.h:9091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9091) · [LMX adapter: audio.lm2:44896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6fb6d921517d5e48).
 
@@ -1964,19 +1964,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
+- [`audio.ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51105)
 
   Вспомогательная function для получения object журнала, связанного с context, которому принадлежит это устройство.
 
-  **Форма вызова [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106):**
+  **Форма вызова [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51105):**
 
   ```lm2
   audio.miniaudio\ma_device_get_log(input_pDevice)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44376) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51099)
+  **Реализация в заголовке:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44376) · [LMX adapter: audio.lm2:51098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51098)
 
-  Источник: [miniaudio.h:9052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9052) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51099) · [miniaudio.h:9055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9055) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51099)
+  Источник: [miniaudio.h:9052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9052) · [LMX adapter: audio.lm2:51098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51098) · [miniaudio.h:9055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9055) · [LMX adapter: audio.lm2:51098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bee53da4dfd33992).
 
@@ -1984,11 +1984,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
+- [`audio.ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44955)
 
   Получает основной коэффициент объема для устройства.
 
-  **Форма вызова [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956):**
+  **Форма вызова [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44955):**
 
   ```lm2
   audio.miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
@@ -2025,9 +2025,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44631) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44947)
+  **Реализация в заголовке:** [miniaudio.h:44631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44631) · [LMX adapter: audio.lm2:44946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44946)
 
-  Источник: [miniaudio.h:9422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9422) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44947) · [miniaudio.h:9463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9463) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44947)
+  Источник: [miniaudio.h:9422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9422) · [LMX adapter: audio.lm2:44946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44946) · [miniaudio.h:9463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9463) · [LMX adapter: audio.lm2:44946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a5676c87f48cec7b).
 
@@ -2035,11 +2035,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
+- [`audio.ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44942)
 
   Получает общее усиление в децибелах.
 
-  **Форма вызова [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943):**
+  **Форма вызова [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44942):**
 
   ```lm2
   audio.miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
@@ -2076,9 +2076,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44656) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44934)
+  **Реализация в заголовке:** [miniaudio.h:44656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44656) · [LMX adapter: audio.lm2:44933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44933)
 
-  Источник: [miniaudio.h:9512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9512) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44934) · [miniaudio.h:9553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9553) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44934)
+  Источник: [miniaudio.h:9512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9512) · [LMX adapter: audio.lm2:44933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44933) · [miniaudio.h:9553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9553) · [LMX adapter: audio.lm2:44933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9ee1f6f91f4b35d0).
 
@@ -2086,11 +2086,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
+- [`audio.ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44872)
 
   Получает имя устройства.
 
-  **Форма вызова [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873):**
+  **Форма вызова [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44872):**
 
   ```lm2
   audio.miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
@@ -2129,9 +2129,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44417) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44857)
+  **Реализация в заголовке:** [miniaudio.h:44417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44417) · [LMX adapter: audio.lm2:44856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44856)
 
-  Источник: [miniaudio.h:9094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9094) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44857) · [miniaudio.h:9144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9144) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44857)
+  Источник: [miniaudio.h:9094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9094) · [LMX adapter: audio.lm2:44856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44856) · [miniaudio.h:9144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9144) · [LMX adapter: audio.lm2:44856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_af89ab1c2928c463).
 
@@ -2139,11 +2139,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
+- [`audio.ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49926)
 
   Получает состояние устройства.
 
-  **Форма вызова [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927):**
+  **Форма вызова [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49926):**
 
   ```lm2
   audio.miniaudio\ma_device_get_state(input_pDevice)
@@ -2191,9 +2191,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44607) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49921)
+  **Реализация в заголовке:** [miniaudio.h:44607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44607) · [LMX adapter: audio.lm2:49920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49920)
 
-  Источник: [miniaudio.h:9270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9270) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49921) · [miniaudio.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9322) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49921)
+  Источник: [miniaudio.h:9270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9270) · [LMX adapter: audio.lm2:49920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49920) · [miniaudio.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9322) · [LMX adapter: audio.lm2:49920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_712895690acd6a43).
 
@@ -2201,11 +2201,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
+- [`audio.ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44928)
 
   Вызывается из callback данных асинхронных серверных частей, чтобы позволить miniaudio обработать данные и запустить callback данных miniaudio.
 
-  **Форма вызова [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929):**
+  **Форма вызова [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44928):**
 
   ```lm2
   audio.miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
@@ -2243,9 +2243,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44677) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44914)
+  **Реализация в заголовке:** [miniaudio.h:44677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44677) · [LMX adapter: audio.lm2:44913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44913)
 
-  Источник: [miniaudio.h:9556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9556) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44914) · [miniaudio.h:9601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9601) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44914)
+  Источник: [miniaudio.h:9556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9556) · [LMX adapter: audio.lm2:44913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44913) · [miniaudio.h:9601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9601) · [LMX adapter: audio.lm2:44913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0fa2b516b81f75ac).
 
@@ -2253,17 +2253,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
+- [`audio.ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49939)
 
-  **Форма вызова [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940):**
+  **Форма вызова [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49939):**
 
   ```lm2
   audio.miniaudio\ma_device_id_equal(input_pA input_pB)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49932)
+  **Реализация в заголовке:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332) · [LMX adapter: audio.lm2:49931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49931)
 
-  Источник: [miniaudio.h:7072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-7072) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49932) · [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49932)
+  Источник: [miniaudio.h:7072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-7072) · [LMX adapter: audio.lm2:49931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49931) · [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332) · [LMX adapter: audio.lm2:49931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_78286d8443fa0aef).
 
@@ -2271,7 +2271,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
+- [`audio.ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44259)
 
   Инициализирует устройство.
 
@@ -2295,7 +2295,7 @@
 
   Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260):**
+  **Форма вызова [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44259):**
 
   ```lm2
   audio.miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
@@ -2533,9 +2533,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43792) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44245)
+  **Реализация в заголовке:** [miniaudio.h:43792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43792) · [LMX adapter: audio.lm2:44244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44244)
 
-  Источник: [miniaudio.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8622) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44245) · [miniaudio.h:8952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8952) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44245)
+  Источник: [miniaudio.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8622) · [LMX adapter: audio.lm2:44244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44244) · [miniaudio.h:8952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8952) · [LMX adapter: audio.lm2:44244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44244)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7acfdb504083d35f).
 
@@ -2543,11 +2543,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
+- [`audio.ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39885)
 
   Инициализирует устройство без context с дополнительными parameter для управления настройкой внутреннего самоуправляемого context.
 
-  **Форма вызова [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886):**
+  **Форма вызова [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39885):**
 
   ```lm2
   audio.miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
@@ -2593,9 +2593,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44201) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39869)
+  **Реализация в заголовке:** [miniaudio.h:44201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44201) · [LMX adapter: audio.lm2:39868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39868)
 
-  Источник: [miniaudio.h:8954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8954) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39869) · [miniaudio.h:9010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9010) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39869)
+  Источник: [miniaudio.h:8954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8954) · [LMX adapter: audio.lm2:39868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39868) · [miniaudio.h:9010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9010) · [LMX adapter: audio.lm2:39868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39868)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8024296783d1dd7c).
 
@@ -2603,11 +2603,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
+- [`audio.ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49916)
 
   Определяет, запущено ли устройство.
 
-  **Форма вызова [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917):**
+  **Форма вызова [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49916):**
 
   ```lm2
   audio.miniaudio\ma_device_is_started(input_pDevice)
@@ -2635,9 +2635,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44602) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49911)
+  **Реализация в заголовке:** [miniaudio.h:44602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44602) · [LMX adapter: audio.lm2:49910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49910)
 
-  Источник: [miniaudio.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9236) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49911) · [miniaudio.h:9267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9267) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49911)
+  Источник: [miniaudio.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9236) · [LMX adapter: audio.lm2:49910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49910) · [miniaudio.h:9267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9267) · [LMX adapter: audio.lm2:49910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5119a54921c5d183).
 
@@ -2645,17 +2645,17 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
+- [`audio.ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49672)
 
-  **Форма вызова [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673):**
+  **Форма вызова [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49672):**
 
   ```lm2
   audio.miniaudio\ma_device_job_thread_config_init()
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43207) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49668)
+  **Реализация в заголовке:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43207) · [LMX adapter: audio.lm2:49667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49667)
 
-  Источник: [miniaudio.h:6759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6759) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49668)
+  Источник: [miniaudio.h:6759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6759) · [LMX adapter: audio.lm2:49667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5a4cf8306652e4a9).
 
@@ -2663,17 +2663,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
+- [`audio.ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42030)
 
-  **Форма вызова [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031):**
+  **Форма вызова [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42030):**
 
   ```lm2
   audio.miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43244) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42019)
+  **Реализация в заголовке:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43244) · [LMX adapter: audio.lm2:42018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42018)
 
-  Источник: [miniaudio.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6768) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42019) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42019)
+  Источник: [miniaudio.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6768) · [LMX adapter: audio.lm2:42018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42018) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:42018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9ed9d1ba39ada0da).
 
@@ -2681,17 +2681,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
+- [`audio.ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44851)
 
-  **Форма вызова [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852):**
+  **Форма вызова [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44851):**
 
   ```lm2
   audio.miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44843)
+  **Реализация в заголовке:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316) · [LMX adapter: audio.lm2:44842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44842)
 
-  Источник: [miniaudio.h:6771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6771) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44843) · [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44843)
+  Источник: [miniaudio.h:6771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6771) · [LMX adapter: audio.lm2:44842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44842) · [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316) · [LMX adapter: audio.lm2:44842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_cf65e5db2de6e764).
 
@@ -2699,17 +2699,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
+- [`audio.ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44837)
 
-  **Форма вызова [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838):**
+  **Форма вызова [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44837):**
 
   ```lm2
   audio.miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44829)
+  **Реализация в заголовке:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307) · [LMX adapter: audio.lm2:44828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44828)
 
-  Источник: [miniaudio.h:6770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6770) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44829) · [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44829)
+  Источник: [miniaudio.h:6770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6770) · [LMX adapter: audio.lm2:44828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44828) · [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307) · [LMX adapter: audio.lm2:44828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_eb7a46ee00bc59db).
 
@@ -2717,17 +2717,17 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
+- [`audio.ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44823)
 
-  **Форма вызова [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824):**
+  **Форма вызова [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44823):**
 
   ```lm2
   audio.miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43286) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44816)
+  **Реализация в заголовке:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43286) · [LMX adapter: audio.lm2:44815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44815)
 
-  Источник: [miniaudio.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6769) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44816) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44816)
+  Источник: [miniaudio.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6769) · [LMX adapter: audio.lm2:44815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44815) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-4379) · [LMX adapter: audio.lm2:44815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a891a2ef1f4d1914).
 
@@ -2735,11 +2735,11 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio.ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
+- [`audio.ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44891)
 
   Выполняет процедуры инициализации после серверной части для настройки внутреннего преобразования данных.
 
-  **Форма вызова [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892):**
+  **Форма вызова [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44891):**
 
   ```lm2
   audio.miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
@@ -2779,9 +2779,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:42863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-42863) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44878)
+  **Реализация в заголовке:** [miniaudio.h:42863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-42863) · [LMX adapter: audio.lm2:44877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44877)
 
-  Источник: [miniaudio.h:9325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9325) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44878) · [miniaudio.h:9371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9371) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44878)
+  Источник: [miniaudio.h:9325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9325) · [LMX adapter: audio.lm2:44877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44877) · [miniaudio.h:9371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9371) · [LMX adapter: audio.lm2:44877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44877)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4a8e9ecbd1ac208f).
 
@@ -2789,11 +2789,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
+- [`audio.ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44810)
 
   Устанавливает основной коэффициент громкости для устройства.
 
-  **Форма вызова [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811):**
+  **Форма вызова [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44810):**
 
   ```lm2
   audio.miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
@@ -2833,9 +2833,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44616) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44803)
+  **Реализация в заголовке:** [miniaudio.h:44616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44616) · [LMX adapter: audio.lm2:44802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44802)
 
-  Источник: [miniaudio.h:9374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9374) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44803) · [miniaudio.h:9420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9420) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44803)
+  Источник: [miniaudio.h:9374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9374) · [LMX adapter: audio.lm2:44802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44802) · [miniaudio.h:9420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9420) · [LMX adapter: audio.lm2:44802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_621bf8bc0218852a).
 
@@ -2843,11 +2843,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
+- [`audio.ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44798)
 
   Устанавливает общую громкость устройства в виде усиления в децибелах.
 
-  **Форма вызова [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799):**
+  **Форма вызова [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44798):**
 
   ```lm2
   audio.miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
@@ -2888,9 +2888,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44647) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44790)
+  **Реализация в заголовке:** [miniaudio.h:44647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44647) · [LMX adapter: audio.lm2:44789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44789)
 
-  Источник: [miniaudio.h:9465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9465) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44790) · [miniaudio.h:9510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9510) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44790)
+  Источник: [miniaudio.h:9465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9465) · [LMX adapter: audio.lm2:44789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44789) · [miniaudio.h:9510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9510) · [LMX adapter: audio.lm2:44789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7ff739c5279d65a5).
 
@@ -2898,7 +2898,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
+- [`audio.ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51077)
 
   Запускает устройство. Для устройств воспроизведения начинается воспроизведение. Для устройств захвата начинается запись.
 
@@ -2922,7 +2922,7 @@
 
   Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078):**
+  **Форма вызова [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51077):**
 
   ```lm2
   audio.miniaudio\ma_device_start(input_pDevice)
@@ -2958,9 +2958,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44456) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072)
+  **Реализация в заголовке:** [miniaudio.h:44456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44456) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071)
 
-  Источник: [miniaudio.h:9147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9147) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072) · [miniaudio.h:9188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9188) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072)
+  Источник: [miniaudio.h:9147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9147) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071) · [miniaudio.h:9188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9188) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8d18e05cf0140d11).
 
@@ -2968,11 +2968,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
+- [`audio.ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51083)
 
   Останавливает устройство. Для устройств воспроизведения это останавливает воспроизведение. Для устройств захвата запись прекращается.
 
-  **Форма вызова [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084):**
+  **Форма вызова [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51083):**
 
   ```lm2
   audio.miniaudio\ma_device_stop(input_pDevice)
@@ -3008,9 +3008,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44525) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072)
+  **Реализация в заголовке:** [miniaudio.h:44525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44525) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071)
 
-  Источник: [miniaudio.h:9190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9190) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072) · [miniaudio.h:9234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9234) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51072)
+  Источник: [miniaudio.h:9190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9190) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071) · [miniaudio.h:9234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9234) · [LMX adapter: audio.lm2:51071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_30cffd2098af55ee).
 
@@ -3018,7 +3018,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
+- [`audio.ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51114)
 
   Деинициализирует устройство.
 
@@ -3042,7 +3042,7 @@
 
   Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115):**
+  **Форма вызова [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51114):**
 
   ```lm2
   audio.miniaudio\ma_device_uninit(input_pDevice)
@@ -3072,9 +3072,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:44290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44290) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51110)
+  **Реализация в заголовке:** [miniaudio.h:44290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44290) · [LMX adapter: audio.lm2:51109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51109)
 
-  Источник: [miniaudio.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9012) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51110) · [miniaudio.h:9044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9044) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51110)
+  Источник: [miniaudio.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9012) · [LMX adapter: audio.lm2:51109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51109) · [miniaudio.h:9044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9044) · [LMX adapter: audio.lm2:51109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_907875b9302d820b).
 
@@ -3092,13 +3092,13 @@
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Результаты перечисления: сведения об устройствах воспроизведения/записи и размеры соответствующих массивов. |
 | `callback`, `pUserData` | Callback перечисления устройств и пользовательские данные. |
 
-- [`audio.GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
+- [`audio.GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57526)
 
   Используйте эту function, чтобы получить имя встроенного аудиодрайвера.
 
   **Результат:** имя аудиодрайвера по запрошенному index или NULL, если указан неверный index.
 
-  **Форма вызова [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527):**
+  **Форма вызова [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57526):**
 
   ```lm2
   audio.sdl\GetAudioDriver(input_index)
@@ -3122,7 +3122,7 @@
 
   **Реализация C:** [SDL_audio.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-137)
 
-  Источник: [SDL_audio.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-482) · [LMX adapter: audio.lm2:57520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57520) · [SDL_audio.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-504) · [LMX adapter: audio.lm2:57520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57520)
+  Источник: [SDL_audio.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-482) · [LMX adapter: audio.lm2:57519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57519) · [SDL_audio.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-504) · [LMX adapter: audio.lm2:57519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44472fe312568b45).
 
@@ -3130,13 +3130,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
+- [`audio.GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58136)
 
   Получите список подключенных в данный момент устройств воспроизведения звука.
 
   **Результат:** array ID instance устройств, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137):**
+  **Форма вызова [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58136):**
 
   ```lm2
   audio.sdl\GetAudioPlaybackDevices(input_count)
@@ -3162,7 +3162,7 @@
 
   **Реализация C:** [SDL_audio.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1531)
 
-  Источник: [SDL_audio.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-522) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58129) · [SDL_audio.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-549) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58129)
+  Источник: [SDL_audio.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-522) · [LMX adapter: audio.lm2:58128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58128) · [SDL_audio.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-549) · [LMX adapter: audio.lm2:58128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b47024f170b18490).
 
@@ -3170,13 +3170,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
+- [`audio.GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58144)
 
   Получите список подключенных в данный момент устройств записи звука.
 
   **Результат:** Array ID device instance, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145):**
+  **Форма вызова [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58144):**
 
   ```lm2
   audio.sdl\GetAudioRecordingDevices(input_count)
@@ -3202,7 +3202,7 @@
 
   **Реализация C:** [SDL_audio.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-1536)
 
-  Источник: [SDL_audio.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-551) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58129) · [SDL_audio.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-578) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58129)
+  Источник: [SDL_audio.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-551) · [LMX adapter: audio.lm2:58128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58128) · [SDL_audio.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-578) · [LMX adapter: audio.lm2:58128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88a2deb17b97a569).
 
@@ -3210,13 +3210,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
+- [`audio.GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57971)
 
   Получите имя текущего аудиодрайвера.
 
   **Результат:** имя текущего аудиодрайвера или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
+  **Форма вызова [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57971):**
 
   ```lm2
   audio.sdl\GetCurrentAudioDriver()
@@ -3236,7 +3236,7 @@
 
   **Реализация C:** [SDL_audio.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-146)
 
-  Источник: [SDL_audio.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-506) · [LMX adapter: audio.lm2:57965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57965) · [SDL_audio.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-520) · [LMX adapter: audio.lm2:57965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57965)
+  Источник: [SDL_audio.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-506) · [LMX adapter: audio.lm2:57964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57964) · [SDL_audio.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-520) · [LMX adapter: audio.lm2:57964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf0f072da36961f2).
 
@@ -3244,13 +3244,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
+- [`audio.GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57981)
 
   Используйте эту function, чтобы получить количество встроенных аудиодрайверов.
 
   **Результат:** количество встроенных аудиодрайверов.
 
-  **Форма вызова [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982):**
+  **Форма вызова [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57981):**
 
   ```lm2
   audio.sdl\GetNumAudioDrivers()
@@ -3288,7 +3288,7 @@
 
   **Реализация C:** [SDL_audio.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-109)
 
-  Источник: [SDL_audio.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-459) · [LMX adapter: audio.lm2:57975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57975) · [SDL_audio.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-480) · [LMX adapter: audio.lm2:57975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57975)
+  Источник: [SDL_audio.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-459) · [LMX adapter: audio.lm2:57974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57974) · [SDL_audio.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-480) · [LMX adapter: audio.lm2:57974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57974)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d863c631c07a84cc).
 
@@ -3296,13 +3296,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
+- [`audio.IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57460)
 
   Определите, является ли аудиоустройство физическим (а не логическим).
 
   **Результат:** true, если devid является физическим устройством, и false, если оно логическое.
 
-  **Форма вызова [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
+  **Форма вызова [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57460):**
 
   ```lm2
   audio.sdl\IsAudioDevicePhysical(input_devid)
@@ -3325,7 +3325,7 @@
 
   **Реализация C:** [SDL_audio.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-371)
 
-  Источник: [SDL_audio.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-739) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447) · [SDL_audio.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-762) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447)
+  Источник: [SDL_audio.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-739) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446) · [SDL_audio.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-762) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_92a29ba255697a87).
 
@@ -3333,13 +3333,13 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
+- [`audio.IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57467)
 
   Определите, является ли аудиоустройство устройством воспроизведения (а не записи).
 
   **Результат:** true, если devid является устройством воспроизведения, false, если оно записывает.
 
-  **Форма вызова [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468):**
+  **Форма вызова [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57467):**
 
   ```lm2
   audio.sdl\IsAudioDevicePlayback(input_devid)
@@ -3358,7 +3358,7 @@
 
   **Реализация C:** [SDL_audio.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-383)
 
-  Источник: [SDL_audio.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-764) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447) · [SDL_audio.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-776) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57447)
+  Источник: [SDL_audio.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-764) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446) · [SDL_audio.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=ru#line-776) · [LMX adapter: audio.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_39aaab637839f5a6).
 
@@ -3366,11 +3366,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
+- [`audio.ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49640)
 
   Инициализирует object `ma_context_config`.
 
-  **Форма вызова [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641):**
+  **Форма вызова [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49640):**
 
   ```lm2
   audio.miniaudio\ma_context_config_init()
@@ -3392,9 +3392,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43351) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49635)
+  **Реализация в заголовке:** [miniaudio.h:43351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43351) · [LMX adapter: audio.lm2:49634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49634)
 
-  Источник: [miniaudio.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8087) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49635) · [miniaudio.h:8108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8108) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49635)
+  Источник: [miniaudio.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8087) · [LMX adapter: audio.lm2:49634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49634) · [miniaudio.h:8108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8108) · [LMX adapter: audio.lm2:49634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9bb5b483df4261d7).
 
@@ -3402,11 +3402,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
+- [`audio.ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44239)
 
   Перечисляет каждое устройство (как воспроизведение, так и захват).
 
-  **Форма вызова [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240):**
+  **Форма вызова [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44239):**
 
   ```lm2
   audio.miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
@@ -3463,9 +3463,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43616) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44230)
+  **Реализация в заголовке:** [miniaudio.h:43616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43616) · [LMX adapter: audio.lm2:44229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44229)
 
-  Источник: [miniaudio.h:8373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8373) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44230) · [miniaudio.h:8438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8438) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44230)
+  Источник: [miniaudio.h:8373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8373) · [LMX adapter: audio.lm2:44229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44229) · [miniaudio.h:8438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8438) · [LMX adapter: audio.lm2:44229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c6060b310ac492b5).
 
@@ -3473,11 +3473,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
+- [`audio.ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44224)
 
   Получает информацию об устройстве заданного type с указанным ID и режимом общего доступа.
 
-  **Форма вызова [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225):**
+  **Форма вызова [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44224):**
 
   ```lm2
   audio.miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
@@ -3514,9 +3514,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43741) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44211)
+  **Реализация в заголовке:** [miniaudio.h:43741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43741) · [LMX adapter: audio.lm2:44210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44210)
 
-  Источник: [miniaudio.h:8495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8495) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44211) · [miniaudio.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8535) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44211)
+  Источник: [miniaudio.h:8495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8495) · [LMX adapter: audio.lm2:44210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44210) · [miniaudio.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8535) · [LMX adapter: audio.lm2:44210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_38e917f76ff09e50).
 
@@ -3524,7 +3524,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
+- [`audio.ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44282)
 
   Получает основную информацию о каждом активном устройстве воспроизведения и/или захвата.
 
@@ -3548,7 +3548,7 @@
 
   Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283):**
+  **Форма вызова [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44282):**
 
   ```lm2
   audio.miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
@@ -3595,9 +3595,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43686) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44265)
+  **Реализация в заголовке:** [miniaudio.h:43686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43686) · [LMX adapter: audio.lm2:44264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44264)
 
-  Источник: [miniaudio.h:8440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8440) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44265) · [miniaudio.h:8493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8493) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44265)
+  Источник: [miniaudio.h:8440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8440) · [LMX adapter: audio.lm2:44264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44264) · [miniaudio.h:8493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8493) · [LMX adapter: audio.lm2:44264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ec1384de8c3142ef).
 
@@ -3605,11 +3605,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
+- [`audio.ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50988)
 
   Получает pointer на object журнала, связанный с этим context.
 
-  **Форма вызова [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989):**
+  **Форма вызова [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50988):**
 
   ```lm2
   audio.miniaudio\ma_context_get_log(input_pContext)
@@ -3628,9 +3628,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43606) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50982)
+  **Реализация в заголовке:** [miniaudio.h:43606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43606) · [LMX adapter: audio.lm2:50981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50981)
 
-  Источник: [miniaudio.h:8354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8354) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50982) · [miniaudio.h:8371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8371) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50982)
+  Источник: [miniaudio.h:8354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8354) · [LMX adapter: audio.lm2:50981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50981) · [miniaudio.h:8371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8371) · [LMX adapter: audio.lm2:50981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_60d80bb2a68020ec).
 
@@ -3638,7 +3638,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
+- [`audio.ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39903)
 
   Инициализирует context.
 
@@ -3662,7 +3662,7 @@
 
   Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904):**
+  **Форма вызова [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39903):**
 
   ```lm2
   audio.miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
@@ -3842,9 +3842,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43359) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39891)
+  **Реализация в заголовке:** [miniaudio.h:43359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43359) · [LMX adapter: audio.lm2:39890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39890)
 
-  Источник: [miniaudio.h:8110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8110) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39891) · [miniaudio.h:8320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8320) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39891)
+  Источник: [miniaudio.h:8110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8110) · [LMX adapter: audio.lm2:39890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39890) · [miniaudio.h:8320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8320) · [LMX adapter: audio.lm2:39890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5da0b77154ebe0fa).
 
@@ -3852,11 +3852,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
+- [`audio.ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50966)
 
   Определяет, поддерживает ли данный context режим обратной связи.
 
-  **Форма вызова [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967):**
+  **Форма вызова [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50966):**
 
   ```lm2
   audio.miniaudio\ma_context_is_loopback_supported(input_pContext)
@@ -3874,9 +3874,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43772) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50961)
+  **Реализация в заголовке:** [miniaudio.h:43772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43772) · [LMX adapter: audio.lm2:50960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50960)
 
-  Источник: [miniaudio.h:8537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8537) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50961) · [miniaudio.h:8551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8551) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50961)
+  Источник: [miniaudio.h:8537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8537) · [LMX adapter: audio.lm2:50960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50960) · [miniaudio.h:8551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8551) · [LMX adapter: audio.lm2:50960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_67b82b63ddb90591).
 
@@ -3884,11 +3884,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
+- [`audio.ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49739)
 
   Получает размер object ma_context.
 
-  **Форма вызова [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740):**
+  **Форма вызова [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49739):**
 
   ```lm2
   audio.miniaudio\ma_context_sizeof()
@@ -3901,9 +3901,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43600) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49734)
+  **Реализация в заголовке:** [miniaudio.h:43600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43600) · [LMX adapter: audio.lm2:49733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49733)
 
-  Источник: [miniaudio.h:8347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8347) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49734) · [miniaudio.h:8352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8352) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49734)
+  Источник: [miniaudio.h:8347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8347) · [LMX adapter: audio.lm2:49733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49733) · [miniaudio.h:8352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8352) · [LMX adapter: audio.lm2:49733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_796535609c793127).
 
@@ -3911,7 +3911,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
+- [`audio.ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50977)
 
   Деинициализирует context.
 
@@ -3933,7 +3933,7 @@
 
   Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
-  **Форма вызова [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978):**
+  **Форма вызова [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50977):**
 
   ```lm2
   audio.miniaudio\ma_context_uninit(input_pContext)
@@ -3956,9 +3956,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:43578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43578) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50971)
+  **Реализация в заголовке:** [miniaudio.h:43578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43578) · [LMX adapter: audio.lm2:50970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50970)
 
-  Источник: [miniaudio.h:8322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8322) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50971) · [miniaudio.h:8345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8345) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50971)
+  Источник: [miniaudio.h:8322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8322) · [LMX adapter: audio.lm2:50970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50970) · [miniaudio.h:8345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-8345) · [LMX adapter: audio.lm2:50970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_91de30e826d10485).
 
@@ -3966,19 +3966,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
+- [`audio.ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39831)
 
   Извлекает серверное перечисление по заданному имени.
 
-  **Форма вызова [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832):**
+  **Форма вызова [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39831):**
 
   ```lm2
   audio.miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19625) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39824)
+  **Реализация в заголовке:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19625) · [LMX adapter: audio.lm2:39823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39823)
 
-  Источник: [miniaudio.h:9663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9663) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39824) · [miniaudio.h:9666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9666) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39824)
+  Источник: [miniaudio.h:9663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9663) · [LMX adapter: audio.lm2:39823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39823) · [miniaudio.h:9666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9666) · [LMX adapter: audio.lm2:39823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6b31b932c6b69d3c).
 
@@ -3986,19 +3986,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
+- [`audio.ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39603)
 
   Получает понятное имя для серверной части.
 
-  **Форма вызова [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604):**
+  **Форма вызова [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39603):**
 
   ```lm2
   audio.miniaudio\ma_get_backend_name(input_backend)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19616) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39598)
+  **Реализация в заголовке:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19616) · [LMX adapter: audio.lm2:39597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39597)
 
-  Источник: [miniaudio.h:9658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9658) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39598) · [miniaudio.h:9661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9661) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39598)
+  Источник: [miniaudio.h:9658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9658) · [LMX adapter: audio.lm2:39597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39597) · [miniaudio.h:9661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9661) · [LMX adapter: audio.lm2:39597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d841b05b7c3681f3).
 
@@ -4006,11 +4006,11 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
+- [`audio.ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44011)
 
   Извлекает серверные части, включенные во время компиляции.
 
-  **Форма вызова [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012):**
+  **Форма вызова [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44011):**
 
   ```lm2
   audio.miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
@@ -4067,9 +4067,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [miniaudio.h:19762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19762) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44000)
+  **Реализация в заголовке:** [miniaudio.h:19762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19762) · [LMX adapter: audio.lm2:43999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43999)
 
-  Источник: [miniaudio.h:9673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9673) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44000) · [miniaudio.h:9744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9744) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44000)
+  Источник: [miniaudio.h:9673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9673) · [LMX adapter: audio.lm2:43999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43999) · [miniaudio.h:9744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9744) · [LMX adapter: audio.lm2:43999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d629b941e73aee8e).
 
@@ -4077,19 +4077,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
+- [`audio.ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39613)
 
   Определяет, доступен ли данный серверный компонент среде компиляции.
 
-  **Форма вызова [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614):**
+  **Форма вызова [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39613):**
 
   ```lm2
   audio.miniaudio\ma_is_backend_enabled(input_backend)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19647) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)
+  **Реализация в заголовке:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19647) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607)
 
-  Источник: [miniaudio.h:9668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9668) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608) · [miniaudio.h:9671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9671) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)
+  Источник: [miniaudio.h:9668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9668) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607) · [miniaudio.h:9671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9671) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_50f6e010e9cfab2d).
 
@@ -4097,19 +4097,19 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio.ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
+- [`audio.ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39619)
 
   Определяет, поддерживается ли серверной частью режим обратной связи.
 
-  **Форма вызова [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620):**
+  **Форма вызова [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39619):**
 
   ```lm2
   audio.miniaudio\ma_is_loopback_supported(input_backend)
   ```
 
-  **Реализация в заголовке:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19796) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)
+  **Реализация в заголовке:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19796) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607)
 
-  Источник: [miniaudio.h:9746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9746) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608) · [miniaudio.h:9749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9749) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)
+  Источник: [miniaudio.h:9746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9746) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607) · [miniaudio.h:9749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9749) · [LMX adapter: audio.lm2:39607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_82dffdfe227b15af).
 

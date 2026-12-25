@@ -157,7 +157,7 @@ A simple thermal model can use an [exponential, change proportional to the curre
 The prepared controller receives target 25 and measurement 20.
 
 ```lmx
-Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
+standard.assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
 The calculation gives `2 × (25 − 20) = 10` and the output reaches its limit of 8. Now replace the measurement 20 with 21 under the same initial conditions. The requested value becomes 8 and the output is again 8.
@@ -190,7 +190,7 @@ In the second observation, measurement is 24, error is one and command two fits 
 The target remains 25; the new measurement 24 is closer to it.
 
 ```lmx
-Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
+standard.assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
 Command 2 × (25 − 24) = 2 is within the limit, so clipping leaves it unchanged.

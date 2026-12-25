@@ -277,9 +277,9 @@ DBF может существовать и как самостоятельная
 
 ```lmx
 table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
-Standard\assert(table != 0)
-Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
-Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+standard.assert(table != 0)
+standard.assert(geo.DBFAddField(table "HEIGHT" geospatial_shapelib.doubleField() 10 2) = 0)
+standard.assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
 geo.DBFClose(table)
 ```
 
@@ -311,11 +311,11 @@ Field width 10 и precision 2 позволяют сохранить 31.25.
 
 ```lmx
 table := geo.DBFOpen("attributes.dbf" "rb")
-Standard\assert(table != 0)
-Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
-Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+standard.assert(table != 0)
+standard.assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+standard.assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
 geo.DBFClose(table)
-Standard\assert(Standard\remove("attributes.dbf") = 0)
+standard.assert(standard.remove("attributes.dbf") = 0)
 ```
 
 В файле одна запись с одним полем. Вот откуда два нуля в вызове чтения. Первый выбирает запись, второй — поле `HEIGHT`. Повторное открытие файла позволяет сравнить сохранённое значение 31,25 с исходным.
@@ -349,8 +349,8 @@ earth и выходные переменные объявлены; первая 
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
 geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+standard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+standard.assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 Расстояние вычисляется на поверхности. Bearing, направление от севера, здесь равно 90° — на восток.

@@ -6,14 +6,14 @@ include: "fixtures/more_data_nsbmp_pixel.lm3"
 NsbmpPixel:
     return: int
     run:
-        callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative.bitmapCallbacks()
+        callbacks :image.libnsbmp\bmp_bitmap_callback_vt netsurf_extra_libnsbmp.bitmapCallbacks()
         bitmapImage :image.libnsbmp\bmp_image
-        Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative.BMP_OK())
-        Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative.BMP_OK())
-        Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-        Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative.BMP_OK())
-        pixel :@uint8_t NsBmpNative.pixelBuffer(bitmapImage\bitmap)
-        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        standard.assert(image.bmp_create(@bitmapImage, @callbacks) = netsurf_extra_libnsbmp.BMP_OK())
+        standard.assert(image.bmp_analyse(@bitmapImage, 58, @(more_data_nsbmp_pixel.BmpPixelFixture\bytes[0])) = netsurf_extra_libnsbmp.BMP_OK())
+        standard.assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+        standard.assert(image.bmp_decode(@bitmapImage) = netsurf_extra_libnsbmp.BMP_OK())
+        pixel :@uint8_t netsurf_extra_libnsbmp.pixelBuffer(bitmapImage\bitmap)
+        standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image.bmp_finalise(@bitmapImage)
-        Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+        standard.puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
         return: 0

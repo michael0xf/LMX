@@ -12,7 +12,7 @@ CglmBoundedProgress:
             float:
                 fraction := math.linear\percentc(20.0 80.0 readings[i])
                 pixels := math.linear\lerpc(0.0 200.0 fraction)
-            Standard\assert(pixels = expected[i])
+            standard.assert(pixels = expected[i])
             i := i + 1
-        Standard\puts("progress bars = 0, 50, 200 pixels")
+        standard.puts("progress bars = 0, 50, 200 pixels")
         return: 0

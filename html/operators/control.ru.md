@@ -12,7 +12,7 @@ PID-регулятор хранит состояние между измерен
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L4) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
+| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L3) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
 
 <a id="purpose-operations"></a>
 ## Регулирование и управление
@@ -24,9 +24,9 @@ PID-регулятор хранит состояние между измерен
 | `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
 | `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
 
-- [`control.PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
+- [`control.PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L36)
 
-  **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37):**
+  **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L36):**
 
   ```lm2
   control.pid\PIDController_Init(input_pid)
@@ -47,7 +47,7 @@ PID-регулятор хранит состояние между измерен
 
   **Реализация C:** [PID.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-3)
 
-  Источник: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
+  Источник: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [LMX adapter: control.lm2:31](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_3b81ddd5a532c191).
 
@@ -55,9 +55,9 @@ PID-регулятор хранит состояние между измерен
 
   [По теме: Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 
-- [`control.PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
+- [`control.PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
-  **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27):**
+  **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
 
   ```lm2
   control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -65,7 +65,7 @@ PID-регулятор хранит состояние между измерен
 
   **Реализация C:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16)
 
-  Источник: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
+  Источник: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_939f3e869425716a).
 
@@ -86,7 +86,7 @@ PID-регулятор хранит состояние между измерен
       return: int
       run:
           pid :control.pid\PIDController
-          Standard\memset(@pid 0 sizeof(pid))
+          standard.memset(@pid 0 sizeof(pid))
           pid\Kp := 2
           pid\T := 1
           pid\tau := 1
@@ -95,9 +95,9 @@ PID-регулятор хранит состояние между измерен
           pid\limMinInt := 0
           pid\limMaxInt := 0
           control.PIDController_Init(@pid)
-          Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
-          Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
-          Standard\puts("heater commands = 8, 2")
+          standard.assert(control.PIDController_Update(@pid 25 20) = 8)
+          standard.assert(control.PIDController_Update(@pid 25 24) = 2)
+          standard.puts("heater commands = 8, 2")
           return: 0
   ```
 

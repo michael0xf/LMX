@@ -19,12 +19,8 @@ import re
 PACKAGE_ROOTS = frozenset("""
 archive astro audio c call code control crypto db document fs geo graph hash
 image io math maybe message ml net number orbit os pattern py random result
-sensor seq sys tensor text ui video
+sensor seq sys tensor text ui video standard catalogue door mcp wwm
 """.split())
-
-# Extension adapters use their own root per file (e.g. ``documents_gumbo.lm2``
-# publishes ``GumboNative:``, not ``document``).
-_EXTENSION_NATIVE_ROOT_RE = re.compile(r"^[A-Z][A-Za-z0-9]*Native$")
 
 # Foreign doors are one lexer atom (`c.sqrt`, `py.math.sqrt`), not ``c\…`` paths.
 CODE_MIGRATION_ROOTS = PACKAGE_ROOTS - frozenset({"c", "py"})
@@ -35,7 +31,7 @@ STRUCTURAL_LOCAL_ROOTS = frozenset({"result", "message"})
 # A bound value, a nested structure, or a top-level structure in an example.
 # ``import: <root>.*`` is only for a root that is itself written with a dot:
 # a kernel package (``math.*``, ``sys.*``, ``crypto.*``, …) or another such
-# root (``GumboNative.*``). An ordinary Structure import is not rewritten.
+# root (``documents_gumbo.*``). An ordinary Structure import is not rewritten.
 # The import opens short names as calls and does not dot later paths.
 # ``copy`` binds a local receiver even when its source is not in this fragment.
 # Kernel operators stay bare calls.
@@ -45,7 +41,7 @@ _GROUP_BIND = re.compile(r"\(([^()\n]*)\)\s*:=")
 _PORTS = re.compile(r"(?<![\w])@:\s*([A-Za-z_][\w]*(?:\s+[A-Za-z_][\w]*)*)")
 _QUOTED = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`')
 
-_ROOT_MIGRATE = "(?:" + "|".join(sorted(CODE_MIGRATION_ROOTS)) + "|[A-Z][A-Za-z0-9]*Native)"
+_ROOT_MIGRATE = "(?:" + "|".join(sorted(CODE_MIGRATION_ROOTS)) + ")"
 _REFERENCE = re.compile(r"(?<![\w.\\/])" + _ROOT_MIGRATE + r"\\(?=[A-Za-z_*])")
 # C doors are a leading atom ``c.name``. A path step ``...\c\field`` is not a door.
 _C_DOOR_BACKSLASH = re.compile(r"(?<![\w.`/\\])c\\([A-Za-z_*][\w]*)")
@@ -56,7 +52,7 @@ _CODE = re.compile(
 
 
 def is_public_package_root(root: str) -> bool:
-    return root in PACKAGE_ROOTS or bool(_EXTENSION_NATIVE_ROOT_RE.match(root))
+    return root in PACKAGE_ROOTS
 
 
 def package_path(path):
@@ -86,10 +82,10 @@ def package_type(requirement):
     return _REFERENCE.sub(lambda match: match[0][:-1] + ".", requirement)
 
 
-def _interesting(name: str) -> bool:
-    return name in CODE_MIGRATION_ROOTS or name in STRUCTURAL_LOCAL_ROOTS or name in {"c", "py"} or bool(
-        _EXTENSION_NATIVE_ROOT_RE.match(name)
-    )
+_PREFIX_BINDING = re.compile(
+    r"^\s*(?:bool|byte|char|short|int|long|float|double|lmx|uint|ulong|ushort)"
+    r"(?:\[[^]]*\]|@)*:\s*([A-Za-z_]\w*)(?![\w.\\])"
+)
 
 
 def _scan_line(line: str) -> str:
@@ -105,26 +101,22 @@ def declared_local_roots(code: str, *, shadow_toplevel: bool = True) -> frozense
         line = _scan_line(raw)
         header = _HEADER.match(line)
         if header:
-            indent, name = header.group(1), header.group(2)
-            if _interesting(name) and (shadow_toplevel or indent or name not in PACKAGE_ROOTS):
+            indent, name = header.groups()
+            if shadow_toplevel or indent or name not in PACKAGE_ROOTS:
                 found.add(name)
-        for match in _BINDING.finditer(line):
-            name = match.group(1)
-            if _interesting(name):
-                found.add(name)
-        for match in _GROUP_BIND.finditer(line):
-            for name in re.findall(r"[A-Za-z_][\w]*", match.group(1)):
-                if _interesting(name):
-                    found.add(name)
-        for match in _PORTS.finditer(line):
-            for name in match.group(1).split():
-                if _interesting(name):
-                    found.add(name)
+            continue
+        # Any basename can now designate an included file. Collect ordinary
+        # local declarations even if they do not match a kernel root.
+        found.update(_BINDING.findall(line))
+        found.update(_PREFIX_BINDING.findall(line))
+        for group in _GROUP_BIND.findall(line):
+            found.update(re.findall(r"[A-Za-z_]\w*", group))
+        for ports in _PORTS.findall(line):
+            found.update(ports.split())
     return frozenset(found)
 
 
 def _assignment_lhs(code: str, start: int, root: str) -> bool:
-    line_start = code.rfind("\n", 0, start) + 1
     line_end = code.find("\n", start)
     if line_end == -1:
         line_end = len(code)
@@ -148,58 +140,51 @@ def restore_foreign_door_atoms(code: str, *, local_roots: frozenset[str]) -> str
     return _C_DOOR_BACKSLASH.sub(repl, code)
 
 
-def unpackage_local_roots(code, *, repair_roots: frozenset[str]):
-    """Restore ``local.field`` only for names this fragment actually binds."""
-    for root in repair_roots:
-        if root in {"c", "py"}:
-            continue
-        code = re.sub(
-            r"(?<![\w.`/])" + re.escape(root) + r"\.([A-Za-z_*][\w]*)",
-            root + r"\\\1",
-            code,
-        )
-    return code
-
-
 def included_package_roots(code: str) -> frozenset[str]:
-    """Roots whose source file is inserted here, so their fields stay structural.
+    """Source imports use the filename. C headers stay in the c family."""
+    roots = set()
+    for line in code.splitlines():
+        if not re.match(r"^\s*include\s*:", line):
+            continue
+        for name in re.findall(r'"([^"]+)"', line):
+            leaf = name.replace("\\", "/").rsplit("/", 1)[-1]
+            root, _, suffix = leaf.rpartition(".")
+            if suffix in {"lm2", "lm3", "lmx"} and root.isidentifier():
+                roots.add(root)
+    return frozenset(roots)
 
-    ``include: "../math.lm2"`` declares ``math`` in this text. An example include
-    of ``../bindings/math.lm2`` is a caller of the published package and keeps
-    the dot.
-    """
-    found: set[str] = set()
-    for match in re.finditer(r'include:\s*"([^"]+)"', code):
-        target = match.group(1).replace("\\", "/")
-        if "/bindings/" in f"/{target}" or target.startswith("bindings/"):
-            continue
-        name = target.rsplit("/", 1)[-1]
-        if not name.endswith(".lm2"):
-            continue
-        root = name[:-4]
-        if root in CODE_MIGRATION_ROOTS:
-            found.add(root)
-    return frozenset(found)
+
+def rewrite_roots(code, names):
+    """Rename explicit package references without touching quoted text or fields."""
+    if not names:
+        return code
+    reference = (r"(?<![\w.`\\/])(" + "|".join(map(re.escape, sorted(names))) +
+                 r")[.\\](?=[A-Za-z_*])")
+    tokens = re.compile(_QUOTED.pattern + r"|\#[^\n]*|" + reference)
+    def spell(match):
+        root = match[1]
+        if not root or (names[root] == root and _assignment_lhs(code, match.start(), root)):
+            return match[0]
+        return names[root] + "."
+
+    return tokens.sub(spell, code)
 
 
 def package_code(code, *, local_roots=(), shadow_toplevel=True):
-    """Format known packages, preserving literals, comments and local roots."""
-    declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel) | included_package_roots(code)
-    # File-level hints suppress a dot. They do not rewrite ``math.sdl`` in a
-    # fragment that does not itself declare ``math``.
+    """Migrate legacy paths. A declared local has no effect on dotted names."""
+    declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel)
     keep = frozenset(local_roots) | declared | STRUCTURAL_LOCAL_ROOTS
-    repair = declared | STRUCTURAL_LOCAL_ROOTS
     code = restore_foreign_door_atoms(code, local_roots=keep)
-    code = unpackage_local_roots(code, repair_roots=repair)
-    roots = keep
+    # A file can have any name, independently of the kernel package list.
+    included = included_package_roots(code) - keep
+    if included:
+        code = rewrite_roots(code, {root: root for root in included})
 
     def rewrite(match: re.Match[str]) -> str:
         if match.lastgroup != "reference":
             return match[0]
         root = match[0][:-1]
-        if root in roots:
-            return match[0]
-        if _assignment_lhs(code, match.start(), root):
+        if root in keep or _assignment_lhs(code, match.start(), root):
             return match[0]
         return root + "."
 

@@ -62,7 +62,7 @@ CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_cancel`](../net.lm2#L7051):**
+**Форма вызова [`ares_cancel`](../net.lm2#L7050):**
 
 ```lm2
 net.dns\cares\ares_cancel(input_channel)
@@ -70,7 +70,7 @@ net.dns\cares\ares_cancel(input_channel)
 
 **Реализация C:** [ares_cancel.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=ru#line-34)
 
-Источник: [ares_cancel.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=ru#line-29) · [ares.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-513) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7045)
+Источник: [ares_cancel.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=ru#line-29) · [ares.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-513) · [LMX adapter: net.lm2:7044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7044)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -141,7 +141,7 @@ CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_destroy`](../net.lm2#L7056):**
+**Форма вызова [`ares_destroy`](../net.lm2#L7055):**
 
 ```lm2
 net.dns\cares\ares_destroy(input_channel)
@@ -162,7 +162,7 @@ if: releasePending
 
 **Реализация C:** [ares_destroy.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_destroy.c&lang=ru#line-32)
 
-Источник: [ares.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-511) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7045)
+Источник: [ares.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-511) · [LMX adapter: net.lm2:7044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7044)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -182,7 +182,7 @@ CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_destroy_options`](../net.lm2#L7242):**
+**Форма вызова [`ares_destroy_options`](../net.lm2#L7241):**
 
 ```lm2
 net.dns\cares\ares_destroy_options(input_options)
@@ -190,7 +190,7 @@ net.dns\cares\ares_destroy_options(input_options)
 
 **Реализация C:** [ares_options.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=ru#line-37)
 
-Источник: [ares.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-505) · [LMX adapter: net.lm2:7237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7237)
+Источник: [ares.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-505) · [LMX adapter: net.lm2:7236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7236)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -214,7 +214,7 @@ CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 
 **Результат:** string, представляющая PTR, используйте ares_free_string(), чтобы освободить
 
-**Форма вызова [`ares_dns_addr_to_ptr`](../net.lm2#L7213):**
+**Форма вызова [`ares_dns_addr_to_ptr`](../net.lm2#L7212):**
 
 ```lm2
 net.dns\cares\ares_dns_addr_to_ptr(input_addr)
@@ -222,7 +222,7 @@ net.dns\cares\ares_dns_addr_to_ptr(input_addr)
 
 **Реализация C:** [ares_dns_record.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1496)
 
-Источник: [ares_dns_record.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-500) · [LMX adapter: net.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7206) · [ares_dns_record.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-505) · [LMX adapter: net.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7206)
+Источник: [ares_dns_record.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-500) · [LMX adapter: net.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7205) · [ares_dns_record.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-505) · [LMX adapter: net.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7205)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -247,7 +247,7 @@ CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , co
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова [`ares_dns_class_fromstr`](../net.lm2#L6323):**
+**Форма вызова [`ares_dns_class_fromstr`](../net.lm2#L6322):**
 
 ```lm2
 net.dns\cares\ares_dns_class_fromstr(input_qclass input_str)
@@ -255,7 +255,7 @@ net.dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 
 **Реализация C:** [ares_dns_mapping.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-678)
 
-Источник: [ares_dns_record.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-461) · [LMX adapter: net.lm2:6314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6314) · [ares_dns_record.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-467) · [LMX adapter: net.lm2:6314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6314)
+Источник: [ares_dns_record.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-461) · [LMX adapter: net.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6313) · [ares_dns_record.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-467) · [LMX adapter: net.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6313)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -279,7 +279,7 @@ CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 
 **Результат:** string
 
-**Форма вызова [`ares_dns_class_tostr`](../net.lm2#L5699):**
+**Форма вызова [`ares_dns_class_tostr`](../net.lm2#L5698):**
 
 ```lm2
 net.dns\cares\ares_dns_class_tostr(input_qclass)
@@ -299,7 +299,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [ares_dns_mapping.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-251)
 
-Источник: [ares_dns_record.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-433) · [LMX adapter: net.lm2:5692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5692) · [ares_dns_record.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-438) · [LMX adapter: net.lm2:5692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5692)
+Источник: [ares_dns_record.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-433) · [LMX adapter: net.lm2:5691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5691) · [ares_dns_record.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-438) · [LMX adapter: net.lm2:5691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5691)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -323,7 +323,7 @@ CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 
 **Результат:** string
 
-**Форма вызова [`ares_dns_opcode_tostr`](../net.lm2#L5711):**
+**Форма вызова [`ares_dns_opcode_tostr`](../net.lm2#L5710):**
 
 ```lm2
 net.dns\cares\ares_dns_opcode_tostr(input_opcode)
@@ -331,7 +331,7 @@ net.dns\cares\ares_dns_opcode_tostr(input_opcode)
 
 **Реализация C:** [ares_dns_mapping.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-268)
 
-Источник: [ares_dns_record.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-440) · [LMX adapter: net.lm2:5704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5704) · [ares_dns_record.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-445) · [LMX adapter: net.lm2:5704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5704)
+Источник: [ares_dns_record.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-440) · [LMX adapter: net.lm2:5703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5703) · [ares_dns_record.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-445) · [LMX adapter: net.lm2:5703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5703)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -356,7 +356,7 @@ CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key
 
 **Результат:** datatype
 
-**Форма вызова [`ares_dns_opt_get_datatype`](../net.lm2#L5839):**
+**Форма вызова [`ares_dns_opt_get_datatype`](../net.lm2#L5838):**
 
 ```lm2
 net.dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
@@ -364,7 +364,7 @@ net.dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 
 **Реализация C:** [ares_dns_mapping.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-830)
 
-Источник: [ares_dns_record.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-508) · [LMX adapter: net.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5829) · [ares_dns_record.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-517) · [LMX adapter: net.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5829)
+Источник: [ares_dns_record.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-508) · [LMX adapter: net.lm2:5828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5828) · [ares_dns_record.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-517) · [LMX adapter: net.lm2:5828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5828)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -389,7 +389,7 @@ CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsign
 
 **Результат:** имя или NULL, если неизвестно.
 
-**Форма вызова [`ares_dns_opt_get_name`](../net.lm2#L5853):**
+**Форма вызова [`ares_dns_opt_get_name`](../net.lm2#L5852):**
 
 ```lm2
 net.dns\cares\ares_dns_opt_get_name(input_key input_opt)
@@ -397,7 +397,7 @@ net.dns\cares\ares_dns_opt_get_name(input_key input_opt)
 
 **Реализация C:** [ares_dns_mapping.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-903)
 
-Источник: [ares_dns_record.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-519) · [LMX adapter: net.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5843) · [ares_dns_record.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-526) · [LMX adapter: net.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5843)
+Источник: [ares_dns_record.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-519) · [LMX adapter: net.lm2:5842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5842) · [ares_dns_record.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-526) · [LMX adapter: net.lm2:5842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5842)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -424,7 +424,7 @@ CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t b
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_parse`](../net.lm2#L5925):**
+**Форма вызова [`ares_dns_parse`](../net.lm2#L5924):**
 
 ```lm2
 net.dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
@@ -432,7 +432,7 @@ net.dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 
 **Реализация C:** [ares_dns_parse.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_parse.c&lang=ru#line-1338)
 
-Источник: [ares_dns_record.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1079) · [LMX adapter: net.lm2:5911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5911) · [ares_dns_record.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1088) · [LMX adapter: net.lm2:5911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5911)
+Источник: [ares_dns_record.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1079) · [LMX adapter: net.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5910) · [ares_dns_record.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1088) · [LMX adapter: net.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5910)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -458,7 +458,7 @@ CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr
 
 **Результат:** pointer на начало двоичного адреса или NULL в случае ошибки.
 
-**Форма вызова [`ares_dns_pton`](../net.lm2#L5870):**
+**Форма вызова [`ares_dns_pton`](../net.lm2#L5869):**
 
 ```lm2
 net.dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
@@ -466,7 +466,7 @@ net.dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 
 **Реализация C:** [ares_hosts_file.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_hosts_file.c&lang=ru#line-103)
 
-Источник: [ares_dns_record.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-487) · [LMX adapter: net.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5858) · [ares_dns_record.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-497) · [LMX adapter: net.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5858)
+Источник: [ares_dns_record.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-487) · [LMX adapter: net.lm2:5857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5857) · [ares_dns_record.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-497) · [LMX adapter: net.lm2:5857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5857)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -490,7 +490,7 @@ CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова [`ares_dns_rcode_tostr`](../net.lm2#L5723):**
+**Форма вызова [`ares_dns_rcode_tostr`](../net.lm2#L5722):**
 
 ```lm2
 net.dns\cares\ares_dns_rcode_tostr(input_rcode)
@@ -498,7 +498,7 @@ net.dns\cares\ares_dns_rcode_tostr(input_rcode)
 
 **Реализация C:** [ares_dns_mapping.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-917)
 
-Источник: [ares_dns_record.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-480) · [LMX adapter: net.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5716) · [ares_dns_record.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-485) · [LMX adapter: net.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5716)
+Источник: [ares_dns_record.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-480) · [LMX adapter: net.lm2:5715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5715) · [ares_dns_record.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-485) · [LMX adapter: net.lm2:5715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5715)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -523,7 +523,7 @@ CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype
 
 **Результат:** ARES_TRUE об успехе
 
-**Форма вызова [`ares_dns_rec_type_fromstr`](../net.lm2#L6337):**
+**Форма вызова [`ares_dns_rec_type_fromstr`](../net.lm2#L6336):**
 
 ```lm2
 net.dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
@@ -531,7 +531,7 @@ net.dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 
 **Реализация C:** [ares_dns_mapping.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-707)
 
-Источник: [ares_dns_record.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-470) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6328) · [ares_dns_record.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-476) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6328)
+Источник: [ares_dns_record.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-470) · [LMX adapter: net.lm2:6327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6327) · [ares_dns_record.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-476) · [LMX adapter: net.lm2:6327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6327)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -555,7 +555,7 @@ CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 
 **Результат:** string
 
-**Форма вызова [`ares_dns_rec_type_tostr`](../net.lm2#L5735):**
+**Форма вызова [`ares_dns_rec_type_tostr`](../net.lm2#L5734):**
 
 ```lm2
 net.dns\cares\ares_dns_rec_type_tostr(input_type)
@@ -563,7 +563,7 @@ net.dns\cares\ares_dns_rec_type_tostr(input_type)
 
 **Реализация C:** [ares_dns_mapping.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-204)
 
-Источник: [ares_dns_record.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-426) · [LMX adapter: net.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5728) · [ares_dns_record.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-431) · [LMX adapter: net.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5728)
+Источник: [ares_dns_record.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-426) · [LMX adapter: net.lm2:5727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5727) · [ares_dns_record.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-431) · [LMX adapter: net.lm2:5727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5727)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -591,7 +591,7 @@ CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_create`](../net.lm2#L6945):**
+**Форма вызова [`ares_dns_record_create`](../net.lm2#L6944):**
 
 ```lm2
 net.dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
@@ -611,7 +611,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [ares_dns_record.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-52)
 
-Источник: [ares_dns_record.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-575) · [LMX adapter: net.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6929) · [ares_dns_record.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-587) · [LMX adapter: net.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6929)
+Источник: [ares_dns_record.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-575) · [LMX adapter: net.lm2:6928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6928) · [ares_dns_record.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-587) · [LMX adapter: net.lm2:6928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6928)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -633,7 +633,7 @@ CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_dns_record_destroy`](../net.lm2#L7071):**
+**Форма вызова [`ares_dns_record_destroy`](../net.lm2#L7070):**
 
 ```lm2
 net.dns\cares\ares_dns_record_destroy(input_dnsrec)
@@ -654,7 +654,7 @@ if: releasePending
 
 **Реализация C:** [ares_dns_record.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-223)
 
-Источник: [ares_dns_record.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-593) · [LMX adapter: net.lm2:7066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7066) · [ares_dns_record.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-597) · [LMX adapter: net.lm2:7066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7066)
+Источник: [ares_dns_record.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-593) · [LMX adapter: net.lm2:7065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7065) · [ares_dns_record.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-597) · [LMX adapter: net.lm2:7065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7065)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -678,7 +678,7 @@ CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_reco
 
 **Результат:** дублированный object record DNS или NULL из-за нехватки memory.
 
-**Форма вызова [`ares_dns_record_duplicate`](../net.lm2#L7127):**
+**Форма вызова [`ares_dns_record_duplicate`](../net.lm2#L7126):**
 
 ```lm2
 net.dns\cares\ares_dns_record_duplicate(input_dnsrec)
@@ -686,7 +686,7 @@ net.dns\cares\ares_dns_record_duplicate(input_dnsrec)
 
 **Реализация C:** [ares_dns_record.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1695)
 
-Источник: [ares_dns_record.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1104) · [LMX adapter: net.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7120) · [ares_dns_record.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1111) · [LMX adapter: net.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7120)
+Источник: [ares_dns_record.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1104) · [LMX adapter: net.lm2:7119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7119) · [ares_dns_record.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1111) · [LMX adapter: net.lm2:7119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7119)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -710,7 +710,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t 
 
 **Результат:** Один или несколько \ares_dns_flags_t
 
-**Форма вызова [`ares_dns_record_get_flags`](../net.lm2#L7149):**
+**Форма вызова [`ares_dns_record_get_flags`](../net.lm2#L7148):**
 
 ```lm2
 net.dns\cares\ares_dns_record_get_flags(input_dnsrec)
@@ -718,7 +718,7 @@ net.dns\cares\ares_dns_record_get_flags(input_dnsrec)
 
 **Реализация C:** [ares_dns_record.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-109)
 
-Источник: [ares_dns_record.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-616) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7142) · [ares_dns_record.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-622) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7142)
+Источник: [ares_dns_record.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-616) · [LMX adapter: net.lm2:7141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7141) · [ares_dns_record.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-622) · [LMX adapter: net.lm2:7141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7141)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -742,7 +742,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * d
 
 **Результат:** DNS идентификатор запроса
 
-**Форма вызова [`ares_dns_record_get_id`](../net.lm2#L7156):**
+**Форма вызова [`ares_dns_record_get_id`](../net.lm2#L7155):**
 
 ```lm2
 net.dns\cares\ares_dns_record_get_id(input_dnsrec)
@@ -750,7 +750,7 @@ net.dns\cares\ares_dns_record_get_id(input_dnsrec)
 
 **Реализация C:** [ares_dns_record.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-92)
 
-Источник: [ares_dns_record.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-599) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7142) · [ares_dns_record.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-605) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7142)
+Источник: [ares_dns_record.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-599) · [LMX adapter: net.lm2:7141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7141) · [ares_dns_record.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-605) · [LMX adapter: net.lm2:7141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7141)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_recor
 
 **Результат:** код операции
 
-**Форма вызова [`ares_dns_record_get_opcode`](../net.lm2#L7105):**
+**Форма вызова [`ares_dns_record_get_opcode`](../net.lm2#L7104):**
 
 ```lm2
 net.dns\cares\ares_dns_record_get_opcode(input_dnsrec)
@@ -782,7 +782,7 @@ net.dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 
 **Реализация C:** [ares_dns_record.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-117)
 
-Источник: [ares_dns_record.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-624) · [LMX adapter: net.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7098) · [ares_dns_record.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-630) · [LMX adapter: net.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7098)
+Источник: [ares_dns_record.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-624) · [LMX adapter: net.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7097) · [ares_dns_record.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-630) · [LMX adapter: net.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7097)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -806,7 +806,7 @@ CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_
 
 **Результат:** rcode
 
-**Форма вызова [`ares_dns_record_get_rcode`](../net.lm2#L7116):**
+**Форма вызова [`ares_dns_record_get_rcode`](../net.lm2#L7115):**
 
 ```lm2
 net.dns\cares\ares_dns_record_get_rcode(input_dnsrec)
@@ -814,7 +814,7 @@ net.dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 
 **Реализация C:** [ares_dns_record.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-125)
 
-Источник: [ares_dns_record.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-632) · [LMX adapter: net.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7109) · [ares_dns_record.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-638) · [LMX adapter: net.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7109)
+Источник: [ares_dns_record.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-632) · [LMX adapter: net.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7108) · [ares_dns_record.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-638) · [LMX adapter: net.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7108)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -841,7 +841,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsre
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_query_add`](../net.lm2#L6387):**
+**Форма вызова [`ares_dns_record_query_add`](../net.lm2#L6386):**
 
 ```lm2
 net.dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
@@ -849,7 +849,7 @@ net.dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 
 **Реализация C:** [ares_dns_record.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-252)
 
-Источник: [ares_dns_record.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-640) · [LMX adapter: net.lm2:6373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6373) · [ares_dns_record.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-649) · [LMX adapter: net.lm2:6373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6373)
+Источник: [ares_dns_record.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-640) · [LMX adapter: net.lm2:6372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6372) · [ares_dns_record.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-649) · [LMX adapter: net.lm2:6372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6372)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -873,7 +873,7 @@ CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec
 
 **Результат:** количество запросов
 
-**Форма вызова [`ares_dns_record_query_cnt`](../net.lm2#L7138):**
+**Форма вызова [`ares_dns_record_query_cnt`](../net.lm2#L7137):**
 
 ```lm2
 net.dns\cares\ares_dns_record_query_cnt(input_dnsrec)
@@ -893,7 +893,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [ares_dns_record.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-244)
 
-Источник: [ares_dns_record.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-680) · [LMX adapter: net.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7131) · [ares_dns_record.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-685) · [LMX adapter: net.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7131)
+Источник: [ares_dns_record.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-680) · [LMX adapter: net.lm2:7130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7130) · [ares_dns_record.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-685) · [LMX adapter: net.lm2:7130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7130)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -921,7 +921,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t *
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_query_get`](../net.lm2#L6714):**
+**Форма вызова [`ares_dns_record_query_get`](../net.lm2#L6713):**
 
 ```lm2
 net.dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
@@ -929,7 +929,7 @@ net.dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 
 **Реализация C:** [ares_dns_record.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-323)
 
-Источник: [ares_dns_record.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-687) · [LMX adapter: net.lm2:6698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6698) · [ares_dns_record.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-698) · [LMX adapter: net.lm2:6698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6698)
+Источник: [ares_dns_record.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-687) · [LMX adapter: net.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6697) · [ares_dns_record.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-698) · [LMX adapter: net.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6697)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -955,7 +955,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * 
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_query_set_name`](../net.lm2#L6420):**
+**Форма вызова [`ares_dns_record_query_set_name`](../net.lm2#L6419):**
 
 ```lm2
 net.dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
@@ -982,7 +982,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [ares_dns_record.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-283)
 
-Источник: [ares_dns_record.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-654) · [LMX adapter: net.lm2:6409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6409) · [ares_dns_record.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-665) · [LMX adapter: net.lm2:6409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6409)
+Источник: [ares_dns_record.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-654) · [LMX adapter: net.lm2:6408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6408) · [ares_dns_record.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-665) · [LMX adapter: net.lm2:6408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6408)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1008,7 +1008,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * 
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_query_set_type`](../net.lm2#L6404):**
+**Форма вызова [`ares_dns_record_query_set_type`](../net.lm2#L6403):**
 
 ```lm2
 net.dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
@@ -1028,7 +1028,7 @@ matched :int (observed = expectedStatus)
 
 **Реализация C:** [ares_dns_record.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-306)
 
-Источник: [ares_dns_record.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-669) · [LMX adapter: net.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6392) · [ares_dns_record.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-677) · [LMX adapter: net.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6392)
+Источник: [ares_dns_record.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-669) · [LMX adapter: net.lm2:6391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6391) · [ares_dns_record.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-677) · [LMX adapter: net.lm2:6391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6391)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1058,7 +1058,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , a
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_record_rr_add`](../net.lm2#L6970):**
+**Форма вызова [`ares_dns_record_rr_add`](../net.lm2#L6969):**
 
 ```lm2
 net.dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
@@ -1066,7 +1066,7 @@ net.dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 
 **Реализация C:** [ares_dns_record.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-396)
 
-Источник: [ares_dns_record.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-712) · [LMX adapter: net.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6950) · [ares_dns_record.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-725) · [LMX adapter: net.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6950)
+Источник: [ares_dns_record.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-712) · [LMX adapter: net.lm2:6949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6949) · [ares_dns_record.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-725) · [LMX adapter: net.lm2:6949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6949)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1091,7 +1091,7 @@ CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , 
 
 **Результат:** количество record ресурсов.
 
-**Форма вызова [`ares_dns_record_rr_cnt`](../net.lm2#L6660):**
+**Форма вызова [`ares_dns_record_rr_cnt`](../net.lm2#L6659):**
 
 ```lm2
 net.dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
@@ -1099,7 +1099,7 @@ net.dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 
 **Реализация C:** [ares_dns_record.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-349)
 
-Источник: [ares_dns_record.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-702) · [LMX adapter: net.lm2:6651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6651) · [ares_dns_record.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-708) · [LMX adapter: net.lm2:6651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6651)
+Источник: [ares_dns_record.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-702) · [LMX adapter: net.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6650) · [ares_dns_record.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-708) · [LMX adapter: net.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6650)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1125,7 +1125,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec ,
 
 **Результат:** ARES_SUCCESS в случае успеха, в противном случае — error code.
 
-**Форма вызова [`ares_dns_record_rr_del`](../net.lm2#L6353):**
+**Форма вызова [`ares_dns_record_rr_del`](../net.lm2#L6352):**
 
 ```lm2
 net.dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
@@ -1133,7 +1133,7 @@ net.dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 
 **Реализация C:** [ares_dns_record.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-450)
 
-Источник: [ares_dns_record.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-753) · [LMX adapter: net.lm2:6342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6342) · [ares_dns_record.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-760) · [LMX adapter: net.lm2:6342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6342)
+Источник: [ares_dns_record.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-753) · [LMX adapter: net.lm2:6341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6341) · [ares_dns_record.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-760) · [LMX adapter: net.lm2:6341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6341)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1159,7 +1159,7 @@ CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec
 
 **Результат:** NULL при неправильном использовании, в противном случае — записываемый pointer на record ресурса.
 
-**Форма вызова [`ares_dns_record_rr_get`](../net.lm2#L6368):**
+**Форма вызова [`ares_dns_record_rr_get`](../net.lm2#L6367):**
 
 ```lm2
 net.dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
@@ -1167,7 +1167,7 @@ net.dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 
 **Реализация C:** [ares_dns_record.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-474)
 
-Источник: [ares_dns_record.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-730) · [LMX adapter: net.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6357) · [ares_dns_record.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-737) · [LMX adapter: net.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6357)
+Источник: [ares_dns_record.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-730) · [LMX adapter: net.lm2:6356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6356) · [ares_dns_record.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-737) · [LMX adapter: net.lm2:6356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6356)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1193,7 +1193,7 @@ CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns
 
 **Результат:** NULL при неправильном использовании, в противном случае константный pointer на record ресурса.
 
-**Форма вызова [`ares_dns_record_rr_get_const`](../net.lm2#L6676):**
+**Форма вызова [`ares_dns_record_rr_get_const`](../net.lm2#L6675):**
 
 ```lm2
 net.dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
@@ -1201,7 +1201,7 @@ net.dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 
 **Реализация C:** [ares_dns_record.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-499)
 
-Источник: [ares_dns_record.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-741) · [LMX adapter: net.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6665) · [ares_dns_record.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-749) · [LMX adapter: net.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6665)
+Источник: [ares_dns_record.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-741) · [LMX adapter: net.lm2:6664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6664) · [ares_dns_record.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-749) · [LMX adapter: net.lm2:6664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6664)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1226,7 +1226,7 @@ CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , u
 
 **Результат:** ARES_TRUE в случае успеха, ARES_FALSE в случае ошибки использования.
 
-**Форма вызова [`ares_dns_record_set_id`](../net.lm2#L6434):**
+**Форма вызова [`ares_dns_record_set_id`](../net.lm2#L6433):**
 
 ```lm2
 net.dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
@@ -1250,7 +1250,7 @@ ReadAresDnsRecordSetId:
 
 **Реализация C:** [ares_dns_record.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-100)
 
-Источник: [ares_dns_record.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-607) · [LMX adapter: net.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6425) · [ares_dns_record.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-613) · [LMX adapter: net.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6425)
+Источник: [ares_dns_record.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-607) · [LMX adapter: net.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6424) · [ares_dns_record.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-613) · [LMX adapter: net.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6424)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1277,7 +1277,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_add_abin`](../net.lm2#L6470):**
+**Форма вызова [`ares_dns_rr_add_abin`](../net.lm2#L6469):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
@@ -1285,7 +1285,7 @@ net.dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 
 **Реализация C:** [ares_dns_record.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-925)
 
-Источник: [ares_dns_record.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-879) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6456) · [ares_dns_record.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-889) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6456)
+Источник: [ares_dns_record.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-879) · [LMX adapter: net.lm2:6455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6455) · [ares_dns_record.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-889) · [LMX adapter: net.lm2:6455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6455)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1311,7 +1311,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_del_abin`](../net.lm2#L6532):**
+**Форма вызова [`ares_dns_rr_del_abin`](../net.lm2#L6531):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
@@ -1319,7 +1319,7 @@ net.dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 
 **Реализация C:** [ares_dns_record.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-908)
 
-Источник: [ares_dns_record.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-894) · [LMX adapter: net.lm2:6520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6520) · [ares_dns_record.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-903) · [LMX adapter: net.lm2:6520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6520)
+Источник: [ares_dns_record.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-894) · [LMX adapter: net.lm2:6519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6519) · [ares_dns_record.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-903) · [LMX adapter: net.lm2:6519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6519)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1345,7 +1345,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , a
 
 **Результат:** ARES_SUCCESS, если удален, ARES_ENOTFOUND, если не найден.
 
-**Форма вызова [`ares_dns_rr_del_opt_byid`](../net.lm2#L6582):**
+**Форма вызова [`ares_dns_rr_del_opt_byid`](../net.lm2#L6581):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
@@ -1353,7 +1353,7 @@ net.dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 
 **Реализация C:** [ares_dns_record.c:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1459)
 
-Источник: [ares_dns_record.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-922) · [LMX adapter: net.lm2:6571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6571) · [ares_dns_record.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-929) · [LMX adapter: net.lm2:6571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6571)
+Источник: [ares_dns_record.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-922) · [LMX adapter: net.lm2:6570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6570) · [ares_dns_record.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-929) · [LMX adapter: net.lm2:6570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6570)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1380,7 +1380,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * 
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-**Форма вызова [`ares_dns_rr_get_abin`](../net.lm2#L6875):**
+**Форма вызова [`ares_dns_rr_get_abin`](../net.lm2#L6874):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
@@ -1388,7 +1388,7 @@ net.dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 
 **Реализация C:** [ares_dns_record.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-890)
 
-Источник: [ares_dns_record.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1017) · [LMX adapter: net.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6860) · [ares_dns_record.h:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1030) · [LMX adapter: net.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6860)
+Источник: [ares_dns_record.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1017) · [LMX adapter: net.lm2:6859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6859) · [ares_dns_record.h:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1030) · [LMX adapter: net.lm2:6859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6859)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1413,7 +1413,7 @@ CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ar
 
 **Результат:** количество значений
 
-**Форма вызова [`ares_dns_rr_get_abin_cnt`](../net.lm2#L6769):**
+**Форма вызова [`ares_dns_rr_get_abin_cnt`](../net.lm2#L6768):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
@@ -1421,7 +1421,7 @@ net.dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-873)
 
-Источник: [ares_dns_record.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1007) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6759) · [ares_dns_record.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1014) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6759)
+Источник: [ares_dns_record.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1007) · [LMX adapter: net.lm2:6758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6758) · [ares_dns_record.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1014) · [LMX adapter: net.lm2:6758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6758)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1446,7 +1446,7 @@ CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t *
 
 **Результат:** pointer на адрес ipv4 или NULL в случае ошибки
 
-**Форма вызова [`ares_dns_rr_get_addr`](../net.lm2#L6755):**
+**Форма вызова [`ares_dns_rr_get_addr`](../net.lm2#L6754):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
@@ -1454,7 +1454,7 @@ net.dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-748)
 
-Источник: [ares_dns_record.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-933) · [LMX adapter: net.lm2:6746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6746) · [ares_dns_record.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-941) · [LMX adapter: net.lm2:6746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6746)
+Источник: [ares_dns_record.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-933) · [LMX adapter: net.lm2:6745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6745) · [ares_dns_record.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-941) · [LMX adapter: net.lm2:6745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6745)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1479,7 +1479,7 @@ CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns
 
 **Результат:** pointer на адрес ipv6 или NULL в случае ошибки
 
-**Форма вызова [`ares_dns_rr_get_addr6`](../net.lm2#L6742):**
+**Форма вызова [`ares_dns_rr_get_addr6`](../net.lm2#L6741):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
@@ -1487,7 +1487,7 @@ net.dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-765)
 
-Источник: [ares_dns_record.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-943) · [LMX adapter: net.lm2:6733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6733) · [ares_dns_record.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-951) · [LMX adapter: net.lm2:6733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6733)
+Источник: [ares_dns_record.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-943) · [LMX adapter: net.lm2:6732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6732) · [ares_dns_record.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-951) · [LMX adapter: net.lm2:6732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6732)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1513,7 +1513,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * d
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-**Форма вызова [`ares_dns_rr_get_bin`](../net.lm2#L6834):**
+**Форма вызова [`ares_dns_rr_get_bin`](../net.lm2#L6833):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
@@ -1521,7 +1521,7 @@ net.dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 
 **Реализация C:** [ares_dns_record.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-833)
 
-Источник: [ares_dns_record.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-993) · [LMX adapter: net.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6821) · [ares_dns_record.h:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1004) · [LMX adapter: net.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6821)
+Источник: [ares_dns_record.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-993) · [LMX adapter: net.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6820) · [ares_dns_record.h:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1004) · [LMX adapter: net.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6820)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1545,7 +1545,7 @@ CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 
 **Результат:** class
 
-**Форма вызова [`ares_dns_rr_get_class`](../net.lm2#L7168):**
+**Форма вызова [`ares_dns_rr_get_class`](../net.lm2#L7167):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_class(input_rr)
@@ -1553,7 +1553,7 @@ net.dns\cares\ares_dns_rr_get_class(input_rr)
 
 **Реализация C:** [ares_dns_record.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-521)
 
-Источник: [ares_dns_record.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-779) · [LMX adapter: net.lm2:7161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7161) · [ares_dns_record.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-784) · [LMX adapter: net.lm2:7161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7161)
+Источник: [ares_dns_record.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-779) · [LMX adapter: net.lm2:7160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7160) · [ares_dns_record.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-784) · [LMX adapter: net.lm2:7160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7160)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1578,7 +1578,7 @@ CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_
 
 **Результат:** array ключей, связанных с record ресурса
 
-**Форма вызова [`ares_dns_rr_get_keys`](../net.lm2#L5824):**
+**Форма вызова [`ares_dns_rr_get_keys`](../net.lm2#L5823):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
@@ -1586,7 +1586,7 @@ net.dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 
 **Реализация C:** [ares_dns_mapping.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-603)
 
-Источник: [ares_dns_record.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-530) · [LMX adapter: net.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5815) · [ares_dns_record.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-538) · [LMX adapter: net.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5815)
+Источник: [ares_dns_record.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-530) · [LMX adapter: net.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5814) · [ares_dns_record.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-538) · [LMX adapter: net.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5814)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1610,7 +1610,7 @@ CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 
 **Результат:** Имя
 
-**Форма вызова [`ares_dns_rr_get_name`](../net.lm2#L7190):**
+**Форма вызова [`ares_dns_rr_get_name`](../net.lm2#L7189):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_name(input_rr)
@@ -1618,7 +1618,7 @@ net.dns\cares\ares_dns_rr_get_name(input_rr)
 
 **Реализация C:** [ares_dns_record.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-505)
 
-Источник: [ares_dns_record.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-765) · [LMX adapter: net.lm2:7183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7183) · [ares_dns_record.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-770) · [LMX adapter: net.lm2:7183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7183)
+Источник: [ares_dns_record.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-765) · [LMX adapter: net.lm2:7182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7182) · [ares_dns_record.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-770) · [LMX adapter: net.lm2:7182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7182)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1646,7 +1646,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr ,
 
 **Результат:** Ключ/идентификатор опции в случае успеха, 65535 в случае неправильного использования.
 
-**Форма вызова [`ares_dns_rr_get_opt`](../net.lm2#L6855):**
+**Форма вызова [`ares_dns_rr_get_opt`](../net.lm2#L6854):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
@@ -1654,7 +1654,7 @@ net.dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 
 **Реализация C:** [ares_dns_record.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1018)
 
-Источник: [ares_dns_record.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1043) · [LMX adapter: net.lm2:6839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6839) · [ares_dns_record.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1057) · [LMX adapter: net.lm2:6839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6839)
+Источник: [ares_dns_record.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1043) · [LMX adapter: net.lm2:6838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6838) · [ares_dns_record.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1057) · [LMX adapter: net.lm2:6838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6838)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1682,7 +1682,7 @@ CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr
 
 **Результат:** ARES_TRUE при успехе, ARES_FALSE при неправильном использовании.
 
-**Форма вызова [`ares_dns_rr_get_opt_byid`](../net.lm2#L6896):**
+**Форма вызова [`ares_dns_rr_get_opt_byid`](../net.lm2#L6895):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1690,7 +1690,7 @@ net.dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 
 **Реализация C:** [ares_dns_record.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1056)
 
-Источник: [ares_dns_record.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1060) · [LMX adapter: net.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6880) · [ares_dns_record.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1073) · [LMX adapter: net.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6880)
+Источник: [ares_dns_record.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1060) · [LMX adapter: net.lm2:6879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6879) · [ares_dns_record.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1073) · [LMX adapter: net.lm2:6879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6879)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1715,7 +1715,7 @@ CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , are
 
 **Результат:** count или 0, если нет.
 
-**Форма вызова [`ares_dns_rr_get_opt_cnt`](../net.lm2#L6777):**
+**Форма вызова [`ares_dns_rr_get_opt_cnt`](../net.lm2#L6776):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
@@ -1723,7 +1723,7 @@ net.dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1001)
 
-Источник: [ares_dns_record.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1034) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6759) · [ares_dns_record.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1040) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6759)
+Источник: [ares_dns_record.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1034) · [LMX adapter: net.lm2:6758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6758) · [ares_dns_record.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1040) · [LMX adapter: net.lm2:6758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6758)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1748,7 +1748,7 @@ CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** string pointer или NULL в случае ошибки
 
-**Форма вызова [`ares_dns_rr_get_str`](../net.lm2#L6729):**
+**Форма вызова [`ares_dns_rr_get_str`](../net.lm2#L6728):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
@@ -1756,7 +1756,7 @@ net.dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-983)
 
-Источник: [ares_dns_record.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-953) · [LMX adapter: net.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6719) · [ares_dns_record.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-960) · [LMX adapter: net.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6719)
+Источник: [ares_dns_record.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-953) · [LMX adapter: net.lm2:6718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6718) · [ares_dns_record.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-960) · [LMX adapter: net.lm2:6718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6718)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1780,7 +1780,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 
 **Результат:** TTL
 
-**Форма вызова [`ares_dns_rr_get_ttl`](../net.lm2#L7201):**
+**Форма вызова [`ares_dns_rr_get_ttl`](../net.lm2#L7200):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_ttl(input_rr)
@@ -1800,7 +1800,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [ares_dns_record.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-529)
 
-Источник: [ares_dns_record.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-786) · [LMX adapter: net.lm2:7194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7194) · [ares_dns_record.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-791) · [LMX adapter: net.lm2:7194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7194)
+Источник: [ares_dns_record.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-786) · [LMX adapter: net.lm2:7193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7193) · [ares_dns_record.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-791) · [LMX adapter: net.lm2:7193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7193)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1824,7 +1824,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr
 
 **Результат:** type
 
-**Форма вызова [`ares_dns_rr_get_type`](../net.lm2#L7179):**
+**Форма вызова [`ares_dns_rr_get_type`](../net.lm2#L7178):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_type(input_rr)
@@ -1832,7 +1832,7 @@ net.dns\cares\ares_dns_rr_get_type(input_rr)
 
 **Реализация C:** [ares_dns_record.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-513)
 
-Источник: [ares_dns_record.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-772) · [LMX adapter: net.lm2:7172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7172) · [ares_dns_record.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-777) · [LMX adapter: net.lm2:7172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7172)
+Источник: [ares_dns_record.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-772) · [LMX adapter: net.lm2:7171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7171) · [ares_dns_record.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-777) · [LMX adapter: net.lm2:7171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7171)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1857,7 +1857,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr ,
 
 **Результат:** 16-битное integer без знака
 
-**Форма вызова [`ares_dns_rr_get_u16`](../net.lm2#L6816):**
+**Форма вызова [`ares_dns_rr_get_u16`](../net.lm2#L6815):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
@@ -1865,7 +1865,7 @@ net.dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-799)
 
-Источник: [ares_dns_record.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-973) · [LMX adapter: net.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6807) · [ares_dns_record.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-980) · [LMX adapter: net.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6807)
+Источник: [ares_dns_record.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-973) · [LMX adapter: net.lm2:6806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6806) · [ares_dns_record.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-980) · [LMX adapter: net.lm2:6806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6806)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1890,7 +1890,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** 32-битное integer без знака
 
-**Форма вызова [`ares_dns_rr_get_u32`](../net.lm2#L6803):**
+**Форма вызова [`ares_dns_rr_get_u32`](../net.lm2#L6802):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
@@ -1898,7 +1898,7 @@ net.dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-816)
 
-Источник: [ares_dns_record.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-983) · [LMX adapter: net.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6794) · [ares_dns_record.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-990) · [LMX adapter: net.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6794)
+Источник: [ares_dns_record.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-983) · [LMX adapter: net.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6793) · [ares_dns_record.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-990) · [LMX adapter: net.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6793)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1923,7 +1923,7 @@ CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , a
 
 **Результат:** 8-битное integer без знака
 
-**Форма вызова [`ares_dns_rr_get_u8`](../net.lm2#L6790):**
+**Форма вызова [`ares_dns_rr_get_u8`](../net.lm2#L6789):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
@@ -1931,7 +1931,7 @@ net.dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 
 **Реализация C:** [ares_dns_record.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-782)
 
-Источник: [ares_dns_record.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-963) · [LMX adapter: net.lm2:6781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6781) · [ares_dns_record.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-970) · [LMX adapter: net.lm2:6781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6781)
+Источник: [ares_dns_record.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-963) · [LMX adapter: net.lm2:6780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6780) · [ares_dns_record.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-970) · [LMX adapter: net.lm2:6780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6780)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1955,7 +1955,7 @@ CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t ke
 
 **Результат:** datatype
 
-**Форма вызова [`ares_dns_rr_key_datatype`](../net.lm2#L5747):**
+**Форма вызова [`ares_dns_rr_key_datatype`](../net.lm2#L5746):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_key_datatype(input_key)
@@ -1963,7 +1963,7 @@ net.dns\cares\ares_dns_rr_key_datatype(input_key)
 
 **Реализация C:** [ares_dns_mapping.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-466)
 
-Источник: [ares_dns_record.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-540) · [LMX adapter: net.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5740) · [ares_dns_record.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-546) · [LMX adapter: net.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5740)
+Источник: [ares_dns_record.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-540) · [LMX adapter: net.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5739) · [ares_dns_record.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-546) · [LMX adapter: net.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5739)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -1987,7 +1987,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t
 
 **Результат:** DNS type record ресурса
 
-**Форма вызова [`ares_dns_rr_key_to_rec_type`](../net.lm2#L5758):**
+**Форма вызова [`ares_dns_rr_key_to_rec_type`](../net.lm2#L5757):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_key_to_rec_type(input_key)
@@ -1995,7 +1995,7 @@ net.dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 
 **Реализация C:** [ares_dns_mapping.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-191)
 
-Источник: [ares_dns_record.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-548) · [LMX adapter: net.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5751) · [ares_dns_record.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-554) · [LMX adapter: net.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5751)
+Источник: [ares_dns_record.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-548) · [LMX adapter: net.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5750) · [ares_dns_record.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-554) · [LMX adapter: net.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5750)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2019,7 +2019,7 @@ CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 
 **Результат:** string
 
-**Форма вызова [`ares_dns_rr_key_tostr`](../net.lm2#L5769):**
+**Форма вызова [`ares_dns_rr_key_tostr`](../net.lm2#L5768):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_key_tostr(input_key)
@@ -2027,7 +2027,7 @@ net.dns\cares\ares_dns_rr_key_tostr(input_key)
 
 **Реализация C:** [ares_dns_mapping.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-285)
 
-Источник: [ares_dns_record.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-447) · [LMX adapter: net.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5762) · [ares_dns_record.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-452) · [LMX adapter: net.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5762)
+Источник: [ares_dns_record.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-447) · [LMX adapter: net.lm2:5761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5761) · [ares_dns_record.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-452) · [LMX adapter: net.lm2:5761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5761)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2053,7 +2053,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_addr`](../net.lm2#L6515):**
+**Форма вызова [`ares_dns_rr_set_addr`](../net.lm2#L6514):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
@@ -2061,7 +2061,7 @@ net.dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 
 **Реализация C:** [ares_dns_record.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1105)
 
-Источник: [ares_dns_record.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-793) · [LMX adapter: net.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6503) · [ares_dns_record.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-801) · [LMX adapter: net.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6503)
+Источник: [ares_dns_record.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-793) · [LMX adapter: net.lm2:6502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6502) · [ares_dns_record.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-801) · [LMX adapter: net.lm2:6502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6502)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2087,7 +2087,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_addr6`](../net.lm2#L6498):**
+**Форма вызова [`ares_dns_rr_set_addr6`](../net.lm2#L6497):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
@@ -2095,7 +2095,7 @@ net.dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 
 **Реализация C:** [ares_dns_record.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1123)
 
-Источник: [ares_dns_record.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-805) · [LMX adapter: net.lm2:6486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6486) · [ares_dns_record.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-814) · [LMX adapter: net.lm2:6486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6486)
+Источник: [ares_dns_record.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-805) · [LMX adapter: net.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6485) · [ares_dns_record.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-814) · [LMX adapter: net.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6485)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2122,7 +2122,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_bin`](../net.lm2#L6481):**
+**Форма вызова [`ares_dns_rr_set_bin`](../net.lm2#L6480):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
@@ -2130,7 +2130,7 @@ net.dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 
 **Реализация C:** [ares_dns_record.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1242)
 
-Источник: [ares_dns_record.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-865) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6456) · [ares_dns_record.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-874) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6456)
+Источник: [ares_dns_record.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-865) · [LMX adapter: net.lm2:6455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6455) · [ares_dns_record.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-874) · [LMX adapter: net.lm2:6455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6455)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2158,7 +2158,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_opt`](../net.lm2#L6618):**
+**Форма вызова [`ares_dns_rr_set_opt`](../net.lm2#L6617):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
@@ -2166,7 +2166,7 @@ net.dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 
 **Реализация C:** [ares_dns_record.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1424)
 
-Источник: [ares_dns_record.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-907) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6603) · [ares_dns_record.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-916) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6603)
+Источник: [ares_dns_record.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-907) · [LMX adapter: net.lm2:6602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6602) · [ares_dns_record.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-916) · [LMX adapter: net.lm2:6602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6602)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2192,7 +2192,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_str`](../net.lm2#L6451):**
+**Форма вызова [`ares_dns_rr_set_str`](../net.lm2#L6450):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
@@ -2200,7 +2200,7 @@ net.dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 
 **Реализация C:** [ares_dns_record.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1314)
 
-Источник: [ares_dns_record.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-817) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6439) · [ares_dns_record.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-825) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6439)
+Источник: [ares_dns_record.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-817) · [LMX adapter: net.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6438) · [ares_dns_record.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-825) · [LMX adapter: net.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6438)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2226,7 +2226,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_u16`](../net.lm2#L6598):**
+**Форма вызова [`ares_dns_rr_set_u16`](../net.lm2#L6597):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
@@ -2234,7 +2234,7 @@ net.dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 
 **Реализация C:** [ares_dns_record.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1160)
 
-Источник: [ares_dns_record.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-841) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6586) · [ares_dns_record.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-849) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6586)
+Источник: [ares_dns_record.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-841) · [LMX adapter: net.lm2:6585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6585) · [ares_dns_record.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-849) · [LMX adapter: net.lm2:6585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6585)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2260,7 +2260,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_u32`](../net.lm2#L6566):**
+**Форма вызова [`ares_dns_rr_set_u32`](../net.lm2#L6565):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
@@ -2268,7 +2268,7 @@ net.dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 
 **Реализация C:** [ares_dns_record.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1178)
 
-Источник: [ares_dns_record.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-853) · [LMX adapter: net.lm2:6554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6554) · [ares_dns_record.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-861) · [LMX adapter: net.lm2:6554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6554)
+Источник: [ares_dns_record.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-853) · [LMX adapter: net.lm2:6553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6553) · [ares_dns_record.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-861) · [LMX adapter: net.lm2:6553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6553)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2294,7 +2294,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dn
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_rr_set_u8`](../net.lm2#L6549):**
+**Форма вызова [`ares_dns_rr_set_u8`](../net.lm2#L6548):**
 
 ```lm2
 net.dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
@@ -2302,7 +2302,7 @@ net.dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 
 **Реализация C:** [ares_dns_record.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1142)
 
-Источник: [ares_dns_record.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-829) · [LMX adapter: net.lm2:6537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6537) · [ares_dns_record.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-837) · [LMX adapter: net.lm2:6537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6537)
+Источник: [ares_dns_record.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-829) · [LMX adapter: net.lm2:6536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6536) · [ares_dns_record.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-837) · [LMX adapter: net.lm2:6536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6536)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2326,7 +2326,7 @@ CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 
 **Результат:** string
 
-**Форма вызова [`ares_dns_section_tostr`](../net.lm2#L5781):**
+**Форма вызова [`ares_dns_section_tostr`](../net.lm2#L5780):**
 
 ```lm2
 net.dns\cares\ares_dns_section_tostr(input_section)
@@ -2334,7 +2334,7 @@ net.dns\cares\ares_dns_section_tostr(input_section)
 
 **Реализация C:** [ares_dns_mapping.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-752)
 
-Источник: [ares_dns_record.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-454) · [LMX adapter: net.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5774) · [ares_dns_record.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-459) · [LMX adapter: net.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5774)
+Источник: [ares_dns_record.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-454) · [LMX adapter: net.lm2:5773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5773) · [ares_dns_record.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-459) · [LMX adapter: net.lm2:5773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5773)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2360,7 +2360,7 @@ CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , u
 
 **Результат:** ARES_SUCCESS об успехе
 
-**Форма вызова [`ares_dns_write`](../net.lm2#L6693):**
+**Форма вызова [`ares_dns_write`](../net.lm2#L6692):**
 
 ```lm2
 net.dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
@@ -2368,7 +2368,7 @@ net.dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 
 **Реализация C:** [ares_dns_write.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_write.c&lang=ru#line-1201)
 
-Источник: [ares_dns_record.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1092) · [LMX adapter: net.lm2:6681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6681) · [ares_dns_record.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1100) · [LMX adapter: net.lm2:6681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6681)
+Источник: [ares_dns_record.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1092) · [LMX adapter: net.lm2:6680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6680) · [ares_dns_record.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=ru#line-1100) · [LMX adapter: net.lm2:6680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6680)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2393,7 +2393,7 @@ CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_dup`](../net.lm2#L6909):**
+**Форма вызова [`ares_dup`](../net.lm2#L6908):**
 
 ```lm2
 net.dns\cares\ares_dup(input_dest input_src)
@@ -2401,7 +2401,7 @@ net.dns\cares\ares_dup(input_dest input_src)
 
 **Реализация C:** [ares_init.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-473)
 
-Источник: [ares_init.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-471) · [ares.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-507) · [LMX adapter: net.lm2:6901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6901)
+Источник: [ares_init.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-471) · [ares.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-507) · [LMX adapter: net.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6900)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2427,7 +2427,7 @@ CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsign
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_expand_name`](../net.lm2#L5888):**
+**Форма вызова [`ares_expand_name`](../net.lm2#L5887):**
 
 ```lm2
 net.dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
@@ -2435,7 +2435,7 @@ net.dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 **Реализация C:** [ares_expand_name.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_name.c&lang=ru#line-84)
 
-Источник: [ares.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-973) · [LMX adapter: net.lm2:5875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5875)
+Источник: [ares.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-973) · [LMX adapter: net.lm2:5874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5874)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2461,7 +2461,7 @@ CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsi
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_expand_string`](../net.lm2#L5906):**
+**Форма вызова [`ares_expand_string`](../net.lm2#L5905):**
 
 ```lm2
 net.dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
@@ -2469,7 +2469,7 @@ net.dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 **Реализация C:** [ares_expand_string.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_string.c&lang=ru#line-93)
 
-Источник: [ares.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-977) · [LMX adapter: net.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5893)
+Источник: [ares.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-977) · [LMX adapter: net.lm2:5892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5892)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2517,7 +2517,7 @@ CARES_EXTERN void ares_free_data ( void * dataptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_free_data`](../net.lm2#L7014):**
+**Форма вызова [`ares_free_data`](../net.lm2#L7013):**
 
 ```lm2
 net.dns\cares\ares_free_data(input_dataptr)
@@ -2525,7 +2525,7 @@ net.dns\cares\ares_free_data(input_dataptr)
 
 **Реализация C:** [ares_data.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=ru#line-46)
 
-Источник: [ares_data.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=ru#line-32) · [ares.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1149) · [LMX adapter: net.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7006)
+Источник: [ares_data.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=ru#line-32) · [ares.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1149) · [LMX adapter: net.lm2:7005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7005)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2545,7 +2545,7 @@ CARES_EXTERN void ares_free_hostent ( struct hostent * host )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_free_hostent`](../net.lm2#L7251):**
+**Форма вызова [`ares_free_hostent`](../net.lm2#L7250):**
 
 ```lm2
 net.dns\cares\ares_free_hostent(input_host)
@@ -2553,7 +2553,7 @@ net.dns\cares\ares_free_hostent(input_host)
 
 **Реализация C:** [ares_free_hostent.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_hostent.c&lang=ru#line-33)
 
-Источник: [ares.h:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1147) · [LMX adapter: net.lm2:7247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7247)
+Источник: [ares.h:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1147) · [LMX adapter: net.lm2:7246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7246)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2573,7 +2573,7 @@ CARES_EXTERN void ares_free_string ( void * str )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_free_string`](../net.lm2#L7022):**
+**Форма вызова [`ares_free_string`](../net.lm2#L7021):**
 
 ```lm2
 net.dns\cares\ares_free_string(input_str)
@@ -2581,7 +2581,7 @@ net.dns\cares\ares_free_string(input_str)
 
 **Реализация C:** [ares_free_string.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_string.c&lang=ru#line-30)
 
-Источник: [ares.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1145) · [LMX adapter: net.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7018)
+Источник: [ares.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1145) · [LMX adapter: net.lm2:7017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7017)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2601,7 +2601,7 @@ CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_freeaddrinfo`](../net.lm2#L7232):**
+**Форма вызова [`ares_freeaddrinfo`](../net.lm2#L7231):**
 
 ```lm2
 net.dns\cares\ares_freeaddrinfo(input_ai)
@@ -2609,7 +2609,7 @@ net.dns\cares\ares_freeaddrinfo(input_ai)
 
 **Реализация C:** [ares_freeaddrinfo.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_freeaddrinfo.c&lang=ru#line-57)
 
-Источник: [ares.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-556) · [LMX adapter: net.lm2:7228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7228)
+Источник: [ares.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-556) · [LMX adapter: net.lm2:7227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7227)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2656,7 +2656,7 @@ CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`ares_get_servers_csv`](../net.lm2#L7081):**
+**Форма вызова [`ares_get_servers_csv`](../net.lm2#L7080):**
 
 ```lm2
 net.dns\cares\ares_get_servers_csv(input_channel)
@@ -2664,7 +2664,7 @@ net.dns\cares\ares_get_servers_csv(input_channel)
 
 **Реализация C:** [ares_update_servers.c:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1358)
 
-Источник: [ares.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1189) · [LMX adapter: net.lm2:7076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7076)
+Источник: [ares.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1189) · [LMX adapter: net.lm2:7075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7075)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2714,7 +2714,7 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_getaddrinfo`](../net.lm2#L6132):**
+**Форма вызова [`ares_getaddrinfo`](../net.lm2#L6131):**
 
 ```lm2
 net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
@@ -2737,7 +2737,7 @@ Callback может выполниться сразу внутри вызова 
 
 **Реализация C:** [ares_getaddrinfo.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=ru#line-756)
 
-Источник: [ares.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-551) · [LMX adapter: net.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6117)
+Источник: [ares.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-551) · [LMX adapter: net.lm2:6116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6116)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2762,7 +2762,7 @@ CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * a
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_gethostbyaddr`](../net.lm2#L6179):**
+**Форма вызова [`ares_gethostbyaddr`](../net.lm2#L6178):**
 
 ```lm2
 net.dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
@@ -2770,7 +2770,7 @@ net.dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 
 **Реализация C:** [ares_gethostbyaddr.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyaddr.c&lang=ru#line-108)
 
-Источник: [ares.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-895) · [LMX adapter: net.lm2:6165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6165)
+Источник: [ares.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-895) · [LMX adapter: net.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6164)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2823,7 +2823,7 @@ CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_gethostbyname_file`](../net.lm2#L6148):**
+**Форма вызова [`ares_gethostbyname_file`](../net.lm2#L6147):**
 
 ```lm2
 net.dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
@@ -2831,7 +2831,7 @@ net.dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 
 **Реализация C:** [ares_gethostbyname.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=ru#line-329)
 
-Источник: [ares.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-891) · [LMX adapter: net.lm2:6137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6137)
+Источник: [ares.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-891) · [LMX adapter: net.lm2:6136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6136)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2856,7 +2856,7 @@ CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct soc
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_getnameinfo`](../net.lm2#L6296):**
+**Форма вызова [`ares_getnameinfo`](../net.lm2#L6295):**
 
 ```lm2
 net.dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
@@ -2864,7 +2864,7 @@ net.dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 
 **Реализация C:** [ares_getnameinfo.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getnameinfo.c&lang=ru#line-188)
 
-Источник: [ares.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-899) · [LMX adapter: net.lm2:6281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6281)
+Источник: [ares.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-899) · [LMX adapter: net.lm2:6280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6280)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2919,7 +2919,7 @@ CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * ds
 автор:
 Пол Викси, 1996.
 
-**Форма вызова [`ares_inet_ntop`](../net.lm2#L5978):**
+**Форма вызова [`ares_inet_ntop`](../net.lm2#L5977):**
 
 ```lm2
 net.dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
@@ -2940,7 +2940,7 @@ net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 
 **Реализация C:** [inet_ntop.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=ru#line-64)
 
-Источник: [inet_ntop.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=ru#line-56) · [ares.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1199) · [LMX adapter: net.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5965)
+Источник: [inet_ntop.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=ru#line-56) · [ares.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1199) · [LMX adapter: net.lm2:5964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5964)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2967,7 +2967,7 @@ CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
 **Результат:** 1 в случае успеха, 0, если src не является допустимым адресом для af (как это делает POSIX
 inet_pton()  для любого неразбираемого ввода), или -1 с errno, установленным в EAFNOSUPPORT, если af не поддерживается.
 
-**Форма вызова [`ares_inet_pton`](../net.lm2#L5960):**
+**Форма вызова [`ares_inet_pton`](../net.lm2#L5959):**
 
 ```lm2
 net.dns\cares\ares_inet_pton(input_af input_src input_dst)
@@ -2988,7 +2988,7 @@ net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
 
 **Реализация C:** [inet_net_pton.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-443)
 
-Источник: [inet_net_pton.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-429) · [ares.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1202) · [LMX adapter: net.lm2:5946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5946)
+Источник: [inet_net_pton.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-429) · [ares.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1202) · [LMX adapter: net.lm2:5945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5945)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3038,7 +3038,7 @@ CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_init_options`](../net.lm2#L6924):**
+**Форма вызова [`ares_init_options`](../net.lm2#L6923):**
 
 ```lm2
 net.dns\cares\ares_init_options(input_channelptr input_options input_optmask)
@@ -3046,7 +3046,7 @@ net.dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 
 **Реализация C:** [ares_init.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-256)
 
-Источник: [ares.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-498) · [LMX adapter: net.lm2:6914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6914)
+Источник: [ares.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-498) · [LMX adapter: net.lm2:6913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6913)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3066,7 +3066,7 @@ CARES_EXTERN int ares_library_android_initialized ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_library_android_initialized`](../net.lm2#L6989):**
+**Форма вызова [`ares_library_android_initialized`](../net.lm2#L6988):**
 
 ```lm2
 net.dns\cares\ares_library_android_initialized()
@@ -3074,7 +3074,7 @@ net.dns\cares\ares_library_android_initialized()
 
 **Реализация C:** [ares_android.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-234)
 
-Источник: [ares.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-483) · [LMX adapter: net.lm2:6984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6984)
+Источник: [ares.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-483) · [LMX adapter: net.lm2:6983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6983)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3092,7 +3092,7 @@ CARES_EXTERN void ares_library_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_library_cleanup`](../net.lm2#L7001):**
+**Форма вызова [`ares_library_cleanup`](../net.lm2#L7000):**
 
 ```lm2
 net.dns\cares\ares_library_cleanup()
@@ -3100,7 +3100,7 @@ net.dns\cares\ares_library_cleanup()
 
 **Реализация C:** [ares_library_init.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-158)
 
-Источник: [ares.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-491) · [LMX adapter: net.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6997)
+Источник: [ares.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-491) · [LMX adapter: net.lm2:6996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6996)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3122,7 +3122,7 @@ CARES_EXTERN int ares_library_init ( int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_library_init`](../net.lm2#L5800):**
+**Форма вызова [`ares_library_init`](../net.lm2#L5799):**
 
 ```lm2
 net.dns\cares\ares_library_init(input_flags)
@@ -3141,7 +3141,7 @@ int: observed := net.dns\cares\ares_library_init(flags), matches := observed = e
 
 **Реализация C:** [ares_library_init.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-128)
 
-Источник: [ares.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-473) · [LMX adapter: net.lm2:5795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5795)
+Источник: [ares.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-473) · [LMX adapter: net.lm2:5794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5794)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3158,27 +3158,27 @@ include: "../bindings/extensions/network_extra_cares.lm2"
 MoreSystemsCaresDnsPacket:
     return: int
     run:
-        Standard\assert(net.dns\cares\ares_library_init(CaresNative.ARES_LIB_INIT_ALL()) = CaresNative.ARES_SUCCESS())
+        standard.assert(net.dns\cares\ares_library_init(network_extra_cares.ARES_LIB_INIT_ALL()) = network_extra_cares.ARES_SUCCESS())
         @net.dns\cares\ares_dns_record_t:
             query := 0
             parsed := 0
-        Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative.ARES_FLAG_RD() CaresNative.ARES_OPCODE_QUERY() CaresNative.ARES_RCODE_NOERROR()) = CaresNative.ARES_SUCCESS())
-        Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative.ARES_REC_TYPE_A() CaresNative.ARES_CLASS_IN()) = CaresNative.ARES_SUCCESS())
+        standard.assert(net.dns\cares\ares_dns_record_create(@query 0x1234 network_extra_cares.ARES_FLAG_RD() network_extra_cares.ARES_OPCODE_QUERY() network_extra_cares.ARES_RCODE_NOERROR()) = network_extra_cares.ARES_SUCCESS())
+        standard.assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" network_extra_cares.ARES_REC_TYPE_A() network_extra_cares.ARES_CLASS_IN()) = network_extra_cares.ARES_SUCCESS())
         wire :@uchar 0
         size :size_t 0
-        Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative.ARES_SUCCESS() && size > 12)
-        Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative.ARES_SUCCESS())
-        Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+        standard.assert(net.dns\cares\ares_dns_write(query @wire @size) = network_extra_cares.ARES_SUCCESS() && size > 12)
+        standard.assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = network_extra_cares.ARES_SUCCESS())
+        standard.assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
         name :@char 0
         type :net.dns\cares\ares_dns_rec_type_t
         category :net.dns\cares\ares_dns_class_t
-        Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative.ARES_SUCCESS())
-        Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative.ARES_REC_TYPE_A() && category = CaresNative.ARES_CLASS_IN())
+        standard.assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = network_extra_cares.ARES_SUCCESS())
+        standard.assert(standard.strcmp(name "sensor.local") = 0 && type = network_extra_cares.ARES_REC_TYPE_A() && category = network_extra_cares.ARES_CLASS_IN())
         net.dns\cares\ares_dns_record_destroy(parsed)
         net.dns\cares\ares_free_string(wire)
         net.dns\cares\ares_dns_record_destroy(query)
         net.dns\cares\ares_library_cleanup()
-        Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
+        standard.puts("DNS: sensor.local A IN, ID = 0x1234")
         return: 0
 ```
 
@@ -3204,7 +3204,7 @@ CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_library_init_android`](../net.lm2#L5810):**
+**Форма вызова [`ares_library_init_android`](../net.lm2#L5809):**
 
 ```lm2
 net.dns\cares\ares_library_init_android(input_connectivity_manager)
@@ -3212,7 +3212,7 @@ net.dns\cares\ares_library_init_android(input_connectivity_manager)
 
 **Реализация C:** [ares_android.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-107)
 
-Источник: [ares.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-482) · [LMX adapter: net.lm2:5805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5805)
+Источник: [ares.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-482) · [LMX adapter: net.lm2:5804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5804)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3232,7 +3232,7 @@ CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_library_init_jvm`](../net.lm2#L7031):**
+**Форма вызова [`ares_library_init_jvm`](../net.lm2#L7030):**
 
 ```lm2
 net.dns\cares\ares_library_init_jvm(input_jvm)
@@ -3240,7 +3240,7 @@ net.dns\cares\ares_library_init_jvm(input_jvm)
 
 **Реализация C:** [ares_android.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-102)
 
-Источник: [ares.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-481) · [LMX adapter: net.lm2:7027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7027)
+Источник: [ares.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-481) · [LMX adapter: net.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7026)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3265,7 +3265,7 @@ CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_library_init_mem`](../net.lm2#L5941):**
+**Форма вызова [`ares_library_init_mem`](../net.lm2#L5940):**
 
 ```lm2
 net.dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
@@ -3273,7 +3273,7 @@ net.dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 
 **Реализация C:** [ares_library_init.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-142)
 
-Источник: [ares.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-475) · [LMX adapter: net.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5930)
+Источник: [ares.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-475) · [LMX adapter: net.lm2:5929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5929)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3293,7 +3293,7 @@ CARES_EXTERN int ares_library_initialized ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_library_initialized`](../net.lm2#L6994):**
+**Форма вызова [`ares_library_initialized`](../net.lm2#L6993):**
 
 ```lm2
 net.dns\cares\ares_library_initialized()
@@ -3301,7 +3301,7 @@ net.dns\cares\ares_library_initialized()
 
 **Реализация C:** [ares_library_init.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-179)
 
-Источник: [ares.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-489) · [LMX adapter: net.lm2:6984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6984)
+Источник: [ares.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-489) · [LMX adapter: net.lm2:6983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6983)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3702,7 +3702,7 @@ CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t rea
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_process_fd`](../net.lm2#L6046):**
+**Форма вызова [`ares_process_fd`](../net.lm2#L6045):**
 
 ```lm2
 net.dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
@@ -3710,7 +3710,7 @@ net.dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 
 **Реализация C:** [ares_process.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-342)
 
-Источник: [ares.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-961) · [LMX adapter: net.lm2:6039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6039)
+Источник: [ares.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-961) · [LMX adapter: net.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6038)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3737,7 +3737,7 @@ CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const a
 
 **Результат:** ARES_ENOMEM при нехватке memory, ARES_EFORMERR при неправильном использовании, в противном случае ARES_SUCCESS
 
-**Форма вызова [`ares_process_fds`](../net.lm2#L6257):**
+**Форма вызова [`ares_process_fds`](../net.lm2#L6256):**
 
 ```lm2
 net.dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
@@ -3745,7 +3745,7 @@ net.dns\cares\ares_process_fds(input_channel input_events input_nevents input_fl
 
 **Реализация C:** [ares_process.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-326)
 
-Источник: [ares.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-943) · [LMX adapter: net.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6240) · [ares.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-957) · [LMX adapter: net.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6240)
+Источник: [ares.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-943) · [LMX adapter: net.lm2:6239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6239) · [ares.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-957) · [LMX adapter: net.lm2:6239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6239)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3765,7 +3765,7 @@ CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_process_pending_write`](../net.lm2#L7061):**
+**Форма вызова [`ares_process_pending_write`](../net.lm2#L7060):**
 
 ```lm2
 net.dns\cares\ares_process_pending_write(input_channel)
@@ -3773,7 +3773,7 @@ net.dns\cares\ares_process_pending_write(input_channel)
 
 **Реализация C:** [ares_process.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-483)
 
-Источник: [ares.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-546) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7045)
+Источник: [ares.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-546) · [LMX adapter: net.lm2:7044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7044)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3832,7 +3832,7 @@ CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const 
 
 **Результат:** Один из status code c-ares.
 
-**Форма вызова [`ares_query_dnsrec`](../net.lm2#L6112):**
+**Форма вызова [`ares_query_dnsrec`](../net.lm2#L6111):**
 
 ```lm2
 net.dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
@@ -3840,7 +3840,7 @@ net.dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 
 **Реализация C:** [ares_query.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=ru#line-115)
 
-Источник: [ares.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-848) · [LMX adapter: net.lm2:6092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6092) · [ares.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-860) · [LMX adapter: net.lm2:6092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6092)
+Источник: [ares.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-848) · [LMX adapter: net.lm2:6091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6091) · [ares.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-860) · [LMX adapter: net.lm2:6091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6091)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3864,7 +3864,7 @@ CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 
 **Результат:** Количество активных запросов к серверам
 
-**Форма вызова [`ares_queue_active_queries`](../net.lm2#L7093):**
+**Форма вызова [`ares_queue_active_queries`](../net.lm2#L7092):**
 
 ```lm2
 net.dns\cares\ares_queue_active_queries(input_channel)
@@ -3872,7 +3872,7 @@ net.dns\cares\ares_queue_active_queries(input_channel)
 
 **Реализация C:** [ares_send.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=ru#line-356)
 
-Источник: [ares.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1224) · [LMX adapter: net.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7085) · [ares.h:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1231) · [LMX adapter: net.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7085)
+Источник: [ares.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1224) · [LMX adapter: net.lm2:7084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7084) · [ares.h:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1231) · [LMX adapter: net.lm2:7084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7084)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3897,7 +3897,7 @@ CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , in
 
 **Результат:** ARES_ENOTIMP, если не реализована поддержка потоков, ARES_ETIMEOUT, если истекает запрошенный timeout, ARES_SUCCESS, когда queue пуста.
 
-**Форма вызова [`ares_queue_wait_empty`](../net.lm2#L6194):**
+**Форма вызова [`ares_queue_wait_empty`](../net.lm2#L6193):**
 
 ```lm2
 net.dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
@@ -3912,7 +3912,7 @@ net.dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 
 **Реализация C:** [ares_threads.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-551)
 
-Источник: [ares_threads.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-550) · [ares.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1211) · [LMX adapter: net.lm2:6184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6184) · [ares.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1220) · [LMX adapter: net.lm2:6184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6184)
+Источник: [ares_threads.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-550) · [ares.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1211) · [LMX adapter: net.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6183) · [ares.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1220) · [LMX adapter: net.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6183)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3934,7 +3934,7 @@ CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
 
 **Нативный результат:** `ares_status_t`.
 
-**Форма вызова [`ares_reinit`](../net.lm2#L7041):**
+**Форма вызова [`ares_reinit`](../net.lm2#L7040):**
 
 ```lm2
 net.dns\cares\ares_reinit(input_channel)
@@ -3942,7 +3942,7 @@ net.dns\cares\ares_reinit(input_channel)
 
 **Реализация C:** [ares_init.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-425)
 
-Источник: [ares.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-509) · [LMX adapter: net.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7036)
+Источник: [ares.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-509) · [LMX adapter: net.lm2:7035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7035)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -3966,7 +3966,7 @@ CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct are
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_save_options`](../net.lm2#L6633):**
+**Форма вызова [`ares_save_options`](../net.lm2#L6632):**
 
 ```lm2
 net.dns\cares\ares_save_options(input_channel input_options input_optmask)
@@ -3974,7 +3974,7 @@ net.dns\cares\ares_save_options(input_channel input_options input_optmask)
 
 **Реализация C:** [ares_options.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=ru#line-249)
 
-Источник: [ares.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-502) · [LMX adapter: net.lm2:6623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6623)
+Источник: [ares.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-502) · [LMX adapter: net.lm2:6622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6622)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4032,7 +4032,7 @@ CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const
 
 **Результат:** Один из status code c-ares.  Во всех случаях, за исключением ARES_EFORMERR из-за неправильного использования, этот error code также будет отправлен в предоставленный callback.
 
-**Форма вызова [`ares_search_dnsrec`](../net.lm2#L6235):**
+**Форма вызова [`ares_search_dnsrec`](../net.lm2#L6234):**
 
 ```lm2
 net.dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
@@ -4047,7 +4047,7 @@ net.dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input
 
 **Реализация C:** [ares_search.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=ru#line-478)
 
-Источник: [ares_search.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=ru#line-477) · [ares.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-871) · [LMX adapter: net.lm2:6220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6220) · [ares.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-882) · [LMX adapter: net.lm2:6220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6220)
+Источник: [ares_search.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=ru#line-477) · [ares.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-871) · [LMX adapter: net.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6219) · [ares.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-882) · [LMX adapter: net.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6219)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4103,7 +4103,7 @@ CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const a
 
 **Результат:** Один из status code c-ares.
 
-**Форма вызова [`ares_send_dnsrec`](../net.lm2#L6215):**
+**Форма вызова [`ares_send_dnsrec`](../net.lm2#L6214):**
 
 ```lm2
 net.dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
@@ -4111,7 +4111,7 @@ net.dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 
 **Реализация C:** [ares_send.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=ru#line-293)
 
-Источник: [ares.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-828) · [LMX adapter: net.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6199) · [ares.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-839) · [LMX adapter: net.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6199)
+Источник: [ares.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-828) · [LMX adapter: net.lm2:6198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6198) · [ares.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-839) · [LMX adapter: net.lm2:6198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4134,7 +4134,7 @@ CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * l
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_local_dev`](../net.lm2#L6058):**
+**Форма вызова [`ares_set_local_dev`](../net.lm2#L6057):**
 
 ```lm2
 net.dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
@@ -4142,7 +4142,7 @@ net.dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 
 **Реализация C:** [ares_init.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-596)
 
-Источник: [ares_init.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-595) · [ares.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-526) · [LMX adapter: net.lm2:6051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6051) · [ares.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-527) · [LMX adapter: net.lm2:6051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6051)
+Источник: [ares_init.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-595) · [ares.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-526) · [LMX adapter: net.lm2:6050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6050) · [ares.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-527) · [LMX adapter: net.lm2:6050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6050)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4165,7 +4165,7 @@ CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int l
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_local_ip4`](../net.lm2#L6309):**
+**Форма вызова [`ares_set_local_ip4`](../net.lm2#L6308):**
 
 ```lm2
 net.dns\cares\ares_set_local_ip4(input_channel input_local_ip)
@@ -4173,7 +4173,7 @@ net.dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 
 **Реализация C:** [ares_init.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-574)
 
-Источник: [ares.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-515) · [LMX adapter: net.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6301) · [ares.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-519) · [LMX adapter: net.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6301)
+Источник: [ares.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-515) · [LMX adapter: net.lm2:6300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6300) · [ares.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-519) · [LMX adapter: net.lm2:6300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6300)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4196,7 +4196,7 @@ CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_local_ip6`](../net.lm2#L6160):**
+**Форма вызова [`ares_set_local_ip6`](../net.lm2#L6159):**
 
 ```lm2
 net.dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
@@ -4204,7 +4204,7 @@ net.dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 
 **Реализация C:** [ares_init.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-585)
 
-Источник: [ares_init.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-584) · [ares.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-522) · [LMX adapter: net.lm2:6153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6153) · [ares.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-523) · [LMX adapter: net.lm2:6153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6153)
+Источник: [ares_init.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-584) · [ares.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-522) · [LMX adapter: net.lm2:6152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6152) · [ares.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-523) · [LMX adapter: net.lm2:6152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6152)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4226,7 +4226,7 @@ CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_pending_write_cb`](../net.lm2#L5992):**
+**Форма вызова [`ares_set_pending_write_cb`](../net.lm2#L5991):**
 
 ```lm2
 net.dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
@@ -4234,7 +4234,7 @@ net.dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 
 **Реализация C:** [ares_socket.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-445)
 
-Источник: [ares.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-542) · [LMX adapter: net.lm2:5983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5983)
+Источник: [ares.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-542) · [LMX adapter: net.lm2:5982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5982)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4256,7 +4256,7 @@ CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ar
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_server_state_callback`](../net.lm2#L6006):**
+**Форма вызова [`ares_set_server_state_callback`](../net.lm2#L6005):**
 
 ```lm2
 net.dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
@@ -4264,7 +4264,7 @@ net.dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 
 **Реализация C:** [ares_update_servers.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1398)
 
-Источник: [ares.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-538) · [LMX adapter: net.lm2:5997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5997)
+Источник: [ares.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-538) · [LMX adapter: net.lm2:5996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5996)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4314,7 +4314,7 @@ CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_set_servers_csv`](../net.lm2#L6070):**
+**Форма вызова [`ares_set_servers_csv`](../net.lm2#L6069):**
 
 ```lm2
 net.dns\cares\ares_set_servers_csv(input_channel input_servers)
@@ -4342,7 +4342,7 @@ int:
 
 **Реализация C:** [ares_update_servers.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1348)
 
-Источник: [ares_update_servers.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1347) · [ares.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1184) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6062) · [ares.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1185) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6062)
+Источник: [ares_update_servers.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1347) · [ares.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1184) · [LMX adapter: net.lm2:6061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6061) · [ares.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1185) · [LMX adapter: net.lm2:6061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6061)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4390,7 +4390,7 @@ CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_set_servers_ports_csv`](../net.lm2#L6076):**
+**Форма вызова [`ares_set_servers_ports_csv`](../net.lm2#L6075):**
 
 ```lm2
 net.dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
@@ -4398,7 +4398,7 @@ net.dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 
 **Реализация C:** [ares_update_servers.c:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1353)
 
-Источник: [ares.h:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1187) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6062)
+Источник: [ares.h:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1187) · [LMX adapter: net.lm2:6061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6061)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4420,7 +4420,7 @@ CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_soc
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_socket_callback`](../net.lm2#L6034):**
+**Форма вызова [`ares_set_socket_callback`](../net.lm2#L6033):**
 
 ```lm2
 net.dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
@@ -4428,7 +4428,7 @@ net.dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 
 **Реализация C:** [ares_socket.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-424)
 
-Источник: [ares.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-530) · [LMX adapter: net.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6025)
+Источник: [ares.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-530) · [LMX adapter: net.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6024)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4450,7 +4450,7 @@ CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ares_set_socket_configure_callback`](../net.lm2#L6020):**
+**Форма вызова [`ares_set_socket_configure_callback`](../net.lm2#L6019):**
 
 ```lm2
 net.dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
@@ -4458,7 +4458,7 @@ net.dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 
 **Реализация C:** [ares_socket.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-434)
 
-Источник: [ares.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-534) · [LMX adapter: net.lm2:6011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6011)
+Источник: [ares.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-534) · [LMX adapter: net.lm2:6010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6010)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4510,7 +4510,7 @@ CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * chann
 
 **Результат:** ARES_SUCCESS в случае успеха или другой error code, например ARES_EFORMERR, в случае неправильного использования.
 
-**Форма вызова [`ares_set_socket_functions_ex`](../net.lm2#L6276):**
+**Форма вызова [`ares_set_socket_functions_ex`](../net.lm2#L6275):**
 
 ```lm2
 net.dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
@@ -4518,7 +4518,7 @@ net.dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 
 **Реализация C:** [ares_set_socket_functions.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=ru#line-89)
 
-Источник: [ares.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-805) · [LMX adapter: net.lm2:6262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6262) · [ares.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-819) · [LMX adapter: net.lm2:6262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6262)
+Источник: [ares.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-805) · [LMX adapter: net.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6261) · [ares.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-819) · [LMX adapter: net.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6261)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4541,7 +4541,7 @@ CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sor
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ares_set_sortlist`](../net.lm2#L6087):**
+**Форма вызова [`ares_set_sortlist`](../net.lm2#L6086):**
 
 ```lm2
 net.dns\cares\ares_set_sortlist(input_channel input_sortstr)
@@ -4549,7 +4549,7 @@ net.dns\cares\ares_set_sortlist(input_channel input_sortstr)
 
 **Реализация C:** [ares_init.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-609)
 
-Источник: [ares.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-548) · [LMX adapter: net.lm2:6080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6080)
+Источник: [ares.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-548) · [LMX adapter: net.lm2:6079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6079)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4571,7 +4571,7 @@ CARES_EXTERN const char * ares_strerror ( int code )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ares_strerror`](../net.lm2#L5791):**
+**Форма вызова [`ares_strerror`](../net.lm2#L5790):**
 
 ```lm2
 net.dns\cares\ares_strerror(input_code)
@@ -4579,7 +4579,7 @@ net.dns\cares\ares_strerror(input_code)
 
 **Реализация C:** [ares_strerror.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_strerror.c&lang=ru#line-30)
 
-Источник: [ares.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1151) · [LMX adapter: net.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5786)
+Источник: [ares.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1151) · [LMX adapter: net.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5785)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4601,7 +4601,7 @@ CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 
 **Результат:** ARES_TRUE, если он создан с потокобезопасностью, ARES_FALSE, если нет.
 
-**Форма вызова [`ares_threadsafety`](../net.lm2#L6981):**
+**Форма вызова [`ares_threadsafety`](../net.lm2#L6980):**
 
 ```lm2
 net.dns\cares\ares_threadsafety()
@@ -4623,7 +4623,7 @@ ReadAresThreadsafety:
 
 **Реализация C — варианты исходников:** [ares_threads.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-415) · [ares_threads.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-497)
 
-Источник: [ares.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1204) · [LMX adapter: net.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6974) · [ares.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1208) · [LMX adapter: net.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6974)
+Источник: [ares.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1204) · [LMX adapter: net.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6973) · [ares.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-1208) · [LMX adapter: net.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6973)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4647,7 +4647,7 @@ CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , st
 
 **Нативный результат:** `struct timeval *`.
 
-**Форма вызова [`ares_timeout`](../net.lm2#L6646):**
+**Форма вызова [`ares_timeout`](../net.lm2#L6645):**
 
 ```lm2
 net.dns\cares\ares_timeout(input_channel input_maxtv input_tv)
@@ -4655,7 +4655,7 @@ net.dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 
 **Реализация C:** [ares_timeout.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_timeout.c&lang=ru#line-146)
 
-Источник: [ares.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-914) · [LMX adapter: net.lm2:6638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6638)
+Источник: [ares.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-914) · [LMX adapter: net.lm2:6637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6637)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -4677,7 +4677,7 @@ CARES_EXTERN const char * ares_version ( int * version )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ares_version`](../net.lm2#L7223):**
+**Форма вызова [`ares_version`](../net.lm2#L7222):**
 
 ```lm2
 net.dns\cares\ares_version(input_version)
@@ -4697,6 +4697,6 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [ares_version.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_version.c&lang=ru#line-29)
 
-Источник: [ares.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-493) · [LMX adapter: net.lm2:7218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7218)
+Источник: [ares.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-493) · [LMX adapter: net.lm2:7217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7217)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)

@@ -122,7 +122,10 @@ def prepared_outputs(root):
             inputs[name] = paths[name].read_bytes()
             if previous_files.get(name) != digest(inputs[name]):
                 raise ValueError("Native adapter differs from its recorded hash: " + name)
-            locations[name] = source_locations(inputs[name].decode("utf-8"))
+            # The help reader also accepts retained indexes with paths
+            # relative to the file. A physical line number is never shifted.
+            prefix = name if location["body_path"].startswith(Path(name).stem + "\\") else None
+            locations[name] = source_locations(inputs[name].decode("utf-8"), prefix)
         if locations[name].get(location["body_path"]) != location["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
     typed_inputs = {}

@@ -29,11 +29,11 @@ ZstdReuseContext:
             if: archive.isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
-            if: Standard\memcmp(@restored[0] message messageSize) != 0
+            if: standard.memcmp(@restored[0] message messageSize) != 0
                 failed := 1
                 break
             i += 1
         if: archive.isError(archive.freeCCtx(context)) != 0 || failed != 0
             return: 1
-        Standard\puts("zstd-reuse-context: ok")
+        standard.puts("zstd-reuse-context: ok")
         return: 0

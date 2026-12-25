@@ -411,10 +411,10 @@ The excerpt initializes mp_int, a big-integer object, and allocates a buffer for
 ```lmx
 value :number.bigint\libtommath\mp_int
 text :[32]char
-Standard\assert(number.bigint\init(@value) = LibTomMathNative.okay())
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+standard.assert(number.bigint\init(@value) = base_libtommath.okay())
+standard.assert(number.bigint\op_2expt(@value 100) = base_libtommath.okay())
+standard.assert(number.bigint\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())
+standard.assert(standard.strcmp(@text[0] "1267650600228229401496703205376") = 0)
 ```
 
 The result is 1267650600228229401496703205376: 31 digits followed by a separate zero byte terminating the string.
@@ -447,11 +447,11 @@ With [rational numbers](../read.html?doc=html/operators/number-bigint.en.md&lang
 a, b and sum are exact-fraction objects created with mp_rat_alloc. The text buffer has 32 bytes.
 
 ```lmx
-Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+standard.assert(number.bigint\mp_rat_set_value(a 1 6) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_set_value(b 1 3) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_add(a b sum) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = numeric_extra_imath.okay())
+standard.assert(standard.strcmp(@text[0] "1/2") = 0)
 ```
 
 The sum is reduced to 1/2. Exactness comes from the integer pair rather than a chosen number of decimal places.
@@ -486,9 +486,9 @@ Exact integer storage is also used inside [public-key APIs, operations with publ
 value is initialized; text holds 32 bytes and receives a separate textual representation.
 
 ```lmx
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+standard.assert(number.bigint\op_2expt(@value 100) = base_libtommath.okay())
+standard.assert(number.bigint\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())
+standard.assert(standard.strcmp(@text[0] "1267650600228229401496703205376") = 0)
 number.bigint\clear(@value)
 ```
 

@@ -91,8 +91,8 @@ Check gamma at an integer and a fractional input; double can represent an approx
 double:
     orders := math.gamma(6.0)
     half := math.gamma(0.5)
-Standard\assert(orders = 120.0)
-Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
+standard.assert(orders = 120.0)
+standard.assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
 For a positive integer argument `Γ(n) = (n − 1)!`. So `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. That shift by one is easy to miss.
@@ -127,8 +127,8 @@ First ndtri finds the quantile of the standard normal distribution, with mean ze
 double:
     z := math.ndtri(0.95)
     cutoff := 100.0 + 15.0 * z
-Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
-Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
+standard.assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+standard.assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
 ```
 
 ndtr returns the probability at the computed z. Both checks concern the selected normal model.
@@ -160,10 +160,10 @@ J₀ describes radial dependence in several oscillation models; node stores a kn
 
 ```lmx
 node :double 2.4048255576957728
-Standard\assert(math.j0(0.0) = 1.0)
-Standard\assert(math.fabs(math.j0(node)) < 1e-12)
-Standard\assert(math.j0(2.0) > 0.0)
-Standard\assert(math.j0(3.0) < 0.0)
+standard.assert(math.j0(0.0) = 1.0)
+standard.assert(math.fabs(math.j0(node)) < 1e-12)
+standard.assert(math.j0(2.0) > 0.0)
+standard.assert(math.j0(3.0) < 0.0)
 ```
 
 The value is nearly zero at node, positive at two and negative at three. This connects the numerical check to the curve’s behaviour.

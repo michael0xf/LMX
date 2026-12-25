@@ -10,7 +10,7 @@ Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104977) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104976) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-read"></a>
 ## Streaming input
@@ -25,11 +25,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `encoding`, `options`, `URL`, `URI`, `filename`, `fd`, `buffer`, `size` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `ioread`, `ioclose`, `ioctx` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document.xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117620)
+- [`document.xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117619)
 
   Deallocate all the resources associated to the reader
 
-  **Call shape [`xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117620):**
+  **Call shape [`xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117619):**
 
   ```lm2
   document.xml\libxml2\xmlFreeTextReader(input_reader)
@@ -37,7 +37,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2125)
 
-  Source: [xmlreader.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2119) · [xmlreader.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-129) · [LMX adapter: document.lm2:117615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117615)
+  Source: [xmlreader.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2119) · [xmlreader.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-129) · [LMX adapter: document.lm2:117614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e7410fff910c914).
 
@@ -45,13 +45,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111933)
+- [`document.xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111932)
 
   Constructors & Destructor
 
   **Result:** the new xmlTextReader or NULL in case of error
 
-  **Call shape [`xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111933):**
+  **Call shape [`xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111932):**
 
   ```lm2
   document.xml\libxml2\xmlNewTextReader(input_input input_URI)
@@ -66,7 +66,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1986)
 
-  Source: [xmlreader.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1978) · [xmlreader.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-119) · [LMX adapter: document.lm2:111924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111924)
+  Source: [xmlreader.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1978) · [xmlreader.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-119) · [LMX adapter: document.lm2:111923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88a339aa081b6267).
 
@@ -74,13 +74,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105388)
+- [`document.xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105387)
 
   Create an xmlTextReader structure fed with the resource at `URI`
 
   **Result:** the new xmlTextReader or NULL in case of error
 
-  **Call shape [`xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105388):**
+  **Call shape [`xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105387):**
 
   ```lm2
   document.xml\libxml2\xmlNewTextReaderFilename(input_URI)
@@ -100,7 +100,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2084)
 
-  Source: [xmlreader.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2077) · [xmlreader.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-126) · [LMX adapter: document.lm2:105381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105381)
+  Source: [xmlreader.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2077) · [xmlreader.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-126) · [LMX adapter: document.lm2:105380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d6b3f3e2af6285fa).
 
@@ -108,13 +108,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107424)
+- [`document.xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107423)
 
   Create an xmltextReader for an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107424):**
+  **Call shape [`xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107423):**
 
   ```lm2
   document.xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
@@ -122,7 +122,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4995)
 
-  Source: [xmlreader.c:4984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4984) · [xmlreader.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-342) · [LMX adapter: document.lm2:107411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107411)
+  Source: [xmlreader.c:4984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4984) · [xmlreader.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-342) · [LMX adapter: document.lm2:107410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1edad4c3f53f728).
 
@@ -130,13 +130,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106546)
+- [`document.xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106545)
 
   Create an xmltextReader for an XML from a file descriptor. The parsing flags `options` are a combination of xmlParserOption. NOTE that the file descriptor will not be closed when the reader is closed or reset.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106546):**
+  **Call shape [`xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106545):**
 
   ```lm2
   document.xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
@@ -144,7 +144,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5080)
 
-  Source: [xmlreader.c:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5067) · [xmlreader.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-357) · [LMX adapter: document.lm2:106533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106533)
+  Source: [xmlreader.c:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5067) · [xmlreader.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-357) · [LMX adapter: document.lm2:106532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef941b6db6acb054).
 
@@ -152,13 +152,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105927)
+- [`document.xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105926)
 
   parse an XML file from the filesystem or the network. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105927):**
+  **Call shape [`xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105926):**
 
   ```lm2
   document.xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
@@ -166,7 +166,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5018)
 
-  Source: [xmlreader.c:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5008) · [xmlreader.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-347) · [LMX adapter: document.lm2:105916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105916)
+  Source: [xmlreader.c:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5008) · [xmlreader.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-347) · [LMX adapter: document.lm2:105915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1ed63a5227a508fd).
 
@@ -174,13 +174,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114208)
+- [`document.xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114207)
 
   Create an xmltextReader for an XML document from I/O functions and source. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114208):**
+  **Call shape [`xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114207):**
 
   ```lm2
   document.xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -188,7 +188,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5132)
 
-  Source: [xmlreader.c:5119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5119) · [xmlreader.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-362) · [LMX adapter: document.lm2:114191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114191)
+  Source: [xmlreader.c:5119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5119) · [xmlreader.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-362) · [LMX adapter: document.lm2:114190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1eba95c338a30ff7).
 
@@ -196,13 +196,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106175)
+- [`document.xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106174)
 
   Create an xmltextReader for an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption.
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106175):**
+  **Call shape [`xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106174):**
 
   ```lm2
   document.xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
@@ -210,7 +210,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5044)
 
-  Source: [xmlreader.c:5032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5032) · [xmlreader.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-351) · [LMX adapter: document.lm2:106160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106160)
+  Source: [xmlreader.c:5032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5032) · [xmlreader.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-351) · [LMX adapter: document.lm2:106159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f54055b488bfc773).
 
@@ -218,13 +218,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112754)
+- [`document.xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112753)
 
   Setup an xmltextReader to parse an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112754):**
+  **Call shape [`xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112753):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
@@ -232,7 +232,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5217)
 
-  Source: [xmlreader.c:5204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5204) · [xmlreader.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-373) · [LMX adapter: document.lm2:112739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112739)
+  Source: [xmlreader.c:5204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5204) · [xmlreader.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-373) · [LMX adapter: document.lm2:112738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91b908f5d7c1c85b).
 
@@ -240,13 +240,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112663)
+- [`document.xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112662)
 
   Setup an xmltextReader to parse an XML from a file descriptor. NOTE that the file descriptor will not be closed when the reader is closed or reset. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112663):**
+  **Call shape [`xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112662):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
@@ -254,7 +254,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5335)
 
-  Source: [xmlreader.c:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5320) · [xmlreader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-391) · [LMX adapter: document.lm2:112647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112647)
+  Source: [xmlreader.c:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5320) · [xmlreader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-391) · [LMX adapter: document.lm2:112646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0201093a53c5f44).
 
@@ -262,13 +262,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112578)
+- [`document.xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112577)
 
   parse an XML file from the filesystem or the network. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112578):**
+  **Call shape [`xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112577):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
@@ -276,7 +276,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5245)
 
-  Source: [xmlreader.c:5233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5233) · [xmlreader.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-379) · [LMX adapter: document.lm2:112565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112565)
+  Source: [xmlreader.c:5233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5233) · [xmlreader.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-379) · [LMX adapter: document.lm2:112564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_49410affdd6818b8).
 
@@ -284,13 +284,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112950)
+- [`document.xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112949)
 
   Setup an xmltextReader to parse an XML document from I/O functions and source. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112950):**
+  **Call shape [`xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112949):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -298,7 +298,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5383)
 
-  Source: [xmlreader.c:5367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5367) · [xmlreader.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-397) · [LMX adapter: document.lm2:112931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112931)
+  Source: [xmlreader.c:5367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5367) · [xmlreader.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-397) · [LMX adapter: document.lm2:112930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112930)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3fe82867db76ea13).
 
@@ -306,13 +306,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112600)
+- [`document.xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112599)
 
   Setup an xmltextReader to parse an XML in-memory document. The parsing flags `options` are a combination of xmlParserOption. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112600):**
+  **Call shape [`xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112599):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
@@ -320,7 +320,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5302)
 
-  Source: [xmlreader.c:5288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5288) · [xmlreader.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-384) · [LMX adapter: document.lm2:112583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112583)
+  Source: [xmlreader.c:5288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5288) · [xmlreader.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-384) · [LMX adapter: document.lm2:112582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d846a84176ef24a7).
 
@@ -328,13 +328,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112815)
+- [`document.xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112814)
 
   Setup an xmltextReader to parse a preparsed XML document. This reuses the existing `reader` xmlTextReader.
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112815):**
+  **Call shape [`xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112814):**
 
   ```lm2
   document.xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
@@ -342,7 +342,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:5171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5171)
 
-  Source: [xmlreader.c:5162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5162) · [xmlreader.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-370) · [LMX adapter: document.lm2:112806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112806)
+  Source: [xmlreader.c:5162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5162) · [xmlreader.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-370) · [LMX adapter: document.lm2:112805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_323eac7b082151e2).
 
@@ -350,13 +350,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115879)
+- [`document.xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115878)
 
   New more complete APIs for simpler creation and reuse of readers
 
   **Result:** the new reader or NULL in case of error.
 
-  **Call shape [`xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115879):**
+  **Call shape [`xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115878):**
 
   ```lm2
   document.xml\libxml2\xmlReaderWalker(input_doc)
@@ -371,7 +371,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4958)
 
-  Source: [xmlreader.c:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4951) · [xmlreader.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-336) · [LMX adapter: document.lm2:115872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115872)
+  Source: [xmlreader.c:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4951) · [xmlreader.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-336) · [LMX adapter: document.lm2:115871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e38bf0039b1bebb).
 
@@ -379,13 +379,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117237)
+- [`document.xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117236)
 
   Methods of the XmlTextReader
 
   **Result:** 0 or -1 in case of error
 
-  **Call shape [`xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117237):**
+  **Call shape [`xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117236):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderClose(input_reader)
@@ -401,7 +401,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2201)
 
-  Source: [xmlreader.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2193) · [xmlreader.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-221) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2193) · [xmlreader.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-221) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5b4c7399e71b84c8).
 
@@ -409,13 +409,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112834)
+- [`document.xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112833)
 
   Setup an XML reader with new options
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112834):**
+  **Call shape [`xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112833):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
@@ -423,7 +423,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4714)
 
-  Source: [xmlreader.c:4702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4702) · [xmlreader.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-132) · [LMX adapter: document.lm2:112820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112820)
+  Source: [xmlreader.c:4702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4702) · [xmlreader.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-132) · [LMX adapter: document.lm2:112819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25f6c03cc375be73).
 
@@ -438,14 +438,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `reader` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `no`, `localName`, `namespaceURI`, `prefix` | An attribute name/number to which the reader moves. LocalName with namespaceURI selects a namespace-qualified name. |
 
-- [`document.xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117591)
+- [`document.xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117590)
 
   Reads the contents of the current node and the full subtree. It then makes the subtree available until the next #xmlTextReaderRead call
 
   **Result:** a node pointer valid until the next #xmlTextReaderRead call
   or NULL in case of error.
 
-  **Call shape [`xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117591):**
+  **Call shape [`xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117590):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderExpand(input_reader)
@@ -453,7 +453,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1572)
 
-  Source: [xmlreader.c:1563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1563) · [xmlreader.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-292) · [LMX adapter: document.lm2:117575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117575)
+  Source: [xmlreader.c:1563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1563) · [xmlreader.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-292) · [LMX adapter: document.lm2:117574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8d5098df835f79bc).
 
@@ -461,14 +461,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112706)
+- [`document.xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112705)
 
   Provides the value of the attribute with the specified qualified name.
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112706):**
+  **Call shape [`xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112705):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
@@ -476,7 +476,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2298)
 
-  Source: [xmlreader.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2289) · [xmlreader.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-230) · [LMX adapter: document.lm2:112696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112696)
+  Source: [xmlreader.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2289) · [xmlreader.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-230) · [LMX adapter: document.lm2:112695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f806453596c53e4d).
 
@@ -484,14 +484,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112629)
+- [`document.xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112628)
 
   Provides the value of the attribute with the specified index relative to the containing element.
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112629):**
+  **Call shape [`xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112628):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
@@ -511,7 +511,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2248)
 
-  Source: [xmlreader.c:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2238) · [xmlreader.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-227) · [LMX adapter: document.lm2:112619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112619)
+  Source: [xmlreader.c:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2238) · [xmlreader.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-227) · [LMX adapter: document.lm2:112618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7e85d34830d023b).
 
@@ -519,14 +519,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112784)
+- [`document.xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112783)
 
   Provides the value of the specified attribute
 
   **Result:** a string containing the value of the specified attribute, or NULL
   in case of error. The string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112784):**
+  **Call shape [`xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112783):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
@@ -534,7 +534,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2382)
 
-  Source: [xmlreader.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2372) · [xmlreader.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-233) · [LMX adapter: document.lm2:112773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112773)
+  Source: [xmlreader.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2372) · [xmlreader.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-233) · [LMX adapter: document.lm2:112772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c59bf944216391a7).
 
@@ -542,14 +542,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112721)
+- [`document.xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112720)
 
   Resolves a namespace prefix in the scope of the current element.
 
   **Result:** a string containing the namespace URI to which the prefix maps
   or NULL in case of error. The string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112721):**
+  **Call shape [`xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112720):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
@@ -557,7 +557,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2481)
 
-  Source: [xmlreader.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2471) · [xmlreader.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-239) · [LMX adapter: document.lm2:112710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112710)
+  Source: [xmlreader.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2471) · [xmlreader.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-239) · [LMX adapter: document.lm2:112709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112709)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_78075006ac214076).
 
@@ -565,13 +565,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112692)
+- [`document.xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112691)
 
   Moves the position of the current instance to the attribute with the specified qualified name.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape [`xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112692):**
+  **Call shape [`xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112691):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
@@ -579,7 +579,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2557)
 
-  Source: [xmlreader.c:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2548) · [xmlreader.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-245) · [LMX adapter: document.lm2:112683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112683)
+  Source: [xmlreader.c:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2548) · [xmlreader.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-245) · [LMX adapter: document.lm2:112682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112682)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3dee406c753d98b).
 
@@ -587,13 +587,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112615)
+- [`document.xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112614)
 
   Moves the position of the current instance to the attribute with the specified index relative to the containing element.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape [`xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112615):**
+  **Call shape [`xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112614):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
@@ -601,7 +601,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2510)
 
-  Source: [xmlreader.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2500) · [xmlreader.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-242) · [LMX adapter: document.lm2:112605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112605)
+  Source: [xmlreader.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2500) · [xmlreader.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-242) · [LMX adapter: document.lm2:112604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a5b7cc2eac63e33d).
 
@@ -609,13 +609,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112769)
+- [`document.xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112768)
 
   Moves the position of the current instance to the attribute with the specified local name and namespace URI.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape [`xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112769):**
+  **Call shape [`xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112768):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
@@ -623,7 +623,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2659)
 
-  Source: [xmlreader.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2649) · [xmlreader.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-248) · [LMX adapter: document.lm2:112759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112759)
+  Source: [xmlreader.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2649) · [xmlreader.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-248) · [LMX adapter: document.lm2:112758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f8ea340ea34b580e).
 
@@ -631,13 +631,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117308)
+- [`document.xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117307)
 
   Moves the position of the current instance to the node that contains the current Attribute node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not moved
 
-  **Call shape [`xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117308):**
+  **Call shape [`xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117307):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToElement(input_reader)
@@ -645,7 +645,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2780)
 
-  Source: [xmlreader.c:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2772) · [xmlreader.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-256) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2772) · [xmlreader.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-256) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d17550dd130dbc28).
 
@@ -653,13 +653,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117315)
+- [`document.xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117314)
 
   Moves the position of the current instance to the first attribute associated with the current node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape [`xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117315):**
+  **Call shape [`xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117314):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
@@ -667,7 +667,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2716)
 
-  Source: [xmlreader.c:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2708) · [xmlreader.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-252) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2708) · [xmlreader.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-252) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fedd7d595765c89a).
 
@@ -675,13 +675,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117322)
+- [`document.xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117321)
 
   Moves the position of the current instance to the next attribute associated with the current node.
 
   **Result:** 1 in case of success, -1 in case of error, 0 if not found
 
-  **Call shape [`xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117322):**
+  **Call shape [`xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117321):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
@@ -689,7 +689,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2743)
 
-  Source: [xmlreader.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2735) · [xmlreader.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-254) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2735) · [xmlreader.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-254) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8a35d874e6197ce9).
 
@@ -697,14 +697,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117329)
+- [`document.xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117328)
 
   Skip to the node following the current one in document order while avoiding the subtree if any.
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape [`xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117329):**
+  **Call shape [`xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117328):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderNext(input_reader)
@@ -712,7 +712,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1593)
 
-  Source: [xmlreader.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1584) · [xmlreader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-294) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1584) · [xmlreader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-294) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a57d091e77fc9b74).
 
@@ -720,14 +720,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117337)
+- [`document.xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117336)
 
   Skip to the node following the current one in document order while avoiding the subtree if any. Currently implemented only for Readers built on a document
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape [`xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117337):**
+  **Call shape [`xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117336):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderNextSibling(input_reader)
@@ -735,7 +735,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1950)
 
-  Source: [xmlreader.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1940) · [xmlreader.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-296) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1940) · [xmlreader.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-296) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_09fc17550b104249).
 
@@ -743,13 +743,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117599)
+- [`document.xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117598)
 
   This tells the XML Reader to preserve the current node. The caller must also use #xmlTextReaderCurrentDoc to keep an handle on the resulting document once parsing has finished
 
   **Result:** the xmlNode or NULL in case of error.
 
-  **Call shape [`xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117599):**
+  **Call shape [`xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117598):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderPreserve(input_reader)
@@ -757,7 +757,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3814)
 
-  Source: [xmlreader.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3805) · [xmlreader.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-282) · [LMX adapter: document.lm2:117575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117575)
+  Source: [xmlreader.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3805) · [xmlreader.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-282) · [LMX adapter: document.lm2:117574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_956c28d9fc1e1f6b).
 
@@ -765,14 +765,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117368)
+- [`document.xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117367)
 
   Iterators
 
   **Result:** 1 if the node was read successfully, 0 if there is no more
   nodes to read, or -1 in case of error
 
-  **Call shape [`xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117368):**
+  **Call shape [`xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117367):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderRead(input_reader)
@@ -788,7 +788,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1200)
 
-  Source: [xmlreader.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1191) · [xmlreader.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-141) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1191) · [xmlreader.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-141) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76f684a29495d9ba).
 
@@ -803,13 +803,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 | `reader`, `schema` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `f`, `arg`, `prop`, `locator`, `schema`, `value`, `loader`, `data` | Reader property/value, validation schema or error/loading callback with state. Locator describes the current message’s location. |
 
-- [`document.xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117230)
+- [`document.xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117229)
 
   Attributes of the node
 
   **Result:** 0 i no attributes, -1 in case of error or the attribute count
 
-  **Call shape [`xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117230):**
+  **Call shape [`xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117229):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderAttributeCount(input_reader)
@@ -824,7 +824,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2883)
 
-  Source: [xmlreader.c:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2876) · [xmlreader.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-160) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2876) · [xmlreader.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-160) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_82baaa171b91d3cb).
 
@@ -832,14 +832,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117492)
+- [`document.xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117491)
 
   use the Const version of the routine for better performance and simpler code
 
   **Result:** the base URI or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117492):**
+  **Call shape [`xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117491):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderBaseUri(input_reader)
@@ -854,7 +854,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3326)
 
-  Source: [xmlreader.c:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3318) · [xmlreader.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-202) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3318) · [xmlreader.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-202) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_837f6c2b80dcbe10).
 
@@ -862,14 +862,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117402)
+- [`document.xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117401)
 
   Index lookup
 
   **Result:** the index in bytes from the beginning of the entity or -1
   in case the index could not be computed.
 
-  **Call shape [`xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117402):**
+  **Call shape [`xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117401):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderByteConsumed(input_reader)
@@ -892,7 +892,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4939)
 
-  Source: [xmlreader.c:4923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4923) · [xmlreader.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-330) · [LMX adapter: document.lm2:117395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117395)
+  Source: [xmlreader.c:4923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4923) · [xmlreader.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-330) · [LMX adapter: document.lm2:117394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ffd9df273cde2d5).
 
@@ -900,14 +900,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117413)
+- [`document.xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117412)
 
   The base URI of the node.
 
   **Result:** the base URI or NULL if not available, the string
   will be deallocated with the reader
 
-  **Call shape [`xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117413):**
+  **Call shape [`xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117412):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
@@ -915,7 +915,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3347)
 
-  Source: [xmlreader.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3339) · [xmlreader.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-185) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3339) · [xmlreader.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-185) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4db3d1452160de76).
 
@@ -923,14 +923,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117421)
+- [`document.xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117420)
 
   Determine the encoding of the document being read.
 
   **Result:** a string containing the encoding of the document or NULL in
   case of error.  The string is deallocated with the reader.
 
-  **Call shape [`xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117421):**
+  **Call shape [`xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117420):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstEncoding(input_reader)
@@ -938,7 +938,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2856)
 
-  Source: [xmlreader.c:2848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2848) · [xmlreader.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-260) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:2848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2848) · [xmlreader.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-260) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f59c547045ff0ba7).
 
@@ -946,14 +946,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117428)
+- [`document.xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117427)
 
   The local name of the node.
 
   **Result:** the local name or NULL if not available, the
   string will be deallocated with the reader.
 
-  **Call shape [`xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117428):**
+  **Call shape [`xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117427):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstLocalName(input_reader)
@@ -961,7 +961,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3051)
 
-  Source: [xmlreader.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3043) · [xmlreader.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-187) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3043) · [xmlreader.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-187) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_994cd36cb74a47bb).
 
@@ -969,14 +969,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117435)
+- [`document.xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117434)
 
   The qualified name of the node, equal to Prefix :LocalName.
 
   **Result:** the local name or NULL if not available, the string is
   deallocated with the reader.
 
-  **Call shape [`xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117435):**
+  **Call shape [`xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117434):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstName(input_reader)
@@ -984,7 +984,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3151)
 
-  Source: [xmlreader.c:3143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3143) · [xmlreader.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-189) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3143) · [xmlreader.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-189) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45adf1f1e737b460).
 
@@ -992,14 +992,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117442)
+- [`document.xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117441)
 
   The URI defining the namespace associated with the node.
 
   **Result:** the namespace URI or NULL if not available, the string
   will be deallocated with the reader
 
-  **Call shape [`xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117442):**
+  **Call shape [`xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117441):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
@@ -1007,7 +1007,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3300)
 
-  Source: [xmlreader.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3292) · [xmlreader.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-191) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3292) · [xmlreader.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-191) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8c42bb590d20cfa9).
 
@@ -1015,14 +1015,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117449)
+- [`document.xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117448)
 
   A shorthand reference to the namespace associated with the node.
 
   **Result:** the prefix or NULL if not available, the string is deallocated
   with the reader.
 
-  **Call shape [`xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117449):**
+  **Call shape [`xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117448):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstPrefix(input_reader)
@@ -1030,7 +1030,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3244)
 
-  Source: [xmlreader.c:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3236) · [xmlreader.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-193) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3236) · [xmlreader.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-193) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e019f36413dc046).
 
@@ -1038,14 +1038,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112734)
+- [`document.xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112733)
 
   Get an interned string from the reader, allows for example to speedup string name comparisons
 
   **Result:** an interned copy of the string or NULL in case of error. The
   string will be deallocated with the reader.
 
-  **Call shape [`xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112734):**
+  **Call shape [`xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112733):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstString(input_reader input_str)
@@ -1053,7 +1053,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3627)
 
-  Source: [xmlreader.c:3617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3617) · [xmlreader.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-197) · [LMX adapter: document.lm2:112725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112725)
+  Source: [xmlreader.c:3617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3617) · [xmlreader.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-197) · [LMX adapter: document.lm2:112724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112724)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a1b72a1edb8ee1d).
 
@@ -1061,14 +1061,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117456)
+- [`document.xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117455)
 
   Provides the text value of the node if present
 
   **Result:** the string or NULL if not available. The result will be
   deallocated on the next Read() operation.
 
-  **Call shape [`xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117456):**
+  **Call shape [`xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117455):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstValue(input_reader)
@@ -1076,7 +1076,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3498)
 
-  Source: [xmlreader.c:3490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3490) · [xmlreader.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-200) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3490) · [xmlreader.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-200) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_082d391cad7c52a8).
 
@@ -1084,13 +1084,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117463)
+- [`document.xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117462)
 
   The xml:lang scope within which the node resides.
 
   **Result:** the xml:lang value or NULL if none exists.
 
-  **Call shape [`xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117463):**
+  **Call shape [`xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117462):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
@@ -1098,7 +1098,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3601)
 
-  Source: [xmlreader.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3594) · [xmlreader.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-195) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3594) · [xmlreader.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-195) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e72b8bbfa85e69c8).
 
@@ -1106,14 +1106,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117471)
+- [`document.xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117470)
 
   Determine the XML version of the document being read.
 
   **Result:** a string containing the XML version of the document or NULL
   in case of error.  The string is deallocated with the reader.
 
-  **Call shape [`xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117471):**
+  **Call shape [`xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117470):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
@@ -1121,7 +1121,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4405)
 
-  Source: [xmlreader.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4397) · [xmlreader.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-325) · [LMX adapter: document.lm2:117406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117406)
+  Source: [xmlreader.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4397) · [xmlreader.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-325) · [LMX adapter: document.lm2:117405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b17ff4cc93ae8d7e).
 
@@ -1129,13 +1129,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117571)
+- [`document.xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117570)
 
   Hacking interface allowing to get the xmlDoc corresponding to the current document being accessed by the xmlTextReader. NOTE: as a result of this call, the reader will not destroy the associated XML document and calling #xmlFreeDoc on the result is needed once the reader parsing has finished.
 
   **Result:** the xmlDoc or NULL in case of error.
 
-  **Call shape [`xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117571):**
+  **Call shape [`xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117570):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
@@ -1143,7 +1143,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3897)
 
-  Source: [xmlreader.c:3886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3886) · [xmlreader.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-290) · [LMX adapter: document.lm2:117562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117562)
+  Source: [xmlreader.c:3886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3886) · [xmlreader.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-290) · [LMX adapter: document.lm2:117561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_821bbd98714ba217).
 
@@ -1151,13 +1151,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117583)
+- [`document.xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117582)
 
   Hacking interface allowing to get the xmlNode corresponding to the current node being accessed by the xmlTextReader. This is dangerous because the underlying node may be destroyed on the next Reads.
 
   **Result:** the xmlNode or NULL in case of error.
 
-  **Call shape [`xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117583):**
+  **Call shape [`xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117582):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderCurrentNode(input_reader)
@@ -1165,7 +1165,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3796)
 
-  Source: [xmlreader.c:3787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3787) · [xmlreader.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-273) · [LMX adapter: document.lm2:117575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117575)
+  Source: [xmlreader.c:3787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3787) · [xmlreader.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-273) · [LMX adapter: document.lm2:117574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_65dab8a5b2b43da6).
 
@@ -1173,13 +1173,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117244)
+- [`document.xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117243)
 
   The depth of the node in the tree.
 
   **Result:** the depth or -1 in case of error
 
-  **Call shape [`xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117244):**
+  **Call shape [`xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117243):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderDepth(input_reader)
@@ -1187,7 +1187,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3371)
 
-  Source: [xmlreader.c:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3364) · [xmlreader.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-166) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3364) · [xmlreader.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-166) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e302e81f89f6002b).
 
@@ -1195,11 +1195,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112914)
+- [`document.xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112913)
 
   Retrieve the error callback function and user argument.
 
-  **Call shape [`xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112914):**
+  **Call shape [`xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112913):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
@@ -1207,7 +1207,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4642)
 
-  Source: [xmlreader.c:4634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4634) · [xmlreader.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-434) · [LMX adapter: document.lm2:112905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112905)
+  Source: [xmlreader.c:4634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4634) · [xmlreader.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-434) · [LMX adapter: document.lm2:112904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0644a8d8e81f2ab).
 
@@ -1215,11 +1215,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117481)
+- [`document.xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117480)
 
   **Result:** the last error.
 
-  **Call shape [`xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117481):**
+  **Call shape [`xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117480):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetLastError(input_reader)
@@ -1234,7 +1234,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4916)
 
-  Source: [xmlreader.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4909) · [xmlreader.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-139) · [LMX adapter: document.lm2:117475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117475)
+  Source: [xmlreader.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4909) · [xmlreader.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-139) · [LMX adapter: document.lm2:117474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_48fbfb3da009c150).
 
@@ -1242,13 +1242,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117251)
+- [`document.xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117250)
 
   Provide the column number of the current parsing point.
 
   **Result:** an int or 0 if not available
 
-  **Call shape [`xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117251):**
+  **Call shape [`xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117250):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
@@ -1256,7 +1256,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3778)
 
-  Source: [xmlreader.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3771) · [xmlreader.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-279) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3771) · [xmlreader.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-279) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ff9cf5db2a82465).
 
@@ -1264,13 +1264,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117258)
+- [`document.xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117257)
 
   Provide the line number of the current parsing point.
 
   **Result:** an int or 0 if not available
 
-  **Call shape [`xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117258):**
+  **Call shape [`xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117257):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
@@ -1291,7 +1291,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3762)
 
-  Source: [xmlreader.c:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3755) · [xmlreader.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-276) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3755) · [xmlreader.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-276) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_794e953ea96b69f6).
 
@@ -1299,13 +1299,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112642)
+- [`document.xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112641)
 
   Read the parser internal property.
 
   **Result:** the value, usually 0 or 1, or -1 in case of error.
 
-  **Call shape [`xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112642):**
+  **Call shape [`xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112641):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
@@ -1313,7 +1313,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3729)
 
-  Source: [xmlreader.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3721) · [xmlreader.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-270) · [LMX adapter: document.lm2:112633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112633)
+  Source: [xmlreader.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3721) · [xmlreader.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-270) · [LMX adapter: document.lm2:112632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5543c380826aa8f).
 
@@ -1321,14 +1321,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117611)
+- [`document.xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117610)
 
   Method to get the remainder of the buffered XML. this method stops the parser, set its state to End Of File and return the input stream with what is left that the parser did not use.
 
   **Result:** the xmlParserInputBuffer attached to the XML or NULL
   in case of error.
 
-  **Call shape [`xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117611):**
+  **Call shape [`xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117610):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderGetRemainder(input_reader)
@@ -1345,7 +1345,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2436)
 
-  Source: [xmlreader.c:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2422) · [xmlreader.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-237) · [LMX adapter: document.lm2:117603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117603)
+  Source: [xmlreader.c:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2422) · [xmlreader.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-237) · [LMX adapter: document.lm2:117602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fc02e5a5525c223).
 
@@ -1353,13 +1353,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117265)
+- [`document.xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117264)
 
   Whether the node has attributes.
 
   **Result:** 1 if true, 0 if false, and -1 in case or error
 
-  **Call shape [`xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117265):**
+  **Call shape [`xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117264):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderHasAttributes(input_reader)
@@ -1367,7 +1367,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3393)
 
-  Source: [xmlreader.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3386) · [xmlreader.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-168) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3386) · [xmlreader.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-168) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b5dcb7ddcf25e4e).
 
@@ -1375,13 +1375,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117272)
+- [`document.xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117271)
 
   Whether the node can have a text value.
 
   **Result:** 1 if true, 0 if false, and -1 in case or error
 
-  **Call shape [`xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117272):**
+  **Call shape [`xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117271):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderHasValue(input_reader)
@@ -1389,7 +1389,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3418)
 
-  Source: [xmlreader.c:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3411) · [xmlreader.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-170) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3411) · [xmlreader.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-170) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_572ba5c51965c5b1).
 
@@ -1397,13 +1397,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117279)
+- [`document.xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117278)
 
   Whether an Attribute node was generated from the default value defined in the DTD or schema.
 
   **Result:** 0 if not defaulted, 1 if defaulted, and -1 in case of error
 
-  **Call shape [`xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117279):**
+  **Call shape [`xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117278):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderIsDefault(input_reader)
@@ -1411,7 +1411,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3558)
 
-  Source: [xmlreader.c:3550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3550) · [xmlreader.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-172) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3550) · [xmlreader.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-172) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1965fbfe2a70fe7a).
 
@@ -1419,13 +1419,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117286)
+- [`document.xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117285)
 
   Check if the current node is empty
 
   **Result:** 1 if empty, 0 if not and -1 in case of error
 
-  **Call shape [`xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117286):**
+  **Call shape [`xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117285):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
@@ -1433,7 +1433,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2994)
 
-  Source: [xmlreader.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2987) · [xmlreader.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-174) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2987) · [xmlreader.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-174) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6de7d4d9ccede08).
 
@@ -1441,7 +1441,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117294)
+- [`document.xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117293)
 
   Determine whether the current node is a namespace declaration rather than a regular attribute.
 
@@ -1449,7 +1449,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is a regular attribute or other type of node, or -1 in case of
   error.
 
-  **Call shape [`xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117294):**
+  **Call shape [`xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117293):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
@@ -1457,7 +1457,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4380)
 
-  Source: [xmlreader.c:4370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4370) · [xmlreader.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-182) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:4370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4370) · [xmlreader.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-182) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_188048b0ab2ac138).
 
@@ -1465,14 +1465,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117499)
+- [`document.xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117498)
 
   The local name of the node.
 
   **Result:** the local name or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117499):**
+  **Call shape [`xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117498):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderLocalName(input_reader)
@@ -1480,7 +1480,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3022)
 
-  Source: [xmlreader.c:3014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3014) · [xmlreader.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-209) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3014) · [xmlreader.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-209) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37d3c9043bfd6690).
 
@@ -1488,14 +1488,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118074)
+- [`document.xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118073)
 
   Obtain the base URI for the given locator.
 
   **Result:** the base URI or NULL in case of error,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118074):**
+  **Call shape [`xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118073):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
@@ -1503,7 +1503,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4493)
 
-  Source: [xmlreader.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4485) · [xmlreader.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-424) · [LMX adapter: document.lm2:118067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118067)
+  Source: [xmlreader.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4485) · [xmlreader.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-424) · [LMX adapter: document.lm2:118066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e4ac6bd162875751).
 
@@ -1511,13 +1511,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118063)
+- [`document.xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118062)
 
   Obtain the line number for the given locator.
 
   **Result:** the line number or -1 in case of error.
 
-  **Call shape [`xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118063):**
+  **Call shape [`xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118062):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
@@ -1525,7 +1525,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4458)
 
-  Source: [xmlreader.c:4451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4451) · [xmlreader.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-422) · [LMX adapter: document.lm2:118056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118056)
+  Source: [xmlreader.c:4451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4451) · [xmlreader.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-422) · [LMX adapter: document.lm2:118055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c94ac256363115f9).
 
@@ -1533,14 +1533,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117506)
+- [`document.xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117505)
 
   The qualified name of the node, equal to Prefix :LocalName.
 
   **Result:** the local name or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117506):**
+  **Call shape [`xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117505):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderName(input_reader)
@@ -1548,7 +1548,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3080)
 
-  Source: [xmlreader.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3072) · [xmlreader.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-211) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3072) · [xmlreader.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-211) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_71e15eb09d5d0c29).
 
@@ -1556,14 +1556,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117513)
+- [`document.xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117512)
 
   The URI defining the namespace associated with the node.
 
   **Result:** the namespace URI or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117513):**
+  **Call shape [`xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117512):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
@@ -1571,7 +1571,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3274)
 
-  Source: [xmlreader.c:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3266) · [xmlreader.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-213) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3266) · [xmlreader.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-213) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f0b199f66e47e221).
 
@@ -1579,13 +1579,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117345)
+- [`document.xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117344)
 
   Get the node type of the current node Reference: http://www.gnu.org/software/dotgnu/pnetlib-doc/System/Xml/XmlNodeType.html
 
   **Result:** the xmlReaderTypes of the current node or -1 in case of error
 
-  **Call shape [`xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117345):**
+  **Call shape [`xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117344):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderNodeType(input_reader)
@@ -1593,7 +1593,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2927)
 
-  Source: [xmlreader.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2918) · [xmlreader.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-176) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2918) · [xmlreader.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-176) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cc9dbacb0efd79aa).
 
@@ -1601,13 +1601,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117354)
+- [`document.xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117353)
 
   The value indicating whether to normalize white space and attribute values. Since attribute value and end of line normalizations are a MUST in the XML specification only the value true is accepted. The broken behaviour of accepting out of range character entities like &\#0; is of course not supported either.
 
   **Result:** 1 or -1 in case of error.
 
-  **Call shape [`xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117354):**
+  **Call shape [`xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117353):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderNormalization(input_reader)
@@ -1615,7 +1615,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3644)
 
-  Source: [xmlreader.c:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3633) · [xmlreader.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-258) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3633) · [xmlreader.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-258) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4c9bffb62e94c23).
 
@@ -1623,14 +1623,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117520)
+- [`document.xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117519)
 
   A shorthand reference to the namespace associated with the node.
 
   **Result:** the prefix or NULL if not available,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117520):**
+  **Call shape [`xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117519):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderPrefix(input_reader)
@@ -1638,7 +1638,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3214)
 
-  Source: [xmlreader.c:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3206) · [xmlreader.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-215) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3206) · [xmlreader.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-215) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e785c28f5a1a4a7e).
 
@@ -1646,13 +1646,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117361)
+- [`document.xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117360)
 
   The quotation mark character used to enclose the value of an attribute.
 
   **Result:** " or ' and -1 in case of error
 
-  **Call shape [`xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117361):**
+  **Call shape [`xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117360):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderQuoteChar(input_reader)
@@ -1660,7 +1660,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3571)
 
-  Source: [xmlreader.c:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3564) · [xmlreader.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-178) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3564) · [xmlreader.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-178) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36dbeadc5fde4f1b).
 
@@ -1668,7 +1668,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117376)
+- [`document.xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117375)
 
   Parses an attribute value into one or more Text and EntityReference nodes.
 
@@ -1676,7 +1676,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   attribute node or all the attribute values have been read, or -1
   in case of error.
 
-  **Call shape [`xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117376):**
+  **Call shape [`xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117375):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
@@ -1684,7 +1684,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2803)
 
-  Source: [xmlreader.c:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2794) · [xmlreader.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-158) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2794) · [xmlreader.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-158) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d888c7f193acd9ed).
 
@@ -1692,7 +1692,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117528)
+- [`document.xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117527)
 
   Reads the contents of the current node, including child nodes and markup.
 
@@ -1700,7 +1700,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is neither an element nor attribute, or has no child nodes. The
   string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117528):**
+  **Call shape [`xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117527):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
@@ -1708,7 +1708,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1656)
 
-  Source: [xmlreader.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1647) · [xmlreader.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-149) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1647) · [xmlreader.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-149) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d81186ad51696860).
 
@@ -1716,7 +1716,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117536)
+- [`document.xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117535)
 
   Reads the contents of the current node, including child nodes and markup.
 
@@ -1724,7 +1724,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   current node cannot be serialized. The string must be deallocated
   by the caller.
 
-  **Call shape [`xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117536):**
+  **Call shape [`xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117535):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
@@ -1732,7 +1732,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1695)
 
-  Source: [xmlreader.c:1686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1686) · [xmlreader.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-152) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:1686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1686) · [xmlreader.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-152) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea802f0ff28c124a).
 
@@ -1740,13 +1740,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117383)
+- [`document.xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117382)
 
   Gets the read state of the reader.
 
   **Result:** the state value, or -1 in case of error
 
-  **Call shape [`xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117383):**
+  **Call shape [`xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117382):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderReadState(input_reader)
@@ -1754,7 +1754,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1557)
 
-  Source: [xmlreader.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1550) · [xmlreader.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-180) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1550) · [xmlreader.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-180) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ff90bad5fc2b34c).
 
@@ -1762,7 +1762,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117544)
+- [`document.xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117543)
 
   Reads the contents of an element or a text node as a string.
 
@@ -1771,7 +1771,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   is positioned on any other type of node.
   The string must be deallocated by the caller.
 
-  **Call shape [`xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117544):**
+  **Call shape [`xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117543):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderReadString(input_reader)
@@ -1779,7 +1779,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1735)
 
-  Source: [xmlreader.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1725) · [xmlreader.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-156) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1725) · [xmlreader.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-156) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_29660bdde63088d2).
 
@@ -1787,14 +1787,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112850)
+- [`document.xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112849)
 
   Use RelaxNG to validate the document as it is processed. Activation is only possible before the first Read(). if `schema` is NULL, then RelaxNG validation is deactivated. The `schema` should not be freed until the reader is deallocated or its use has been deactivated.
 
   **Result:** 0 in case the RelaxNG validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112850):**
+  **Call shape [`xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112849):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
@@ -1802,7 +1802,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3923)
 
-  Source: [xmlreader.c:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3910) · [xmlreader.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-309) · [LMX adapter: document.lm2:112839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112839)
+  Source: [xmlreader.c:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3910) · [xmlreader.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-309) · [LMX adapter: document.lm2:112838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bff3d6b4f7118ab4).
 
@@ -1810,11 +1810,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112992)
+- [`document.xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112991)
 
   Register a callback function that will be called on error and warnings.
 
-  **Call shape [`xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112992):**
+  **Call shape [`xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112991):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
@@ -1831,7 +1831,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4532)
 
-  Source: [xmlreader.c:4520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4520) · [xmlreader.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-426) · [LMX adapter: document.lm2:112983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112983)
+  Source: [xmlreader.c:4520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4520) · [xmlreader.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-426) · [LMX adapter: document.lm2:112982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112982)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2dc5796d4ff40c7f).
 
@@ -1839,11 +1839,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112926)
+- [`document.xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112925)
 
   Set the maximum amplification factor. See #xmlCtxtSetMaxAmplification.
 
-  **Call shape [`xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112926):**
+  **Call shape [`xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112925):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
@@ -1851,7 +1851,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4902)
 
-  Source: [xmlreader.c:4895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4895) · [xmlreader.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-136) · [LMX adapter: document.lm2:112919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112919)
+  Source: [xmlreader.c:4895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4895) · [xmlreader.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-136) · [LMX adapter: document.lm2:112918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4c8caf40f02c4320).
 
@@ -1859,13 +1859,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112678)
+- [`document.xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112677)
 
   Extensions
 
   **Result:** 0 if the call was successful, or -1 in case of error
 
-  **Call shape [`xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112678):**
+  **Call shape [`xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112677):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
@@ -1882,7 +1882,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3667)
 
-  Source: [xmlreader.c:3656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3656) · [xmlreader.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-262) · [LMX adapter: document.lm2:112668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112668)
+  Source: [xmlreader.c:3656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3656) · [xmlreader.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-262) · [LMX adapter: document.lm2:112667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c638187005cafcf2).
 
@@ -1890,11 +1890,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112964)
+- [`document.xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112963)
 
   Register a callback function that will be called to load external resources like entities.
 
-  **Call shape [`xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112964):**
+  **Call shape [`xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112963):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
@@ -1909,7 +1909,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4661)
 
-  Source: [xmlreader.c:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4651) · [xmlreader.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-439) · [LMX adapter: document.lm2:112955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112955)
+  Source: [xmlreader.c:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4651) · [xmlreader.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-439) · [LMX adapter: document.lm2:112954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112954)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f7043ddb08c55413).
 
@@ -1917,14 +1917,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112883)
+- [`document.xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112882)
 
   Use XSD Schema to validate the document as it is processed. Activation is only possible before the first Read(). if `schema` is NULL, then Schema validation is deactivated. The `schema` should not be freed until the reader is deallocated or its use has been deactivated.
 
   **Result:** 0 in case the Schema validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112883):**
+  **Call shape [`xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112882):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
@@ -1932,7 +1932,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4030)
 
-  Source: [xmlreader.c:4017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4017) · [xmlreader.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-321) · [LMX adapter: document.lm2:112872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112872)
+  Source: [xmlreader.c:4017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4017) · [xmlreader.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-321) · [LMX adapter: document.lm2:112871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8dde85702bae6b2a).
 
@@ -1940,11 +1940,11 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112978)
+- [`document.xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112977)
 
   xmlTextReaderSetStructuredErrorHandler:
 
-  **Call shape [`xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112978):**
+  **Call shape [`xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112977):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
@@ -1961,7 +1961,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4589)
 
-  Source: [xmlreader.c:4577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4577) · [xmlreader.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-430) · [LMX adapter: document.lm2:112969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112969)
+  Source: [xmlreader.c:4577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4577) · [xmlreader.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-430) · [LMX adapter: document.lm2:112968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7d6bddeb4191631c).
 
@@ -1969,7 +1969,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117391)
+- [`document.xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117390)
 
   Determine the standalone status of the document being read.
 
@@ -1977,7 +1977,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   was declared to be not standalone, or -1 if the document did not
   specify its standalone status or in case of error.
 
-  **Call shape [`xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117391):**
+  **Call shape [`xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117390):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderStandalone(input_reader)
@@ -1985,7 +1985,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4431)
 
-  Source: [xmlreader.c:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4422) · [xmlreader.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-327) · [LMX adapter: document.lm2:117223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117223)
+  Source: [xmlreader.c:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4422) · [xmlreader.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-327) · [LMX adapter: document.lm2:117222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60159fb48fbc0958).
 
@@ -1993,14 +1993,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117551)
+- [`document.xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117550)
 
   Provides the text value of the node if present
 
   **Result:** the string or NULL if not available. The result must be deallocated
   with #xmlFree
 
-  **Call shape [`xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117551):**
+  **Call shape [`xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117550):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderValue(input_reader)
@@ -2008,7 +2008,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3451)
 
-  Source: [xmlreader.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3443) · [xmlreader.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-219) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3443) · [xmlreader.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-219) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_86c412253caaab7b).
 
@@ -2016,14 +2016,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document.xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117558)
+- [`document.xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117557)
 
   The xml:lang scope within which the node resides.
 
   **Result:** the xml:lang value or NULL if none exists.,
   if non NULL it need to be freed by the caller.
 
-  **Call shape [`xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117558):**
+  **Call shape [`xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117557):**
 
   ```lm2
   document.xml\libxml2\xmlTextReaderXmlLang(input_reader)
@@ -2031,7 +2031,7 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
 
   **C implementation:** [xmlreader.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3586)
 
-  Source: [xmlreader.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3578) · [xmlreader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-217) · [LMX adapter: document.lm2:117485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117485)
+  Source: [xmlreader.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3578) · [xmlreader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlreader.h&lang=en#line-217) · [LMX adapter: document.lm2:117484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a51de87459e8fac).
 

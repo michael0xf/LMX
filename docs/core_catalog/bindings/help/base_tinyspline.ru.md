@@ -57,7 +57,7 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_arr_fill`](../math.lm2#L38208):**
+**Форма вызова [`ts_arr_fill`](../math.lm2#L38207):**
 
 ```lm2
 math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -65,7 +65,7 @@ math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 
 **Реализация C:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3457)
 
-Источник: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [LMX adapter: math.lm2:38199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [LMX adapter: math.lm2:38199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199)
+Источник: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [LMX adapter: math.lm2:38198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38198) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [LMX adapter: math.lm2:38198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38198)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -95,7 +95,7 @@ tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_align`](../math.lm2#L37287):**
+**Форма вызова [`ts_bspline_align`](../math.lm2#L37286):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -103,7 +103,7 @@ math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1
 
 **Реализация C:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2630)
 
-Источник: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [LMX adapter: math.lm2:37266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [LMX adapter: math.lm2:37266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266)
+Источник: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [LMX adapter: math.lm2:37265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37265) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [LMX adapter: math.lm2:37265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37265)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -139,7 +139,7 @@ TS_NO_RESULT
 Если `persnickety` включен (!= 0) и нет точки P, удовлетворяющей условию расстояния.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_bisect`](../math.lm2#L37765):**
+**Форма вызова [`ts_bspline_bisect`](../math.lm2#L37764):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -164,7 +164,7 @@ max_iter  варьируется от 7 до 50. Однако в большин�
 
 **Реализация C:** [tinyspline.c:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1419)
 
-Источник: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [LMX adapter: math.lm2:37739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [LMX adapter: math.lm2:37739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739)
+Источник: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [LMX adapter: math.lm2:37738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37738) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [LMX adapter: math.lm2:37738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37738)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -196,7 +196,7 @@ TS_KNOTS_DECR
 , Если `knots` не монотонно возрастает.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L37387):**
+**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L37386):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -211,7 +211,7 @@ pre: `knots` и `lengths` имеют длину `num.`.
 
 **Реализация C:** [tinyspline.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1691)
 
-Источник: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [LMX adapter: math.lm2:37367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [LMX adapter: math.lm2:37367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367)
+Источник: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [LMX adapter: math.lm2:37366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37366) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [LMX adapter: math.lm2:37366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37366)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -241,7 +241,7 @@ tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L37339):**
+**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L37338):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -266,7 +266,7 @@ pre: `knots` и `frames` имеют записи `num`.
 
 **Реализация C:** [tinyspline.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1537)
 
-Источник: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [LMX adapter: math.lm2:37318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [LMX adapter: math.lm2:37318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318)
+Источник: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [LMX adapter: math.lm2:37317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37317) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [LMX adapter: math.lm2:37317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37317)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -294,7 +294,7 @@ tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L37502):**
+**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L37501):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -302,7 +302,7 @@ math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index 
 
 **Реализация C:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-220)
 
-Источник: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [LMX adapter: math.lm2:37487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [LMX adapter: math.lm2:37487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487)
+Источник: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [LMX adapter: math.lm2:37486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37486) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [LMX adapter: math.lm2:37486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37486)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -329,7 +329,7 @@ tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , ts
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_control_points`](../math.lm2#L37420):**
+**Форма вызова [`ts_bspline_control_points`](../math.lm2#L37419):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -337,7 +337,7 @@ math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_
 
 **Реализация C:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-208)
 
-Источник: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [LMX adapter: math.lm2:37408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [LMX adapter: math.lm2:37408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408)
+Источник: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [LMX adapter: math.lm2:37407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37407) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [LMX adapter: math.lm2:37407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37407)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -361,7 +361,7 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 
 **Результат:** pointer на array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L38308):**
+**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L38307):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -369,7 +369,7 @@ math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 
 **Реализация C:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-202)
 
-Источник: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
+Источник: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [LMX adapter: math.lm2:38297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38297) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [LMX adapter: math.lm2:38297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38297)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -396,7 +396,7 @@ tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * des
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_copy`](../math.lm2#L37469):**
+**Форма вызова [`ts_bspline_copy`](../math.lm2#L37468):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -411,7 +411,7 @@ math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 
 **Реализация C:** [tinyspline.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-544)
 
-Источник: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [LMX adapter: math.lm2:37458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [LMX adapter: math.lm2:37458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458)
+Источник: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [LMX adapter: math.lm2:37457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37457) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [LMX adapter: math.lm2:37457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37457)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -435,7 +435,7 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 
 **Результат:** Степень `spline.`
 
-**Форма вызова [`ts_bspline_degree`](../math.lm2#L38328):**
+**Форма вызова [`ts_bspline_degree`](../math.lm2#L38327):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_degree(input_spline)
@@ -443,7 +443,7 @@ math.spline\tinyspline\ts_bspline_degree(input_spline)
 
 **Реализация C:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165)
 
-Источник: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -474,7 +474,7 @@ TS_UNDERIVABLE Если `spline` разрывается во внутренне�
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_derive`](../math.lm2#L37627):**
+**Форма вызова [`ts_bspline_derive`](../math.lm2#L37626):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -518,7 +518,7 @@ http://www.cs.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/bspline-derv.h
 
 **Реализация C:** [tinyspline.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1988)
 
-Источник: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [LMX adapter: math.lm2:37608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [LMX adapter: math.lm2:37608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608)
+Источник: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [LMX adapter: math.lm2:37607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37607) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [LMX adapter: math.lm2:37607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37607)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -542,7 +542,7 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 
 **Результат:** Размер `spline` (>= 1).
 
-**Форма вызова [`ts_bspline_dimension`](../math.lm2#L38336):**
+**Форма вызова [`ts_bspline_dimension`](../math.lm2#L38335):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -550,7 +550,7 @@ math.spline\tinyspline\ts_bspline_dimension(input_spline)
 
 **Реализация C:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-177)
 
-Источник: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -574,7 +574,7 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_domain`](../math.lm2#L37482):**
+**Форма вызова [`ts_bspline_domain`](../math.lm2#L37481):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -582,7 +582,7 @@ math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 
 **Реализация C:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1482)
 
-Источник: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [LMX adapter: math.lm2:37474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [LMX adapter: math.lm2:37474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474)
+Источник: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [LMX adapter: math.lm2:37473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37473) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [LMX adapter: math.lm2:37473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37473)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -611,7 +611,7 @@ tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L37604):**
+**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L37603):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -619,7 +619,7 @@ math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input
 
 **Реализация C:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2377)
 
-Источник: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [LMX adapter: math.lm2:37584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [LMX adapter: math.lm2:37584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584)
+Источник: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [LMX adapter: math.lm2:37583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37583) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [LMX adapter: math.lm2:37583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37583)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -648,7 +648,7 @@ tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L37579):**
+**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L37578):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -663,7 +663,7 @@ math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num in
 
 **Реализация C:** [tinyspline.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1896)
 
-Источник: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [LMX adapter: math.lm2:37562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [LMX adapter: math.lm2:37562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562)
+Источник: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [LMX adapter: math.lm2:37561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37561) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [LMX adapter: math.lm2:37561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37561)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -693,7 +693,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval`](../math.lm2#L37708):**
+**Форма вызова [`ts_bspline_eval`](../math.lm2#L37707):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -719,7 +719,7 @@ ReadTsBsplineEval:
 
 **Реализация C:** [tinyspline.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1338)
 
-Источник: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [LMX adapter: math.lm2:37694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [LMX adapter: math.lm2:37694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694)
+Источник: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [LMX adapter: math.lm2:37693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37693) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [LMX adapter: math.lm2:37693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37693)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -738,14 +738,14 @@ LinearSplinePoint:
         spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
         net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
         control :[4]double [0, 0, 4, 8]
-        Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())
-        Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
-        Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
+        standard.assert(math.spline\ts_bspline_new(2 2 1 base_tinyspline.clampedSpline() @spline 0) = base_tinyspline.success())
+        standard.assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = base_tinyspline.success())
+        standard.assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = base_tinyspline.success())
         const: point :@double math.spline\ts_deboornet_result_ptr(@net)
-        Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+        standard.assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
         math.spline\ts_deboornet_free(@net)
         math.spline\ts_bspline_free(@spline)
-        Standard\puts("spline(0.25) = (1, 2)")
+        standard.puts("spline(0.25) = (1, 2)")
         return: 0
 ```
 
@@ -780,7 +780,7 @@ TS_U_UNDEFINED Если `spline` не определен ни в одном из
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L37362):**
+**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L37361):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -795,7 +795,7 @@ math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num in
 
 **Реализация C:** [tinyspline.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1356)
 
-Источник: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [LMX adapter: math.lm2:37344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [LMX adapter: math.lm2:37344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344)
+Источник: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [LMX adapter: math.lm2:37343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37343) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [LMX adapter: math.lm2:37343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37343)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -817,7 +817,7 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_free`](../math.lm2#L38503):**
+**Форма вызова [`ts_bspline_free`](../math.lm2#L38502):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_free(input_spline)
@@ -825,7 +825,7 @@ math.spline\tinyspline\ts_bspline_free(input_spline)
 
 **Реализация C:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-568)
 
-Источник: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [LMX adapter: math.lm2:38498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [LMX adapter: math.lm2:38498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498)
+Источник: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [LMX adapter: math.lm2:38497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38497) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [LMX adapter: math.lm2:38497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38497)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -847,7 +847,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 
 **Результат:** Новый сплайн, данные которого указывают на NULL.
 
-**Форма вызова [`ts_bspline_init`](../math.lm2#L38283):**
+**Форма вызова [`ts_bspline_init`](../math.lm2#L38282):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_init()
@@ -855,7 +855,7 @@ math.spline\tinyspline\ts_bspline_init()
 
 **Реализация C:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-401)
 
-Источник: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [LMX adapter: math.lm2:38276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [LMX adapter: math.lm2:38276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276)
+Источник: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [LMX adapter: math.lm2:38275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38275) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [LMX adapter: math.lm2:38275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38275)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -889,7 +889,7 @@ TS_MULTIPLICITY
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L37734):**
+**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L37733):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -897,7 +897,7 @@ math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num 
 
 **Реализация C:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2211)
 
-Источник: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [LMX adapter: math.lm2:37713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [LMX adapter: math.lm2:37713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713)
+Источник: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [LMX adapter: math.lm2:37712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37712) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [LMX adapter: math.lm2:37712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37712)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -934,7 +934,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L38072):**
+**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L38071):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -951,7 +951,7 @@ math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num
 
 **Реализация C:** [tinyspline.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1036)
 
-Источник: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [LMX adapter: math.lm2:38042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [LMX adapter: math.lm2:38042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042)
+Источник: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [LMX adapter: math.lm2:38041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38041) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [LMX adapter: math.lm2:38041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38041)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -984,7 +984,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L38037):**
+**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L38036):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -1009,7 +1009,7 @@ min(1, `num_points` - 1) * 4
 
 **Реализация C:** [tinyspline.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-946)
 
-Источник: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [LMX adapter: math.lm2:38021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [LMX adapter: math.lm2:38021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021)
+Источник: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [LMX adapter: math.lm2:38020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38020) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [LMX adapter: math.lm2:38020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38020)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1037,7 +1037,7 @@ tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L37646):**
+**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L37645):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -1045,7 +1045,7 @@ math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_clo
 
 **Реализация C:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1493)
 
-Источник: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [LMX adapter: math.lm2:37632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [LMX adapter: math.lm2:37632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632)
+Источник: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [LMX adapter: math.lm2:37631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37631) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [LMX adapter: math.lm2:37631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37631)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1073,7 +1073,7 @@ tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t in
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L37557):**
+**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L37556):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -1081,7 +1081,7 @@ math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot in
 
 **Реализация C:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-294)
 
-Источник: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [LMX adapter: math.lm2:37544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [LMX adapter: math.lm2:37544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544)
+Источник: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [LMX adapter: math.lm2:37543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37543) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [LMX adapter: math.lm2:37543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37543)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1108,7 +1108,7 @@ tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_knots`](../math.lm2#L37436):**
+**Форма вызова [`ts_bspline_knots`](../math.lm2#L37435):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -1116,7 +1116,7 @@ math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 
 **Реализация C:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-282)
 
-Источник: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [LMX adapter: math.lm2:37424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [LMX adapter: math.lm2:37424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424)
+Источник: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [LMX adapter: math.lm2:37423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37423) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [LMX adapter: math.lm2:37423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37423)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1140,7 +1140,7 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 
 **Результат:** pointer на вектор узла `spline.`
 
-**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L38317):**
+**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L38316):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -1148,7 +1148,7 @@ math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 
 **Реализация C:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-276)
 
-Источник: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
+Источник: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [LMX adapter: math.lm2:38297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38297) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [LMX adapter: math.lm2:38297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38297)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1172,7 +1172,7 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 
 **Результат:** Длина array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L38343):**
+**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L38342):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -1180,7 +1180,7 @@ math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-183)
 
-Источник: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1218,7 +1218,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_load`](../math.lm2#L37244):**
+**Форма вызова [`ts_bspline_load`](../math.lm2#L37243):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -1226,7 +1226,7 @@ math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 
 **Реализация C:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3112)
 
-Источник: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [LMX adapter: math.lm2:37228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [LMX adapter: math.lm2:37228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228)
+Источник: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [LMX adapter: math.lm2:37227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37227) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [LMX adapter: math.lm2:37227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37227)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1257,7 +1257,7 @@ tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSp
 Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_morph`](../math.lm2#L37313):**
+**Форма вызова [`ts_bspline_morph`](../math.lm2#L37312):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1281,7 +1281,7 @@ ts_bspline_morph(&origin, &target, t, ..., &morph, ...); ts_bspline_free(&morph)
 
 **Реализация C:** [tinyspline.c:2730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2730)
 
-Источник: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [LMX adapter: math.lm2:37292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [LMX adapter: math.lm2:37292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292)
+Источник: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [LMX adapter: math.lm2:37291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37291) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [LMX adapter: math.lm2:37291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37291)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1304,7 +1304,7 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_move`](../math.lm2#L38515):**
+**Форма вызова [`ts_bspline_move`](../math.lm2#L38514):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1312,7 +1312,7 @@ math.spline\tinyspline\ts_bspline_move(input_src input_dest)
 
 **Реализация C:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-559)
 
-Источник: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [LMX adapter: math.lm2:38507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [LMX adapter: math.lm2:38507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507)
+Источник: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [LMX adapter: math.lm2:38506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38506) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [LMX adapter: math.lm2:38506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38506)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1348,7 +1348,7 @@ TS_NUM_KNOTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_new`](../math.lm2#L38272):**
+**Форма вызова [`ts_bspline_new`](../math.lm2#L38271):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1356,7 +1356,7 @@ math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension i
 
 **Реализация C:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-459)
 
-Источник: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [LMX adapter: math.lm2:38255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [LMX adapter: math.lm2:38255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255)
+Источник: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [LMX adapter: math.lm2:38254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38254) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [LMX adapter: math.lm2:38254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38254)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1432,7 +1432,7 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 
 **Результат:** Количество точек управления `spline.`
 
-**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L38350):**
+**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L38349):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -1440,7 +1440,7 @@ math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-190)
 
-Источник: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1464,7 +1464,7 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 
 **Результат:** Количество узлов `spline.`
 
-**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L38357):**
+**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L38356):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -1484,7 +1484,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [tinyspline.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-264)
 
-Источник: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1508,7 +1508,7 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 
 **Результат:** Заказ `spline.`
 
-**Форма вызова [`ts_bspline_order`](../math.lm2#L38364):**
+**Форма вызова [`ts_bspline_order`](../math.lm2#L38363):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_order(input_spline)
@@ -1528,7 +1528,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [tinyspline.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-171)
 
-Источник: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1565,7 +1565,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L37224):**
+**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L37223):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1573,7 +1573,7 @@ math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_statu
 
 **Реализация C:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3074)
 
-Источник: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [LMX adapter: math.lm2:37208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [LMX adapter: math.lm2:37208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208)
+Источник: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [LMX adapter: math.lm2:37207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37207) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [LMX adapter: math.lm2:37207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37207)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1602,7 +1602,7 @@ tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_sample`](../math.lm2#L37524):**
+**Форма вызова [`ts_bspline_sample`](../math.lm2#L37523):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -1619,7 +1619,7 @@ math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points inp
 
 **Реализация C:** [tinyspline.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1393)
 
-Источник: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [LMX adapter: math.lm2:37507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [LMX adapter: math.lm2:37507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507)
+Источник: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [LMX adapter: math.lm2:37506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37506) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [LMX adapter: math.lm2:37506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37506)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1648,7 +1648,7 @@ TS_IO_ERROR Если при сохранении произошла ошибка
 TS_MALLOC
 Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_save`](../math.lm2#L37261):**
+**Форма вызова [`ts_bspline_save`](../math.lm2#L37260):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1656,7 +1656,7 @@ math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 
 **Реализация C:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3096)
 
-Источник: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [LMX adapter: math.lm2:37249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [LMX adapter: math.lm2:37249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249)
+Источник: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [LMX adapter: math.lm2:37248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37248) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [LMX adapter: math.lm2:37248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37248)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1684,7 +1684,7 @@ tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L38138):**
+**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L38137):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -1701,7 +1701,7 @@ ctrlp имеет длину ::ts_bspline_dimension.
 
 **Реализация C:** [tinyspline.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-247)
 
-Источник: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [LMX adapter: math.lm2:38125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [LMX adapter: math.lm2:38125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125)
+Источник: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [LMX adapter: math.lm2:38124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38124) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [LMX adapter: math.lm2:38124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38124)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1727,7 +1727,7 @@ tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , cons
 
 **Результат:** TS_SUCCESS Об успехе.
 
-**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L38104):**
+**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L38103):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -1744,7 +1744,7 @@ ctrlp имеет длину ::ts_bspline_len_control_points.
 
 **Реализация C:** [tinyspline.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-237)
 
-Источник: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [LMX adapter: math.lm2:38093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [LMX adapter: math.lm2:38093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093)
+Источник: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [LMX adapter: math.lm2:38092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38092) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [LMX adapter: math.lm2:38092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38092)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1774,7 +1774,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 TS_KNOTS_DECR Если установка узла `index` приводит к уменьшению вектора узла.
 TS_MULTIPLICITY Если установка узла по адресу `index` приводит к получению вектора узла, содержащего
 
-**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L38158):**
+**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L38157):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -1789,7 +1789,7 @@ math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_kno
 
 **Реализация C:** [tinyspline.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-368)
 
-Источник: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [LMX adapter: math.lm2:38143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [LMX adapter: math.lm2:38143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143)
+Источник: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [LMX adapter: math.lm2:38142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38142) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [LMX adapter: math.lm2:38142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38142)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1817,7 +1817,7 @@ tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal 
 TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если есть узел с кратностью > заказывайте
 
-**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L38120):**
+**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L38119):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -1834,7 +1834,7 @@ math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_statu
 
 **Реализация C:** [tinyspline.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-303)
 
-Источник: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [LMX adapter: math.lm2:38108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [LMX adapter: math.lm2:38108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108)
+Источник: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [LMX adapter: math.lm2:38107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38107) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [LMX adapter: math.lm2:38107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38107)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1906,7 +1906,7 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 
 **Результат:** Размер array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L38372):**
+**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L38371):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -1914,7 +1914,7 @@ math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-196)
 
-Источник: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1938,7 +1938,7 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 
 **Результат:** TS_SUCCESS Размер узла array `spline.`
 
-**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L38380):**
+**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L38379):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -1946,7 +1946,7 @@ math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
 
 **Реализация C:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-270)
 
-Источник: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+Источник: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [LMX adapter: math.lm2:38320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38320)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -1977,7 +1977,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_split`](../math.lm2#L37669):**
+**Форма вызова [`ts_bspline_split`](../math.lm2#L37668):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -1985,7 +1985,7 @@ math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split inpu
 
 **Реализация C:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2239)
 
-Источник: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [LMX adapter: math.lm2:37651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [LMX adapter: math.lm2:37651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651)
+Источник: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [LMX adapter: math.lm2:37650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37650) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [LMX adapter: math.lm2:37650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37650)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2018,7 +2018,7 @@ TS_NO_RESULT
 TS_MALLOC
 Если memory allocation не удалось.
 
-**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L37789):**
+**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L37788):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -2026,7 +2026,7 @@ math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot
 
 **Реализация C:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1743)
 
-Источник: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [LMX adapter: math.lm2:37770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [LMX adapter: math.lm2:37770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770)
+Источник: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [LMX adapter: math.lm2:37769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37769) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [LMX adapter: math.lm2:37769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37769)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2054,7 +2054,7 @@ tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal be
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_tension`](../math.lm2#L37689):**
+**Форма вызова [`ts_bspline_tension`](../math.lm2#L37688):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -2080,7 +2080,7 @@ author = {Холтен, Дэнни}, журнал = {IEEE Транзакции �
 
 **Реализация C:** [tinyspline.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2273)
 
-Источник: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [LMX adapter: math.lm2:37674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [LMX adapter: math.lm2:37674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674)
+Источник: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [LMX adapter: math.lm2:37673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37673) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [LMX adapter: math.lm2:37673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37673)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2107,7 +2107,7 @@ tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpl
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L37454):**
+**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L37453):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -2115,7 +2115,7 @@ math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_st
 
 **Реализация C:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2306)
 
-Источник: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [LMX adapter: math.lm2:37441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [LMX adapter: math.lm2:37441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441)
+Источник: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [LMX adapter: math.lm2:37440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37440) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [LMX adapter: math.lm2:37440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37440)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2142,7 +2142,7 @@ tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_json`](../math.lm2#L37403):**
+**Форма вызова [`ts_bspline_to_json`](../math.lm2#L37402):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -2150,7 +2150,7 @@ math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 
 **Реализация C:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3058)
 
-Источник: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [LMX adapter: math.lm2:37392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [LMX adapter: math.lm2:37392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392)
+Источник: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [LMX adapter: math.lm2:37391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37391) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [LMX adapter: math.lm2:37391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37391)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2174,7 +2174,7 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L37539):**
+**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L37538):**
 
 ```lm2
 math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -2182,7 +2182,7 @@ math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_
 
 **Реализация C:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1876)
 
-Источник: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [LMX adapter: math.lm2:37529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [LMX adapter: math.lm2:37529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529)
+Источник: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [LMX adapter: math.lm2:37528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37528) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [LMX adapter: math.lm2:37528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37528)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2212,7 +2212,7 @@ tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * kn
 **Результат:** TS_SUCCESS Об успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L37941):**
+**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L37940):**
 
 ```lm2
 math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -2229,7 +2229,7 @@ math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_l
 
 **Реализация C:** [tinyspline.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3418)
 
-Источник: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [LMX adapter: math.lm2:37924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [LMX adapter: math.lm2:37924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924)
+Источник: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [LMX adapter: math.lm2:37923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37923) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [LMX adapter: math.lm2:37923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37923)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2262,7 +2262,7 @@ TS_SUCCESS
 При успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L37965):**
+**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L37964):**
 
 ```lm2
 math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -2281,7 +2281,7 @@ math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths
 
 **Реализация C:** [tinyspline.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3336)
 
-Источник: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [LMX adapter: math.lm2:37946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [LMX adapter: math.lm2:37946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946)
+Источник: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [LMX adapter: math.lm2:37945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37945) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [LMX adapter: math.lm2:37945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37945)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2311,7 +2311,7 @@ tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const
 **Результат:** TS_SUCCESS Об успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L37989):**
+**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L37988):**
 
 ```lm2
 math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -2328,7 +2328,7 @@ math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths inpu
 
 **Реализация C:** [tinyspline.c:3399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3399)
 
-Источник: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [LMX adapter: math.lm2:37969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [LMX adapter: math.lm2:37969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969)
+Источник: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [LMX adapter: math.lm2:37968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37968) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [LMX adapter: math.lm2:37968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37968)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2355,7 +2355,7 @@ tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_copy`](../math.lm2#L37838):**
+**Форма вызова [`ts_deboornet_copy`](../math.lm2#L37837):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -2370,7 +2370,7 @@ math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 
 **Реализация C:** [tinyspline.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-737)
 
-Источник: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [LMX adapter: math.lm2:37827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [LMX adapter: math.lm2:37827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827)
+Источник: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [LMX adapter: math.lm2:37826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37826) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [LMX adapter: math.lm2:37826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37826)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2394,7 +2394,7 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 
 **Результат:** Размерность `net` (>= 1).
 
-**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L38417):**
+**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L38416):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -2402,7 +2402,7 @@ math.spline\tinyspline\ts_deboornet_dimension(input_net)
 
 **Реализация C:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-606)
 
-Источник: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2424,7 +2424,7 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_free`](../math.lm2#L38525):**
+**Форма вызова [`ts_deboornet_free`](../math.lm2#L38524):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_free(input_net)
@@ -2432,7 +2432,7 @@ math.spline\tinyspline\ts_deboornet_free(input_net)
 
 **Реализация C:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-730)
 
-Источник: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [LMX adapter: math.lm2:38520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [LMX adapter: math.lm2:38520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520)
+Источник: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [LMX adapter: math.lm2:38519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38519) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [LMX adapter: math.lm2:38519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38519)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2456,7 +2456,7 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 
 **Результат:** index [u_k, u_k+1) , где `u` является узлом `net.`.
 
-**Форма вызова [`ts_deboornet_index`](../math.lm2#L38424):**
+**Форма вызова [`ts_deboornet_index`](../math.lm2#L38423):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_index(input_net)
@@ -2464,7 +2464,7 @@ math.spline\tinyspline\ts_deboornet_index(input_net)
 
 **Реализация C:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-588)
 
-Источник: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2486,7 +2486,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 
 **Результат:** Новая сеть, данные которой указывают на NULL.
 
-**Форма вызова [`ts_deboornet_init`](../math.lm2#L38293):**
+**Форма вызова [`ts_deboornet_init`](../math.lm2#L38292):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_init()
@@ -2494,7 +2494,7 @@ math.spline\tinyspline\ts_deboornet_init()
 
 **Реализация C:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-693)
 
-Источник: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [LMX adapter: math.lm2:38286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [LMX adapter: math.lm2:38286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286)
+Источник: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [LMX adapter: math.lm2:38285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38285) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [LMX adapter: math.lm2:38285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38285)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2518,7 +2518,7 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 
 **Результат:** Узел `net.`
 
-**Форма вызова [`ts_deboornet_knot`](../math.lm2#L38493):**
+**Форма вызова [`ts_deboornet_knot`](../math.lm2#L38492):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_knot(input_net)
@@ -2526,7 +2526,7 @@ math.spline\tinyspline\ts_deboornet_knot(input_net)
 
 **Реализация C:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-582)
 
-Источник: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [LMX adapter: math.lm2:38486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [LMX adapter: math.lm2:38486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486)
+Источник: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [LMX adapter: math.lm2:38485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38485) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [LMX adapter: math.lm2:38485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38485)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2550,7 +2550,7 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 
 **Результат:** Длина array точек `net.`
 
-**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L38431):**
+**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L38430):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -2570,7 +2570,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [tinyspline.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-612)
 
-Источник: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2594,7 +2594,7 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 
 **Результат:** Длина результирующего array `net.`
 
-**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L38438):**
+**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L38437):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -2614,7 +2614,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [tinyspline.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-649)
 
-Источник: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2637,7 +2637,7 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_move`](../math.lm2#L38537):**
+**Форма вызова [`ts_deboornet_move`](../math.lm2#L38536):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -2645,7 +2645,7 @@ math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
 
 **Реализация C:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-752)
 
-Источник: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [LMX adapter: math.lm2:38529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [LMX adapter: math.lm2:38529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529)
+Источник: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [LMX adapter: math.lm2:38528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38528) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [LMX adapter: math.lm2:38528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38528)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2669,7 +2669,7 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 
 **Результат:** Кратность узла `net.`
 
-**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L38445):**
+**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L38444):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -2677,7 +2677,7 @@ math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
 
 **Реализация C:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-594)
 
-Источник: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2701,7 +2701,7 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 
 **Результат:** Число вставок, необходимых для оценки узла сети \p.
 
-**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L38452):**
+**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L38451):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -2709,7 +2709,7 @@ math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
 
 **Реализация C:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-600)
 
-Источник: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2733,7 +2733,7 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 
 **Результат:** Количество баллов `net.`
 
-**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L38459):**
+**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L38458):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -2741,7 +2741,7 @@ math.spline\tinyspline\ts_deboornet_num_points(input_net)
 
 **Реализация C:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-619)
 
-Источник: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2765,7 +2765,7 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 
 **Результат:** Количество точек в array результатов `net.`
 
-**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L38466):**
+**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L38465):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -2773,7 +2773,7 @@ math.spline\tinyspline\ts_deboornet_num_result(input_net)
 
 **Реализация C:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-656)
 
-Источник: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2800,7 +2800,7 @@ tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_points`](../math.lm2#L37806):**
+**Форма вызова [`ts_deboornet_points`](../math.lm2#L37805):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -2808,7 +2808,7 @@ math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 
 **Реализация C:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-637)
 
-Источник: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [LMX adapter: math.lm2:37794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [LMX adapter: math.lm2:37794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794)
+Источник: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [LMX adapter: math.lm2:37793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37793) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [LMX adapter: math.lm2:37793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37793)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2832,7 +2832,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array точек `net.`
 
-**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L38395):**
+**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L38394):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -2840,7 +2840,7 @@ math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
 
 **Реализация C:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-631)
 
-Источник: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
+Источник: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [LMX adapter: math.lm2:38384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38384) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [LMX adapter: math.lm2:38384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38384)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2867,7 +2867,7 @@ tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_result`](../math.lm2#L37822):**
+**Форма вызова [`ts_deboornet_result`](../math.lm2#L37821):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -2875,7 +2875,7 @@ math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 
 **Реализация C:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-674)
 
-Источник: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [LMX adapter: math.lm2:37810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [LMX adapter: math.lm2:37810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810)
+Источник: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [LMX adapter: math.lm2:37809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37809) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [LMX adapter: math.lm2:37809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37809)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2899,7 +2899,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array результатов `net.`
 
-**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L38405):**
+**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L38404):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -2907,7 +2907,7 @@ math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
 
 **Реализация C:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-668)
 
-Источник: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
+Источник: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [LMX adapter: math.lm2:38384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38384) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [LMX adapter: math.lm2:38384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38384)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2931,7 +2931,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 
 **Результат:** Размер array точек `net.`
 
-**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L38474):**
+**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L38473):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -2939,7 +2939,7 @@ math.spline\tinyspline\ts_deboornet_sof_points(input_net)
 
 **Реализация C:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-625)
 
-Источник: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2963,7 +2963,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 
 **Результат:** TS_SUCCESS Размер результирующего array `net.`.
 
-**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L38482):**
+**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L38481):**
 
 ```lm2
 math.spline\tinyspline\ts_deboornet_sof_result(input_net)
@@ -2971,7 +2971,7 @@ math.spline\tinyspline\ts_deboornet_sof_result(input_net)
 
 **Реализация C:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-662)
 
-Источник: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+Источник: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [LMX adapter: math.lm2:38408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38408)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -2997,7 +2997,7 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 
 **Результат:** Евклидово расстояние точек `x` и `y.`
 
-**Форма вызова [`ts_distance`](../math.lm2#L37886):**
+**Форма вызова [`ts_distance`](../math.lm2#L37885):**
 
 ```lm2
 math.spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -3005,7 +3005,7 @@ math.spline\tinyspline\ts_distance(input_x input_y input_dim)
 
 **Реализация C:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3466)
 
-Источник: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
+Источник: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [LMX adapter: math.lm2:37875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37875) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [LMX adapter: math.lm2:37875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37875)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3031,7 +3031,7 @@ int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
 **Результат:** 1 Если `x` и `y` равны.
 0 Если `x` и `y` не равны.
 
-**Форма вызова [`ts_knots_equal`](../math.lm2#L38551):**
+**Форма вызова [`ts_knots_equal`](../math.lm2#L38550):**
 
 ```lm2
 math.spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -3052,7 +3052,7 @@ int:
 
 **Реализация C:** [tinyspline.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3451)
 
-Источник: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [LMX adapter: math.lm2:38542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [LMX adapter: math.lm2:38542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542)
+Источник: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [LMX adapter: math.lm2:38541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38541) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [LMX adapter: math.lm2:38541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38541)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3076,7 +3076,7 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec2_init`](../math.lm2#L38221):**
+**Форма вызова [`ts_vec2_init`](../math.lm2#L38220):**
 
 ```lm2
 math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -3093,7 +3093,7 @@ out имеет размерность `2.`
 
 **Реализация C:** [tinyspline.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3148)
 
-Источник: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [LMX adapter: math.lm2:38213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [LMX adapter: math.lm2:38213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213)
+Источник: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [LMX adapter: math.lm2:38212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38212) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [LMX adapter: math.lm2:38212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38212)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3117,7 +3117,7 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec2_set`](../math.lm2#L38174):**
+**Форма вызова [`ts_vec2_set`](../math.lm2#L38173):**
 
 ```lm2
 math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -3134,7 +3134,7 @@ out имеет размерность `2.`
 
 **Реализация C:** [tinyspline.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3181)
 
-Источник: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+Источник: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3158,7 +3158,7 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_cross`](../math.lm2#L37851):**
+**Форма вызова [`ts_vec3_cross`](../math.lm2#L37850):**
 
 ```lm2
 math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -3173,7 +3173,7 @@ math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 
 **Реализация C:** [tinyspline.c:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3278)
 
-Источник: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [LMX adapter: math.lm2:37843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [LMX adapter: math.lm2:37843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843)
+Источник: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [LMX adapter: math.lm2:37842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37842) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [LMX adapter: math.lm2:37842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37842)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3198,7 +3198,7 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_init`](../math.lm2#L38235):**
+**Форма вызова [`ts_vec3_init`](../math.lm2#L38234):**
 
 ```lm2
 math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -3215,7 +3215,7 @@ out имеет размерность `3.`
 
 **Реализация C:** [tinyspline.c:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3157)
 
-Источник: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [LMX adapter: math.lm2:38226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [LMX adapter: math.lm2:38226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226)
+Источник: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [LMX adapter: math.lm2:38225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38225) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [LMX adapter: math.lm2:38225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38225)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3239,7 +3239,7 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_set`](../math.lm2#L38184):**
+**Форма вызова [`ts_vec3_set`](../math.lm2#L38183):**
 
 ```lm2
 math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -3256,7 +3256,7 @@ out имеет размерность `3.`
 
 **Реализация C:** [tinyspline.c:3192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3192)
 
-Источник: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+Источник: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3282,7 +3282,7 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec4_init`](../math.lm2#L38250):**
+**Форма вызова [`ts_vec4_init`](../math.lm2#L38249):**
 
 ```lm2
 math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -3299,7 +3299,7 @@ out имеет размерность `4.`
 
 **Реализация C:** [tinyspline.c:3168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3168)
 
-Источник: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [LMX adapter: math.lm2:38240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [LMX adapter: math.lm2:38240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240)
+Источник: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [LMX adapter: math.lm2:38239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38239) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [LMX adapter: math.lm2:38239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38239)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3323,7 +3323,7 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec4_set`](../math.lm2#L38194):**
+**Форма вызова [`ts_vec4_set`](../math.lm2#L38193):**
 
 ```lm2
 math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -3340,7 +3340,7 @@ out имеет размерность `4.`
 
 **Реализация C:** [tinyspline.c:3203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3203)
 
-Источник: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+Источник: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [LMX adapter: math.lm2:38162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38162)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3365,7 +3365,7 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_add`](../math.lm2#L37910):**
+**Форма вызова [`ts_vec_add`](../math.lm2#L37909):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -3373,7 +3373,7 @@ math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3214)
 
-Источник: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
+Источник: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [LMX adapter: math.lm2:37899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37899) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [LMX adapter: math.lm2:37899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37899)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3400,7 +3400,7 @@ tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsRea
 
 **Результат:** Угол между `x` и \y с <tt>0.0 <= angle <= 180.0</tt>.
 
-**Форма вызова [`ts_vec_angle`](../math.lm2#L37871):**
+**Форма вызова [`ts_vec_angle`](../math.lm2#L37870):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -3418,7 +3418,7 @@ NULL, . Ожидается, что `x` и `y` уже нормализованы.
 
 **Реализация C:** [tinyspline.c:3253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3253)
 
-Источник: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [LMX adapter: math.lm2:37856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [LMX adapter: math.lm2:37856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856)
+Источник: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [LMX adapter: math.lm2:37855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37855) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [LMX adapter: math.lm2:37855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37855)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3444,7 +3444,7 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 
 **Результат:** Скалярное произведение `x` и \y.
 
-**Форма вызова [`ts_vec_dot`](../math.lm2#L37895):**
+**Форма вызова [`ts_vec_dot`](../math.lm2#L37894):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -3478,7 +3478,7 @@ ReadTsVecDot:
 
 **Реализация C:** [tinyspline.c:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3241)
 
-Источник: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
+Источник: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [LMX adapter: math.lm2:37875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37875) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [LMX adapter: math.lm2:37875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37875)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3503,7 +3503,7 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 
 **Нативный результат:** `tsReal`.
 
-**Форма вызова [`ts_vec_mag`](../math.lm2#L38002):**
+**Форма вызова [`ts_vec_mag`](../math.lm2#L38001):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -3520,7 +3520,7 @@ math.spline\tinyspline\ts_vec_mag(input_x input_dim)
 
 **Реализация C:** [tinyspline.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3307)
 
-Источник: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [LMX adapter: math.lm2:37994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [LMX adapter: math.lm2:37994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994)
+Источник: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [LMX adapter: math.lm2:37993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37993) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [LMX adapter: math.lm2:37993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37993)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3545,7 +3545,7 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_mul`](../math.lm2#L38088):**
+**Форма вызова [`ts_vec_mul`](../math.lm2#L38087):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -3553,7 +3553,7 @@ math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 
 **Реализация C:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3318)
 
-Источник: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [LMX adapter: math.lm2:38077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [LMX adapter: math.lm2:38077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077)
+Источник: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [LMX adapter: math.lm2:38076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38076) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [LMX adapter: math.lm2:38076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38076)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3577,7 +3577,7 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_norm`](../math.lm2#L38016):**
+**Форма вызова [`ts_vec_norm`](../math.lm2#L38015):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -3594,7 +3594,7 @@ math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3292)
 
-Источник: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [LMX adapter: math.lm2:38007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [LMX adapter: math.lm2:38007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007)
+Источник: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [LMX adapter: math.lm2:38006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38006) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [LMX adapter: math.lm2:38006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38006)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)
 
@@ -3619,7 +3619,7 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_sub`](../math.lm2#L37919):**
+**Форма вызова [`ts_vec_sub`](../math.lm2#L37918):**
 
 ```lm2
 math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
@@ -3627,6 +3627,6 @@ math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3225)
 
-Источник: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
+Источник: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [LMX adapter: math.lm2:37899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37899) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [LMX adapter: math.lm2:37899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37899)
 
 [По теме: Как control points задают форму spline](../../../../html/read.html?doc=html/reading/splines.ru.md&lang=ru)

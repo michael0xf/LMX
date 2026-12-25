@@ -55,7 +55,7 @@ bool minmea_check ( const char * sentence , bool strict )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_check`](../geo.lm2#L3714):**
+**Форма вызова [`minmea_check`](../geo.lm2#L3713):**
 
 ```lm2
 geo.minmea\minmea_check(input_sentence input_strict)
@@ -77,7 +77,7 @@ if: flag
 
 **Реализация C:** [minmea.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-44)
 
-Источник: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-204) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704)
+Источник: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-204) · [LMX adapter: geo.lm2:3703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3703) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [LMX adapter: geo.lm2:3703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3703)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -101,7 +101,7 @@ uint8_t minmea_checksum ( const char * sentence )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`minmea_checksum`](../geo.lm2#L3660):**
+**Форма вызова [`minmea_checksum`](../geo.lm2#L3659):**
 
 ```lm2
 geo.minmea\minmea_checksum(input_sentence)
@@ -109,7 +109,7 @@ geo.minmea\minmea_checksum(input_sentence)
 
 **Реализация C:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-29)
 
-Источник: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-199) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653)
+Источник: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-199) · [LMX adapter: geo.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3652) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [LMX adapter: geo.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3652)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -135,7 +135,7 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`minmea_getdatetime`](../geo.lm2#L3885):**
+**Форма вызова [`minmea_getdatetime`](../geo.lm2#L3884):**
 
 ```lm2
 geo.minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -143,7 +143,7 @@ geo.minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 **Реализация C:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-643)
 
-Источник: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-253) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875)
+Источник: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-253) · [LMX adapter: geo.lm2:3874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3874) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [LMX adapter: geo.lm2:3874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3874)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -169,7 +169,7 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`minmea_gettime`](../geo.lm2#L3870):**
+**Форма вызова [`minmea_gettime`](../geo.lm2#L3869):**
 
 ```lm2
 geo.minmea\minmea_gettime(input_ts input_date input_time_)
@@ -177,7 +177,7 @@ geo.minmea\minmea_gettime(input_ts input_date input_time_)
 
 **Реализация C:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-665)
 
-Источник: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-258) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860)
+Источник: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-258) · [LMX adapter: geo.lm2:3859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3859) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [LMX adapter: geo.lm2:3859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3859)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -201,15 +201,15 @@ static inline bool minmea_isfield ( char c )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_isfield`](../geo.lm2#L3648):**
+**Форма вызова [`minmea_isfield`](../geo.lm2#L3647):**
 
 ```lm2
 geo.minmea\minmea_isfield(input_c)
 ```
 
-**Реализация в заголовке:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
+**Реализация в заголовке:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [LMX adapter: geo.lm2:3641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3641)
 
-Источник: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-306) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
+Источник: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-306) · [LMX adapter: geo.lm2:3641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3641) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [LMX adapter: geo.lm2:3641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3641)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -234,7 +234,7 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3743):**
+**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3742):**
 
 ```lm2
 geo.minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -242,7 +242,7 @@ geo.minmea\minmea_parse_gbs(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-395)
 
-Источник: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-240) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733)
+Источник: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-240) · [LMX adapter: geo.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3732) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [LMX adapter: geo.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3732)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -285,7 +285,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3757):**
+**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3756):**
 
 ```lm2
 geo.minmea\minmea_parse_gga(input_frame input_sentence)
@@ -293,7 +293,7 @@ geo.minmea\minmea_parse_gga(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-445)
 
-Источник: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3748) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-45)
+Источник: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [LMX adapter: geo.lm2:3747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3747) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-45)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -316,7 +316,7 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3771):**
+**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3770):**
 
 ```lm2
 geo.minmea\minmea_parse_gll(input_frame input_sentence)
@@ -324,7 +324,7 @@ geo.minmea\minmea_parse_gll(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-502)
 
-Источник: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [LMX adapter: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3762)
+Источник: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [LMX adapter: geo.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3761)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -347,7 +347,7 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3785):**
+**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3784):**
 
 ```lm2
 geo.minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -355,7 +355,7 @@ geo.minmea\minmea_parse_gsa(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-472)
 
-Источник: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [LMX adapter: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3776)
+Источник: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [LMX adapter: geo.lm2:3775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3775)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -398,7 +398,7 @@ case MINMEA_SENTENCE_GST: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3799):**
+**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3798):**
 
 ```lm2
 geo.minmea\minmea_parse_gst(input_frame input_sentence)
@@ -406,7 +406,7 @@ geo.minmea\minmea_parse_gst(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-525)
 
-Источник: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [LMX adapter: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3790) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-55)
+Источник: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [LMX adapter: geo.lm2:3789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3789) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-55)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -449,7 +449,7 @@ case MINMEA_SENTENCE_GSV: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3813):**
+**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3812):**
 
 ```lm2
 geo.minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -457,7 +457,7 @@ geo.minmea\minmea_parse_gsv(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-545)
 
-Источник: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [LMX adapter: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3804) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-77)
+Источник: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [LMX adapter: geo.lm2:3803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3803) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-77)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -500,7 +500,7 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3827):**
+**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3826):**
 
 ```lm2
 geo.minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -508,7 +508,7 @@ geo.minmea\minmea_parse_rmc(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-416)
 
-Источник: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [LMX adapter: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3818) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-24)
+Источник: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [LMX adapter: geo.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3817) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-24)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -527,12 +527,12 @@ GpsPosition:
     run:
         const: sentence :@char "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
         fix :geo.minmea\struct_minmea_sentence_rmc
-        Standard\assert(geo.minmea_check(sentence 1))
-        Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
-        Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-        Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
-        Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
-        Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+        standard.assert(geo.minmea_check(sentence 1))
+        standard.assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+        standard.assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+        standard.assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+        standard.assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+        standard.puts("GPS = 48.117300, 11.516667; time = 12:35:19")
         return: 0
 ```
 
@@ -579,7 +579,7 @@ case MINMEA_SENTENCE_VTG: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3841):**
+**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3840):**
 
 ```lm2
 geo.minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -587,7 +587,7 @@ geo.minmea\minmea_parse_vtg(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-583)
 
-Источник: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [LMX adapter: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3832) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-94)
+Источник: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [LMX adapter: geo.lm2:3831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3831) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-94)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -630,7 +630,7 @@ case MINMEA_SENTENCE_ZDA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3855):**
+**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3854):**
 
 ```lm2
 geo.minmea\minmea_parse_zda(input_frame input_sentence)
@@ -638,7 +638,7 @@ geo.minmea\minmea_parse_zda(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-619)
 
-Источник: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [LMX adapter: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3846) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-111)
+Источник: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [LMX adapter: geo.lm2:3845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3845) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-111)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -683,15 +683,15 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_rescale`](../geo.lm2#L3728):**
+**Форма вызова [`minmea_rescale`](../geo.lm2#L3727):**
 
 ```lm2
 geo.minmea\minmea_rescale(input_f input_new_scale)
 ```
 
-**Реализация в заголовке:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719)
+**Реализация в заголовке:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [LMX adapter: geo.lm2:3718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3718)
 
-Источник: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-263) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-30)
+Источник: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-263) · [LMX adapter: geo.lm2:3718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3718) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [LMX adapter: geo.lm2:3718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3718) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-30)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -747,7 +747,7 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`minmea_sentence`](../geo.lm2#L3671):**
+**Форма вызова [`minmea_sentence`](../geo.lm2#L3670):**
 
 ```lm2
 geo.minmea\minmea_sentence(input_id)
@@ -755,7 +755,7 @@ geo.minmea\minmea_sentence(input_id)
 
 **Реализация C:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-370)
 
-Источник: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-214) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665)
+Источник: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-214) · [LMX adapter: geo.lm2:3664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3664) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [LMX adapter: geo.lm2:3664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3664)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -800,7 +800,7 @@ int main(void)
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3700):**
+**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3699):**
 
 ```lm2
 geo.minmea\minmea_sentence_id(input_sentence input_strict)
@@ -808,7 +808,7 @@ geo.minmea\minmea_sentence_id(input_sentence input_strict)
 
 **Реализация C:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-377)
 
-Источник: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-219) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-21)
+Источник: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-219) · [LMX adapter: geo.lm2:3689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3689) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [LMX adapter: geo.lm2:3689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3689) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-21)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -833,7 +833,7 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_talker_id`](../geo.lm2#L3685):**
+**Форма вызова [`minmea_talker_id`](../geo.lm2#L3684):**
 
 ```lm2
 geo.minmea\minmea_talker_id(input_talker input_sentence)
@@ -841,7 +841,7 @@ geo.minmea\minmea_talker_id(input_talker input_sentence)
 
 **Реализация C:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-339)
 
-Источник: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-209) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676)
+Источник: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-209) · [LMX adapter: geo.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3675) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [LMX adapter: geo.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3675)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -885,15 +885,15 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_tocoord`](../geo.lm2#L3897):**
+**Форма вызова [`minmea_tocoord`](../geo.lm2#L3896):**
 
 ```lm2
 geo.minmea\minmea_tocoord(input_f)
 ```
 
-**Реализация в заголовке:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
+**Реализация в заголовке:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889)
 
-Источник: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-289) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-34)
+Источник: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-289) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-34)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
@@ -937,14 +937,14 @@ case MINMEA_SENTENCE_GGA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_tofloat`](../geo.lm2#L3903):**
+**Форма вызова [`minmea_tofloat`](../geo.lm2#L3902):**
 
 ```lm2
 geo.minmea\minmea_tofloat(input_f)
 ```
 
-**Реализация в заголовке:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
+**Реализация в заголовке:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889)
 
-Источник: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-278) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-36)
+Источник: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-278) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [LMX adapter: geo.lm2:3889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3889) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-36)
 
 [По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)

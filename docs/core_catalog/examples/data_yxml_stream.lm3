@@ -9,7 +9,7 @@ YxmlStream:
         const: input :@char @inputBytes[0]
         invalidBytes :[]char "<a></b>\0"
         const: invalid :@char @invalidBytes[0]
-        stack :@char Standard\malloc(512)
+        stack :@char standard.malloc(512)
         parser :document.markup\yxml\yxml_t
         event :document.markup\yxml\yxml_ret_t
         int:
@@ -17,18 +17,18 @@ YxmlStream:
             ends := 0
             rejected := 0
         i :size_t 0
-        Standard\assert(stack != 0)
+        standard.assert(stack != 0)
         document.markup\yxml_init(@parser, stack, 512)
         while: input[i] != 0
             event := document.markup\yxml_parse(@parser, input[i])
-            Standard\assert(event >= 0)
-            if: event = YxmlNative.YXML_ELEMSTART()
+            standard.assert(event >= 0)
+            if: event = yxml.YXML_ELEMSTART()
                 starts := starts + 1
-            if: event = YxmlNative.YXML_ELEMEND()
+            if: event = yxml.YXML_ELEMEND()
                 ends := ends + 1
             i := i + 1
-        Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative.YXML_OK())
-        Standard\assert(starts = 3 && ends = 3)
+        standard.assert(document.markup\yxml_eof(@parser) = yxml.YXML_OK())
+        standard.assert(starts = 3 && ends = 3)
         document.markup\yxml_init(@parser, stack, 512)
         i := 0
         while: invalid[i] != 0
@@ -37,7 +37,7 @@ YxmlStream:
                 rejected := 1
                 break
             i := i + 1
-        Standard\assert(rejected)
-        Standard\free(stack)
-        Standard\puts("elements: 3, malformed XML rejected")
+        standard.assert(rejected)
+        standard.free(stack)
+        standard.puts("elements: 3, malformed XML rejected")
         return: 0

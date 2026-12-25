@@ -11,6 +11,7 @@ from call_syntax import format_actuals
 from native_bindings import native_call_arguments
 from native_type_table import read_table, split_public_type
 from lmx_declarations import inspection_line
+from package_notation import package_path
 
 MANIFEST = "help/typed_adapters.json"
 
@@ -58,18 +59,25 @@ def load_adapters(root, snapshots=None, *, verify_sources=True):
         source = "bindings/typed/" + filename
         if source not in files:
             text = read(root / source)
-            files[source] = text.splitlines(), source_locations(text)
+            # The manifest retains graph coordinates. In an adapter file
+            # the initial coordinate comes from the filename. An extracted
+            # fragment can still carry its own explicit graph root.
+            package = Path(filename).stem
+            prefix = filename if path.startswith(package + "\\") else None
+            files[source] = text.splitlines(), source_locations(text, prefix)
             for name in re.findall(r'^include: "([\w.]+\.h)"', text, re.M):
                 if (root / source).with_name(name).is_file():
                     read((root / source).with_name(name))
         code, loc = files[source]
         namespace, name = path.rsplit("\\", 1)
         alias = _alias_tokens(code, loc[path])
-        body = alias[-1]
+        # Convert only the first step of an actual file reference. A name
+        # further down the path can be identical to the package name.
+        body = alias[-1].replace(".", "\\", 1)
         group = body.rsplit("\\", 1)[0]
         if (len(alias) != 4 or alias[2] != ":=" or not alias[0].startswith("@") or alias[1] != name
-                or not body.endswith("\\" + name) or not group.startswith(namespace + "\\")
-                or code[loc[namespace + "\\" + alias[0][1:-1]] - 1].split()[-1] != group):
+                or alias[-1] != package_path(body) or not body.endswith("\\" + name) or not group.startswith(namespace + "\\")
+                or code[loc[namespace + "\\" + alias[0][1:-1]] - 1].split()[-1] != package_path(group)):
             raise ValueError("Typed adapter alias differs from its DATA: " + path)
         line = loc[body]
         data, returns = [], None
@@ -127,7 +135,7 @@ def project_help(records, adapters):
         for field in a["data"]:
             ru, en = a["arguments"][field["name"]]
             args.append(dict(field, description_ru=ru, description=en, meaning_kind="typed_adapter"))
-        shape = path + "(" + format_actuals("input_" + arg["name"] for arg in args) + ")"
+        shape = package_path(path) + "(" + format_actuals("input_" + arg["name"] for arg in args) + ")"
         location = dict(path=a["adapter_file"], line=a["body_line"], body_path=a["body_path"])
         result[eid] = dict(row, typed_adapter=a, binding_path=path, available=True,
                            symbol=path.rsplit("\\", 1)[-1], adapter_source=location,

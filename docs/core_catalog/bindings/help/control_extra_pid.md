@@ -51,7 +51,7 @@ void PIDController_Init ( PIDController * pid )
 
 **Native result:** `void`.
 
-**Call shape [`PIDController_Init`](../control.lm2#L37):**
+**Call shape [`PIDController_Init`](../control.lm2#L36):**
 
 ```lm2
 control.pid\PIDController_Init(input_pid)
@@ -72,7 +72,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [PID.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
-Source: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
+Source: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:31](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-31)
 
 [Explore: How feedback guides a system towards a target](../../../../html/read.html?doc=html/reading/feedback-control.en.md&lang=en)
 
@@ -96,7 +96,7 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 
 **Native result:** `float`.
 
-**Call shape [`PIDController_Update`](../control.lm2#L27):**
+**Call shape [`PIDController_Update`](../control.lm2#L26):**
 
 ```lm2
 control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -104,7 +104,7 @@ control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
 
 **C implementation:** [PID.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
-Source: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
+Source: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
 
 [Explore: How feedback guides a system towards a target](../../../../html/read.html?doc=html/reading/feedback-control.en.md&lang=en)
 
@@ -121,7 +121,7 @@ BoundedHeaterControl:
     return: int
     run:
         pid :control.pid\PIDController
-        Standard\memset(@pid 0 sizeof(pid))
+        standard.memset(@pid 0 sizeof(pid))
         pid\Kp := 2
         pid\T := 1
         pid\tau := 1
@@ -130,9 +130,9 @@ BoundedHeaterControl:
         pid\limMinInt := 0
         pid\limMaxInt := 0
         control.PIDController_Init(@pid)
-        Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
-        Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
-        Standard\puts("heater commands = 8, 2")
+        standard.assert(control.PIDController_Update(@pid 25 20) = 8)
+        standard.assert(control.PIDController_Update(@pid 25 24) = 2)
+        standard.puts("heater commands = 8, 2")
         return: 0
 ```
 

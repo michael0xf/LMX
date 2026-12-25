@@ -1333,7 +1333,7 @@ net создан с linear activation, input=[3]. Weight и bias назнача�
 net\layers[1]\neurons[0]\weights[0] := 2
 net\layers[1]\neurons[0]\bias := 1
 ml.forward_propagation(net @input[0])
-Standard\assert(net\layers[1]\neurons[0]\output = 7)
+standard.assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
@@ -1374,9 +1374,9 @@ before :double prediction[0]
 ml.genann_train(network @input[0] @desired[0] 0.1)
 prediction := ml.genann_run(network @input[0])
 after :double prediction[0]
-Standard\assert(before = 0.0)
-Standard\assert(math.fabs(after - 2.0) < 1e-12)
-Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+standard.assert(before = 0.0)
+standard.assert(math.fabs(after - 2.0) < 1e-12)
+standard.assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
 ```
 
 genann_train выполняет одно обновление. Новый ответ 2 ближе к 4, но этот единственный опыт не оценивает обобщение на другие входы.
@@ -1411,13 +1411,13 @@ ReLU, rectified linear unit, возвращает max(0, x): положител�
 operation связывает входной float tensor [-2, 0, 3, -0.5] и выход с shape [4], то есть четырьмя элементами.
 
 ```lmx
-Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
-Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative.success())
+standard.assert(ml.nnabla\allocate_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
+standard.assert(ml.nnabla\exec_relu(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
 i :int 0
 while: i < 4
-    Standard\assert(result[i] = expected[i])
+    standard.assert(result[i] = expected[i])
     i := i + 1
-Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
+standard.assert(ml.nnabla\free_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())
 ```
 
 Проверка проходит все четыре ожидаемые значения [0, 0, 3, 0], затем освобождает рабочие данные ReLU.

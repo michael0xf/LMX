@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/micro_mlp_afan_neural_network.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L10).
+Адаптеры: [ml](../bindings/ml.lm2#L9).
 
 Версия: `pinned snapshot 2024-07-05`.
 Записей: **12**; кандидатов вызова: **12**; scalar prototypes: **1**.

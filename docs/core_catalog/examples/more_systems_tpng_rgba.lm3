@@ -9,9 +9,9 @@ MoreSystemsTpngRgba:
             width := 0
             height := 0
         expected :[]uchar [255 0 0 255 0 255 0 128]
-        rgba :@uchar image.tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
-        Standard\assert(rgba != 0 && width = 2 && height = 1)
-        Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
-        Standard\free(rgba)
-        Standard\puts("PNG: opaque red and translucent green")
+        rgba :@uchar image.tpng\tpng_get_rgba(@(more_systems_media.SystemsFixtures\png[0]) length(more_systems_media.SystemsFixtures\png) @width @height)
+        standard.assert(rgba != 0 && width = 2 && height = 1)
+        standard.assert(standard.memcmp(rgba @expected[0] 8) = 0)
+        standard.free(rgba)
+        standard.puts("PNG: opaque red and translucent green")
         return: 0

@@ -56,7 +56,7 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 
 **Native result:** `size_t`.
 
-**Call shape [`constrained_write`](../audio.lm2#L56528):**
+**Call shape [`constrained_write`](../audio.lm2#L56527):**
 
 ```lm2
 audio.modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -64,7 +64,7 @@ audio.modem\quiet\constrained_write(input_src input_src_len input_dst input_dest
 
 **C implementation:** [utility.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-29)
 
-Source: [common.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-39) · [LMX adapter: audio.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56517)
+Source: [common.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-39) · [LMX adapter: audio.lm2:56516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56516)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -86,7 +86,7 @@ static size_t decoder_max_len ( decoder * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`decoder_max_len`](../audio.lm2#L56640):**
+**Call shape [`decoder_max_len`](../audio.lm2#L56639):**
 
 ```lm2
 audio.modem\quiet\decoder_max_len(input_d)
@@ -94,7 +94,7 @@ audio.modem\quiet\decoder_max_len(input_d)
 
 **C implementation:** [decoder.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-492)
 
-Source: [decoder.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-62) · [LMX adapter: audio.lm2:56634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56634)
+Source: [decoder.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-62) · [LMX adapter: audio.lm2:56633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56633)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -115,7 +115,7 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_modem_create`](../audio.lm2#L56032):**
+**Call shape [`decoder_modem_create`](../audio.lm2#L56031):**
 
 ```lm2
 audio.modem\quiet\decoder_modem_create(input_opt input_d)
@@ -123,7 +123,7 @@ audio.modem\quiet\decoder_modem_create(input_opt input_d)
 
 **C implementation:** [decoder.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-185)
 
-Source: [decoder.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-61) · [LMX adapter: audio.lm2:56024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56024)
+Source: [decoder.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-61) · [LMX adapter: audio.lm2:56023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56023)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -144,7 +144,7 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_ofdm_create`](../audio.lm2#L56040):**
+**Call shape [`decoder_ofdm_create`](../audio.lm2#L56039):**
 
 ```lm2
 audio.modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -152,7 +152,7 @@ audio.modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 **C implementation:** [decoder.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-151)
 
-Source: [decoder.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-60) · [LMX adapter: audio.lm2:56024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56024)
+Source: [decoder.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-60) · [LMX adapter: audio.lm2:56023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56023)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -180,7 +180,7 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 
 **Native result:** `int`.
 
-**Call shape [`decoder_on_decode`](../audio.lm2#L56552):**
+**Call shape [`decoder_on_decode`](../audio.lm2#L56551):**
 
 ```lm2
 audio.modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -188,7 +188,7 @@ audio.modem\quiet\decoder_on_decode(input_header input_header_valid input_payloa
 
 **C implementation:** [decoder.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-111)
 
-Source: [decoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:56533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56533)
+Source: [decoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:56532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56532)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -210,7 +210,7 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 
 **Native result:** `demodulator *`.
 
-**Call shape [`demodulator_create`](../audio.lm2#L56583):**
+**Call shape [`demodulator_create`](../audio.lm2#L56582):**
 
 ```lm2
 audio.modem\quiet\demodulator_create(input_opt)
@@ -218,7 +218,7 @@ audio.modem\quiet\demodulator_create(input_opt)
 
 **C implementation:** [demodulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-3)
 
-Source: [demodulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56577)
+Source: [demodulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56576)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -238,7 +238,7 @@ void demodulator_destroy ( demodulator * d )
 
 **Native result:** `void`.
 
-**Call shape [`demodulator_destroy`](../audio.lm2#L56649):**
+**Call shape [`demodulator_destroy`](../audio.lm2#L56648):**
 
 ```lm2
 audio.modem\quiet\demodulator_destroy(input_d)
@@ -246,7 +246,7 @@ audio.modem\quiet\demodulator_destroy(input_d)
 
 **C implementation:** [demodulator.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-83)
 
-Source: [demodulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:56645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56645)
+Source: [demodulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:56644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56644)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -269,7 +269,7 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush`](../audio.lm2#L56175):**
+**Call shape [`demodulator_flush`](../audio.lm2#L56174):**
 
 ```lm2
 audio.modem\quiet\demodulator_flush(input_d input_symbols)
@@ -277,7 +277,7 @@ audio.modem\quiet\demodulator_flush(input_d input_symbols)
 
 **C implementation:** [demodulator.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-69)
 
-Source: [demodulator.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-8) · [LMX adapter: audio.lm2:56168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56168)
+Source: [demodulator.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-8) · [LMX adapter: audio.lm2:56167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56167)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -299,7 +299,7 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L56572):**
+**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L56571):**
 
 ```lm2
 audio.modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -307,7 +307,7 @@ audio.modem\quiet\demodulator_flush_symbol_len(input_d)
 
 **C implementation:** [demodulator.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-61)
 
-Source: [demodulator.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-10) · [LMX adapter: audio.lm2:56566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56566)
+Source: [demodulator.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-10) · [LMX adapter: audio.lm2:56565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56565)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -332,7 +332,7 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_recv`](../audio.lm2#L56163):**
+**Call shape [`demodulator_recv`](../audio.lm2#L56162):**
 
 ```lm2
 audio.modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -340,7 +340,7 @@ audio.modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 **C implementation:** [demodulator.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-28)
 
-Source: [demodulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:56152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56152)
+Source: [demodulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:56151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56151)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -363,7 +363,7 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 
 **Native result:** `size_t`.
 
-**Call shape [`encoder_fillsymbols`](../audio.lm2#L56189):**
+**Call shape [`encoder_fillsymbols`](../audio.lm2#L56188):**
 
 ```lm2
 audio.modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -371,7 +371,7 @@ audio.modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 **C implementation:** [encoder.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-323)
 
-Source: [encoder.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-56) · [LMX adapter: audio.lm2:56180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56180)
+Source: [encoder.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-56) · [LMX adapter: audio.lm2:56179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56179)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -393,7 +393,7 @@ static int encoder_is_assembled ( encoder * e )
 
 **Native result:** `int`.
 
-**Call shape [`encoder_is_assembled`](../audio.lm2#L56660):**
+**Call shape [`encoder_is_assembled`](../audio.lm2#L56659):**
 
 ```lm2
 audio.modem\quiet\encoder_is_assembled(input_e)
@@ -401,7 +401,7 @@ audio.modem\quiet\encoder_is_assembled(input_e)
 
 **C implementation:** [encoder.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-199)
 
-Source: [encoder.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-55) · [LMX adapter: audio.lm2:56654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56654)
+Source: [encoder.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-55) · [LMX adapter: audio.lm2:56653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56653)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -422,7 +422,7 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_modem_create`](../audio.lm2#L56053):**
+**Call shape [`encoder_modem_create`](../audio.lm2#L56052):**
 
 ```lm2
 audio.modem\quiet\encoder_modem_create(input_opt input_e)
@@ -430,7 +430,7 @@ audio.modem\quiet\encoder_modem_create(input_opt input_e)
 
 **C implementation:** [encoder.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-39)
 
-Source: [encoder.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-54) · [LMX adapter: audio.lm2:56045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56045)
+Source: [encoder.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-54) · [LMX adapter: audio.lm2:56044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56044)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -451,7 +451,7 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_ofdm_create`](../audio.lm2#L56061):**
+**Call shape [`encoder_ofdm_create`](../audio.lm2#L56060):**
 
 ```lm2
 audio.modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -459,7 +459,7 @@ audio.modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 **C implementation:** [encoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-3)
 
-Source: [encoder.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-53) · [LMX adapter: audio.lm2:56045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56045)
+Source: [encoder.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-53) · [LMX adapter: audio.lm2:56044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56044)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -481,7 +481,7 @@ modulator * modulator_create ( const modulator_options * opt )
 
 **Native result:** `modulator *`.
 
-**Call shape [`modulator_create`](../audio.lm2#L56594):**
+**Call shape [`modulator_create`](../audio.lm2#L56593):**
 
 ```lm2
 audio.modem\quiet\modulator_create(input_opt)
@@ -489,7 +489,7 @@ audio.modem\quiet\modulator_create(input_opt)
 
 **C implementation:** [modulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-3)
 
-Source: [modulator.h:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-3) · [LMX adapter: audio.lm2:56588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56588)
+Source: [modulator.h:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-3) · [LMX adapter: audio.lm2:56587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56587)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -509,7 +509,7 @@ void modulator_destroy ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_destroy`](../audio.lm2#L56680):**
+**Call shape [`modulator_destroy`](../audio.lm2#L56679):**
 
 ```lm2
 audio.modem\quiet\modulator_destroy(input_m)
@@ -517,7 +517,7 @@ audio.modem\quiet\modulator_destroy(input_m)
 
 **C implementation:** [modulator.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-114)
 
-Source: [modulator.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-14) · [LMX adapter: audio.lm2:56675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56675)
+Source: [modulator.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-14) · [LMX adapter: audio.lm2:56674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56674)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -544,7 +544,7 @@ size_t modulator_emit ( modulator * m , const float complex * symbols , size_t s
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_emit`](../audio.lm2#L56208):**
+**Call shape [`modulator_emit`](../audio.lm2#L56207):**
 
 ```lm2
 audio.modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -552,7 +552,7 @@ audio.modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_sa
 
 **C implementation:** [modulator.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-50)
 
-Source: [modulator.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-47) · [modulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:56194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56194) · [modulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:56194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56194)
+Source: [modulator.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-47) · [modulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:56193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56193) · [modulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:56193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56193)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -575,7 +575,7 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush`](../audio.lm2#L56221):**
+**Call shape [`modulator_flush`](../audio.lm2#L56220):**
 
 ```lm2
 audio.modem\quiet\modulator_flush(input_m input_samples)
@@ -583,7 +583,7 @@ audio.modem\quiet\modulator_flush(input_m input_samples)
 
 **C implementation:** [modulator.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-87)
 
-Source: [modulator.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-12) · [LMX adapter: audio.lm2:56213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56213)
+Source: [modulator.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-12) · [LMX adapter: audio.lm2:56212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56212)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -605,7 +605,7 @@ size_t modulator_flush_sample_len ( modulator * m )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush_sample_len`](../audio.lm2#L56671):**
+**Call shape [`modulator_flush_sample_len`](../audio.lm2#L56670):**
 
 ```lm2
 audio.modem\quiet\modulator_flush_sample_len(input_m)
@@ -613,7 +613,7 @@ audio.modem\quiet\modulator_flush_sample_len(input_m)
 
 **C implementation:** [modulator.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-79)
 
-Source: [modulator.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-11) · [LMX adapter: audio.lm2:56665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56665)
+Source: [modulator.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-11) · [LMX adapter: audio.lm2:56664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56664)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -633,7 +633,7 @@ void modulator_reset ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_reset`](../audio.lm2#L56686):**
+**Call shape [`modulator_reset`](../audio.lm2#L56685):**
 
 ```lm2
 audio.modem\quiet\modulator_reset(input_m)
@@ -641,7 +641,7 @@ audio.modem\quiet\modulator_reset(input_m)
 
 **C implementation:** [modulator.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-105)
 
-Source: [modulator.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-13) · [LMX adapter: audio.lm2:56675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56675)
+Source: [modulator.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-13) · [LMX adapter: audio.lm2:56674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56674)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -664,7 +664,7 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_sample_len`](../audio.lm2#L56086):**
+**Call shape [`modulator_sample_len`](../audio.lm2#L56085):**
 
 ```lm2
 audio.modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -672,7 +672,7 @@ audio.modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 **C implementation:** [modulator.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-31)
 
-Source: [modulator.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-4) · [LMX adapter: audio.lm2:56078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56078)
+Source: [modulator.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-4) · [LMX adapter: audio.lm2:56077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56077)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -695,7 +695,7 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_symbol_len`](../audio.lm2#L56074):**
+**Call shape [`modulator_symbol_len`](../audio.lm2#L56073):**
 
 ```lm2
 audio.modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -703,7 +703,7 @@ audio.modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 **C implementation:** [modulator.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-39)
 
-Source: [modulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56066)
+Source: [modulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56065)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -725,7 +725,7 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L56604):**
+**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L56603):**
 
 ```lm2
 audio.modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -733,7 +733,7 @@ audio.modem\quiet\ofdm_subcarriers_create(input_opt)
 
 **C implementation:** [utility.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-3)
 
-Source: [common.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-38) · [LMX adapter: audio.lm2:56599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56599)
+Source: [common.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-38) · [LMX adapter: audio.lm2:56598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56598)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -757,7 +757,7 @@ unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 
 **Result:** Total number of frames received with failed checksums
 
-**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L56617):**
+**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L56616):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -765,7 +765,7 @@ audio.modem\quiet\quiet_decoder_checksum_fails(input_d)
 
 **C implementation:** [decoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-3)
 
-Source: [quiet.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1074) · [LMX adapter: audio.lm2:56609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56609) · [quiet.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1083) · [LMX adapter: audio.lm2:56609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56609)
+Source: [quiet.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1074) · [LMX adapter: audio.lm2:56608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56608) · [quiet.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1083) · [LMX adapter: audio.lm2:56608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56608)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -787,7 +787,7 @@ void quiet_decoder_close ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_close`](../audio.lm2#L56726):**
+**Call shape [`quiet_decoder_close`](../audio.lm2#L56725):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_close(input_d)
@@ -795,7 +795,7 @@ audio.modem\quiet\quiet_decoder_close(input_d)
 
 **C implementation:** [decoder.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-686)
 
-Source: [quiet.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1060) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1072) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1060) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1072) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -821,7 +821,7 @@ ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * sampl
 
 **Result:** number of samples consumed, or 0 if the decoder is closed
 
-**Call shape [`quiet_decoder_consume`](../audio.lm2#L56241):**
+**Call shape [`quiet_decoder_consume`](../audio.lm2#L56240):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -829,7 +829,7 @@ audio.modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 
 **C implementation:** [decoder.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-500)
 
-Source: [quiet.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1008) · [LMX adapter: audio.lm2:56226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56226) · [quiet.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1025) · [LMX adapter: audio.lm2:56226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56226)
+Source: [quiet.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1008) · [LMX adapter: audio.lm2:56225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56225) · [quiet.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1025) · [LMX adapter: audio.lm2:56225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56225)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -855,7 +855,7 @@ const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * 
 **Result:** quiet_decoder_frame_stats which is an array of structs containing
 stats info, num_frames long
 
-**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L56260):**
+**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L56259):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -863,7 +863,7 @@ audio.modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 
 **C implementation:** [decoder.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-360)
 
-Source: [quiet.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1085) · [LMX adapter: audio.lm2:56246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56246) · [quiet.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1106) · [LMX adapter: audio.lm2:56246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56246)
+Source: [quiet.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1085) · [LMX adapter: audio.lm2:56245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56245) · [quiet.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1106) · [LMX adapter: audio.lm2:56245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56245)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -888,7 +888,7 @@ quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float
 
 **Result:** pointer to new decoder object, or NULL if creation failed.
 
-**Call shape [`quiet_decoder_create`](../audio.lm2#L56102):**
+**Call shape [`quiet_decoder_create`](../audio.lm2#L56101):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -896,7 +896,7 @@ audio.modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 
 **C implementation:** [decoder.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-229)
 
-Source: [quiet.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-924) · [LMX adapter: audio.lm2:56091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56091) · [quiet.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-937) · [LMX adapter: audio.lm2:56091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56091)
+Source: [quiet.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-924) · [LMX adapter: audio.lm2:56090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56090) · [quiet.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-937) · [LMX adapter: audio.lm2:56090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56090)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -918,7 +918,7 @@ void quiet_decoder_destroy ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_destroy`](../audio.lm2#L56734):**
+**Call shape [`quiet_decoder_destroy`](../audio.lm2#L56733):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_destroy(input_d)
@@ -926,7 +926,7 @@ audio.modem\quiet\quiet_decoder_destroy(input_d)
 
 **C implementation:** [decoder.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-698)
 
-Source: [quiet.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1137) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1145) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1137) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1145) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -948,7 +948,7 @@ void quiet_decoder_disable_stats ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L56741):**
+**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L56740):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -956,7 +956,7 @@ audio.modem\quiet\quiet_decoder_disable_stats(input_d)
 
 **C implementation:** [decoder.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-327)
 
-Source: [quiet.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1124) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1131) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1124) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1131) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -978,7 +978,7 @@ void quiet_decoder_enable_stats ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L56750):**
+**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L56749):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -986,7 +986,7 @@ audio.modem\quiet\quiet_decoder_enable_stats(input_d)
 
 **C implementation:** [decoder.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-310)
 
-Source: [quiet.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1110) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1122) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1110) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1122) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1008,7 +1008,7 @@ void quiet_decoder_flush ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_flush`](../audio.lm2#L56759):**
+**Call shape [`quiet_decoder_flush`](../audio.lm2#L56758):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_flush(input_d)
@@ -1016,7 +1016,7 @@ audio.modem\quiet\quiet_decoder_flush(input_d)
 
 **C implementation:** [decoder.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-615)
 
-Source: [quiet.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1047) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1058) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1047) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1058) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1040,7 +1040,7 @@ bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 
 **Result:** true if a frame is likely being received
 
-**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L56703):**
+**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L56702):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -1062,7 +1062,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [decoder.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-601)
 
-Source: [quiet.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1027) · [LMX adapter: audio.lm2:56691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56691) · [quiet.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1045) · [LMX adapter: audio.lm2:56691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56691)
+Source: [quiet.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1027) · [LMX adapter: audio.lm2:56690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56690) · [quiet.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1045) · [LMX adapter: audio.lm2:56690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56690)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1088,7 +1088,7 @@ quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * pro
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L55987):**
+**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L55986):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -1096,7 +1096,7 @@ audio.modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 
 **C implementation:** [profile.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-310)
 
-Source: [quiet.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-557) · [LMX adapter: audio.lm2:55971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55971) · [quiet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-578) · [LMX adapter: audio.lm2:55971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55971)
+Source: [quiet.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-557) · [LMX adapter: audio.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55970) · [quiet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-578) · [LMX adapter: audio.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55970)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1122,7 +1122,7 @@ quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , co
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L55889):**
+**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L55888):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1130,7 +1130,7 @@ audio.modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 
 **C implementation:** [profile.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-324)
 
-Source: [quiet.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-581) · [LMX adapter: audio.lm2:55877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55877) · [quiet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-594) · [LMX adapter: audio.lm2:55877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55877)
+Source: [quiet.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-581) · [LMX adapter: audio.lm2:55876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55876) · [quiet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-594) · [LMX adapter: audio.lm2:55876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55876)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1156,7 +1156,7 @@ quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const c
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L55919):**
+**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L55918):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1164,7 +1164,7 @@ audio.modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 
 **C implementation:** [profile.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-339)
 
-Source: [quiet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-597) · [LMX adapter: audio.lm2:55909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55909) · [quiet.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-608) · [LMX adapter: audio.lm2:55909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55909)
+Source: [quiet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-597) · [LMX adapter: audio.lm2:55908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55908) · [quiet.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-608) · [LMX adapter: audio.lm2:55908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55908)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1191,7 +1191,7 @@ ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
 available
 
-**Call shape [`quiet_decoder_recv`](../audio.lm2#L56286):**
+**Call shape [`quiet_decoder_recv`](../audio.lm2#L56285):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1199,7 +1199,7 @@ audio.modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 
 **C implementation:** [decoder.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-447)
 
-Source: [quiet.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-939) · [LMX adapter: audio.lm2:56265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56265) · [quiet.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-974) · [LMX adapter: audio.lm2:56265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56265)
+Source: [quiet.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-939) · [LMX adapter: audio.lm2:56264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56264) · [quiet.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-974) · [LMX adapter: audio.lm2:56264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56264)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1221,7 +1221,7 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 
 **Native result:** `const quiet_decoder_frame_stats *`.
 
-**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L56713):**
+**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L56712):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1229,7 +1229,7 @@ audio.modem\quiet\quiet_decoder_recv_stats(input_d)
 
 **C implementation:** [decoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-366)
 
-Source: [quiet.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1108) · [LMX adapter: audio.lm2:56707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56707)
+Source: [quiet.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1108) · [LMX adapter: audio.lm2:56706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56706)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1253,7 +1253,7 @@ void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L56304):**
+**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L56303):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1261,7 +1261,7 @@ audio.modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 
 **C implementation:** [decoder.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-282)
 
-Source: [quiet.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-976) · [LMX adapter: audio.lm2:56291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56291) · [quiet.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-994) · [LMX adapter: audio.lm2:56291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56291)
+Source: [quiet.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-976) · [LMX adapter: audio.lm2:56290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56290) · [quiet.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-994) · [LMX adapter: audio.lm2:56290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56290)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1283,7 +1283,7 @@ void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L56767):**
+**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L56766):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1291,7 +1291,7 @@ audio.modem\quiet\quiet_decoder_set_nonblocking(input_d)
 
 **C implementation:** [decoder.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-288)
 
-Source: [quiet.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-996) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717) · [quiet.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1006) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-996) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716) · [quiet.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1006) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1313,7 +1313,7 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L56313):**
+**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L56312):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1321,7 +1321,7 @@ audio.modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 **C implementation:** [decoder.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-294)
 
-Source: [quiet.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1133) · [LMX adapter: audio.lm2:56291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56291)
+Source: [quiet.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1133) · [LMX adapter: audio.lm2:56290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56290)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1341,7 +1341,7 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L56773):**
+**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L56772):**
 
 ```lm2
 audio.modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1349,7 +1349,7 @@ audio.modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 
 **C implementation:** [decoder.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-302)
 
-Source: [quiet.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1135) · [LMX adapter: audio.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+Source: [quiet.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1135) · [LMX adapter: audio.lm2:56716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56716)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1374,7 +1374,7 @@ size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 
 **Result:** the new frame length
 
-**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L56402):**
+**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L56401):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -1382,7 +1382,7 @@ audio.modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 
 **C implementation:** [encoder.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-143)
 
-Source: [quiet.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-822) · [LMX adapter: audio.lm2:56386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56386) · [quiet.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-842) · [LMX adapter: audio.lm2:56386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56386)
+Source: [quiet.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-822) · [LMX adapter: audio.lm2:56385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56385) · [quiet.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-842) · [LMX adapter: audio.lm2:56385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56385)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1404,7 +1404,7 @@ void quiet_encoder_close ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_close`](../audio.lm2#L56785):**
+**Call shape [`quiet_encoder_close`](../audio.lm2#L56784):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_close(input_e)
@@ -1412,7 +1412,7 @@ audio.modem\quiet\quiet_encoder_close(input_e)
 
 **C implementation:** [encoder.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-243)
 
-Source: [quiet.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-895) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778) · [quiet.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-905) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+Source: [quiet.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-895) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777) · [quiet.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-905) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1437,7 +1437,7 @@ quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float
 
 **Result:** pointer to a new encoder object, or NULL if creation failed
 
-**Call shape [`quiet_encoder_create`](../audio.lm2#L56118):**
+**Call shape [`quiet_encoder_create`](../audio.lm2#L56117):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -1445,7 +1445,7 @@ audio.modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 
 **C implementation:** [encoder.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-83)
 
-Source: [quiet.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-708) · [LMX adapter: audio.lm2:56107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56107) · [quiet.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-720) · [LMX adapter: audio.lm2:56107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56107)
+Source: [quiet.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-708) · [LMX adapter: audio.lm2:56106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56106) · [quiet.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-720) · [LMX adapter: audio.lm2:56106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56106)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1467,7 +1467,7 @@ void quiet_encoder_destroy ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_destroy`](../audio.lm2#L56793):**
+**Call shape [`quiet_encoder_destroy`](../audio.lm2#L56792):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_destroy(input_e)
@@ -1475,7 +1475,7 @@ audio.modem\quiet\quiet_encoder_destroy(input_e)
 
 **C implementation:** [encoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-489)
 
-Source: [quiet.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-907) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778) · [quiet.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-915) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+Source: [quiet.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-907) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777) · [quiet.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-915) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1511,7 +1511,7 @@ is empty and there are no frames ready to send, but the queue is still
 open. If and only if the queue is *closed* and has been completely read,
 quiet_encoder_emit will return 0 to signal EOF.
 
-**Call shape [`quiet_encoder_emit`](../audio.lm2#L56369):**
+**Call shape [`quiet_encoder_emit`](../audio.lm2#L56368):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -1519,7 +1519,7 @@ audio.modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 
 **C implementation:** [encoder.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-374)
 
-Source: [quiet.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-853) · [LMX adapter: audio.lm2:56343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56343) · [quiet.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-893) · [LMX adapter: audio.lm2:56343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56343)
+Source: [quiet.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-853) · [LMX adapter: audio.lm2:56342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56342) · [quiet.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-893) · [LMX adapter: audio.lm2:56342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56342)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1544,7 +1544,7 @@ size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 **Result:** encoder's maximum frame length, e.g. the largest length that can
 be passed to quiet_encoder_send
 
-**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L56629):**
+**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L56628):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -1552,7 +1552,7 @@ audio.modem\quiet\quiet_encoder_get_frame_len(input_e)
 
 **C implementation:** [encoder.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-139)
 
-Source: [quiet.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-844) · [LMX adapter: audio.lm2:56622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56622) · [quiet.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-851) · [LMX adapter: audio.lm2:56622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56622)
+Source: [quiet.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-844) · [LMX adapter: audio.lm2:56621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56621) · [quiet.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-851) · [LMX adapter: audio.lm2:56621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56621)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1578,7 +1578,7 @@ quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * pro
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L56002):**
+**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L56001):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -1586,7 +1586,7 @@ audio.modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 
 **C implementation:** [profile.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-150)
 
-Source: [quiet.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-611) · [LMX adapter: audio.lm2:55991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55991) · [quiet.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-622) · [LMX adapter: audio.lm2:55991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55991)
+Source: [quiet.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-611) · [LMX adapter: audio.lm2:55990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55990) · [quiet.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-622) · [LMX adapter: audio.lm2:55990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55990)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1612,7 +1612,7 @@ quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , co
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L55905):**
+**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L55904):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -1632,7 +1632,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [profile.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-164)
 
-Source: [quiet.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-625) · [LMX adapter: audio.lm2:55893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55893) · [quiet.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-638) · [LMX adapter: audio.lm2:55893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55893)
+Source: [quiet.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-625) · [LMX adapter: audio.lm2:55892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55892) · [quiet.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-638) · [LMX adapter: audio.lm2:55892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55892)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1658,7 +1658,7 @@ quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const c
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L55933):**
+**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L55932):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -1666,7 +1666,7 @@ audio.modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 
 **C implementation:** [profile.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-179)
 
-Source: [quiet.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-641) · [LMX adapter: audio.lm2:55923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55923) · [quiet.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-652) · [LMX adapter: audio.lm2:55923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55923)
+Source: [quiet.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-641) · [LMX adapter: audio.lm2:55922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55922) · [quiet.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-652) · [LMX adapter: audio.lm2:55922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55922)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1689,7 +1689,7 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L56382):**
+**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L56381):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -1697,7 +1697,7 @@ audio.modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 
 **C implementation:** [encoder.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-293)
 
-Source: [encoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:56374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56374)
+Source: [encoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:56373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56373)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1724,7 +1724,7 @@ ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 **Result:** the number of bytes copied from the buffer, 0 if the queue
 is closed, or -1 if sending failed
 
-**Call shape [`quiet_encoder_send`](../audio.lm2#L56338):**
+**Call shape [`quiet_encoder_send`](../audio.lm2#L56337):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -1732,7 +1732,7 @@ audio.modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 
 **C implementation:** [encoder.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-210)
 
-Source: [quiet.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-722) · [LMX adapter: audio.lm2:56318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56318) · [quiet.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-754) · [LMX adapter: audio.lm2:56318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56318)
+Source: [quiet.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-722) · [LMX adapter: audio.lm2:56317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56317) · [quiet.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-754) · [LMX adapter: audio.lm2:56317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56317)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1749,15 +1749,15 @@ include: "fixtures/more_science_quiet_profile.lm3"
 PcmMessageRoundtrip:
     return: int
     run:
-        const: profile :@char QuietProfiles\audible
+        const: profile :@char more_science_quiet_profile.QuietProfiles\audible
         eo :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet_encoder_profile_str(profile "audible")
         decoder_options :@audio.modem\quiet\quiet_decoder_options audio.modem\quiet_decoder_profile_str(profile "audible")
-        Standard\assert(eo != 0 && decoder_options != 0)
+        standard.assert(eo != 0 && decoder_options != 0)
         encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
         decoder :@audio.modem\quiet\quiet_decoder audio.modem\quiet_decoder_create(decoder_options 44100)
-        Standard\assert(encoder != 0 && decoder != 0)
+        standard.assert(encoder != 0 && decoder != 0)
         audio.modem\quiet_decoder_set_nonblocking(decoder)
-        Standard\assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+        standard.assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
         audio.modem\quiet_encoder_close(encoder)
         samples :[1024]float
         int:
@@ -1766,28 +1766,28 @@ PcmMessageRoundtrip:
         while: emitting
             count :ssize_t audio.modem\quiet_encoder_emit(encoder @samples[0] 1024)
             blocks := blocks + 1
-            Standard\assert(count >= 0 && blocks < 1000)
+            standard.assert(count >= 0 && blocks < 1000)
             if: count = 0
                 emitting := 0
             else:
-                Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
+                standard.assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
         sample :size_t 0
         while: sample < length(@samples)
             samples[sample] := 0
             sample := sample + 1
         i :int 0
         while: i < 4
-            Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
+            standard.assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
             i := i + 1
         audio.modem\quiet_decoder_flush(decoder)
         message :[16]uint8_t
-        Standard\assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
-        Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+        standard.assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+        standard.assert(standard.memcmp(@message[0] "LMX" 3) = 0)
         audio.modem\quiet_decoder_destroy(decoder)
         audio.modem\quiet_encoder_destroy(encoder)
-        Standard\free(decoder_options)
-        Standard\free(eo)
-        Standard\puts("PCM modem round trip = LMX (3 bytes)")
+        standard.free(decoder_options)
+        standard.free(eo)
+        standard.puts("PCM modem round trip = LMX (3 bytes)")
         return: 0
 ```
 
@@ -1815,7 +1815,7 @@ void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L56420):**
+**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L56419):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -1823,7 +1823,7 @@ audio.modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 
 **C implementation:** [encoder.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-187)
 
-Source: [quiet.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-756) · [LMX adapter: audio.lm2:56407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56407) · [quiet.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-774) · [LMX adapter: audio.lm2:56407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56407)
+Source: [quiet.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-756) · [LMX adapter: audio.lm2:56406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56406) · [quiet.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-774) · [LMX adapter: audio.lm2:56406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56406)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1895,7 +1895,7 @@ void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L56801):**
+**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L56800):**
 
 ```lm2
 audio.modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -1903,7 +1903,7 @@ audio.modem\quiet\quiet_encoder_set_nonblocking(input_e)
 
 **C implementation:** [encoder.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-193)
 
-Source: [quiet.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-776) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778) · [quiet.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-786) · [LMX adapter: audio.lm2:56778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+Source: [quiet.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-776) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777) · [quiet.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-786) · [LMX adapter: audio.lm2:56777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56777)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1965,7 +1965,7 @@ char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_file`](../audio.lm2#L56019):**
+**Call shape [`quiet_profile_keys_file`](../audio.lm2#L56018):**
 
 ```lm2
 audio.modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1973,7 +1973,7 @@ audio.modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 
 **C implementation:** [profile.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-374)
 
-Source: [quiet.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-655) · [LMX adapter: audio.lm2:56007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56007) · [quiet.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-668) · [LMX adapter: audio.lm2:56007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56007)
+Source: [quiet.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-655) · [LMX adapter: audio.lm2:56006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56006) · [quiet.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-668) · [LMX adapter: audio.lm2:56006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56006)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2000,7 +2000,7 @@ char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L55950):**
+**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L55949):**
 
 ```lm2
 audio.modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -2020,7 +2020,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [profile.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-388)
 
-Source: [quiet.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-670) · [LMX adapter: audio.lm2:55938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55938) · [quiet.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-684) · [LMX adapter: audio.lm2:55938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55938)
+Source: [quiet.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-670) · [LMX adapter: audio.lm2:55937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55937) · [quiet.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-684) · [LMX adapter: audio.lm2:55937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55937)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2047,7 +2047,7 @@ char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_str`](../audio.lm2#L55966):**
+**Call shape [`quiet_profile_keys_str`](../audio.lm2#L55965):**
 
 ```lm2
 audio.modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -2055,7 +2055,7 @@ audio.modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 
 **C implementation:** [profile.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-402)
 
-Source: [quiet.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-686) · [LMX adapter: audio.lm2:55954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55954) · [quiet.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-699) · [LMX adapter: audio.lm2:55954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55954)
+Source: [quiet.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-686) · [LMX adapter: audio.lm2:55953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55953) · [quiet.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-699) · [LMX adapter: audio.lm2:55953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55953)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2075,7 +2075,7 @@ void quiet_set_last_error ( quiet_error err )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_set_last_error`](../audio.lm2#L56561):**
+**Call shape [`quiet_set_last_error`](../audio.lm2#L56560):**
 
 ```lm2
 audio.modem\quiet\quiet_set_last_error(input_err)
@@ -2096,7 +2096,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [error.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=en#line-55)
 
-Source: [error.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=en#line-7) · [LMX adapter: audio.lm2:56557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56557)
+Source: [error.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=en#line-7) · [LMX adapter: audio.lm2:56556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56556)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2119,7 +2119,7 @@ void ring_advance_reader ( ring * r , size_t len )
 
 **Native result:** `void`.
 
-**Call shape [`ring_advance_reader`](../audio.lm2#L56486):**
+**Call shape [`ring_advance_reader`](../audio.lm2#L56485):**
 
 ```lm2
 audio.modem\quiet\ring_advance_reader(input_r input_len)
@@ -2127,7 +2127,7 @@ audio.modem\quiet\ring_advance_reader(input_r input_len)
 
 **C implementation — source variants:** [ring.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-111) · [ring_atomic.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-134) · [ring_blocking.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-354)
 
-Source: [ring_blocking.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-353) · [ring_blocking.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-51) · [LMX adapter: audio.lm2:56478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56478) · [ring.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-22) · [LMX adapter: audio.lm2:56478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56478)
+Source: [ring_blocking.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-353) · [ring_blocking.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-51) · [LMX adapter: audio.lm2:56477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56477) · [ring.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-22) · [LMX adapter: audio.lm2:56477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56477)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2151,7 +2151,7 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`ring_calculate_advance`](../audio.lm2#L56147):**
+**Call shape [`ring_calculate_advance`](../audio.lm2#L56146):**
 
 ```lm2
 audio.modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -2159,7 +2159,7 @@ audio.modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 **C implementation — source variants:** [ring.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-32) · [ring_atomic.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-35) · [ring_blocking.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-101)
 
-Source: [ring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-17) · [LMX adapter: audio.lm2:56137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56137)
+Source: [ring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-17) · [LMX adapter: audio.lm2:56136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56136)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2183,7 +2183,7 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 
 **Native result:** `size_t`.
 
-**Call shape [`ring_calculate_distance`](../audio.lm2#L56132):**
+**Call shape [`ring_calculate_distance`](../audio.lm2#L56131):**
 
 ```lm2
 audio.modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -2191,7 +2191,7 @@ audio.modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 **C implementation — source variants:** [ring.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-27) · [ring_atomic.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-30) · [ring_blocking.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-96)
 
-Source: [ring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-16) · [LMX adapter: audio.lm2:56123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56123)
+Source: [ring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-16) · [LMX adapter: audio.lm2:56122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56122)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2213,7 +2213,7 @@ void ring_close ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_close`](../audio.lm2#L56833):**
+**Call shape [`ring_close`](../audio.lm2#L56832):**
 
 ```lm2
 audio.modem\quiet\ring_close(input_r)
@@ -2221,7 +2221,7 @@ audio.modem\quiet\ring_close(input_r)
 
 **C implementation — source variants:** [ring.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-103) · [ring.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-107) · [ring_atomic.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-126) · [ring_blocking.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-347)
 
-Source: [ring_blocking.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-346) · [ring_blocking.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-47) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827) · [ring.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-20) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring_blocking.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-346) · [ring_blocking.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-47) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826) · [ring.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-20) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2243,7 +2243,7 @@ ring * ring_create ( size_t length )
 
 **Native result:** `ring *`.
 
-**Call shape [`ring_create`](../audio.lm2#L56892):**
+**Call shape [`ring_create`](../audio.lm2#L56891):**
 
 ```lm2
 audio.modem\quiet\ring_create(input_length)
@@ -2251,7 +2251,7 @@ audio.modem\quiet\ring_create(input_length)
 
 **C implementation — source variants:** [ring.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-3) · [ring_atomic.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-3) · [ring_blocking.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-68)
 
-Source: [ring.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-14) · [LMX adapter: audio.lm2:56887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56887)
+Source: [ring.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-14) · [LMX adapter: audio.lm2:56886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56886)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2273,7 +2273,7 @@ void ring_destroy ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_destroy`](../audio.lm2#L56840):**
+**Call shape [`ring_destroy`](../audio.lm2#L56839):**
 
 ```lm2
 audio.modem\quiet\ring_destroy(input_r)
@@ -2281,7 +2281,7 @@ audio.modem\quiet\ring_destroy(input_r)
 
 **C implementation — source variants:** [ring.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-22) · [ring_atomic.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-23) · [ring_blocking.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-88)
 
-Source: [ring.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-19) · [ring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-15) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-19) · [ring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-15) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2305,7 +2305,7 @@ bool ring_is_closed ( ring * r )
 
 **Native result:** `bool`.
 
-**Call shape [`ring_is_closed`](../audio.lm2#L56813):**
+**Call shape [`ring_is_closed`](../audio.lm2#L56812):**
 
 ```lm2
 audio.modem\quiet\ring_is_closed(input_r)
@@ -2313,7 +2313,7 @@ audio.modem\quiet\ring_is_closed(input_r)
 
 **C implementation — source variants:** [ring_atomic.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-130) · [ring_blocking.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-359)
 
-Source: [ring_blocking.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-358) · [ring_blocking.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-49) · [LMX adapter: audio.lm2:56806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56806) · [ring.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-21) · [LMX adapter: audio.lm2:56806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56806)
+Source: [ring_blocking.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-358) · [ring_blocking.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-49) · [LMX adapter: audio.lm2:56805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56805) · [ring.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-21) · [LMX adapter: audio.lm2:56805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56805)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2339,7 +2339,7 @@ ssize_t ring_read ( ring * r , void * dst , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_read`](../audio.lm2#L56460):**
+**Call shape [`ring_read`](../audio.lm2#L56459):**
 
 ```lm2
 audio.modem\quiet\ring_read(input_r input_dst input_len)
@@ -2347,7 +2347,7 @@ audio.modem\quiet\ring_read(input_r input_dst input_len)
 
 **C implementation — source variants:** [ring.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-78) · [ring_atomic.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-95) · [ring_blocking.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-293)
 
-Source: [ring_blocking.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-292) · [ring_blocking.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-45) · [LMX adapter: audio.lm2:56449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56449) · [ring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-19) · [LMX adapter: audio.lm2:56449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56449)
+Source: [ring_blocking.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-292) · [ring_blocking.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-45) · [LMX adapter: audio.lm2:56448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56448) · [ring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-19) · [LMX adapter: audio.lm2:56448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56448)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2369,7 +2369,7 @@ void ring_reader_lock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_lock`](../audio.lm2#L56847):**
+**Call shape [`ring_reader_lock`](../audio.lm2#L56846):**
 
 ```lm2
 audio.modem\quiet\ring_reader_lock(input_r)
@@ -2377,7 +2377,7 @@ audio.modem\quiet\ring_reader_lock(input_r)
 
 **C implementation — source variants:** [ring.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-208) · [ring_atomic.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-246) · [ring_blocking.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-363)
 
-Source: [ring_blocking.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-67) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827) · [ring.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-37) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring_blocking.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-67) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826) · [ring.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-37) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2397,7 +2397,7 @@ void ring_reader_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_unlock`](../audio.lm2#L56853):**
+**Call shape [`ring_reader_unlock`](../audio.lm2#L56852):**
 
 ```lm2
 audio.modem\quiet\ring_reader_unlock(input_r)
@@ -2405,7 +2405,7 @@ audio.modem\quiet\ring_reader_unlock(input_r)
 
 **C implementation — source variants:** [ring.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-212) · [ring_atomic.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-250) · [ring_blocking.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-367)
 
-Source: [ring.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-38) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-38) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2429,7 +2429,7 @@ void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_blocking`](../audio.lm2#L56502):**
+**Call shape [`ring_set_reader_blocking`](../audio.lm2#L56501):**
 
 ```lm2
 audio.modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -2437,7 +2437,7 @@ audio.modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 
 **C implementation:** [ring_blocking.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-107)
 
-Source: [ring_blocking.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-106) · [ring_blocking.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-58) · [LMX adapter: audio.lm2:56491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491) · [ring.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-29) · [LMX adapter: audio.lm2:56491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491)
+Source: [ring_blocking.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-106) · [ring_blocking.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-58) · [LMX adapter: audio.lm2:56490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56490) · [ring.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-29) · [LMX adapter: audio.lm2:56490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56490)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2459,7 +2459,7 @@ void ring_set_reader_nonblocking ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L56860):**
+**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L56859):**
 
 ```lm2
 audio.modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -2467,7 +2467,7 @@ audio.modem\quiet\ring_set_reader_nonblocking(input_r)
 
 **C implementation:** [ring_blocking.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-112)
 
-Source: [ring_blocking.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-111) · [ring_blocking.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-60) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827) · [ring.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-30) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring_blocking.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-111) · [ring_blocking.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-60) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826) · [ring.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-30) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2491,7 +2491,7 @@ void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_blocking`](../audio.lm2#L56512):**
+**Call shape [`ring_set_writer_blocking`](../audio.lm2#L56511):**
 
 ```lm2
 audio.modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -2499,7 +2499,7 @@ audio.modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 
 **C implementation:** [ring_blocking.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-117)
 
-Source: [ring_blocking.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-116) · [ring_blocking.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-62) · [LMX adapter: audio.lm2:56491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491) · [ring.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-31) · [LMX adapter: audio.lm2:56491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491)
+Source: [ring_blocking.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-116) · [ring_blocking.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-62) · [LMX adapter: audio.lm2:56490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56490) · [ring.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-31) · [LMX adapter: audio.lm2:56490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56490)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2521,7 +2521,7 @@ void ring_set_writer_nonblocking ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L56867):**
+**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L56866):**
 
 ```lm2
 audio.modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -2529,7 +2529,7 @@ audio.modem\quiet\ring_set_writer_nonblocking(input_r)
 
 **C implementation:** [ring_blocking.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-122)
 
-Source: [ring_blocking.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-121) · [ring_blocking.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-64) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827) · [ring.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-32) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring_blocking.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-121) · [ring_blocking.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-64) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826) · [ring.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-32) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2555,7 +2555,7 @@ ssize_t ring_write ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write`](../audio.lm2#L56436):**
+**Call shape [`ring_write`](../audio.lm2#L56435):**
 
 ```lm2
 audio.modem\quiet\ring_write(input_r input_buf input_len)
@@ -2563,7 +2563,7 @@ audio.modem\quiet\ring_write(input_r input_buf input_len)
 
 **C implementation — source variants:** [ring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-37) · [ring_atomic.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-40) · [ring_blocking.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-127)
 
-Source: [ring_blocking.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-126) · [ring_blocking.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-43) · [LMX adapter: audio.lm2:56425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56425) · [ring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-18) · [LMX adapter: audio.lm2:56425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56425)
+Source: [ring_blocking.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-126) · [ring_blocking.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-43) · [LMX adapter: audio.lm2:56424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56424) · [ring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-18) · [LMX adapter: audio.lm2:56424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56424)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2587,7 +2587,7 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial`](../audio.lm2#L56444):**
+**Call shape [`ring_write_partial`](../audio.lm2#L56443):**
 
 ```lm2
 audio.modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -2595,7 +2595,7 @@ audio.modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 **C implementation — source variants:** [ring.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-148) · [ring_atomic.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-176) · [ring_blocking.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-247)
 
-Source: [ring.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-25) · [LMX adapter: audio.lm2:56425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56425)
+Source: [ring.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-25) · [LMX adapter: audio.lm2:56424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56424)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2617,7 +2617,7 @@ ssize_t ring_write_partial_commit ( ring * r )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_commit`](../audio.lm2#L56823):**
+**Call shape [`ring_write_partial_commit`](../audio.lm2#L56822):**
 
 ```lm2
 audio.modem\quiet\ring_write_partial_commit(input_r)
@@ -2625,7 +2625,7 @@ audio.modem\quiet\ring_write_partial_commit(input_r)
 
 **C implementation — source variants:** [ring.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-173) · [ring_atomic.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-201) · [ring_blocking.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-272)
 
-Source: [ring.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-26) · [LMX adapter: audio.lm2:56817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56817)
+Source: [ring.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-26) · [LMX adapter: audio.lm2:56816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56816)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2650,7 +2650,7 @@ ssize_t ring_write_partial_init ( ring * r , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_init`](../audio.lm2#L56474):**
+**Call shape [`ring_write_partial_init`](../audio.lm2#L56473):**
 
 ```lm2
 audio.modem\quiet\ring_write_partial_init(input_r input_len)
@@ -2658,7 +2658,7 @@ audio.modem\quiet\ring_write_partial_init(input_r input_len)
 
 **C implementation — source variants:** [ring.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-115) · [ring_atomic.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-140) · [ring_blocking.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-193)
 
-Source: [ring_blocking.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-192) · [ring.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-24) · [LMX adapter: audio.lm2:56465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56465)
+Source: [ring_blocking.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-192) · [ring.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-24) · [LMX adapter: audio.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56464)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2680,7 +2680,7 @@ void ring_writer_lock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_lock`](../audio.lm2#L56876):**
+**Call shape [`ring_writer_lock`](../audio.lm2#L56875):**
 
 ```lm2
 audio.modem\quiet\ring_writer_lock(input_r)
@@ -2688,7 +2688,7 @@ audio.modem\quiet\ring_writer_lock(input_r)
 
 **C implementation — source variants:** [ring.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-216) · [ring_atomic.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-238) · [ring_blocking.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-371)
 
-Source: [ring_atomic.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=en#line-46) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827) · [ring.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-35) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring_atomic.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=en#line-46) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826) · [ring.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-35) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -2708,7 +2708,7 @@ void ring_writer_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_unlock`](../audio.lm2#L56882):**
+**Call shape [`ring_writer_unlock`](../audio.lm2#L56881):**
 
 ```lm2
 audio.modem\quiet\ring_writer_unlock(input_r)
@@ -2716,6 +2716,6 @@ audio.modem\quiet\ring_writer_unlock(input_r)
 
 **C implementation — source variants:** [ring.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-220) · [ring_atomic.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-242) · [ring_blocking.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-375)
 
-Source: [ring.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-36) · [LMX adapter: audio.lm2:56827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+Source: [ring.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-36) · [LMX adapter: audio.lm2:56826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56826)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)

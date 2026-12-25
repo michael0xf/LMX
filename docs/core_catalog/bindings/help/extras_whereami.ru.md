@@ -76,7 +76,7 @@ if (length > 0)
 
 Лицензия примера — MIT.
 
-**Форма вызова [`wai_getExecutablePath`](../os.lm2#L6562):**
+**Форма вызова [`wai_getExecutablePath`](../os.lm2#L6561):**
 
 ```lm2
 os.path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -94,7 +94,7 @@ os.path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_le
 
 </details>
 
-Источник: [whereami.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-41) · [LMX adapter: os.lm2:6553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6553) · [library.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-16)
+Источник: [whereami.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-41) · [LMX adapter: os.lm2:6552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6552) · [library.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-16)
 
 [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
@@ -113,18 +113,18 @@ MoreSystemsExecutableDirectory:
         int:
             length := os.path\whereami\wai_getExecutablePath(0 0 0)
             directoryEnd := 0
-        Standard\assert(length > 0)
-        path :@char Standard\malloc(length + 1)
-        Standard\assert(path != 0)
-        Standard\assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+        standard.assert(length > 0)
+        path :@char standard.malloc(length + 1)
+        standard.assert(path != 0)
+        standard.assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
         path[length] := 0
-        Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
-        Standard\assert(path[directoryEnd] = 47)
-        file :@Standard\File Standard\fopen(path "rb")
-        Standard\assert(file != 0)
-        Standard\assert(Standard\fclose(file) = 0)
-        Standard\free(path)
-        Standard\puts("executable path and directory boundary found")
+        standard.assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+        standard.assert(path[directoryEnd] = 47)
+        file :@standard.File standard.fopen(path "rb")
+        standard.assert(file != 0)
+        standard.assert(standard.fclose(file) = 0)
+        standard.free(path)
+        standard.puts("executable path and directory boundary found")
         return: 0
 ```
 
@@ -172,7 +172,7 @@ if (length > 0)
 
 Лицензия примера — MIT.
 
-**Форма вызова [`wai_getModulePath`](../os.lm2#L6569):**
+**Форма вызова [`wai_getModulePath`](../os.lm2#L6568):**
 
 ```lm2
 os.path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
@@ -189,6 +189,6 @@ os.path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length
 
 </details>
 
-Источник: [whereami.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-63) · [LMX adapter: os.lm2:6553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6553) · [library.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-30)
+Источник: [whereami.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-63) · [LMX adapter: os.lm2:6552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6552) · [library.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-30)
 
 [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)

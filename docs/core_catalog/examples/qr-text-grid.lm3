@@ -6,9 +6,9 @@ QrTextGrid:
     return: int
     run:
         payload :[]char "HELLO WORLD\0"
-        work :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
+        work :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        code :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0
             return: 1
         size :int image.code\qrcodegen_getSize(@code[0])
         if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -26,5 +26,5 @@ QrTextGrid:
             y += 1
         if: dark <= 0 || dark >= size * size
             return: 1
-        Standard\puts("qr-text-grid: ok")
+        standard.puts("qr-text-grid: ok")
         return: 0

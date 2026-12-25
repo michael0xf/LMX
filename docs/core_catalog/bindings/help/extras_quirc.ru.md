@@ -57,7 +57,7 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`quirc_begin`](../image.lm2#L2082):**
+**Форма вызова [`quirc_begin`](../image.lm2#L2081):**
 
 ```lm2
 image.code\quirc\quirc_begin(input_q input_w input_h)
@@ -72,7 +72,7 @@ image.code\quirc\quirc_begin(input_q input_w input_h)
 
 **Реализация C:** [identify.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
-Источник: [quirc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [LMX adapter: image.lm2:2071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071)
+Источник: [quirc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [LMX adapter: image.lm2:2070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2070) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2070) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2070)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -96,7 +96,7 @@ int quirc_count ( const struct quirc * q )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`quirc_count`](../image.lm2#L2123):**
+**Форма вызова [`quirc_count`](../image.lm2#L2122):**
 
 ```lm2
 image.code\quirc\quirc_count(input_q)
@@ -104,7 +104,7 @@ image.code\quirc\quirc_count(input_q)
 
 **Реализация C:** [quirc.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
 
-Источник: [quirc.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [LMX adapter: image.lm2:2117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117)
+Источник: [quirc.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -129,7 +129,7 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 
 **Нативный результат:** `quirc_decode_error_t`.
 
-**Форма вызова [`quirc_decode`](../image.lm2#L2038):**
+**Форма вызова [`quirc_decode`](../image.lm2#L2037):**
 
 ```lm2
 image.code\quirc\quirc_decode(input_code input_data)
@@ -137,7 +137,7 @@ image.code\quirc\quirc_decode(input_code input_data)
 
 **Реализация C:** [decode.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
 
-Источник: [quirc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [LMX adapter: image.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030)
+Источник: [quirc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [LMX adapter: image.lm2:2029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2029) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2029) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2029)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -159,7 +159,7 @@ void quirc_destroy ( struct quirc * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_destroy`](../image.lm2#L2133):**
+**Форма вызова [`quirc_destroy`](../image.lm2#L2132):**
 
 ```lm2
 image.code\quirc\quirc_destroy(input_q)
@@ -167,7 +167,7 @@ image.code\quirc\quirc_destroy(input_q)
 
 **Реализация C:** [quirc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
 
-Источник: [quirc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+Источник: [quirc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [LMX adapter: image.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -187,7 +187,7 @@ void quirc_end ( struct quirc * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_end`](../image.lm2#L2138):**
+**Форма вызова [`quirc_end`](../image.lm2#L2137):**
 
 ```lm2
 image.code\quirc\quirc_end(input_q)
@@ -195,7 +195,7 @@ image.code\quirc\quirc_end(input_q)
 
 **Реализация C:** [identify.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
 
-Источник: [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+Источник: [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127) · [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -219,7 +219,7 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_extract`](../image.lm2#L2052):**
+**Форма вызова [`quirc_extract`](../image.lm2#L2051):**
 
 ```lm2
 image.code\quirc\quirc_extract(input_q input_index input_code)
@@ -227,7 +227,7 @@ image.code\quirc\quirc_extract(input_q input_index input_code)
 
 **Реализация C:** [identify.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
 
-Источник: [quirc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [LMX adapter: image.lm2:2043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043)
+Источник: [quirc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [LMX adapter: image.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2042) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2042) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2042)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -249,7 +249,7 @@ void quirc_flip ( struct quirc_code * code )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_flip`](../image.lm2#L2148):**
+**Форма вызова [`quirc_flip`](../image.lm2#L2147):**
 
 ```lm2
 image.code\quirc\quirc_flip(input_code)
@@ -257,7 +257,7 @@ image.code\quirc\quirc_flip(input_code)
 
 **Реализация C:** [decode.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
 
-Источник: [quirc.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143)
+Источник: [quirc.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [LMX adapter: image.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2142) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2142) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2142)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -279,7 +279,7 @@ struct quirc * quirc_new ( void )
 
 **Нативный результат:** `struct quirc *`.
 
-**Форма вызова [`quirc_new`](../image.lm2#L2101):**
+**Форма вызова [`quirc_new`](../image.lm2#L2100):**
 
 ```lm2
 image.code\quirc\quirc_new()
@@ -287,7 +287,7 @@ image.code\quirc\quirc_new()
 
 **Реализация C:** [quirc.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
 
-Источник: [quirc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [LMX adapter: image.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095) · [quirc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [LMX adapter: image.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095)
+Источник: [quirc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [LMX adapter: image.lm2:2094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2094) · [quirc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [LMX adapter: image.lm2:2094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2094)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -306,20 +306,20 @@ MoreSystemsQuircReadCode:
     return: int
     run:
         reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
-        Standard\assert(reader != 0)
-        temporary :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-        qr :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-        Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative.qrcodegen_Ecc_LOW() 1 1 QrcodeNative.qrcodegen_Mask_0() 0))
+        standard.assert(reader != 0)
+        temporary :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+        qr :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+        standard.assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] qrcodegen.qrcodegen_Ecc_LOW() 1 1 qrcodegen.qrcodegen_Mask_0() 0))
         int:
             modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
             side := (modules + 8) * 4
-        Standard\assert(image.code\quirc\quirc_resize(reader side side) = 0)
+        standard.assert(image.code\quirc\quirc_resize(reader side side) = 0)
         int:
             width := 0
             height := 0
         pixels :@uchar image.code\quirc\quirc_begin(reader @width @height)
-        Standard\assert(pixels != 0 && width = side && height = side)
-        Standard\memset(pixels 255 side * side)
+        standard.assert(pixels != 0 && width = side && height = side)
+        standard.memset(pixels 255 side * side)
         y :int 0
         while: y < modules
             x :int 0
@@ -335,14 +335,14 @@ MoreSystemsQuircReadCode:
                 x += 1
             y += 1
         image.code\quirc\quirc_end(reader)
-        Standard\assert(image.code\quirc\quirc_count(reader) = 1)
+        standard.assert(image.code\quirc\quirc_count(reader) = 1)
         code :image.code\quirc\struct_quirc_code
         data :image.code\quirc\struct_quirc_data
         image.code\quirc\quirc_extract(reader 0 @code)
-        Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative.QUIRC_SUCCESS())
-        Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+        standard.assert(image.code\quirc\quirc_decode(@code @data) = extras_quirc.QUIRC_SUCCESS())
+        standard.assert(data\payload_len = 3 && standard.memcmp(data\payload "LMX" 3) = 0)
         image.code\quirc\quirc_destroy(reader)
-        Standard\puts("QR decoded text = LMX")
+        standard.puts("QR decoded text = LMX")
         return: 0
 ```
 
@@ -372,7 +372,7 @@ int quirc_resize ( struct quirc * q , int w , int h )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`quirc_resize`](../image.lm2#L2066):**
+**Форма вызова [`quirc_resize`](../image.lm2#L2065):**
 
 ```lm2
 image.code\quirc\quirc_resize(input_q input_w input_h)
@@ -387,7 +387,7 @@ image.code\quirc\quirc_resize(input_q input_w input_h)
 
 **Реализация C:** [quirc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
-Источник: [quirc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [LMX adapter: image.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057)
+Источник: [quirc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [LMX adapter: image.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2056) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2056) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2056)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -411,7 +411,7 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_strerror`](../image.lm2#L2112):**
+**Форма вызова [`quirc_strerror`](../image.lm2#L2111):**
 
 ```lm2
 image.code\quirc\quirc_strerror(input_err)
@@ -419,7 +419,7 @@ image.code\quirc\quirc_strerror(input_err)
 
 **Реализация C:** [quirc.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
 
-Источник: [quirc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [LMX adapter: image.lm2:2106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106)
+Источник: [quirc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [LMX adapter: image.lm2:2105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2105) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2105) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2105)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -441,7 +441,7 @@ const char * quirc_version ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_version`](../image.lm2#L2092):**
+**Форма вызова [`quirc_version`](../image.lm2#L2091):**
 
 ```lm2
 image.code\quirc\quirc_version()
@@ -461,6 +461,6 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [quirc.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-21)
 
-Источник: [quirc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [LMX adapter: image.lm2:2086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086) · [quirc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [LMX adapter: image.lm2:2086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086)
+Источник: [quirc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [LMX adapter: image.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2085) · [quirc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [LMX adapter: image.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2085)
 
 [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../../../../html/read.html?doc=html/reading/barcodes.ru.md&lang=ru)

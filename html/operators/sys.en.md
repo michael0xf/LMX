@@ -103,7 +103,7 @@ CounterValue:
         return: present ? count : 42
 ```
 
-The calls `CounterValue.read(1 0)` and `CounterValue.read(1 7)` return 0 and 7. In `CounterValue.read(0 0)` the method returns 42 and the last zero is a placeholder. [Maybe](maybe.en.md#operator-absence) keeps both pieces of information together.
+The calls `CounterValue\read(1 0)` and `CounterValue\read(1 7)` return 0 and 7. In `CounterValue\read(0 0)` the method returns 42 and the last zero is a placeholder. [Maybe](maybe.en.md#operator-absence) keeps both pieces of information together.
 
 ![A present count keeps its value, even zero. Only a missing field yields 42.](../figures/sys-read.en.svg)
 

@@ -226,7 +226,7 @@ Variable в netCDF — именованный array, привязанный к d
 file_id :int 0
 variable_out :int 0
 name :[]char "temperature\0"
-document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
@@ -246,7 +246,7 @@ document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 
 ```lmx
 file_id :int
-document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 name :[]char "temperature\0"
 variable_id :int
 document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
@@ -288,7 +288,7 @@ Parallel I/O — совместное чтение или запись неск�
 
 ```lmx
 file_id :int 0
-document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_open("readings.nc" scientific_formats_netcdf.NC_NOWRITE() @file_id)
 document.netcdf\nc_close(file_id)
 ```
 

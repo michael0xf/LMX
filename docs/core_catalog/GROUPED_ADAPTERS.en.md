@@ -10,33 +10,34 @@ DATA describes what a method receives and returns. In SDL, square root and arcta
 
 `SDL_double_x :: math.sdl\case\double\x` gives that declaration a name. The references `sqrt` and `atan` point to two distinct method bodies under the same parent. Other methods in the library can share this parent only if their argument names, types, order and result declaration all match.
 
+The filename `math.lm2` gives the package its name. The following excerpt starts with the `sdl` field. References to that field begin with `math.sdl` even inside the file.
+
 ```lm2
-math:
-    sdl:
-        case:
-            double:
-                x:
-                    x :double
-                    return: double
-                    sqrt:
-                        return: c.SDL_sqrt(x)
-                    ---
-                    atan:
-                        return: c.SDL_atan(x)
-        ---
-        SDL_double_x :: math.sdl\case\double\x
-        sqrt :@SDL_double_x @(math.sdl\case\double\x\sqrt)
-        atan :@SDL_double_x @(math.sdl\case\double\x\atan)
+sdl:
+    case:
+        double:
+            x:
+                x :double
+                return: double
+                sqrt:
+                    return: c.SDL_sqrt(x)
+                ---
+                atan:
+                    return: c.SDL_atan(x)
     ---
-    sqrt :@math.sdl\SDL_double_x @(math.sdl\case\double\x\sqrt)
-    atan :@math.sdl\SDL_double_x @(math.sdl\case\double\x\atan)
+    SDL_double_x :: math.sdl\case\double\x
+    sqrt :@SDL_double_x @(math.sdl\case\double\x\sqrt)
+    atan :@SDL_double_x @(math.sdl\case\double\x\atan)
+---
+sqrt :@math.sdl\SDL_double_x @(math.sdl\case\double\x\sqrt)
+atan :@math.sdl\SDL_double_x @(math.sdl\case\double\x\atan)
 ```
 
 `case` modifies its immediate children only: `double` is a branch structure, while the deeper `x :double` is an ordinary formal. Its parent `x:` remains the shared DATA owner. Published references use single declarations, so their paths have no intermediate type step. `@(full\path)` takes the selected method's address under the new prefix-`@` precedence.
 
 ## Calls and library selection
 
-With the package available to the calling code:
+The `import` directive makes the short name `sqrt` available in the current namespace.
 
 ```lm2
 import: math.*
@@ -65,7 +66,7 @@ Each library reference opens with a worked example and continues with individual
 
 One libcurl function, `curl_easy_getinfo`, answers several questions. Its second argument determines the answer type. To query the server response code, pass the address of a `long` as the third argument. Elapsed time requires the address of a `double`.
 
-LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net.curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L449) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
+LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net.curl\curl_easy_getinfo_response_code`](bindings/typed/net.lm2#L525) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
 
 These methods in `bindings/typed/` share the [LMX type registry](types/README.en.md#type-registry). For instance, `@long` is the address of a long integer. Look up library-specific types such as `CURLcode` at the beginning of the library’s adapter file.
 

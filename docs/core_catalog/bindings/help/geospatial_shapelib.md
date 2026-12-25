@@ -76,7 +76,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFAddField`](../geo.lm2#L4570):**
+**Call shape [`DBFAddField`](../geo.lm2#L4569):**
 
 ```lm2
 geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -84,7 +84,7 @@ geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 **C implementation:** [dbfopen.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-786)
 
-Source: [shapefil.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-505) · [LMX adapter: geo.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4558) · [dbfcreate.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=en#line-48)
+Source: [shapefil.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-505) · [LMX adapter: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4557) · [dbfcreate.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=en#line-48)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -110,7 +110,7 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 
 **Native result:** `int`.
 
-**Call shape [`DBFAddNativeFieldType`](../geo.lm2#L4587):**
+**Call shape [`DBFAddNativeFieldType`](../geo.lm2#L4586):**
 
 ```lm2
 geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -118,7 +118,7 @@ geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 **C implementation:** [dbfopen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-831)
 
-Source: [shapefil.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-508) · [LMX adapter: geo.lm2:4575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4575)
+Source: [shapefil.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-508) · [LMX adapter: geo.lm2:4574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4574)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -145,7 +145,7 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 
 **Native result:** `int`.
 
-**Call shape [`DBFAlterFieldDefn`](../geo.lm2#L4640):**
+**Call shape [`DBFAlterFieldDefn`](../geo.lm2#L4639):**
 
 ```lm2
 geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -153,7 +153,7 @@ geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 **C implementation:** [dbfopen.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2191)
 
-Source: [shapefil.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-516) · [LMX adapter: geo.lm2:4626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4626)
+Source: [shapefil.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-516) · [LMX adapter: geo.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4625)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -176,7 +176,7 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCloneEmpty`](../geo.lm2#L4860):**
+**Call shape [`DBFCloneEmpty`](../geo.lm2#L4859):**
 
 ```lm2
 geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -184,7 +184,7 @@ geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 **C implementation:** [dbfopen.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1747)
 
-Source: [shapefil.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-566) · [LMX adapter: geo.lm2:4853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4853)
+Source: [shapefil.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-566) · [LMX adapter: geo.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4852)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -224,7 +224,7 @@ char boolean;
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFClose`](../geo.lm2#L4459):**
+**Call shape [`DBFClose`](../geo.lm2#L4458):**
 
 ```lm2
 geo.shapelib\DBFClose(input_hDBF)
@@ -232,7 +232,7 @@ geo.shapelib\DBFClose(input_hDBF)
 
 **C implementation:** [dbfopen.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-594)
 
-Source: [shapefil.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-569) · [LMX adapter: geo.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4455) · [dbfadd.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-41)
+Source: [shapefil.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-569) · [LMX adapter: geo.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4454) · [dbfadd.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-41)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -274,7 +274,7 @@ if (hDBF == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFCreate`](../geo.lm2#L4542):**
+**Call shape [`DBFCreate`](../geo.lm2#L4541):**
 
 ```lm2
 geo.shapelib\DBFCreate(input_pszDBFFile)
@@ -282,7 +282,7 @@ geo.shapelib\DBFCreate(input_pszDBFFile)
 
 **C implementation:** [dbfopen.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-643)
 
-Source: [shapefil.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-496) · [LMX adapter: geo.lm2:4537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4537) · [dbfcreate.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=en#line-33)
+Source: [shapefil.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-496) · [LMX adapter: geo.lm2:4536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4536) · [dbfcreate.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=en#line-33)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -305,7 +305,7 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCreateEx`](../geo.lm2#L4533):**
+**Call shape [`DBFCreateEx`](../geo.lm2#L4532):**
 
 ```lm2
 geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -313,7 +313,7 @@ geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 **C implementation:** [dbfopen.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-654)
 
-Source: [shapefil.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-497) · [LMX adapter: geo.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4527)
+Source: [shapefil.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-497) · [LMX adapter: geo.lm2:4526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4526)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -337,7 +337,7 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCreateLL`](../geo.lm2#L4967):**
+**Call shape [`DBFCreateLL`](../geo.lm2#L4966):**
 
 ```lm2
 geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -345,7 +345,7 @@ geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 **C implementation:** [dbfopen.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-670)
 
-Source: [shapefil.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-499) · [LMX adapter: geo.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4958)
+Source: [shapefil.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-499) · [LMX adapter: geo.lm2:4957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4957)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -368,7 +368,7 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 
 **Native result:** `int`.
 
-**Call shape [`DBFDeleteField`](../geo.lm2#L4611):**
+**Call shape [`DBFDeleteField`](../geo.lm2#L4610):**
 
 ```lm2
 geo.shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -376,7 +376,7 @@ geo.shapelib\DBFDeleteField(input_hDBF input_iField)
 
 **C implementation:** [dbfopen.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1917)
 
-Source: [shapefil.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-512) · [LMX adapter: geo.lm2:4604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4604)
+Source: [shapefil.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-512) · [LMX adapter: geo.lm2:4603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4603)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -442,7 +442,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFGetFieldCount`](../geo.lm2#L4506):**
+**Call shape [`DBFGetFieldCount`](../geo.lm2#L4505):**
 
 ```lm2
 geo.shapelib\DBFGetFieldCount(input_psDBF)
@@ -450,7 +450,7 @@ geo.shapelib\DBFGetFieldCount(input_psDBF)
 
 **C implementation:** [dbfopen.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1304)
 
-Source: [shapefil.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-503) · [LMX adapter: geo.lm2:4501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4501) · [dbfadd.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-37)
+Source: [shapefil.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-503) · [LMX adapter: geo.lm2:4500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4500) · [dbfadd.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-37)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -473,7 +473,7 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 
 **Native result:** `int`.
 
-**Call shape [`DBFGetFieldIndex`](../geo.lm2#L4849):**
+**Call shape [`DBFGetFieldIndex`](../geo.lm2#L4848):**
 
 ```lm2
 geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -481,7 +481,7 @@ geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 **C implementation:** [dbfopen.c:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1824)
 
-Source: [shapefil.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-524) · [LMX adapter: geo.lm2:4842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4842)
+Source: [shapefil.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-524) · [LMX adapter: geo.lm2:4841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4841)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -527,7 +527,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFGetFieldInfo`](../geo.lm2#L4913):**
+**Call shape [`DBFGetFieldInfo`](../geo.lm2#L4912):**
 
 ```lm2
 geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -535,7 +535,7 @@ geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 **C implementation:** [dbfopen.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1328)
 
-Source: [shapefil.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-520) · [LMX adapter: geo.lm2:4901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4901) · [dbfadd.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-55)
+Source: [shapefil.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-520) · [LMX adapter: geo.lm2:4900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4900) · [dbfadd.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-55)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -578,7 +578,7 @@ if (bHeader)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFGetNativeFieldType`](../geo.lm2#L4872):**
+**Call shape [`DBFGetNativeFieldType`](../geo.lm2#L4871):**
 
 ```lm2
 geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -586,7 +586,7 @@ geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 **C implementation:** [dbfopen.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1808)
 
-Source: [shapefil.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-571) · [LMX adapter: geo.lm2:4865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4865) · [dbfdump.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-87)
+Source: [shapefil.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-571) · [LMX adapter: geo.lm2:4864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4864) · [dbfdump.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-87)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -628,7 +628,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFGetRecordCount`](../geo.lm2#L4511):**
+**Call shape [`DBFGetRecordCount`](../geo.lm2#L4510):**
 
 ```lm2
 geo.shapelib\DBFGetRecordCount(input_psDBF)
@@ -647,7 +647,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [dbfopen.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1315)
 
-Source: [shapefil.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-504) · [LMX adapter: geo.lm2:4501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4501) · [dbfadd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-45)
+Source: [shapefil.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-504) · [LMX adapter: geo.lm2:4500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4500) · [dbfadd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-45)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -691,7 +691,7 @@ if (!bRaw)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFIsAttributeNULL`](../geo.lm2#L4896):**
+**Call shape [`DBFIsAttributeNULL`](../geo.lm2#L4895):**
 
 ```lm2
 geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -699,7 +699,7 @@ geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 **C implementation:** [dbfopen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1286)
 
-Source: [shapefil.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-537) · [LMX adapter: geo.lm2:4888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4888) · [dbfdump.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-160)
+Source: [shapefil.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-537) · [LMX adapter: geo.lm2:4887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4887) · [dbfdump.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-160)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -742,7 +742,7 @@ free(panWidth);
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFIsRecordDeleted`](../geo.lm2#L4883):**
+**Call shape [`DBFIsRecordDeleted`](../geo.lm2#L4882):**
 
 ```lm2
 geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -750,7 +750,7 @@ geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 **C implementation:** [dbfopen.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1845)
 
-Source: [shapefil.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-562) · [LMX adapter: geo.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4876) · [dbfdump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-230)
+Source: [shapefil.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-562) · [LMX adapter: geo.lm2:4875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4875) · [dbfdump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-230)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -774,7 +774,7 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 
 **Native result:** `int`.
 
-**Call shape [`DBFMarkRecordDeleted`](../geo.lm2#L4710):**
+**Call shape [`DBFMarkRecordDeleted`](../geo.lm2#L4709):**
 
 ```lm2
 geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -782,7 +782,7 @@ geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 **C implementation:** [dbfopen.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1869)
 
-Source: [shapefil.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-563) · [LMX adapter: geo.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4702)
+Source: [shapefil.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-563) · [LMX adapter: geo.lm2:4701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4701)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -827,7 +827,7 @@ if (hDBF == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFOpen`](../geo.lm2#L4523):**
+**Call shape [`DBFOpen`](../geo.lm2#L4522):**
 
 ```lm2
 geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -835,7 +835,7 @@ geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 **C implementation:** [dbfopen.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-304)
 
-Source: [shapefil.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-488) · [LMX adapter: geo.lm2:4516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4516) · [shapefil.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-491) · [LMX adapter: geo.lm2:4516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4516) · [dbfadd.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-29)
+Source: [shapefil.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-488) · [LMX adapter: geo.lm2:4515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4515) · [shapefil.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-491) · [LMX adapter: geo.lm2:4515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4515) · [dbfadd.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-29)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -859,7 +859,7 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFOpenLL`](../geo.lm2#L4954):**
+**Call shape [`DBFOpenLL`](../geo.lm2#L4953):**
 
 ```lm2
 geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -867,7 +867,7 @@ geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 **C implementation:** [dbfopen.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-337)
 
-Source: [shapefil.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-493) · [LMX adapter: geo.lm2:4945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4945)
+Source: [shapefil.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-493) · [LMX adapter: geo.lm2:4944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4944)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -891,7 +891,7 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `SHPDate`.
 
-**Call shape [`DBFReadDateAttribute`](../geo.lm2#L4667):**
+**Call shape [`DBFReadDateAttribute`](../geo.lm2#L4666):**
 
 ```lm2
 geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -899,7 +899,7 @@ geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 **C implementation:** [dbfopen.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1195)
 
-Source: [shapefil.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-535) · [LMX adapter: geo.lm2:4659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4659)
+Source: [shapefil.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-535) · [LMX adapter: geo.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4658)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -943,7 +943,7 @@ case FTLogical:
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFReadDoubleAttribute`](../geo.lm2#L4679):**
+**Call shape [`DBFReadDoubleAttribute`](../geo.lm2#L4678):**
 
 ```lm2
 geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -951,7 +951,7 @@ geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 **C implementation:** [dbfopen.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1151)
 
-Source: [shapefil.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-529) · [LMX adapter: geo.lm2:4671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4671) · [dbfdump.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-189)
+Source: [shapefil.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-529) · [LMX adapter: geo.lm2:4670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4670) · [dbfdump.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-189)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -995,7 +995,7 @@ case FTDouble:
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFReadIntegerAttribute`](../geo.lm2#L4691):**
+**Call shape [`DBFReadIntegerAttribute`](../geo.lm2#L4690):**
 
 ```lm2
 geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -1003,7 +1003,7 @@ geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 **C implementation:** [dbfopen.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1133)
 
-Source: [shapefil.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-527) · [LMX adapter: geo.lm2:4683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4683) · [dbfdump.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-183)
+Source: [shapefil.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-527) · [LMX adapter: geo.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4682) · [dbfdump.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=en#line-183)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1143,7 +1143,7 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 
 **Native result:** `int`.
 
-**Call shape [`DBFReorderFields`](../geo.lm2#L4599):**
+**Call shape [`DBFReorderFields`](../geo.lm2#L4598):**
 
 ```lm2
 geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -1151,7 +1151,7 @@ geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 **C implementation:** [dbfopen.c:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2045)
 
-Source: [shapefil.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-514) · [LMX adapter: geo.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4592)
+Source: [shapefil.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-514) · [LMX adapter: geo.lm2:4591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4591)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1174,7 +1174,7 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 
 **Native result:** `void`.
 
-**Call shape [`DBFSetLastModifiedDate`](../geo.lm2#L4796):**
+**Call shape [`DBFSetLastModifiedDate`](../geo.lm2#L4795):**
 
 ```lm2
 geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -1182,7 +1182,7 @@ geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 **C implementation:** [dbfopen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-290)
 
-Source: [shapefil.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-575) · [LMX adapter: geo.lm2:4788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4788)
+Source: [shapefil.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-575) · [LMX adapter: geo.lm2:4787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4787)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1203,7 +1203,7 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 
 **Native result:** `void`.
 
-**Call shape [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4621):**
+**Call shape [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4620):**
 
 ```lm2
 geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -1211,7 +1211,7 @@ geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 **C implementation:** [dbfopen.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2464)
 
-Source: [shapefil.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-578) · [LMX adapter: geo.lm2:4615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4615)
+Source: [shapefil.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-578) · [LMX adapter: geo.lm2:4614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4614)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1231,7 +1231,7 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 
 **Native result:** `void`.
 
-**Call shape [`DBFUpdateHeader`](../geo.lm2#L4464):**
+**Call shape [`DBFUpdateHeader`](../geo.lm2#L4463):**
 
 ```lm2
 geo.shapelib\DBFUpdateHeader(input_hDBF)
@@ -1239,7 +1239,7 @@ geo.shapelib\DBFUpdateHeader(input_hDBF)
 
 **C implementation:** [dbfopen.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-256)
 
-Source: [shapefil.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-570) · [LMX adapter: geo.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4455)
+Source: [shapefil.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-570) · [LMX adapter: geo.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4454)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1264,7 +1264,7 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteAttributeDirectly`](../geo.lm2#L4755):**
+**Call shape [`DBFWriteAttributeDirectly`](../geo.lm2#L4754):**
 
 ```lm2
 geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1272,7 +1272,7 @@ geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 **C implementation:** [dbfopen.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1516)
 
-Source: [shapefil.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-556) · [LMX adapter: geo.lm2:4745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4745)
+Source: [shapefil.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-556) · [LMX adapter: geo.lm2:4744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4744)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1317,7 +1317,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFWriteDateAttribute`](../geo.lm2#L4811):**
+**Call shape [`DBFWriteDateAttribute`](../geo.lm2#L4810):**
 
 ```lm2
 geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -1325,7 +1325,7 @@ geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 **C implementation:** [dbfopen.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1653)
 
-Source: [shapefil.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-553) · [LMX adapter: geo.lm2:4801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4801) · [dbfadd.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-62)
+Source: [shapefil.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-553) · [LMX adapter: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4800) · [dbfadd.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-62)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1369,7 +1369,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFWriteDoubleAttribute`](../geo.lm2#L4770):**
+**Call shape [`DBFWriteDoubleAttribute`](../geo.lm2#L4769):**
 
 ```lm2
 geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -1377,7 +1377,7 @@ geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 **C implementation:** [dbfopen.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1586)
 
-Source: [shapefil.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-542) · [LMX adapter: geo.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4760) · [dbfadd.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-74)
+Source: [shapefil.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-542) · [LMX adapter: geo.lm2:4759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4759) · [dbfadd.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-74)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1394,17 +1394,17 @@ AttributeTableRoundtrip:
     return: int
     run:
         table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
-        Standard\assert(table != 0)
-        Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
-        Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+        standard.assert(table != 0)
+        standard.assert(geo.DBFAddField(table "HEIGHT" geospatial_shapelib.doubleField() 10 2) = 0)
+        standard.assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
         geo.DBFClose(table)
         table := geo.DBFOpen("attributes.dbf" "rb")
-        Standard\assert(table != 0)
-        Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
-        Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+        standard.assert(table != 0)
+        standard.assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+        standard.assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
         geo.DBFClose(table)
-        Standard\assert(Standard\remove("attributes.dbf") = 0)
-        Standard\puts("DBF: one record; HEIGHT = 31.25")
+        standard.assert(standard.remove("attributes.dbf") = 0)
+        standard.puts("DBF: one record; HEIGHT = 31.25")
         return: 0
 ```
 
@@ -1433,7 +1433,7 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteIntegerAttribute`](../geo.lm2#L4784):**
+**Call shape [`DBFWriteIntegerAttribute`](../geo.lm2#L4783):**
 
 ```lm2
 geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -1441,7 +1441,7 @@ geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 **C implementation:** [dbfopen.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1599)
 
-Source: [shapefil.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-540) · [LMX adapter: geo.lm2:4775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4775)
+Source: [shapefil.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-540) · [LMX adapter: geo.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4774)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1486,7 +1486,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFWriteLogicalAttribute`](../geo.lm2#L4725):**
+**Call shape [`DBFWriteLogicalAttribute`](../geo.lm2#L4724):**
 
 ```lm2
 geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -1494,7 +1494,7 @@ geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 **C implementation:** [dbfopen.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1639)
 
-Source: [shapefil.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-550) · [LMX adapter: geo.lm2:4715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4715) · [dbfadd.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-69)
+Source: [shapefil.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-550) · [LMX adapter: geo.lm2:4714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4714) · [dbfadd.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-69)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1538,7 +1538,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFWriteNULLAttribute`](../geo.lm2#L4698):**
+**Call shape [`DBFWriteNULLAttribute`](../geo.lm2#L4697):**
 
 ```lm2
 geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -1546,7 +1546,7 @@ geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 **C implementation:** [dbfopen.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1628)
 
-Source: [shapefil.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-547) · [LMX adapter: geo.lm2:4683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4683) · [dbfadd.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-54)
+Source: [shapefil.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-547) · [LMX adapter: geo.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4682) · [dbfadd.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-54)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1591,7 +1591,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`DBFWriteStringAttribute`](../geo.lm2#L4740):**
+**Call shape [`DBFWriteStringAttribute`](../geo.lm2#L4739):**
 
 ```lm2
 geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -1599,7 +1599,7 @@ geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 **C implementation:** [dbfopen.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1614)
 
-Source: [shapefil.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-544) · [LMX adapter: geo.lm2:4730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4730) · [dbfadd.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-56)
+Source: [shapefil.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-544) · [LMX adapter: geo.lm2:4729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4729) · [dbfadd.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=en#line-56)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1623,7 +1623,7 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteTuple`](../geo.lm2#L4654):**
+**Call shape [`DBFWriteTuple`](../geo.lm2#L4653):**
 
 ```lm2
 geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -1631,7 +1631,7 @@ geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 **C implementation:** [dbfopen.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1677)
 
-Source: [shapefil.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-559) · [LMX adapter: geo.lm2:4645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4645)
+Source: [shapefil.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-559) · [LMX adapter: geo.lm2:4644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4644)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1651,7 +1651,7 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Call shape [`SASetupDefaultHooks`](../geo.lm2#L5124):**
+**Call shape [`SASetupDefaultHooks`](../geo.lm2#L5123):**
 
 ```lm2
 geo.shapelib\SASetupDefaultHooks(input_psHooks)
@@ -1659,7 +1659,7 @@ geo.shapelib\SASetupDefaultHooks(input_psHooks)
 
 **C implementation:** [safileio.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=en#line-91)
 
-Source: [shapefil.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-154) · [LMX adapter: geo.lm2:5120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5120)
+Source: [shapefil.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-154) · [LMX adapter: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5119)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1679,7 +1679,7 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Call shape [`SASetupUtf8Hooks`](../geo.lm2#L5129):**
+**Call shape [`SASetupUtf8Hooks`](../geo.lm2#L5128):**
 
 ```lm2
 geo.shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -1687,7 +1687,7 @@ geo.shapelib\SASetupUtf8Hooks(input_psHooks)
 
 **C implementation:** [safileio.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=en#line-172)
 
-Source: [shapefil.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-156) · [LMX adapter: geo.lm2:5120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5120)
+Source: [shapefil.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-156) · [LMX adapter: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5119)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1707,7 +1707,7 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 
 **Native result:** `void`.
 
-**Call shape [`SBNCloseDiskTree`](../geo.lm2#L4473):**
+**Call shape [`SBNCloseDiskTree`](../geo.lm2#L4472):**
 
 ```lm2
 geo.shapelib\SBNCloseDiskTree(input_hSBN)
@@ -1715,7 +1715,7 @@ geo.shapelib\SBNCloseDiskTree(input_hSBN)
 
 **C implementation:** [sbnsearch.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-498)
 
-Source: [shapefil.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-405) · [LMX adapter: geo.lm2:4469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4469)
+Source: [shapefil.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-405) · [LMX adapter: geo.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4468)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1738,7 +1738,7 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 
 **Native result:** `SBNSearchHandle`.
 
-**Call shape [`SBNOpenDiskTree`](../geo.lm2#L5061):**
+**Call shape [`SBNOpenDiskTree`](../geo.lm2#L5060):**
 
 ```lm2
 geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -1746,7 +1746,7 @@ geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 **C implementation:** [sbnsearch.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-123)
 
-Source: [shapefil.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-402) · [LMX adapter: geo.lm2:5053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5053)
+Source: [shapefil.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-402) · [LMX adapter: geo.lm2:5052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5052)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1822,7 +1822,7 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 
 **Native result:** `void`.
 
-**Call shape [`SBNSearchFreeIds`](../geo.lm2#L5166):**
+**Call shape [`SBNSearchFreeIds`](../geo.lm2#L5165):**
 
 ```lm2
 geo.shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -1830,7 +1830,7 @@ geo.shapelib\SBNSearchFreeIds(input_panShapeId)
 
 **C implementation:** [sbnsearch.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-1015)
 
-Source: [shapefil.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-417) · [LMX adapter: geo.lm2:5162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5162)
+Source: [shapefil.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-417) · [LMX adapter: geo.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5161)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1856,7 +1856,7 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 
 **Native result:** `int`.
 
-**Call shape [`SHPCheckBoundsOverlap`](../geo.lm2#L5076):**
+**Call shape [`SHPCheckBoundsOverlap`](../geo.lm2#L5075):**
 
 ```lm2
 geo.shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1877,7 +1877,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-240)
 
-Source: [shapefil.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-374) · [LMX adapter: geo.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5066) · [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-240)
+Source: [shapefil.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-374) · [LMX adapter: geo.lm2:5065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5065) · [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-240)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1917,7 +1917,7 @@ if (hSHPOut == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPClose`](../geo.lm2#L4482):**
+**Call shape [`SHPClose`](../geo.lm2#L4481):**
 
 ```lm2
 geo.shapelib\SHPClose(input_hSHP)
@@ -1925,7 +1925,7 @@ geo.shapelib\SHPClose(input_hSHP)
 
 **C implementation:** [shpopen.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-896)
 
-Source: [shapefil.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-316) · [LMX adapter: geo.lm2:4478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4478) · [shprewind.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-56)
+Source: [shapefil.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-316) · [LMX adapter: geo.lm2:4477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4477) · [shprewind.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-56)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1945,7 +1945,7 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPCloseDiskTree`](../geo.lm2#L4496):**
+**Call shape [`SHPCloseDiskTree`](../geo.lm2#L4495):**
 
 ```lm2
 geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -1953,7 +1953,7 @@ geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 **C implementation:** [shptree.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-704)
 
-Source: [shapefil.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-386) · [LMX adapter: geo.lm2:4492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4492)
+Source: [shapefil.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-386) · [LMX adapter: geo.lm2:4491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4491)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -1973,7 +1973,7 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 
 **Native result:** `void`.
 
-**Call shape [`SHPComputeExtents`](../geo.lm2#L5138):**
+**Call shape [`SHPComputeExtents`](../geo.lm2#L5137):**
 
 ```lm2
 geo.shapelib\SHPComputeExtents(input_psObject)
@@ -1981,7 +1981,7 @@ geo.shapelib\SHPComputeExtents(input_psObject)
 
 **C implementation:** [shpopen.c:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1203)
 
-Source: [shapefil.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-304) · [LMX adapter: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5134)
+Source: [shapefil.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-304) · [LMX adapter: geo.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5133)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2024,7 +2024,7 @@ if (hSHPOut == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPCreate`](../geo.lm2#L5021):**
+**Call shape [`SHPCreate`](../geo.lm2#L5020):**
 
 ```lm2
 geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -2032,7 +2032,7 @@ geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 **C implementation:** [shpopen.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-992)
 
-Source: [shapefil.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-292) · [LMX adapter: geo.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5014) · [shprewind.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-52)
+Source: [shapefil.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-292) · [LMX adapter: geo.lm2:5013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5013) · [shprewind.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-52)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2056,7 +2056,7 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPCreateLL`](../geo.lm2#L5036):**
+**Call shape [`SHPCreateLL`](../geo.lm2#L5035):**
 
 ```lm2
 geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -2064,7 +2064,7 @@ geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 
 **C implementation:** [shpopen.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1008)
 
-Source: [shapefil.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-293) · [LMX adapter: geo.lm2:5026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5026)
+Source: [shapefil.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-293) · [LMX adapter: geo.lm2:5025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5025)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2213,7 +2213,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPDestroyObject`](../geo.lm2#L5143):**
+**Call shape [`SHPDestroyObject`](../geo.lm2#L5142):**
 
 ```lm2
 geo.shapelib\SHPDestroyObject(input_psObject)
@@ -2221,7 +2221,7 @@ geo.shapelib\SHPDestroyObject(input_psObject)
 
 **C implementation:** [shpopen.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-2859)
 
-Source: [shapefil.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-303) · [LMX adapter: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5134) · [shprewind.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-72)
+Source: [shapefil.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-303) · [LMX adapter: geo.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5133) · [shprewind.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-72)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2241,7 +2241,7 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPDestroyTree`](../geo.lm2#L5152):**
+**Call shape [`SHPDestroyTree`](../geo.lm2#L5151):**
 
 ```lm2
 geo.shapelib\SHPDestroyTree(input_hTree)
@@ -2249,7 +2249,7 @@ geo.shapelib\SHPDestroyTree(input_hTree)
 
 **C implementation:** [shptree.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-227)
 
-Source: [shapefil.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-363) · [LMX adapter: geo.lm2:5148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5148)
+Source: [shapefil.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-363) · [LMX adapter: geo.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5147)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2293,7 +2293,7 @@ if (hSHPOut == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPGetInfo`](../geo.lm2#L4940):**
+**Call shape [`SHPGetInfo`](../geo.lm2#L4939):**
 
 ```lm2
 geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -2301,7 +2301,7 @@ geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 **C implementation:** [shpopen.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-963)
 
-Source: [shapefil.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-295) · [LMX adapter: geo.lm2:4930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4930) · [shprewind.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-47)
+Source: [shapefil.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-295) · [LMX adapter: geo.lm2:4929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4929) · [shprewind.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-47)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2346,7 +2346,7 @@ if (hSHP == NULL)
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPOpen`](../geo.lm2#L4553):**
+**Call shape [`SHPOpen`](../geo.lm2#L4552):**
 
 ```lm2
 geo.shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -2370,7 +2370,7 @@ Calling `run` yields a `SHPHandle` value that another method of the same input t
 
 **C implementation:** [shpopen.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-225)
 
-Source: [shapefil.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-272) · [LMX adapter: geo.lm2:4546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4546) · [shapefil.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-273) · [LMX adapter: geo.lm2:4546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4546) · [shprewind.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-35)
+Source: [shapefil.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-272) · [LMX adapter: geo.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4545) · [shapefil.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-273) · [LMX adapter: geo.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4545) · [shprewind.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-35)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2393,7 +2393,7 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 
 **Native result:** `SHPTreeDiskHandle`.
 
-**Call shape [`SHPOpenDiskTree`](../geo.lm2#L5049):**
+**Call shape [`SHPOpenDiskTree`](../geo.lm2#L5048):**
 
 ```lm2
 geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -2401,7 +2401,7 @@ geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 **C implementation:** [shptree.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-674)
 
-Source: [shapefil.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-383) · [LMX adapter: geo.lm2:5041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5041)
+Source: [shapefil.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-383) · [LMX adapter: geo.lm2:5040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5040)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2425,7 +2425,7 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPOpenLL`](../geo.lm2#L4980):**
+**Call shape [`SHPOpenLL`](../geo.lm2#L4979):**
 
 ```lm2
 geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2433,7 +2433,7 @@ geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 **C implementation:** [shpopen.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-259)
 
-Source: [shapefil.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-275) · [LMX adapter: geo.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4971)
+Source: [shapefil.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-275) · [LMX adapter: geo.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4970)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2458,7 +2458,7 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPOpenLLEx`](../geo.lm2#L5009):**
+**Call shape [`SHPOpenLLEx`](../geo.lm2#L5008):**
 
 ```lm2
 geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -2466,7 +2466,7 @@ geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 
 **C implementation:** [shpopen.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-630)
 
-Source: [shapefil.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-278) · [LMX adapter: geo.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4998)
+Source: [shapefil.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-278) · [LMX adapter: geo.lm2:4997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4997)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2579,7 +2579,7 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 
 **Native result:** `int`.
 
-**Call shape [`SHPRestoreSHX`](../geo.lm2#L4993):**
+**Call shape [`SHPRestoreSHX`](../geo.lm2#L4992):**
 
 ```lm2
 geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2587,7 +2587,7 @@ geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 **C implementation:** [shpopen.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-653)
 
-Source: [shapefil.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-282) · [LMX adapter: geo.lm2:4984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4984)
+Source: [shapefil.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-282) · [LMX adapter: geo.lm2:4983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4983)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2630,7 +2630,7 @@ SHPClose(hSHPOut);
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPRewindObject`](../geo.lm2#L4925):**
+**Call shape [`SHPRewindObject`](../geo.lm2#L4924):**
 
 ```lm2
 geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -2638,7 +2638,7 @@ geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 **C implementation:** [shpopen.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-2999)
 
-Source: [shapefil.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-314) · [LMX adapter: geo.lm2:4918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4918) · [shprewind.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-69)
+Source: [shapefil.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-314) · [LMX adapter: geo.lm2:4917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4917) · [shprewind.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-69)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2715,7 +2715,7 @@ void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 
 **Native result:** `void`.
 
-**Call shape [`SHPSetFastModeReadObject`](../geo.lm2#L4823):**
+**Call shape [`SHPSetFastModeReadObject`](../geo.lm2#L4822):**
 
 ```lm2
 geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -2723,7 +2723,7 @@ geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 **C implementation:** [shpopen.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-942)
 
-Source: [shpopen.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-941) · [shapefil.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-289) · [LMX adapter: geo.lm2:4816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4816) · [shapefil.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-290) · [LMX adapter: geo.lm2:4816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4816)
+Source: [shpopen.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-941) · [shapefil.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-289) · [LMX adapter: geo.lm2:4815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4815) · [shapefil.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-290) · [LMX adapter: geo.lm2:4815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4815)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2746,7 +2746,7 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 
 **Native result:** `int`.
 
-**Call shape [`SHPTreeAddShapeId`](../geo.lm2#L5115):**
+**Call shape [`SHPTreeAddShapeId`](../geo.lm2#L5114):**
 
 ```lm2
 geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -2754,7 +2754,7 @@ geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 **C implementation:** [shptree.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-488)
 
-Source: [shapefil.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-367) · [LMX adapter: geo.lm2:5108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5108)
+Source: [shapefil.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-367) · [LMX adapter: geo.lm2:5107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5107)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2801,7 +2801,7 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPTreeTrimExtraNodes`](../geo.lm2#L5157):**
+**Call shape [`SHPTreeTrimExtraNodes`](../geo.lm2#L5156):**
 
 ```lm2
 geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -2809,7 +2809,7 @@ geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
 
 **C implementation:** [shptree.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-659)
 
-Source: [shapefil.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-369) · [LMX adapter: geo.lm2:5148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5148)
+Source: [shapefil.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-369) · [LMX adapter: geo.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5147)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2873,7 +2873,7 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 
 **Native result:** `void`.
 
-**Call shape [`SHPWriteHeader`](../geo.lm2#L4487):**
+**Call shape [`SHPWriteHeader`](../geo.lm2#L4486):**
 
 ```lm2
 geo.shapelib\SHPWriteHeader(input_hSHP)
@@ -2881,7 +2881,7 @@ geo.shapelib\SHPWriteHeader(input_hSHP)
 
 **C implementation:** [shpopen.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-62)
 
-Source: [shapefil.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-317) · [LMX adapter: geo.lm2:4478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4478)
+Source: [shapefil.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-317) · [LMX adapter: geo.lm2:4477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4477)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2925,7 +2925,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Provide SHP and DBF files. Pass the names, fields and coordinates as arguments. Example license — MIT.
 
-**Call shape [`SHPWriteObject`](../geo.lm2#L4837):**
+**Call shape [`SHPWriteObject`](../geo.lm2#L4836):**
 
 ```lm2
 geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -2933,7 +2933,7 @@ geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 **C implementation:** [shpopen.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1390)
 
-Source: [shapefil.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-300) · [LMX adapter: geo.lm2:4828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4828) · [shprewind.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-71)
+Source: [shapefil.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-300) · [LMX adapter: geo.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4827) · [shprewind.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=en#line-71)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2956,7 +2956,7 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 
 **Native result:** `int`.
 
-**Call shape [`SHPWriteTree`](../geo.lm2#L5088):**
+**Call shape [`SHPWriteTree`](../geo.lm2#L5087):**
 
 ```lm2
 geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -2964,7 +2964,7 @@ geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 **C implementation:** [shptree.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-1042)
 
-Source: [shapefil.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-365) · [LMX adapter: geo.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5081)
+Source: [shapefil.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-365) · [LMX adapter: geo.lm2:5080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5080)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)
 
@@ -2988,7 +2988,7 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 
 **Native result:** `int`.
 
-**Call shape [`SHPWriteTreeLL`](../geo.lm2#L5103):**
+**Call shape [`SHPWriteTreeLL`](../geo.lm2#L5102):**
 
 ```lm2
 geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
@@ -2996,6 +2996,6 @@ geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 
 **C implementation:** [shptree.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-1055)
 
-Source: [shapefil.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-393) · [LMX adapter: geo.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5093)
+Source: [shapefil.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-393) · [LMX adapter: geo.lm2:5092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5092)
 
 [Explore: How geographic data connects object shapes with attributes](../../../../html/read.html?doc=html/reading/geodata.en.md&lang=en)

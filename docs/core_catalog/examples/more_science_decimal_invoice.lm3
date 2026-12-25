@@ -7,12 +7,12 @@ DecimalInvoice:
         ctx :number.decimal\decnumber\decContext
         number.decimal\decnumber\decDouble: a b total
         text :[25]char
-        number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
+        number.decimal\decContextDefault(@ctx base_decnumber.decimal64Context())
         number.decimal\decDoubleFromString(@a "0.10" @ctx)
         number.decimal\decDoubleFromString(@b "0.20" @ctx)
         number.decimal\decDoubleAdd(@total @a @b @ctx)
         number.decimal\decDoubleToString(@total @text[0])
-        Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
-        Standard\assert(ctx\status = 0)
-        Standard\puts("decimal total = 0.30")
+        standard.assert(standard.strcmp(@text[0] "0.30") = 0)
+        standard.assert(ctx\status = 0)
+        standard.puts("decimal total = 0.30")
         return: 0

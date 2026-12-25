@@ -187,8 +187,8 @@ earth receives the equatorial radius and flattening, the measure of WGS84 ellips
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
 geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+standard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+standard.assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 On the equator we can check the result using the circumference. Multiply the radius of 6,378,137 metres by `2π` and divide by 360. We get the same 111,319.491 metres rounded to the nearest millimetre. The bearing of 90° means east.
@@ -221,8 +221,8 @@ Use distance and bearing from the preceding inverse calculation and the same ear
 
 ```lmx
 geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-Standard\assert(math.fabs(latitude) < 1e-12)
-Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
+standard.assert(math.fabs(latitude) < 1e-12)
+standard.assert(math.fabs(longitude - 1.0) < 1e-12)
 ```
 
 The endpoint returns to latitude 0° and longitude 1°, checking consistency between the two reciprocal problems.
@@ -249,11 +249,11 @@ sentence contains a prepared RMC message with time 12:35:19 and a valid-fix indi
 
 ```lmx
 fix :geo.minmea\struct_minmea_sentence_rmc
-Standard\assert(geo.minmea_check(sentence 1))
-Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
-Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
-Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+standard.assert(geo.minmea_check(sentence 1))
+standard.assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+standard.assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+standard.assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+standard.assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
 ```
 
 tocoord converts degrees/minutes to decimal degrees; the time and both coordinates are checked separately.

@@ -53,7 +53,7 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 
 **Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtbuild`](../ml.lm2#L7496):**
+**Форма вызова [`xtbuild`](../ml.lm2#L7495):**
 
 ```lm2
 ml.tinn\xtbuild(input_nips input_nhid input_nops)
@@ -61,7 +61,7 @@ ml.tinn\xtbuild(input_nips input_nhid input_nops)
 
 **Реализация C:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
 
-Источник: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [LMX adapter: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7489)
+Источник: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [LMX adapter: ml.lm2:7488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7488)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -81,7 +81,7 @@ void xtfree ( Tinn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtfree`](../ml.lm2#L7474):**
+**Форма вызова [`xtfree`](../ml.lm2#L7473):**
 
 ```lm2
 ml.tinn\xtfree(input_arg1)
@@ -89,7 +89,7 @@ ml.tinn\xtfree(input_arg1)
 
 **Реализация C:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
 
-Источник: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [LMX adapter: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7470)
+Источник: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [LMX adapter: ml.lm2:7469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7469)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -111,7 +111,7 @@ Tinn xtload ( const char * path )
 
 **Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtload`](../ml.lm2#L7484):**
+**Форма вызова [`xtload`](../ml.lm2#L7483):**
 
 ```lm2
 ml.tinn\xtload(input_path)
@@ -119,7 +119,7 @@ ml.tinn\xtload(input_path)
 
 **Реализация C:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
 
-Источник: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [LMX adapter: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7479)
+Источник: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [LMX adapter: ml.lm2:7478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7478)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -142,7 +142,7 @@ float * xtpredict ( Tinn , const float * in )
 
 **Нативный результат:** `float *`.
 
-**Форма вызова [`xtpredict`](../ml.lm2#L7519):**
+**Форма вызова [`xtpredict`](../ml.lm2#L7518):**
 
 ```lm2
 ml.tinn\xtpredict(input_arg1 input_in)
@@ -150,7 +150,7 @@ ml.tinn\xtpredict(input_arg1 input_in)
 
 **Реализация C:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
 
-Источник: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [LMX adapter: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7512)
+Источник: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [LMX adapter: ml.lm2:7511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7511)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -168,7 +168,7 @@ TwoStageSigmoid:
     return: int
     run:
         net :ml.tinn\Tinn ml.xtbuild(1 1 1)
-        Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+        standard.assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
         net\w[0] := 0.5
         net\x[0] := 2
         net\b[0] := 0
@@ -178,10 +178,10 @@ TwoStageSigmoid:
         double:
             hidden := 1 / (1 + math.exp(-1.0))
             expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
-        Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
-        Standard\assert(math.fabs(out[0] - expected) < 1e-6)
+        standard.assert(math.fabs(net\h[0] - hidden) < 1e-6)
+        standard.assert(math.fabs(out[0] - expected) < 1e-6)
         ml.xtfree(net)
-        Standard\puts("hidden = 0.731059; output = 0.613516")
+        standard.puts("hidden = 0.731059; output = 0.613516")
         return: 0
 ```
 
@@ -208,7 +208,7 @@ void xtprint ( const float * arr , const int size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtprint`](../ml.lm2#L7546):**
+**Форма вызова [`xtprint`](../ml.lm2#L7545):**
 
 ```lm2
 ml.tinn\xtprint(input_arr input_size)
@@ -216,7 +216,7 @@ ml.tinn\xtprint(input_arr input_size)
 
 **Реализация C:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)
 
-Источник: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [LMX adapter: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7539)
+Источник: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [LMX adapter: ml.lm2:7538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7538)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -237,7 +237,7 @@ void xtsave ( Tinn , const char * path )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtsave`](../ml.lm2#L7507):**
+**Форма вызова [`xtsave`](../ml.lm2#L7506):**
 
 ```lm2
 ml.tinn\xtsave(input_arg1 input_path)
@@ -245,7 +245,7 @@ ml.tinn\xtsave(input_arg1 input_path)
 
 **Реализация C:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
 
-Источник: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [LMX adapter: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7501)
+Источник: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [LMX adapter: ml.lm2:7500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7500)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -270,7 +270,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`xttrain`](../ml.lm2#L7534):**
+**Форма вызова [`xttrain`](../ml.lm2#L7533):**
 
 ```lm2
 ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
@@ -278,6 +278,6 @@ ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 **Реализация C:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)
 
-Источник: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [LMX adapter: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7524)
+Источник: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [LMX adapter: ml.lm2:7523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7523)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

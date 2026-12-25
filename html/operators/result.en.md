@@ -61,7 +61,7 @@ PrefixLength:
         return: i
 ```
 
-`PrefixLength.run()` returns 1 for `"7x"`, the index of `x`. For `"0"` it also returns 1, but now that index equals the length of the text. Compare three outcomes of [checking the field](pattern.en.md#operator-match).
+`PrefixLength\run()` returns 1 for `"7x"`, the index of `x`. For `"0"` it also returns 1, but now that index equals the length of the text. Compare three outcomes of [checking the field](pattern.en.md#operator-match).
 
 - `"x"` has no leading digit. Return `result.err("digit")`.
 - `"7x"` has trailing characters. Return `result.err("tail")`.

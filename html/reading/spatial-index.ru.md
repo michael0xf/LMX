@@ -317,11 +317,11 @@ R-tree строит hierarchy иначе: вокруг каждого объек
 tree уже создан. Callback, вызываемая поиском функция, собирает ID совпавших объектов; result хранит число совпадений и найденные ID.
 
 ```lmx
-Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
-Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
-Standard\assert(geo.rtree_count(tree) = 2)
-geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
-Standard\assert(result[0] = 1 && result[1] = 7)
+standard.assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+standard.assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+standard.assert(geo.rtree_count(tree) = 2)
+geo.rtree_search(tree @qmin[0] @qmax[0] geospatial_rtree.collectMatchedIds() @result[0])
+standard.assert(result[0] = 1 && result[1] = 7)
 geo.rtree_free(tree)
 ```
 
@@ -360,12 +360,12 @@ H3 — global grid с преимущественно шестиугольным�
 cell и parent заранее объявлены; text — buffer для текстовой записи H3 index.
 
 ```lmx
-Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
-Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
-Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())
-Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
-Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
-Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+standard.assert(geo.stringToH3("8928308280fffff" @cell) = geospatial_h3.success())
+standard.assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+standard.assert(geo.cellToParent(cell 7 @parent) = geospatial_h3.success())
+standard.assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+standard.assert(geo.h3ToString(parent @text[0] 17) = geospatial_h3.success())
+standard.assert(standard.strcmp(@text[0] "872830828ffffff") = 0)
 ```
 
 Код проверяет уровни 9 и 7 и конкретный parent. Проверяется связь hierarchy, а не точное вложение географических границ.
@@ -399,9 +399,9 @@ geo.collision\ccdVec3Set(@a 0 0 0)
 geo.collision\ccdVec3Set(@b 4 0 0)
 geo.collision\ccdVec3Set(@point 2 3 0)
 squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-Standard\assert(math.fabs(squared - 9) < 1e-12)
-Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
-Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
+standard.assert(math.fabs(squared - 9) < 1e-12)
+standard.assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+standard.assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
 Ближайшая точка — (2, 0, 0), расстояние равно 3, а возвращаемый квадрат расстояния — 9.

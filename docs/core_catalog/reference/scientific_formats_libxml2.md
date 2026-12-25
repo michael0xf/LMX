@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_libxml2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document.html](../bindings/document.lm2#L61794) · [document.schema](../bindings/document.lm2#L100858) · [document.xml](../bindings/document.lm2#L104977) · [document.xpath](../bindings/document.lm2#L122074).
+Адаптеры: [document.html](../bindings/document.lm2#L61793) · [document.schema](../bindings/document.lm2#L100857) · [document.xml](../bindings/document.lm2#L104976) · [document.xpath](../bindings/document.lm2#L122073).
 
 Версия: `2.15.4`.
 Записей: **1574**; кандидатов вызова: **1380**; scalar prototypes: **72**.

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_tiled.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document.map](../bindings/document.lm2#L66018).
+Адаптеры: [document.map](../bindings/document.lm2#L66017).
 
 Версия: `1.06`.
 Записей: **97**; кандидатов вызова: **9**; scalar prototypes: **1**.

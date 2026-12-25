@@ -58,7 +58,7 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse`](../document.lm2#L22785):**
+**Call shape [`ini_parse`](../document.lm2#L22784):**
 
 ```lm2
 document.config\inih\ini_parse(input_filename input_handler input_user)
@@ -81,7 +81,7 @@ See documentation in header file.
 
 **C implementation:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
-Source: [ini.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-279) · [ini.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-69) · [LMX adapter: document.lm2:22772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22772) · [ini.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:22772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22772)
+Source: [ini.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-279) · [ini.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-69) · [LMX adapter: document.lm2:22771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22771) · [ini.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:22771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22771)
 
 [Explore: How configuration files stay readable to people and programs](../../../../html/read.html?doc=html/reading/configuration.en.md&lang=en)
 
@@ -107,7 +107,7 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_file`](../document.lm2#L22856):**
+**Call shape [`ini_parse_file`](../document.lm2#L22855):**
 
 ```lm2
 document.config\inih\ini_parse_file(input_file input_handler input_user)
@@ -122,7 +122,7 @@ See documentation in header file.
 
 **C implementation:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
-Source: [ini.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-272) · [ini.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-84) · [LMX adapter: document.lm2:22844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22844) · [ini.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:22844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22844)
+Source: [ini.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-272) · [ini.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-84) · [LMX adapter: document.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22843) · [ini.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22843)
 
 [Explore: How configuration files stay readable to people and programs](../../../../html/read.html?doc=html/reading/configuration.en.md&lang=en)
 
@@ -149,7 +149,7 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_stream`](../document.lm2#L22839):**
+**Call shape [`ini_parse_stream`](../document.lm2#L22838):**
 
 ```lm2
 document.config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
@@ -164,7 +164,7 @@ See documentation in header file.
 
 **C implementation:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
-Source: [ini.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-94) · [ini.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-88) · [LMX adapter: document.lm2:22825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22825) · [ini.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:22825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22825)
+Source: [ini.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-94) · [ini.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-88) · [LMX adapter: document.lm2:22824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22824) · [ini.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:22824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22824)
 
 [Explore: How configuration files stay readable to people and programs](../../../../html/read.html?doc=html/reading/configuration.en.md&lang=en)
 
@@ -190,7 +190,7 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_string`](../document.lm2#L22801):**
+**Call shape [`ini_parse_string`](../document.lm2#L22800):**
 
 ```lm2
 document.config\inih\ini_parse_string(input_string input_handler input_user)
@@ -205,7 +205,7 @@ See documentation in header file.
 
 **C implementation:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
-Source: [ini.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-320) · [ini.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-94) · [LMX adapter: document.lm2:22789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22789) · [ini.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:22789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22789)
+Source: [ini.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-320) · [ini.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-94) · [LMX adapter: document.lm2:22788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22788) · [ini.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:22788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22788)
 
 [Explore: How configuration files stay readable to people and programs](../../../../html/read.html?doc=html/reading/configuration.en.md&lang=en)
 
@@ -222,12 +222,12 @@ include: "../bindings/extensions/text_hash_extra_inih.lm2"
 IniSettings:
     return: int
     run:
-        InihNative.Settings: settings
-        Standard\memset(@settings, 0, sizeof(settings))
-        Standard\assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative.settingsCallback(), @settings) = 0)
-        Standard\assert(settings\rate = 42 && Standard\strcmp(@(settings\name[0]), "north") = 0 && settings\fields = 2)
-        Standard\assert(document.config\ini_parse_string("[sensor]\ninvalid\n", InihNative.settingsCallback(), @settings) = 2)
-        Standard\puts("INI sensor north: rate 42; invalid line 2")
+        text_hash_extra_inih.Settings: settings
+        standard.memset(@settings, 0, sizeof(settings))
+        standard.assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", text_hash_extra_inih.settingsCallback(), @settings) = 0)
+        standard.assert(settings\rate = 42 && standard.strcmp(@(settings\name[0]), "north") = 0 && settings\fields = 2)
+        standard.assert(document.config\ini_parse_string("[sensor]\ninvalid\n", text_hash_extra_inih.settingsCallback(), @settings) = 2)
+        standard.puts("INI sensor north: rate 42; invalid line 2")
         return: 0
 ```
 
@@ -258,7 +258,7 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_string_length`](../document.lm2#L22820):**
+**Call shape [`ini_parse_string_length`](../document.lm2#L22819):**
 
 ```lm2
 document.config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
@@ -288,6 +288,6 @@ See documentation in header file.
 
 **C implementation:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 
-Source: [ini.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-325) · [ini.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-99) · [LMX adapter: document.lm2:22806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22806) · [ini.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:22806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22806)
+Source: [ini.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-325) · [ini.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-99) · [LMX adapter: document.lm2:22805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22805) · [ini.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:22805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22805)
 
 [Explore: How configuration files stay readable to people and programs](../../../../html/read.html?doc=html/reading/configuration.en.md&lang=en)

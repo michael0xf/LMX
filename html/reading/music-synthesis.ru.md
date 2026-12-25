@@ -98,11 +98,11 @@ Note On и Note Off отмечены между границами одного 
 SystemsFixtures предоставляет MIDI с одной нотой. Сначала читаются события её начала и отпускания.
 
 ```lmx
-first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
-Standard\assert(first != 0 && first\type = TinySoundFontNative.TML_NOTE_ON() && first\time = 0)
-Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
-Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative.TML_NOTE_OFF() && first\next\time = 500)
-Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(more_systems_media.SystemsFixtures\midi[0]) length(more_systems_media.SystemsFixtures\midi))
+standard.assert(first != 0 && first\type = media_tinysoundfont.TML_NOTE_ON() && first\time = 0)
+standard.assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+standard.assert(first\next != 0 && first\next\type = media_tinysoundfont.TML_NOTE_OFF() && first\next\time = 500)
+standard.assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
 ```
 
 Для key 60 начало приходится на 0, отпускание — на 500 ms. Waveform здесь не хранится; длительность затухания задаёт выбранный инструмент.
@@ -133,8 +133,8 @@ TinySoundFont из следующей цитаты как раз выполня�
 first указывает на загруженный MIDI list, последовательность событий. Counters и переменные времени уже объявлены для подсчёта её свойств.
 
 ```lmx
-Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
-Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+standard.assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+standard.assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
 audio.TinySoundFont\tml_free(first)
 ```
 

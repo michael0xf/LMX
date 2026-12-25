@@ -411,10 +411,10 @@ Modular arithmetic сохраняет остаток от деления на mo
 ```lmx
 value :number.bigint\libtommath\mp_int
 text :[32]char
-Standard\assert(number.bigint\init(@value) = LibTomMathNative.okay())
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+standard.assert(number.bigint\init(@value) = base_libtommath.okay())
+standard.assert(number.bigint\op_2expt(@value 100) = base_libtommath.okay())
+standard.assert(number.bigint\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())
+standard.assert(standard.strcmp(@text[0] "1267650600228229401496703205376") = 0)
 ```
 
 Получается 1267650600228229401496703205376: 31 цифра и отдельный нулевой byte в конце строки.
@@ -447,11 +447,11 @@ Rational number — дробь, представленная целыми numera
 a, b и sum созданы через mp_rat_alloc как объекты точных дробей. Для текста отведены 32 bytes.
 
 ```lmx
-Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative.okay())
-Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+standard.assert(number.bigint\mp_rat_set_value(a 1 6) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_set_value(b 1 3) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_add(a b sum) = numeric_extra_imath.okay())
+standard.assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = numeric_extra_imath.okay())
+standard.assert(standard.strcmp(@text[0] "1/2") = 0)
 ```
 
 После сложения дробь сокращается до 1/2. Здесь точность обеспечивается парой целых, а не количеством десятичных знаков.
@@ -486,9 +486,9 @@ Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 value уже инициализирован; text вмещает 32 bytes и получает отдельную текстовую запись.
 
 ```lmx
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
-Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+standard.assert(number.bigint\op_2expt(@value 100) = base_libtommath.okay())
+standard.assert(number.bigint\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())
+standard.assert(standard.strcmp(@text[0] "1267650600228229401496703205376") = 0)
 number.bigint\clear(@value)
 ```
 

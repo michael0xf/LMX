@@ -10,17 +10,17 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Jansson | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L64157) | Разбор, построение и сериализация JSON со счётчиком ссылок. |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65427) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| cJSON | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63085) | Разбор и построение JSON через дерево узлов cJSON с явным владением. |
-| jsmn | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65372) | Компактная токенизация JSON без выделения памяти. |
+| Jansson | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L64156) | Разбор, построение и сериализация JSON со счётчиком ссылок. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65426) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| cJSON | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63084) | Разбор и построение JSON через дерево узлов cJSON с явным владением. |
+| jsmn | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65371) | Компактная токенизация JSON без выделения памяти. |
 
 <a id="adapter-examples"></a>
 <a id="примеры-адаптеров-на-lmx"></a>
 
 ## Примеры adapters на LMX
 
-- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../../docs/core_catalog/signatures/examples/callback_cells.lm2#L6)
+- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../../docs/core_catalog/signatures/examples/callback_cells.lm2#L8)
 
 ## Содержание
 
@@ -41,11 +41,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | Текст JSON и его длина; return_parse_end получает место остановки, require_null_terminated требует конец строки после JSON. Jsmn использует parser и предоставленный массив tokens ёмкости num_tokens. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document.json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451)
+- [`document.json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65450)
 
   Разобрать string в NCjson
 
-  **Форма вызова [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451):**
+  **Форма вызова [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65450):**
 
   ```lm2
   document.json\netcdf\NCJparse(input_text input_flags input_jsonp)
@@ -53,7 +53,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [ncjson.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-143)
 
-  Источник: [ncjson.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-71) · [LMX adapter: document.lm2:65441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65441) · [ncjson.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-72) · [LMX adapter: document.lm2:65441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65441)
+  Источник: [ncjson.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-71) · [LMX adapter: document.lm2:65440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65440) · [ncjson.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-72) · [LMX adapter: document.lm2:65440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c9bf49a1a6b15e60).
 
@@ -61,11 +61,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720)
+- [`document.json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65719)
 
   Разобрать посчитанную string в NCjson
 
-  **Форма вызова [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720):**
+  **Форма вызова [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65719):**
 
   ```lm2
   document.json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
@@ -73,7 +73,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [ncjson.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-150)
 
-  Источник: [ncjson.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-74) · [LMX adapter: document.lm2:65708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65708) · [ncjson.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-75) · [LMX adapter: document.lm2:65708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65708)
+  Источник: [ncjson.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-74) · [LMX adapter: document.lm2:65707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65707) · [ncjson.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-75) · [LMX adapter: document.lm2:65707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_528ac750b599817b).
 
@@ -81,11 +81,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63291)
+- [`document.json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63290)
 
   Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
 
-  **Форма вызова [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63291):**
+  **Форма вызова [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63290):**
 
   ```lm2
   document.json\cjson\Parse(input_value)
@@ -93,7 +93,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [cJSON.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1222)
 
-  Источник: [cJSON.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-153) · [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63285) · [cJSON.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154) · [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63285)
+  Источник: [cJSON.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-153) · [LMX adapter: document.lm2:63284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63284) · [cJSON.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154) · [LMX adapter: document.lm2:63284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c222152e596a3f84).
 
@@ -101,9 +101,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533)
+- [`document.json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63532)
 
-  **Форма вызова [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533):**
+  **Форма вызова [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63532):**
 
   ```lm2
   document.json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -123,7 +123,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [cJSON.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1227)
 
-  Источник: [cJSON.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155) · [LMX adapter: document.lm2:63526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63526)
+  Источник: [cJSON.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155) · [LMX adapter: document.lm2:63525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_38d234b288ea6b0c).
 
@@ -131,9 +131,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551)
+- [`document.json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63550)
 
-  **Форма вызова [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551):**
+  **Форма вызова [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63550):**
 
   ```lm2
   document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -141,7 +141,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [cJSON.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1142)
 
-  Источник: [cJSON.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-159) · [LMX adapter: document.lm2:63538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63538)
+  Источник: [cJSON.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-159) · [LMX adapter: document.lm2:63537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_2f39b2e2b0a8865a).
 
@@ -149,11 +149,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509)
+- [`document.json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63508)
 
   Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
 
-  **Форма вызова [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509):**
+  **Форма вызова [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63508):**
 
   ```lm2
   document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -161,7 +161,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [cJSON.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1126)
 
-  Источник: [cJSON.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-157) · [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63496) · [cJSON.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158) · [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63496)
+  Источник: [cJSON.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-157) · [LMX adapter: document.lm2:63495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63495) · [cJSON.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158) · [LMX adapter: document.lm2:63495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_dd90774df991f74c).
 
@@ -169,19 +169,19 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390)
+- [`document.json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65389)
 
   Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
 
-  **Форма вызова [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390):**
+  **Форма вызова [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65389):**
 
   ```lm2
   document.json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
   ```
 
-  **Реализация в заголовке:** [jsmn.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
+  **Реализация в заголовке:** [jsmn.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [LMX adapter: document.lm2:65375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65375)
 
-  Источник: [jsmn.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-94) · [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376) · [jsmn.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-99) · [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
+  Источник: [jsmn.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-94) · [LMX adapter: document.lm2:65375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65375) · [jsmn.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-99) · [LMX adapter: document.lm2:65375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#method-capi_b68087f984a35ebb).
 
@@ -205,15 +205,15 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
           inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
           const: input :@char @inputBytes[0]
           parser :document.json\jsmn\jsmn_parser
-          tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
-          Standard\assert(tokens != 0)
+          tokens :@document.json\jsmn\jsmntok_t standard.malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
+          standard.assert(tokens != 0)
           document.json\jsmn_init(@parser)
-          Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative.JSMN_ERROR_PART())
-          count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
-          Standard\assert(count = 5)
-          Standard\free(tokens)
-          Standard\assert(count = 5)
-          Standard\puts("incomplete -> complete: 5 tokens")
+          standard.assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = jsmn.JSMN_ERROR_PART())
+          count :int document.json\jsmn_parse(@parser, input, standard.strlen(input), tokens, 8)
+          standard.assert(count = 5)
+          standard.free(tokens)
+          standard.assert(count = 5)
+          standard.puts("incomplete -> complete: 5 tokens")
           return: 0
   ```
 
@@ -221,9 +221,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=ru&ref=main#line-1)
 
-- [`document.json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322)
+- [`document.json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64321)
 
-  **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322):**
+  **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L64321):**
 
   ```lm2
   document.json\jansson\load_callback(input_callback input_data input_flags input_error)
@@ -231,7 +231,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1081)
 
-  Источник: [jansson.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [LMX adapter: document.lm2:64309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64309)
+  Источник: [jansson.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [LMX adapter: document.lm2:64308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_acbecc7c12490e3c).
 
@@ -239,9 +239,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64261)
+- [`document.json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64260)
 
-  **Форма вызова [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64261):**
+  **Форма вызова [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64260):**
 
   ```lm2
   document.json\jansson\load_file(input_path input_flags input_error)
@@ -249,7 +249,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1031)
 
-  Источник: [jansson.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [LMX adapter: document.lm2:64251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64251)
+  Источник: [jansson.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [LMX adapter: document.lm2:64250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_36896f715ddbdb93).
 
@@ -257,9 +257,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64277)
+- [`document.json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64276)
 
-  **Форма вызова [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64277):**
+  **Форма вызова [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64276):**
 
   ```lm2
   document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
@@ -267,7 +267,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-943)
 
-  Источник: [jansson.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [LMX adapter: document.lm2:64266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64266)
+  Источник: [jansson.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [LMX adapter: document.lm2:64265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_5bf3eaac1de535e5).
 
@@ -275,9 +275,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64361)
+- [`document.json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64360)
 
-  **Форма вызова [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L64361):**
+  **Форма вызова [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L64360):**
 
   ```lm2
   document.json\jansson\loadf(input_input input_flags input_error)
@@ -285,7 +285,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-968)
 
-  Источник: [jansson.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [LMX adapter: document.lm2:64351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64351)
+  Источник: [jansson.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [LMX adapter: document.lm2:64350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e3b35f6ca70aec5d).
 
@@ -293,9 +293,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304)
+- [`document.json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64303)
 
-  **Форма вызова [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304):**
+  **Форма вызова [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64303):**
 
   ```lm2
   document.json\jansson\loadfd(input_input input_flags input_error)
@@ -303,7 +303,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1003)
 
-  Источник: [jansson.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [LMX adapter: document.lm2:64294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64294)
+  Источник: [jansson.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [LMX adapter: document.lm2:64293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64293)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_28c0cf96ce9ee470).
 
@@ -311,9 +311,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document.json\loads`](../../docs/core_catalog/bindings/document.lm2#L64247)
+- [`document.json\loads`](../../docs/core_catalog/bindings/document.lm2#L64246)
 
-  **Форма вызова [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64247):**
+  **Форма вызова [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64246):**
 
   ```lm2
   document.json\jansson\loads(input_input input_flags input_error)
@@ -321,7 +321,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **Реализация C:** [load.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-902)
 
-  Источник: [jansson.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [LMX adapter: document.lm2:64237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64237)
+  Источник: [jansson.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [LMX adapter: document.lm2:64236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3e2b03b8970c9712).
 
@@ -347,15 +347,15 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
               validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
               nameKey := "name\0"
               countKey := "count\0"
-          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
-          Standard\assert(invalid = 0)
-          root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
-          Standard\assert(root != 0)
+          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], jansson.JSON_REJECT_DUPLICATES(), 0)
+          standard.assert(invalid = 0)
+          root :@document.json\jansson\json_t document.json\loads(@validJson[0], jansson.JSON_REJECT_DUPLICATES(), 0)
+          standard.assert(root != 0)
           const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
-          Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
-          Standard\assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
-          Standard\assert(Standard\strcmp(name "α") = 0)
-          Standard\puts("decoded name: α")
+          standard.assert(name != 0 && standard.strcmp(name, "α") = 0)
+          standard.assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
+          standard.assert(standard.strcmp(name "α") = 0)
+          standard.puts("decoded name: α")
           document.json\decref(root)
           return: 0
   ```
@@ -402,11 +402,11 @@ ReadJsonObject:
 | `name`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `number`, `boolean`, `raw` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document.json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164)
+- [`document.json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63163)
 
   Сортирует member object в алфавитном порядке.
 
-  **Форма вызова [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164):**
+  **Форма вызова [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63163):**
 
   ```lm2
   document.json\cjson\cJSONUtils_SortObject(input_object)
@@ -414,7 +414,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON_Utils.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1311)
 
-  Источник: [cJSON_Utils.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-80) · [LMX adapter: document.lm2:63159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63159) · [cJSON_Utils.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-81) · [LMX adapter: document.lm2:63159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63159)
+  Источник: [cJSON_Utils.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-80) · [LMX adapter: document.lm2:63158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63158) · [cJSON_Utils.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-81) · [LMX adapter: document.lm2:63158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fefb9b455083d88c).
 
@@ -422,9 +422,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363)
+- [`document.json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63362)
 
-  **Форма вызова [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363):**
+  **Форма вызова [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63362):**
 
   ```lm2
   document.json\cjson\AddArrayToObject(input_object input_name)
@@ -432,7 +432,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2231)
 
-  Источник: [cJSON.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-278) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356)
+  Источник: [cJSON.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-278) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c928ad112b484a48).
 
@@ -440,9 +440,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403)
+- [`document.json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63402)
 
-  **Форма вызова [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403):**
+  **Форма вызова [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63402):**
 
   ```lm2
   document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -450,7 +450,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2171)
 
-  Источник: [cJSON.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-273) · [LMX adapter: document.lm2:63394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63394)
+  Источник: [cJSON.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-273) · [LMX adapter: document.lm2:63393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ae503c3f6aa00f53).
 
@@ -458,7 +458,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369)
+- [`document.json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63368)
 
   **Фрагмент исходного примера:**
 
@@ -480,7 +480,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369):**
+  **Форма вызова [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63368):**
 
   ```lm2
   document.json\cjson\AddFalseToObject(input_object input_name)
@@ -488,7 +488,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2159)
 
-  Источник: [cJSON.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-272) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356) · [test.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-174)
+  Источник: [cJSON.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-272) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355) · [test.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_619bfe8fef63a269).
 
@@ -496,9 +496,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681)
+- [`document.json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63680)
 
-  **Форма вызова [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681):**
+  **Форма вызова [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63680):**
 
   ```lm2
   document.json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -506,7 +506,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2125)
 
-  Источник: [cJSON.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-236) · [LMX adapter: document.lm2:63672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63672)
+  Источник: [cJSON.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-236) · [LMX adapter: document.lm2:63671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ccb9c7b509eb5562).
 
@@ -514,7 +514,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688)
+- [`document.json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63687)
 
   **Фрагмент исходного примера:**
 
@@ -536,7 +536,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688):**
+  **Форма вызова [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63687):**
 
   ```lm2
   document.json\cjson\AddItemToObject(input_object input_string input_item)
@@ -544,7 +544,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2104)
 
-  Источник: [cJSON.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-229) · [LMX adapter: document.lm2:63672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63672) · [test.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
+  Источник: [cJSON.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-229) · [LMX adapter: document.lm2:63671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63671) · [test.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a7bba9352476a968).
 
@@ -552,11 +552,11 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698)
+- [`document.json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63697)
 
   Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
 
-  **Форма вызова [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698):**
+  **Форма вызова [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63697):**
 
   ```lm2
   document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -564,7 +564,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2110)
 
-  Источник: [cJSON.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-230) · [LMX adapter: document.lm2:63672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63672) · [cJSON.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-233) · [LMX adapter: document.lm2:63672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63672)
+  Источник: [cJSON.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-230) · [LMX adapter: document.lm2:63671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63671) · [cJSON.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-233) · [LMX adapter: document.lm2:63671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8f0b8b8e2e420729).
 
@@ -572,11 +572,11 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377)
+- [`document.json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63376)
 
   Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
 
-  **Форма вызова [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377):**
+  **Форма вызова [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63376):**
 
   ```lm2
   document.json\cjson\AddNullToObject(input_object input_name)
@@ -584,7 +584,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2135)
 
-  Источник: [cJSON.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-268) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356) · [cJSON.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-270) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356)
+  Источник: [cJSON.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-268) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355) · [cJSON.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-270) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0b051d5f7a7d4b73).
 
@@ -592,7 +592,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457)
+- [`document.json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63456)
 
   **Фрагмент исходного примера:**
 
@@ -614,7 +614,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457):**
+  **Форма вызова [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63456):**
 
   ```lm2
   document.json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -634,7 +634,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2183)
 
-  Источник: [cJSON.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-274) · [LMX adapter: document.lm2:63448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63448) · [test.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-172)
+  Источник: [cJSON.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-274) · [LMX adapter: document.lm2:63447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63447) · [test.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_baa5a20a052977bd).
 
@@ -642,9 +642,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383)
+- [`document.json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63382)
 
-  **Форма вызова [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383):**
+  **Форма вызова [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63382):**
 
   ```lm2
   document.json\cjson\AddObjectToObject(input_object input_name)
@@ -652,7 +652,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2219)
 
-  Источник: [cJSON.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-277) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356)
+  Источник: [cJSON.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-277) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ad1fcafe6f903629).
 
@@ -660,9 +660,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416)
+- [`document.json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63415)
 
-  **Форма вызова [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416):**
+  **Форма вызова [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63415):**
 
   ```lm2
   document.json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -670,7 +670,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2207)
 
-  Источник: [cJSON.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-276) · [LMX adapter: document.lm2:63408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63408)
+  Источник: [cJSON.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-276) · [LMX adapter: document.lm2:63407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_2b2aade8d745c3fa).
 
@@ -678,7 +678,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428)
+- [`document.json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63427)
 
   **Фрагмент исходного примера:**
 
@@ -700,7 +700,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428):**
+  **Форма вызова [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63427):**
 
   ```lm2
   document.json\cjson\AddStringToObject(input_object input_name input_string)
@@ -708,7 +708,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2195)
 
-  Источник: [cJSON.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-275) · [LMX adapter: document.lm2:63420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63420) · [test.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-171)
+  Источник: [cJSON.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-275) · [LMX adapter: document.lm2:63419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63419) · [test.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-171)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_123a39cfe586905a).
 
@@ -716,9 +716,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389)
+- [`document.json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63388)
 
-  **Форма вызова [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389):**
+  **Форма вызова [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63388):**
 
   ```lm2
   document.json\cjson\AddTrueToObject(input_object input_name)
@@ -726,7 +726,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2147)
 
-  Источник: [cJSON.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-271) · [LMX adapter: document.lm2:63356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63356)
+  Источник: [cJSON.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-271) · [LMX adapter: document.lm2:63355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_96b4a336b95e6828).
 
@@ -734,7 +734,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888)
+- [`document.json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63887)
 
   **Фрагмент исходного примера:**
 
@@ -756,7 +756,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888):**
+  **Форма вызова [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63887):**
 
   ```lm2
   document.json\cjson\CreateObject()
@@ -764,7 +764,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2594)
 
-  Источник: [cJSON.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-210) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867) · [test.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-168)
+  Источник: [cJSON.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-210) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866) · [test.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_06f026ea9c0a7001).
 
@@ -772,11 +772,11 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979)
+- [`document.json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63978)
 
   Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
 
-  **Форма вызова [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979):**
+  **Форма вызова [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63978):**
 
   ```lm2
   document.json\cjson\CreateObjectReference(input_child)
@@ -784,7 +784,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2545)
 
-  Источник: [cJSON.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-215) · [LMX adapter: document.lm2:63968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63968) · [cJSON.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-217) · [LMX adapter: document.lm2:63968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63968)
+  Источник: [cJSON.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-215) · [LMX adapter: document.lm2:63967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63967) · [cJSON.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-217) · [LMX adapter: document.lm2:63967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_4572a5afe012f72c).
 
@@ -792,9 +792,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649)
+- [`document.json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63648)
 
-  **Форма вызова [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649):**
+  **Форма вызова [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63648):**
 
   ```lm2
   document.json\cjson\DeleteItemFromObject(input_object input_string)
@@ -802,7 +802,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2308)
 
-  Источник: [cJSON.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-244) · [LMX adapter: document.lm2:63643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63643)
+  Источник: [cJSON.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-244) · [LMX adapter: document.lm2:63642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a81a6b560582431).
 
@@ -810,9 +810,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633)
+- [`document.json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63632)
 
-  **Форма вызова [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633):**
+  **Форма вызова [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63632):**
 
   ```lm2
   document.json\cjson\DetachItemFromObject(input_object input_string)
@@ -820,7 +820,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2294)
 
-  Источник: [cJSON.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-242) · [LMX adapter: document.lm2:63626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63626)
+  Источник: [cJSON.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-242) · [LMX adapter: document.lm2:63625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b7e2e074353e57a1).
 
@@ -828,9 +828,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210)
+- [`document.json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63209)
 
-  **Форма вызова [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210):**
+  **Форма вызова [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63209):**
 
   ```lm2
   document.json\cjson\IsObject(input_item)
@@ -838,7 +838,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3037)
 
-  Источник: [cJSON.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-197) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-197) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a563c3dcd6c9d40b).
 
@@ -846,9 +846,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711)
+- [`document.json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63710)
 
-  **Форма вызова [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711):**
+  **Форма вызова [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63710):**
 
   ```lm2
   document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -856,7 +856,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2435)
 
-  Источник: [cJSON.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-251) · [LMX adapter: document.lm2:63702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63702)
+  Источник: [cJSON.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-251) · [LMX adapter: document.lm2:63701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b287c1ebacdd63b8).
 
@@ -864,11 +864,11 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object`](../../docs/core_catalog/bindings/document.lm2#L64837)
+- [`document.json\object`](../../docs/core_catalog/bindings/document.lm2#L64836)
 
   строительство, разрушение, reference count
 
-  **Форма вызова [`json_object`](../../docs/core_catalog/bindings/document.lm2#L64837):**
+  **Форма вызова [`json_object`](../../docs/core_catalog/bindings/document.lm2#L64836):**
 
   ```lm2
   document.json\jansson\object()
@@ -876,7 +876,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-65)
 
-  Источник: [jansson.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-93) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815) · [jansson.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
+  Источник: [jansson.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-93) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814) · [jansson.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_df3b87cba35b0d34).
 
@@ -884,17 +884,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64579)
+- [`document.json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64578)
 
-  **Форма вызова [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L64579):**
+  **Форма вызова [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L64578):**
 
   ```lm2
   document.json\jansson\object_set(input_object input_key input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  **Реализация в заголовке:** [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
-  Источник: [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  Источник: [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6926838d71aa1297).
 
@@ -902,9 +902,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586)
+- [`document.json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64585)
 
-  **Форма вызова [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586):**
+  **Форма вызова [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64585):**
 
   ```lm2
   document.json\jansson\object_set_new(input_object input_key input_value)
@@ -912,7 +912,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-146)
 
-  Источник: [jansson.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  Источник: [jansson.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a1600c98a4ec8a45).
 
@@ -920,9 +920,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593)
+- [`document.json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64592)
 
-  **Форма вызова [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593):**
+  **Форма вызова [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64592):**
 
   ```lm2
   document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
@@ -930,7 +930,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-117)
 
-  Источник: [jansson.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  Источник: [jansson.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_9fa00a26348d6396).
 
@@ -938,17 +938,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600)
+- [`document.json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64599)
 
-  **Форма вызова [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600):**
+  **Форма вызова [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64599):**
 
   ```lm2
   document.json\jansson\object_set_nocheck(input_object input_key input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  **Реализация в заголовке:** [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
-  Источник: [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
+  Источник: [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [LMX adapter: document.lm2:64569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_db2cdf4417e59ae4).
 
@@ -956,17 +956,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650)
+- [`document.json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64649)
 
-  **Форма вызова [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650):**
+  **Форма вызова [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L64649):**
 
   ```lm2
   document.json\jansson\object_setn(input_object input_key input_key_len input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  **Реализация в заголовке:** [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
-  Источник: [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  Источник: [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_604d5b2e90993f06).
 
@@ -974,9 +974,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658)
+- [`document.json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64657)
 
-  **Форма вызова [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658):**
+  **Форма вызова [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64657):**
 
   ```lm2
   document.json\jansson\object_setn_new(input_object input_key input_key_len input_value)
@@ -984,7 +984,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-155)
 
-  Источник: [jansson.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  Источник: [jansson.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0832371603b01bc9).
 
@@ -992,9 +992,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666)
+- [`document.json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64665)
 
-  **Форма вызова [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666):**
+  **Форма вызова [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64665):**
 
   ```lm2
   document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
@@ -1002,7 +1002,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-125)
 
-  Источник: [jansson.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  Источник: [jansson.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7a445da625e4a061).
 
@@ -1010,17 +1010,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674)
+- [`document.json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64673)
 
-  **Форма вызова [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674):**
+  **Форма вызова [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64673):**
 
   ```lm2
   document.json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  **Реализация в заголовке:** [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
-  Источник: [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
+  Источник: [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [LMX adapter: document.lm2:64638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ed03800cc7758b22).
 
@@ -1028,9 +1028,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65035)
+- [`document.json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65034)
 
-  **Форма вызова [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65035):**
+  **Форма вызова [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65034):**
 
   ```lm2
   document.json\jansson\object_update(input_object input_other)
@@ -1038,7 +1038,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-193)
 
-  Источник: [jansson.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8cf319e82df3b81f).
 
@@ -1046,9 +1046,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041)
+- [`document.json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65040)
 
-  **Форма вызова [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041):**
+  **Форма вызова [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65040):**
 
   ```lm2
   document.json\jansson\object_update_existing(input_object input_other)
@@ -1056,7 +1056,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-209)
 
-  Источник: [jansson.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_96450ad155847e8d).
 
@@ -1064,17 +1064,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047)
+- [`document.json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65046)
 
-  **Форма вызова [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047):**
+  **Форма вызова [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65046):**
 
   ```lm2
   document.json\jansson\object_update_existing_new(input_object input_other)
   ```
 
-  **Реализация в заголовке:** [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  **Реализация в заголовке:** [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
-  Источник: [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d53ae2f80899f516).
 
@@ -1082,9 +1082,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053)
+- [`document.json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65052)
 
-  **Форма вызова [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053):**
+  **Форма вызова [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65052):**
 
   ```lm2
   document.json\jansson\object_update_missing(input_object input_other)
@@ -1092,7 +1092,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-225)
 
-  Источник: [jansson.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_12b42e93aae5309c).
 
@@ -1100,17 +1100,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059)
+- [`document.json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65058)
 
-  **Форма вызова [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059):**
+  **Форма вызова [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65058):**
 
   ```lm2
   document.json\jansson\object_update_missing_new(input_object input_other)
   ```
 
-  **Реализация в заголовке:** [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  **Реализация в заголовке:** [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
-  Источник: [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f9b786af0ae451a1).
 
@@ -1118,17 +1118,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065)
+- [`document.json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65064)
 
-  **Форма вызова [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065):**
+  **Форма вызова [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65064):**
 
   ```lm2
   document.json\jansson\object_update_new(input_object input_other)
   ```
 
-  **Реализация в заголовке:** [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  **Реализация в заголовке:** [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
-  Источник: [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_246acb6a7ed3e814).
 
@@ -1136,9 +1136,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071)
+- [`document.json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65070)
 
-  **Форма вызова [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071):**
+  **Форма вызова [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65070):**
 
   ```lm2
   document.json\jansson\object_update_recursive(input_object input_other)
@@ -1146,7 +1146,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-276)
 
-  Источник: [jansson.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
+  Источник: [jansson.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [LMX adapter: document.lm2:65028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8668468f258e04fe).
 
@@ -1161,11 +1161,11 @@ ReadJsonObject:
 | `object`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `iter`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document.json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485)
+- [`document.json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63484)
 
   Получите предмет "string" с object. Нечувствителен к регистру.
 
-  **Форма вызова [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485):**
+  **Форма вызова [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63484):**
 
   ```lm2
   document.json\cjson\GetObjectItem(input_object input_string)
@@ -1173,7 +1173,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1968)
 
-  Источник: [cJSON.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-177) · [LMX adapter: document.lm2:63477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63477) · [cJSON.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-178) · [LMX adapter: document.lm2:63477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63477)
+  Источник: [cJSON.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-177) · [LMX adapter: document.lm2:63476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63476) · [cJSON.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-178) · [LMX adapter: document.lm2:63476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_4fc6f4796a64735d).
 
@@ -1181,9 +1181,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491)
+- [`document.json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63490)
 
-  **Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491):**
+  **Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63490):**
 
   ```lm2
   document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -1191,7 +1191,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1973)
 
-  Источник: [cJSON.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-179) · [LMX adapter: document.lm2:63477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63477)
+  Источник: [cJSON.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-179) · [LMX adapter: document.lm2:63476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_d0b754680b26cd14).
 
@@ -1199,9 +1199,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818)
+- [`document.json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63817)
 
-  **Форма вызова [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818):**
+  **Форма вызова [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63817):**
 
   ```lm2
   document.json\cjson\HasObjectItem(input_object input_string)
@@ -1209,7 +1209,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1978)
 
-  Источник: [cJSON.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-180) · [LMX adapter: document.lm2:63811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63811)
+  Источник: [cJSON.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-180) · [LMX adapter: document.lm2:63810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0c8915191b68c279).
 
@@ -1217,9 +1217,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64373)
+- [`document.json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64372)
 
-  **Форма вызова [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L64373):**
+  **Форма вызова [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L64372):**
 
   ```lm2
   document.json\jansson\object_get(input_object input_key)
@@ -1227,7 +1227,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-100)
 
-  Источник: [jansson.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [LMX adapter: document.lm2:64366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64366)
+  Источник: [jansson.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [LMX adapter: document.lm2:64365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_afffdcd3a11c9e43).
 
@@ -1235,9 +1235,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400)
+- [`document.json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64399)
 
-  **Форма вызова [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400):**
+  **Форма вызова [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L64399):**
 
   ```lm2
   document.json\jansson\object_getn(input_object input_key input_key_len)
@@ -1245,7 +1245,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-107)
 
-  Источник: [jansson.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [LMX adapter: document.lm2:64391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64391)
+  Источник: [jansson.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [LMX adapter: document.lm2:64390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64390)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1642e37251124437).
 
@@ -1253,9 +1253,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089)
+- [`document.json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65088)
 
-  **Форма вызова [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089):**
+  **Форма вызова [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65088):**
 
   ```lm2
   document.json\jansson\object_iter(input_object)
@@ -1263,7 +1263,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-288)
 
-  Источник: [jansson.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [LMX adapter: document.lm2:65084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65084)
+  Источник: [jansson.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [LMX adapter: document.lm2:65083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e72b38bd02231c31).
 
@@ -1271,9 +1271,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548)
+- [`document.json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64547)
 
-  **Форма вызова [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548):**
+  **Форма вызова [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64547):**
 
   ```lm2
   document.json\jansson\object_iter_at(input_object input_key)
@@ -1281,7 +1281,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-298)
 
-  Источник: [jansson.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [LMX adapter: document.lm2:64541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64541)
+  Источник: [jansson.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [LMX adapter: document.lm2:64540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64540)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a9f9ed56186d5497).
 
@@ -1289,9 +1289,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853)
+- [`document.json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64852)
 
-  **Форма вызова [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853):**
+  **Форма вызова [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64852):**
 
   ```lm2
   document.json\jansson\object_iter_key(input_iter)
@@ -1299,7 +1299,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-318)
 
-  Источник: [jansson.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [LMX adapter: document.lm2:64848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64848)
+  Источник: [jansson.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [LMX adapter: document.lm2:64847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_16bd40e6dde5530b).
 
@@ -1307,9 +1307,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871)
+- [`document.json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64870)
 
-  **Форма вызова [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871):**
+  **Форма вызова [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64870):**
 
   ```lm2
   document.json\jansson\object_iter_key_len(input_iter)
@@ -1317,7 +1317,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-325)
 
-  Источник: [jansson.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [LMX adapter: document.lm2:64866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64866)
+  Источник: [jansson.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [LMX adapter: document.lm2:64865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_194636187f291866).
 
@@ -1325,9 +1325,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710)
+- [`document.json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64709)
 
-  **Форма вызова [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710):**
+  **Форма вызова [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64709):**
 
   ```lm2
   document.json\jansson\object_iter_next(input_object input_iter)
@@ -1335,7 +1335,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-308)
 
-  Источник: [jansson.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [LMX adapter: document.lm2:64703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64703)
+  Источник: [jansson.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [LMX adapter: document.lm2:64702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_b18e5190b4f150a7).
 
@@ -1343,17 +1343,17 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724)
+- [`document.json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64723)
 
-  **Форма вызова [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724):**
+  **Форма вызова [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64723):**
 
   ```lm2
   document.json\jansson\object_iter_set(input_object input_iter input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [LMX adapter: document.lm2:64715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64715)
+  **Реализация в заголовке:** [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [LMX adapter: document.lm2:64714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64714)
 
-  Источник: [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [LMX adapter: document.lm2:64715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64715)
+  Источник: [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [LMX adapter: document.lm2:64714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_bc4ba060d23de549).
 
@@ -1361,9 +1361,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731)
+- [`document.json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64730)
 
-  **Форма вызова [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731):**
+  **Форма вызова [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64730):**
 
   ```lm2
   document.json\jansson\object_iter_set_new(input_object input_iter input_value)
@@ -1371,7 +1371,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-339)
 
-  Источник: [jansson.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [LMX adapter: document.lm2:64715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64715)
+  Источник: [jansson.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [LMX adapter: document.lm2:64714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1ad545e32d6ba13e).
 
@@ -1379,9 +1379,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862)
+- [`document.json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64861)
 
-  **Форма вызова [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862):**
+  **Форма вызова [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64861):**
 
   ```lm2
   document.json\jansson\object_iter_value(input_iter)
@@ -1389,7 +1389,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-332)
 
-  Источник: [jansson.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [LMX adapter: document.lm2:64857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64857)
+  Источник: [jansson.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [LMX adapter: document.lm2:64856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a0e6b0b13694788d).
 
@@ -1397,9 +1397,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166)
+- [`document.json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64165)
 
-  **Форма вызова [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166):**
+  **Форма вызова [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64165):**
 
   ```lm2
   document.json\jansson\object_key_to_iter(input_key)
@@ -1407,7 +1407,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-349)
 
-  Источник: [jansson.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [LMX adapter: document.lm2:64161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64161)
+  Источник: [jansson.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [LMX adapter: document.lm2:64160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_df16e3d0369d958f).
 
@@ -1415,9 +1415,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64919)
+- [`document.json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64918)
 
-  **Форма вызова [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L64919):**
+  **Форма вызова [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L64918):**
 
   ```lm2
   document.json\jansson\object_size(input_object)
@@ -1437,7 +1437,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-90)
 
-  Источник: [jansson.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [LMX adapter: document.lm2:64914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64914)
+  Источник: [jansson.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [LMX adapter: document.lm2:64913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7a1ab211076e92c9).
 
@@ -1452,11 +1452,11 @@ ReadJsonObject:
 | `object`, `newitem`, `target` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `string`, `key`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document.json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255)
+- [`document.json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63254)
 
   Учитывая корневой object и целевой object, создайте pointer от одного к другому.
 
-  **Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255):**
+  **Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63254):**
 
   ```lm2
   document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -1464,7 +1464,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON_Utils.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-198)
 
-  Источник: [cJSON_Utils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-77) · [LMX adapter: document.lm2:63248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63248) · [cJSON_Utils.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-78) · [LMX adapter: document.lm2:63248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63248)
+  Источник: [cJSON_Utils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-77) · [LMX adapter: document.lm2:63247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63247) · [cJSON_Utils.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-78) · [LMX adapter: document.lm2:63247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_49935e5612b8f5ae).
 
@@ -1472,9 +1472,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169)
+- [`document.json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63168)
 
-  **Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169):**
+  **Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63168):**
 
   ```lm2
   document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -1482,7 +1482,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON_Utils.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1316)
 
-  Источник: [cJSON_Utils.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-82) · [LMX adapter: document.lm2:63159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63159)
+  Источник: [cJSON_Utils.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-82) · [LMX adapter: document.lm2:63158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_9981830564d954f0).
 
@@ -1490,9 +1490,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655)
+- [`document.json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63654)
 
-  **Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655):**
+  **Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63654):**
 
   ```lm2
   document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1500,7 +1500,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2313)
 
-  Источник: [cJSON.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-245) · [LMX adapter: document.lm2:63643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63643)
+  Источник: [cJSON.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-245) · [LMX adapter: document.lm2:63642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0f9e66223f1bfa29).
 
@@ -1508,9 +1508,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639)
+- [`document.json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63638)
 
-  **Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639):**
+  **Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63638):**
 
   ```lm2
   document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1518,7 +1518,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2301)
 
-  Источник: [cJSON.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-243) · [LMX adapter: document.lm2:63626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63626)
+  Источник: [cJSON.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-243) · [LMX adapter: document.lm2:63625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a7e695f9f8d08be0).
 
@@ -1526,9 +1526,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718)
+- [`document.json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63717)
 
-  **Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718):**
+  **Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63717):**
 
   ```lm2
   document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -1536,7 +1536,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2440)
 
-  Источник: [cJSON.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-252) · [LMX adapter: document.lm2:63702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63702)
+  Источник: [cJSON.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-252) · [LMX adapter: document.lm2:63701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_91544beecd21763f).
 
@@ -1544,9 +1544,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080)
+- [`document.json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65079)
 
-  **Форма вызова [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080):**
+  **Форма вызова [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65079):**
 
   ```lm2
   document.json\jansson\object_clear(input_object)
@@ -1554,7 +1554,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-181)
 
-  Источник: [jansson.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [LMX adapter: document.lm2:65075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65075)
+  Источник: [jansson.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [LMX adapter: document.lm2:65074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_200ba5602528a847).
 
@@ -1562,9 +1562,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64537)
+- [`document.json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64536)
 
-  **Форма вызова [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L64537):**
+  **Форма вызова [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L64536):**
 
   ```lm2
   document.json\jansson\object_del(input_object input_key)
@@ -1572,7 +1572,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-164)
 
-  Источник: [jansson.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [LMX adapter: document.lm2:64530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64530)
+  Источник: [jansson.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [LMX adapter: document.lm2:64529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_4da1123788a4be94).
 
@@ -1580,9 +1580,9 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614)
+- [`document.json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64613)
 
-  **Форма вызова [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614):**
+  **Форма вызова [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L64613):**
 
   ```lm2
   document.json\jansson\object_deln(input_object input_key input_key_len)
@@ -1590,7 +1590,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-171)
 
-  Источник: [jansson.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [LMX adapter: document.lm2:64605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64605)
+  Источник: [jansson.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [LMX adapter: document.lm2:64604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d9b3ba101d370768).
 
@@ -1598,11 +1598,11 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118)
+- [`document.json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65117)
 
   геттеры, сеттеры, манипуляция
 
-  **Форма вызова [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118):**
+  **Форма вызова [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65117):**
 
   ```lm2
   document.json\jansson\object_seed(input_seed)
@@ -1630,7 +1630,7 @@ ReadJsonObject:
 
   **Реализация C — варианты исходников:** [hashtable_seed.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-199) · [hashtable_seed.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-220) · [hashtable_seed.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-247) · [hashtable_seed.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-267)
 
-  Источник: [hashtable_seed.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-266) · [jansson.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-185) · [LMX adapter: document.lm2:65113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65113)
+  Источник: [hashtable_seed.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-266) · [jansson.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-185) · [LMX adapter: document.lm2:65112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_907532dff4e6022c).
 
@@ -1649,11 +1649,11 @@ ReadJsonObject:
 | `index`, `which`, `count`, `ind` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `numbers`, `strings` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document.json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443)
+- [`document.json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63442)
 
   Утилита для создания записей array патчей.
 
-  **Форма вызова [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443):**
+  **Форма вызова [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63442):**
 
   ```lm2
   document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -1661,7 +1661,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON_Utils.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1136)
 
-  Источник: [cJSON_Utils.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-41) · [LMX adapter: document.lm2:63433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63433) · [cJSON_Utils.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-42) · [LMX adapter: document.lm2:63433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63433)
+  Источник: [cJSON_Utils.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-41) · [LMX adapter: document.lm2:63432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63432) · [cJSON_Utils.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-42) · [LMX adapter: document.lm2:63432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a07c7d30624aa936).
 
@@ -1669,11 +1669,11 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915)
+- [`document.json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63914)
 
   Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
 
-  **Форма вызова [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915):**
+  **Форма вызова [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63914):**
 
   ```lm2
   document.json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -1681,7 +1681,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2115)
 
-  Источник: [cJSON.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-234) · [LMX adapter: document.lm2:63907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63907) · [cJSON.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-235) · [LMX adapter: document.lm2:63907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63907)
+  Источник: [cJSON.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-234) · [LMX adapter: document.lm2:63906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63906) · [cJSON.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-235) · [LMX adapter: document.lm2:63906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63906)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b4e1b120b313bb47).
 
@@ -1689,7 +1689,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922)
+- [`document.json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63921)
 
   Добавить элемент в указанный array/object.
 
@@ -1713,7 +1713,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922):**
+  **Форма вызова [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63921):**
 
   ```lm2
   document.json\cjson\AddItemToArray(input_array input_item)
@@ -1721,7 +1721,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2046)
 
-  Источник: [cJSON.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-227) · [LMX adapter: document.lm2:63907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63907) · [cJSON.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-228) · [LMX adapter: document.lm2:63907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63907)
+  Источник: [cJSON.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-227) · [LMX adapter: document.lm2:63906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63906) · [cJSON.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-228) · [LMX adapter: document.lm2:63906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63906)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ef79228db58cf768).
 
@@ -1729,7 +1729,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872)
+- [`document.json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63871)
 
   **Фрагмент исходного примера:**
 
@@ -1751,7 +1751,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872):**
+  **Форма вызова [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63871):**
 
   ```lm2
   document.json\cjson\CreateArray()
@@ -1759,7 +1759,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2583)
 
-  Источник: [cJSON.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-209) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867) · [test.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-194)
+  Источник: [cJSON.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-209) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866) · [test.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-194)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ddc3525e2fb4c934).
 
@@ -1767,9 +1767,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973)
+- [`document.json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63972)
 
-  **Форма вызова [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973):**
+  **Форма вызова [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63972):**
 
   ```lm2
   document.json\cjson\CreateArrayReference(input_child)
@@ -1777,7 +1777,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2556)
 
-  Источник: [cJSON.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-218) · [LMX adapter: document.lm2:63968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63968)
+  Источник: [cJSON.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-218) · [LMX adapter: document.lm2:63967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_12d7a6c318ff6b47).
 
@@ -1785,9 +1785,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563)
+- [`document.json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63562)
 
-  **Форма вызова [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563):**
+  **Форма вызова [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63562):**
 
   ```lm2
   document.json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1795,7 +1795,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2686)
 
-  Источник: [cJSON.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-224) · [LMX adapter: document.lm2:63556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63556)
+  Источник: [cJSON.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-224) · [LMX adapter: document.lm2:63555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6de62591e40aaef6).
 
@@ -1803,9 +1803,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575)
+- [`document.json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63574)
 
-  **Форма вызова [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575):**
+  **Форма вызова [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63574):**
 
   ```lm2
   document.json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1813,7 +1813,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2646)
 
-  Источник: [cJSON.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-223) · [LMX adapter: document.lm2:63568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63568)
+  Источник: [cJSON.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-223) · [LMX adapter: document.lm2:63567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_73a73a8a11767810).
 
@@ -1821,7 +1821,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589)
+- [`document.json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63588)
 
   Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
 
@@ -1845,7 +1845,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589):**
+  **Форма вызова [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63588):**
 
   ```lm2
   document.json\cjson\CreateIntArray(input_numbers input_count)
@@ -1853,7 +1853,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2606)
 
-  Источник: [cJSON.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-220) · [LMX adapter: document.lm2:63580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63580) · [cJSON.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-222) · [LMX adapter: document.lm2:63580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63580)
+  Источник: [cJSON.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-220) · [LMX adapter: document.lm2:63579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63579) · [cJSON.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-222) · [LMX adapter: document.lm2:63579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_d868d9881e6c8bea).
 
@@ -1861,7 +1861,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521)
+- [`document.json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63520)
 
   **Фрагмент исходного примера:**
 
@@ -1883,7 +1883,7 @@ ReadJsonObject:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521):**
+  **Форма вызова [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63520):**
 
   ```lm2
   document.json\cjson\CreateStringArray(input_strings input_count)
@@ -1891,7 +1891,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2726)
 
-  Источник: [cJSON.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-225) · [LMX adapter: document.lm2:63514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63514) · [test.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-185)
+  Источник: [cJSON.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-225) · [LMX adapter: document.lm2:63513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63513) · [test.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a4825ad69241e2d).
 
@@ -1899,9 +1899,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753)
+- [`document.json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63752)
 
-  **Форма вызова [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753):**
+  **Форма вызова [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63752):**
 
   ```lm2
   document.json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1909,7 +1909,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2289)
 
-  Источник: [cJSON.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-241) · [LMX adapter: document.lm2:63747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63747)
+  Источник: [cJSON.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-241) · [LMX adapter: document.lm2:63746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63746)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_5516e9f341108c34).
 
@@ -1917,9 +1917,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743)
+- [`document.json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63742)
 
-  **Форма вызова [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743):**
+  **Форма вызова [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63742):**
 
   ```lm2
   document.json\cjson\DetachItemFromArray(input_array input_which)
@@ -1927,7 +1927,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2279)
 
-  Источник: [cJSON.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-240) · [LMX adapter: document.lm2:63736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63736)
+  Источник: [cJSON.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-240) · [LMX adapter: document.lm2:63735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_96fd59068a047c58).
 
@@ -1935,11 +1935,11 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602)
+- [`document.json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63601)
 
   Удалить/отсоединить элементы из array/object.
 
-  **Форма вызова [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602):**
+  **Форма вызова [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63601):**
 
   ```lm2
   document.json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1947,7 +1947,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2243)
 
-  Источник: [cJSON.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-238) · [LMX adapter: document.lm2:63594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63594) · [cJSON.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-239) · [LMX adapter: document.lm2:63594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63594)
+  Источник: [cJSON.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-238) · [LMX adapter: document.lm2:63593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63593) · [cJSON.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-239) · [LMX adapter: document.lm2:63593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c0efa9342246610d).
 
@@ -1955,11 +1955,11 @@ ReadJsonObject:
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831)
+- [`document.json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63830)
 
   Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
 
-  **Форма вызова [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831):**
+  **Форма вызова [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63830):**
 
   ```lm2
   document.json\cjson\GetArrayItem(input_array input_index)
@@ -1967,7 +1967,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1926)
 
-  Источник: [cJSON.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-175) · [LMX adapter: document.lm2:63823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63823) · [cJSON.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-176) · [LMX adapter: document.lm2:63823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63823)
+  Источник: [cJSON.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-175) · [LMX adapter: document.lm2:63822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63822) · [cJSON.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-176) · [LMX adapter: document.lm2:63822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7ab11c51415909db).
 
@@ -1991,19 +1991,19 @@ ReadJsonObject:
               pricesJson := "{\"prices\":[12,18,7]}\0"
               pricesKey := "prices\0"
           root :@document.json\cjson\cJSON document.json\Parse(@pricesJson[0])
-          Standard\assert(root != 0)
+          standard.assert(root != 0)
           prices :@document.json\cjson\cJSON document.json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-          Standard\assert(document.json\IsArray(prices))
+          standard.assert(document.json\IsArray(prices))
           count :int document.json\GetArraySize(prices)
           total :double 0
           i :int 0
           while: i < count
               total := total + document.json\GetNumberValue(document.json\GetArrayItem(prices, i))
               i := i + 1
-          Standard\assert(count = 3 && total = 37)
+          standard.assert(count = 3 && total = 37)
           document.json\Delete(root)
-          Standard\assert(count = 3 && total = 37)
-          Standard\puts("prices: 3, total: 37")
+          standard.assert(count = 3 && total = 37)
+          standard.puts("prices: 3, total: 37")
           return: 0
   ```
 
@@ -2011,11 +2011,11 @@ ReadJsonObject:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm3&lang=ru&ref=main#line-1)
 
-- [`document.json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964)
+- [`document.json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63963)
 
   Возвращает количество элементов в array (или object).
 
-  **Форма вызова [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964):**
+  **Форма вызова [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63963):**
 
   ```lm2
   document.json\cjson\GetArraySize(input_array)
@@ -2023,7 +2023,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1884)
 
-  Источник: [cJSON.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-173) · [LMX adapter: document.lm2:63958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63958) · [cJSON.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-174) · [LMX adapter: document.lm2:63958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63958)
+  Источник: [cJSON.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-173) · [LMX adapter: document.lm2:63957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63957) · [cJSON.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-174) · [LMX adapter: document.lm2:63957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63957)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7996a557560719f4).
 
@@ -2031,11 +2031,11 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768)
+- [`document.json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63767)
 
   Обновить элементы array.
 
-  **Форма вызова [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768):**
+  **Форма вызова [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63767):**
 
   ```lm2
   document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -2043,7 +2043,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2319)
 
-  Источник: [cJSON.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-247) · [LMX adapter: document.lm2:63758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63758) · [cJSON.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-248) · [LMX adapter: document.lm2:63758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63758)
+  Источник: [cJSON.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-247) · [LMX adapter: document.lm2:63757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63757) · [cJSON.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-248) · [LMX adapter: document.lm2:63757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0f91941d3da3dfc9).
 
@@ -2051,9 +2051,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179)
+- [`document.json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63178)
 
-  **Форма вызова [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179):**
+  **Форма вызова [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63178):**
 
   ```lm2
   document.json\cjson\IsArray(input_item)
@@ -2061,7 +2061,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3027)
 
-  Источник: [cJSON.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-196) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-196) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_40f72071b318024b).
 
@@ -2069,9 +2069,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775)
+- [`document.json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63774)
 
-  **Форма вызова [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775):**
+  **Форма вызова [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63774):**
 
   ```lm2
   document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -2079,7 +2079,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2402)
 
-  Источник: [cJSON.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-250) · [LMX adapter: document.lm2:63758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63758)
+  Источник: [cJSON.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-250) · [LMX adapter: document.lm2:63757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e8fcbd1498ab55f2).
 
@@ -2087,9 +2087,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314)
+- [`document.json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63313)
 
-  **Форма вызова [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314):**
+  **Форма вызова [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63313):**
 
   ```lm2
   document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -2097,7 +2097,7 @@ ReadJsonObject:
 
   **Реализация C:** [cJSON.c:2353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2353)
 
-  Источник: [cJSON.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-249) · [LMX adapter: document.lm2:63306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63306)
+  Источник: [cJSON.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-249) · [LMX adapter: document.lm2:63305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e6ef052750e8a8e5).
 
@@ -2105,11 +2105,11 @@ ReadJsonObject:
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\array`](../../docs/core_catalog/bindings/document.lm2#L64821)
+- [`document.json\array`](../../docs/core_catalog/bindings/document.lm2#L64820)
 
   array **
 
-  **Форма вызова [`json_array`](../../docs/core_catalog/bindings/document.lm2#L64821):**
+  **Форма вызова [`json_array`](../../docs/core_catalog/bindings/document.lm2#L64820):**
 
   ```lm2
   document.json\jansson\array()
@@ -2117,7 +2117,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-433)
 
-  Источник: [value.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-431) · [jansson.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
+  Источник: [value.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-431) · [jansson.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_93fa6a62ecd0e15c).
 
@@ -2125,17 +2125,17 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64996)
+- [`document.json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64995)
 
-  **Форма вызова [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L64996):**
+  **Форма вызова [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L64995):**
 
   ```lm2
   document.json\jansson\array_append(input_array input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [LMX adapter: document.lm2:64990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64990)
+  **Реализация в заголовке:** [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [LMX adapter: document.lm2:64989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64989)
 
-  Источник: [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [LMX adapter: document.lm2:64990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64990)
+  Источник: [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [LMX adapter: document.lm2:64989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_869cd83e6124370b).
 
@@ -2143,9 +2143,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002)
+- [`document.json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65001)
 
-  **Форма вызова [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002):**
+  **Форма вызова [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65001):**
 
   ```lm2
   document.json\jansson\array_append_new(input_array input_value)
@@ -2153,7 +2153,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-533)
 
-  Источник: [jansson.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [LMX adapter: document.lm2:64990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64990)
+  Источник: [jansson.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [LMX adapter: document.lm2:64989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_dcde2798940ca59e).
 
@@ -2161,9 +2161,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986)
+- [`document.json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64985)
 
-  **Форма вызова [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986):**
+  **Форма вызова [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L64985):**
 
   ```lm2
   document.json\jansson\array_clear(input_array)
@@ -2171,7 +2171,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-607)
 
-  Источник: [jansson.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [LMX adapter: document.lm2:64981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64981)
+  Источник: [jansson.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [LMX adapter: document.lm2:64980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64980)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_aaee72289201d4b0).
 
@@ -2179,9 +2179,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977)
+- [`document.json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64976)
 
-  **Форма вызова [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977):**
+  **Форма вызова [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L64976):**
 
   ```lm2
   document.json\jansson\array_extend(input_array input_other)
@@ -2189,7 +2189,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-622)
 
-  Источник: [jansson.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [LMX adapter: document.lm2:64971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64971)
+  Источник: [jansson.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [LMX adapter: document.lm2:64970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3929a38ea37369b5).
 
@@ -2197,9 +2197,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64472)
+- [`document.json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64471)
 
-  **Форма вызова [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L64472):**
+  **Форма вызова [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L64471):**
 
   ```lm2
   document.json\jansson\array_get(input_array input_index)
@@ -2207,7 +2207,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-468)
 
-  Источник: [jansson.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [LMX adapter: document.lm2:64465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64465)
+  Источник: [jansson.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [LMX adapter: document.lm2:64464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0fdd7fd9f7c002e2).
 
@@ -2215,17 +2215,17 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775)
+- [`document.json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64774)
 
-  **Форма вызова [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775):**
+  **Форма вызова [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L64774):**
 
   ```lm2
   document.json\jansson\array_insert(input_array input_ind input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
+  **Реализация в заголовке:** [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [LMX adapter: document.lm2:64765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64765)
 
-  Источник: [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
+  Источник: [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [LMX adapter: document.lm2:64765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e746b9dd76031947).
 
@@ -2233,9 +2233,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795)
+- [`document.json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64794)
 
-  **Форма вызова [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795):**
+  **Форма вызова [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64794):**
 
   ```lm2
   document.json\jansson\array_insert_new(input_array input_index input_value)
@@ -2243,7 +2243,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-556)
 
-  Источник: [jansson.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [LMX adapter: document.lm2:64786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64786)
+  Источник: [jansson.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [LMX adapter: document.lm2:64785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_91fadc09aa8bb619).
 
@@ -2251,9 +2251,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761)
+- [`document.json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64760)
 
-  **Форма вызова [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761):**
+  **Форма вызова [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L64760):**
 
   ```lm2
   document.json\jansson\array_remove(input_array input_index)
@@ -2261,7 +2261,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-586)
 
-  Источник: [jansson.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [LMX adapter: document.lm2:64754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64754)
+  Источник: [jansson.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [LMX adapter: document.lm2:64753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64753)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d40ab37dd578ba11).
 
@@ -2269,17 +2269,17 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64782)
+- [`document.json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64781)
 
-  **Форма вызова [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L64782):**
+  **Форма вызова [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L64781):**
 
   ```lm2
   document.json\jansson\array_set(input_array input_ind input_value)
   ```
 
-  **Реализация в заголовке:** [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
+  **Реализация в заголовке:** [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [LMX adapter: document.lm2:64765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64765)
 
-  Источник: [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
+  Источник: [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [LMX adapter: document.lm2:64765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_eb6cf46792a72f6e).
 
@@ -2287,9 +2287,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802)
+- [`document.json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64801)
 
-  **Форма вызова [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802):**
+  **Форма вызова [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64801):**
 
   ```lm2
   document.json\jansson\array_set_new(input_array input_index input_value)
@@ -2297,7 +2297,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-480)
 
-  Источник: [jansson.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [LMX adapter: document.lm2:64786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64786)
+  Источник: [jansson.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [LMX adapter: document.lm2:64785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_013046d98d4bfcf6).
 
@@ -2305,9 +2305,9 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64891)
+- [`document.json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64890)
 
-  **Форма вызова [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L64891):**
+  **Форма вызова [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L64890):**
 
   ```lm2
   document.json\jansson\array_size(input_array)
@@ -2327,7 +2327,7 @@ ReadJsonObject:
 
   **Реализация C:** [value.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-461)
 
-  Источник: [jansson.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [LMX adapter: document.lm2:64886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64886)
+  Источник: [jansson.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [LMX adapter: document.lm2:64885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_304891d655ed20f0).
 
@@ -2370,11 +2370,11 @@ JSON различает числа, строки, логические знач�
 | `string`, `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document.json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569)
+- [`document.json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65568)
 
   Добавьте atomic значение к object array или dict.
 
-  **Форма вызова [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569):**
+  **Форма вызова [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65568):**
 
   ```lm2
   document.json\netcdf\NCJaddstring(input_json input_sort input_s)
@@ -2382,7 +2382,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-957)
 
-  Источник: [ncjson.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-98) · [LMX adapter: document.lm2:65559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65559) · [ncjson.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-99) · [LMX adapter: document.lm2:65559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65559)
+  Источник: [ncjson.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-98) · [LMX adapter: document.lm2:65558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65558) · [ncjson.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-99) · [LMX adapter: document.lm2:65558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65558)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e35390824b54e6ef).
 
@@ -2390,11 +2390,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583)
+- [`document.json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65582)
 
   Добавьте строковое значение в object array или dict.
 
-  **Форма вызова [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583):**
+  **Форма вызова [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65582):**
 
   ```lm2
   document.json\netcdf\NCJappendstring(input_object input_sort input_s)
@@ -2402,7 +2402,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1071)
 
-  Источник: [ncjson.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1069) · [ncjson.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-104) · [LMX adapter: document.lm2:65573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65573)
+  Источник: [ncjson.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1069) · [ncjson.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-104) · [LMX adapter: document.lm2:65572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7068552461a41a37).
 
@@ -2410,11 +2410,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510)
+- [`document.json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65509)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
-  **Форма вызова [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510):**
+  **Форма вызова [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65509):**
 
   ```lm2
   document.json\netcdf\NCJinsertstring(input_object input_key input_value)
@@ -2429,7 +2429,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1016)
 
-  Источник: [ncjson.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1014) · [ncjson.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-113) · [LMX adapter: document.lm2:65501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65501)
+  Источник: [ncjson.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1014) · [ncjson.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-113) · [LMX adapter: document.lm2:65500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9e6b722a66fac293).
 
@@ -2437,11 +2437,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466)
+- [`document.json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65465)
 
   Создать новый object json с заданным строковым содержимым.
 
-  **Форма вызова [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466):**
+  **Форма вызова [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65465):**
 
   ```lm2
   document.json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
@@ -2449,7 +2449,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-599)
 
-  Источник: [ncjson.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-83) · [LMX adapter: document.lm2:65456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65456) · [ncjson.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-84) · [LMX adapter: document.lm2:65456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65456)
+  Источник: [ncjson.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-83) · [LMX adapter: document.lm2:65455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65455) · [ncjson.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-84) · [LMX adapter: document.lm2:65455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4839f8bbb92435c6).
 
@@ -2457,11 +2457,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496)
+- [`document.json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65495)
 
   Создайте новый object json с заданным содержимым подсчитанной string.
 
-  **Форма вызова [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496):**
+  **Форма вызова [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65495):**
 
   ```lm2
   document.json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
@@ -2469,7 +2469,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-605)
 
-  Источник: [ncjson.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-86) · [LMX adapter: document.lm2:65484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65484) · [ncjson.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-87) · [LMX adapter: document.lm2:65484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65484)
+  Источник: [ncjson.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-86) · [LMX adapter: document.lm2:65483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65483) · [ncjson.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-87) · [LMX adapter: document.lm2:65483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7f3f63a2957bff6d).
 
@@ -2477,9 +2477,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124)
+- [`document.json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63123)
 
-  **Форма вызова [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124):**
+  **Форма вызова [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63123):**
 
   ```lm2
   document.json\cjson\CreateBool(input_boolean)
@@ -2487,7 +2487,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2479)
 
-  Источник: [cJSON.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-204) · [LMX adapter: document.lm2:63119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63119)
+  Источник: [cJSON.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-204) · [LMX adapter: document.lm2:63118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0ec1f23e77ce61c8).
 
@@ -2495,9 +2495,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877)
+- [`document.json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63876)
 
-  **Форма вызова [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877):**
+  **Форма вызова [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63876):**
 
   ```lm2
   document.json\cjson\CreateFalse()
@@ -2505,7 +2505,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2468)
 
-  Источник: [cJSON.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-203) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867)
+  Источник: [cJSON.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-203) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8d882cbd2e36b344).
 
@@ -2513,11 +2513,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883)
+- [`document.json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63882)
 
   Эти вызовы создают элемент cJSON соответствующего type.
 
-  **Форма вызова [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883):**
+  **Форма вызова [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63882):**
 
   ```lm2
   document.json\cjson\CreateNull()
@@ -2525,7 +2525,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2446)
 
-  Источник: [cJSON.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-200) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867) · [cJSON.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-201) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867)
+  Источник: [cJSON.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-200) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866) · [cJSON.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-201) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_55eb6cb3082f6b16).
 
@@ -2533,9 +2533,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301)
+- [`document.json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63300)
 
-  **Форма вызова [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301):**
+  **Форма вызова [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63300):**
 
   ```lm2
   document.json\cjson\CreateNumber(input_num)
@@ -2543,7 +2543,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2490)
 
-  Источник: [cJSON.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-205) · [LMX adapter: document.lm2:63296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63296)
+  Источник: [cJSON.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-205) · [LMX adapter: document.lm2:63295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_72fec9bea70cfa89).
 
@@ -2551,7 +2551,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275)
+- [`document.json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63274)
 
   **Фрагмент исходного примера:**
 
@@ -2573,7 +2573,7 @@ JSON различает числа, строки, логические знач�
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275):**
+  **Форма вызова [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63274):**
 
   ```lm2
   document.json\cjson\CreateString(input_string)
@@ -2581,7 +2581,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2516)
 
-  Источник: [cJSON.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-206) · [LMX adapter: document.lm2:63270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63270) · [test.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
+  Источник: [cJSON.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-206) · [LMX adapter: document.lm2:63269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63269) · [test.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0896bc4d15671f96).
 
@@ -2589,11 +2589,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281)
+- [`document.json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63280)
 
   Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
 
-  **Форма вызова [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281):**
+  **Форма вызова [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63280):**
 
   ```lm2
   document.json\cjson\CreateStringReference(input_string)
@@ -2601,7 +2601,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2533)
 
-  Источник: [cJSON.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-212) · [LMX adapter: document.lm2:63270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63270) · [cJSON.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-214) · [LMX adapter: document.lm2:63270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63270)
+  Источник: [cJSON.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-212) · [LMX adapter: document.lm2:63269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63269) · [cJSON.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-214) · [LMX adapter: document.lm2:63269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_572f2d4478e81705).
 
@@ -2609,9 +2609,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893)
+- [`document.json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63892)
 
-  **Форма вызова [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893):**
+  **Форма вызова [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63892):**
 
   ```lm2
   document.json\cjson\CreateTrue()
@@ -2619,7 +2619,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2457)
 
-  Источник: [cJSON.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-202) · [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867)
+  Источник: [cJSON.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-202) · [LMX adapter: document.lm2:63866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c22f956b8c477581).
 
@@ -2627,9 +2627,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234)
+- [`document.json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63233)
 
-  **Форма вызова [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234):**
+  **Форма вызова [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63233):**
 
   ```lm2
   document.json\cjson\GetNumberValue(input_item)
@@ -2648,7 +2648,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-109)
 
-  Источник: [cJSON.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-186) · [LMX adapter: document.lm2:63229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63229)
+  Источник: [cJSON.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-186) · [LMX adapter: document.lm2:63228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_298964f847a81abd).
 
@@ -2656,11 +2656,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244)
+- [`document.json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63243)
 
   Проверьте type элемента и верните его значение
 
-  **Форма вызова [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244):**
+  **Форма вызова [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63243):**
 
   ```lm2
   document.json\cjson\GetStringValue(input_item)
@@ -2668,7 +2668,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-99)
 
-  Источник: [cJSON.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-184) · [LMX adapter: document.lm2:63238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63238) · [cJSON.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-185) · [LMX adapter: document.lm2:63238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63238)
+  Источник: [cJSON.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-184) · [LMX adapter: document.lm2:63237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63237) · [cJSON.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-185) · [LMX adapter: document.lm2:63237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_262fa54ff6113e0d).
 
@@ -2676,9 +2676,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184)
+- [`document.json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63183)
 
-  **Форма вызова [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184):**
+  **Форма вызова [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63183):**
 
   ```lm2
   document.json\cjson\IsBool(input_item)
@@ -2686,7 +2686,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2988)
 
-  Источник: [cJSON.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-192) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-192) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a0ddea37a20d74e).
 
@@ -2694,9 +2694,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189)
+- [`document.json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63188)
 
-  **Форма вызова [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189):**
+  **Форма вызова [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63188):**
 
   ```lm2
   document.json\cjson\IsFalse(input_item)
@@ -2704,7 +2704,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2967)
 
-  Источник: [cJSON.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-190) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-190) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c571cb2e33aa3ded).
 
@@ -2712,11 +2712,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195)
+- [`document.json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63194)
 
   Эти function проверяют type элемента.
 
-  **Форма вызова [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195):**
+  **Форма вызова [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63194):**
 
   ```lm2
   document.json\cjson\IsInvalid(input_item)
@@ -2724,7 +2724,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2957)
 
-  Источник: [cJSON.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-188) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174) · [cJSON.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-189) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-188) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173) · [cJSON.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-189) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f6edb7b8f71c3b58).
 
@@ -2732,9 +2732,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200)
+- [`document.json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63199)
 
-  **Форма вызова [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200):**
+  **Форма вызова [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63199):**
 
   ```lm2
   document.json\cjson\IsNull(input_item)
@@ -2742,7 +2742,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2997)
 
-  Источник: [cJSON.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-193) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-193) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_947bbfc53ed53b1c).
 
@@ -2750,9 +2750,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205)
+- [`document.json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63204)
 
-  **Форма вызова [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205):**
+  **Форма вызова [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63204):**
 
   ```lm2
   document.json\cjson\IsNumber(input_item)
@@ -2760,7 +2760,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3007)
 
-  Источник: [cJSON.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-194) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-194) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b9de74b4c3d2ce70).
 
@@ -2768,9 +2768,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215)
+- [`document.json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63214)
 
-  **Форма вызова [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215):**
+  **Форма вызова [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63214):**
 
   ```lm2
   document.json\cjson\IsRaw(input_item)
@@ -2778,7 +2778,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3047)
 
-  Источник: [cJSON.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-198) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-198) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_3c12740fda6d7661).
 
@@ -2786,9 +2786,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63220)
+- [`document.json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63219)
 
-  **Форма вызова [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63220):**
+  **Форма вызова [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63219):**
 
   ```lm2
   document.json\cjson\IsString(input_item)
@@ -2796,7 +2796,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3017)
 
-  Источник: [cJSON.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-195) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-195) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_cfea6d78c22a84c5).
 
@@ -2804,9 +2804,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225)
+- [`document.json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63224)
 
-  **Форма вызова [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225):**
+  **Форма вызова [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63224):**
 
   ```lm2
   document.json\cjson\IsTrue(input_item)
@@ -2814,7 +2814,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2977)
 
-  Источник: [cJSON.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-191) · [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
+  Источник: [cJSON.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-191) · [LMX adapter: document.lm2:63173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_451fad2f91a06a8f).
 
@@ -2822,11 +2822,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731)
+- [`document.json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63730)
 
   помощник для макроса cJSON_SetNumberValue
 
-  **Форма вызова [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731):**
+  **Форма вызова [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63730):**
 
   ```lm2
   document.json\cjson\SetNumberHelper(input_object input_number)
@@ -2834,7 +2834,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-411)
 
-  Источник: [cJSON.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-282) · [LMX adapter: document.lm2:63723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63723) · [cJSON.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-283) · [LMX adapter: document.lm2:63723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63723)
+  Источник: [cJSON.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-282) · [LMX adapter: document.lm2:63722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63722) · [cJSON.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-283) · [LMX adapter: document.lm2:63722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_64fd9ff7160b37f2).
 
@@ -2842,11 +2842,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667)
+- [`document.json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63666)
 
   Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
 
-  **Форма вызова [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667):**
+  **Форма вызова [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63666):**
 
   ```lm2
   document.json\cjson\SetValuestring(input_object input_valuestring)
@@ -2854,7 +2854,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-430)
 
-  Источник: [cJSON.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-285) · [LMX adapter: document.lm2:63659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63659) · [cJSON.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-286) · [LMX adapter: document.lm2:63659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63659)
+  Источник: [cJSON.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-285) · [LMX adapter: document.lm2:63658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63658) · [cJSON.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-286) · [LMX adapter: document.lm2:63658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e0fcbbfe16a474bd).
 
@@ -2862,9 +2862,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\false`](../../docs/core_catalog/bindings/document.lm2#L64826)
+- [`document.json\false`](../../docs/core_catalog/bindings/document.lm2#L64825)
 
-  **Форма вызова [`json_false`](../../docs/core_catalog/bindings/document.lm2#L64826):**
+  **Форма вызова [`json_false`](../../docs/core_catalog/bindings/document.lm2#L64825):**
 
   ```lm2
   document.json\jansson\false()
@@ -2872,7 +2872,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-981)
 
-  Источник: [jansson.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
+  Источник: [jansson.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e8a81c1c0eb2c33b).
 
@@ -2880,11 +2880,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\integer`](../../docs/core_catalog/bindings/document.lm2#L64214)
+- [`document.json\integer`](../../docs/core_catalog/bindings/document.lm2#L64213)
 
   integer **
 
-  **Форма вызова [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64214):**
+  **Форма вызова [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64213):**
 
   ```lm2
   document.json\jansson\integer(input_value)
@@ -2892,7 +2892,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-884)
 
-  Источник: [value.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-882) · [jansson.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [LMX adapter: document.lm2:64208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64208)
+  Источник: [value.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-882) · [jansson.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [LMX adapter: document.lm2:64207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a7cffc64e44397ab).
 
@@ -2900,9 +2900,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698)
+- [`document.json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64697)
 
-  **Форма вызова [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698):**
+  **Форма вызова [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L64697):**
 
   ```lm2
   document.json\jansson\integer_set(input_integer input_value)
@@ -2910,7 +2910,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-901)
 
-  Источник: [jansson.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [LMX adapter: document.lm2:64691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64691)
+  Источник: [jansson.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [LMX adapter: document.lm2:64690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3f0516e89a24bbe6).
 
@@ -2918,9 +2918,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900)
+- [`document.json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64899)
 
-  **Форма вызова [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900):**
+  **Форма вызова [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L64899):**
 
   ```lm2
   document.json\jansson\integer_value(input_integer)
@@ -2928,7 +2928,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-894)
 
-  Источник: [jansson.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [LMX adapter: document.lm2:64895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64895)
+  Источник: [jansson.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [LMX adapter: document.lm2:64894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64894)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a25c15bc972eb10a).
 
@@ -2936,9 +2936,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\null`](../../docs/core_catalog/bindings/document.lm2#L64831)
+- [`document.json\null`](../../docs/core_catalog/bindings/document.lm2#L64830)
 
-  **Форма вызова [`json_null`](../../docs/core_catalog/bindings/document.lm2#L64831):**
+  **Форма вызова [`json_null`](../../docs/core_catalog/bindings/document.lm2#L64830):**
 
   ```lm2
   document.json\jansson\null()
@@ -2946,7 +2946,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-986)
 
-  Источник: [jansson.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
+  Источник: [jansson.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d45d771b27ee3a11).
 
@@ -2954,11 +2954,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64910)
+- [`document.json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64909)
 
   номер **
 
-  **Форма вызова [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L64910):**
+  **Форма вызова [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L64909):**
 
   ```lm2
   document.json\jansson\number_value(input_json)
@@ -2966,7 +2966,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-965)
 
-  Источник: [value.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-963) · [jansson.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [LMX adapter: document.lm2:64904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64904)
+  Источник: [value.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-963) · [jansson.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [LMX adapter: document.lm2:64903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d3554a9c0c990f82).
 
@@ -2974,11 +2974,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\real`](../../docs/core_catalog/bindings/document.lm2#L64191)
+- [`document.json\real`](../../docs/core_catalog/bindings/document.lm2#L64190)
 
   настоящий **
 
-  **Форма вызова [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64191):**
+  **Форма вызова [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64190):**
 
   ```lm2
   document.json\jansson\real(input_value)
@@ -2986,7 +2986,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-922)
 
-  Источник: [value.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-920) · [jansson.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [LMX adapter: document.lm2:64185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64185)
+  Источник: [value.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-920) · [jansson.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [LMX adapter: document.lm2:64184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e4e86c2173006d3f).
 
@@ -2994,9 +2994,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64686)
+- [`document.json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64685)
 
-  **Форма вызова [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L64686):**
+  **Форма вызова [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L64685):**
 
   ```lm2
   document.json\jansson\real_set(input_real input_value)
@@ -3004,7 +3004,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-944)
 
-  Источник: [jansson.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [LMX adapter: document.lm2:64679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64679)
+  Источник: [jansson.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [LMX adapter: document.lm2:64678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_9c55e11a69a4709e).
 
@@ -3012,9 +3012,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64928)
+- [`document.json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64927)
 
-  **Форма вызова [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L64928):**
+  **Форма вызова [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L64927):**
 
   ```lm2
   document.json\jansson\real_value(input_real)
@@ -3022,7 +3022,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-937)
 
-  Источник: [jansson.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [LMX adapter: document.lm2:64923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64923)
+  Источник: [jansson.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [LMX adapter: document.lm2:64922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ddeb70d6e46238df).
 
@@ -3030,9 +3030,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string`](../../docs/core_catalog/bindings/document.lm2#L64175)
+- [`document.json\string`](../../docs/core_catalog/bindings/document.lm2#L64174)
 
-  **Форма вызова [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64175):**
+  **Форма вызова [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64174):**
 
   ```lm2
   document.json\jansson\string(input_value)
@@ -3040,7 +3040,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-751)
 
-  Источник: [jansson.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [LMX adapter: document.lm2:64170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64170)
+  Источник: [jansson.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [LMX adapter: document.lm2:64169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a7e78d2668b00673).
 
@@ -3048,9 +3048,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64946)
+- [`document.json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64945)
 
-  **Форма вызова [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L64946):**
+  **Форма вызова [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L64945):**
 
   ```lm2
   document.json\jansson\string_length(input_string)
@@ -3058,7 +3058,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-772)
 
-  Источник: [jansson.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [LMX adapter: document.lm2:64941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64941)
+  Источник: [jansson.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [LMX adapter: document.lm2:64940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_096d9072c0f40e04).
 
@@ -3066,9 +3066,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180)
+- [`document.json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64179)
 
-  **Форма вызова [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180):**
+  **Форма вызова [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64179):**
 
   ```lm2
   document.json\jansson\string_nocheck(input_value)
@@ -3076,7 +3076,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-735)
 
-  Источник: [jansson.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [LMX adapter: document.lm2:64170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64170)
+  Источник: [jansson.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [LMX adapter: document.lm2:64169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8731e3f85109456f).
 
@@ -3084,9 +3084,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64559)
+- [`document.json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64558)
 
-  **Форма вызова [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L64559):**
+  **Форма вызова [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L64558):**
 
   ```lm2
   document.json\jansson\string_set(input_string input_value)
@@ -3094,7 +3094,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-805)
 
-  Источник: [jansson.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [LMX adapter: document.lm2:64552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64552)
+  Источник: [jansson.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [LMX adapter: document.lm2:64551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_674aba17385188a5).
 
@@ -3102,9 +3102,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565)
+- [`document.json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64564)
 
-  **Форма вызова [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565):**
+  **Форма вызова [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64564):**
 
   ```lm2
   document.json\jansson\string_set_nocheck(input_string input_value)
@@ -3112,7 +3112,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-779)
 
-  Источник: [jansson.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [LMX adapter: document.lm2:64552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64552)
+  Источник: [jansson.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [LMX adapter: document.lm2:64551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e93ebcd9c60f22c9).
 
@@ -3120,9 +3120,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627)
+- [`document.json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64626)
 
-  **Форма вызова [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627):**
+  **Форма вызова [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L64626):**
 
   ```lm2
   document.json\jansson\string_setn(input_string input_value input_len)
@@ -3130,7 +3130,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-812)
 
-  Источник: [jansson.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [LMX adapter: document.lm2:64618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64618)
+  Источник: [jansson.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [LMX adapter: document.lm2:64617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_dfce0d50b6d9b57d).
 
@@ -3138,9 +3138,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634)
+- [`document.json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64633)
 
-  **Форма вызова [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634):**
+  **Форма вызова [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64633):**
 
   ```lm2
   document.json\jansson\string_setn_nocheck(input_string input_value input_len)
@@ -3148,7 +3148,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-786)
 
-  Источник: [jansson.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [LMX adapter: document.lm2:64618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64618)
+  Источник: [jansson.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [LMX adapter: document.lm2:64617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8d5ae43ddf530b53).
 
@@ -3156,9 +3156,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64937)
+- [`document.json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64936)
 
-  **Форма вызова [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L64937):**
+  **Форма вызова [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L64936):**
 
   ```lm2
   document.json\jansson\string_value(input_string)
@@ -3166,7 +3166,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-765)
 
-  Источник: [jansson.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [LMX adapter: document.lm2:64932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64932)
+  Источник: [jansson.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [LMX adapter: document.lm2:64931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_109b988686584608).
 
@@ -3174,9 +3174,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64226)
+- [`document.json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64225)
 
-  **Форма вызова [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64226):**
+  **Форма вызова [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64225):**
 
   ```lm2
   document.json\jansson\stringn(input_value input_len)
@@ -3184,7 +3184,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-758)
 
-  Источник: [jansson.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [LMX adapter: document.lm2:64219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64219)
+  Источник: [jansson.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [LMX adapter: document.lm2:64218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64218)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a64763c3bd53caa7).
 
@@ -3192,9 +3192,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232)
+- [`document.json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64231)
 
-  **Форма вызова [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232):**
+  **Форма вызова [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64231):**
 
   ```lm2
   document.json\jansson\stringn_nocheck(input_value input_len)
@@ -3202,7 +3202,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-742)
 
-  Источник: [jansson.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [LMX adapter: document.lm2:64219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64219)
+  Источник: [jansson.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [LMX adapter: document.lm2:64218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64218)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0a007480efc1010f).
 
@@ -3210,11 +3210,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\true`](../../docs/core_catalog/bindings/document.lm2#L64843)
+- [`document.json\true`](../../docs/core_catalog/bindings/document.lm2#L64842)
 
   простые значения **
 
-  **Форма вызова [`json_true`](../../docs/core_catalog/bindings/document.lm2#L64843):**
+  **Форма вызова [`json_true`](../../docs/core_catalog/bindings/document.lm2#L64842):**
 
   ```lm2
   document.json\jansson\true()
@@ -3222,7 +3222,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-976)
 
-  Источник: [value.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-974) · [jansson.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
+  Источник: [value.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-974) · [jansson.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [LMX adapter: document.lm2:64814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6226aa7f87b4e3c0).
 
@@ -3241,11 +3241,11 @@ JSON различает числа, строки, логические знач�
 | `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document.json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686)
+- [`document.json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65685)
 
   дамп object NCjson* в выходной файл
 
-  **Форма вызова [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686):**
+  **Форма вызова [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65685):**
 
   ```lm2
   document.json\netcdf\NCJdump(input_json input_flags input_arg3)
@@ -3253,7 +3253,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1301)
 
-  Источник: [ncjson.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-130) · [LMX adapter: document.lm2:65675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65675) · [ncjson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65675)
+  Источник: [ncjson.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-130) · [LMX adapter: document.lm2:65674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65674) · [ncjson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_73f88ac109857adb).
 
@@ -3261,11 +3261,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554)
+- [`document.json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65553)
 
   Перезаписать пару ключ-значение в object dict. Действуйте как NCJinsert, если ключ не найден.
 
-  **Форма вызова [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554):**
+  **Форма вызова [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65553):**
 
   ```lm2
   document.json\netcdf\NCJoverwrite(input_object input_key input_value)
@@ -3281,7 +3281,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1108)
 
-  Источник: [ncjson.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1104) · [ncjson.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-116) · [LMX adapter: document.lm2:65544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65544)
+  Источник: [ncjson.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1104) · [ncjson.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-116) · [LMX adapter: document.lm2:65543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e847800ca78f9c91).
 
@@ -3289,7 +3289,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\Print`](../../docs/core_catalog/bindings/document.lm2#L63989)
+- [`document.json\Print`](../../docs/core_catalog/bindings/document.lm2#L63988)
 
   Преобразуйте объект cJSON в текст для передачи/хранения.
 
@@ -3313,7 +3313,7 @@ JSON различает числа, строки, логические знач�
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L63989):**
+  **Форма вызова [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L63988):**
 
   ```lm2
   document.json\cjson\Print(input_item)
@@ -3333,7 +3333,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1302)
 
-  Источник: [cJSON.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-161) · [LMX adapter: document.lm2:63983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63983) · [cJSON.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-162) · [LMX adapter: document.lm2:63983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63983)
+  Источник: [cJSON.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-161) · [LMX adapter: document.lm2:63982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63982) · [cJSON.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-162) · [LMX adapter: document.lm2:63982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_daa1ad85f1c3d335).
 
@@ -3341,11 +3341,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847)
+- [`document.json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63846)
 
   Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
 
-  **Форма вызова [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847):**
+  **Форма вызова [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63846):**
 
   ```lm2
   document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -3353,7 +3353,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1312)
 
-  Источник: [cJSON.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-165) · [LMX adapter: document.lm2:63836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63836) · [cJSON.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-166) · [LMX adapter: document.lm2:63836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63836)
+  Источник: [cJSON.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-165) · [LMX adapter: document.lm2:63835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63835) · [cJSON.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-166) · [LMX adapter: document.lm2:63835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_637eec934817bced).
 
@@ -3361,7 +3361,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793)
+- [`document.json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63792)
 
   примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
 
@@ -3385,7 +3385,7 @@ JSON различает числа, строки, логические знач�
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793):**
+  **Форма вызова [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63792):**
 
   ```lm2
   document.json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -3393,7 +3393,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1343)
 
-  Источник: [cJSON.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-168) · [LMX adapter: document.lm2:63780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63780) · [cJSON.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-169) · [LMX adapter: document.lm2:63780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63780)
+  Источник: [cJSON.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-168) · [LMX adapter: document.lm2:63779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63779) · [cJSON.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-169) · [LMX adapter: document.lm2:63779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f95daf60173b78e0).
 
@@ -3401,11 +3401,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995)
+- [`document.json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63994)
 
   Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
 
-  **Форма вызова [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995):**
+  **Форма вызова [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63994):**
 
   ```lm2
   document.json\cjson\PrintUnformatted(input_item)
@@ -3413,7 +3413,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1307)
 
-  Источник: [cJSON.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-163) · [LMX adapter: document.lm2:63983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63983) · [cJSON.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-164) · [LMX adapter: document.lm2:63983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63983)
+  Источник: [cJSON.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-163) · [LMX adapter: document.lm2:63982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63982) · [cJSON.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-164) · [LMX adapter: document.lm2:63982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7a063f6659c8e1d6).
 
@@ -3438,15 +3438,15 @@ JSON различает числа, строки, логические знач�
               personName := "Ada \"L.\"\0"
               tasksKey := "tasks\0"
           root :@document.json\cjson\cJSON document.json\CreateObject()
-          Standard\assert(root != 0)
-          Standard\assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-          Standard\assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          standard.assert(root != 0)
+          standard.assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          standard.assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
           encoded :@char document.json\PrintUnformatted(root)
-          Standard\assert(encoded != 0)
-          Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+          standard.assert(encoded != 0)
+          standard.assert(standard.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
           restored :@document.json\cjson\cJSON document.json\Parse(encoded)
-          Standard\assert(restored != 0 && document.json\Compare(root, restored, 1))
-          Standard\puts(encoded)
+          standard.assert(restored != 0 && document.json\Compare(root, restored, 1))
+          standard.puts(encoded)
           document.json\Delete(restored)
           document.json\free(encoded)
           document.json\Delete(root)
@@ -3457,9 +3457,9 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`document.json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431)
+- [`document.json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64430)
 
-  **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431):**
+  **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64430):**
 
   ```lm2
   document.json\jansson\dump_callback(input_json input_callback input_data input_flags)
@@ -3467,7 +3467,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-483)
 
-  Источник: [jansson.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [LMX adapter: document.lm2:64419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64419)
+  Источник: [jansson.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [LMX adapter: document.lm2:64418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_af4b923613ae09d9).
 
@@ -3475,9 +3475,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387)
+- [`document.json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64386)
 
-  **Форма вызова [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387):**
+  **Форма вызова [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L64386):**
 
   ```lm2
   document.json\jansson\dump_file(input_json input_path input_flags)
@@ -3485,7 +3485,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-468)
 
-  Источник: [jansson.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [LMX adapter: document.lm2:64378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64378)
+  Источник: [jansson.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [LMX adapter: document.lm2:64377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ef98f85adcfbd30b).
 
@@ -3493,9 +3493,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460)
+- [`document.json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64459)
 
-  **Форма вызова [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460):**
+  **Форма вызова [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L64459):**
 
   ```lm2
   document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
@@ -3503,7 +3503,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-451)
 
-  Источник: [jansson.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [LMX adapter: document.lm2:64450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64450)
+  Источник: [jansson.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [LMX adapter: document.lm2:64449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1a40d491e65c96a6).
 
@@ -3511,9 +3511,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445)
+- [`document.json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64444)
 
-  **Форма вызова [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445):**
+  **Форма вызова [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L64444):**
 
   ```lm2
   document.json\jansson\dumpf(input_json input_output input_flags)
@@ -3521,7 +3521,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-460)
 
-  Источник: [jansson.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [LMX adapter: document.lm2:64436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64436)
+  Источник: [jansson.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [LMX adapter: document.lm2:64435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1fde950fe44ebfe5).
 
@@ -3529,9 +3529,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414)
+- [`document.json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64413)
 
-  **Форма вызова [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414):**
+  **Форма вызова [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64413):**
 
   ```lm2
   document.json\jansson\dumpfd(input_json input_output input_flags)
@@ -3539,7 +3539,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-464)
 
-  Источник: [jansson.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [LMX adapter: document.lm2:64405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64405)
+  Источник: [jansson.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [LMX adapter: document.lm2:64404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6edc1ef179b468ac).
 
@@ -3547,9 +3547,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64483)
+- [`document.json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64482)
 
-  **Форма вызова [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L64483):**
+  **Форма вызова [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L64482):**
 
   ```lm2
   document.json\jansson\dumps(input_json input_flags)
@@ -3557,7 +3557,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [dump.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-428)
 
-  Источник: [jansson.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [LMX adapter: document.lm2:64476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64476)
+  Источник: [jansson.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [LMX adapter: document.lm2:64475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_b9156ccd2ddf1730).
 
@@ -3581,9 +3581,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289)
+- [`document.json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64288)
 
-  **Форма вызова [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289):**
+  **Форма вызова [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64288):**
 
   ```lm2
   document.json\jansson\vsprintf(input_fmt input_ap)
@@ -3591,7 +3591,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-839)
 
-  Источник: [jansson.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [LMX adapter: document.lm2:64282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64282)
+  Источник: [jansson.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [LMX adapter: document.lm2:64281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7f75ac2d2c3ad6b4).
 
@@ -3599,11 +3599,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703)
+- [`document.json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65702)
 
   Unparser для преобразования object NCjson в текст в buffer
 
-  **Форма вызова [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703):**
+  **Форма вызова [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65702):**
 
   ```lm2
   document.json\netcdf\NCJunparse(input_json input_flags input_textp)
@@ -3611,7 +3611,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1143)
 
-  Источник: [ncjson.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1140) · [ncjson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65691)
+  Источник: [ncjson.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1140) · [ncjson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_63f397ee83c8f1ab).
 
@@ -3632,11 +3632,11 @@ JSON различает числа, строки, логические знач�
 | `key`, `n` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | Значение NCJ, ключ словаря и места для полученного узла/копии/вида. Копирование возвращает независимое представление через clonep. |
 
-- [`document.json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751)
+- [`document.json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65750)
 
   Добавить значение к object array или dict.
 
-  **Форма вызова [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751):**
+  **Форма вызова [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65750):**
 
   ```lm2
   document.json\netcdf\NCJappend(input_object input_value)
@@ -3644,7 +3644,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1054)
 
-  Источник: [ncjson.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1052) · [ncjson.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-101) · [LMX adapter: document.lm2:65744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65744)
+  Источник: [ncjson.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1052) · [ncjson.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-101) · [LMX adapter: document.lm2:65743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_661e470e6a3e732d).
 
@@ -3652,11 +3652,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596)
+- [`document.json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65595)
 
   Добавьте значение int к object array или dict.
 
-  **Форма вызова [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596):**
+  **Форма вызова [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65595):**
 
   ```lm2
   document.json\netcdf\NCJappendint(input_object input_n)
@@ -3671,7 +3671,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1090)
 
-  Источник: [ncjson.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1088) · [ncjson.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-107) · [LMX adapter: document.lm2:65588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65588)
+  Источник: [ncjson.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1088) · [ncjson.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-107) · [LMX adapter: document.lm2:65587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_da1d17e1f998d296).
 
@@ -3679,11 +3679,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655)
+- [`document.json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65654)
 
   Глубокое клонирование object json
 
-  **Форма вызова [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655):**
+  **Форма вызова [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65654):**
 
   ```lm2
   document.json\netcdf\NCJclone(input_json input_clonep)
@@ -3691,7 +3691,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-882)
 
-  Источник: [ncjson.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-125) · [LMX adapter: document.lm2:65646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646) · [ncjson.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-126) · [LMX adapter: document.lm2:65646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646)
+  Источник: [ncjson.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-125) · [LMX adapter: document.lm2:65645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65645) · [ncjson.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-126) · [LMX adapter: document.lm2:65645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cbd23dda9812a0d9).
 
@@ -3699,11 +3699,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641)
+- [`document.json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65640)
 
   Преобразовать одну сортировку json в значение другого type; не используйте объединение, чтобы мы знали, когда вернуть sval
 
-  **Форма вызова [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641):**
+  **Форма вызова [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65640):**
 
   ```lm2
   document.json\netcdf\NCJcvt(input_value input_outsort input_output)
@@ -3718,7 +3718,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-731)
 
-  Источник: [ncjson.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-729) · [ncjson.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-95) · [LMX adapter: document.lm2:65629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65629)
+  Источник: [ncjson.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-729) · [ncjson.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-95) · [LMX adapter: document.lm2:65628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9c5f6c395dde1360).
 
@@ -3726,11 +3726,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624)
+- [`document.json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65623)
 
   Получить значение ключа dict по имени
 
-  **Форма вызова [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624):**
+  **Форма вызова [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65623):**
 
   ```lm2
   document.json\netcdf\NCJdictget(input_dict input_key input_valuep)
@@ -3738,7 +3738,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-626)
 
-  Источник: [ncjson.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-89) · [LMX adapter: document.lm2:65614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65614) · [ncjson.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-90) · [LMX adapter: document.lm2:65614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65614)
+  Источник: [ncjson.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-89) · [LMX adapter: document.lm2:65613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65613) · [ncjson.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-90) · [LMX adapter: document.lm2:65613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4c6c927347fc31d1).
 
@@ -3746,11 +3746,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609)
+- [`document.json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65608)
 
   Функциональная версия NCJdictget
 
-  **Форма вызова [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609):**
+  **Форма вызова [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65608):**
 
   ```lm2
   document.json\netcdf\NCJdictlookup(input_dict input_key)
@@ -3758,7 +3758,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-649)
 
-  Источник: [ncjson.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-647) · [ncjson.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-92) · [LMX adapter: document.lm2:65601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65601)
+  Источник: [ncjson.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-647) · [ncjson.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-92) · [LMX adapter: document.lm2:65600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fa8736fb2695f30a).
 
@@ -3766,11 +3766,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730)
+- [`document.json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65729)
 
   Сортировка словаря по ключу
 
-  **Форма вызова [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730):**
+  **Форма вызова [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65729):**
 
   ```lm2
   document.json\netcdf\NCJdictsort(input_jdict)
@@ -3778,7 +3778,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1318)
 
-  Источник: [ncjson.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-136) · [LMX adapter: document.lm2:65725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65725) · [ncjson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65725)
+  Источник: [ncjson.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-136) · [LMX adapter: document.lm2:65724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724) · [ncjson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_454e151352c9664b).
 
@@ -3786,11 +3786,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540)
+- [`document.json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65539)
 
   Вставьте пару (string)ключ-(NCjson*)значение в object dict. ключ будет скопирован; jvalue не будет
 
-  **Форма вызова [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540):**
+  **Форма вызова [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65539):**
 
   ```lm2
   document.json\netcdf\NCJinsert(input_object input_key input_jvalue)
@@ -3806,7 +3806,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-977)
 
-  Источник: [ncjson.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-973) · [ncjson.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-110) · [LMX adapter: document.lm2:65530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65530)
+  Источник: [ncjson.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-973) · [ncjson.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-110) · [LMX adapter: document.lm2:65529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c3fae8addd96309b).
 
@@ -3814,11 +3814,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525)
+- [`document.json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65524)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
-  **Форма вызова [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525):**
+  **Форма вызова [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65524):**
 
   ```lm2
   document.json\netcdf\NCJinsertint(input_object input_key input_n)
@@ -3833,7 +3833,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1033)
 
-  Источник: [ncjson.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1031) · [ncjson.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-119) · [LMX adapter: document.lm2:65515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65515)
+  Источник: [ncjson.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1031) · [ncjson.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-119) · [LMX adapter: document.lm2:65514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_423059d24ca92e9a).
 
@@ -3841,11 +3841,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479)
+- [`document.json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65478)
 
   Создайте новый узел JSON заданного типа.
 
-  **Форма вызова [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479):**
+  **Форма вызова [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65478):**
 
   ```lm2
   document.json\netcdf\NCJnew(input_sort input_objectp)
@@ -3860,7 +3860,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-569)
 
-  Источник: [ncjson.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-566) · [ncjson.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-80) · [LMX adapter: document.lm2:65471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65471)
+  Источник: [ncjson.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-566) · [ncjson.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-80) · [LMX adapter: document.lm2:65470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_226285a09c93e559).
 
@@ -3868,11 +3868,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740)
+- [`document.json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65739)
 
   Восстановить дерево JSON
 
-  **Форма вызова [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740):**
+  **Форма вызова [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65739):**
 
   ```lm2
   document.json\netcdf\NCJreclaim(input_json)
@@ -3893,7 +3893,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-526)
 
-  Источник: [ncjson.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-77) · [LMX adapter: document.lm2:65734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65734) · [ncjson.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-78) · [LMX adapter: document.lm2:65734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65734)
+  Источник: [ncjson.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-77) · [LMX adapter: document.lm2:65733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65733) · [ncjson.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-78) · [LMX adapter: document.lm2:65733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_09723d711859db97).
 
@@ -3901,11 +3901,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670)
+- [`document.json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65669)
 
   преобразовать object NCjson* в выходную string
 
-  **Форма вызова [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670):**
+  **Форма вызова [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65669):**
 
   ```lm2
   document.json\netcdf\NCJtotext(input_json input_flags)
@@ -3913,7 +3913,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [ncjson.c:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1287)
 
-  Источник: [ncjson.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-133) · [LMX adapter: document.lm2:65660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65660) · [ncjson.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-134) · [LMX adapter: document.lm2:65660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65660)
+  Источник: [ncjson.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-133) · [LMX adapter: document.lm2:65659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65659) · [ncjson.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-134) · [LMX adapter: document.lm2:65659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_efe9d103c1218070).
 
@@ -3928,11 +3928,11 @@ JSON различает числа, строки, логические знач�
 | `object`, `value`, `target`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Исходный/целевой документ, JSON Patch либо два значения для сравнения. Recurse выбирает глубокую копию; case_sensitive задаёт сравнение ключей cJSON. |
 
-- [`document.json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326)
+- [`document.json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63325)
 
   Возвращает 0 в случае успеха.
 
-  **Форма вызова [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326):**
+  **Форма вызова [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63325):**
 
   ```lm2
   document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -3940,7 +3940,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1038)
 
-  Источник: [cJSON_Utils.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-43) · [LMX adapter: document.lm2:63319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63319) · [cJSON_Utils.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-44) · [LMX adapter: document.lm2:63319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63319)
+  Источник: [cJSON_Utils.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-43) · [LMX adapter: document.lm2:63318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63318) · [cJSON_Utils.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-44) · [LMX adapter: document.lm2:63318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6f3e6a0190bcb582).
 
@@ -3948,9 +3948,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332)
+- [`document.json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63331)
 
-  **Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332):**
+  **Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63331):**
 
   ```lm2
   document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -3958,7 +3958,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1067)
 
-  Источник: [cJSON_Utils.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-45) · [LMX adapter: document.lm2:63319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63319)
+  Источник: [cJSON_Utils.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-45) · [LMX adapter: document.lm2:63318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0d65ca09e311aefb).
 
@@ -3986,13 +3986,13 @@ JSON различает числа, строки, логические знач�
           @document.json\cjson\cJSON:
               root := document.json\Parse(@taskJson[0])
               patch := document.json\Parse(@changesJson[0])
-          Standard\assert(root != 0 && patch != 0)
-          Standard\assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-          Standard\assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-          Standard\assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          standard.assert(root != 0 && patch != 0)
+          standard.assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          standard.assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          standard.assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
           encoded :@char document.json\PrintUnformatted(root)
-          Standard\assert(encoded != 0)
-          Standard\puts(encoded)
+          standard.assert(encoded != 0)
+          standard.puts(encoded)
           document.json\free(encoded)
           document.json\Delete(patch)
           document.json\Delete(root)
@@ -4003,11 +4003,11 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm3&lang=ru&ref=main#line-1)
 
-- [`document.json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136)
+- [`document.json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63135)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-  **Форма вызова [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136):**
+  **Форма вызова [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63135):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -4015,7 +4015,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1473)
 
-  Источник: [cJSON_Utils.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-73) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129) · [cJSON_Utils.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-74) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
+  Источник: [cJSON_Utils.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-73) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128) · [cJSON_Utils.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-74) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fb19933555533426).
 
@@ -4023,9 +4023,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142)
+- [`document.json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63141)
 
-  **Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142):**
+  **Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63141):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -4033,7 +4033,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1478)
 
-  Источник: [cJSON_Utils.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-75) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
+  Источник: [cJSON_Utils.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-75) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fdea25977f4a30bd).
 
@@ -4041,11 +4041,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149)
+- [`document.json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63148)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-  **Форма вызова [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149):**
+  **Форма вызова [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63148):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -4065,7 +4065,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1281)
 
-  Источник: [cJSON_Utils.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-38) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129) · [cJSON_Utils.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-39) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
+  Источник: [cJSON_Utils.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-38) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128) · [cJSON_Utils.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-39) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_da0dc2df211ea13d).
 
@@ -4073,9 +4073,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155)
+- [`document.json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63154)
 
-  **Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155):**
+  **Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63154):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -4083,7 +4083,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1296)
 
-  Источник: [cJSON_Utils.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-40) · [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
+  Источник: [cJSON_Utils.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-40) · [LMX adapter: document.lm2:63128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c1342475a3494547).
 
@@ -4091,11 +4091,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615)
+- [`document.json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63614)
 
   цель будет изменена патчем. return value — новый PTR для цели.
 
-  **Форма вызова [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615):**
+  **Форма вызова [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63614):**
 
   ```lm2
   document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -4103,7 +4103,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1381)
 
-  Источник: [cJSON_Utils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-69) · [LMX adapter: document.lm2:63607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63607) · [cJSON_Utils.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-70) · [LMX adapter: document.lm2:63607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63607)
+  Источник: [cJSON_Utils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-69) · [LMX adapter: document.lm2:63606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63606) · [cJSON_Utils.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-70) · [LMX adapter: document.lm2:63606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_3027d21dc7dec654).
 
@@ -4111,9 +4111,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621)
+- [`document.json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63620)
 
-  **Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621):**
+  **Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63620):**
 
   ```lm2
   document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -4121,7 +4121,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1386)
 
-  Источник: [cJSON_Utils.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-71) · [LMX adapter: document.lm2:63607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63607)
+  Источник: [cJSON_Utils.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-71) · [LMX adapter: document.lm2:63606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_5e58eb7d4eeafcb5).
 
@@ -4129,11 +4129,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63472)
+- [`document.json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63471)
 
   Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
 
-  **Форма вызова [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L63472):**
+  **Форма вызова [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L63471):**
 
   ```lm2
   document.json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -4141,7 +4141,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3057)
 
-  Источник: [cJSON.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-259) · [LMX adapter: document.lm2:63462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63462) · [cJSON.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-261) · [LMX adapter: document.lm2:63462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63462)
+  Источник: [cJSON.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-259) · [LMX adapter: document.lm2:63461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63461) · [cJSON.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-261) · [LMX adapter: document.lm2:63461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8f265bd96daedb57).
 
@@ -4149,11 +4149,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806)
+- [`document.json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63805)
 
   Дублирование элемента cJSON
 
-  **Форма вызова [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806):**
+  **Форма вызова [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63805):**
 
   ```lm2
   document.json\cjson\Duplicate(input_item input_recurse)
@@ -4161,7 +4161,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2769)
 
-  Источник: [cJSON.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-254) · [LMX adapter: document.lm2:63798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63798) · [cJSON.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-255) · [LMX adapter: document.lm2:63798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63798)
+  Источник: [cJSON.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-254) · [LMX adapter: document.lm2:63797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63797) · [cJSON.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-255) · [LMX adapter: document.lm2:63797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_bc19b8166d03b36f).
 
@@ -4169,11 +4169,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\copy`](../../docs/core_catalog/bindings/document.lm2#L65099)
+- [`document.json\copy`](../../docs/core_catalog/bindings/document.lm2#L65098)
 
   копирование
 
-  **Форма вызова [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65099):**
+  **Форма вызова [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65098):**
 
   ```lm2
   document.json\jansson\copy(input_value)
@@ -4188,7 +4188,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1058)
 
-  Источник: [value.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1056) · [jansson.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-351) · [LMX adapter: document.lm2:65093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65093)
+  Источник: [value.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1056) · [jansson.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-351) · [LMX adapter: document.lm2:65092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7f90e103d223f411).
 
@@ -4196,9 +4196,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966)
+- [`document.json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64965)
 
-  **Форма вызова [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966):**
+  **Форма вызова [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64965):**
 
   ```lm2
   document.json\jansson\deep_copy(input_value)
@@ -4206,7 +4206,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1082)
 
-  Источник: [jansson.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [LMX adapter: document.lm2:64961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64961)
+  Источник: [jansson.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [LMX adapter: document.lm2:64960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8bffdc5ee66d3cd2).
 
@@ -4231,19 +4231,19 @@ JSON различает числа, строки, логические знач�
               settingsKey := "settings\0"
               retriesKey := "retries\0"
           original :@document.json\jansson\json_t document.json\loads(@settingsJson[0], 0, 0)
-          Standard\assert(original != 0)
+          standard.assert(original != 0)
           copy :@document.json\jansson\json_t document.json\deep_copy(original)
-          Standard\assert(copy != 0)
+          standard.assert(copy != 0)
           settings :@document.json\jansson\json_t document.json\object_get(copy, @settingsKey[0])
-          Standard\assert(settings != 0)
+          standard.assert(settings != 0)
           replacement :@document.json\jansson\json_t document.json\integer(7)
-          Standard\assert(replacement != 0)
-          Standard\assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-          Standard\assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-          Standard\assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
+          standard.assert(replacement != 0)
+          standard.assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          standard.assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          standard.assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
           document.json\decref(copy)
           document.json\decref(original)
-          Standard\puts("retries: original 3, copy 7")
+          standard.puts("retries: original 3, copy 7")
           return: 0
   ```
 
@@ -4251,11 +4251,11 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm3&lang=ru&ref=main#line-1)
 
-- [`document.json\equal`](../../docs/core_catalog/bindings/document.lm2#L64957)
+- [`document.json\equal`](../../docs/core_catalog/bindings/document.lm2#L64956)
 
   равенство
 
-  **Форма вызова [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L64957):**
+  **Форма вызова [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L64956):**
 
   ```lm2
   document.json\jansson\equal(input_value1 input_value2)
@@ -4270,7 +4270,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1022)
 
-  Источник: [value.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1020) · [jansson.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-347) · [LMX adapter: document.lm2:64950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64950)
+  Источник: [value.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1020) · [jansson.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-347) · [LMX adapter: document.lm2:64949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_c0c2021a34cf995c).
 
@@ -4285,11 +4285,11 @@ JSON различает числа, строки, логические знач�
 | `json`, `object`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Согласованные аллокаторы и выделенная память, format-описание pack/unpack либо тройка версии для сравнения. |
 
-- [`document.json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345)
+- [`document.json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63344)
 
   Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
 
-  **Форма вызова [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345):**
+  **Форма вызова [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63344):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -4297,7 +4297,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-348)
 
-  Источник: [cJSON_Utils.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-33) · [LMX adapter: document.lm2:63337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63337) · [cJSON_Utils.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-34) · [LMX adapter: document.lm2:63337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63337)
+  Источник: [cJSON_Utils.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-33) · [LMX adapter: document.lm2:63336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63336) · [cJSON_Utils.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-34) · [LMX adapter: document.lm2:63336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_1489abc5688aab5d).
 
@@ -4305,9 +4305,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351)
+- [`document.json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63350)
 
-  **Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351):**
+  **Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63350):**
 
   ```lm2
   document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -4315,7 +4315,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON_Utils.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-353)
 
-  Источник: [cJSON_Utils.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-35) · [LMX adapter: document.lm2:63337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63337)
+  Источник: [cJSON_Utils.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-35) · [LMX adapter: document.lm2:63336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_1081368bfd397ef5).
 
@@ -4323,11 +4323,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266)
+- [`document.json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63265)
 
   необработанный JSON
 
-  **Форма вызова [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266):**
+  **Форма вызова [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63265):**
 
   ```lm2
   document.json\cjson\CreateRaw(input_raw)
@@ -4335,7 +4335,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2566)
 
-  Источник: [cJSON.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-207) · [LMX adapter: document.lm2:63260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63260) · [cJSON.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-208) · [LMX adapter: document.lm2:63260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63260)
+  Источник: [cJSON.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-207) · [LMX adapter: document.lm2:63259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63259) · [cJSON.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-208) · [LMX adapter: document.lm2:63259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_15c90a02fae96779).
 
@@ -4343,7 +4343,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63931)
+- [`document.json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63930)
 
   Удалите объект cJSON и все подобъекты.
 
@@ -4367,7 +4367,7 @@ JSON различает числа, строки, логические знач�
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L63931):**
+  **Форма вызова [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L63930):**
 
   ```lm2
   document.json\cjson\Delete(input_item)
@@ -4375,7 +4375,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-253)
 
-  Источник: [cJSON.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-170) · [LMX adapter: document.lm2:63926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63926) · [cJSON.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171) · [LMX adapter: document.lm2:63926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63926)
+  Источник: [cJSON.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-170) · [LMX adapter: document.lm2:63925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63925) · [cJSON.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171) · [LMX adapter: document.lm2:63925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c285911607d0ab37).
 
@@ -4383,11 +4383,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858)
+- [`document.json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63857)
 
   Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
 
-  **Форма вызова [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858):**
+  **Форма вызова [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63857):**
 
   ```lm2
   document.json\cjson\GetErrorPtr()
@@ -4395,7 +4395,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-94)
 
-  Источник: [cJSON.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-181) · [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851) · [cJSON.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-182) · [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851)
+  Источник: [cJSON.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-181) · [LMX adapter: document.lm2:63850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63850) · [cJSON.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-182) · [LMX adapter: document.lm2:63850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_34d6625128c4b72a).
 
@@ -4403,11 +4403,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941)
+- [`document.json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63940)
 
   Предоставьте function malloc, realloc и free для cJSON.
 
-  **Форма вызова [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941):**
+  **Форма вызова [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63940):**
 
   ```lm2
   document.json\cjson\InitHooks(input_hooks)
@@ -4415,7 +4415,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-209)
 
-  Источник: [cJSON.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-149) · [LMX adapter: document.lm2:63936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63936) · [cJSON.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150) · [LMX adapter: document.lm2:63936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63936)
+  Источник: [cJSON.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-149) · [LMX adapter: document.lm2:63935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63935) · [cJSON.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150) · [LMX adapter: document.lm2:63935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_df737a5add77b3f8).
 
@@ -4423,11 +4423,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63953)
+- [`document.json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63952)
 
   Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
 
-  **Форма вызова [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L63953):**
+  **Форма вызова [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L63952):**
 
   ```lm2
   document.json\cjson\Minify(input_json)
@@ -4435,7 +4435,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2909)
 
-  Источник: [cJSON.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-263) · [LMX adapter: document.lm2:63946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63946) · [cJSON.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-266) · [LMX adapter: document.lm2:63946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63946)
+  Источник: [cJSON.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-263) · [LMX adapter: document.lm2:63945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63945) · [cJSON.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-266) · [LMX adapter: document.lm2:63945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b9b4174e0abfe58c).
 
@@ -4443,7 +4443,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\Version`](../../docs/core_catalog/bindings/document.lm2#L63864)
+- [`document.json\Version`](../../docs/core_catalog/bindings/document.lm2#L63863)
 
   возвращает версию cJSON в виде string
 
@@ -4466,7 +4466,7 @@ JSON различает числа, строки, логические знач�
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L63864):**
+  **Форма вызова [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L63863):**
 
   ```lm2
   document.json\cjson\Version()
@@ -4486,7 +4486,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-124)
 
-  Источник: [cJSON.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-146) · [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851) · [cJSON.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147) · [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851)
+  Источник: [cJSON.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-146) · [LMX adapter: document.lm2:63850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63850) · [cJSON.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147) · [LMX adapter: document.lm2:63850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f06f233d0a8ebb48).
 
@@ -4494,9 +4494,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\free`](../../docs/core_catalog/bindings/document.lm2#L63902)
+- [`document.json\free`](../../docs/core_catalog/bindings/document.lm2#L63901)
 
-  **Форма вызова [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L63902):**
+  **Форма вызова [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L63901):**
 
   ```lm2
   document.json\cjson\free(input_object)
@@ -4504,7 +4504,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3187)
 
-  Источник: [cJSON.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-300) · [LMX adapter: document.lm2:63898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63898)
+  Источник: [cJSON.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-300) · [LMX adapter: document.lm2:63897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_82f823ad5301e890).
 
@@ -4512,11 +4512,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64006)
+- [`document.json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64005)
 
   object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
 
-  **Форма вызова [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64006):**
+  **Форма вызова [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64005):**
 
   ```lm2
   document.json\cjson\malloc(input_size)
@@ -4524,7 +4524,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [cJSON.c:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3182)
 
-  Источник: [cJSON.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-298) · [LMX adapter: document.lm2:64000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64000) · [cJSON.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-299) · [LMX adapter: document.lm2:64000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64000)
+  Источник: [cJSON.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-298) · [LMX adapter: document.lm2:63999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63999) · [cJSON.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-299) · [LMX adapter: document.lm2:63999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a969b97d074e0f05).
 
@@ -4532,7 +4532,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203)
+- [`document.json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64202)
 
   **Пример LMX:**
 
@@ -4542,7 +4542,7 @@ JSON различает числа, строки, логические знач�
 
   Ожидаемый результат — `0`.
 
-  **Форма вызова [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203):**
+  **Форма вызова [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64202):**
 
   ```lm2
   document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
@@ -4550,7 +4550,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [version.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-16)
 
-  Источник: [jansson.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [LMX adapter: document.lm2:64196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64196)
+  Источник: [jansson.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [LMX adapter: document.lm2:64195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_49f65f3906c14e7d).
 
@@ -4558,11 +4558,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812)
+- [`document.json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64811)
 
   проверка версии во время выполнения
 
-  **Форма вызова [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812):**
+  **Форма вызова [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64811):**
 
   ```lm2
   document.json\jansson\jansson_version_str()
@@ -4570,7 +4570,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [version.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-14)
 
-  Источник: [jansson.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-416) · [LMX adapter: document.lm2:64806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64806) · [jansson.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [LMX adapter: document.lm2:64806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64806)
+  Источник: [jansson.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-416) · [LMX adapter: document.lm2:64805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64805) · [jansson.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [LMX adapter: document.lm2:64805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6219d15ac036be8f).
 
@@ -4578,19 +4578,19 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400)
+- [`document.json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65399)
 
   Создайте parser JSON для array token.
 
-  **Форма вызова [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400):**
+  **Форма вызова [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65399):**
 
   ```lm2
   document.json\jsmn\jsmn_init(input_parser)
   ```
 
-  **Реализация в заголовке:** [jsmn.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
+  **Реализация в заголовке:** [jsmn.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [LMX adapter: document.lm2:65394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65394)
 
-  Источник: [jsmn.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-89) · [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395) · [jsmn.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-92) · [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
+  Источник: [jsmn.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-89) · [LMX adapter: document.lm2:65394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65394) · [jsmn.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-92) · [LMX adapter: document.lm2:65394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#method-capi_9ce7ca0b18ad1db1).
 
@@ -4598,17 +4598,17 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\decref`](../../docs/core_catalog/bindings/document.lm2#L65019)
+- [`document.json\decref`](../../docs/core_catalog/bindings/document.lm2#L65018)
 
-  **Форма вызова [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65019):**
+  **Форма вызова [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65018):**
 
   ```lm2
   document.json\jansson\decref(input_json)
   ```
 
-  **Реализация в заголовке:** [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
+  **Реализация в заголовке:** [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65014)
 
-  Источник: [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
+  Источник: [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_708542bb97f5a051).
 
@@ -4616,17 +4616,17 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108)
+- [`document.json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65107)
 
-  **Форма вызова [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108):**
+  **Форма вызова [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65107):**
 
   ```lm2
   document.json\jansson\decrefp(input_json)
   ```
 
-  **Реализация в заголовке:** [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65104)
+  **Реализация в заголовке:** [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65103)
 
-  Источник: [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65104)
+  Источник: [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3d295399b7bf484e).
 
@@ -4634,11 +4634,11 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\delete`](../../docs/core_catalog/bindings/document.lm2#L65025)
+- [`document.json\delete`](../../docs/core_catalog/bindings/document.lm2#L65024)
 
   не звоните json_delete напрямую
 
-  **Форма вызова [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65025):**
+  **Форма вызова [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65024):**
 
   ```lm2
   document.json\jansson\delete(input_json)
@@ -4653,7 +4653,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [value.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-993)
 
-  Источник: [value.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-991) · [jansson.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-128) · [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
+  Источник: [value.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-991) · [jansson.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-128) · [LMX adapter: document.lm2:65014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_67f111ced3c6be18).
 
@@ -4661,17 +4661,17 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64881)
+- [`document.json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64880)
 
-  **Форма вызова [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L64881):**
+  **Форма вызова [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L64880):**
 
   ```lm2
   document.json\jansson\error_code(input_e)
   ```
 
-  **Реализация в заголовке:** [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64876)
+  **Реализация в заголовке:** [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [LMX adapter: document.lm2:64875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64875)
 
-  Источник: [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64876)
+  Источник: [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [LMX adapter: document.lm2:64875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64875)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3e7862ae784863ec).
 
@@ -4679,9 +4679,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512)
+- [`document.json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64511)
 
-  **Форма вызова [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512):**
+  **Форма вызова [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64511):**
 
   ```lm2
   document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
@@ -4689,7 +4689,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [memory.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-89)
 
-  Источник: [jansson.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [LMX adapter: document.lm2:64506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64506)
+  Источник: [jansson.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [LMX adapter: document.lm2:64505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_50943e125e697b05).
 
@@ -4697,9 +4697,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525)
+- [`document.json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64524)
 
-  **Форма вызова [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525):**
+  **Форма вызова [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64524):**
 
   ```lm2
   document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -4707,7 +4707,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [memory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-95)
 
-  Источник: [jansson.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [LMX adapter: document.lm2:64517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64517)
+  Источник: [jansson.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [LMX adapter: document.lm2:64516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_26df8d67bd5428e0).
 
@@ -4715,17 +4715,17 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\incref`](../../docs/core_catalog/bindings/document.lm2#L65011)
+- [`document.json\incref`](../../docs/core_catalog/bindings/document.lm2#L65010)
 
-  **Форма вызова [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65011):**
+  **Форма вызова [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65010):**
 
   ```lm2
   document.json\jansson\incref(input_json)
   ```
 
-  **Реализация в заголовке:** [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65006)
+  **Реализация в заголовке:** [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65005)
 
-  Источник: [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65006)
+  Источник: [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f7915f7939ceff4e).
 
@@ -4763,9 +4763,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333)
+- [`document.json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64332)
 
-  **Форма вызова [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333):**
+  **Форма вызова [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64332):**
 
   ```lm2
   document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
@@ -4773,7 +4773,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [memory.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-76)
 
-  Источник: [jansson.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [LMX adapter: document.lm2:64327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64327)
+  Источник: [jansson.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [LMX adapter: document.lm2:64326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e4c39e7be7f1d60f).
 
@@ -4781,9 +4781,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346)
+- [`document.json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64345)
 
-  **Форма вызова [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346):**
+  **Форма вызова [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64345):**
 
   ```lm2
   document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -4791,7 +4791,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [memory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-82)
 
-  Источник: [jansson.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [LMX adapter: document.lm2:64338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64338)
+  Источник: [jansson.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [LMX adapter: document.lm2:64337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_b8d9340d0ff3b406).
 
@@ -4827,9 +4827,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501)
+- [`document.json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64500)
 
-  **Форма вызова [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501):**
+  **Форма вызова [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64500):**
 
   ```lm2
   document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
@@ -4837,7 +4837,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [pack_unpack.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-839)
 
-  Источник: [jansson.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [LMX adapter: document.lm2:64488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64488)
+  Источник: [jansson.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [LMX adapter: document.lm2:64487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f55b97655a34bc95).
 
@@ -4845,9 +4845,9 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document.json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749)
+- [`document.json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64748)
 
-  **Форма вызова [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749):**
+  **Форма вызова [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64748):**
 
   ```lm2
   document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
@@ -4855,7 +4855,7 @@ JSON различает числа, строки, логические знач�
 
   **Реализация C:** [pack_unpack.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-896)
 
-  Источник: [jansson.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [LMX adapter: document.lm2:64736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64736)
+  Источник: [jansson.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [LMX adapter: document.lm2:64735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_2f16ad575d7351f6).
 

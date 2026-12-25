@@ -665,6 +665,13 @@ def adapter_index_routes(index):
             raise ValueError("Native method identity migration does not name one current record: " + old_id)
     for eid, row in records.items():
         source_names = {row.get("adapter_file"), row.get("old_adapter_file")}
+        # Older compact pages link to the implementation filename. Resolve
+        # them by the same public route when the typed package spans libraries.
+        if row.get("typed"):
+            prior = {r"net\curl": "curl", r"audio\dsp\liquid_dsp": "polynomial",
+                     r"crypto\mbedtls": "session"}.get(row["library_path"])
+            if prior:
+                source_names.add("bindings/typed/" + prior + ".lm2")
         paths = {row.get(key) for key in ("public_path", "alias_path", "prefixed_path", "body_path", "prepared_binding_path")}
         paths.update(row.get("old_routes", ()))
         paths.update(package_path(name) for name in tuple(paths) if name)
@@ -1062,7 +1069,8 @@ def current_method_help(catalogue, index, help_index):
                 raise ValueError("Missing adapter source for method help: " + name) from error
             if index["generated_files"].get(name) != hashlib.sha256(content).hexdigest():
                 raise ValueError("Native adapter differs from its recorded hash: " + name)
-            locations[name] = source_locations(content.decode("utf-8"))
+            prefix = name if source["body_path"].startswith(Path(name).stem + "\\") else None
+            locations[name] = source_locations(content.decode("utf-8"), prefix)
         if locations[name].get(source["body_path"]) != source["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
     from typed_adapters import load_adapters, project_help

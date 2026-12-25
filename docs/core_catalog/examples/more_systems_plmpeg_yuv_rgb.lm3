@@ -10,7 +10,7 @@ MoreSystemsPlmpegYuvRgb:
             cr := [128]
         rgb :[12]uchar
         frame :video.pl_mpeg\plm_frame_t
-        Standard\memset(@frame 0 sizeof(frame))
+        standard.memset(@frame 0 sizeof(frame))
         frame\width := 2
         frame\height := 2
         frame\y\width := 2
@@ -30,8 +30,8 @@ MoreSystemsPlmpegYuvRgb:
                 expected := 254
             channel :int 0
             while: channel < 3
-                Standard\assert(rgb[3 * i + channel] = expected)
+                standard.assert(rgb[3 * i + channel] = expected)
                 channel += 1
             i += 1
-        Standard\puts("YCbCr -> RGB: black 0, white 254")
+        standard.puts("YCbCr -> RGB: black 0, white 254")
         return: 0

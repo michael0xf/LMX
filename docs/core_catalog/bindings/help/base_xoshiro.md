@@ -50,15 +50,15 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3466):**
+**Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3465):**
 
 ```lm2
 random.xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
-**Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
+**Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3457)
 
-Source: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-27) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
+Source: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-27) · [LMX adapter: random.lm2:3457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3457) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3457)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -78,7 +78,7 @@ void lmx_rng_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump`](../random.lm2#L3492):**
+**Call shape [`lmx_rng_jump`](../random.lm2#L3491):**
 
 ```lm2
 random.xoshiro\lmx_rng_jump(input_rng)
@@ -86,7 +86,7 @@ random.xoshiro\lmx_rng_jump(input_rng)
 
 **C implementation:** [scientific_rng.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-61)
 
-Source: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-12) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
+Source: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-12) · [LMX adapter: random.lm2:3486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3486)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -108,7 +108,7 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump_ce`](../random.lm2#L3453):**
+**Call shape [`lmx_rng_jump_ce`](../random.lm2#L3452):**
 
 ```lm2
 random.xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -116,7 +116,7 @@ random.xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 **C implementation:** [scientific_rng.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-164)
 
-Source: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-14) · [LMX adapter: random.lm2:3444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3444)
+Source: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-14) · [LMX adapter: random.lm2:3443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3443)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -137,7 +137,7 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump_n`](../random.lm2#L3426):**
+**Call shape [`lmx_rng_jump_n`](../random.lm2#L3425):**
 
 ```lm2
 random.xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -145,7 +145,7 @@ random.xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 **C implementation:** [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
-Source: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-15) · [LMX adapter: random.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3418) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
+Source: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-15) · [LMX adapter: random.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3417) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -165,7 +165,7 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_long_jump`](../random.lm2#L3498):**
+**Call shape [`lmx_rng_long_jump`](../random.lm2#L3497):**
 
 ```lm2
 random.xoshiro\lmx_rng_long_jump(input_rng)
@@ -173,7 +173,7 @@ random.xoshiro\lmx_rng_long_jump(input_rng)
 
 **C implementation:** [scientific_rng.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-93)
 
-Source: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-13) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
+Source: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-13) · [LMX adapter: random.lm2:3486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3486)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -195,7 +195,7 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`lmx_rng_next`](../random.lm2#L3483):**
+**Call shape [`lmx_rng_next`](../random.lm2#L3482):**
 
 ```lm2
 random.xoshiro\lmx_rng_next(input_rng)
@@ -203,7 +203,7 @@ random.xoshiro\lmx_rng_next(input_rng)
 
 **C implementation:** [scientific_rng.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-38)
 
-Source: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-11) · [LMX adapter: random.lm2:3477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3477)
+Source: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-11) · [LMX adapter: random.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3476)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -226,7 +226,7 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_seed`](../random.lm2#L3439):**
+**Call shape [`lmx_rng_seed`](../random.lm2#L3438):**
 
 ```lm2
 random.xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -234,7 +234,7 @@ random.xoshiro\lmx_rng_seed(input_rng input_seed)
 
 **C implementation:** [scientific_rng.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-228)
 
-Source: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-9) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-10) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431)
+Source: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-9) · [LMX adapter: random.lm2:3430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3430) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-10) · [LMX adapter: random.lm2:3430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3430)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -258,7 +258,7 @@ double lmx_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_rng_uniform`](../random.lm2#L3473):**
+**Call shape [`lmx_rng_uniform`](../random.lm2#L3472):**
 
 ```lm2
 random.xoshiro\lmx_rng_uniform(input_rng)
@@ -266,7 +266,7 @@ random.xoshiro\lmx_rng_uniform(input_rng)
 
 **C implementation:** [scientific_rng.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-232)
 
-Source: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-16) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-17) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
+Source: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-16) · [LMX adapter: random.lm2:3457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3457) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-17) · [LMX adapter: random.lm2:3457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3457)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -291,12 +291,12 @@ RepeatableUniform:
             double:
                 x := random.lmx_rng_uniform(@a)
                 y := random.lmx_rng_uniform(@b)
-            Standard\assert(x = y && x >= 0 && x < 1)
+            standard.assert(x = y && x >= 0 && x < 1)
             if: i = 0
                 first := x
             i := i + 1
-        Standard\assert(first = 0.5737315027932676)
-        Standard\puts("8 uniform coordinates reproduced in [0,1)")
+        standard.assert(first = 0.5737315027932676)
+        standard.puts("8 uniform coordinates reproduced in [0,1)")
         return: 0
 ```
 

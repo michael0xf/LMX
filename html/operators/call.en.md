@@ -139,15 +139,15 @@ Default:
 ScaleBy:
     return: int
     run:
-        return: Default.multiply(7) + Default.multiply(factor := 0, value := 7)
+        return: Default\multiply(7) + Default\multiply(factor := 0, value := 7)
 ```
 
-- `Default.multiply(7)` omits the second argument. The result is 14.
-- `Default.multiply(factor := 0, value := 7)` supplies an explicit zero. The result is 0. The inputs appear in reverse order, so [both have names](../LMX_semantics.en.md#named-actuals).
+- `Default\multiply(7)` omits the second argument. The result is 14.
+- `Default\multiply(factor := 0, value := 7)` supplies an explicit zero. The result is 0. The inputs appear in reverse order, so [both have names](../LMX_semantics.en.md#named-actuals).
 
 ![The default factor doubles 7. An explicit factor of zero gives zero.](../figures/call-multiply.en.svg)
 
-The two results add up to 14 in `ScaleBy.run()`. Omitting `factor` in the second call as well raises the sum to 28.
+The two results add up to 14 in `ScaleBy\run()`. Omitting `factor` in the second call as well raises the sum to 28.
 
 The initializer for `factor` can be a method call in place of the constant `2`. In the first example, `multiply` makes the [stored call](../LMX_semantics.en.md#selection-examples) when it needs `factor` for the multiplication. In the second example, `factor` already has the value 0, so `multiply` skips the call.
 

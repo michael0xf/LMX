@@ -366,10 +366,10 @@ Resampling переносит сигнал на другую временную 
     samples := [2, 4, 6]
 result :float
 filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
-Standard\assert(filter != 0)
-Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())
-Standard\assert(result = 4)
-Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())
+standard.assert(filter != 0)
+standard.assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = acoustic_liquid_dsp.okay())
+standard.assert(result = 4)
+standard.assert(audio.dsp\dotprod_rrrf_destroy(filter) = acoustic_liquid_dsp.okay())
 ```
 
 Взвешенная сумма для `[2,4,6]` равна `0,5 + 2 + 1,5 = 4`. Попробуем мысленно поставить во все три позиции одно и то же число 7. Результат тоже будет 7, потому что веса в сумме дают единицу. Так легко проверить, сохранит ли [фильтр](../read.html?doc=html/operators/math-filter.ru.md&lang=ru#purpose-processing) постоянный уровень сигнала вдали от краёв.
@@ -415,8 +415,8 @@ while: i < 4
 math.transform\kiss_fft(inverse @product[0] @output[0])
 i := 0
 while: i < 4
-    Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-    Standard\assert(math.fabs(output[i]\i) < 1e-5)
+    standard.assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+    standard.assert(math.fabs(output[i]\i) < 1e-5)
     i := i + 1
 ```
 
@@ -448,8 +448,8 @@ AGC, automatic gain control, подстраивает усиление по из
 Buffer содержит четыре mono samples [10,20,30,40]. Чтение начинается у конца, чтобы проверить фактически доступное количество.
 
 ```lmx
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative.MA_FALSE()) = 1 && output[0] = 40)
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = media_miniaudio.MA_SUCCESS())
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 media_miniaudio.MA_FALSE()) = 1 && output[0] = 40)
 audio.miniaudio\ma_audio_buffer_ref_uninit(@buffer)
 ```
 

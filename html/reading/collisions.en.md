@@ -217,12 +217,12 @@ The circle overlaps the wall in neither illustrated frame, but its path crosses 
 The circles have radius one and centres (0,0), (1.5,0). Contact is already declared to receive the detected contact description.
 
 ```lmx
-Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b))
 geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
-Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
-Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+standard.assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+standard.assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
 b\p\x := 3
-Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
+standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 ```
 
 Penetration is initially 0.5; after moving x to 3 there is no overlap.
@@ -259,9 +259,9 @@ geo.collision\ccdVec3Set(@a 0 0 0)
 geo.collision\ccdVec3Set(@b 4 0 0)
 geo.collision\ccdVec3Set(@point 2 3 0)
 squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-Standard\assert(math.fabs(squared - 9) < 1e-12)
-Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
-Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
+standard.assert(math.fabs(squared - 9) < 1e-12)
+standard.assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+standard.assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
 The nearest point is (2,0,0); the API returns squared distance 9.
@@ -289,11 +289,11 @@ Four corners describe a square of area four. This prepares its subdivision rathe
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
 tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
-Standard\assert(tess != 0)
+standard.assert(tess != 0)
 geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
+standard.assert(geo.tessellation\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))
 count :int geo.tessellation\tessGetElementCount(tess)
-Standard\assert(count = 2)
+standard.assert(count = 2)
 ```
 
 Two triangles describe the same region, without simulating motion.

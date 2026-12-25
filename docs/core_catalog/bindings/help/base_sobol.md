@@ -60,7 +60,7 @@ random.sobol\lmx_sobol_i4_bit_hi1(1024)
 
 Expected result — `11`.
 
-**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3251):**
+**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3250):**
 
 ```lm2
 random.sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -68,7 +68,7 @@ random.sobol\lmx_sobol_i4_bit_hi1(input_n)
 
 **C implementation:** [sobol_c99.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36)
 
-Source: [lmx_sobol.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-8) · [LMX adapter: random.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3245) · [sobol_c99.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-84)
+Source: [lmx_sobol.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-8) · [LMX adapter: random.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3244) · [sobol_c99.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-84)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -90,7 +90,7 @@ int lmx_sobol_i4_bit_lo0 ( int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3256):**
+**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3255):**
 
 ```lm2
 random.sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -98,7 +98,7 @@ random.sobol\lmx_sobol_i4_bit_lo0(input_n)
 
 **C implementation:** [sobol_c99.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-105)
 
-Source: [lmx_sobol.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-9) · [LMX adapter: random.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3245) · [sobol_c99.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-153)
+Source: [lmx_sobol.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-9) · [LMX adapter: random.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3244) · [sobol_c99.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-153)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -120,7 +120,7 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3328):**
+**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3327):**
 
 ```lm2
 random.sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -128,7 +128,7 @@ random.sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 
 **C implementation:** [sobol_c99.c:28523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28523)
 
-Source: [lmx_sobol.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-10) · [LMX adapter: random.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3319)
+Source: [lmx_sobol.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-10) · [LMX adapter: random.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3318)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -150,10 +150,10 @@ SobolSquareSamples:
         i :int 0
         while: i < 4
             random.lmx_sobol_i4_sobol(2 @seed @point[0])
-            Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+            standard.assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
             i := i + 1
-        Standard\assert(seed = 4)
-        Standard\puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
+        standard.assert(seed = 4)
+        standard.puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
         return: 0
 ```
 
@@ -181,7 +181,7 @@ float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `float *`.
 
-**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3241):**
+**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3240):**
 
 ```lm2
 random.sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -201,7 +201,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [sobol_c99.c:28537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28537)
 
-Source: [lmx_sobol.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-11) · [LMX adapter: random.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3234)
+Source: [lmx_sobol.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-11) · [LMX adapter: random.lm2:3233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3233)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -225,7 +225,7 @@ int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3314):**
+**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3313):**
 
 ```lm2
 random.sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -233,7 +233,7 @@ random.sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 
 **C implementation:** [sobol_c99.c:13893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13893)
 
-Source: [lmx_sobol.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-12) · [LMX adapter: random.lm2:3306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3306) · [sobol_c99.c:13944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13944) · [sobol_c99.c:13946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13946)
+Source: [lmx_sobol.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-12) · [LMX adapter: random.lm2:3305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3305) · [sobol_c99.c:13944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13944) · [sobol_c99.c:13946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13946)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -255,7 +255,7 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3282):**
+**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3281):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -263,7 +263,7 @@ random.sobol\lmx_sobol_i8_bit_hi1(input_n)
 
 **C implementation:** [sobol_c99.c:13991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13991)
 
-Source: [lmx_sobol.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-14) · [LMX adapter: random.lm2:3277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3277)
+Source: [lmx_sobol.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-14) · [LMX adapter: random.lm2:3276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3276)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -285,7 +285,7 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3287):**
+**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3286):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -293,7 +293,7 @@ random.sobol\lmx_sobol_i8_bit_lo0(input_n)
 
 **C implementation:** [sobol_c99.c:14060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-14060)
 
-Source: [lmx_sobol.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-15) · [LMX adapter: random.lm2:3277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3277)
+Source: [lmx_sobol.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-15) · [LMX adapter: random.lm2:3276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3276)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -316,7 +316,7 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_max`](../random.lm2#L3267):**
+**Call shape [`lmx_sobol_i8_max`](../random.lm2#L3266):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -324,7 +324,7 @@ random.sobol\lmx_sobol_i8_max(input_i1 input_i2)
 
 **C implementation:** [sobol_c99.c:27858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27858)
 
-Source: [lmx_sobol.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-16) · [LMX adapter: random.lm2:3261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3261)
+Source: [lmx_sobol.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-16) · [LMX adapter: random.lm2:3260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3260)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -347,7 +347,7 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_min`](../random.lm2#L3273):**
+**Call shape [`lmx_sobol_i8_min`](../random.lm2#L3272):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -355,7 +355,7 @@ random.sobol\lmx_sobol_i8_min(input_i1 input_i2)
 
 **C implementation:** [sobol_c99.c:27897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27897)
 
-Source: [lmx_sobol.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-17) · [LMX adapter: random.lm2:3261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3261)
+Source: [lmx_sobol.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-17) · [LMX adapter: random.lm2:3260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3260)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -377,7 +377,7 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3342):**
+**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3341):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -385,7 +385,7 @@ random.sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 
 **C implementation:** [sobol_c99.c:28530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28530)
 
-Source: [lmx_sobol.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-18) · [LMX adapter: random.lm2:3333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3333)
+Source: [lmx_sobol.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-18) · [LMX adapter: random.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3332)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -409,7 +409,7 @@ double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3230):**
+**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3229):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -417,7 +417,7 @@ random.sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 
 **C implementation:** [sobol_c99.c:28546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28546)
 
-Source: [lmx_sobol.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-19) · [LMX adapter: random.lm2:3223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3223)
+Source: [lmx_sobol.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-19) · [LMX adapter: random.lm2:3222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3222)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -441,7 +441,7 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3357):**
+**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3356):**
 
 ```lm2
 random.sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -449,7 +449,7 @@ random.sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 
 **C implementation:** [sobol_c99.c:27936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27936)
 
-Source: [lmx_sobol.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-20) · [LMX adapter: random.lm2:3347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3347) · [sobol_c99.c:27989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27989)
+Source: [lmx_sobol.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-20) · [LMX adapter: random.lm2:3346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3346) · [sobol_c99.c:27989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27989)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -471,7 +471,7 @@ int lmx_sobol_r4_nint ( float x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3209):**
+**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3208):**
 
 ```lm2
 random.sobol\lmx_sobol_r4_nint(input_x)
@@ -479,7 +479,7 @@ random.sobol\lmx_sobol_r4_nint(input_x)
 
 **C implementation:** [sobol_c99.c:28034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28034)
 
-Source: [lmx_sobol.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-22) · [LMX adapter: random.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3204) · [sobol_c99.c:28069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28069)
+Source: [lmx_sobol.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-22) · [LMX adapter: random.lm2:3203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3203) · [sobol_c99.c:28069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28069)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -501,7 +501,7 @@ float lmx_sobol_r4_uniform_01 ( int * seed )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3378):**
+**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3377):**
 
 ```lm2
 random.sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -509,7 +509,7 @@ random.sobol\lmx_sobol_r4_uniform_01(input_seed)
 
 **C implementation:** [sobol_c99.c:28089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28089)
 
-Source: [lmx_sobol.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-23) · [LMX adapter: random.lm2:3372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3372) · [sobol_c99.c:28154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28154)
+Source: [lmx_sobol.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-23) · [LMX adapter: random.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3371) · [sobol_c99.c:28154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28154)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -531,7 +531,7 @@ int lmx_sobol_r8_nint ( double x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3199):**
+**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3198):**
 
 ```lm2
 random.sobol\lmx_sobol_r8_nint(input_x)
@@ -539,7 +539,7 @@ random.sobol\lmx_sobol_r8_nint(input_x)
 
 **C implementation:** [sobol_c99.c:28190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28190)
 
-Source: [lmx_sobol.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-25) · [LMX adapter: random.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3194) · [sobol_c99.c:28225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28225)
+Source: [lmx_sobol.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-25) · [LMX adapter: random.lm2:3193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3193) · [sobol_c99.c:28225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28225)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -561,7 +561,7 @@ double lmx_sobol_r8_uniform_01 ( int * seed )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3368):**
+**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3367):**
 
 ```lm2
 random.sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -569,7 +569,7 @@ random.sobol\lmx_sobol_r8_uniform_01(input_seed)
 
 **C implementation:** [sobol_c99.c:28245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28245)
 
-Source: [lmx_sobol.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-26) · [LMX adapter: random.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3362) · [sobol_c99.c:28310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28310)
+Source: [lmx_sobol.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-26) · [LMX adapter: random.lm2:3361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3361) · [sobol_c99.c:28310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28310)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -592,7 +592,7 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3301):**
+**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3300):**
 
 ```lm2
 random.sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -600,7 +600,7 @@ random.sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_t
 
 **C implementation:** [sobol_c99.c:28346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28346)
 
-Source: [lmx_sobol.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-28) · [LMX adapter: random.lm2:3292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3292) · [sobol_c99.c:28374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28374) · [sobol_c99.c:28376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28376) · [sobol_c99.c:28372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28372) · [sobol_c99.c:28378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28378)
+Source: [lmx_sobol.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-28) · [LMX adapter: random.lm2:3291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3291) · [sobol_c99.c:28374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28374) · [sobol_c99.c:28376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28376) · [sobol_c99.c:28372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28372) · [sobol_c99.c:28378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28378)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
@@ -622,7 +622,7 @@ int lmx_sobol_tau_sobol ( int dim_num )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3219):**
+**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3218):**
 
 ```lm2
 random.sobol\lmx_sobol_tau_sobol(input_dim_num)
@@ -630,6 +630,6 @@ random.sobol\lmx_sobol_tau_sobol(input_dim_num)
 
 **C implementation:** [sobol_c99.c:28398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28398)
 
-Source: [lmx_sobol.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-30) · [LMX adapter: random.lm2:3214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3214) · [sobol_c99.c:28468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28468)
+Source: [lmx_sobol.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-30) · [LMX adapter: random.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3213) · [sobol_c99.c:28468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28468)
 
 [Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)

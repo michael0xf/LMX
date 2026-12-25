@@ -53,7 +53,7 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_end`](../image.lm2#L64179):**
+**Форма вызова [`jo_gif_end`](../image.lm2#L64178):**
 
 ```lm2
 image.jo_gif\jo_gif_end(input_gif)
@@ -84,7 +84,7 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_frame`](../image.lm2#L64169):**
+**Форма вызова [`jo_gif_frame`](../image.lm2#L64168):**
 
 ```lm2
 image.jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -118,7 +118,7 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Нативный результат:** `jo_gif_t`.
 
-**Форма вызова [`jo_gif_start`](../image.lm2#L64150):**
+**Форма вызова [`jo_gif_start`](../image.lm2#L64149):**
 
 ```lm2
 image.jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
@@ -149,22 +149,22 @@ MoreSystemsJoGifFile:
             pixels[4 * i + 3] := 255
             i += 1
         writer :image.jo_gif\jo_gif_t image.jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
-        Standard\assert(writer\fp != 0)
+        standard.assert(writer\fp != 0)
         image.jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
         image.jo_gif\jo_gif_end(@writer)
         reader :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("palette.gif")
-        Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
-        Standard\assert(image.gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+        standard.assert(reader != 0 && reader\width = 4 && reader\height = 4)
+        standard.assert(image.gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
         rgb :[48]uchar
         image.gifdec\gd_render_frame(reader @rgb[0])
         i := 0
         while: i < 16
-            Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
+            standard.assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
             i += 1
-        Standard\assert(image.gifdec\gd_get_frame(reader) = 0)
+        standard.assert(image.gifdec\gd_get_frame(reader) = 0)
         image.gifdec\gd_close_gif(reader)
-        Standard\assert(Standard\remove("palette.gif") = 0)
-        Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
+        standard.assert(standard.remove("palette.gif") = 0)
+        standard.puts("jo_gif: red 4x4 frame, delay = 5 cs")
         return: 0
 ```
 

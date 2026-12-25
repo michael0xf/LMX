@@ -12,9 +12,9 @@ A MAC is a message authentication code computed with a secret key. One side comp
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_monocypher.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L25605) | Encryption, hashing, key exchange and digital signatures. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2128) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9883) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_monocypher.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L25604) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-mac"></a>
 ## Message authentication
@@ -32,9 +32,9 @@ The context retains the algorithm and key between successive message chunks.
 | `iv`, `iv_len`, `ad`, `ad_len`, `olen`, `tag_len` | Cipher_auth encrypt/decrypt takes an IV and additional data; output receives transformed bytes with a tag of the selected length. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto.crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4082)
+- [`crypto.crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4081)
 
-  **Call shape [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4082):**
+  **Call shape [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4081):**
 
   ```lm2
   crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
@@ -61,7 +61,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-24)
 
-  Source: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-29) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-24)
+  Source: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-29) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c0ba52ce84984f2c).
 
@@ -69,9 +69,9 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596)
+- [`crypto.crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595)
 
-  **Call shape [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596):**
+  **Call shape [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595):**
 
   ```lm2
   crypto.libsodium\crypto_auth_bytes()
@@ -79,7 +79,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-6)
 
-  Source: [crypto_auth.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-18) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-18) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_26e022e0ce201d66).
 
@@ -87,9 +87,9 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646)
+- [`crypto.crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645)
 
-  **Call shape [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646):**
+  **Call shape [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645):**
 
   ```lm2
   crypto.libsodium\crypto_auth_keybytes()
@@ -97,7 +97,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-12)
 
-  Source: [crypto_auth.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-22) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-22) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f957b926af37c02a).
 
@@ -105,9 +105,9 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434)
+- [`crypto.crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8433)
 
-  **Call shape [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434):**
+  **Call shape [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8433):**
 
   ```lm2
   crypto.libsodium\crypto_auth_keygen(input_k)
@@ -115,7 +115,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-38)
 
-  Source: [crypto_auth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-39) · [LMX adapter: crypto.lm2:8429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8429) · [crypto_auth.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-37)
+  Source: [crypto_auth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-39) · [LMX adapter: crypto.lm2:8428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8428) · [crypto_auth.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e85cab647dfbc680).
 
@@ -123,9 +123,9 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308)
+- [`crypto.crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6307)
 
-  **Call shape [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308):**
+  **Call shape [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6307):**
 
   ```lm2
   crypto.libsodium\crypto_auth_primitive()
@@ -133,7 +133,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-18)
 
-  Source: [crypto_auth.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-26) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6303)
+  Source: [crypto_auth.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-26) · [LMX adapter: crypto.lm2:6302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4bb59685766adba9).
 
@@ -141,9 +141,9 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478)
+- [`crypto.crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2477)
 
-  **Call shape [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478):**
+  **Call shape [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2477):**
 
   ```lm2
   crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
@@ -170,7 +170,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-31)
 
-  Source: [crypto_auth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-34) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-31)
+  Source: [crypto_auth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-34) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f6a07b9818f271c).
 
@@ -178,13 +178,13 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622)
+- [`crypto.mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10621)
 
   This function implements the AES-CMAC-PRF-128 pseudorandom function, as defined in RFC-4615: The Advanced Encryption Standard-Cipher-based Message Authentication Code-Pseudo-Random Function-128 (AES-CMAC-PRF-128) Algorithm for the Internet Key Exchange Protocol (IKE).
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622):**
+  **Call shape [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10621):**
 
   ```lm2
   crypto.mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
@@ -199,7 +199,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-387)
 
-  Source: [cmac.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-384) · [cmac.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-203) · [LMX adapter: crypto.lm2:10605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10605)
+  Source: [cmac.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-384) · [cmac.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-203) · [LMX adapter: crypto.lm2:10604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ac0e16b86dc86be).
 
@@ -207,7 +207,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697)
+- [`crypto.mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14696)
 
   The authenticated encryption (AEAD/NIST_KW) function.
 
@@ -217,7 +217,7 @@ The context retains the algorithm and key between successive message chunks.
   #MBEDTLS_ERR_CIPHER_AUTH_FAILED if data is not authentic.
   A cipher-specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697):**
+  **Call shape [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14696):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
@@ -242,7 +242,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cipher.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1665)
 
-  Source: [cipher.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1662) · [cipher.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-1190) · [LMX adapter: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14659)
+  Source: [cipher.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1662) · [cipher.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-1190) · [LMX adapter: crypto.lm2:14658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b2f92cea7a075354).
 
@@ -250,7 +250,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725)
+- [`crypto.mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14724)
 
   The authenticated encryption (AEAD/NIST_KW) function.
 
@@ -259,7 +259,7 @@ The context retains the algorithm and key between successive message chunks.
   parameter-verification failure.
   A cipher-specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725):**
+  **Call shape [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14724):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
@@ -281,7 +281,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cipher.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1614)
 
-  Source: [cipher.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1611) · [cipher.h:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-1139) · [LMX adapter: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14659)
+  Source: [cipher.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1611) · [cipher.h:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-1139) · [LMX adapter: crypto.lm2:14658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2568bde1fa3abe31).
 
@@ -289,7 +289,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248)
+- [`crypto.mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12247)
 
   This function calculates the full generic CMAC on the input buffer with the provided key.
 
@@ -297,7 +297,7 @@ The context retains the algorithm and key between successive message chunks.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA
   if parameter verification fails.
 
-  **Call shape [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248):**
+  **Call shape [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12247):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
@@ -322,7 +322,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-347)
 
-  Source: [cmac.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-170) · [LMX adapter: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12231) · [cmac.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-197) · [LMX adapter: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12231)
+  Source: [cmac.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-170) · [LMX adapter: crypto.lm2:12230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12230) · [cmac.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-197) · [LMX adapter: crypto.lm2:12230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d2e7a726cbf5b01).
 
@@ -330,7 +330,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850)
+- [`crypto.mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14849)
 
   This function finishes an ongoing CMAC operation, and writes the result to the output buffer.
 
@@ -338,7 +338,7 @@ The context retains the algorithm and key between successive message chunks.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA
   if parameter verification fails.
 
-  **Call shape [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850):**
+  **Call shape [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14849):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
@@ -356,7 +356,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-268)
 
-  Source: [cmac.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-133) · [LMX adapter: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14841) · [cmac.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-149) · [LMX adapter: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14841)
+  Source: [cmac.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-133) · [LMX adapter: crypto.lm2:14840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14840) · [cmac.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-149) · [LMX adapter: crypto.lm2:14840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c189ed6174dc8454).
 
@@ -364,7 +364,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866)
+- [`crypto.mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21865)
 
   This function starts a new CMAC operation with the same key as the previous one.
 
@@ -372,7 +372,7 @@ The context retains the algorithm and key between successive message chunks.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA
   if parameter verification fails.
 
-  **Call shape [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866):**
+  **Call shape [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21865):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
@@ -391,7 +391,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-327)
 
-  Source: [cmac.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-152) · [LMX adapter: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21859) · [cmac.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-168) · [LMX adapter: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21859)
+  Source: [cmac.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-152) · [LMX adapter: crypto.lm2:21858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21858) · [cmac.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-168) · [LMX adapter: crypto.lm2:21858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06f5bab4ac9b320).
 
@@ -399,14 +399,14 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637)
+- [`crypto.mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14636)
 
   This function starts a new CMAC computation by setting the CMAC key, and preparing to authenticate the input data. It must be called with an initialized cipher context.
 
   **Result:** `0` on success.
   A cipher-specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637):**
+  **Call shape [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14636):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
@@ -432,7 +432,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-156)
 
-  Source: [cmac.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-75) · [LMX adapter: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14623) · [cmac.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-105) · [LMX adapter: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14623)
+  Source: [cmac.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-75) · [LMX adapter: crypto.lm2:14622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14622) · [cmac.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-105) · [LMX adapter: crypto.lm2:14622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9eb517507d8b4c2a).
 
@@ -440,7 +440,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601)
+- [`crypto.mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14600)
 
   This function feeds an input buffer into an ongoing CMAC computation.
 
@@ -448,7 +448,7 @@ The context retains the algorithm and key between successive message chunks.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA
   if parameter verification fails.
 
-  **Call shape [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601):**
+  **Call shape [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14600):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
@@ -471,7 +471,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-198)
 
-  Source: [cmac.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-108) · [LMX adapter: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14590) · [cmac.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-130) · [LMX adapter: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14590)
+  Source: [cmac.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-108) · [LMX adapter: crypto.lm2:14589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14589) · [cmac.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-130) · [LMX adapter: crypto.lm2:14589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_527e85bc2a9c7fe6).
 
@@ -479,14 +479,14 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092)
+- [`crypto.mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10091)
 
   The CMAC checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092):**
+  **Call shape [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10091):**
 
   ```lm2
   crypto.mbedtls\mbedtls_cmac_self_test(input_verbose)
@@ -520,7 +520,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [cmac.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-915)
 
-  Source: [cmac.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-226) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043) · [cmac.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-239) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
+  Source: [cmac.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-226) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042) · [cmac.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=en#line-239) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf99d7e45cabf378).
 
@@ -528,7 +528,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto.psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652)
+- [`crypto.psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22651)
 
   Abort a MAC operation.
 
@@ -561,7 +561,7 @@ The context retains the algorithm and key between successive message chunks.
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652):**
+  **Call shape [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22651):**
 
   ```lm2
   crypto.mbedtls\psa_mac_abort(input_operation)
@@ -586,7 +586,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2626)
 
-  Source: [crypto.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1561) · [LMX adapter: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22642) · [crypto.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1586) · [LMX adapter: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22642)
+  Source: [crypto.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1561) · [LMX adapter: crypto.lm2:22641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22641) · [crypto.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1586) · [LMX adapter: crypto.lm2:22641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f82cf22b2ca924a1).
 
@@ -594,7 +594,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390)
+- [`crypto.psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11389)
 
   Calculate the MAC (message authentication code) of a message.
 
@@ -616,7 +616,7 @@ The context retains the algorithm and key between successive message chunks.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390):**
+  **Call shape [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11389):**
 
   ```lm2
   crypto.mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
@@ -641,7 +641,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2958)
 
-  Source: [crypto.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1184) · [LMX adapter: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11363) · [crypto.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1226) · [LMX adapter: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11363)
+  Source: [crypto.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1184) · [LMX adapter: crypto.lm2:11362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11362) · [crypto.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1226) · [LMX adapter: crypto.lm2:11362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d47e92e105ed2d4).
 
@@ -649,19 +649,19 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832)
+- [`crypto.psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20831)
 
   Return an initial value for a MAC operation object.
 
-  **Call shape [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832):**
+  **Call shape [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20831):**
 
   ```lm2
   crypto.mbedtls\psa_mac_operation_init()
   ```
 
-  **Implementation in header:** [crypto_struct.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-153) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20826)
+  **Implementation in header:** [crypto_struct.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-153) · [LMX adapter: crypto.lm2:20825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20825)
 
-  Source: [crypto.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1311) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20826) · [crypto.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1313) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20826)
+  Source: [crypto.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1311) · [LMX adapter: crypto.lm2:20825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20825) · [crypto.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1313) · [LMX adapter: crypto.lm2:20825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_36314240f19bb551).
 
@@ -669,7 +669,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
+- [`crypto.psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19526)
 
   Add a message fragment to a multipart MAC operation.
 
@@ -706,7 +706,7 @@ The context retains the algorithm and key between successive message chunks.
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
+  **Call shape [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19526):**
 
   ```lm2
   crypto.mbedtls\psa_mac_update(input_operation input_input input_input_length)
@@ -725,7 +725,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2771)
 
-  Source: [crypto.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1439) · [LMX adapter: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19512) · [crypto.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1465) · [LMX adapter: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19512)
+  Source: [crypto.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1439) · [LMX adapter: crypto.lm2:19511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19511) · [crypto.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1465) · [LMX adapter: crypto.lm2:19511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1593997f40b2bd65).
 
@@ -733,7 +733,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293)
+- [`crypto.psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11292)
 
   Calculate the MAC of a message and compare it with a reference value.
 
@@ -757,7 +757,7 @@ The context retains the algorithm and key between successive message chunks.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293):**
+  **Call shape [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11292):**
 
   ```lm2
   crypto.mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
@@ -773,7 +773,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2985)
 
-  Source: [crypto.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1234) · [LMX adapter: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11267) · [crypto.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1267) · [LMX adapter: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11267)
+  Source: [crypto.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1234) · [LMX adapter: crypto.lm2:11266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11266) · [crypto.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1267) · [LMX adapter: crypto.lm2:11266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c03a37f58005a0d3).
 
@@ -781,7 +781,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548)
+- [`crypto.psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19547)
 
   Finish the calculation of the MAC of a message and compare it with an expected value.
 
@@ -802,7 +802,7 @@ The context retains the algorithm and key between successive message chunks.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548):**
+  **Call shape [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19547):**
 
   ```lm2
   crypto.mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
@@ -829,7 +829,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2864)
 
-  Source: [crypto.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1519) · [LMX adapter: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19531) · [crypto.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1557) · [LMX adapter: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19531)
+  Source: [crypto.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1519) · [LMX adapter: crypto.lm2:19530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19530) · [crypto.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1557) · [LMX adapter: crypto.lm2:19530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_20e39c52d33234c2).
 
@@ -837,7 +837,7 @@ The context retains the algorithm and key between successive message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591)
+- [`crypto.psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19590)
 
   Set up a multipart MAC verification operation.
 
@@ -859,7 +859,7 @@ The context retains the algorithm and key between successive message chunks.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591):**
+  **Call shape [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19590):**
 
   ```lm2
   crypto.mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
@@ -901,7 +901,7 @@ The context retains the algorithm and key between successive message chunks.
 
   **C implementation:** [psa_crypto.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2764)
 
-  Source: [crypto.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1377) · [LMX adapter: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19553) · [crypto.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1435) · [LMX adapter: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19553)
+  Source: [crypto.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1377) · [LMX adapter: crypto.lm2:19552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19552) · [crypto.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-1435) · [LMX adapter: crypto.lm2:19552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b0252a0d38180575).
 
@@ -922,9 +922,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 | `resistance`, `interval`, `path`, `verbose` | Prediction resistance selects reseeding before generation; interval counts requests until reseed. Path selects a seed file, and verbose selects self-test output. |
 | `oid`, `md_hmac` | `oid` is the input ASN.1 HMAC OID; `md_hmac` receives the corresponding hash-algorithm identifier. |
 
-- [`crypto.crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4092)
+- [`crypto.crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4091)
 
-  **Call shape [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4092):**
+  **Call shape [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4091):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
@@ -932,7 +932,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-101)
 
-  Source: [crypto_auth_hmacsha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-101)
+  Source: [crypto_auth_hmacsha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_15608a5ff450979b).
 
@@ -940,9 +940,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601)
+- [`crypto.crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600)
 
-  **Call shape [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601):**
+  **Call shape [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_bytes()
@@ -950,7 +950,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-14)
 
-  Source: [crypto_auth_hmacsha256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bb479689fe7f751f).
 
@@ -958,9 +958,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644)
+- [`crypto.crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2643)
 
-  **Call shape [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644):**
+  **Call shape [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2643):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_final(input_state input_out)
@@ -968,7 +968,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-86)
 
-  Source: [crypto_auth_hmacsha256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-58) · [LMX adapter: crypto.lm2:2636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2636) · [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-86)
+  Source: [crypto_auth_hmacsha256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-58) · [LMX adapter: crypto.lm2:2635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2635) · [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8eefc3d4e6e8e138).
 
@@ -976,9 +976,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616)
+- [`crypto.crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2615)
 
-  **Call shape [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616):**
+  **Call shape [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2615):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
@@ -986,7 +986,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-38)
 
-  Source: [crypto_auth_hmacsha256.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-47) · [LMX adapter: crypto.lm2:2606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2606) · [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-38)
+  Source: [crypto_auth_hmacsha256.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-47) · [LMX adapter: crypto.lm2:2605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2605) · [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c57e05a076ff78e).
 
@@ -994,9 +994,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606)
+- [`crypto.crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605)
 
-  **Call shape [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606):**
+  **Call shape [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_keybytes()
@@ -1004,7 +1004,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-20)
 
-  Source: [crypto_auth_hmacsha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e083b2c7e1c12b4).
 
@@ -1012,9 +1012,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444)
+- [`crypto.crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8443)
 
-  **Call shape [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444):**
+  **Call shape [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8443):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_keygen(input_k)
@@ -1022,7 +1022,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-32)
 
-  Source: [crypto_auth_hmacsha256.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-63) · [LMX adapter: crypto.lm2:8439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8439) · [auth_hmacsha256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-31)
+  Source: [crypto_auth_hmacsha256.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-63) · [LMX adapter: crypto.lm2:8438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8438) · [auth_hmacsha256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_af1b42114e9ab769).
 
@@ -1030,9 +1030,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611)
+- [`crypto.crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610)
 
-  **Call shape [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611):**
+  **Call shape [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_statebytes()
@@ -1040,7 +1040,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-26)
 
-  Source: [crypto_auth_hmacsha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-44) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-44) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96b912fbd8710d7d).
 
@@ -1048,9 +1048,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631)
+- [`crypto.crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2630)
 
-  **Call shape [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631):**
+  **Call shape [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2630):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
@@ -1058,7 +1058,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-77)
 
-  Source: [crypto_auth_hmacsha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-52) · [LMX adapter: crypto.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2621) · [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-77)
+  Source: [crypto_auth_hmacsha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-52) · [LMX adapter: crypto.lm2:2620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2620) · [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_af8d29ede30e8ba5).
 
@@ -1066,9 +1066,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449)
+- [`crypto.crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2448)
 
-  **Call shape [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449):**
+  **Call shape [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2448):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
@@ -1076,7 +1076,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-114)
 
-  Source: [crypto_auth_hmacsha256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-114)
+  Source: [crypto_auth_hmacsha256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=en#line-114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d46596dc5f5c23c9).
 
@@ -1084,9 +1084,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102)
+- [`crypto.crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4101)
 
-  **Call shape [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102):**
+  **Call shape [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4101):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
@@ -1094,7 +1094,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-101)
 
-  Source: [crypto_auth_hmacsha512.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-101)
+  Source: [crypto_auth_hmacsha512.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_194eab06bed6c0fb).
 
@@ -1102,9 +1102,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112)
+- [`crypto.crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4111)
 
-  **Call shape [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112):**
+  **Call shape [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4111):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
@@ -1112,7 +1112,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-69)
 
-  Source: [crypto_auth_hmacsha512256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-69)
+  Source: [crypto_auth_hmacsha512256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-24) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_154adb4b3bae77f3).
 
@@ -1120,9 +1120,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616)
+- [`crypto.crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615)
 
-  **Call shape [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616):**
+  **Call shape [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_bytes()
@@ -1130,7 +1130,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-14)
 
-  Source: [crypto_auth_hmacsha512256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_91dbbb81c5de9ef4).
 
@@ -1138,9 +1138,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688)
+- [`crypto.crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2687)
 
-  **Call shape [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688):**
+  **Call shape [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2687):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
@@ -1148,7 +1148,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-56)
 
-  Source: [crypto_auth_hmacsha512256.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-54) · [LMX adapter: crypto.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2679) · [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-56)
+  Source: [crypto_auth_hmacsha512256.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-54) · [LMX adapter: crypto.lm2:2678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2678) · [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4274a469239859c).
 
@@ -1156,9 +1156,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659)
+- [`crypto.crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2658)
 
-  **Call shape [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659):**
+  **Call shape [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2658):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
@@ -1166,7 +1166,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-39)
 
-  Source: [crypto_auth_hmacsha512256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-44) · [LMX adapter: crypto.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2649) · [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-39)
+  Source: [crypto_auth_hmacsha512256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-44) · [LMX adapter: crypto.lm2:2648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2648) · [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8eaaff07c0867f23).
 
@@ -1174,9 +1174,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621)
+- [`crypto.crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620)
 
-  **Call shape [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621):**
+  **Call shape [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_keybytes()
@@ -1184,7 +1184,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-20)
 
-  Source: [crypto_auth_hmacsha512256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_035a9201a5bde98b).
 
@@ -1192,9 +1192,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
+- [`crypto.crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8453)
 
-  **Call shape [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454):**
+  **Call shape [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8453):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_keygen(input_k)
@@ -1202,7 +1202,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-32)
 
-  Source: [crypto_auth_hmacsha512256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-58) · [LMX adapter: crypto.lm2:8449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8449) · [auth_hmacsha512256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-31)
+  Source: [crypto_auth_hmacsha512256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-58) · [LMX adapter: crypto.lm2:8448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8448) · [auth_hmacsha512256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b8db7c5fdf895ec).
 
@@ -1210,9 +1210,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626)
+- [`crypto.crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625)
 
-  **Call shape [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626):**
+  **Call shape [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_statebytes()
@@ -1220,7 +1220,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-26)
 
-  Source: [crypto_auth_hmacsha512256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-41) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-41) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_24b60472dcd94627).
 
@@ -1228,9 +1228,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674)
+- [`crypto.crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2673)
 
-  **Call shape [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674):**
+  **Call shape [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2673):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
@@ -1238,7 +1238,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-47)
 
-  Source: [crypto_auth_hmacsha512256.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-49) · [LMX adapter: crypto.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2664) · [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-47)
+  Source: [crypto_auth_hmacsha512256.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-49) · [LMX adapter: crypto.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2663) · [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6d401919d355cdf1).
 
@@ -1246,9 +1246,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
+- [`crypto.crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2458)
 
-  **Call shape [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459):**
+  **Call shape [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2458):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
@@ -1256,7 +1256,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-83)
 
-  Source: [crypto_auth_hmacsha512256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-83)
+  Source: [crypto_auth_hmacsha512256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=en#line-83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec45865cab411620).
 
@@ -1264,9 +1264,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631)
+- [`crypto.crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630)
 
-  **Call shape [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631):**
+  **Call shape [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_bytes()
@@ -1274,7 +1274,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-14)
 
-  Source: [crypto_auth_hmacsha512.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a8f4657e08dbc7f9).
 
@@ -1282,9 +1282,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731)
+- [`crypto.crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2730)
 
-  **Call shape [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731):**
+  **Call shape [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2730):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_final(input_state input_out)
@@ -1292,7 +1292,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-86)
 
-  Source: [crypto_auth_hmacsha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-57) · [LMX adapter: crypto.lm2:2723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2723) · [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-86)
+  Source: [crypto_auth_hmacsha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-57) · [LMX adapter: crypto.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2722) · [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a896eb390c4b60af).
 
@@ -1300,9 +1300,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703)
+- [`crypto.crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2702)
 
-  **Call shape [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703):**
+  **Call shape [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2702):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
@@ -1310,7 +1310,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-38)
 
-  Source: [crypto_auth_hmacsha512.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-47) · [LMX adapter: crypto.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2693) · [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-38)
+  Source: [crypto_auth_hmacsha512.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-47) · [LMX adapter: crypto.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2692) · [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f4e15ae7dbe53b0c).
 
@@ -1318,9 +1318,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636)
+- [`crypto.crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635)
 
-  **Call shape [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636):**
+  **Call shape [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_keybytes()
@@ -1328,7 +1328,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-20)
 
-  Source: [crypto_auth_hmacsha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_710cae41e80c3892).
 
@@ -1336,9 +1336,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464)
+- [`crypto.crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8463)
 
-  **Call shape [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464):**
+  **Call shape [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8463):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_keygen(input_k)
@@ -1346,7 +1346,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-32)
 
-  Source: [crypto_auth_hmacsha512.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-61) · [LMX adapter: crypto.lm2:8459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8459) · [auth_hmacsha512.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-31)
+  Source: [crypto_auth_hmacsha512.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-61) · [LMX adapter: crypto.lm2:8458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8458) · [auth_hmacsha512.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0cf75ed2c27946a2).
 
@@ -1354,9 +1354,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641)
+- [`crypto.crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640)
 
-  **Call shape [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641):**
+  **Call shape [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_statebytes()
@@ -1364,7 +1364,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-26)
 
-  Source: [crypto_auth_hmacsha512.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-44) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_auth_hmacsha512.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-44) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f57a9f719c7bf6bb).
 
@@ -1372,9 +1372,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718)
+- [`crypto.crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2717)
 
-  **Call shape [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718):**
+  **Call shape [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2717):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
@@ -1382,7 +1382,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-77)
 
-  Source: [crypto_auth_hmacsha512.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-52) · [LMX adapter: crypto.lm2:2708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2708) · [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-77)
+  Source: [crypto_auth_hmacsha512.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-52) · [LMX adapter: crypto.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2707) · [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ccfb3e0fc234ed0f).
 
@@ -1390,9 +1390,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469)
+- [`crypto.crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2468)
 
-  **Call shape [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469):**
+  **Call shape [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2468):**
 
   ```lm2
   crypto.libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
@@ -1400,7 +1400,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-114)
 
-  Source: [crypto_auth_hmacsha512.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-114)
+  Source: [crypto_auth_hmacsha512.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=en#line-30) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=en#line-114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5854a33ab64cf428).
 
@@ -1408,11 +1408,11 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155)
+- [`crypto.mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22154)
 
   This function resets HMAC_DRBG context to the state immediately after initial call of mbedtls_hmac_drbg_init().
 
-  **Call shape [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155):**
+  **Call shape [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22154):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_free(input_ctx)
@@ -1420,7 +1420,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-408)
 
-  Source: [hmac_drbg.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-380) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22150) · [hmac_drbg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-386) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22150)
+  Source: [hmac_drbg.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-380) · [LMX adapter: crypto.lm2:22149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22149) · [hmac_drbg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-386) · [LMX adapter: crypto.lm2:22149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_642521a4a248e004).
 
@@ -1428,11 +1428,11 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161)
+- [`crypto.mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22160)
 
   HMAC_DRBG context initialization.
 
-  **Call shape [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161):**
+  **Call shape [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22160):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_init(input_ctx)
@@ -1454,7 +1454,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-33)
 
-  Source: [hmac_drbg.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-30) · [hmac_drbg.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-104) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22150)
+  Source: [hmac_drbg.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-30) · [hmac_drbg.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-104) · [LMX adapter: crypto.lm2:22149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9acee963d3abc690).
 
@@ -1462,7 +1462,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839)
+- [`crypto.mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11838)
 
   out_len > #MBEDTLS_HMAC_DRBG_MAX_REQUEST.
 
@@ -1471,7 +1471,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   if a call to the entropy source failed.
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG if
 
-  **Call shape [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839):**
+  **Call shape [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11838):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
@@ -1486,7 +1486,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-382)
 
-  Source: [hmac_drbg.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-379) · [hmac_drbg.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-365) · [LMX adapter: crypto.lm2:11827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11827)
+  Source: [hmac_drbg.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-379) · [hmac_drbg.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-365) · [LMX adapter: crypto.lm2:11826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_11ee9e8f76f7bb68).
 
@@ -1494,7 +1494,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910)
+- [`crypto.mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11909)
 
   This function updates an HMAC_DRBG instance with additional data and uses it to generate random data.
 
@@ -1504,7 +1504,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG if
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG if
 
-  **Call shape [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910):**
+  **Call shape [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11909):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -1531,7 +1531,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-306)
 
-  Source: [hmac_drbg.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-302) · [hmac_drbg.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-315) · [LMX adapter: crypto.lm2:11878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11878)
+  Source: [hmac_drbg.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-302) · [hmac_drbg.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-315) · [LMX adapter: crypto.lm2:11877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b10f9e2222587a8).
 
@@ -1539,7 +1539,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548)
+- [`crypto.mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16547)
 
   This function reseeds the HMAC_DRBG context, that is extracts data from the entropy source.
 
@@ -1547,7 +1547,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED
   if a call to the entropy function failed.
 
-  **Call shape [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548):**
+  **Call shape [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16547):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
@@ -1567,7 +1567,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-210)
 
-  Source: [hmac_drbg.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-207) · [hmac_drbg.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-288) · [LMX adapter: crypto.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16533)
+  Source: [hmac_drbg.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-207) · [hmac_drbg.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-288) · [LMX adapter: crypto.lm2:16532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6672c5538fe5ed9a).
 
@@ -1575,7 +1575,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618)
+- [`crypto.mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16617)
 
   p_entropy context, the buffer to fill, and the length of the buffer. f_entropy is always called with a length that is less than or equal to the entropy length.
 
@@ -1587,7 +1587,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED
   if the call to `f_entropy` failed.
 
-  **Call shape [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618):**
+  **Call shape [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16617):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
@@ -1605,7 +1605,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-222)
 
-  Source: [hmac_drbg.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-216) · [hmac_drbg.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-159) · [LMX adapter: crypto.lm2:16595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16595)
+  Source: [hmac_drbg.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-216) · [hmac_drbg.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-159) · [LMX adapter: crypto.lm2:16594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52d7173a2eee6814).
 
@@ -1613,7 +1613,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590)
+- [`crypto.mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16589)
 
   Simplified HMAC_DRBG initialisation (for use with deterministic ECDSA)
 
@@ -1623,7 +1623,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_MD_ALLOC_FAILED if there was not enough
   memory to allocate context data.
 
-  **Call shape [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590):**
+  **Call shape [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16589):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
@@ -1631,7 +1631,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-97)
 
-  Source: [hmac_drbg.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-94) · [hmac_drbg.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-208) · [LMX adapter: crypto.lm2:16576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16576)
+  Source: [hmac_drbg.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-94) · [hmac_drbg.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-208) · [LMX adapter: crypto.lm2:16575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_622c34d0b93c5147).
 
@@ -1639,14 +1639,14 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134)
+- [`crypto.mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10133)
 
   The HMAC_DRBG Checkup routine.
 
   **Result:** `0` if successful.
   `1` if the test failed.
 
-  **Call shape [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134):**
+  **Call shape [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10133):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
@@ -1668,7 +1668,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation — source variants:** [hmac_drbg.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-503) · [hmac_drbg.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-568)
 
-  Source: [hmac_drbg.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-421) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043) · [hmac_drbg.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-427) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
+  Source: [hmac_drbg.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-421) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042) · [hmac_drbg.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-427) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d7c399fec9194fc).
 
@@ -1676,11 +1676,11 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630)
+- [`crypto.mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16629)
 
   This function sets the amount of entropy grabbed on each seed or reseed.
 
-  **Call shape [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630):**
+  **Call shape [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16629):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
@@ -1697,7 +1697,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-289)
 
-  Source: [hmac_drbg.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-286) · [hmac_drbg.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-241) · [LMX adapter: crypto.lm2:16623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16623)
+  Source: [hmac_drbg.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-286) · [hmac_drbg.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-241) · [LMX adapter: crypto.lm2:16622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02abfda5a54db2d6).
 
@@ -1705,11 +1705,11 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571)
+- [`crypto.mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16570)
 
   This function turns prediction resistance on or off. The default value is off.
 
-  **Call shape [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571):**
+  **Call shape [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16570):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -1730,7 +1730,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-280)
 
-  Source: [hmac_drbg.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-277) · [hmac_drbg.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-225) · [LMX adapter: crypto.lm2:16564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16564)
+  Source: [hmac_drbg.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-277) · [hmac_drbg.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-225) · [LMX adapter: crypto.lm2:16563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf65ad5013bf240c).
 
@@ -1738,11 +1738,11 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560)
+- [`crypto.mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16559)
 
   Set the reseed interval.
 
-  **Call shape [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560):**
+  **Call shape [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16559):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
@@ -1763,7 +1763,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-297)
 
-  Source: [hmac_drbg.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-294) · [hmac_drbg.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-253) · [LMX adapter: crypto.lm2:16553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16553)
+  Source: [hmac_drbg.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-294) · [hmac_drbg.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-253) · [LMX adapter: crypto.lm2:16552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c89cea180accd91d).
 
@@ -1771,14 +1771,14 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529)
+- [`crypto.mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16528)
 
   This function updates the state of the HMAC_DRBG context.
 
   **Result:** `0` on success, or an error from the underlying
   hash calculation.
 
-  **Call shape [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529):**
+  **Call shape [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16528):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
@@ -1798,7 +1798,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-43)
 
-  Source: [hmac_drbg.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-40) · [hmac_drbg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-268) · [LMX adapter: crypto.lm2:16517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16517)
+  Source: [hmac_drbg.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-40) · [hmac_drbg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-268) · [LMX adapter: crypto.lm2:16516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a3bc0eac37987444).
 
@@ -1806,7 +1806,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503)
+- [`crypto.mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16502)
 
   This function reads and updates a seed file. The seed is added to this instance.
 
@@ -1817,7 +1817,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG if the existing
   seed file is too large.
 
-  **Call shape [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503):**
+  **Call shape [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16502):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
@@ -1825,7 +1825,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-457)
 
-  Source: [hmac_drbg.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-402) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16492) · [hmac_drbg.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-416) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16492)
+  Source: [hmac_drbg.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-402) · [LMX adapter: crypto.lm2:16491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16491) · [hmac_drbg.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-416) · [LMX adapter: crypto.lm2:16491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_85b8bc38cef8c5fa).
 
@@ -1833,7 +1833,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512)
+- [`crypto.mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16511)
 
   This function writes a seed file.
 
@@ -1842,7 +1842,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED on reseed
   failure.
 
-  **Call shape [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512):**
+  **Call shape [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16511):**
 
   ```lm2
   crypto.mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
@@ -1850,7 +1850,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [hmac_drbg.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-426)
 
-  Source: [hmac_drbg.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-389) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16492) · [hmac_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-400) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16492)
+  Source: [hmac_drbg.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-389) · [LMX adapter: crypto.lm2:16491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16491) · [hmac_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=en#line-400) · [LMX adapter: crypto.lm2:16491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f65459252632033).
 
@@ -1858,7 +1858,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646)
+- [`crypto.mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12645)
 
   This function calculates the full generic HMAC on the input buffer with the provided key.
 
@@ -1866,7 +1866,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA on parameter-verification
   failure.
 
-  **Call shape [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646):**
+  **Call shape [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12645):**
 
   ```lm2
   crypto.mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
@@ -1885,7 +1885,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [md.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1072)
 
-  Source: [md.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-495) · [LMX adapter: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12629) · [md.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-518) · [LMX adapter: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12629)
+  Source: [md.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-495) · [LMX adapter: crypto.lm2:12628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12628) · [md.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-518) · [LMX adapter: crypto.lm2:12628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e22a7d0ca1d07b0).
 
@@ -1893,7 +1893,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891)
+- [`crypto.mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16890)
 
   This function finishes the HMAC operation, and writes the result to the output buffer.
 
@@ -1921,7 +1921,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891):**
+  **Call shape [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16890):**
 
   ```lm2
   crypto.mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
@@ -1940,7 +1940,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [md.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1026)
 
-  Source: [md.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-456) · [LMX adapter: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16874) · [md.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-475) · [LMX adapter: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16874)
+  Source: [md.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-456) · [LMX adapter: crypto.lm2:16873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16873) · [md.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-475) · [LMX adapter: crypto.lm2:16873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16873)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ee75deb1aa92996).
 
@@ -1948,7 +1948,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232)
+- [`crypto.mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22231)
 
   This function prepares to authenticate a new message with the same key as the previous HMAC operation.
 
@@ -1976,7 +1976,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232):**
+  **Call shape [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22231):**
 
   ```lm2
   crypto.mbedtls\mbedtls_md_hmac_reset(input_ctx)
@@ -1993,7 +1993,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [md.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1055)
 
-  Source: [md.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-477) · [LMX adapter: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22225) · [md.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-493) · [LMX adapter: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22225)
+  Source: [md.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-477) · [LMX adapter: crypto.lm2:22224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22224) · [md.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-493) · [LMX adapter: crypto.lm2:22224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd67acf25fc10d3).
 
@@ -2001,7 +2001,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809)
+- [`crypto.mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16808)
 
   This function sets the HMAC key and prepares to authenticate a new message.
 
@@ -2029,7 +2029,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809):**
+  **Call shape [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16808):**
 
   ```lm2
   crypto.mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
@@ -2047,7 +2047,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [md.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-969)
 
-  Source: [md.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-411) · [LMX adapter: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16798) · [md.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-430) · [LMX adapter: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16798)
+  Source: [md.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-411) · [LMX adapter: crypto.lm2:16797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16797) · [md.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-430) · [LMX adapter: crypto.lm2:16797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f11d89508e881d6d).
 
@@ -2055,7 +2055,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785)
+- [`crypto.mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16784)
 
   This function feeds an input buffer into an ongoing HMAC computation.
 
@@ -2083,7 +2083,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785):**
+  **Call shape [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16784):**
 
   ```lm2
   crypto.mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
@@ -2102,7 +2102,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **C implementation:** [md.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1017)
 
-  Source: [md.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-433) · [LMX adapter: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16774) · [md.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-453) · [LMX adapter: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16774)
+  Source: [md.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-433) · [LMX adapter: crypto.lm2:16773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16773) · [md.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=en#line-453) · [LMX adapter: crypto.lm2:16773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_38720656d901e7d3).
 
@@ -2110,13 +2110,13 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
+- [`crypto.mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12163)
 
   Translate hmac algorithm OID into md_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164):**
+  **Call shape [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12163):**
 
   ```lm2
   crypto.mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
@@ -2124,7 +2124,7 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   **Macro-generated implementation:** [oid.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-879) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-643) · [LMX adapter: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12155) · [oid.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-651) · [LMX adapter: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12155)
+  Source: [oid.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-643) · [LMX adapter: crypto.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12154) · [oid.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-651) · [LMX adapter: crypto.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c070e91e68a2af3b).
 
@@ -2143,9 +2143,9 @@ Authentication and verification use a key and the exact message byte sequence.
 | `out`, `h`, `mac` | A Poly1305 result is 16 bytes. Final/finish writes the MAC, and verify reads the expected h. |
 | `state`, `ctx`, `verbose` | State retains processed chunks until completion; verbose enables detailed self-test output. |
 
-- [`crypto.crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4122)
+- [`crypto.crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4121)
 
-  **Call shape [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4122):**
+  **Call shape [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4121):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
@@ -2153,7 +2153,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-24)
 
-  Source: [crypto_onetimeauth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-34) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-24)
+  Source: [crypto_onetimeauth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-34) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3e0a08d902c238b9).
 
@@ -2161,9 +2161,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
+- [`crypto.crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7299)
 
-  **Call shape [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
+  **Call shape [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7299):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_bytes()
@@ -2171,7 +2171,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-12)
 
-  Source: [crypto_onetimeauth.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-23) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0a742400fb68cc48).
 
@@ -2179,9 +2179,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119)
+- [`crypto.crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3118)
 
-  **Call shape [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119):**
+  **Call shape [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3118):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_final(input_state input_out)
@@ -2189,7 +2189,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-55)
 
-  Source: [crypto_onetimeauth.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-54) · [LMX adapter: crypto.lm2:3111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3111) · [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-55)
+  Source: [crypto_onetimeauth.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-54) · [LMX adapter: crypto.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3110) · [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_32d7ceed00ce6a7d).
 
@@ -2197,9 +2197,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092)
+- [`crypto.crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3091)
 
-  **Call shape [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092):**
+  **Call shape [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3091):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_init(input_state input_key)
@@ -2207,7 +2207,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-38)
 
-  Source: [crypto_onetimeauth.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-44) · [LMX adapter: crypto.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3083) · [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-38)
+  Source: [crypto_onetimeauth.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-44) · [LMX adapter: crypto.lm2:3082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3082) · [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d6461aa8bc98b8aa).
 
@@ -2215,9 +2215,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
+- [`crypto.crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7304)
 
-  **Call shape [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
+  **Call shape [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7304):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_keybytes()
@@ -2225,7 +2225,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-18)
 
-  Source: [crypto_onetimeauth.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-27) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_31b504a35716f19b).
 
@@ -2233,9 +2233,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557)
+- [`crypto.crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8556)
 
-  **Call shape [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557):**
+  **Call shape [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8556):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_keygen(input_k)
@@ -2243,7 +2243,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-68)
 
-  Source: [crypto_onetimeauth.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-58) · [LMX adapter: crypto.lm2:8552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8552) · [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-68)
+  Source: [crypto_onetimeauth.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-58) · [LMX adapter: crypto.lm2:8551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8551) · [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_70e827b411095391).
 
@@ -2251,9 +2251,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132)
+- [`crypto.crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4131)
 
-  **Call shape [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132):**
+  **Call shape [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4131):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
@@ -2261,7 +2261,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-18)
 
-  Source: [crypto_onetimeauth_poly1305.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-35) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-18)
+  Source: [crypto_onetimeauth_poly1305.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-35) · [LMX adapter: crypto.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4070) · [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6fba656353272e5c).
 
@@ -2269,9 +2269,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
+- [`crypto.crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7309)
 
-  **Call shape [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
+  **Call shape [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7309):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_bytes()
@@ -2279,7 +2279,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-56)
 
-  Source: [crypto_onetimeauth_poly1305.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-28) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth_poly1305.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-28) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3ac714b5a1391fe1).
 
@@ -2287,9 +2287,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078)
+- [`crypto.crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3077)
 
-  **Call shape [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078):**
+  **Call shape [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3077):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
@@ -2297,7 +2297,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-49)
 
-  Source: [crypto_onetimeauth_poly1305.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-60) · [LMX adapter: crypto.lm2:3069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3069) · [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-49)
+  Source: [crypto_onetimeauth_poly1305.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-60) · [LMX adapter: crypto.lm2:3068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3068) · [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5a32bbdb92e5f34a).
 
@@ -2305,9 +2305,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049)
+- [`crypto.crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3048)
 
-  **Call shape [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049):**
+  **Call shape [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3048):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
@@ -2315,7 +2315,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-34)
 
-  Source: [crypto_onetimeauth_poly1305.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-49) · [LMX adapter: crypto.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3040) · [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-34)
+  Source: [crypto_onetimeauth_poly1305.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-49) · [LMX adapter: crypto.lm2:3039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3039) · [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33704822936188a7).
 
@@ -2323,9 +2323,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
+- [`crypto.crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7314)
 
-  **Call shape [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
+  **Call shape [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7314):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_keybytes()
@@ -2333,7 +2333,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-62)
 
-  Source: [crypto_onetimeauth_poly1305.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-32) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth_poly1305.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-32) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_46921b4e2afd74a5).
 
@@ -2341,9 +2341,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567)
+- [`crypto.crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8566)
 
-  **Call shape [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567):**
+  **Call shape [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8566):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
@@ -2351,7 +2351,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-74)
 
-  Source: [crypto_onetimeauth_poly1305.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-65) · [LMX adapter: crypto.lm2:8562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8562) · [onetimeauth_poly1305.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-73)
+  Source: [crypto_onetimeauth_poly1305.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-65) · [LMX adapter: crypto.lm2:8561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8561) · [onetimeauth_poly1305.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_25cf44e617415305).
 
@@ -2359,9 +2359,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
+- [`crypto.crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7319)
 
-  **Call shape [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
+  **Call shape [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7319):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_statebytes()
@@ -2369,7 +2369,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-68)
 
-  Source: [crypto_onetimeauth_poly1305.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-24) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth_poly1305.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-24) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a10a8278da76c41).
 
@@ -2377,9 +2377,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064)
+- [`crypto.crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3063)
 
-  **Call shape [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064):**
+  **Call shape [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3063):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
@@ -2387,7 +2387,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-41)
 
-  Source: [crypto_onetimeauth_poly1305.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-54) · [LMX adapter: crypto.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3054) · [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-41)
+  Source: [crypto_onetimeauth_poly1305.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-54) · [LMX adapter: crypto.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3053) · [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a68eb2f1f134d535).
 
@@ -2395,9 +2395,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488)
+- [`crypto.crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2487)
 
-  **Call shape [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488):**
+  **Call shape [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2487):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
@@ -2405,7 +2405,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-25)
 
-  Source: [crypto_onetimeauth_poly1305.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-42) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-25)
+  Source: [crypto_onetimeauth_poly1305.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=en#line-42) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=en#line-25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_55b5aa61e2facc05).
 
@@ -2413,9 +2413,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343)
+- [`crypto.crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6342)
 
-  **Call shape [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343):**
+  **Call shape [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6342):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_primitive()
@@ -2423,7 +2423,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-63)
 
-  Source: [crypto_onetimeauth.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-31) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6303)
+  Source: [crypto_onetimeauth.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-31) · [LMX adapter: crypto.lm2:6302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96d99ddd863829df).
 
@@ -2431,9 +2431,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
+- [`crypto.crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7324)
 
-  **Call shape [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
+  **Call shape [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7324):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_statebytes()
@@ -2441,7 +2441,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-6)
 
-  Source: [crypto_onetimeauth.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-19) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
+  Source: [crypto_onetimeauth.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-19) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7552414123145dd1).
 
@@ -2449,9 +2449,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106)
+- [`crypto.crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3105)
 
-  **Call shape [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106):**
+  **Call shape [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3105):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
@@ -2459,7 +2459,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-46)
 
-  Source: [crypto_onetimeauth.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-48) · [LMX adapter: crypto.lm2:3097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3097) · [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-46)
+  Source: [crypto_onetimeauth.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-48) · [LMX adapter: crypto.lm2:3096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3096) · [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_19ad26f4909f76bb).
 
@@ -2467,9 +2467,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498)
+- [`crypto.crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2497)
 
-  **Call shape [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498):**
+  **Call shape [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2497):**
 
   ```lm2
   crypto.libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
@@ -2477,7 +2477,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-31)
 
-  Source: [crypto_onetimeauth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-39) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2437) · [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-31)
+  Source: [crypto_onetimeauth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=en#line-39) · [LMX adapter: crypto.lm2:2436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2436) · [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0d7a4634071b7538).
 
@@ -2485,11 +2485,11 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173)
+- [`crypto.crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26172)
 
   Poly 1305 ---------
 
-  **Call shape [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173):**
+  **Call shape [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26172):**
 
   ```lm2
   crypto.monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
@@ -2508,7 +2508,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [monocypher.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-443)
 
-  Source: [monocypher.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-276) · [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26161) · [monocypher.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-284) · [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26161)
+  Source: [monocypher.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-276) · [LMX adapter: crypto.lm2:26160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26160) · [monocypher.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-284) · [LMX adapter: crypto.lm2:26160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_e42d998e7a39d1a6).
 
@@ -2516,9 +2516,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872)
+- [`crypto.crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25871)
 
-  **Call shape [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872):**
+  **Call shape [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25871):**
 
   ```lm2
   crypto.monocypher\crypto_poly1305_final(input_ctx input_mac)
@@ -2526,7 +2526,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [monocypher.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-414)
 
-  Source: [monocypher.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-302) · [LMX adapter: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25865)
+  Source: [monocypher.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-302) · [LMX adapter: crypto.lm2:25864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25864)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_3d051ae3f26dc6ff).
 
@@ -2534,9 +2534,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845)
+- [`crypto.crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25844)
 
-  **Call shape [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845):**
+  **Call shape [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25844):**
 
   ```lm2
   crypto.monocypher\crypto_poly1305_init(input_ctx input_key)
@@ -2544,7 +2544,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [monocypher.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-367)
 
-  Source: [monocypher.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-299) · [LMX adapter: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25838)
+  Source: [monocypher.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-299) · [LMX adapter: crypto.lm2:25837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25837)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b62de33bdd3f09f5).
 
@@ -2552,9 +2552,9 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860)
+- [`crypto.crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25859)
 
-  **Call shape [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860):**
+  **Call shape [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25859):**
 
   ```lm2
   crypto.monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
@@ -2562,7 +2562,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [monocypher.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-378)
 
-  Source: [monocypher.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-300) · [LMX adapter: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25850)
+  Source: [monocypher.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-300) · [LMX adapter: crypto.lm2:25849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1d5b01688ef6eb2c).
 
@@ -2570,14 +2570,14 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875)
+- [`crypto.mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17874)
 
   This function generates the Poly1305 Message Authentication Code (MAC).
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875):**
+  **Call shape [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17874):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
@@ -2585,7 +2585,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-326)
 
-  Source: [poly1305.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-116) · [LMX adapter: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17864) · [poly1305.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-128) · [LMX adapter: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17864)
+  Source: [poly1305.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-116) · [LMX adapter: crypto.lm2:17863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17863) · [poly1305.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-128) · [LMX adapter: crypto.lm2:17863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eef6f051b9d161c1).
 
@@ -2593,11 +2593,11 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400)
+- [`crypto.mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22399)
 
   This function releases and clears the specified Poly1305 context.
 
-  **Call shape [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400):**
+  **Call shape [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22399):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_free(input_ctx)
@@ -2605,7 +2605,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-233)
 
-  Source: [poly1305.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-68) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22394) · [poly1305.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-76) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22394)
+  Source: [poly1305.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-68) · [LMX adapter: crypto.lm2:22393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22393) · [poly1305.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-76) · [LMX adapter: crypto.lm2:22393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c40006b117257cf).
 
@@ -2613,11 +2613,11 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
+- [`crypto.mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22405)
 
   This function initializes the specified Poly1305 context.
 
-  **Call shape [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406):**
+  **Call shape [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22405):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_init(input_ctx)
@@ -2639,7 +2639,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-228)
 
-  Source: [poly1305.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-51) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22394) · [poly1305.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-66) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22394)
+  Source: [poly1305.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-51) · [LMX adapter: crypto.lm2:22393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22393) · [poly1305.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-66) · [LMX adapter: crypto.lm2:22393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16f372a2e768825b).
 
@@ -2647,14 +2647,14 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600)
+- [`crypto.mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10599)
 
   This function calculates the Poly1305 MAC of the input buffer with the provided key.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600):**
+  **Call shape [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10599):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
@@ -2670,7 +2670,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-349)
 
-  Source: [poly1305.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-131) · [LMX adapter: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10586) · [poly1305.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-149) · [LMX adapter: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10586)
+  Source: [poly1305.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-131) · [LMX adapter: crypto.lm2:10585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10585) · [poly1305.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-149) · [LMX adapter: crypto.lm2:10585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d2b29457685d772b).
 
@@ -2678,14 +2678,14 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176)
+- [`crypto.mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175)
 
   The Poly1305 checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176):**
+  **Call shape [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_self_test(input_verbose)
@@ -2707,7 +2707,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-459)
 
-  Source: [poly1305.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-155) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043) · [poly1305.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-161) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
+  Source: [poly1305.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-155) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042) · [poly1305.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-161) · [LMX adapter: crypto.lm2:10042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0595337b25e050f6).
 
@@ -2715,14 +2715,14 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842)
+- [`crypto.mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17841)
 
   This function sets the one-time authentication key.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842):**
+  **Call shape [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17841):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
@@ -2738,7 +2738,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-242)
 
-  Source: [poly1305.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-78) · [LMX adapter: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17832) · [poly1305.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-91) · [LMX adapter: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17832)
+  Source: [poly1305.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-78) · [LMX adapter: crypto.lm2:17831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17831) · [poly1305.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-91) · [LMX adapter: crypto.lm2:17831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ebfd5a517c50cc22).
 
@@ -2746,14 +2746,14 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto.mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859)
+- [`crypto.mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17858)
 
   This functions feeds an input buffer into an ongoing Poly1305 computation.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859):**
+  **Call shape [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17858):**
 
   ```lm2
   crypto.mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
@@ -2770,7 +2770,7 @@ Authentication and verification use a key and the exact message byte sequence.
 
   **C implementation:** [poly1305.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-270)
 
-  Source: [poly1305.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-94) · [LMX adapter: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17847) · [poly1305.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-112) · [LMX adapter: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17847)
+  Source: [poly1305.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-94) · [LMX adapter: crypto.lm2:17846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17846) · [poly1305.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=en#line-112) · [LMX adapter: crypto.lm2:17846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17846)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90682d3302d605bb).
 

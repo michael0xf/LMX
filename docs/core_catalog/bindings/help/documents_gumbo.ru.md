@@ -69,7 +69,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
-**Форма вызова [`gumbo_destroy_output`](../document.lm2#L67970):**
+**Форма вызова [`gumbo_destroy_output`](../document.lm2#L67969):**
 
 ```lm2
 document.markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -77,7 +77,7 @@ document.markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 **Реализация C:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
 
-Источник: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-91)
+Источник: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [LMX adapter: document.lm2:67961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67961) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [LMX adapter: document.lm2:67961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67961) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-91)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -102,7 +102,7 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 
 **Нативный результат:** `GumboAttribute *`.
 
-**Форма вызова [`gumbo_get_attribute`](../document.lm2#L67984):**
+**Форма вызова [`gumbo_get_attribute`](../document.lm2#L67983):**
 
 ```lm2
 document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -110,7 +110,7 @@ document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 **Реализация C:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
 
-Источник: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975)
+Источник: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [LMX adapter: document.lm2:67974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67974) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [LMX adapter: document.lm2:67974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67974)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -134,7 +134,7 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68030):**
+**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68029):**
 
 ```lm2
 document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -151,7 +151,7 @@ document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 
 **Реализация C:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
-Источник: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020)
+Источник: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [LMX adapter: document.lm2:68019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68019) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [LMX adapter: document.lm2:68019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68019)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -175,7 +175,7 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L67892):**
+**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L67891):**
 
 ```lm2
 document.markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -183,7 +183,7 @@ document.markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 **Реализация C:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
 
-Источник: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885)
+Источник: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [LMX adapter: document.lm2:67884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67884) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [LMX adapter: document.lm2:67884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67884)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -207,7 +207,7 @@ GumboOutput * gumbo_parse ( const char * buffer )
 
 **Нативный результат:** `GumboOutput *`.
 
-**Форма вызова [`gumbo_parse`](../document.lm2#L67904):**
+**Форма вызова [`gumbo_parse`](../document.lm2#L67903):**
 
 ```lm2
 document.markup\gumbo\gumbo_parse(input_buffer)
@@ -222,7 +222,7 @@ document.markup\gumbo\gumbo_parse(input_buffer)
 
 **Реализация C:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
-Источник: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897)
+Источник: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [LMX adapter: document.lm2:67896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67896) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [LMX adapter: document.lm2:67896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67896)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -240,17 +240,17 @@ GumboHtml:
     return: int
     run:
         output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
-        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative.GUMBO_TAG_HTML())
-        @GumboNative.Node:
-            body := (cast: (@(GumboNative.Node)) output\root\v\element\children\data[1])
-            paragraph := (cast: (@(GumboNative.Node)) body\v\element\children\data[0])
-            text := (cast: (@(GumboNative.Node)) paragraph\v\element\children\data[0])
-        Standard\assert(body\v\element\tag = GumboNative.GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative.GUMBO_TAG_P())
+        standard.assert(output != 0 && output\root\v\element\tag = documents_gumbo.GUMBO_TAG_HTML())
+        @documents_gumbo.Node:
+            body := (cast: (@(documents_gumbo.Node)) output\root\v\element\children\data[1])
+            paragraph := (cast: (@(documents_gumbo.Node)) body\v\element\children\data[0])
+            text := (cast: (@(documents_gumbo.Node)) paragraph\v\element\children\data[0])
+        standard.assert(body\v\element\tag = documents_gumbo.GUMBO_TAG_BODY() && paragraph\v\element\tag = documents_gumbo.GUMBO_TAG_P())
         id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
-        Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
-        Standard\assert(text\type = GumboNative.GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-        document.markup\gumbo_destroy_output(GumboNative.defaultOptions(), output)
-        Standard\puts("paragraph notice: A&B")
+        standard.assert(id != 0 && standard.strcmp(id\value, "notice") = 0)
+        standard.assert(text\type = documents_gumbo.GUMBO_NODE_TEXT() && standard.strcmp(text\v\text\text, "A&B") = 0)
+        document.markup\gumbo_destroy_output(documents_gumbo.defaultOptions(), output)
+        standard.puts("paragraph notice: A&B")
         return: 0
 ```
 
@@ -299,7 +299,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
-**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L67957):**
+**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L67956):**
 
 ```lm2
 document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -307,7 +307,7 @@ document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 **Реализация C:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
 
-Источник: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-87)
+Источник: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [LMX adapter: document.lm2:67945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67945) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [LMX adapter: document.lm2:67945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67945) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-87)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals`](../document.lm2#L68009):**
+**Форма вызова [`gumbo_string_equals`](../document.lm2#L68008):**
 
 ```lm2
 document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -340,7 +340,7 @@ document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 **Реализация C:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
 
-Источник: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
+Источник: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68001) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68001)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -365,7 +365,7 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L68016):**
+**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L68015):**
 
 ```lm2
 document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -373,7 +373,7 @@ document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 **Реализация C:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
 
-Источник: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
+Источник: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68001) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68001)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -397,7 +397,7 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 
 **Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tag_enum`](../document.lm2#L67915):**
+**Форма вызова [`gumbo_tag_enum`](../document.lm2#L67914):**
 
 ```lm2
 document.markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -417,7 +417,7 @@ document.markup\gumbo\gumbo_tag_enum(@tagName[0])
 
 **Реализация C:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 
-Источник: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908)
+Источник: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [LMX adapter: document.lm2:67907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67907) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [LMX adapter: document.lm2:67907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67907)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -439,7 +439,7 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L67997):**
+**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L67996):**
 
 ```lm2
 document.markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -447,7 +447,7 @@ document.markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 **Реализация C:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
 
-Источник: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989)
+Источник: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [LMX adapter: document.lm2:67988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67988) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [LMX adapter: document.lm2:67988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67988)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -470,7 +470,7 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 
 **Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L67927):**
+**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L67926):**
 
 ```lm2
 document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -478,7 +478,7 @@ document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 **Реализация C:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
 
-Источник: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [LMX adapter: document.lm2:67920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67920)
+Источник: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [LMX adapter: document.lm2:67919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67919)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
@@ -503,7 +503,7 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L67941):**
+**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L67940):**
 
 ```lm2
 document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -511,6 +511,6 @@ document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 
 **Реализация C:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
 
-Источник: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932)
+Источник: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [LMX adapter: document.lm2:67931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67931) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [LMX adapter: document.lm2:67931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67931)
 
 [По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)

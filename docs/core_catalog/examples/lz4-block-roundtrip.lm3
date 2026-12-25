@@ -14,9 +14,9 @@ Lz4BlockRoundtrip:
         if: count <= 0
             return: 1
         decoded :int archive.decompress_safe(@compressed[0] @restored[0] count 48)
-        if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
+        if: decoded != 48 || standard.memcmp(@input[0] @restored[0] 48) != 0
             return: 1
         if: archive.decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
             return: 1
-        Standard\puts("lz4-block-roundtrip: ok")
+        standard.puts("lz4-block-roundtrip: ok")
         return: 0
